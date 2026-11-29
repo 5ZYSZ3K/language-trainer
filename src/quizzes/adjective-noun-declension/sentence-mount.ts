@@ -5,8 +5,8 @@ import type { CaseId } from '../noun-declension/cells'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { createFilterDialog } from './filter-dialog'
 import type { SentenceNounItem } from './sentence-items'
-import type { TwoFieldSentencePage, SentenceRoundPage } from './sentence-page'
-import { fieldLabelKey, formText, type SentenceTextKey } from './sentence-texts'
+import type { AnswerPart, TwoFieldSentencePage, SentenceRoundPage } from './sentence-page'
+import { fieldLabelKey, formText, remarkLabelKey, type SentenceTextKey } from './sentence-texts'
 
 /** Looks up an element of the quiz's area (see finder). */
 export type Find = ReturnType<typeof finder>
@@ -18,8 +18,8 @@ export type Find = ReturnType<typeof finder>
 export interface SentenceView {
   /**
    * The round's HTML: what is shown above the sentence, and the sentence with a `.blank` per field, in field order, each
-   * an input and an `.answer` holding an `.answer-forms`. Its texts are `data-i18n` attributes, filled in with the rest
-   * of the area.
+   * an input and an `.answer` holding an `.answer-forms`, where its answer line goes (see answerLineNodes). Its texts are
+   * `data-i18n` attributes, filled in with the rest of the area.
    */
   readonly html: string
   /** The text of the button that checks every open field: `checkAll`, or `check` for a quiz of one field. */
@@ -30,6 +30,31 @@ export interface SentenceView {
    * fields' states are drawn by the shared part.
    */
   attach(find: Find, htmlLang: string): () => void
+}
+
+/**
+ * A field's answer line (see AnswerPart) as the nodes of its `.answer-forms`: the forms joined by " / ", each in bold,
+ * each one with remarks followed by a chip per remark. The forms are in the learned language, as the sentence they are
+ * in; a chip is in the UI language, its text `remark.<code>` from `t`, styled as every remark's tag.
+ */
+export function answerLineNodes<Remark extends string>(
+  parts: readonly AnswerPart<Remark>[],
+  t: (key: NoInfer<`remark.${Remark}`>) => string,
+): (Node | string)[] {
+  let forms = 0
+  return parts.flatMap((part): (Node | string)[] => {
+    if (part.kind === 'remark') {
+      const chip = document.createElement('span')
+      chip.className = 'remark'
+      // The sentence is in the learned language, the chip in the UI language.
+      chip.lang = getUiLanguage()
+      chip.textContent = t(remarkLabelKey(part.code))
+      return [' ', chip]
+    }
+    const form = document.createElement('strong')
+    form.textContent = part.value
+    return forms++ === 0 ? [form] : [' / ', form]
+  })
 }
 
 // The quiz's area of the page. The static texts are filled in by applyTexts() via the data-i18n attributes; the round
@@ -194,25 +219,29 @@ export function mountSentenceRounds<C extends CaseId>(container: HTMLElement, ho
 }
 
 /** What a sentence quiz of two fields hands the shared DOM: its page, and the translator of its area. */
-export interface TwoFieldMountOptions<Noun extends SentenceNounItem, Kind extends string, C extends CaseId> {
+export interface TwoFieldMountOptions<Noun extends SentenceNounItem, Kind extends string, C extends CaseId, Remark extends string = never> {
   /**
    * The quiz's page over the host's items, settings and meters; undefined when the learned language has nothing to check
    * answers against (no adjective declension generator, no demonstrative pronoun table): then only the help is shown.
    */
-  readonly page: TwoFieldSentencePage<Noun, Kind, C> | undefined
-  /** Translates what the quiz's area shows: its own texts (every sentence quiz text, `field.<kind>` and `field.noun`) and the shared type-in ones. */
-  readonly t: (key: NoInfer<SentenceTextKey<C> | `field.${Kind}` | 'field.noun'> | UiTextKey) => string
+  readonly page: TwoFieldSentencePage<Noun, Kind, C, Remark> | undefined
+  /**
+   * Translates what the quiz's area shows: its own texts (every sentence quiz text, `field.<kind>`, `field.noun` and a
+   * `remark.<code>` for each remark its word's variants may have) and the shared type-in ones.
+   */
+  readonly t: (key: NoInfer<SentenceTextKey<C> | `field.${Kind}` | 'field.noun' | `remark.${Remark}`> | UiTextKey) => string
 }
 
 /**
  * The round of a sentence quiz of two fields: the first blank's word and the noun in their base forms with the case and
  * number above the sentence, then the verb form, a field for the word and one for the noun, and a full stop. A wrong
- * field's answer line is every form it accepts. The page's kind names the first field's label, `field.<kind>`; without a
- * page no round is shown, and that field has no label.
+ * field's answer line is every form it accepts, each with remarks followed by a chip per remark, in the UI language. The
+ * page's kind names the first field's label, `field.<kind>`; without a page no round is shown, and that field has no
+ * label.
  */
-export function twoFieldView<Noun extends SentenceNounItem, Kind extends string, C extends CaseId>(
-  page: TwoFieldSentencePage<Noun, Kind, C> | undefined,
-  t: TwoFieldMountOptions<Noun, Kind, C>['t'],
+export function twoFieldView<Noun extends SentenceNounItem, Kind extends string, C extends CaseId, Remark extends string = never>(
+  page: TwoFieldSentencePage<Noun, Kind, C, Remark> | undefined,
+  t: TwoFieldMountOptions<Noun, Kind, C, Remark>['t'],
 ): SentenceView {
   // Typed as a key of the translator, which the quiz's texts must have.
   const wordLabel: Parameters<typeof t>[0] | undefined = page && fieldLabelKey(page.kind)
@@ -245,8 +274,9 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
         leadEl.textContent = sentence.lead
         leadEl.hidden = sentence.lead === ''
         find('#end').textContent = sentence.end
-        // Only a wrong field shows its answer: every accepted form.
-        page!.fields.forEach((field, i) => (answers[i]!.textContent = field.state === 'wrong' ? field.acceptedForms.join(' / ') : ''))
+        // Only a wrong field shows its answer line. All of it is bold here, the slashes too, as it has always been in a
+        // quiz of two fields; a chip is not (see .remark).
+        page!.answers.forEach((parts, i) => answers[i]!.replaceChildren(...answerLineNodes(parts, t)))
       }
     },
   }
@@ -258,10 +288,10 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
  * verb form, a field for the word and one for the noun, and a full stop (see twoFieldView, and mountSentenceRounds for
  * the rest of the page).
  */
-export function mountTwoFieldSentenceQuiz<Noun extends SentenceNounItem, Kind extends string, C extends CaseId>(
+export function mountTwoFieldSentenceQuiz<Noun extends SentenceNounItem, Kind extends string, C extends CaseId, Remark extends string = never>(
   container: HTMLElement,
   host: QuizHost<unknown>,
-  { page, t }: TwoFieldMountOptions<Noun, Kind, C>,
+  { page, t }: TwoFieldMountOptions<Noun, Kind, C, Remark>,
 ): QuizInstance {
   return mountSentenceRounds(container, host, { page, t, view: twoFieldView(page, t) })
 }

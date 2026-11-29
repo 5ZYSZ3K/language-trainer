@@ -3,12 +3,11 @@ import { UI_LANGUAGES } from '../../i18n'
 import { SOURCES } from '../../sources'
 import { uiTexts } from '../../ui'
 import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
-import { caseLabelKey, formText } from '../adjective-noun-declension/sentence-texts'
+import { caseLabelKey, formText, remarkLabelKey } from '../adjective-noun-declension/sentence-texts'
 import { nounCaseLabelKey } from '../noun-declension/cells'
 import { nounDeclension } from '../noun-declension/index'
 import { QUIZ_TYPES } from '../index'
 import { PERSONAL_PRONOUN_TABLES, PRONOUN_REMARKS, personalPronounContract, personalPronounDeclension } from './index'
-import { remarkLabelKey } from './texts'
 
 describe('personalPronounDeclension', () => {
   it('has the permanent id personal-pronoun-declension, which names its data file and its scores', () => {

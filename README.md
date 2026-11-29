@@ -501,11 +501,12 @@ src/
                (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over
                the noun quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of
                any sentence quiz whatever its round holds, TwoFieldSentencePage, the page of a quiz of two fields that
-               takes what fills the first blank, and SentencePageHost, what either takes from the shell and the
-               learned language, its preposition rule), all pure and tested, the texts every sentence quiz has
-               (sentence-texts.ts), and the DOM that draws the page
-               (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its round, and
-               mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView; filter-dialog.ts);
+               takes what fills the first blank, answerLineOf, a wrong field's answer line of forms and remark chips,
+               and SentencePageHost, what either takes from the shell and the learned language, its preposition
+               rule), all pure and tested, the texts every sentence quiz has (sentence-texts.ts), and the DOM that
+               draws the page (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its
+               round, mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView, and
+               answerLineNodes, which draws an answer line for that view and for personal pronouns'; filter-dialog.ts);
                demonstrative-noun-declension is a sentence quiz made of them: its contract (items.ts), the owner's
                Czech demonstrative pronoun table (pointing-pronouns.ts, used as it is), its adapter to the quiz's ids
                (cs.ts) and the tables by language (tables.ts), what fills its first blank (page.ts), all pure and
@@ -573,11 +574,13 @@ typed lists; nothing is discovered dynamically.
   `src/quizzes/adjective-noun-declension/`. Its noun item is a `SentenceNounItem` (sentence-items.ts, with the checks its
   contract is made of). A quiz of two fields, a word and the noun after the verb form, is a `TwoFieldSentencePage`
   (sentence-page.ts) made of its rules (`TwoFieldSentenceRules`: what fills the first blank, with its base form for a
-  noun in a case and its accepted forms in a case and number, and the cases the quiz offers) and its meters; its texts
-  have every `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`, the first field's label, and
-  `field.noun`; its mount builds the page with what it takes from the shell and the learned language
-  (`sentencePageHost`, the preposition rule from `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator
-  to `mountTwoFieldSentenceQuiz` (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
+  noun in a case and its variants in a case and number, each an accepted form with optional remarks, and the cases the
+  quiz offers) and its meters; its texts have every `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`,
+  the first field's label, `field.noun` and, for each remark its variants may have, `remark.<code>`, the chip that
+  follows a form with that remark in a wrong field's answer line (the compiler asks for it); its mount builds the page
+  with what it takes from the shell and the learned language (`sentencePageHost`, the preposition rule from
+  `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
+  (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
   draw (made of the steps in sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its
   own view of the round to `mountSentenceRounds`. Its dataset is a joined dataset (below) whose join is
   `joinSentenceQuiz` (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithoutVocative`

@@ -16,7 +16,7 @@ export interface SentencePageDeps extends SentencePageHost {
 /** The rules of adjectives with nouns: one of the noun's adjectives, declined by the generator, in any of the seven cases. */
 export const adjectiveRules = (generator: AdjectiveDeclensionGenerator): TwoFieldSentenceRules<PairedNounItem, 'adjective', CaseId> => ({
   ...ADJECTIVE_DRAW,
-  acceptedForms: (adjective, form) => generator.decline(adjective, form),
+  acceptedForms: (adjective, form) => generator.decline(adjective, form).map((value) => ({ value })),
 })
 
 /**

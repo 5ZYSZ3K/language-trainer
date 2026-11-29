@@ -21,7 +21,7 @@ export const demonstrativeRules = (table: DemonstrativeTable): TwoFieldSentenceR
   kind: 'pronoun',
   cases: GOVERNING_CASES,
   baseForm: () => table.baseForm,
-  acceptedForms: (_baseForm, form) => [table.form(form)],
+  acceptedForms: (_baseForm, form) => [{ value: table.form(form) }],
 })
 
 /**
