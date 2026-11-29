@@ -4,7 +4,7 @@ import type { CaseId, GrammaticalNumber } from '../noun-declension/cells'
 import { readFilter, saveFilter, type CellFilter } from '../noun-declension/filter'
 import type { QuizHost, QuizSettings } from '../quiz-type'
 import { FilterDraft, restrictedTo } from './filter'
-import { prepositionFormBefore, type PrepositionRule } from './prepositions'
+import { PREPOSITION_RULES, prepositionFormBefore, type PrepositionRule } from './prepositions'
 import { drawSentenceOf, named, splitItems, type SentenceDraw, type SentenceRules } from './sentence-draw'
 import { nounCell, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
 
@@ -41,17 +41,28 @@ export interface SentenceMeters {
   readonly sentence?: string
 }
 
-/** What the page of every sentence quiz takes from outside: the saved settings, the meters and the randomness. */
+/**
+ * What the page of every sentence quiz takes from outside: the saved settings, the meters, the randomness and the
+ * learned language's preposition rule.
+ */
 export interface SentencePageHost {
   /** The quiz's saved settings for the pool: the filter, a case and a number each (the noun quiz's). */
   readonly settings: QuizSettings
   record(meterId: string, correct: boolean): void
   /** Returns [0, 1), like Math.random. */
   readonly random: () => number
+  /** The learned language's preposition rule: the word after the verb's preposition decides its form. */
+  readonly prepositionRule: PrepositionRule
 }
 
-/** What a sentence quiz's page takes from the shell: the host's settings and recorder, and Math.random. */
-export const sentencePageHost = (host: QuizHost<unknown>): SentencePageHost => ({ settings: host.settings, record: host.record, random: Math.random })
+/**
+ * What a sentence quiz's page takes from the shell: the host's settings and recorder, Math.random and the preposition
+ * rule of the host's learned language; undefined when that language has none, so there is no sentence to write.
+ */
+export const sentencePageHost = (host: QuizHost<unknown>): SentencePageHost | undefined => {
+  const prepositionRule = PREPOSITION_RULES[host.language.id]
+  return prepositionRule && { settings: host.settings, record: host.record, random: Math.random, prepositionRule }
+}
 
 /** What the page of every sentence quiz is handed, whatever its round holds. */
 export interface SentenceRoundDeps<C extends CaseId> extends SentencePageHost {
@@ -64,8 +75,6 @@ export interface SentenceRoundDeps<C extends CaseId> extends SentencePageHost {
 export interface TwoFieldSentencePageDeps<Noun extends SentenceNounItem, Kind extends string, C extends CaseId> extends SentencePageHost {
   readonly items: readonly (Noun | GoverningVerbItem)[]
   readonly rules: TwoFieldSentenceRules<Noun, Kind, C>
-  /** The learned language's preposition rule: the first blank's word decides the form of the verb's preposition. */
-  readonly prepositionRule: PrepositionRule
   readonly meters: SentenceMeters
 }
 

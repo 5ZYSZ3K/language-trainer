@@ -16,7 +16,6 @@ export const PRONOUN_METER = 'pronouns'
 export interface PersonalPronounPageDeps extends SentencePageHost {
   readonly items: readonly PersonalPronounItem[]
   readonly table: PersonalPronounTable
-  readonly prepositionRule: PrepositionRule
 }
 
 /** One piece of the field's answer line: an accepted form, or the chip of one of its remarks. */
@@ -34,13 +33,13 @@ export class PersonalPronounPage extends SentenceRoundPage<PronounDraw, Governin
   private readonly table: PersonalPronounTable
   private readonly prepositionRule: PrepositionRule
 
-  constructor({ items, table, prepositionRule, ...deps }: PersonalPronounPageDeps) {
+  constructor({ items, table, ...deps }: PersonalPronounPageDeps) {
     super({ ...deps, cases: GOVERNING_CASES, meters: { fields: [PRONOUN_METER] } })
     const { nouns, verbs } = splitItems(items)
     this.nouns = nouns
     this.verbs = verbs
     this.table = table
-    this.prepositionRule = prepositionRule
+    this.prepositionRule = deps.prepositionRule
   }
 
   /**

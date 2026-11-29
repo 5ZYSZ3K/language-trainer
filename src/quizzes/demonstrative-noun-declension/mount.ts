@@ -1,4 +1,3 @@
-import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import { mountTwoFieldSentenceQuiz } from '../adjective-noun-declension/sentence-mount'
 import { sentencePageHost } from '../adjective-noun-declension/sentence-page'
 import type { QuizHost, QuizInstance } from '../quiz-type'
@@ -17,7 +16,7 @@ export function mountDemonstrativeNounDeclension(container: HTMLElement, host: Q
   // Without a table for the learned language there is nothing to check answers against, and without its preposition rule
   // no sentence to write: no round, only the help.
   const table = DEMONSTRATIVE_TABLES[host.language.id]
-  const prepositionRule = PREPOSITION_RULES[host.language.id]
-  const page = table && prepositionRule && new DemonstrativePage({ items: host.items, table, prepositionRule, ...sentencePageHost(host) })
+  const pageHost = sentencePageHost(host)
+  const page = table && pageHost && new DemonstrativePage({ items: host.items, table, ...pageHost })
   return mountTwoFieldSentenceQuiz(container, host, { page, t })
 }

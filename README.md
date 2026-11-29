@@ -501,8 +501,9 @@ src/
                (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over
                the noun quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of
                any sentence quiz whatever its round holds, TwoFieldSentencePage, the page of a quiz of two fields that
-               takes what fills the first blank, and SentencePageHost, what either takes from the shell), all pure and
-               tested, the texts every sentence quiz has (sentence-texts.ts), and the DOM that draws the page
+               takes what fills the first blank, and SentencePageHost, what either takes from the shell and the
+               learned language, its preposition rule), all pure and tested, the texts every sentence quiz has
+               (sentence-texts.ts), and the DOM that draws the page
                (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its round, and
                mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView; filter-dialog.ts);
                demonstrative-noun-declension is a sentence quiz made of them: its contract (items.ts), the owner's
@@ -574,8 +575,8 @@ typed lists; nothing is discovered dynamically.
   (sentence-page.ts) made of its rules (`TwoFieldSentenceRules`: what fills the first blank, with its base form for a
   noun and its accepted forms in a case and number, and the cases the quiz offers) and its meters; its texts have every
   `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`, the first field's label, and `field.noun`; its
-  mount builds the page with what it takes from the shell (`sentencePageHost`) and the learned language's preposition
-  rule (`PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
+  mount builds the page with what it takes from the shell and the learned language (`sentencePageHost`, the preposition
+  rule from `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
   (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
   draw (made of the steps in sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its
   own view of the round to `mountSentenceRounds`. Its dataset is a joined dataset (below) whose join is
