@@ -32,6 +32,17 @@ export interface SentenceVariant<Remark extends string = never> {
   readonly remarks?: readonly Remark[]
 }
 
+/**
+ * A variant as an owner's table writes it: its value alone, or its value with its remarks. An adapter that types the
+ * table's variants by `Remark`, the codes its quiz has a chip for, does not compile while the table has a remark the quiz
+ * has no chip for.
+ */
+export type TableVariant<Remark extends string> = string | { readonly value: string; readonly remarks: readonly Remark[] }
+
+/** A variant as an owner's table writes it (see TableVariant), as the quiz's variant. */
+export const variantOf = <Remark extends string>(variant: TableVariant<Remark>): SentenceVariant<Remark> =>
+  typeof variant === 'string' ? { value: variant } : { value: variant.value, remarks: [...variant.remarks] }
+
 /** One piece of a field's answer line: an accepted form, or the chip of one of its remarks. */
 export type AnswerPart<Remark extends string = never> = { readonly kind: 'form'; readonly value: string } | { readonly kind: 'remark'; readonly code: Remark }
 

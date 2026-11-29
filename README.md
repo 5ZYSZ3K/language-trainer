@@ -521,8 +521,9 @@ src/
                the noun quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of
                any sentence quiz whatever its round holds, TwoFieldSentencePage, the page of a quiz of two fields that
                takes what fills the first blank, answerLineOf, a wrong field's answer line of forms and remark chips,
-               and SentencePageHost, what either takes from the shell and the learned language, its preposition
-               rule), all pure and tested, the texts every sentence quiz has (sentence-texts.ts), and the DOM that
+               variantOf, the quiz's variant of one as an owner's table writes it (TableVariant), and
+               SentencePageHost, what either takes from the shell and the learned language, its preposition rule),
+               all pure and tested, the texts every sentence quiz has (sentence-texts.ts), and the DOM that
                draws the page (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its
                round, mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView, and
                answerLineNodes, which draws an answer line for that view and for personal pronouns'; filter-dialog.ts);
