@@ -8,7 +8,7 @@ import { czechPrepositions } from './prepositions.cs'
 export interface PrepositionRule {
   /**
    * `preposition`, as the data keeps it, in the form a sentence writes it right before `word`, the word after it in the
-   * sentence's correct version: one form, or both joined by a slash where either is right (Czech `v/ve`).
+   * sentence as it should read: one form, or both joined by a slash where either is right (Czech `v/ve`).
    */
   formBefore(preposition: string, word: string): string
 }

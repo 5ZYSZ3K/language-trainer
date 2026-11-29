@@ -717,7 +717,7 @@ still need to be reviewed.
   On a narrow screen the sentence wraps and the fields keep their order. Sentences can be absurd (`Pomáhám zajímavé
   aktivitě`): it is a grammar drill, and the data cannot tell an animate feminine noun from an inanimate one.
 - **A non-syllabic preposition** (`v`, `s`, `k`, `z`) is written in the form the word right after it needs, in the
-  sentence's correct version: here the adjective, in its first accepted form. So the preposition before the fields
+  sentence as it should read: here the adjective, in its first accepted form. So the preposition before the fields
   takes the form the round's adjective form needs: `Mluvím se ___ ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`,
   `Bydlím v/ve ___ ___.` for `starý`. The adjective's base form is already shown above the sentence, so this gives
   nothing away. The word's first two letters decide, whatever their case; `ch` and `dž` each count as one consonant,
