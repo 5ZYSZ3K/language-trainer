@@ -1,0 +1,196 @@
+{
+  "language": "cs",
+  "source": "handouts",
+  "quizType": "translation-from-polish",
+  "items": [
+    {
+      "prompt": "mianownik",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "nominativ" }, { "value": "první pád" }] }]
+    },
+    {
+      "prompt": "dopełniacz",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "genitiv" }, { "value": "druhý pád" }] }]
+    },
+    {
+      "prompt": "celownik",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "dativ" }, { "value": "třetí pád" }] }]
+    },
+    {
+      "prompt": "biernik",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "akuzativ" }, { "value": "čtvrtý pád" }] }]
+    },
+    {
+      "prompt": "wołacz",
+      "cells": [
+        {
+          "id": "translation",
+          "acceptedForms": [{ "value": "vokativ" }, { "value": "vokál" }, { "value": "pátý pád" }]
+        }
+      ]
+    },
+    {
+      "prompt": "miejscownik",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "lokál" }, { "value": "šestý pád" }] }]
+    },
+    {
+      "prompt": "narzędnik",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "instrumentál" }, { "value": "sedmý pád" }] }]
+    },
+    { "prompt": "części mowy", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "slovní druhy" }] }] },
+    {
+      "prompt": "rzeczownik",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "podstatné jméno" }, { "value": "substantivum" }] }]
+    },
+    {
+      "prompt": "przymiotnik",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "přídavné jméno" }, { "value": "adjektivum" }] }]
+    },
+    { "prompt": "zaimek", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "zájmeno" }] }] },
+    { "prompt": "liczebnik", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "číslovka" }] }] },
+    { "prompt": "czasownik", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "sloveso" }] }] },
+    { "prompt": "przysłówek", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "příslovce" }] }] },
+    { "prompt": "przyimek", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "předložka" }] }] },
+    { "prompt": "spójnik", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "spojka" }] }] },
+    { "prompt": "wykrzyknik", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "citoslovce" }] }] },
+    { "prompt": "partykuła", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "částice" }] }] },
+    { "prompt": "głoska", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "hláska" }] }] },
+    {
+      "prompt": "asymilacja dźwięczności",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "asimilace znělosti" }] }]
+    },
+    {
+      "prompt": "samogłoska",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "samohláska" }, { "value": "vokál" }] }]
+    },
+    { "prompt": "dźwięczny", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "znělý" }] }] },
+    {
+      "prompt": "spółgłoska",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "souhláska" }, { "value": "konsonant" }] }]
+    },
+    { "prompt": "bezdźwięczny", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "neznělý" }] }] },
+    { "prompt": "słowo", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "slovo" }] }] },
+    { "prompt": "wymówić", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "vyslovit" }] }] },
+    { "prompt": "wymawiać", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "vyslovovat" }] }] },
+    { "prompt": "wymowa", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "výslovnost" }] }] },
+    { "prompt": "zdanie", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "věta" }] }] },
+    { "prompt": "zdanie złożone", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "souvětí" }] }] },
+    { "prompt": "akcent", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "přízvuk" }] }] },
+    { "prompt": "liczba", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "číslo" }] }] },
+    {
+      "prompt": "liczba pojedyncza",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "číslo jednotné" }, { "value": "singulár" }] }]
+    },
+    {
+      "prompt": "liczba mnoga",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "číslo množné" }, { "value": "plurál" }] }]
+    },
+    {
+      "prompt": "czas teraźniejszy",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "čas přítomný" }] }]
+    },
+    { "prompt": "czas przyszły", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "čas budoucí" }] }] },
+    { "prompt": "czas przeszły", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "čas minulý" }] }] },
+    { "prompt": "bezokolicznik", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "infinitiv" }] }] },
+    { "prompt": "odmieniać", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "skloňovat" }] }] },
+    { "prompt": "odmieniać czasowniki", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "časovat" }] }] },
+    { "prompt": "forma", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "tvar" }] }] },
+    { "prompt": "końcówka", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "koncovka" }] }] },
+    { "prompt": "przeczenie", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "zápor" }] }] },
+    { "prompt": "prefiks", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "předpona" }] }] },
+    { "prompt": "sufiks", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "přípona" }] }] },
+    { "prompt": "wyjątek", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "výjimka" }] }] },
+    { "prompt": "błąd", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "chyba" }] }] },
+    { "prompt": "różnica", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "rozdíl" }] }] },
+    { "prompt": "reguła", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "pravidlo" }] }] },
+    { "prompt": "powtarzać", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "opakovat" }] }] },
+    { "prompt": "aspekt", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "vid" }] }] },
+    { "prompt": "dokonany", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "dokonavý" }] }] },
+    { "prompt": "niedokonany", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "nedokonavý" }] }] },
+    { "prompt": "tryb", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "způsob" }] }] },
+    { "prompt": "oznajmujący", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "oznamovací" }] }] },
+    { "prompt": "rozkazujący", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "rozkazovací" }] }] },
+    { "prompt": "przypuszczający", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "podmiňovací" }] }] },
+    { "prompt": "rodzaj", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "rod" }] }] },
+    { "prompt": "męski", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "mužský" }] }] },
+    { "prompt": "żeński", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "ženský" }] }] },
+    { "prompt": "nijaki", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "střední" }] }] },
+    { "prompt": "zajęcia", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "vyučování" }] }] },
+    { "prompt": "godzina, lekcja", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "hodina" }] }] },
+    { "prompt": "przerwa", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "přestávka" }] }] },
+    {
+      "prompt": "ćwiczenia",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "seminář" }, { "value": "cvičení" }] }]
+    },
+    { "prompt": "wykład", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "přednáška" }] }] },
+    { "prompt": "sala wykładowa", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "posluchárna" }] }] },
+    { "prompt": "wykładowca", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "přednášející" }] }] },
+    {
+      "prompt": "harmonogram zajęć",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "rozvrh hodin" }] }]
+    },
+    { "prompt": "prowadzić wykłady", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "přednášet" }] }] },
+    { "prompt": "notatki", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "poznámky" }] }] },
+    { "prompt": "podręcznik", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "učebnice" }] }] },
+    { "prompt": "skrypt", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "skripta" }] }] },
+    { "prompt": "wydział", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "fakulta" }] }] },
+    { "prompt": "uniwersytet", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "univerzita" }] }] },
+    { "prompt": "instytut", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "ústav" }] }] },
+    {
+      "prompt": "student",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "student" }, { "value": "posluchač" }] }]
+    },
+    { "prompt": "egzamin", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "zkouška" }] }] },
+    { "prompt": "zaliczenie", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "zápočet" }] }] },
+    { "prompt": "ocena", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "známka" }] }] },
+    { "prompt": "sesja", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "zkouškové období" }] }] },
+    { "prompt": "egzaminować", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "zkoušet" }] }] },
+    { "prompt": "odrabianie", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "nahrazování" }] }] },
+    {
+      "prompt": "zdawać egzamin",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "skládat zkoušku" }] }]
+    },
+    { "prompt": "odrabiać", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "nahrazovat" }] }] },
+    { "prompt": "uczelnia", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "vysoká škola" }] }] },
+    {
+      "prompt": "uczelniany, akademicki",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "vysokoškolský" }] }]
+    },
+    {
+      "prompt": "praca magisterska",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "diplomová práce" }] }]
+    },
+    { "prompt": "dysertacja", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "disertační práce" }] }] },
+    {
+      "prompt": "promotor",
+      "cells": [
+        { "id": "translation", "acceptedForms": [{ "value": "vedoucí diplomové práce" }, { "value": "školitel" }] }
+      ]
+    },
+    { "prompt": "docent", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "docent" }] }] },
+    { "prompt": "profesor", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "profesor" }] }] },
+    { "prompt": "asystent", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "asistent" }] }] },
+    { "prompt": "adiunkt", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "odborný asistent" }] }] },
+    { "prompt": "licencjat", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "bakalář" }] }] },
+    { "prompt": "studia", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "studium" }] }] },
+    { "prompt": "magister", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "magistr" }] }] },
+    { "prompt": "kierunek", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "obor" }] }] },
+    { "prompt": "doktor", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "doktor" }] }] },
+    { "prompt": "specjalizacja", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "specializace" }] }] },
+    {
+      "prompt": "student/absolwent uczelni",
+      "cells": [{ "id": "translation", "acceptedForms": [{ "value": "vysokoškolák" }, { "value": "vysokoškolačka" }] }]
+    },
+    { "prompt": "studiować", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "studovat" }] }] },
+    { "prompt": "praktyki", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "praxe" }] }] },
+    { "prompt": "obrona", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "obhajoba" }] }] },
+    { "prompt": "wykształcenie", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "vzdělání" }] }] },
+    { "prompt": "dziekan", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "děkan" }] }] },
+    { "prompt": "rektor", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "rektor" }] }] },
+    { "prompt": "wakacje", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "prázdniny" }] }] },
+    { "prompt": "ferie zimowe", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "zimní prázdniny" }] }] },
+    { "prompt": "uczyć się", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "učit se" }] }] },
+    { "prompt": "przerabiać", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "probírat" }] }] },
+    { "prompt": "prezentacja", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "prezentace" }] }] },
+    { "prompt": "referat", "cells": [{ "id": "translation", "acceptedForms": [{ "value": "referát" }] }] }
+  ]
+}
