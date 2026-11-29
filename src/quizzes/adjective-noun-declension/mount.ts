@@ -17,7 +17,7 @@ export function mountAdjectiveNounDeclension(container: HTMLElement, host: QuizH
   // Without a generator for the learned language there is nothing to check answers against, and without its preposition
   // rule no sentence to write: no round, only the help.
   const generator = ADJECTIVE_DECLENSION_GENERATORS[host.language.id]
-  const prepositions = PREPOSITION_RULES[host.language.id]
-  const page = generator && prepositions && new SentencePage({ items: host.items, generator, prepositions, ...sentencePageHost(host) })
+  const prepositionRule = PREPOSITION_RULES[host.language.id]
+  const page = generator && prepositionRule && new SentencePage({ items: host.items, generator, prepositionRule, ...sentencePageHost(host) })
   return mountTwoFieldSentenceQuiz(container, host, { page, t })
 }

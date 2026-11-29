@@ -16,7 +16,7 @@ export const PRONOUN_METER = 'pronouns'
 export interface PersonalPronounPageDeps extends SentencePageHost {
   readonly items: readonly PersonalPronounItem[]
   readonly table: PersonalPronounTable
-  readonly prepositions: PrepositionRule
+  readonly prepositionRule: PrepositionRule
 }
 
 /** One piece of the field's answer line: an accepted form, or the chip of one of its remarks. */
@@ -32,15 +32,15 @@ export class PersonalPronounPage extends SentenceRoundPage<PronounDraw, Governin
   private readonly nouns: SentenceNounItem[]
   private readonly verbs: PronounVerbItem[]
   private readonly table: PersonalPronounTable
-  private readonly prepositions: PrepositionRule
+  private readonly prepositionRule: PrepositionRule
 
-  constructor({ items, table, prepositions, ...deps }: PersonalPronounPageDeps) {
+  constructor({ items, table, prepositionRule, ...deps }: PersonalPronounPageDeps) {
     super({ ...deps, cases: GOVERNING_CASES, meters: { fields: [PRONOUN_METER] } })
     const { nouns, verbs } = splitItems(items)
     this.nouns = nouns
     this.verbs = verbs
     this.table = table
-    this.prepositions = prepositions
+    this.prepositionRule = prepositionRule
   }
 
   /**
@@ -48,7 +48,7 @@ export class PersonalPronounPage extends SentenceRoundPage<PronounDraw, Governin
    * non-syllabic preposition takes the form the pronoun's first accepted form needs.
    */
   get sentence(): PronounSentence | undefined {
-    return this.draw && sentenceOf(this.draw, this.fields[0]!.acceptedForms[0]!, this.prepositions)
+    return this.draw && sentenceOf(this.draw, this.fields[0]!.acceptedForms[0]!, this.prepositionRule)
   }
 
   /**

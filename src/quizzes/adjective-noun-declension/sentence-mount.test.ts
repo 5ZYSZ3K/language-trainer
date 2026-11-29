@@ -14,7 +14,7 @@ describe('the round of a sentence quiz of two fields', () => {
     const page = new SentencePage({
       items: [],
       generator: ADJECTIVE_DECLENSION_GENERATORS.cs!,
-      prepositions: PREPOSITION_RULES.cs!,
+      prepositionRule: PREPOSITION_RULES.cs!,
       settings: { get: () => undefined, set: () => {} },
       record: () => {},
       random: () => 0,

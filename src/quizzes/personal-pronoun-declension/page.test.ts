@@ -24,7 +24,7 @@ function pageOf(items: readonly PersonalPronounItem[], saved?: unknown, random =
   const page = new PersonalPronounPage({
     items,
     table: PERSONAL_PRONOUN_TABLES.cs!,
-    prepositions: PREPOSITION_RULES.cs!,
+    prepositionRule: PREPOSITION_RULES.cs!,
     settings: { get: () => settings, set: (value) => (settings = value) },
     record: (meterId, correct) => void records.push([meterId, correct]),
     random,

@@ -82,7 +82,7 @@ export function mountPersonalPronounDeclension(container: HTMLElement, host: Qui
   // Without a table for the learned language there is nothing to check answers against, and without its preposition rule
   // no sentence to write: no round, only the help.
   const table = PERSONAL_PRONOUN_TABLES[host.language.id]
-  const prepositions = PREPOSITION_RULES[host.language.id]
-  const page = table && prepositions && new PersonalPronounPage({ items: host.items, table, prepositions, ...sentencePageHost(host) })
+  const prepositionRule = PREPOSITION_RULES[host.language.id]
+  const page = table && prepositionRule && new PersonalPronounPage({ items: host.items, table, prepositionRule, ...sentencePageHost(host) })
   return mountSentenceRounds(container, host, { page, t, view: pronounView(page) })
 }

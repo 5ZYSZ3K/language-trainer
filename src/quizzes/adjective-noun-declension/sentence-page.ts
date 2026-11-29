@@ -64,8 +64,8 @@ export interface SentenceRoundDeps<C extends CaseId> extends SentencePageHost {
 export interface TwoFieldSentencePageDeps<Noun extends SentenceNounItem, Kind extends string, C extends CaseId> extends SentencePageHost {
   readonly items: readonly (Noun | GoverningVerbItem)[]
   readonly rules: TwoFieldSentenceRules<Noun, Kind, C>
-  /** The learned language's rule for the form of the verb's preposition, which the first blank's word decides. */
-  readonly prepositions: PrepositionRule
+  /** The learned language's preposition rule: the first blank's word decides the form of the verb's preposition. */
+  readonly prepositionRule: PrepositionRule
   readonly meters: SentenceMeters
 }
 
@@ -96,10 +96,10 @@ const NO_EVENTS = { cellChecked: () => {}, itemCompleted: () => {} }
 export const capitalised = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1)
 
 /** The words before the fields (see Sentence.lead), with the preposition in the form `word`, the word after it, needs. */
-function leadOf(verb: SentenceDraw<SentenceNounItem, string, CaseId>['verb'], word: string, prepositions: PrepositionRule): string {
+function leadOf(verb: SentenceDraw<SentenceNounItem, string, CaseId>['verb'], word: string, prepositionRule: PrepositionRule): string {
   if (!verb) return ''
   const { subject, preposition, forms } = verb.item
-  const prepositionForm = preposition === undefined ? undefined : prepositions.formBefore(preposition, word)
+  const prepositionForm = preposition === undefined ? undefined : prepositionRule.formBefore(preposition, word)
   return capitalised([subject, forms[verb.person], prepositionForm].filter((part) => part !== undefined).join(' '))
 }
 
@@ -243,7 +243,7 @@ export class TwoFieldSentencePage<Noun extends SentenceNounItem, Kind extends st
   get sentence(): Sentence<Kind, C> | undefined {
     if (!this.draw) return undefined
     const { noun, caseId, number, verb } = this.draw
-    const lead = leadOf(verb, this.fields[0]!.acceptedForms[0]!, this.deps.prepositions)
+    const lead = leadOf(verb, this.fields[0]!.acceptedForms[0]!, this.deps.prepositionRule)
     return { ...named(this.kind, this.draw[this.kind]), noun: noun.prompt, caseId, number, lead, end: verb ? '.' : '!' }
   }
 

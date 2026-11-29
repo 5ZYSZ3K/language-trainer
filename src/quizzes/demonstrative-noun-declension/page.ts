@@ -11,7 +11,7 @@ export const SENTENCE_METER = 'sentences'
 export interface DemonstrativePageDeps extends SentencePageHost {
   readonly items: readonly DemonstrativeNounItem[]
   readonly table: DemonstrativeTable
-  readonly prepositions: PrepositionRule
+  readonly prepositionRule: PrepositionRule
 }
 
 /**

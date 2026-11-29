@@ -31,7 +31,7 @@ function pageOf(items: readonly AdjectiveNounItem[], saved?: unknown, random = (
   const page = new SentencePage({
     items,
     generator: czech,
-    prepositions: PREPOSITION_RULES.cs!,
+    prepositionRule: PREPOSITION_RULES.cs!,
     settings: { get: () => settings, set: (value) => (settings = value) },
     record: (meterId, correct) => void records.push([meterId, correct]),
     random,

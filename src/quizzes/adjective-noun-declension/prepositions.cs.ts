@@ -7,7 +7,7 @@ import type { PrepositionRule } from './prepositions'
 // (`ve hře`, `ve mlýně`) are knowingly not covered.
 
 /** The consonants before which each non-syllabic preposition takes its syllabic form: the same one, or a similar one. */
-const SIMILAR: Readonly<Partial<Record<string, readonly string[]>>> = {
+const SYLLABIC_BEFORE: Readonly<Partial<Record<string, readonly string[]>>> = {
   v: ['v', 'f'],
   s: ['s', 'z', 'š', 'ž'],
   z: ['s', 'z', 'š', 'ž'],
@@ -53,10 +53,10 @@ function firstTwoLetters(word: string): string[] {
  */
 export const czechPrepositions: PrepositionRule = {
   formBefore(preposition, word) {
-    const similar = SIMILAR[preposition]
-    if (!similar) return preposition
+    const syllabicBefore = SYLLABIC_BEFORE[preposition]
+    if (!syllabicBefore) return preposition
     const [first = '', second = ''] = firstTwoLetters(word.toLowerCase())
-    if (similar.includes(first)) return `${preposition}e`
+    if (syllabicBefore.includes(first)) return `${preposition}e`
     if (isVowel(first) || isVowel(second)) return preposition
     if (LIQUIDS.includes(second) && !BOTH_FORMS_BEFORE.includes(first + second)) return preposition
     return `${preposition}/${preposition}e`

@@ -12,7 +12,7 @@ export const SENTENCE_METER = 'sentences'
 export interface SentencePageDeps extends SentencePageHost {
   readonly items: readonly AdjectiveNounItem[]
   readonly generator: AdjectiveDeclensionGenerator
-  readonly prepositions: PrepositionRule
+  readonly prepositionRule: PrepositionRule
 }
 
 /** The rules of adjectives with nouns: one of the noun's adjectives, declined by the generator, in any of the seven cases. */

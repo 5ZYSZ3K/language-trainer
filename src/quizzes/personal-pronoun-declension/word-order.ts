@@ -33,21 +33,21 @@ const joined = (words: readonly (string | undefined)[]): string => words.filter(
  * form (`Advokáta se bojím.`, `Na advokáta se dívám.`, `O advokátovi mluvím.`). The noun is in the first variant of its
  * cell (`pánovi`, not `pánu`); the first word is capitalised and a full stop ends the sentence.
  *
- * Each of the two sentences has the preposition in the form the word after it needs (see `prepositions`): the sentence
- * with the noun, the noun's form (`Jdu ke klíči.`); the one with the field, `pronoun`, the pronoun's first accepted form
- * (`Jdu k ___.`, for `němu`).
+ * Each of the two sentences has the preposition in the form the word after it needs (see `prepositionRule`): the
+ * sentence with the noun, the noun's form (`Jdu ke klíči.`); the one with the field, `pronoun`, the pronoun's first
+ * accepted form (`Jdu k ___.`, for `němu`).
  */
 export function sentenceOf(
   { noun, caseId, number, position, prepositionFirst, verb }: PronounDraw,
   pronoun: string,
-  prepositions: PrepositionRule,
+  prepositionRule: PrepositionRule,
 ): PronounSentence {
   const { subject, preposition, reflexive, forms } = verb.item
   const form = forms[verb.person]
   const nounFirst = position === 'start' || prepositionFirst
   /** The words before `word`, the noun's form or the pronoun, with the preposition in the form `word` needs. */
   const before = (word: string) => {
-    const prepositionForm = preposition === undefined ? undefined : prepositions.formBefore(preposition, word)
+    const prepositionForm = preposition === undefined ? undefined : prepositionRule.formBefore(preposition, word)
     return nounFirst ? [prepositionForm] : [subject, form, reflexive, prepositionForm]
   }
   const after = nounFirst ? [reflexive, form] : []

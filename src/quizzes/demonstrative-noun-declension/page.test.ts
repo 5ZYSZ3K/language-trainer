@@ -24,7 +24,7 @@ function pageOf(items: readonly DemonstrativeNounItem[], saved?: unknown) {
   const page = new DemonstrativePage({
     items,
     table: DEMONSTRATIVE_TABLES.cs!,
-    prepositions: PREPOSITION_RULES.cs!,
+    prepositionRule: PREPOSITION_RULES.cs!,
     settings: { get: () => settings, set: (value) => (settings = value) },
     record: (meterId, correct) => void records.push([meterId, correct]),
     random: () => 0,

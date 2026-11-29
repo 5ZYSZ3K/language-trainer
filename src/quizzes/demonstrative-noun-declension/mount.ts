@@ -17,7 +17,7 @@ export function mountDemonstrativeNounDeclension(container: HTMLElement, host: Q
   // Without a table for the learned language there is nothing to check answers against, and without its preposition rule
   // no sentence to write: no round, only the help.
   const table = DEMONSTRATIVE_TABLES[host.language.id]
-  const prepositions = PREPOSITION_RULES[host.language.id]
-  const page = table && prepositions && new DemonstrativePage({ items: host.items, table, prepositions, ...sentencePageHost(host) })
+  const prepositionRule = PREPOSITION_RULES[host.language.id]
+  const page = table && prepositionRule && new DemonstrativePage({ items: host.items, table, prepositionRule, ...sentencePageHost(host) })
   return mountTwoFieldSentenceQuiz(container, host, { page, t })
 }
