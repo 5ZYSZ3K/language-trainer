@@ -95,9 +95,9 @@ const grammarCaseGenderEndings = {
   },
 } as const;
 
-type GrammarCase = keyof typeof grammarCaseGenderEndings;
-type GrammarNumber = keyof (typeof grammarCaseGenderEndings)[GrammarCase];
-type GrammarGender =
+export type GrammarCase = keyof typeof grammarCaseGenderEndings;
+export type GrammarNumber = keyof (typeof grammarCaseGenderEndings)[GrammarCase];
+export type GrammarGender =
   keyof (typeof grammarCaseGenderEndings)[GrammarCase][GrammarNumber];
 export type PossessivePronoun = keyof typeof stems;
 
