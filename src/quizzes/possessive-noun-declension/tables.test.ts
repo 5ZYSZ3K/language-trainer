@@ -10,7 +10,7 @@ describe('the Czech possessive pronoun table, as the quiz looks it up', () => {
 
   it('has můj, tvůj and svůj, in that order, and svůj is the one whose possessor is the sentence’s subject', () => {
     expect(czech.pronouns).toEqual(['můj', 'tvůj', 'svůj'])
-    expect(czech.possessorIsSubject).toEqual(['svůj'])
+    expect(czech.pronounsWithSubjectAsPossessor).toEqual(['svůj'])
   })
 
   it('gives each pronoun’s variants by the neutral case and number ids, agreeing with the gender, in the table’s order', () => {

@@ -538,8 +538,9 @@ src/
                its mount with its view of the round (mount.ts); possessive-noun-declension is a sentence quiz of two
                fields made of them, like demonstrative-noun-declension: its contract (items.ts), the owner's Czech
                possessive pronoun table (possessive-pronouns.ts, used as it is), its adapter to the quiz's ids (cs.ts)
-               and the tables by language (tables.ts, with the remarks a form may have), what fills its first blank,
-               the pronoun drawn for the round's case (page.ts), all pure and tested, and its mount (mount.ts)
+               and the tables by language (tables.ts, with the remarks a form may have and the pronouns a sentence in
+               each case may ask), what fills its first blank, the pronoun drawn among those for the round's case
+               (page.ts), all pure and tested, and its mount (mount.ts)
   datasets/    the pool (language, source, quiz type), the dataset file's envelope and the loader of the bundled
                datasets
   registry.ts  findById(): how anything looks up an entry of a registry by its id

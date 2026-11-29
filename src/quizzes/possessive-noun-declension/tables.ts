@@ -23,7 +23,7 @@ export interface PossessiveTable {
    * Those of `pronouns` whose possessor is the sentence's subject (`svůj`): a sentence in the nominative never asks them,
    * since its subject is `to` (`To je můj advokát`, never `svůj`).
    */
-  readonly possessorIsSubject: readonly string[]
+  readonly pronounsWithSubjectAsPossessor: readonly string[]
   /** The genders they decline by, worded as the noun dataset words them. */
   readonly genders: readonly string[]
   /**
@@ -32,6 +32,13 @@ export interface PossessiveTable {
    */
   forms(pronoun: string, form: AgreementForm<GoverningCase>): readonly PossessiveVariant[]
 }
+
+/**
+ * The pronouns of `table` a sentence in `caseId` may ask, in the table's order: all of them, but in the nominative none
+ * whose possessor is the sentence's subject, since its subject is `to` (`To je můj advokát`, never `svůj`).
+ */
+export const pronounsIn = (table: PossessiveTable, caseId: GoverningCase): readonly string[] =>
+  caseId === 'nom' ? table.pronouns.filter((pronoun) => !table.pronounsWithSubjectAsPossessor.includes(pronoun)) : table.pronouns
 
 /**
  * The possessive pronoun table of each learned language, by language id. A pool of the quiz needs one for its language

@@ -10,7 +10,11 @@ import type { PossessiveRemark, PossessiveTable } from './tables'
 /** The pronouns of the owner's table, in the handout's order. */
 const PRONOUNS: readonly PossessivePronoun[] = ['můj', 'tvůj', 'svůj']
 
-/** `pronoun` as a pronoun of the owner's table; throws for one it does not have. */
+/**
+ * `pronoun` as a pronoun of the owner's table; throws for one it does not have. The quiz hands the table a pronoun by its
+ * base form, a string, as a round keeps it: the table is one type for every learned language (POSSESSIVE_TABLES), so it
+ * cannot name Czech's pronouns, and the sentence code shared by every quiz carries the first blank's word as a string.
+ */
 function pronounOf(pronoun: string): PossessivePronoun {
   if (!(PRONOUNS as readonly string[]).includes(pronoun)) throw new Error(`unknown possessive pronoun ${JSON.stringify(pronoun)}`)
   return pronoun as PossessivePronoun
@@ -22,7 +26,7 @@ function pronounOf(pronoun: string): PossessivePronoun {
  */
 export const czechPossessives: PossessiveTable = {
   pronouns: PRONOUNS,
-  possessorIsSubject: ['svůj'],
+  pronounsWithSubjectAsPossessor: ['svůj'],
   genders: CZECH_GENDERS,
   forms(pronoun, form) {
     const { grammarCase, grammarNumber, grammarGender } = czechKeysOf(form)
