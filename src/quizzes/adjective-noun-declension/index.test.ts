@@ -5,6 +5,7 @@ import { uiTexts } from '../../ui'
 import { nounCaseIds, nounCaseLabelKey, nounNumbers } from '../noun-declension/cells'
 import { nounDeclension } from '../noun-declension/index'
 import { ADJECTIVE_DECLENSION_GENERATORS, adjectiveNounContract, adjectiveNounDeclension, caseLabelKey, formText, numberLabelKey } from './index'
+import { PREPOSITION_RULES } from './prepositions'
 
 describe('adjectiveNounDeclension', () => {
   it('has the permanent id adjective-noun-declension, which names its data file and its scores', () => {
@@ -27,6 +28,12 @@ describe('adjectiveNounDeclension', () => {
     const provided = SOURCES.flatMap((source) => source.provides.filter(({ quizType }) => quizType === adjectiveNounDeclension.id))
     expect(provided.length).toBeGreaterThan(0)
     for (const { language } of provided) expect(ADJECTIVE_DECLENSION_GENERATORS[language], language).toBeDefined()
+  })
+
+  it('has a preposition rule for the language of every pool a source provides', () => {
+    const provided = SOURCES.flatMap((source) => source.provides.filter(({ quizType }) => quizType === adjectiveNounDeclension.id))
+    expect(provided.length).toBeGreaterThan(0)
+    for (const { language } of provided) expect(PREPOSITION_RULES[language], language).toBeDefined()
   })
 
   it('is provided for Czech by the site’s own rules, which are unverified, by hand: no adapter makes it', () => {

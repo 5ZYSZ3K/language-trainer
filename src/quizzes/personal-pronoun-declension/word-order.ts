@@ -1,3 +1,4 @@
+import { prepositionFormBefore, type PrepositionRule } from '../adjective-noun-declension/prepositions'
 import { nounCell, type GoverningCase } from '../adjective-noun-declension/sentence-items'
 import { capitalised } from '../adjective-noun-declension/sentence-page'
 import type { GrammaticalNumber } from '../noun-declension/cells'
@@ -9,9 +10,15 @@ export interface PronounSentence {
   readonly noun: string
   readonly caseId: GoverningCase
   readonly number: GrammaticalNumber
-  /** The sentence with the noun in its form, capitalised, with a full stop: `Pomáhám advokátovi.`, `Advokáta se bojím.` */
+  /**
+   * The sentence with the noun in its form, capitalised, with a full stop: `Pomáhám advokátovi.`, `Advokáta se bojím.`; a
+   * non-syllabic preposition is in the form the noun needs (`Jdu ke klíči.`, `V/ve dveřích bydlím.`).
+   */
   readonly withNoun: string
-  /** The same sentence's words before the field in the noun's place, capitalised (`Pomáhám`, `Na`); empty at the start. */
+  /**
+   * The same sentence's words before the field in the noun's place, capitalised (`Pomáhám`, `Na`), with a non-syllabic
+   * preposition in the form the pronoun needs (`K`, for `němu`, after `Ke klíči jdu.`); empty at the start.
+   */
   readonly lead: string
   /** Its words after the field, before the full stop (`se bojím`, `mluvím`); empty when the noun ends the sentence. */
   readonly tail: string
@@ -25,20 +32,32 @@ const joined = (words: readonly (string | undefined)[]): string => words.filter(
  * preposition, starts the sentence: the preposition, the noun, the reflexive particle, which is always second, the verb
  * form (`Advokáta se bojím.`, `Na advokáta se dívám.`, `O advokátovi mluvím.`). The noun is in the first variant of its
  * cell (`pánovi`, not `pánu`); the first word is capitalised and a full stop ends the sentence.
+ *
+ * Each of the two sentences has the preposition in the form the word after it needs (see `prepositionRule`): the
+ * sentence with the noun, the noun's form (`Jdu ke klíči.`); the one with the field, `pronoun`, the pronoun's first
+ * accepted form (`Jdu k ___.`, for `němu`).
  */
-export function sentenceOf({ noun, caseId, number, position, prepositionFirst, verb }: PronounDraw): PronounSentence {
+export function sentenceOf(
+  { noun, caseId, number, position, prepositionFirst, verb }: PronounDraw,
+  pronoun: string,
+  prepositionRule: PrepositionRule,
+): PronounSentence {
   const { subject, preposition, reflexive, forms } = verb.item
   const form = forms[verb.person]
   const nounFirst = position === 'start' || prepositionFirst
-  const before = nounFirst ? [preposition] : [subject, form, reflexive, preposition]
+  /** The words before `word`, the noun's form or the pronoun, with the preposition in the form `word` needs. */
+  const before = (word: string) => {
+    const prepositionForm = prepositionFormBefore(prepositionRule, preposition, word)
+    return nounFirst ? [prepositionForm] : [subject, form, reflexive, prepositionForm]
+  }
   const after = nounFirst ? [reflexive, form] : []
   const nounForm = nounCell(noun, caseId, number).acceptedForms[0]!.value
   return {
     noun: noun.prompt,
     caseId,
     number,
-    withNoun: `${capitalised(joined([...before, nounForm, ...after]))}.`,
-    lead: capitalised(joined(before)),
+    withNoun: `${capitalised(joined([...before(nounForm), nounForm, ...after]))}.`,
+    lead: capitalised(joined(before(pronoun))),
     tail: joined(after),
   }
 }

@@ -1,4 +1,4 @@
-import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
+import type { GoverningCase, SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import type { PronounVerbItem } from './items'
 
 // Small items of personal pronouns, as the join makes them, for the tests of the draw and the page: the nouns of
@@ -27,8 +27,19 @@ export const vidět = verb('vidět', 'acc', ['vidím', 'vidíš', 'vidí', 'vid�
 export const dívatSeNa = verb('dívat se', 'acc', ['dívám', 'díváš', 'dívá', 'díváme', 'díváte', 'dívají'], { preposition: 'na', reflexive: 'se' })
 /** The locative's only verbs have a preposition. */
 export const mluvitO = verb('mluvit', 'loc', ['mluvím', 'mluvíš', 'mluví', 'mluvíme', 'mluvíte', 'mluví'], { preposition: 'o' })
-/** The instrumental's verbs have neither a preposition nor a subject. */
+/** Here, the instrumental's only verb has neither a preposition nor a subject. */
 export const hýbat = verb('hýbat', 'ins', ['hýbu', 'hýbeš', 'hýbe', 'hýbeme', 'hýbete', 'hýbou'])
+
+/**
+ * Verbs with a non-syllabic preposition, whose form each sentence picks for itself: `Jdu ke klíči.`, then `Jdu k ___.`
+ * (`němu`). They are not among `verbs`.
+ */
+export const jítK = verb('jít', 'dat', ['jdu', 'jdeš', 'jde', 'jdeme', 'jdete', 'jdou'], { preposition: 'k' })
+export const bydletV = verb('bydlet', 'loc', ['bydlím', 'bydlíš', 'bydlí', 'bydlíme', 'bydlíte', 'bydlí'], { preposition: 'v' })
+export const mluvitS = verb('mluvit', 'ins', ['mluvím', 'mluvíš', 'mluví', 'mluvíme', 'mluvíte', 'mluví'], { preposition: 's' })
+
+/** Inanimate masculine, with its dative singular only: `ke klíči`. */
+export const klíč: SentenceNounItem = { kind: 'noun', prompt: 'klíč', gender: 'm. neživ.', cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'klíči' }] }] }
 
 /** A governing verb of every case, as the Czech module has them. */
 export const verbs: PronounVerbItem[] = [být, bátSe, bydletU, pomáhat, věřit, děkovat, bojovatProti, vidět, dívatSeNa, mluvitO, hýbat]

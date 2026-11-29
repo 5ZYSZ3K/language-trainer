@@ -1,9 +1,13 @@
 import type { GoverningVerb } from './governing-verbs'
 
 /**
- * The Czech governing verbs, settled with the owner (#11), in the order of the cases. Each verb is a prompt of
+ * The Czech governing verbs, settled with the owner (#11, #16), in the order of the cases. Each verb is a prompt of
  * `cs/prirucka/verb-present-tense`. Every sentence quiz has them: run `npm run join:cs:adjectives`,
  * `npm run join:cs:demonstratives` and `npm run join:cs:personal-pronouns` after changing them.
+ *
+ * A preposition is either a non-syllabic preposition, kept in its non-syllabic form (`v`, `s`, `k`, `z`), whose form the
+ * page picks for each sentence (`se strašným`, `s dobrým`), or one that never changes its form. So not `před`, `nad`,
+ * `pod`, `bez`, `od` or `přes`, which take a vowel before some words too (`přede všemi`, `ode dveří`): #19.
  *
  * A verb is here only if, with its preposition, it takes one case and no other: the sentence alone must say which
  * case to use. So not `mávat` (`mávat někomu`, dative), `chlubit se` (`chlubit se někomu`), `stát se`
@@ -22,6 +26,8 @@ export const czechGoverningVerbs: readonly GoverningVerb[] = [
   { verb: 'účastnit se', case: 'gen' },
   { verb: 'jít', preposition: 'do', case: 'gen' },
   { verb: 'bydlet', preposition: 'u', case: 'gen' },
+  { verb: 'jít', preposition: 'z', case: 'gen' },
+  { verb: 'vrátit se', preposition: 'z', case: 'gen' },
 
   { verb: 'pomáhat', case: 'dat' },
   { verb: 'věřit', case: 'dat' },
@@ -31,6 +37,8 @@ export const czechGoverningVerbs: readonly GoverningVerb[] = [
   { verb: 'smát se', case: 'dat' },
   { verb: 'bojovat', preposition: 'proti', case: 'dat' },
   { verb: 'plakat', preposition: 'kvůli', case: 'dat' },
+  { verb: 'jít', preposition: 'k', case: 'dat' },
+  { verb: 'přijít', preposition: 'k', case: 'dat' },
 
   { verb: 'vidět', case: 'acc' },
   { verb: 'mít', case: 'acc' },
@@ -49,7 +57,11 @@ export const czechGoverningVerbs: readonly GoverningVerb[] = [
   { verb: 'číst', preposition: 'o', case: 'loc' },
   { verb: 'pracovat', preposition: 'na', case: 'loc' },
   { verb: 'trvat', preposition: 'na', case: 'loc' },
+  { verb: 'bydlet', preposition: 'v', case: 'loc' },
+  { verb: 'pracovat', preposition: 'v', case: 'loc' },
 
   { verb: 'hýbat', case: 'ins' },
   { verb: 'pohybovat', case: 'ins' },
+  { verb: 'mluvit', preposition: 's', case: 'ins' },
+  { verb: 'souhlasit', preposition: 's', case: 'ins' },
 ]

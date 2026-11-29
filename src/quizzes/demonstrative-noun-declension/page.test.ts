@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import type { GoverningVerbItem } from '../adjective-noun-declension/sentence-items'
 import type { CaseId } from '../noun-declension/cells'
 import { cellsOfCase } from '../noun-declension/filter'
 import type { DemonstrativeNounItem } from './items'
+import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import { DemonstrativePage } from './page'
 import { DEMONSTRATIVE_TABLES } from './tables'
-import { advokát, být, dítě, otherVerbs, pomáhat, zdraví } from './test-support'
+import { advokát, bydletV, být, dítě, jítK, jítZ, mluvitS, otherVerbs, pomáhat, zdraví } from './test-support'
 
 // The page without its DOM: the shared sentence mount draws what this model says and hands it every key press and click.
 
@@ -22,6 +24,7 @@ function pageOf(items: readonly DemonstrativeNounItem[], saved?: unknown) {
   const page = new DemonstrativePage({
     items,
     table: DEMONSTRATIVE_TABLES.cs!,
+    prepositionRule: PREPOSITION_RULES.cs!,
     settings: { get: () => settings, set: (value) => (settings = value) },
     record: (meterId, correct) => void records.push([meterId, correct]),
     random: () => 0,
@@ -47,6 +50,15 @@ describe('a sentence', () => {
       { state: 'wrong', acceptedForms: ['tomu'] },
       { state: 'wrong', acceptedForms: ['advokátovi'] },
     ])
+  })
+
+  it('puts a non-syllabic preposition in the form the pronoun needs, so always non-syllabic: s tím, v tom, k tomu, z toho zdraví', () => {
+    // zdraví alone would take se, v/ve, k/ke and ze: the pronoun after the preposition decides, not the noun.
+    const leadOf = (verb: GoverningVerbItem) => pageOf([zdraví, verb], saved(verb.case)).page.sentence?.lead
+    expect([mluvitS, bydletV, jítK, jítZ].map(leadOf)).toEqual(['Mluvím s', 'Bydlím v', 'Jdu k', 'Jdu z'])
+    const { page } = pageOf([zdraví, mluvitS], saved('ins'))
+    page.checkAll(['', ''])
+    expect(page.fields.map((field) => field.acceptedForms)).toEqual([['tím'], ['zdravím']])
   })
 
   it('declines the pronoun in the plural by the noun’s plural gender: To jsou ty děti, not ta děti', () => {

@@ -1,4 +1,5 @@
 import type { Cell } from '../../core/cell'
+import type { PrepositionRule } from '../adjective-noun-declension/prepositions'
 import { splitItems } from '../adjective-noun-declension/sentence-draw'
 import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import { agreementOf, SentenceRoundPage, type SentencePageHost } from '../adjective-noun-declension/sentence-page'
@@ -30,6 +31,7 @@ export class PersonalPronounPage extends SentenceRoundPage<PronounDraw, Governin
   private readonly nouns: SentenceNounItem[]
   private readonly verbs: PronounVerbItem[]
   private readonly table: PersonalPronounTable
+  private readonly prepositionRule: PrepositionRule
 
   constructor({ items, table, ...deps }: PersonalPronounPageDeps) {
     super({ ...deps, cases: GOVERNING_CASES, meters: { fields: [PRONOUN_METER] } })
@@ -37,11 +39,15 @@ export class PersonalPronounPage extends SentenceRoundPage<PronounDraw, Governin
     this.nouns = nouns
     this.verbs = verbs
     this.table = table
+    this.prepositionRule = deps.prepositionRule
   }
 
-  /** The round on the page (see sentenceOf), or undefined when the filter leaves nothing to ask for. */
+  /**
+   * The round on the page (see sentenceOf), or undefined when the filter leaves nothing to ask for. Before the field, a
+   * non-syllabic preposition takes the form the pronoun's first accepted form needs.
+   */
   get sentence(): PronounSentence | undefined {
-    return this.draw && sentenceOf(this.draw)
+    return this.draw && sentenceOf(this.draw, this.fields[0]!.acceptedForms[0]!, this.prepositionRule)
   }
 
   /**

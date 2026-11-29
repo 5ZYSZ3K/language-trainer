@@ -13,8 +13,10 @@ import { t } from './texts'
  * `sentences` (per completed sentence).
  */
 export function mountAdjectiveNounDeclension(container: HTMLElement, host: QuizHost<AdjectiveNounItem>): QuizInstance {
-  // Without a generator for the learned language there is nothing to check answers against: no round, only the help.
+  // Without a generator for the learned language there is nothing to check answers against, and without its preposition
+  // rule no sentence to write: no round, only the help.
   const generator = ADJECTIVE_DECLENSION_GENERATORS[host.language.id]
-  const page = generator && new SentencePage({ items: host.items, generator, ...sentencePageHost(host) })
+  const pageHost = sentencePageHost(host)
+  const page = generator && pageHost && new SentencePage({ items: host.items, generator, ...pageHost })
   return mountTwoFieldSentenceQuiz(container, host, { page, t })
 }

@@ -13,8 +13,10 @@ import { t } from './texts'
  * (per checked field) and `sentences` (per completed sentence).
  */
 export function mountDemonstrativeNounDeclension(container: HTMLElement, host: QuizHost<DemonstrativeNounItem>): QuizInstance {
-  // Without a table for the learned language there is nothing to check answers against: no round, only the help.
+  // Without a table for the learned language there is nothing to check answers against, and without its preposition rule
+  // no sentence to write: no round, only the help.
   const table = DEMONSTRATIVE_TABLES[host.language.id]
-  const page = table && new DemonstrativePage({ items: host.items, table, ...sentencePageHost(host) })
+  const pageHost = sentencePageHost(host)
+  const page = table && pageHost && new DemonstrativePage({ items: host.items, table, ...pageHost })
   return mountTwoFieldSentenceQuiz(container, host, { page, t })
 }

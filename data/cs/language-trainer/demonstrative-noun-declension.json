@@ -12975,6 +12975,34 @@
     },
     {
       "kind": "verb",
+      "verb": "jít",
+      "preposition": "z",
+      "case": "gen",
+      "forms": {
+        "1sg": "jdu",
+        "2sg": "jdeš",
+        "3sg": "jde",
+        "1pl": "jdeme",
+        "2pl": "jdete",
+        "3pl": "jdou"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "vrátit se",
+      "preposition": "z",
+      "case": "gen",
+      "forms": {
+        "1sg": "vrátím se",
+        "2sg": "vrátíš se",
+        "3sg": "vrátí se",
+        "1pl": "vrátíme se",
+        "2pl": "vrátíte se",
+        "3pl": "vrátí se"
+      }
+    },
+    {
+      "kind": "verb",
       "verb": "pomáhat",
       "case": "dat",
       "forms": {
@@ -13077,6 +13105,34 @@
         "1pl": "pláčeme",
         "2pl": "pláčete",
         "3pl": "pláčou"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "jít",
+      "preposition": "k",
+      "case": "dat",
+      "forms": {
+        "1sg": "jdu",
+        "2sg": "jdeš",
+        "3sg": "jde",
+        "1pl": "jdeme",
+        "2pl": "jdete",
+        "3pl": "jdou"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "přijít",
+      "preposition": "k",
+      "case": "dat",
+      "forms": {
+        "1sg": "přijdu",
+        "2sg": "přijdeš",
+        "3sg": "přijde",
+        "1pl": "přijdeme",
+        "2pl": "přijdete",
+        "3pl": "přijdou"
       }
     },
     {
@@ -13298,6 +13354,34 @@
     },
     {
       "kind": "verb",
+      "verb": "bydlet",
+      "preposition": "v",
+      "case": "loc",
+      "forms": {
+        "1sg": "bydlím",
+        "2sg": "bydlíš",
+        "3sg": "bydlí",
+        "1pl": "bydlíme",
+        "2pl": "bydlíte",
+        "3pl": "bydlí"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "pracovat",
+      "preposition": "v",
+      "case": "loc",
+      "forms": {
+        "1sg": "pracuji",
+        "2sg": "pracuješ",
+        "3sg": "pracuje",
+        "1pl": "pracujeme",
+        "2pl": "pracujete",
+        "3pl": "pracují"
+      }
+    },
+    {
+      "kind": "verb",
       "verb": "hýbat",
       "case": "ins",
       "forms": {
@@ -13320,6 +13404,34 @@
         "1pl": "pohybujeme",
         "2pl": "pohybujete",
         "3pl": "pohybují"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "mluvit",
+      "preposition": "s",
+      "case": "ins",
+      "forms": {
+        "1sg": "mluvím",
+        "2sg": "mluvíš",
+        "3sg": "mluví",
+        "1pl": "mluvíme",
+        "2pl": "mluvíte",
+        "3pl": "mluví"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "souhlasit",
+      "preposition": "s",
+      "case": "ins",
+      "forms": {
+        "1sg": "souhlasím",
+        "2sg": "souhlasíš",
+        "3sg": "souhlasí",
+        "1pl": "souhlasíme",
+        "2pl": "souhlasíte",
+        "3pl": "souhlasí"
       }
     }
   ]

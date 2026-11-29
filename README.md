@@ -172,20 +172,27 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
     forms of the governing verbs.
   - **The governing verbs**, `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` (one module per learned
     language): each a verb of the verb dataset, the case it is always followed by (`nom`, `gen`, `dat`, `acc`, `loc` or
-    `ins`) and at most one preposition, one that never changes its form (so none of `v`, `s`, `k`, `z`). A verb is
-    there only if, with its preposition, it takes that case and no other (not `mávat`, which also takes the dative in
-    `mávat někomu`). An entry may put a subject before the verb, which is then always in the third person (`být` has
-    `to`, because `Jsem dobrým advokátem` takes the instrumental but `To je` only the nominative), and may name the
-    variant to show for a person where the verb dataset's first one is the wrong one (`být` shows `je`, not `jest`).
-    Each verb, or verb with its preposition, is there once. The dative has `bojovat proti` and `plakat kvůli` among
-    them (`proti` and `kvůli` take only the dative and never change their form), so that personal pronouns can ask it
-    after a preposition. Only the joins and `check-data` read it; the page gets the verbs from the dataset.
+    `ins`) and at most one preposition: a non-syllabic preposition (`v`, `s`, `k`, `z`, see the glossary), whose form
+    the page picks for each sentence (see *Page behaviour in short*), or one that never changes its form. Not `před`,
+    `nad`, `pod`, `bez`, `od` or `přes`, which take a vowel before some words too (`přede všemi`, `ode dveří`; #19). A
+    verb is there only if, with its preposition, it takes that case and no other (not `mávat`, which also takes the
+    dative in `mávat někomu`). An entry may put a subject before the verb, which is then always in the third person
+    (`být` has `to`, because `Jsem dobrým advokátem` takes the instrumental but `To je` only the nominative), and may
+    name the variant to show for a person where the verb dataset's first one is the wrong one (`být` shows `je`, not
+    `jest`). Each verb, or verb with its preposition, is there once. The dative has `bojovat proti` and `plakat kvůli`
+    among them (`proti` and `kvůli` take only the dative and never change their form), so that personal pronouns can
+    ask it after a preposition. With a non-syllabic preposition there are `jít z` and `vrátit se z` (genitive), `jít k`
+    and `přijít k` (dative), `bydlet v` and `pracovat v` (locative), and `mluvit s` and `souhlasit s` (instrumental),
+    each judged by the owner to take that case and no other; so personal pronouns ask the instrumental after a
+    preposition too (`s ním`, `s ní`, `s nimi`). Only the joins and `check-data` read it; the page gets the verbs from
+    the dataset.
 
   Its items are the nouns, in pairing order, then the verbs, in module order: `{ "kind": "noun", "prompt": "dítě",
   "gender": "s.", "pluralGender": "ž.", "adjectives": ["boží", …], "cells": [ { "id": "nom-sg", "acceptedForms": [{
   "value": "dítě" }] }, … ] }` and `{ "kind": "verb", "verb": "mluvit", "preposition": "o", "case": "loc", "forms": {
   "1sg": "mluvím", "2sg": "mluvíš", "3sg": "mluví", "1pl": "mluvíme", "2pl": "mluvíte", "3pl": "mluví" } }`; a verb with
-  a subject has it too (`"subject": "to"`). A noun's gender is the noun dataset's, `pluralGender` is the pairing's
+  a subject has it too (`"subject": "to"`), and a non-syllabic preposition is kept in its non-syllabic form
+  (`"preposition": "s"`). A noun's gender is the noun dataset's, `pluralGender` is the pairing's
   `plural-gender` (only when it is given), and its `cells` are its noun dataset cells, every case included, without the
   variants marked `non-final` (the noun ends the phrase, so *advokát*'s `dat-sg` is just `advokátovi`) and without any
   remark (this quiz shows none). A verb's `forms` hold one form per person: the verb dataset's first variant, unless the
@@ -488,12 +495,15 @@ src/
                its first blank (draw.ts, page.ts) and its mount (mount.ts). It also holds what every sentence quiz
                shares, each part taking the cases the quiz offers, its texts and its meters: the items and their
                contract checks (sentence-items.ts), the keys that every Czech adapter looks a form up by in the
-               owner's files (grammar-keys.cs.ts), the draw of a round and its steps, the noun, the case and number
-               and the verb's person (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over
+               owner's files (grammar-keys.cs.ts), the preposition rule of each learned language, which picks the
+               form of a non-syllabic preposition for each sentence (prepositions.ts; Czech's is prepositions.cs.ts),
+               the draw of a round and its steps, the noun, the case and number and the verb's person
+               (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over
                the noun quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of
                any sentence quiz whatever its round holds, TwoFieldSentencePage, the page of a quiz of two fields that
-               takes what fills the first blank, and SentencePageHost, what either takes from the shell), all pure and
-               tested, the texts every sentence quiz has (sentence-texts.ts), and the DOM that draws the page
+               takes what fills the first blank, and SentencePageHost, what either takes from the shell and the
+               learned language, its preposition rule), all pure and tested, the texts every sentence quiz has
+               (sentence-texts.ts), and the DOM that draws the page
                (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its round, and
                mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView; filter-dialog.ts);
                demonstrative-noun-declension is a sentence quiz made of them: its contract (items.ts), the owner's
@@ -565,8 +575,9 @@ typed lists; nothing is discovered dynamically.
   (sentence-page.ts) made of its rules (`TwoFieldSentenceRules`: what fills the first blank, with its base form for a
   noun and its accepted forms in a case and number, and the cases the quiz offers) and its meters; its texts have every
   `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`, the first field's label, and `field.noun`; its
-  mount builds the page with what it takes from the shell (`sentencePageHost`) and hands it and its translator to
-  `mountTwoFieldSentenceQuiz` (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
+  mount builds the page with what it takes from the shell and the learned language (`sentencePageHost`, the preposition
+  rule from `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
+  (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
   draw (made of the steps in sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its
   own view of the round to `mountSentenceRounds`. Its dataset is a joined dataset (below) whose join is
   `joinSentenceQuiz` (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithoutVocative`
@@ -596,8 +607,8 @@ typed lists; nothing is discovered dynamically.
   adjectives with nouns it also needs that language's governing verbs (`governing-verbs.<id>.ts`) and its adjective
   declension generator in `ADJECTIVE_DECLENSION_GENERATORS`, for demonstratives with nouns the same governing verbs
   and its demonstrative pronoun table in `DEMONSTRATIVE_TABLES`, and for personal pronouns the same governing verbs and
-  its personal pronoun table in `PERSONAL_PRONOUN_TABLES` (a test asks for a generator or a table for every provided
-  pool).
+  its personal pronoun table in `PERSONAL_PRONOUN_TABLES`, and each of the three that language's preposition rule in
+  `PREPOSITION_RULES` (a test asks for a generator or a table, and for a preposition rule, for every provided pool).
 - **A UI language.** List it in `UI_LANGUAGES` (`src/i18n/index.ts`) and write the file the compiler then asks
   for in each set of texts (the shell's, `src/ui/`'s, each quiz type's, each learned language's); a missing key
   is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
@@ -706,6 +717,31 @@ still need to be reviewed.
   ___ ___.`, `Mluvím o ___ ___.`, `Dívám se na ___ ___.`, and in the vocative `___ ___!`. There is no personal pronoun.
   On a narrow screen the sentence wraps and the fields keep their order. Sentences can be absurd (`Pomáhám zajímavé
   aktivitě`): it is a grammar drill, and the data cannot tell an animate feminine noun from an inanimate one.
+- **A non-syllabic preposition** (`v`, `s`, `k`, `z`) is written in the form the word right after it needs, in the
+  sentence as it should read: here the adjective, in its first accepted form. So the preposition before the fields
+  takes the form the round's adjective form needs: `Mluvím se ___ ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`,
+  `Bydlím v/ve ___ ___.` for `starý`. The adjective's base form is already shown above the sentence, so this gives
+  nothing away. The word's first two letters decide, whatever their case; `ch` and `dž` each count as one consonant,
+  the vowels are `a á e é ě i í o ó u ú ů y ý` and every other letter is a consonant. The first step that matches wins:
+  1. The same or a similar consonant (`v` before `v` or `f`; `s` and `z` before `s`, `z`, `š` or `ž`; `k` before `k`
+     or `g`): the syllabic form. `ve vodě`, `ve filmu`, `ve Vratislavi`, `se sýrem`, `se žampióny`, `ze školy`,
+     `ze železa`, `ke kavárně`, `ke galerii`.
+  2. A vowel, or one consonant and then a vowel: the non-syllabic form. `v obchodě`, `s obědem`, `k domu`,
+     `z kavárny`, `k řece`, `s chatou`.
+  3. Two consonants, the second `r`, `ř` or `l`, except `tř`, `dř`, `sl`, `zr`, `zl`: the non-syllabic form.
+     `s bratrem`, `z Prahy`, `v trávě`, `k práci`, `s přísností`, `s hranolky`, `s chlebem`.
+  4. Otherwise both forms, non-syllabic first, joined by a slash with no spaces: `k/ke stolu`, `v/ve středu`,
+     `v/ve správě`, `s/se vstupem`, `z/ze čtvrti`, `v/ve dveřích`, `k/ke skoku`, `v/ve třech`, `z/ze dřeva`,
+     `k/ke slibu`, `k/ke zrodu`.
+
+  The sources are the owner's teacher's handout (Handout 5, p. 4), which gives steps 1, 2 and 4 ("often" before a group
+  of consonants), and the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), which agrees with them and
+  gives step 3 ("Předložka se většinou nevokalizuje, je-li druhou souhláskou neslabičné r (ř) nebo l", with the
+  exceptions `tř`, `dř`, `sl`, `zr`, `zl`). There is no list of exceptions: the IJP's fixed phrases (`ve hře`, `ve
+  mlýně`) are knowingly not covered, so `hra` gives `v hře`. The learner never types the preposition, and the page does
+  not explain the slash. The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
+  `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the three sentence quizzes; the data keeps the
+  non-syllabic form.
 - The adjective's accepted forms come from the language's adjective declension generator (the round's case and
   number, the noun's gender, and its plural gender in the plural); the noun's are its cell's. The matching rules are
   the usual ones. The special-character buttons and the typing shortcuts work in both fields.
@@ -737,7 +773,9 @@ still need to be reviewed.
   `ten · advokát — 3. dative, singular`. It is `ten` whatever the noun, and the gender is not shown: knowing it is part
   of the drill. The sentence is the verb form, after its subject and with its preposition, capitalised, then a field for
   the pronoun and one for the noun, then a full stop: `Pomáháme ___ ___.`, `Mluvím o ___ ___.`, and in the nominative
-  `To je ___ ___.` / `To jsou ___ ___.`. The noun never starts the sentence.
+  `To je ___ ___.` / `To jsou ___ ___.`. The noun never starts the sentence. A non-syllabic preposition takes the
+  form the pronoun after it needs, by the preposition rule, as in adjectives with nouns (above); every form of `ten`
+  starts with `t` and a vowel, so in practice it is always non-syllabic: `s tím`, `v tom`, `k tomu`, `z toho`.
 - The pronoun's accepted form comes from the language's demonstrative pronoun table: the round's case and number, and
   the noun's gender, or its plural gender in the plural (`To jsou ty děti`, not `ta děti`). The noun's accepted forms
   are its cell's.
@@ -761,9 +799,9 @@ still need to be reviewed.
   nouns (the third person after a subject, and in the nominative the noun's number). A position is allowed when one of
   the case's verbs has no preposition (*after the verb*), has one (*after a preposition*), or has neither a preposition
   nor a subject (*at the start*). So the nominative is always after the verb (`To je on.`), the locative always after a
-  preposition, the instrumental after the verb or at the start, and the genitive, the dative and the accusative take
-  all three. The position is drawn before the verb, which keeps sentences after a preposition common. A verb with a
-  subject never has its preposition first, since the subject comes first (no verb has both today).
+  preposition, and the genitive, the dative, the accusative and the instrumental take all three (`S ním mluvím.`). The
+  position is drawn before the verb, which keeps sentences after a preposition common. A verb with a subject never has
+  its preposition first, since the subject comes first (no verb has both today).
 - Above the sentence: the noun and the case and number in the UI language, e.g. `advokát — 3. dative, singular`. The
   gender is not shown (knowing it is part of the drill); the number is, because the noun's form does not always tell it
   (`Ptám se paní` can be `jí` or `jich`). Then the sentence with the noun, in the first variant of its cell (`pánovi`,
@@ -773,6 +811,12 @@ still need to be reviewed.
   the noun, the reflexive particle, which is always second, the verb form: `Advokáta se bojím.`, `Na advokáta se
   dívám.`, `O advokátovi mluvím.`. The first word is capitalised and a full stop ends the sentence. The page does not
   name the position: the sentence shows it, and there is no filter of positions. Sentences can be absurd.
+- Each of the two sentences writes a non-syllabic preposition in its own form, by the preposition rule, as in
+  adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from the
+  pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel, so the
+  one with the field is always non-syllabic: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above
+  `K ___ jdu.`, `Bydlím v/ve dveřích.` above `Bydlím v ___.` (`nich`). When the preposition starts the sentence, only
+  its first letter is capitalised: `V/ve dveřích bydlím.`, `Ke klíči jdu.`.
 - The pronoun's accepted forms come from the language's personal pronoun table, for the round's case and number and the
   noun's gender, or its plural gender in the plural (`To jsou ony`, for `děti`), and depend on the position: after the
   verb, the forms without a preposition (`Pomáhám jemu / mu.`); after a preposition, only the forms after one (`Mluvím o
