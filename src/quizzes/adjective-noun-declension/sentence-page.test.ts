@@ -36,7 +36,8 @@ describe('the form of the word that agrees with a noun', () => {
 })
 
 describe('a sentence quiz of two fields whose first blank’s word has variants with remarks', () => {
-  // No such quiz exists yet: a made-up one, whose word has three variants, two with remarks.
+  // Possessives with nouns is one, but its table has only one remark, and only on some forms: this made-up quiz's word
+  // has three variants in every form, two with remarks, one of them two remarks.
   type Remark = 'rare' | 'spoken'
   const rules: TwoFieldSentenceRules<SentenceNounItem, 'pronoun', GoverningCase, Remark> = {
     kind: 'pronoun',
