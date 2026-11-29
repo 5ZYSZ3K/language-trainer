@@ -33,28 +33,53 @@ export interface SentenceView {
 }
 
 /**
- * A field's answer line (see AnswerPart) as the nodes of its `.answer-forms`: the forms joined by " / ", each in bold,
- * each one with remarks followed by a chip per remark. The forms are in the learned language, as the sentence they are
- * in; a chip is in the UI language, its text `remark.<code>` from `t`, styled as every remark's tag.
+ * What of an answer line is in bold: each form, in a `<strong>` of its own, the slashes not (personal pronouns'); or the
+ * whole line, slashes too, since its `.answer-forms` is itself a `<strong>` (a quiz of two fields'), so the forms are
+ * text in it.
+ */
+export type AnswerLineBold = 'each-form' | 'whole-line'
+
+/**
+ * A field's answer line (see AnswerPart) as the nodes of its `.answer-forms`: the forms joined by " / ", in bold as
+ * `bold` says, each one with remarks followed by a chip per remark. The forms are in the learned language, as the
+ * sentence they are in; a chip is in the UI language, its text `remark.<code>` from `t`, styled as every remark's tag,
+ * never bold (see .remark). The text between two elements is one text, so a line of a quiz of two fields without remarks
+ * is the one text it has always been (`dobrým / dobrými`).
  */
 export function answerLineNodes<Remark extends string>(
   parts: readonly AnswerPart<Remark>[],
   t: (key: NoInfer<`remark.${Remark}`>) => string,
+  { bold }: { readonly bold: AnswerLineBold },
 ): (Node | string)[] {
+  const nodes: (Node | string)[] = []
+  /** Adds `node` to the line, a text to the text the line ends with, if it does. */
+  const add = (node: Node | string): void => {
+    const last = nodes.length - 1
+    if (typeof node === 'string' && typeof nodes[last] === 'string') nodes[last] += node
+    else nodes.push(node)
+  }
   let forms = 0
-  return parts.flatMap((part): (Node | string)[] => {
+  for (const part of parts) {
     if (part.kind === 'remark') {
       const chip = document.createElement('span')
       chip.className = 'remark'
       // The sentence is in the learned language, the chip in the UI language.
       chip.lang = getUiLanguage()
       chip.textContent = t(remarkLabelKey(part.code))
-      return [' ', chip]
+      add(' ')
+      add(chip)
+      continue
+    }
+    if (forms++ > 0) add(' / ')
+    if (bold === 'whole-line') {
+      add(part.value)
+      continue
     }
     const form = document.createElement('strong')
     form.textContent = part.value
-    return forms++ === 0 ? [form] : [' / ', form]
-  })
+    add(form)
+  }
+  return nodes
 }
 
 // The quiz's area of the page. The static texts are filled in by applyTexts() via the data-i18n attributes; the round
@@ -276,7 +301,7 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
         find('#end').textContent = sentence.end
         // Only a wrong field shows its answer line. All of it is bold here, the slashes too, as it has always been in a
         // quiz of two fields; a chip is not (see .remark).
-        page!.answerLines.forEach((parts, i) => answerLineEls[i]!.replaceChildren(...answerLineNodes(parts, t)))
+        page!.answerLines.forEach((parts, i) => answerLineEls[i]!.replaceChildren(...answerLineNodes(parts, t, { bold: 'whole-line' })))
       }
     },
   }

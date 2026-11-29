@@ -47,7 +47,7 @@ function pronounView(page: PersonalPronounPage | undefined): SentenceView {
         tailEl.textContent = `${sentence.tail}.`
         tailEl.hidden = sentence.tail === ''
         find('#end').hidden = sentence.tail !== ''
-        answerEl.replaceChildren(...answerLineNodes(page!.answer, t))
+        answerEl.replaceChildren(...answerLineNodes(page!.answer, t, { bold: 'each-form' }))
       }
     },
   }
