@@ -1,11 +1,18 @@
 import { CZECH_GENDERS, czechKeysOf } from '../adjective-noun-declension/grammar-keys.cs'
 import { variantOf, type TableVariant } from '../adjective-noun-declension/sentence-page'
-import { possessivePronoun, type PossessivePronoun } from './possessive-pronouns'
+import { possessivePronoun, type GrammarCase, type GrammarGender, type GrammarNumber, type PossessivePronoun } from './possessive-pronouns'
 import type { PossessiveRemark, PossessiveTable } from './tables'
 
 // The owner's table (possessive-pronouns.ts) is used as it is; the keys the sentence quizzes share (grammar-keys.cs.ts)
-// adapt it to the quiz's neutral ids, so a case, number or gender it lacks is a compile error, and so is a remark of its
-// that the quiz has no chip for (see TableVariant). It has no vocative, and neither has the quiz.
+// adapt it to the quiz's neutral ids, so a case, number or gender it lacks is a compile error (see TableKeys), and so is
+// a remark of its that the quiz has no chip for (see TableVariant). It has no vocative, and neither has the quiz.
+
+/** The keys the owner's table looks a form up by, typed by the table's own: its case, its number and its gender. */
+interface TableKeys {
+  readonly grammarCase: GrammarCase
+  readonly grammarNumber: GrammarNumber
+  readonly grammarGender: GrammarGender
+}
 
 /** The pronouns of the owner's table, in the handout's order. */
 const PRONOUNS: readonly PossessivePronoun[] = ['můj', 'tvůj', 'svůj']
@@ -29,7 +36,7 @@ export const czechPossessives: PossessiveTable = {
   pronounsWithSubjectAsPossessor: ['svůj'],
   genders: CZECH_GENDERS,
   forms(pronoun, form) {
-    const { grammarCase, grammarNumber, grammarGender } = czechKeysOf(form)
+    const { grammarCase, grammarNumber, grammarGender }: TableKeys = czechKeysOf(form)
     const variants: readonly TableVariant<PossessiveRemark>[] = possessivePronoun(pronounOf(pronoun), grammarCase, grammarNumber, grammarGender)
     return variants.map(variantOf)
   },
