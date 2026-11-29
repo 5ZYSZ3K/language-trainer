@@ -4,6 +4,7 @@ import type { CaseId, GrammaticalNumber } from '../noun-declension/cells'
 import { readFilter, saveFilter, type CellFilter } from '../noun-declension/filter'
 import type { QuizHost, QuizSettings } from '../quiz-type'
 import { FilterDraft, restrictedTo } from './filter'
+import type { PrepositionRule } from './prepositions'
 import { drawSentenceOf, named, splitItems, type SentenceDraw, type SentenceRules } from './sentence-draw'
 import { nounCell, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
 
@@ -63,6 +64,8 @@ export interface SentenceRoundDeps<C extends CaseId> extends SentencePageHost {
 export interface TwoFieldSentencePageDeps<Noun extends SentenceNounItem, Kind extends string, C extends CaseId> extends SentencePageHost {
   readonly items: readonly (Noun | GoverningVerbItem)[]
   readonly rules: TwoFieldSentenceRules<Noun, Kind, C>
+  /** The learned language's rule for the form of the verb's preposition, which the first blank's word decides. */
+  readonly prepositions: PrepositionRule
   readonly meters: SentenceMeters
 }
 
@@ -74,7 +77,8 @@ export type Sentence<Kind extends string, C extends CaseId> = {
   readonly number: GrammaticalNumber
   /**
    * Before the fields: the verb form, after its subject and with its preposition, capitalised (`To je`, `Dívám se na`);
-   * empty in the vocative.
+   * empty in the vocative. The preposition is in the form the first blank's word needs, in its first accepted form
+   * (`Mluvím se` before `strašným`, `Mluvím s` before `dobrým`).
    */
   readonly lead: string
   /** After the fields: a full stop, or an exclamation mark in the vocative (`___ ___!`). */
@@ -91,10 +95,12 @@ const NO_EVENTS = { cellChecked: () => {}, itemCompleted: () => {} }
 
 export const capitalised = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1)
 
-function leadOf(verb: SentenceDraw<SentenceNounItem, string, CaseId>['verb']): string {
+/** The words before the fields (see Sentence.lead), with the preposition in the form `word`, the word after it, needs. */
+function leadOf(verb: SentenceDraw<SentenceNounItem, string, CaseId>['verb'], word: string, prepositions: PrepositionRule): string {
   if (!verb) return ''
   const { subject, preposition, forms } = verb.item
-  return capitalised([subject, forms[verb.person], preposition].filter((word) => word !== undefined).join(' '))
+  const prepositionForm = preposition === undefined ? undefined : prepositions.formBefore(preposition, word)
+  return capitalised([subject, forms[verb.person], prepositionForm].filter((part) => part !== undefined).join(' '))
 }
 
 /**
@@ -237,7 +243,8 @@ export class TwoFieldSentencePage<Noun extends SentenceNounItem, Kind extends st
   get sentence(): Sentence<Kind, C> | undefined {
     if (!this.draw) return undefined
     const { noun, caseId, number, verb } = this.draw
-    return { ...named(this.kind, this.draw[this.kind]), noun: noun.prompt, caseId, number, lead: leadOf(verb), end: verb ? '.' : '!' }
+    const lead = leadOf(verb, this.fields[0]!.acceptedForms[0]!, this.deps.prepositions)
+    return { ...named(this.kind, this.draw[this.kind]), noun: noun.prompt, caseId, number, lead, end: verb ? '.' : '!' }
   }
 
   /** A new round (see drawSentenceOf). */

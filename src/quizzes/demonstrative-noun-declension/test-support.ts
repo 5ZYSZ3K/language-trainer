@@ -4,7 +4,7 @@ import * as adjectives from '../adjective-noun-declension/test-support'
 // Small items of demonstratives with nouns, as the join makes them, for the tests of the draw and the page: the nouns
 // of adjectives with nouns' tests without their adjectives and their vocative cells, and the same governing verbs.
 
-export { být, dívatSeNa, otherVerbs, pomáhat, seeded } from '../adjective-noun-declension/test-support'
+export { bydletV, být, dívatSeNa, jítK, jítZ, mluvitS, otherVerbs, pomáhat, seeded } from '../adjective-noun-declension/test-support'
 
 const withoutVocative = ({ adjectives: _adjectives, cells, ...noun }: PairedNounItem): SentenceNounItem => ({
   ...noun,

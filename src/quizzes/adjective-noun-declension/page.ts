@@ -2,6 +2,7 @@ import type { CaseId } from '../noun-declension/cells'
 import { ADJECTIVE_DRAW } from './draw'
 import type { AdjectiveDeclensionGenerator } from './generators'
 import type { AdjectiveNounItem, PairedNounItem } from './items'
+import type { PrepositionRule } from './prepositions'
 import { TwoFieldSentencePage, type SentencePageHost, type TwoFieldSentenceRules } from './sentence-page'
 
 /** The meter of each field, in field order (the adjective, then the noun), and the meter of whole sentences. */
@@ -11,6 +12,7 @@ export const SENTENCE_METER = 'sentences'
 export interface SentencePageDeps extends SentencePageHost {
   readonly items: readonly AdjectiveNounItem[]
   readonly generator: AdjectiveDeclensionGenerator
+  readonly prepositions: PrepositionRule
 }
 
 /** The rules of adjectives with nouns: one of the noun's adjectives, declined by the generator, in any of the seven cases. */

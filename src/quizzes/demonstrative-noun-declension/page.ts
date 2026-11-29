@@ -1,3 +1,4 @@
+import type { PrepositionRule } from '../adjective-noun-declension/prepositions'
 import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import { TwoFieldSentencePage, type SentencePageHost, type TwoFieldSentenceRules } from '../adjective-noun-declension/sentence-page'
 import type { DemonstrativeNounItem } from './items'
@@ -10,6 +11,7 @@ export const SENTENCE_METER = 'sentences'
 export interface DemonstrativePageDeps extends SentencePageHost {
   readonly items: readonly DemonstrativeNounItem[]
   readonly table: DemonstrativeTable
+  readonly prepositions: PrepositionRule
 }
 
 /**

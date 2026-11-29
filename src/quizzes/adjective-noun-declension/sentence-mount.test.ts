@@ -3,6 +3,7 @@ import type { CaseId } from '../noun-declension/cells'
 import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
 import type { PairedNounItem } from './items'
 import { SentencePage } from './page'
+import { PREPOSITION_RULES } from './prepositions'
 import { twoFieldView } from './sentence-mount'
 import { t } from './texts'
 
@@ -13,6 +14,7 @@ describe('the round of a sentence quiz of two fields', () => {
     const page = new SentencePage({
       items: [],
       generator: ADJECTIVE_DECLENSION_GENERATORS.cs!,
+      prepositions: PREPOSITION_RULES.cs!,
       settings: { get: () => undefined, set: () => {} },
       record: () => {},
       random: () => 0,

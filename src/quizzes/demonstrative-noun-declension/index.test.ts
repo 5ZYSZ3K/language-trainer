@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { UI_LANGUAGES } from '../../i18n'
 import { SOURCES } from '../../sources'
 import { uiTexts } from '../../ui'
+import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import { caseLabelKey, formText } from '../adjective-noun-declension/sentence-texts'
 import { nounCaseLabelKey } from '../noun-declension/cells'
 import { nounDeclension } from '../noun-declension/index'
@@ -30,6 +31,12 @@ describe('demonstrativeNounDeclension', () => {
     const provided = SOURCES.flatMap((source) => source.provides.filter(({ quizType }) => quizType === demonstrativeNounDeclension.id))
     expect(provided.length).toBeGreaterThan(0)
     for (const { language } of provided) expect(DEMONSTRATIVE_TABLES[language], language).toBeDefined()
+  })
+
+  it('has a preposition rule for the language of every pool a source provides', () => {
+    const provided = SOURCES.flatMap((source) => source.provides.filter(({ quizType }) => quizType === demonstrativeNounDeclension.id))
+    expect(provided.length).toBeGreaterThan(0)
+    for (const { language } of provided) expect(PREPOSITION_RULES[language], language).toBeDefined()
   })
 
   it('is provided for Czech by the site’s own rules, which are unverified, by hand: no adapter makes it', () => {

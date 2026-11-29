@@ -74,6 +74,26 @@ export const dívatSeNa: GoverningVerbItem = {
   case: 'acc',
   forms: { '1sg': 'dívám se', '2sg': 'díváš se', '3sg': 'dívá se', '1pl': 'díváme se', '2pl': 'díváte se', '3pl': 'dívají se' },
 }
+/** A governing verb with a non-syllabic preposition, whose form a sentence picks: `Mluvím s dobrým`, `Mluvím se strašným`. */
+export const mluvitS: GoverningVerbItem = {
+  kind: 'verb',
+  verb: 'mluvit',
+  preposition: 's',
+  case: 'ins',
+  forms: { '1sg': 'mluvím', '2sg': 'mluvíš', '3sg': 'mluví', '1pl': 'mluvíme', '2pl': 'mluvíte', '3pl': 'mluví' },
+}
+/** Another: `Bydlím v dobrém`, `Bydlím v/ve starém`. */
+export const bydletV: GoverningVerbItem = {
+  kind: 'verb',
+  verb: 'bydlet',
+  preposition: 'v',
+  case: 'loc',
+  forms: { '1sg': 'bydlím', '2sg': 'bydlíš', '3sg': 'bydlí', '1pl': 'bydlíme', '2pl': 'bydlíte', '3pl': 'bydlí' },
+}
+const jít = { '1sg': 'jdu', '2sg': 'jdeš', '3sg': 'jde', '1pl': 'jdeme', '2pl': 'jdete', '3pl': 'jdou' }
+/** Two more: `Jdu k dobrému`, `Jdu z dobrého`. */
+export const jítK: GoverningVerbItem = { kind: 'verb', verb: 'jít', preposition: 'k', case: 'dat', forms: jít }
+export const jítZ: GoverningVerbItem = { kind: 'verb', verb: 'jít', preposition: 'z', case: 'gen', forms: jít }
 /** One more governing verb for each of the other cases, with made-up forms. */
 export const otherVerbs: GoverningVerbItem[] = [verb('bát se', 'gen', 'gen'), verb('mluvit', 'loc', 'loc', 'o'), verb('stát se', 'ins', 'ins'), verb('vidět', 'acc', 'acc')]
 

@@ -1,4 +1,5 @@
 import { getUiLanguage } from '../../i18n'
+import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
 import { mountSentenceRounds, type SentenceView } from '../adjective-noun-declension/sentence-mount'
 import { sentencePageHost } from '../adjective-noun-declension/sentence-page'
@@ -78,8 +79,10 @@ function pronounView(page: PersonalPronounPage | undefined): SentenceView {
  * checked field).
  */
 export function mountPersonalPronounDeclension(container: HTMLElement, host: QuizHost<PersonalPronounItem>): QuizInstance {
-  // Without a table for the learned language there is nothing to check answers against: no round, only the help.
+  // Without a table for the learned language there is nothing to check answers against, and without its preposition rule
+  // no sentence to write: no round, only the help.
   const table = PERSONAL_PRONOUN_TABLES[host.language.id]
-  const page = table && new PersonalPronounPage({ items: host.items, table, ...sentencePageHost(host) })
+  const prepositions = PREPOSITION_RULES[host.language.id]
+  const page = table && prepositions && new PersonalPronounPage({ items: host.items, table, prepositions, ...sentencePageHost(host) })
   return mountSentenceRounds(container, host, { page, t, view: pronounView(page) })
 }

@@ -7,9 +7,23 @@ describe('the Czech governing verbs', () => {
     expect(keys.filter((key, i) => keys.indexOf(key) !== i)).toEqual([])
   })
 
-  it('use no preposition that changes its form before some words (v, s, k, z become ve, se, ke, ze)', () => {
-    const changing = czechGoverningVerbs.filter(({ preposition }) => preposition !== undefined && ['v', 's', 'k', 'z'].includes(preposition))
-    expect(changing).toEqual([])
+  it('use none of před, nad, pod, bez, od and přes, which take a vowel before some words (přede všemi, ode dveří): #19', () => {
+    const vowelTaking = czechGoverningVerbs.filter(({ preposition }) => preposition !== undefined && ['před', 'nad', 'pod', 'bez', 'od', 'přes'].includes(preposition))
+    expect(vowelTaking).toEqual([])
+  })
+
+  it('have the non-syllabic prepositions v, s, k and z, each verb in the one case the owner judged it takes with it', () => {
+    const withNonSyllabic = czechGoverningVerbs.filter(({ preposition }) => preposition !== undefined && ['v', 's', 'k', 'z'].includes(preposition))
+    expect(withNonSyllabic).toEqual([
+      { verb: 'jít', preposition: 'z', case: 'gen' },
+      { verb: 'vrátit se', preposition: 'z', case: 'gen' },
+      { verb: 'jít', preposition: 'k', case: 'dat' },
+      { verb: 'přijít', preposition: 'k', case: 'dat' },
+      { verb: 'bydlet', preposition: 'v', case: 'loc' },
+      { verb: 'pracovat', preposition: 'v', case: 'loc' },
+      { verb: 'mluvit', preposition: 's', case: 'ins' },
+      { verb: 'souhlasit', preposition: 's', case: 'ins' },
+    ])
   })
 
   it('frame the nominative as to je / to jsou: být after to, which alone takes only the nominative, showing je, not jest', () => {

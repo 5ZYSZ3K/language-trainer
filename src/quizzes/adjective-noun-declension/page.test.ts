@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest'
 import type { CaseId } from '../noun-declension/cells'
 import { allCells, cellsOfCase } from '../noun-declension/filter'
 import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
-import type { AdjectiveNounItem, PairedNounItem } from './items'
+import type { AdjectiveNounItem, GoverningVerbItem, PairedNounItem } from './items'
 import { SentencePage } from './page'
-import { advokát, být, dívatSeNa, otherVerbs, pomáhat, zdraví } from './test-support'
+import { PREPOSITION_RULES } from './prepositions'
+import { advokát, bydletV, být, dívatSeNa, mluvitS, otherVerbs, pomáhat, zdraví } from './test-support'
 
 // The page without its DOM: mount.ts draws what this model says and hands it every key press and click.
 
@@ -30,6 +31,7 @@ function pageOf(items: readonly AdjectiveNounItem[], saved?: unknown, random = (
   const page = new SentencePage({
     items,
     generator: czech,
+    prepositions: PREPOSITION_RULES.cs!,
     settings: { get: () => settings, set: (value) => (settings = value) },
     record: (meterId, correct) => void records.push([meterId, correct]),
     random,
@@ -50,6 +52,16 @@ describe('a sentence', () => {
   it('puts the preposition after the verb form, reflexive particle included', () => {
     const { page } = pageOf([dobrýAdvokát, dívatSeNa], saved('acc'))
     expect(page.sentence?.lead).toBe('Dívám se na')
+  })
+
+  it('puts a non-syllabic preposition in the form the adjective needs, whatever the noun: Mluvím se strašným, s dobrým zdravím', () => {
+    const leadOf = (adjective: string, noun: PairedNounItem, verb: GoverningVerbItem) =>
+      pageOf([{ ...noun, adjectives: [adjective] }, verb], saved(verb.case)).page.sentence?.lead
+    expect(leadOf('strašný', advokát, mluvitS)).toBe('Mluvím se')
+    // zdravím alone would take se: the adjective after the preposition decides, not the noun.
+    expect(leadOf('dobrý', zdraví, mluvitS)).toBe('Mluvím s')
+    expect(leadOf('kvalitní', advokát, mluvitS)).toBe('Mluvím s/se')
+    expect(leadOf('starý', advokát, bydletV)).toBe('Bydlím v/ve')
   })
 
   it('in the nominative, puts to before být, which agrees with the noun: To je dobrý advokát, To jsou malé děti', () => {

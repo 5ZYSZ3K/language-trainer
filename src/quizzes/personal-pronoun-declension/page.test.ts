@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest'
 import type { CaseId } from '../noun-declension/cells'
 import { cellsOfCase } from '../noun-declension/filter'
 import type { PersonalPronounItem } from './items'
+import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import { PersonalPronounPage } from './page'
 import { PERSONAL_PRONOUN_TABLES } from './tables'
-import { advokát, bátSe, bojovatProti, dítě, pomáhat, být, zdraví } from './test-support'
+import { advokát, bátSe, bojovatProti, bydletV, dítě, dveře, jítK, klíč, mluvitS, pomáhat, být, zdraví } from './test-support'
 
 // The page without its DOM: the shared sentence mount draws what this model says and hands it every key press and click.
 
@@ -23,6 +24,7 @@ function pageOf(items: readonly PersonalPronounItem[], saved?: unknown, random =
   const page = new PersonalPronounPage({
     items,
     table: PERSONAL_PRONOUN_TABLES.cs!,
+    prepositions: PREPOSITION_RULES.cs!,
     settings: { get: () => settings, set: (value) => (settings = value) },
     record: (meterId, correct) => void records.push([meterId, correct]),
     random,
@@ -69,6 +71,31 @@ describe('a sentence', () => {
     const { page } = pageOf([dítě, být], { cells: ['nom-pl'] })
     expect(page.sentence).toMatchObject({ noun: 'dítě', caseId: 'nom', number: 'pl', withNoun: 'To jsou děti.', lead: 'To jsou' })
     expect(page.fields[0]?.acceptedForms).toEqual(['ony'])
+  })
+})
+
+describe('a non-syllabic preposition', () => {
+  it('takes its form in each sentence from the word after it: the noun’s, then the pronoun’s, which is never syllabic', () => {
+    const { page } = pageOf([klíč, jítK], dativeSingular, () => 0.99)
+    expect(page.sentence).toMatchObject({ withNoun: 'Jdou ke klíči.', lead: 'Jdou k', tail: '' })
+    expect(page.fields[0]?.acceptedForms).toEqual(['němu'])
+    const plural = pageOf([dveře, bydletV], saved('loc'), () => 0.99).page
+    expect(plural.sentence).toMatchObject({ withNoun: 'Bydlí v/ve dveřích.', lead: 'Bydlí v', tail: '' })
+    expect(plural.fields[0]?.acceptedForms).toEqual(['nich'])
+  })
+
+  it('starting the sentence, has only its first letter capitalised: Ke klíči jdu. / K ___ jdu., V/ve dveřích bydlím. / V ___ bydlím.', () => {
+    expect(pageOf([klíč, jítK], dativeSingular).page.sentence).toMatchObject({ withNoun: 'Ke klíči jdu.', lead: 'K', tail: 'jdu' })
+    expect(pageOf([dveře, bydletV], saved('loc')).page.sentence).toMatchObject({ withNoun: 'V/ve dveřích bydlím.', lead: 'V', tail: 'bydlím' })
+  })
+
+  it('lets the instrumental be asked after a preposition: S advokátem mluvím. / S ___ mluvím. (ním), Mluví s advokáty. (nimi)', () => {
+    const { page } = pageOf([advokát, mluvitS], { cells: ['ins-sg'] })
+    expect(page.sentence).toMatchObject({ withNoun: 'S advokátem mluvím.', lead: 'S', tail: 'mluvím' })
+    expect(page.fields[0]?.acceptedForms).toEqual(['ním'])
+    const plural = pageOf([advokát, mluvitS], { cells: ['ins-pl'] }, () => 0.99).page
+    expect(plural.sentence).toMatchObject({ withNoun: 'Mluví s advokáty.', lead: 'Mluví s' })
+    expect(plural.fields[0]?.acceptedForms).toEqual(['nimi'])
   })
 })
 

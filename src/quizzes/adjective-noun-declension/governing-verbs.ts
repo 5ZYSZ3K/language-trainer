@@ -11,7 +11,11 @@ export interface GoverningVerb {
   /** A word the sentence puts before the verb form, which is then always in the third person (Czech `to`: `To je`). */
   readonly subject?: string
   readonly case: GoverningCase
-  /** One that never changes its form (Czech: not `v`, `s`, `k` or `z`, which become `ve`, `se`, `ke`, `ze`). */
+  /**
+   * Czech: a non-syllabic preposition, kept in its non-syllabic form (`v`, `s`, `k`, `z`), whose form the page picks for
+   * each sentence (`ve vodě`, `v obchodě`; see PrepositionRule), or one that never changes its form; not `před`, `nad`,
+   * `pod`, `bez`, `od` or `přes`, which take a vowel before some words too (#19).
+   */
   readonly preposition?: string
   /** The variant a sentence shows for a person, where the verb dataset's first variant is the wrong one. */
   readonly show?: Readonly<Partial<Record<Person, string>>>

@@ -45,7 +45,7 @@ export interface GoverningVerbItem {
   verb: string
   /** A word before the verb form (`to`), which puts the form in the third person. */
   subject?: string
-  /** At most one, and one that never changes its form. */
+  /** At most one, as the governing verbs keep it: the page picks its form for each sentence (see PrepositionRule). */
   preposition?: string
   case: GoverningCase
   forms: Record<Person, string>
