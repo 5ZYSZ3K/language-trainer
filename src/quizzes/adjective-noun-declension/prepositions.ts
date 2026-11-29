@@ -13,6 +13,10 @@ export interface PrepositionRule {
   formBefore(preposition: string, word: string): string
 }
 
+/** A verb's `preposition`, if it has one, in the form `rule` gives it before `word` (see PrepositionRule.formBefore). */
+export const prepositionFormBefore = (rule: PrepositionRule, preposition: string | undefined, word: string): string | undefined =>
+  preposition === undefined ? undefined : rule.formBefore(preposition, word)
+
 /**
  * The preposition rule of each learned language, by language id. A pool of a sentence quiz needs one for its language (a
  * test checks that every provided pool has one); without it the quiz asks nothing and shows only its help.

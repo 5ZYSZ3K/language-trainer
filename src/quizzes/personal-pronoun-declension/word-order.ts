@@ -1,4 +1,4 @@
-import type { PrepositionRule } from '../adjective-noun-declension/prepositions'
+import { prepositionFormBefore, type PrepositionRule } from '../adjective-noun-declension/prepositions'
 import { nounCell, type GoverningCase } from '../adjective-noun-declension/sentence-items'
 import { capitalised } from '../adjective-noun-declension/sentence-page'
 import type { GrammaticalNumber } from '../noun-declension/cells'
@@ -47,7 +47,7 @@ export function sentenceOf(
   const nounFirst = position === 'start' || prepositionFirst
   /** The words before `word`, the noun's form or the pronoun, with the preposition in the form `word` needs. */
   const before = (word: string) => {
-    const prepositionForm = preposition === undefined ? undefined : prepositionRule.formBefore(preposition, word)
+    const prepositionForm = prepositionFormBefore(prepositionRule, preposition, word)
     return nounFirst ? [prepositionForm] : [subject, form, reflexive, prepositionForm]
   }
   const after = nounFirst ? [reflexive, form] : []

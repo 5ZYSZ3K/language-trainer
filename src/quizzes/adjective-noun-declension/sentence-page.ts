@@ -4,7 +4,7 @@ import type { CaseId, GrammaticalNumber } from '../noun-declension/cells'
 import { readFilter, saveFilter, type CellFilter } from '../noun-declension/filter'
 import type { QuizHost, QuizSettings } from '../quiz-type'
 import { FilterDraft, restrictedTo } from './filter'
-import type { PrepositionRule } from './prepositions'
+import { prepositionFormBefore, type PrepositionRule } from './prepositions'
 import { drawSentenceOf, named, splitItems, type SentenceDraw, type SentenceRules } from './sentence-draw'
 import { nounCell, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
 
@@ -99,7 +99,7 @@ export const capitalised = (text: string): string => text.charAt(0).toUpperCase(
 function leadOf(verb: SentenceDraw<SentenceNounItem, string, CaseId>['verb'], word: string, prepositionRule: PrepositionRule): string {
   if (!verb) return ''
   const { subject, preposition, forms } = verb.item
-  const prepositionForm = preposition === undefined ? undefined : prepositionRule.formBefore(preposition, word)
+  const prepositionForm = prepositionFormBefore(prepositionRule, preposition, word)
   return capitalised([subject, forms[verb.person], prepositionForm].filter((part) => part !== undefined).join(' '))
 }
 
