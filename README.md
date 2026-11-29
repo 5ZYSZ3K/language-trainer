@@ -738,7 +738,7 @@ still need to be reviewed.
   gives step 3 ("Předložka se většinou nevokalizuje, je-li druhou souhláskou neslabičné r (ř) nebo l", with the
   exceptions `tř`, `dř`, `sl`, `zr`, `zl`). There is no list of exceptions: the IJP's fixed phrases (`ve hře`, `ve
   mlýně`) are knowingly not covered, so `hra` gives `v hře`. The learner never types the preposition, and the page does
-  not explain the slash. The rule is the learned language's (`PREPOSITION_RULES`; Czech's is
+  not explain the slash. The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
   `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the three sentence quizzes; the data keeps the
   non-syllabic form.
 - The adjective's accepted forms come from the language's adjective declension generator (the round's case and
@@ -773,8 +773,8 @@ still need to be reviewed.
   of the drill. The sentence is the verb form, after its subject and with its preposition, capitalised, then a field for
   the pronoun and one for the noun, then a full stop: `Pomáháme ___ ___.`, `Mluvím o ___ ___.`, and in the nominative
   `To je ___ ___.` / `To jsou ___ ___.`. The noun never starts the sentence. A non-syllabic preposition takes the
-  form the pronoun after it needs, by the rule of adjectives with nouns (above); every form of `ten` starts with `t`
-  and a vowel, so in practice it is always non-syllabic: `s tím`, `v tom`, `k tomu`, `z toho`.
+  form the pronoun after it needs, by the preposition rule, as in adjectives with nouns (above); every form of `ten`
+  starts with `t` and a vowel, so in practice it is always non-syllabic: `s tím`, `v tom`, `k tomu`, `z toho`.
 - The pronoun's accepted form comes from the language's demonstrative pronoun table: the round's case and number, and
   the noun's gender, or its plural gender in the plural (`To jsou ty děti`, not `ta děti`). The noun's accepted forms
   are its cell's.
@@ -810,12 +810,12 @@ still need to be reviewed.
   the noun, the reflexive particle, which is always second, the verb form: `Advokáta se bojím.`, `Na advokáta se
   dívám.`, `O advokátovi mluvím.`. The first word is capitalised and a full stop ends the sentence. The page does not
   name the position: the sentence shows it, and there is no filter of positions. Sentences can be absurd.
-- Each of the two sentences writes a non-syllabic preposition in its own form, by the rule of adjectives with nouns
-  (above): the sentence with the noun takes it from the noun, and the one with the field from the pronoun, in its first
-  accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel, so the one with the field is
-  always non-syllabic: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above `K ___ jdu.`, `Bydlím v/ve
-  dveřích.` above `Bydlím v ___.` (`nich`). When the preposition starts the sentence, only its first letter is
-  capitalised: `V/ve dveřích bydlím.`, `Ke klíči jdu.`.
+- Each of the two sentences writes a non-syllabic preposition in its own form, by the preposition rule, as in
+  adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from the
+  pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel, so the
+  one with the field is always non-syllabic: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above
+  `K ___ jdu.`, `Bydlím v/ve dveřích.` above `Bydlím v ___.` (`nich`). When the preposition starts the sentence, only
+  its first letter is capitalised: `V/ve dveřích bydlím.`, `Ke klíči jdu.`.
 - The pronoun's accepted forms come from the language's personal pronoun table, for the round's case and number and the
   noun's gender, or its plural gender in the plural (`To jsou ony`, for `děti`), and depend on the position: after the
   verb, the forms without a preposition (`Pomáhám jemu / mu.`); after a preposition, only the forms after one (`Mluvím o

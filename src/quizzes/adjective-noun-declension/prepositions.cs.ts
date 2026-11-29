@@ -1,9 +1,9 @@
 import type { PrepositionRule } from './prepositions'
 
-// The Czech rule for a non-syllabic preposition, settled with the owner (#16). Its sources: the owner's teacher's handout
-// (Handout 5, p. 4), which gives the same or a similar consonant, a vowel or one consonant, and "often" before a group
-// of consonants; and the IJP's Vokalizace předložek (https://prirucka.ujc.cas.cz/?id=770), which agrees with it and
-// adds the second consonant r, ř or l, with its exceptions. There is no list of exceptions: the IJP's fixed phrases
+// The Czech preposition rule, settled with the owner (#16). Its sources: the owner's teacher's handout (Handout 5,
+// p. 4), which gives the same or a similar consonant, a vowel or one consonant, and "often" before a group of
+// consonants; and the IJP's Vokalizace předložek (https://prirucka.ujc.cas.cz/?id=770), which agrees with it and adds
+// the second consonant r, ř or l, with its exceptions. There is no list of exceptions: the IJP's fixed phrases
 // (`ve hře`, `ve mlýně`) are knowingly not covered.
 
 /** The consonants before which each non-syllabic preposition takes its syllabic form: the same one, or a similar one. */

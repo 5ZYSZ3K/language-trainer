@@ -159,6 +159,11 @@ _Avoid_: version (that is a numeral's), vocalised form, long form
 A non-syllabic preposition as it is, with no vowel: `v`, `s`, `k`, `z`.
 _Avoid_: plain form, short form
 
+**Preposition rule**:
+A learned language's rules for which form a non-syllabic preposition takes before a given word: its syllabic form,
+its non-syllabic form, or both, where either is right (`ve vodě`, `v domě`, `k/ke stolu`).
+_Avoid_: vocalisation rule
+
 ### Numerals
 
 **Range**:

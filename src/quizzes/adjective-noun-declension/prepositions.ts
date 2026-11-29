@@ -1,9 +1,9 @@
 import { czechPrepositions } from './prepositions.cs'
 
 /**
- * A learned language's rule for the form a preposition takes before a word. The data keeps a preposition in one form
- * (Czech: a non-syllabic preposition in its non-syllabic form, `s`); the page of every sentence quiz picks its form for
- * each sentence (`se sýrem`, `s obědem`).
+ * A learned language's preposition rule: the form a preposition takes before a word. The data keeps a preposition in
+ * one form (Czech: a non-syllabic preposition in its non-syllabic form, `s`); the page of every sentence quiz picks its
+ * form for each sentence (`se sýrem`, `s obědem`).
  */
 export interface PrepositionRule {
   /**
