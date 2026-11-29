@@ -5,7 +5,7 @@ import type { PersonalPronounItem } from './items'
 import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import { PersonalPronounPage } from './page'
 import { PERSONAL_PRONOUN_TABLES } from './tables'
-import { advokát, bátSe, bojovatProti, bydletV, dítě, dveře, jítK, klíč, mluvitS, pomáhat, být, zdraví } from './test-support'
+import { advokát, bátSe, bojovatProti, bydletV, dítě, dveře, jítK, klíč, mluvitS, pomáhat, být, škola, zdraví } from './test-support'
 
 // The page without its DOM: the shared sentence mount draws what this model says and hands it every key press and click.
 
@@ -80,13 +80,13 @@ describe('a non-syllabic preposition', () => {
     expect(page.sentence).toMatchObject({ withNoun: 'Jdou ke klíči.', lead: 'Jdou k', tail: '' })
     expect(page.fields[0]?.acceptedForms).toEqual(['němu'])
     const plural = pageOf([dveře, bydletV], saved('loc'), () => 0.99).page
-    expect(plural.sentence).toMatchObject({ withNoun: 'Bydlí v/ve dveřích.', lead: 'Bydlí v', tail: '' })
+    expect(plural.sentence).toMatchObject({ withNoun: 'Bydlí ve dveřích.', lead: 'Bydlí v', tail: '' })
     expect(plural.fields[0]?.acceptedForms).toEqual(['nich'])
   })
 
-  it('starting the sentence, has only its first letter capitalised: Ke klíči jdu. / K ___ jdu., V/ve dveřích bydlím. / V ___ bydlím.', () => {
+  it('starting the sentence, has only its first letter capitalised: Ke klíči jdu. / K ___ jdu., V/ve škole bydlím. / V ___ bydlím.', () => {
     expect(pageOf([klíč, jítK], dativeSingular).page.sentence).toMatchObject({ withNoun: 'Ke klíči jdu.', lead: 'K', tail: 'jdu' })
-    expect(pageOf([dveře, bydletV], saved('loc')).page.sentence).toMatchObject({ withNoun: 'V/ve dveřích bydlím.', lead: 'V', tail: 'bydlím' })
+    expect(pageOf([škola, bydletV], saved('loc')).page.sentence).toMatchObject({ withNoun: 'V/ve škole bydlím.', lead: 'V', tail: 'bydlím' })
   })
 
   it('lets the instrumental be asked after a preposition: S advokátem mluvím. / S ___ mluvím. (ním), Mluví s advokáty. (nimi)', () => {

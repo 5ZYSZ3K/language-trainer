@@ -32,6 +32,12 @@ export const caseLabelKey = <C extends CaseId>(caseId: C): `case.${C}` => `case.
 /** The key of the label of the field for the first blank's word, in a quiz of two fields: `field.<kind>`. */
 export const fieldLabelKey = <Kind extends string>(kind: Kind): `field.${Kind}` => `field.${kind}`
 
+/**
+ * The key of a remark's chip label, in a quiz whose variants have remarks: `remark.<code>`. Typed against the texts, so
+ * a remark without one is a compile error.
+ */
+export const remarkLabelKey = <Remark extends string>(code: Remark): `remark.${Remark}` => `remark.${code}`
+
 /** The key of a number's name: `number.<id>`. */
 export const numberLabelKey = (number: GrammaticalNumber): `number.${GrammaticalNumber}` => `number.${number}`
 

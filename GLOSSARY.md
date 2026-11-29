@@ -19,8 +19,9 @@ what is learned.
 _Avoid_: language (on its own), locale
 
 **Quiz type**:
-One kind of quiz: present-tense verb conjugation, noun declension, numerals, adjectives with nouns, demonstratives
-with nouns or personal pronouns. It owns its contract, its interaction, its meters and its texts. Its id is permanent.
+One kind of quiz: present-tense verb conjugation, noun declension, numerals, adjectives with nouns, demonstratives with
+nouns, personal pronouns or possessives with nouns. It owns its contract, its interaction, its meters and its texts. Its
+id is permanent.
 _Avoid_: exercise, mode, game
 
 **Source**:
@@ -46,8 +47,8 @@ A dataset that no adapter makes: one written by hand (the numerals ranges), or a
 **Joined dataset**:
 A manual dataset that a join makes from other datasets and hand-written input, rather than one scraped or written by
 hand: adjectives with nouns takes its nouns' forms, its verbs' forms and the adjectives paired with each noun, and
-demonstratives with nouns and personal pronouns the same without the adjectives. The build refuses one that differs
-from what its join would make of its inputs now.
+demonstratives with nouns, personal pronouns and possessives with nouns the same without the adjectives. The build
+refuses one that differs from what its join would make of its inputs now.
 
 **Join**:
 The build-time step that makes one joined dataset from its inputs, as an adapter makes a scraped one; also one run of
@@ -85,9 +86,9 @@ _Avoid_: version (that is a numeral's)
 
 **Remark**:
 A tag saying what is special about a noun's variant (*dual*, *before another noun*, *other meaning*), a personal
-pronoun's form (*less common*, *unstressed*, *IJP: animate only*) or a numeral's version (*less common*, *inverted
-order*, *masculine*); on a version, sometimes with the part of the number it is about. A noun's remark may have a shared
-explanation, the same for every noun that has it.
+pronoun's form (*less common*, *unstressed*, *IJP: animate only*), a possessive pronoun's form (*less common*) or a
+numeral's version (*less common*, *inverted order*, *masculine*); on a version, sometimes with the part of the number it
+is about. A noun's remark may have a shared explanation, the same for every noun that has it.
 
 **Explanation**:
 A noun's own hand-written note on its special variants, in every UI language.
@@ -129,8 +130,8 @@ _Avoid_: preferences
 What the learner has chosen to be asked. In noun declension it is the noun cells to see: only those are shown, all of
 them except the given cell are asked, and a random noun is only picked if at least one of its cells is asked. In the
 sentence quizzes it is the same set of cells, a case and a number each, over the cases the quiz offers (demonstratives
-with nouns and personal pronouns have no vocative), read as the forms a sentence may ask for: a noun is only drawn in a
-form that is ticked and that it has.
+with nouns, personal pronouns and possessives with nouns have no vocative), read as the forms a sentence may ask for: a
+noun is only drawn in a form that is ticked and that it has.
 
 ### Grammar
 
@@ -184,15 +185,16 @@ version.
 ### Sentence quizzes
 
 **Sentence quiz**:
-A quiz type whose round is a sentence built around a governing verb: adjectives with nouns, demonstratives with nouns
-and personal pronouns. They take their nouns from one list, and share the governing verbs.
+A quiz type whose round is a sentence built around a governing verb: adjectives with nouns, demonstratives with nouns,
+personal pronouns and possessives with nouns. They take their nouns from one list, and share the governing verbs.
 
 **Sentence**:
 What a round of a sentence quiz shows: a governing verb's form, after its subject and with its preposition if it has
-them, and blanks for what the learner types. In adjectives with nouns and demonstratives with nouns the blanks follow
-the verb, one for the adjective or the demonstrative pronoun and one for the noun (`Mluvím o ___ ___.`, `To je ___
-___.`); a vocative sentence has no verb (`___ ___!`). In personal pronouns the sentence is shown with its noun first
-(`Mluvím o advokátovi.`), then again with one blank for the personal pronoun in the noun's place (`Mluvím o ___.`).
+them, and blanks for what the learner types. In adjectives with nouns, demonstratives with nouns and possessives with
+nouns the blanks follow the verb, one for the adjective, the demonstrative pronoun or the possessive pronoun and one for
+the noun (`Mluvím o ___ ___.`, `To je ___ ___.`); a vocative sentence has no verb (`___ ___!`). In personal pronouns the
+sentence is shown with its noun first (`Mluvím o advokátovi.`), then again with one blank for the personal pronoun in
+the noun's place (`Mluvím o ___.`).
 
 **Position**:
 Where the noun stands in a sentence of personal pronouns, which decides the pronoun's accepted forms: *after the verb*
@@ -223,6 +225,16 @@ A pronoun of the third person (`on`, `ona`, `ono`) that stands for a noun, in th
 other forms after a preposition (`o něm`, `k ní`) than without one (`jemu`, `jí`), and some of its forms are unstressed
 (`ho`, `mu`). It has no vocative. The first and second persons are not practised.
 _Avoid_: base pronoun
+
+**Possessive pronoun**:
+`můj`, `tvůj` or `svůj`: a pronoun that says whose a noun is. It declines by that noun's case, number and gender, as an
+adjective does, and `tvůj` and `svůj` decline as `můj` does. `svůj` is never in the nominative, since its possessor is
+the sentence's subject (`To je můj advokát`, never `svůj`). Its vocative is not practised.
+
+**Possessor**:
+Whoever a possessive pronoun says the noun belongs to: the speaker for `můj`, the one spoken to for `tvůj`, the
+sentence's subject for `svůj`.
+_Avoid_: owner (that is the repository's maintainer)
 
 ### Building the data
 

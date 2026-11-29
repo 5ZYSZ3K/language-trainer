@@ -53,7 +53,7 @@ describe('a sentence', () => {
   })
 
   it('puts a non-syllabic preposition in the form the pronoun needs, so always non-syllabic: s tím, v tom, k tomu, z toho zdraví', () => {
-    // zdraví alone would take se, v/ve, k/ke and ze: the pronoun after the preposition decides, not the noun.
+    // zdraví alone would take se, ve, ke and ze: the pronoun after the preposition decides, not the noun.
     const leadOf = (verb: GoverningVerbItem) => pageOf([zdraví, verb], saved(verb.case)).page.sentence?.lead
     expect([mluvitS, bydletV, jítK, jítZ].map(leadOf)).toEqual(['Mluvím s', 'Bydlím v', 'Jdu k', 'Jdu z'])
     const { page } = pageOf([zdraví, mluvitS], saved('ins'))

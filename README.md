@@ -1,21 +1,23 @@
 # Language trainer
 
-A small, backendless website for practising how words inflect in a foreign language. Today it has six quizzes,
+A small, backendless website for practising how words inflect in a foreign language. Today it has seven quizzes,
 all for Czech. Two have data from the [Internetová jazyková příručka](https://prirucka.ujc.cas.cz/): present-tense
 verb conjugation and noun declension; each round shows one random word, you type its forms and check them cell by
-cell (or all at once). The other four follow the site's own rules (an *unverified* source, and the page says so):
+cell (or all at once). The other five follow the site's own rules (an *unverified* source, and the page says so):
 numerals asks you to write a random number in words and accepts every version those rules allow; adjectives with
 nouns shows a sentence such as `Pomáháme ___ ___.` with an adjective and a noun in their base forms, which you type
 together in the case the verb asks for; demonstratives with nouns does the same with the demonstrative pronoun
-(`ten`, `ta`, `to`) in the adjective's place (`Mluvím o tom advokátovi.`); and personal pronouns shows a sentence with
+(`ten`, `ta`, `to`) in the adjective's place (`Mluvím o tom advokátovi.`); personal pronouns shows a sentence with
 a noun, `Pomáhám advokátovi.`, then the same sentence with a field in the noun's place, `Pomáhám ___.`, for the
-personal pronoun that replaces it (`mu`). The scores are kept in your browser.
+personal pronoun that replaces it (`mu`); and possessives with nouns does what demonstratives with nouns does with
+a possessive pronoun (`můj`, `tvůj` or `svůj`) in the demonstrative's place (`Mluvím o svém advokátovi.`). The
+scores are kept in your browser.
 
 It is built to be hosted as a GitHub Pages project page from the `gh-pages` branch of
 <https://github.com/5ZYSZ3K/language-trainer> (default URL: <https://5zysz3k.github.io/language-trainer/>). The
 architecture lets other quiz types, other learned languages and other data sources be added without touching
 what exists (see *Adding things later*). The page draws a selector for whatever there is a choice of: today one
-dropdown under the heading with the six quizzes grouped by source, and a language dropdown as soon as a second
+dropdown under the heading with the seven quizzes grouped by source, and a language dropdown as soon as a second
 learned language exists.
 
 ## Words used in this repository
@@ -24,9 +26,9 @@ The words this README and the code use for the domain (language, UI language, so
 item, cell, adapter and the rest) are defined in [GLOSSARY.md](GLOSSARY.md). The ids behind them: languages `cs`;
 UI languages `en`, `cs`; sources `prirucka` (trusted) and `language-trainer`, the site's own rules (unverified); quiz
 types `verb-present-tense`, `noun-declension`, `numerals`, `adjective-noun-declension`,
-`demonstrative-noun-declension`, `personal-pronoun-declension`. A quiz type's id is permanent:
-it is the data file name and part of the score key. A dataset is one JSON file, an adapter is build-time code in
-`scraper/`, and a join is build-time code in `scripts/joins/`.
+`demonstrative-noun-declension`, `personal-pronoun-declension`, `possessive-noun-declension`. A quiz type's id is
+permanent: it is the data file name and part of the score key. A dataset is one JSON file, an adapter is build-time
+code in `scraper/`, and a join is build-time code in `scripts/joins/`.
 
 ## How it works
 
@@ -47,10 +49,11 @@ owner runs by hand.
    `data/cs/language-trainer/adjective-noun-declension.json`, from committed inputs alone: the noun dataset, the verb
    dataset, the pairing [`lists/cs/adjective-noun-declension.json`](lists/cs/adjective-noun-declension.json) and the
    governing verbs. `npm run join:cs:demonstratives` makes the one of demonstratives with nouns,
-   `data/cs/language-trainer/demonstrative-noun-declension.json`, and `npm run join:cs:personal-pronouns` the one of
-   personal pronouns, `data/cs/language-trainer/personal-pronoun-declension.json`, from the same inputs, the pairing's
-   adjectives aside. Run all three after a noun or verb scrape, or after editing the pairing or the governing verbs,
-   and commit the result. They fetch nothing.
+   `data/cs/language-trainer/demonstrative-noun-declension.json`, `npm run join:cs:personal-pronouns` the one of
+   personal pronouns, `data/cs/language-trainer/personal-pronoun-declension.json`, and `npm run join:cs:possessives`
+   the one of possessives with nouns, `data/cs/language-trainer/possessive-noun-declension.json`, from the same inputs,
+   the pairing's adjectives aside. Run all four after a noun or verb scrape, or after editing the pairing or the
+   governing verbs, and commit the result. They fetch nothing.
 3. **Build.** `npm run build` type-checks, runs `scripts/check-data.ts` (it fails the build on an invalid
    dataset, when no dataset holds any item, or when a joined dataset is out of step with its inputs), then Vite
    builds the page into `dist/`. Each dataset is bundled into the page as its own JavaScript chunk; the page fetches
@@ -73,6 +76,7 @@ npm run scrape:cs:nouns   # the same for the Czech nouns
 npm run join:cs:adjectives   # make the adjectives with nouns again from their inputs (see "Data" below)
 npm run join:cs:demonstratives   # the same for the demonstratives with nouns
 npm run join:cs:personal-pronouns   # the same for the personal pronouns
+npm run join:cs:possessives   # the same for the possessives with nouns
 ```
 
 To put a new version on the site:
@@ -83,6 +87,7 @@ npm run scrape:cs:nouns               # (one per list)
 npm run join:cs:adjectives            # after any scrape, or an edit of the pairing or the governing verbs
 npm run join:cs:demonstratives        # (one per joined dataset)
 npm run join:cs:personal-pronouns
+npm run join:cs:possessives
 git add data source-material && git commit   # the scraped and joined data lives in the repo
 npm run build
 npm run publish-pages                 # commits dist/ to the local gh-pages branch
@@ -99,11 +104,12 @@ removed from one is also removed from the data when the next scrape starts. The 
 words. Only the scraper and the joins read lists; the page picks words from the dataset alone.
 (`lists/cs/vocabulary/` is raw material, not read by anything.)
 
-The nouns of the sentence quizzes (adjectives with nouns, demonstratives with nouns and personal pronouns), and the
-adjectives each may be paired with, are in
+The nouns of the sentence quizzes (adjectives with nouns, demonstratives with nouns, personal pronouns and possessives
+with nouns), and the adjectives each may be paired with, are in
 [`lists/cs/adjective-noun-declension.json`](lists/cs/adjective-noun-declension.json) (see *Data*); every noun there
 must be an item of the noun dataset, so add it to the noun list and scrape it first. Then run
-`npm run join:cs:adjectives`, `npm run join:cs:demonstratives` and `npm run join:cs:personal-pronouns`.
+`npm run join:cs:adjectives`, `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns` and
+`npm run join:cs:possessives`.
 
 ## Data
 
@@ -245,8 +251,21 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
   demonstratives with nouns, with the personal pronoun's table in the demonstrative pronoun's: a noun one of whose cells
   the table gives no form for, in any position (at the start, the unstressed forms do not count). It also refuses a
-  reflexive verb whose form, for any person, does not end with its particle. The three joins share their code
-  (`scripts/joins/sentence.ts`), and `check-data` runs all three on every build.
+  reflexive verb whose form, for any person, does not end with its particle.
+- **Possessives with nouns** (`data/cs/language-trainer/possessive-noun-declension.json`, `manual: true`): a joined
+  dataset too, made by `npm run join:cs:possessives` from the same inputs as demonstratives with nouns.
+
+  Its items are exactly those of demonstratives with nouns: the nouns, in pairing order, without `adjectives`, vocative
+  cells, `non-final` variants or remarks, then the verbs, in module order, each the verb item of adjectives with nouns.
+  The contract checks both shapes as there (a noun with a vocative cell, or with a remark, is refused) and keeps a
+  noun's key apart from a verb's. The pronoun's forms and their remarks (`mí`, *less common*) are not data: the
+  language's possessive pronoun table decides them (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`, the
+  owner's, used as it is, for Czech).
+
+  The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
+  demonstratives with nouns, with the possessive pronoun table in the demonstrative pronoun's: a noun one of whose cells
+  the table gives no form for, for any of its three pronouns (`svůj` in the nominative too, though no sentence asks
+  it). The four joins share their code (`scripts/joins/sentence.ts`), and `check-data` runs all four on every build.
 - **Layout:** valid JSON formatted with [Prettier](https://prettier.io/) (the repository's Prettier config, if
   there is one, otherwise Prettier's defaults). The scraper formats the file as it saves it, so saving it from
   an editor that formats on save changes nothing.
@@ -501,11 +520,13 @@ src/
                (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over
                the noun quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of
                any sentence quiz whatever its round holds, TwoFieldSentencePage, the page of a quiz of two fields that
-               takes what fills the first blank, and SentencePageHost, what either takes from the shell and the
-               learned language, its preposition rule), all pure and tested, the texts every sentence quiz has
-               (sentence-texts.ts), and the DOM that draws the page
-               (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its round, and
-               mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView; filter-dialog.ts);
+               takes what fills the first blank, answerLineOf, a wrong field's answer line of forms and remark chips,
+               variantOf, the quiz's variant of one as an owner's table writes it (TableVariant), and
+               SentencePageHost, what either takes from the shell and the learned language, its preposition rule),
+               all pure and tested, the texts every sentence quiz has (sentence-texts.ts), and the DOM that
+               draws the page (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its
+               round, mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView, and
+               answerLineNodes, which draws an answer line for that view and for personal pronouns'; filter-dialog.ts);
                demonstrative-noun-declension is a sentence quiz made of them: its contract (items.ts), the owner's
                Czech demonstrative pronoun table (pointing-pronouns.ts, used as it is), its adapter to the quiz's ids
                (cs.ts) and the tables by language (tables.ts), what fills its first blank (page.ts), all pure and
@@ -514,7 +535,12 @@ src/
                (base-pronouns.ts, used as it is), its adapter to the quiz's ids (cs.ts) and the tables by language
                (tables.ts), the positions and the accepted forms in each (positions.ts), its draw (draw.ts), the word
                order of its sentence (word-order.ts) and its page without the DOM (page.ts), all pure and tested, and
-               its mount with its view of the round (mount.ts)
+               its mount with its view of the round (mount.ts); possessive-noun-declension is a sentence quiz of two
+               fields made of them, like demonstrative-noun-declension: its contract (items.ts), the owner's Czech
+               possessive pronoun table (possessive-pronouns.ts, used as it is), its adapter to the quiz's ids (cs.ts)
+               and the tables by language (tables.ts, with the remarks a form may have and the pronouns a sentence in
+               each case may ask), what fills its first blank, the pronoun drawn among those for the round's case
+               (page.ts), all pure and tested, and its mount (mount.ts)
   datasets/    the pool (language, source, quiz type), the dataset file's envelope and the loader of the bundled
                datasets
   registry.ts  findById(): how anything looks up an entry of a registry by its id
@@ -543,11 +569,12 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                each joined dataset is in step; publish-pages.ts: commits dist/ to the local gh-pages branch (tested
                against a temporary repo); registry.test.ts: checks the registries and the scraper's adapters against
                each other; join.ts: the command that writes a joined dataset (`npm run join:cs:adjectives`,
-               `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns`)
+               `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns`, `npm run join:cs:possessives`)
   joins/       the joined datasets (index.ts: `JOINS`), what a join is and reads (join.ts), what the joins of the
                sentence quizzes share (sentence.ts), and each join: adjective-noun-declension.ts, the Czech adjectives
-               with nouns, demonstrative-noun-declension.ts, the Czech demonstratives with nouns, and
-               personal-pronoun-declension.ts, the Czech personal pronouns (pure, tested)
+               with nouns, demonstrative-noun-declension.ts, the Czech demonstratives with nouns,
+               personal-pronoun-declension.ts, the Czech personal pronouns, and possessive-noun-declension.ts, the
+               Czech possessives with nouns (pure, tested)
 ```
 
 Rules the layout keeps: `src/` never imports from `scraper/` or `scripts/`, nor refers to `source-material/` (a
@@ -573,16 +600,19 @@ typed lists; nothing is discovered dynamically.
   `src/quizzes/adjective-noun-declension/`. Its noun item is a `SentenceNounItem` (sentence-items.ts, with the checks its
   contract is made of). A quiz of two fields, a word and the noun after the verb form, is a `TwoFieldSentencePage`
   (sentence-page.ts) made of its rules (`TwoFieldSentenceRules`: what fills the first blank, with its base form for a
-  noun and its accepted forms in a case and number, and the cases the quiz offers) and its meters; its texts have every
-  `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`, the first field's label, and `field.noun`; its
-  mount builds the page with what it takes from the shell and the learned language (`sentencePageHost`, the preposition
-  rule from `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
+  noun in a case and its variants in a case and number, each an accepted form with optional remarks, and the cases the
+  quiz offers) and its meters; its texts have every `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`,
+  the first field's label, `field.noun` and, for each remark its variants may have, `remark.<code>`, the chip that
+  follows a form with that remark in a wrong field's answer line (the compiler asks for it); its mount builds the page
+  with what it takes from the shell and the learned language (`sentencePageHost`, the preposition rule from
+  `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
   (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
   draw (made of the steps in sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its
   own view of the round to `mountSentenceRounds`. Its dataset is a joined dataset (below) whose join is
   `joinSentenceQuiz` (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithoutVocative`
-  makes the nouns of a quiz without the vocative) and `SentenceVerbRules` (`VERBS_AS_THEY_ARE` takes the governing verb
-  items as they are); a Czech one's `Join` is made by `czechSentenceJoin`.
+  makes the nouns of a quiz without the vocative, from the lookups of its word in a form, one per pronoun or position,
+  and refuses a noun with a cell where one gives no form) and `SentenceVerbRules` (`VERBS_AS_THEY_ARE` takes the
+  governing verb items as they are); a Czech one's `Join` is made by `czechSentenceJoin`.
 - **A source.** (It shows up in the selector as soon as a second source provides something for the language.)
   Add `src/sources/<id>.ts` (name, url, trust, license, attribution, `provides`) and register it
   in `src/sources/index.ts`. Add `scraper/sources/<id>/` with a request policy and one adapter per provided
@@ -606,9 +636,11 @@ typed lists; nothing is discovered dynamically.
   out of step with its inputs. A joined dataset for another learned language is one more `Join` the same way; for
   adjectives with nouns it also needs that language's governing verbs (`governing-verbs.<id>.ts`) and its adjective
   declension generator in `ADJECTIVE_DECLENSION_GENERATORS`, for demonstratives with nouns the same governing verbs
-  and its demonstrative pronoun table in `DEMONSTRATIVE_TABLES`, and for personal pronouns the same governing verbs and
-  its personal pronoun table in `PERSONAL_PRONOUN_TABLES`, and each of the three that language's preposition rule in
-  `PREPOSITION_RULES` (a test asks for a generator or a table, and for a preposition rule, for every provided pool).
+  and its demonstrative pronoun table in `DEMONSTRATIVE_TABLES`, for personal pronouns the same governing verbs and its
+  personal pronoun table in `PERSONAL_PRONOUN_TABLES`, and for possessives with nouns the same governing verbs and its
+  possessive pronoun table in `POSSESSIVE_TABLES`, with the pronouns whose possessor is the sentence's subject, which
+  the nominative never asks; and each of the four that language's preposition rule in `PREPOSITION_RULES` (a test asks
+  for a generator or a table, and for a preposition rule, for every provided pool).
 - **A UI language.** List it in `UI_LANGUAGES` (`src/i18n/index.ts`) and write the file the compiler then asks
   for in each set of texts (the shell's, `src/ui/`'s, each quiz type's, each learned language's); a missing key
   is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
@@ -721,27 +753,36 @@ still need to be reviewed.
   sentence as it should read: here the adjective, in its first accepted form. So the preposition before the fields
   takes the form the round's adjective form needs: `Mluvím se ___ ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`,
   `Bydlím v/ve ___ ___.` for `starý`. The adjective's base form is already shown above the sentence, so this gives
-  nothing away. The word's first two letters decide, whatever their case; `ch` and `dž` each count as one consonant,
+  nothing away. The word's first three letters decide, whatever their case; `ch` and `dž` each count as one consonant,
   the vowels are `a á e é ě i í o ó u ú ů y ý` and every other letter is a consonant. The first step that matches wins:
   1. The same or a similar consonant (`v` before `v` or `f`; `s` and `z` before `s`, `z`, `š` or `ž`; `k` before `k`
      or `g`): the syllabic form. `ve vodě`, `ve filmu`, `ve Vratislavi`, `se sýrem`, `se žampióny`, `ze školy`,
      `ze železa`, `ke kavárně`, `ke galerii`.
   2. A vowel, or one consonant and then a vowel: the non-syllabic form. `v obchodě`, `s obědem`, `k domu`,
      `z kavárny`, `k řece`, `s chatou`.
-  3. Two consonants, the second `r`, `ř` or `l`, except `tř`, `dř`, `sl`, `zr`, `zl`: the non-syllabic form.
-     `s bratrem`, `z Prahy`, `v trávě`, `k práci`, `s přísností`, `s hranolky`, `s chlebem`.
-  4. Otherwise both forms, non-syllabic first, joined by a slash with no spaces: `k/ke stolu`, `v/ve středu`,
-     `v/ve správě`, `s/se vstupem`, `z/ze čtvrti`, `v/ve dveřích`, `k/ke skoku`, `v/ve třech`, `z/ze dřeva`,
-     `k/ke slibu`, `k/ke zrodu`.
+  3. Two consonants, the second `r`, `ř` or `l`, except `tř`, `dř`, `sl`, `zr`, `zl`: the non-syllabic form, whatever
+     follows. `s bratrem`, `z Prahy`, `v trávě`, `k práci`, `s přísností`, `s hranolky`, `s chlebem`, `s prvním`,
+     `s plným`, `s hrdinou`, `z mrkve`.
+  4. Two consonants, the second the preposition's own, the same and not a similar one: the syllabic form.
+     `ve dveřích`, `ve svém`, `ve tvém`, `ve květnu`, `ve chvíli`, `ve Lvově`, `ke skoku`, `ke škole`, `se psem`,
+     `se vstupem`.
+  5. Three consonants: the syllabic form. `ke středu`, `ve skladišti`, `se vstupem`, `ze vzpomínek`, `ve středu`,
+     `ve správě`, `ze čtvrti`, `ve čtvrtek`, `se tvrdým`, `ke zvratnému`, `ve slzavém`.
+  6. Otherwise both forms, non-syllabic first, joined by a slash with no spaces: `k/ke stolu`, `v/ve škole`,
+     `s/se tvým`, `k/ke svému`, `z/ze tvého`, `v/ve třech`, `z/ze dřeva`, `k/ke slibu`, `k/ke zrodu`.
 
-  The sources are the owner's teacher's handout (Handout 5, p. 4), which gives steps 1, 2 and 4 ("often" before a group
+  The sources are the owner's teacher's handout (Handout 5, p. 4), which gives steps 1, 2 and 6 ("often" before a group
   of consonants), and the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), which agrees with them and
   gives step 3 ("Předložka se většinou nevokalizuje, je-li druhou souhláskou neslabičné r (ř) nebo l", with the
-  exceptions `tř`, `dř`, `sl`, `zr`, `zl`). There is no list of exceptions: the IJP's fixed phrases (`ve hře`, `ve
-  mlýně`) are knowingly not covered, so `hra` gives `v hře`. The learner never types the preposition, and the page does
-  not explain the slash. The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
-  `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the three sentence quizzes; the data keeps the
-  non-syllabic form.
+  exceptions `tř`, `dř`, `sl`, `zr`, `zl`), step 4 ("Zvláště frekventovaná je vokalizace tam, kde druhá souhláska
+  skupiny je stejná jako souhláska předložky", #21) and step 5 ("Před skupinou tří souhlásek neslabičné předložky
+  většinou vokalizujeme", #21). The IJP doesn't define a group of three consonants, and says nothing of a word whose
+  second consonant, `r` or `l`, is its syllable's vowel (`prst`, `vlk`): step 3 keeps its non-syllabic form even before
+  a third consonant (`s prvním`), a choice the owner may revisit. There is no list of exceptions: the IJP's fixed
+  phrases (`ve hře`, `ve mlýně`) are knowingly not covered, so `hra` gives `v hře`. The learner never types the
+  preposition, and the page does not explain the slash. The preposition rule is the learned language's
+  (`PREPOSITION_RULES`; Czech's is `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the four
+  sentence quizzes; the data keeps the non-syllabic form.
 - The adjective's accepted forms come from the language's adjective declension generator (the round's case and
   number, the noun's gender, and its plural gender in the plural); the noun's are its cell's. The matching rules are
   the usual ones. The special-character buttons and the typing shortcuts work in both fields.
@@ -815,8 +856,8 @@ still need to be reviewed.
   adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from the
   pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel, so the
   one with the field is always non-syllabic: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above
-  `K ___ jdu.`, `Bydlím v/ve dveřích.` above `Bydlím v ___.` (`nich`). When the preposition starts the sentence, only
-  its first letter is capitalised: `V/ve dveřích bydlím.`, `Ke klíči jdu.`.
+  `K ___ jdu.`, `Bydlím ve dveřích.` above `Bydlím v ___.` (`nich`). When the preposition starts the sentence, only
+  its first letter is capitalised: `V/ve škole bydlím.`, `Ke klíči jdu.`.
 - The pronoun's accepted forms come from the language's personal pronoun table, for the round's case and number and the
   noun's gender, or its plural gender in the plural (`To jsou ony`, for `děti`), and depend on the position: after the
   verb, the forms without a preposition (`Pomáhám jemu / mu.`); after a preposition, only the forms after one (`Mluvím o
@@ -833,6 +874,35 @@ still need to be reviewed.
 - **Filters.** The dialog, the 12 forms and the *The current filters leave nothing to ask for.* line are those of
   demonstratives with nouns, remembered per pool.
 - Scores, per pool: pronouns correct / checked. A skipped sentence counts nothing.
+- The source is the site's own rules (the pronoun forms are its table's), so the unverified warning is shown.
+
+### Possessives with nouns
+
+- It is demonstratives with nouns (above), with a possessive pronoun (`můj`, `tvůj` or `svůj`) in the demonstrative
+  pronoun's place. Each round draws a noun, a case, a number, a governing verb and a person and number for the verb, as
+  there, never the vocative, which the pronoun's table does not have; and after the case and number, the pronoun,
+  uniformly: one of the three, but in the nominative (`To je ___ ___.`, `To jsou ___ ___.`) only `můj` or `tvůj`, ½
+  each, because `svůj`'s possessor is the sentence's subject, here `to`, and `To je svůj advokát` is wrong. There is no
+  filter of pronouns.
+- Above the sentence: the round's pronoun in `ten`'s place, e.g. `svůj · advokát — 3. dative, singular`. The gender is
+  not shown. Any person goes with any pronoun: `Pomáhám tvému advokátovi.` and `Pomáháš svému advokátovi.` are both
+  grammatical (Czech often prefers `svůj` in the first and second person, but `můj` and `tvůj` are right too), and the
+  meaning is not part of the drill.
+- The pronoun's accepted forms come from the language's possessive pronoun table: the round's pronoun, case and number,
+  and the noun's gender, or its plural gender in the plural (`To jsou mé / moje děti`). Both variants of a pair count.
+  The noun's accepted forms are its cell's.
+- A checked field turns green with a ✓, or red with ✗ and every accepted form, in the table's order, joined by ` / `.
+  In the pronoun's answer line a form with remarks is followed by a chip per remark, in the UI language and styled like
+  personal pronouns' (and the noun quiz's): `mí` *less common* `/ moji`, and the same for `tví` and `sví` (`sví` only
+  in the table: no sentence asks `svůj` in the nominative). No other form has one.
+- A non-syllabic preposition takes the form the pronoun after it needs, in its first accepted form, by the preposition
+  rule, as in adjectives with nouns (above): `s mým`, `se svým`, `s/se tvým`, `ve svém`, `ve tvém`, `k mému`,
+  `k/ke tvému`, `ze svého`.
+- Enter, "Check all", "Skip" / "Next sentence", the matching rules, the filter dialog with its 12 forms (all ticked at
+  first), the *The current filters leave nothing to ask for.* line, the special-character buttons and the typing
+  shortcuts work as in demonstratives with nouns.
+- Scores, per pool: pronoun forms correct / checked, noun forms correct / checked, sentences fully correct /
+  completed. A skipped sentence counts only the fields it checked, and is not completed.
 - The source is the site's own rules (the pronoun forms are its table's), so the unverified warning is shown.
 
 ### All quizzes

@@ -26,10 +26,49 @@ export const agreementOf = <C extends CaseId>(noun: SentenceNounItem, caseId: C,
   pluralGender: noun.pluralGender,
 })
 
-/** What fills the first blank of a quiz of two fields, and which cases it offers (see SentenceRules), with the forms it accepts. */
-export interface TwoFieldSentenceRules<Noun extends SentenceNounItem, Kind extends string, C extends CaseId> extends SentenceRules<Noun, Kind, C> {
-  /** Every accepted form of the first blank's word, given by its base form, in `form`: from a generator or a table. */
-  acceptedForms(baseForm: string, form: AgreementForm<C>): string[]
+/** One variant of a word in a form: its value, an accepted form, and its remarks (`Remark`, the codes it may have), if it has any. */
+export interface SentenceVariant<Remark extends string = never> {
+  readonly value: string
+  readonly remarks?: readonly Remark[]
+}
+
+/**
+ * A variant as an owner's table writes it: its value alone, or its value with its remarks. An adapter that types the
+ * table's variants by `Remark`, the codes its quiz has a chip for, does not compile while the table has a remark the quiz
+ * has no chip for.
+ */
+export type TableVariant<Remark extends string> = string | { readonly value: string; readonly remarks: readonly Remark[] }
+
+/** A variant as an owner's table writes it (see TableVariant), as the quiz's variant. */
+export const variantOf = <Remark extends string>(variant: TableVariant<Remark>): SentenceVariant<Remark> =>
+  typeof variant === 'string' ? { value: variant } : { value: variant.value, remarks: [...variant.remarks] }
+
+/** One piece of a field's answer line: an accepted form, or the chip of one of its remarks. */
+export type AnswerPart<Remark extends string = never> = { readonly kind: 'form'; readonly value: string } | { readonly kind: 'remark'; readonly code: Remark }
+
+/** The answer line of `variants`: every accepted form, in their order, each one with remarks followed by a chip per remark. */
+export const answerLineOf = <Remark extends string>(variants: readonly SentenceVariant<Remark>[]): AnswerPart<Remark>[] =>
+  variants.flatMap((variant): AnswerPart<Remark>[] => [
+    { kind: 'form', value: variant.value },
+    ...(variant.remarks ?? []).map((code): AnswerPart<Remark> => ({ kind: 'remark', code })),
+  ])
+
+/**
+ * What fills the first blank of a quiz of two fields, and which cases it offers (see SentenceRules), with the forms it
+ * accepts. `Remark` is the remarks its variants may have, each with a chip in the quiz's texts (`remark.<code>`); none
+ * by default.
+ */
+export interface TwoFieldSentenceRules<
+  Noun extends SentenceNounItem,
+  Kind extends string,
+  C extends CaseId,
+  Remark extends string = never,
+> extends SentenceRules<Noun, Kind, C> {
+  /**
+   * Every variant of the first blank's word, given by its base form, in `form`, in order: from a generator or a table.
+   * Their values are the accepted forms.
+   */
+  acceptedForms(baseForm: string, form: AgreementForm<C>): readonly SentenceVariant<Remark>[]
 }
 
 /**
@@ -72,9 +111,14 @@ export interface SentenceRoundDeps<C extends CaseId> extends SentencePageHost {
 }
 
 /** What the page of a sentence quiz of two fields is handed (see TwoFieldSentencePage). */
-export interface TwoFieldSentencePageDeps<Noun extends SentenceNounItem, Kind extends string, C extends CaseId> extends SentencePageHost {
+export interface TwoFieldSentencePageDeps<
+  Noun extends SentenceNounItem,
+  Kind extends string,
+  C extends CaseId,
+  Remark extends string = never,
+> extends SentencePageHost {
   readonly items: readonly (Noun | GoverningVerbItem)[]
-  readonly rules: TwoFieldSentenceRules<Noun, Kind, C>
+  readonly rules: TwoFieldSentenceRules<Noun, Kind, C, Remark>
   readonly meters: SentenceMeters
 }
 
@@ -94,7 +138,7 @@ export type Sentence<Kind extends string, C extends CaseId> = {
   readonly end: '.' | '!'
 } & { readonly [K in Kind]: string }
 
-/** One of the round's fields: its state and, to show once it is checked, every form it accepts. */
+/** One of the round's fields: its state and every form it accepts, its variants' values in order (its answer line is the page's). */
 export interface Field {
   readonly state: CellState
   readonly acceptedForms: readonly string[]
@@ -228,15 +272,30 @@ export abstract class SentenceRoundPage<Draw, C extends CaseId> {
 }
 
 /**
+ * A round of a sentence quiz of two fields: as drawn (see drawSentenceOf), with what its fields accept, worked out once
+ * as it is drawn: the first blank's variants in the round's form, from the quiz's rules, and the noun's cell of the case
+ * and number.
+ */
+type TwoFieldRound<Noun extends SentenceNounItem, Kind extends string, C extends CaseId, Remark extends string> = SentenceDraw<Noun, Kind, C> & {
+  readonly wordVariants: readonly SentenceVariant<Remark>[]
+  readonly nounCell: Cell
+}
+
+/**
  * The page of a sentence quiz of two fields without its DOM (see SentenceRoundPage): a word in the first blank and the
  * noun in the second, after the verb form. What fills the first blank, the cases offered and the meters are the quiz's
  * (`deps.rules`, `deps.meters`).
  */
-export class TwoFieldSentencePage<Noun extends SentenceNounItem, Kind extends string, C extends CaseId> extends SentenceRoundPage<SentenceDraw<Noun, Kind, C>, C> {
+export class TwoFieldSentencePage<
+  Noun extends SentenceNounItem,
+  Kind extends string,
+  C extends CaseId,
+  Remark extends string = never,
+> extends SentenceRoundPage<TwoFieldRound<Noun, Kind, C, Remark>, C> {
   private readonly nouns: Noun[]
   private readonly verbs: GoverningVerbItem[]
 
-  constructor(private readonly deps: TwoFieldSentencePageDeps<Noun, Kind, C>) {
+  constructor(private readonly deps: TwoFieldSentencePageDeps<Noun, Kind, C, Remark>) {
     super({ ...deps, cases: deps.rules.cases })
     const { nouns, verbs } = splitItems(deps.items)
     this.nouns = nouns
@@ -256,15 +315,33 @@ export class TwoFieldSentencePage<Noun extends SentenceNounItem, Kind extends st
     return { ...named(this.kind, this.draw[this.kind]), noun: noun.prompt, caseId, number, lead, end: verb ? '.' : '!' }
   }
 
-  /** A new round (see drawSentenceOf). */
-  protected drawRound(filter: CellFilter, previous: SentenceDraw<Noun, Kind, C> | undefined, random: () => number) {
-    return drawSentenceOf(this.deps.rules, this.nouns, this.verbs, filter, previous?.noun, random)
+  /**
+   * Each field's answer line, in field order (see answerLineOf): nothing while it is open or once it is right; once it is
+   * wrong, the word's variants with their chips, or the noun's forms. None when there is nothing to ask.
+   */
+  get answerLines(): readonly (readonly AnswerPart<Remark>[])[] {
+    if (!this.draw) return []
+    // A noun of a sentence quiz has no remarks.
+    const nounForms = this.draw.nounCell.acceptedForms.map(({ value }) => ({ value }))
+    const lines = [answerLineOf(this.draw.wordVariants), answerLineOf<Remark>(nounForms)]
+    return this.fields.map((field, i) => (field.state === 'wrong' ? lines[i]! : []))
   }
 
-  /** The first blank's cell (its forms from the quiz's rules) and the noun's (its cell of the case and number). */
-  protected cellsOf(draw: SentenceDraw<Noun, Kind, C>): Cell[] {
+  /** A new round (see drawSentenceOf), with the first blank's variants and the noun's cell in its form (see TwoFieldRound). */
+  protected drawRound(
+    filter: CellFilter,
+    previous: TwoFieldRound<Noun, Kind, C, Remark> | undefined,
+    random: () => number,
+  ): TwoFieldRound<Noun, Kind, C, Remark> | undefined {
+    const draw = drawSentenceOf(this.deps.rules, this.nouns, this.verbs, filter, previous?.noun, random)
+    if (!draw) return undefined
     const { noun, caseId, number } = draw
-    const forms = this.deps.rules.acceptedForms(draw[this.kind], agreementOf(noun, caseId, number))
-    return [{ id: this.kind, acceptedForms: forms.map((value) => ({ value })) }, nounCell(noun, caseId, number)]
+    const wordVariants = this.deps.rules.acceptedForms(draw[this.kind], agreementOf(noun, caseId, number))
+    return { ...draw, wordVariants, nounCell: nounCell(noun, caseId, number) }
+  }
+
+  /** The first blank's cell (its variants' values, from the quiz's rules) and the noun's (its cell of the case and number). */
+  protected cellsOf(round: TwoFieldRound<Noun, Kind, C, Remark>): Cell[] {
+    return [{ id: this.kind, acceptedForms: round.wordVariants.map(({ value }) => ({ value })) }, round.nounCell]
   }
 }

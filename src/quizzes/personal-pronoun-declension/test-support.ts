@@ -41,5 +41,8 @@ export const mluvitS = verb('mluvit', 'ins', ['mluvím', 'mluvíš', 'mluví', '
 /** Inanimate masculine, with its dative singular only: `ke klíči`. */
 export const klíč: SentenceNounItem = { kind: 'noun', prompt: 'klíč', gender: 'm. neživ.', cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'klíči' }] }] }
 
+/** Feminine, with its locative singular only: `v/ve škole`, both forms. */
+export const škola: SentenceNounItem = { kind: 'noun', prompt: 'škola', gender: 'ž.', cells: [{ id: 'loc-sg', acceptedForms: [{ value: 'škole' }] }] }
+
 /** A governing verb of every case, as the Czech module has them. */
 export const verbs: PronounVerbItem[] = [být, bátSe, bydletU, pomáhat, věřit, děkovat, bojovatProti, vidět, dívatSeNa, mluvitO, hýbat]

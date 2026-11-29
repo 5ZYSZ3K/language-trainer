@@ -11,15 +11,15 @@ export type Draw = SentenceDraw<PairedNounItem, 'adjective', CaseId>
 export const ADJECTIVE_DRAW: SentenceRules<PairedNounItem, 'adjective', CaseId> = {
   kind: 'adjective',
   cases: nounCaseIds,
-  baseForm: (noun, random) => pickNext(noun.adjectives, undefined, random),
+  baseForm: (noun, _caseId, random) => pickNext(noun.adjectives, undefined, random),
 }
 
 /** The dataset's nouns and its governing verbs, each in dataset order. */
 export const splitItems = (items: readonly AdjectiveNounItem[]): { nouns: PairedNounItem[]; verbs: GoverningVerbItem[] } => splitSentenceItems(items)
 
 /**
- * A new round, each part drawn uniformly in turn: a noun (never `previous` again, unless it is the only one), one of
- * its adjectives, a case, a number, a governing verb followed by that case and a person and number for the verb (see
+ * A new round, each part drawn uniformly in turn: a noun (never `previous` again, unless it is the only one), a case, a
+ * number, one of the noun's adjectives, a governing verb followed by that case and a person and number for the verb (see
  * drawSentenceOf, the draw every sentence quiz shares). Undefined when nothing is left to draw.
  */
 export const drawSentence = (

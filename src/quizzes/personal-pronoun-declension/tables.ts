@@ -1,5 +1,5 @@
 import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
-import type { AgreementForm } from '../adjective-noun-declension/sentence-page'
+import type { AgreementForm, SentenceVariant } from '../adjective-noun-declension/sentence-page'
 import { czechPersonalPronouns } from './cs'
 
 /**
@@ -11,10 +11,7 @@ export const PRONOUN_REMARKS = ['less-commonly-used', 'unstressed-not-sentence-i
 export type PronounRemark = (typeof PRONOUN_REMARKS)[number]
 
 /** One variant of the personal pronoun in a form: its value, an accepted form, and its remarks, if it has any. */
-export interface PronounVariant {
-  readonly value: string
-  readonly remarks?: readonly PronounRemark[]
-}
+export type PronounVariant = SentenceVariant<PronounRemark>
 
 /**
  * A learned language's personal pronoun of the third person (`on`, `ona`, `ono`): its variants for each case but the

@@ -8,10 +8,12 @@ import {
   GOVERNING_CASES,
   isGoverningCase,
   PERSONS,
+  type GoverningCase,
   type GoverningVerbItem,
   type Person,
   type SentenceNounItem,
 } from '../../src/quizzes/adjective-noun-declension/sentence-items'
+import { agreementOf, type AgreementForm } from '../../src/quizzes/adjective-noun-declension/sentence-page'
 import { nounCellId, nounDeclensionContract, partsOf, type NounItem, type NounRemarkCode } from '../../src/quizzes/noun-declension'
 import { verbPresentTenseContract } from '../../src/quizzes/verb-present-tense'
 import { parseInput, type Join, type JoinResult } from './join'
@@ -57,16 +59,26 @@ export interface SentenceVerbRules<Verb extends GoverningVerbItem> {
 }
 
 /**
- * The nouns of a sentence quiz whose first blank's word has no vocative (demonstratives with nouns, personal pronouns):
- * read from the pairing's nouns alone, not their adjectives, and each without its vocative cells, which the quiz never
- * asks. A noun is refused where `formProblem` finds a cell the word has no form in; `word` names the word in the
- * message (`the demonstrative pronoun`).
+ * One lookup of the first blank's word in a form, as a quiz's table gives it: the values of its variants, and, where the
+ * word has more than one lookup in a form, which one this is, as a problem names it after the cell (`for svůj`, `after
+ * the verb`).
  */
-export function nounsWithoutVocative(
-  genders: readonly string[],
-  word: string,
-  formProblem: (noun: SentenceNounItem) => string | undefined,
-): SentenceNounRules<SentenceNounItem, true> {
+export interface WordLookup {
+  readonly values: readonly string[]
+  readonly where?: string
+}
+
+/** The lookups of the first blank's word in `form`, the form it takes in one cell of a noun (see WordLookup). */
+export type WordLookups = (form: AgreementForm<GoverningCase>) => readonly WordLookup[]
+
+/**
+ * The nouns of a sentence quiz whose first blank's word has no vocative (demonstratives with nouns, personal pronouns,
+ * possessives with nouns): read from the pairing's nouns alone, not their adjectives, and each without its vocative
+ * cells, which the quiz never asks. A noun is refused at the first of its cells where `lookups`, given the form the word
+ * takes there, throws or gives a lookup with no form but blanks; `word` names the word in the message (`the
+ * demonstrative pronoun`).
+ */
+export function nounsWithoutVocative(genders: readonly string[], word: string, lookups: WordLookups): SentenceNounRules<SentenceNounItem, true> {
   return {
     entry: 'a noun and its gender',
     genders,
@@ -74,10 +86,28 @@ export function nounsWithoutVocative(
     own: () => true,
     make: ({ cells, ...noun }) => ({ ...noun, cells: cells.filter((cell) => isGoverningCase(partsOf(cell.id)?.caseId)) }),
     problems(item, noun) {
-      const problem = formProblem(item)
+      const problem = formProblem(item, lookups)
       return problem === undefined ? [] : [`${noun}: ${word} has no form in ${problem}`]
     },
   }
+}
+
+/**
+ * Where, and why, the first blank's word has no form for `noun` (see nounsWithoutVocative): the first cell of the noun
+ * where `lookups` throws, with its message, or gives a lookup with no form but blanks, with which one it is.
+ */
+function formProblem(noun: SentenceNounItem, lookups: WordLookups): string | undefined {
+  for (const cell of noun.cells) {
+    const parts = partsOf(cell.id)
+    if (!parts || !isGoverningCase(parts.caseId)) continue
+    try {
+      const empty = lookups(agreementOf(noun, parts.caseId, parts.number)).find(({ values }) => values.every((value) => value.trim() === ''))
+      if (empty) return empty.where === undefined ? cell.id : `${cell.id} ${empty.where}`
+    } catch (error) {
+      return `${cell.id}: ${error instanceof Error ? error.message : String(error)}`
+    }
+  }
+  return undefined
 }
 
 /** The governing verb items as they are: what adjectives with nouns and demonstratives with nouns make. */
