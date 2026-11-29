@@ -90,7 +90,7 @@ describe('a wrong field’s answer line', () => {
     const lineOf = (random: () => number) => {
       const { page } = pageOf([advokát, být], nominativePlural, random)
       page.checkAll(['', ''])
-      return page.answers
+      return page.answerLines
     }
     expect(lineOf(MŮJ)).toEqual([
       [{ kind: 'form', value: 'mí' }, { kind: 'remark', code: 'less-commonly-used' }, { kind: 'form', value: 'moji' }],
@@ -107,20 +107,20 @@ describe('a wrong field’s answer line', () => {
   it('has no chip anywhere else: mé / moje děti, mému advokátovi', () => {
     const children = pageOf([dítě, být], nominativePlural).page
     children.checkAll(['', ''])
-    expect(children.answers[0]).toEqual([
+    expect(children.answerLines[0]).toEqual([
       { kind: 'form', value: 'mé' },
       { kind: 'form', value: 'moje' },
     ])
     const lawyer = pageOf([advokát, pomáhat], dative).page
     lawyer.checkAll(['', ''])
-    expect(lawyer.answers).toEqual([[{ kind: 'form', value: 'mému' }], [{ kind: 'form', value: 'advokátovi' }]])
+    expect(lawyer.answerLines).toEqual([[{ kind: 'form', value: 'mému' }], [{ kind: 'form', value: 'advokátovi' }]])
   })
 
   it('shows nothing while a field is open, or once it is right', () => {
     const { page } = pageOf([advokát, být], nominativePlural)
-    expect(page.answers).toEqual([[], []])
+    expect(page.answerLines).toEqual([[], []])
     page.enter(0, 'moji')
-    expect(page.answers).toEqual([[], []])
+    expect(page.answerLines).toEqual([[], []])
   })
 })
 
@@ -221,7 +221,7 @@ describe('the filter dialog', () => {
     expect(saved()).toEqual({ cells: [] })
     expect(page.sentence).toBeUndefined()
     expect(page.fields).toEqual([])
-    expect(page.answers).toEqual([])
+    expect(page.answerLines).toEqual([])
     expect(page.complete).toBe(true)
 
     page.checkAll([])

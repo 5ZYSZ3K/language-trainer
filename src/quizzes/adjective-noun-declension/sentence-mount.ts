@@ -264,7 +264,7 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
     checkKey: 'checkAll',
     attach(find, htmlLang) {
       for (const element of [find('#word'), find('#noun'), find('#sentence')]) element.lang = htmlLang
-      const answers = [...find('#sentence').querySelectorAll<HTMLElement>('.answer-forms')]
+      const answerLineEls = [...find('#sentence').querySelectorAll<HTMLElement>('.answer-forms')]
       const leadEl = find('#lead')
       return () => {
         const sentence = page!.sentence!
@@ -276,7 +276,7 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
         find('#end').textContent = sentence.end
         // Only a wrong field shows its answer line. All of it is bold here, the slashes too, as it has always been in a
         // quiz of two fields; a chip is not (see .remark).
-        page!.answers.forEach((parts, i) => answers[i]!.replaceChildren(...answerLineNodes(parts, t)))
+        page!.answerLines.forEach((parts, i) => answerLineEls[i]!.replaceChildren(...answerLineNodes(parts, t)))
       }
     },
   }

@@ -272,6 +272,16 @@ export abstract class SentenceRoundPage<Draw, C extends CaseId> {
 }
 
 /**
+ * A round of a sentence quiz of two fields: as drawn (see drawSentenceOf), with what its fields accept, worked out once
+ * as it is drawn: the first blank's variants in the round's form, from the quiz's rules, and the noun's cell of the case
+ * and number.
+ */
+type TwoFieldRound<Noun extends SentenceNounItem, Kind extends string, C extends CaseId, Remark extends string> = SentenceDraw<Noun, Kind, C> & {
+  readonly wordVariants: readonly SentenceVariant<Remark>[]
+  readonly nounCell: Cell
+}
+
+/**
  * The page of a sentence quiz of two fields without its DOM (see SentenceRoundPage): a word in the first blank and the
  * noun in the second, after the verb form. What fills the first blank, the cases offered and the meters are the quiz's
  * (`deps.rules`, `deps.meters`).
@@ -281,7 +291,7 @@ export class TwoFieldSentencePage<
   Kind extends string,
   C extends CaseId,
   Remark extends string = never,
-> extends SentenceRoundPage<SentenceDraw<Noun, Kind, C>, C> {
+> extends SentenceRoundPage<TwoFieldRound<Noun, Kind, C, Remark>, C> {
   private readonly nouns: Noun[]
   private readonly verbs: GoverningVerbItem[]
 
@@ -309,29 +319,29 @@ export class TwoFieldSentencePage<
    * Each field's answer line, in field order (see answerLineOf): nothing while it is open or once it is right; once it is
    * wrong, the word's variants with their chips, or the noun's forms. None when there is nothing to ask.
    */
-  get answers(): readonly (readonly AnswerPart<Remark>[])[] {
+  get answerLines(): readonly (readonly AnswerPart<Remark>[])[] {
     if (!this.draw) return []
-    const { noun, caseId, number } = this.draw
     // A noun of a sentence quiz has no remarks.
-    const nounForms = nounCell(noun, caseId, number).acceptedForms.map(({ value }) => ({ value }))
-    const lines = [answerLineOf(this.variantsOf(this.draw)), answerLineOf<Remark>(nounForms)]
+    const nounForms = this.draw.nounCell.acceptedForms.map(({ value }) => ({ value }))
+    const lines = [answerLineOf(this.draw.wordVariants), answerLineOf<Remark>(nounForms)]
     return this.fields.map((field, i) => (field.state === 'wrong' ? lines[i]! : []))
   }
 
-  /** A new round (see drawSentenceOf). */
-  protected drawRound(filter: CellFilter, previous: SentenceDraw<Noun, Kind, C> | undefined, random: () => number) {
-    return drawSentenceOf(this.deps.rules, this.nouns, this.verbs, filter, previous?.noun, random)
+  /** A new round (see drawSentenceOf), with the first blank's variants and the noun's cell in its form (see TwoFieldRound). */
+  protected drawRound(
+    filter: CellFilter,
+    previous: TwoFieldRound<Noun, Kind, C, Remark> | undefined,
+    random: () => number,
+  ): TwoFieldRound<Noun, Kind, C, Remark> | undefined {
+    const draw = drawSentenceOf(this.deps.rules, this.nouns, this.verbs, filter, previous?.noun, random)
+    if (!draw) return undefined
+    const { noun, caseId, number } = draw
+    const wordVariants = this.deps.rules.acceptedForms(draw[this.kind], agreementOf(noun, caseId, number))
+    return { ...draw, wordVariants, nounCell: nounCell(noun, caseId, number) }
   }
 
   /** The first blank's cell (its variants' values, from the quiz's rules) and the noun's (its cell of the case and number). */
-  protected cellsOf(draw: SentenceDraw<Noun, Kind, C>): Cell[] {
-    const { noun, caseId, number } = draw
-    return [{ id: this.kind, acceptedForms: this.variantsOf(draw).map(({ value }) => ({ value })) }, nounCell(noun, caseId, number)]
-  }
-
-  /** The first blank's variants in the round's form, from the quiz's rules. */
-  private variantsOf(draw: SentenceDraw<Noun, Kind, C>): readonly SentenceVariant<Remark>[] {
-    const { noun, caseId, number } = draw
-    return this.deps.rules.acceptedForms(draw[this.kind], agreementOf(noun, caseId, number))
+  protected cellsOf(round: TwoFieldRound<Noun, Kind, C, Remark>): Cell[] {
+    return [{ id: this.kind, acceptedForms: round.wordVariants.map(({ value }) => ({ value })) }, round.nounCell]
   }
 }
