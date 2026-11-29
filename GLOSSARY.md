@@ -224,6 +224,16 @@ other forms after a preposition (`o něm`, `k ní`) than without one (`jemu`, `j
 (`ho`, `mu`). It has no vocative. The first and second persons are not practised.
 _Avoid_: base pronoun
 
+**Possessive pronoun**:
+`můj`, `tvůj` or `svůj`: a pronoun that says whose a noun is. It declines by that noun's case, number and gender, as an
+adjective does, and `tvůj` and `svůj` decline as `můj` does. `svůj` is never in the nominative, since its possessor is
+the sentence's subject (`To je můj advokát`, never `svůj`). Its vocative is not practised.
+
+**Possessor**:
+Whoever a possessive pronoun says the noun belongs to: the speaker for `můj`, the one spoken to for `tvůj`, the
+sentence's subject for `svůj`.
+_Avoid_: owner (that is the repository's maintainer)
+
 ### Building the data
 
 **List**:
