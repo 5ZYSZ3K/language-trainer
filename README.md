@@ -1,6 +1,6 @@
 # Language trainer
 
-A small, backendless website for practising how words inflect in a foreign language. Today it has seven quizzes,
+A small, backendless website for practising how words inflect in a foreign language. Today it has eight quizzes,
 all for Czech. Two have data from the [Internetová jazyková příručka](https://prirucka.ujc.cas.cz/): present-tense
 verb conjugation and noun declension; each round shows one random word, you type its forms and check them cell by
 cell (or all at once). The other five follow the site's own rules (an *unverified* source, and the page says so):
@@ -11,23 +11,25 @@ together in the case the verb asks for; demonstratives with nouns does the same 
 a noun, `Pomáhám advokátovi.`, then the same sentence with a field in the noun's place, `Pomáhám ___.`, for the
 personal pronoun that replaces it (`mu`); and possessives with nouns does what demonstratives with nouns does with
 a possessive pronoun (`můj`, `tvůj` or `svůj`) in the demonstrative's place (`Mluvím o svém advokátovi.`). The
-scores are kept in your browser.
+eighth is temporary: translation from Polish shows a Polish word from two vocabulary pages of a Czech course's
+handouts, and you type its Czech (see *Translation from Polish*). The scores are kept in your browser.
 
 It is built to be hosted as a GitHub Pages project page from the `gh-pages` branch of
 <https://github.com/5ZYSZ3K/language-trainer> (default URL: <https://5zysz3k.github.io/language-trainer/>). The
 architecture lets other quiz types, other learned languages and other data sources be added without touching
 what exists (see *Adding things later*). The page draws a selector for whatever there is a choice of: today one
-dropdown under the heading with the seven quizzes grouped by source, and a language dropdown as soon as a second
+dropdown under the heading with the eight quizzes grouped by source, and a language dropdown as soon as a second
 learned language exists.
 
 ## Words used in this repository
 
 The words this README and the code use for the domain (language, UI language, source, quiz type, dataset, pool,
 item, cell, adapter and the rest) are defined in [GLOSSARY.md](GLOSSARY.md). The ids behind them: languages `cs`;
-UI languages `en`, `cs`; sources `prirucka` (trusted) and `language-trainer`, the site's own rules (unverified); quiz
-types `verb-present-tense`, `noun-declension`, `numerals`, `adjective-noun-declension`,
-`demonstrative-noun-declension`, `personal-pronoun-declension`, `possessive-noun-declension`. A quiz type's id is
-permanent: it is the data file name and part of the score key. A dataset is one JSON file, an adapter is build-time
+UI languages `en`, `cs`; sources `prirucka` (trusted), `handouts`, a Czech course's handouts (trusted, temporary), and
+`language-trainer`, the site's own rules (unverified); quiz types `verb-present-tense`, `noun-declension`, `numerals`,
+`adjective-noun-declension`, `demonstrative-noun-declension`, `personal-pronoun-declension`,
+`possessive-noun-declension`, `translation-from-polish` (temporary). A quiz type's id is permanent: it is the data
+file name and part of the score key, and a removed quiz type's id is never used again. A dataset is one JSON file, an adapter is build-time
 code in `scraper/`, and a join is build-time code in `scripts/joins/`.
 
 ## How it works
@@ -167,6 +169,19 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
   Each round picks a range, all equally likely, then a number in it. The four ranges are 0–100 (uniform), 101–2 000,
   2 001–1 000 000 and 1 000 001–999 999 999 999 (log). The accepted versions of a number are not data: the
   language's numeral generator writes them (`src/quizzes/numerals/cs.ts` for Czech).
+- **Translation from Polish** (`data/cs/handouts/translation-from-polish.json`, hand-written, `manual: true`;
+  temporary, see *Translation from Polish* below): an item is a Polish prompt with one cell, `translation`, of its
+  Czech translations, `{ "prompt": "samogłoska", "cells": [{ "id": "translation", "acceptedForms": [{ "value":
+  "samohláska" }, { "value": "vokál" }] }] }`. A variant may not have `remarks`. The 113 items are Handout 1, p. 8
+  (grammar terms) and Handout 3, p. 1 (school and university), transcribed as follows: several Czech words for one
+  Polish meaning are each an accepted form (`vokativ`, `vokál`, `pátý pád` for `wołacz`); `vedoucí diplomové práce`,
+  which has no Polish of its own, joins `školitel` under `promotor`; `asimilace znělosti`, which has none either, is
+  under `asymilacja dźwięczności` (not the handout's wording); `odmieniać` is `skloňovat` only and `odmieniać
+  czasowniki` is `časovat`; the handout's marks (`sgt`, `mn`, `f`, `lp`, `≈`) are dropped, so `vysokoškolák (f
+  vysokoškolačka)` gives both forms and `≈ adiunkt` is the prompt `adiunkt`; the typo `regula` is `reguła`; the
+  headings `vid aspekt:`, `způsob tryb:` and `rod rodzaj:` are items like the words after them; words that are the same
+  in both languages stay; and the forms are accepted as the handout writes them, in no other word order (`čas
+  přítomný`, not `přítomný čas`).
 - **Adjectives with nouns** (`data/cs/language-trainer/adjective-noun-declension.json`, `manual: true` because no
   adapter makes it): a **joined dataset**, made by `npm run join:cs:adjectives` (`scripts/joins/`) and committed like
   every other dataset. Its inputs, all committed:
@@ -540,7 +555,9 @@ src/
                possessive pronoun table (possessive-pronouns.ts, used as it is), its adapter to the quiz's ids (cs.ts)
                and the tables by language (tables.ts, with the remarks a form may have and the pronouns a sentence in
                each case may ask), what fills its first blank, the pronoun drawn among those for the round's case
-               (page.ts), all pure and tested, and its mount (mount.ts)
+               (page.ts), all pure and tested, and its mount (mount.ts); translation-from-polish (temporary) holds its
+               contract and the prompts' language (items.ts), pure and tested, and its mount (mount.ts), which copies
+               the numerals page's one field and the verbs' answer line rather than share them
   datasets/    the pool (language, source, quiz type), the dataset file's envelope and the loader of the bundled
                datasets
   registry.ts  findById(): how anything looks up an entry of a registry by its id
@@ -904,6 +921,29 @@ still need to be reviewed.
 - Scores, per pool: pronoun forms correct / checked, noun forms correct / checked, sentences fully correct /
   completed. A skipped sentence counts only the fields it checked, and is not completed.
 - The source is the site's own rules (the pronoun forms are its table's), so the unverified warning is shown.
+
+### Translation from Polish
+
+**Temporary.** It is there for the owner's Czech course and goes once the course no longer needs it (#25). It is
+built to go cleanly: its own files are `src/quizzes/translation-from-polish/`, `src/sources/handouts.ts` and
+`data/cs/handouts/`, and the rest is one entry in `QUIZ_TYPES`, one in `SOURCES`, the mentions in this README and in
+`GLOSSARY.md`. Its ids are not used again after it goes.
+
+- In the selector it is *Words from Polish* / *Slovíčka z polštiny*, in its own group, `Kurz češtiny (handouty)`, a
+  trusted source, so no warning is shown. That name sorts after `Internetová jazyková příručka`, which therefore stays
+  the default exercise.
+- A random word or phrase each round (never the same one twice in a row), shown in Polish whatever the UI language.
+  Type its Czech in one field; the special characters and typing shortcuts work as for verbs. Polish is neither a
+  learned language nor a UI language: it is only the prompts' text.
+- Enter or Check checks it once; an empty field counts as wrong (it is the way to see the answers). Any one of the
+  item's accepted forms is correct, by the matching rules. Until then Check is the highlighted button and the one below
+  reads "Skip" (a new word, this one unanswered); after the check, Check is disabled and the one below becomes the
+  highlighted "Next word". Enter again, or that button, gives the next word.
+- After a check, as in a verb's cell: the field turns green with a ✓, or red with ✗, and the line right under it,
+  *All correct answers:*, shows every accepted form in the item's order, joined by ` / `, in the same green or red. The
+  line keeps its space while the field is open, so nothing below moves.
+- There is no filter, no go-to and no remarks.
+- Scores: words correct / checked, per pool.
 
 ### All quizzes
 
