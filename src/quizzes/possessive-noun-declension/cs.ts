@@ -9,7 +9,7 @@ import type { PossessiveRemark, PossessiveTable, PossessiveVariant } from './tab
 /** The pronouns of the owner's table, in the handout's order. */
 const PRONOUNS: readonly PossessivePronoun[] = ['můj', 'tvůj', 'svůj']
 
-/** A variant as the table writes it: a plain form, or a form with its remarks. */
+/** A variant as the table writes it: its value alone, or its value with its remarks. */
 type TableVariant = string | { readonly value: string; readonly remarks: readonly PossessiveRemark[] }
 
 const variantOf = (variant: TableVariant): PossessiveVariant =>

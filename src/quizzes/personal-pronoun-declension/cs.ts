@@ -6,7 +6,7 @@ import type { PersonalPronounTable, PronounRemark, PronounVariant } from './tabl
 // it to the quiz's neutral ids, so a case, number or gender it lacks is a compile error, and so is a remark of its that
 // the quiz has no chip for (see TableVariant). It has no vocative, and neither has the quiz.
 
-/** A variant as the table writes it: a plain form, or a form with its remarks. */
+/** A variant as the table writes it: its value alone, or its value with its remarks. */
 type TableVariant = string | { readonly value: string; readonly remarks: readonly PronounRemark[] }
 
 const variantOf = (variant: TableVariant): PronounVariant =>
