@@ -1,6 +1,4 @@
-import { isGoverningCase, PERSONS, type Person, type SentenceNounItem } from '../../src/quizzes/adjective-noun-declension/sentence-items'
-import { agreementOf } from '../../src/quizzes/adjective-noun-declension/sentence-page'
-import { partsOf } from '../../src/quizzes/noun-declension'
+import { PERSONS, type Person } from '../../src/quizzes/adjective-noun-declension/sentence-items'
 import {
   acceptedPronouns,
   PERSONAL_PRONOUN_TABLES,
@@ -29,30 +27,14 @@ export interface PersonalPronounJoinInputs extends SentenceJoinInputs {
  * is not one the table knows, or a reflexive verb's form does not end with its particle.
  */
 export function joinPersonalPronouns({ table, ...inputs }: PersonalPronounJoinInputs): JoinResult<PersonalPronounItem> {
-  const nouns = nounsWithoutVocative(table.genders, 'the personal pronoun', (noun) => formProblem(table, noun))
+  // A lookup per position: the forms accepted there (at the start, the unstressed forms are not).
+  const nouns = nounsWithoutVocative(table.genders, 'the personal pronoun', (form) =>
+    POSITIONS.map((position) => ({ values: acceptedPronouns(table, form, position).map(({ value }) => value), where: POSITION_NAMES[position] })),
+  )
   return joinSentenceQuiz(inputs, nouns, personalPronounContract, REFLEXIVE_APART)
 }
 
 const POSITION_NAMES: Readonly<Record<Position, string>> = { 'after-verb': 'after the verb', 'after-preposition': 'after a preposition', start: 'at the start' }
-
-/**
- * Where, and why, the table has no pronoun for `noun`: the first cell of the noun, and position, it throws in or accepts
- * no form in (at the start, the unstressed forms are not accepted).
- */
-function formProblem(table: PersonalPronounTable, noun: SentenceNounItem): string | undefined {
-  for (const cell of noun.cells) {
-    const parts = partsOf(cell.id)
-    if (!parts || !isGoverningCase(parts.caseId)) continue
-    const form = agreementOf(noun, parts.caseId, parts.number)
-    try {
-      const empty = POSITIONS.find((position) => acceptedPronouns(table, form, position).every((variant) => variant.value.trim() === ''))
-      if (empty !== undefined) return `${cell.id} ${POSITION_NAMES[empty]}`
-    } catch (error) {
-      return `${cell.id}: ${error instanceof Error ? error.message : String(error)}`
-    }
-  }
-  return undefined
-}
 
 /**
  * The governing verbs of personal pronouns: a reflexive verb, one whose prompt's last word is `se` or `si`, has that word

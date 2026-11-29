@@ -1,7 +1,4 @@
-import { isGoverningCase, type SentenceNounItem } from '../../src/quizzes/adjective-noun-declension/sentence-items'
-import { agreementOf } from '../../src/quizzes/adjective-noun-declension/sentence-page'
 import { DEMONSTRATIVE_TABLES, demonstrativeNounContract, type DemonstrativeNounItem, type DemonstrativeTable } from '../../src/quizzes/demonstrative-noun-declension'
-import { partsOf } from '../../src/quizzes/noun-declension'
 import type { Join, JoinResult } from './join'
 import { czechSentenceJoin, joinSentenceQuiz, nounsWithoutVocative, VERBS_AS_THEY_ARE, type SentenceJoinInputs } from './sentence'
 
@@ -18,23 +15,9 @@ export interface DemonstrativeNounJoinInputs extends SentenceJoinInputs {
  * gender is not one the table knows.
  */
 export function joinDemonstrativesWithNouns({ table, ...inputs }: DemonstrativeNounJoinInputs): JoinResult<DemonstrativeNounItem> {
-  const nouns = nounsWithoutVocative(table.genders, 'the demonstrative pronoun', (noun) => formProblem(table, noun))
+  // One lookup: the table has one form of the pronoun for each form of a noun.
+  const nouns = nounsWithoutVocative(table.genders, 'the demonstrative pronoun', (form) => [{ values: [table.form(form)] }])
   return joinSentenceQuiz(inputs, nouns, demonstrativeNounContract, VERBS_AS_THEY_ARE)
-}
-
-/** Where, and why, the table has no pronoun for `noun`: the first cell of the noun it throws in or gives no form for. */
-function formProblem(table: DemonstrativeTable, noun: SentenceNounItem): string | undefined {
-  for (const cell of noun.cells) {
-    const parts = partsOf(cell.id)
-    if (!parts || !isGoverningCase(parts.caseId)) continue
-    try {
-      const form = table.form(agreementOf(noun, parts.caseId, parts.number))
-      if (form.trim() === '') return cell.id
-    } catch (error) {
-      return `${cell.id}: ${error instanceof Error ? error.message : String(error)}`
-    }
-  }
-  return undefined
 }
 
 /**

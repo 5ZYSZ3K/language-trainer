@@ -1,6 +1,3 @@
-import { isGoverningCase, type SentenceNounItem } from '../../src/quizzes/adjective-noun-declension/sentence-items'
-import { agreementOf } from '../../src/quizzes/adjective-noun-declension/sentence-page'
-import { partsOf } from '../../src/quizzes/noun-declension'
 import { POSSESSIVE_TABLES, possessiveNounContract, type PossessiveNounItem, type PossessiveTable } from '../../src/quizzes/possessive-noun-declension'
 import type { Join, JoinResult } from './join'
 import { czechSentenceJoin, joinSentenceQuiz, nounsWithoutVocative, VERBS_AS_THEY_ARE, type SentenceJoinInputs } from './sentence'
@@ -18,27 +15,12 @@ export interface PossessiveNounJoinInputs extends SentenceJoinInputs {
  * form of one of its pronouns for a cell a noun has, or a plural gender is not one the table knows.
  */
 export function joinPossessivesWithNouns({ table, ...inputs }: PossessiveNounJoinInputs): JoinResult<PossessiveNounItem> {
-  const nouns = nounsWithoutVocative(table.genders, 'the possessive pronoun', (noun) => formProblem(table, noun))
+  // A lookup per pronoun, in the table's order. Every pronoun counts in every case, `svůj` in the nominative too, which no
+  // sentence asks.
+  const nouns = nounsWithoutVocative(table.genders, 'the possessive pronoun', (form) =>
+    table.pronouns.map((pronoun) => ({ values: table.forms(pronoun, form).map(({ value }) => value), where: `for ${pronoun}` })),
+  )
   return joinSentenceQuiz(inputs, nouns, possessiveNounContract, VERBS_AS_THEY_ARE)
-}
-
-/**
- * Where, and why, the table has no possessive pronoun for `noun`: the first cell of the noun, and pronoun, it throws in or
- * gives no form in. Every pronoun counts in every case, `svůj` in the nominative too, which no sentence asks.
- */
-function formProblem(table: PossessiveTable, noun: SentenceNounItem): string | undefined {
-  for (const cell of noun.cells) {
-    const parts = partsOf(cell.id)
-    if (!parts || !isGoverningCase(parts.caseId)) continue
-    const form = agreementOf(noun, parts.caseId, parts.number)
-    try {
-      const empty = table.pronouns.find((pronoun) => table.forms(pronoun, form).every((variant) => variant.value.trim() === ''))
-      if (empty !== undefined) return `${cell.id} for ${empty}`
-    } catch (error) {
-      return `${cell.id}: ${error instanceof Error ? error.message : String(error)}`
-    }
-  }
-  return undefined
 }
 
 /**
