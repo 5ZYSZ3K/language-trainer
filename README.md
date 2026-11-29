@@ -753,31 +753,36 @@ still need to be reviewed.
   sentence as it should read: here the adjective, in its first accepted form. So the preposition before the fields
   takes the form the round's adjective form needs: `Mluvím se ___ ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`,
   `Bydlím v/ve ___ ___.` for `starý`. The adjective's base form is already shown above the sentence, so this gives
-  nothing away. The word's first two letters decide, whatever their case; `ch` and `dž` each count as one consonant,
+  nothing away. The word's first three letters decide, whatever their case; `ch` and `dž` each count as one consonant,
   the vowels are `a á e é ě i í o ó u ú ů y ý` and every other letter is a consonant. The first step that matches wins:
   1. The same or a similar consonant (`v` before `v` or `f`; `s` and `z` before `s`, `z`, `š` or `ž`; `k` before `k`
      or `g`): the syllabic form. `ve vodě`, `ve filmu`, `ve Vratislavi`, `se sýrem`, `se žampióny`, `ze školy`,
      `ze železa`, `ke kavárně`, `ke galerii`.
   2. A vowel, or one consonant and then a vowel: the non-syllabic form. `v obchodě`, `s obědem`, `k domu`,
      `z kavárny`, `k řece`, `s chatou`.
-  3. Two consonants, the second `r`, `ř` or `l`, except `tř`, `dř`, `sl`, `zr`, `zl`: the non-syllabic form.
-     `s bratrem`, `z Prahy`, `v trávě`, `k práci`, `s přísností`, `s hranolky`, `s chlebem`.
+  3. Two consonants, the second `r`, `ř` or `l`, except `tř`, `dř`, `sl`, `zr`, `zl`: the non-syllabic form, whatever
+     follows. `s bratrem`, `z Prahy`, `v trávě`, `k práci`, `s přísností`, `s hranolky`, `s chlebem`, `s prvním`,
+     `s plným`, `s hrdinou`, `z mrkve`.
   4. Two consonants, the second the preposition's own, the same and not a similar one: the syllabic form.
      `ve dveřích`, `ve svém`, `ve tvém`, `ve květnu`, `ve chvíli`, `ve Lvově`, `ke skoku`, `ke škole`, `se psem`,
      `se vstupem`.
-  5. Otherwise both forms, non-syllabic first, joined by a slash with no spaces: `k/ke stolu`, `v/ve středu`,
-     `v/ve správě`, `z/ze čtvrti`, `v/ve škole`, `s/se tvým`, `k/ke svému`, `z/ze tvého`, `v/ve třech`, `z/ze dřeva`,
-     `k/ke slibu`, `k/ke zrodu`.
+  5. Three consonants: the syllabic form. `ke středu`, `ve skladišti`, `se vstupem`, `ze vzpomínek`, `ve středu`,
+     `ve správě`, `ze čtvrti`, `ve čtvrtek`, `se tvrdým`, `ke zvratnému`, `ve slzavém`.
+  6. Otherwise both forms, non-syllabic first, joined by a slash with no spaces: `k/ke stolu`, `v/ve škole`,
+     `s/se tvým`, `k/ke svému`, `z/ze tvého`, `v/ve třech`, `z/ze dřeva`, `k/ke slibu`, `k/ke zrodu`.
 
-  The sources are the owner's teacher's handout (Handout 5, p. 4), which gives steps 1, 2 and 5 ("often" before a group
+  The sources are the owner's teacher's handout (Handout 5, p. 4), which gives steps 1, 2 and 6 ("often" before a group
   of consonants), and the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), which agrees with them and
   gives step 3 ("Předložka se většinou nevokalizuje, je-li druhou souhláskou neslabičné r (ř) nebo l", with the
-  exceptions `tř`, `dř`, `sl`, `zr`, `zl`) and step 4 ("Zvláště frekventovaná je vokalizace tam, kde druhá souhláska
-  skupiny je stejná jako souhláska předložky", #21). There is no list of exceptions: the IJP's fixed phrases (`ve hře`,
-  `ve mlýně`) are knowingly not covered, so `hra` gives `v hře`. The learner never types the preposition, and the page
-  does not explain the slash. The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
-  `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the four sentence quizzes; the data keeps the
-  non-syllabic form.
+  exceptions `tř`, `dř`, `sl`, `zr`, `zl`), step 4 ("Zvláště frekventovaná je vokalizace tam, kde druhá souhláska
+  skupiny je stejná jako souhláska předložky", #21) and step 5 ("Před skupinou tří souhlásek neslabičné předložky
+  většinou vokalizujeme", #21). The IJP doesn't define a group of three consonants, and says nothing of a word whose
+  second consonant, `r` or `l`, is its syllable's vowel (`prst`, `vlk`): step 3 keeps its non-syllabic form even before
+  a third consonant (`s prvním`), a choice the owner may revisit. There is no list of exceptions: the IJP's fixed
+  phrases (`ve hře`, `ve mlýně`) are knowingly not covered, so `hra` gives `v hře`. The learner never types the
+  preposition, and the page does not explain the slash. The preposition rule is the learned language's
+  (`PREPOSITION_RULES`; Czech's is `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the four
+  sentence quizzes; the data keeps the non-syllabic form.
 - The adjective's accepted forms come from the language's adjective declension generator (the round's case and
   number, the noun's gender, and its plural gender in the plural); the noun's are its cell's. The matching rules are
   the usual ones. The special-character buttons and the typing shortcuts work in both fields.
