@@ -146,6 +146,19 @@ _Avoid_: pád, 1st case
 A noun's grammatical gender, worded as the source words it (`m. živ.`, `ž.`). The sentence quizzes decline the
 adjective or the pronoun by it; no other quiz uses it.
 
+**Non-syllabic preposition**:
+`v`, `s`, `k` or `z`: a preposition with no vowel. The word after it decides whether a sentence writes it in its
+syllabic form or its non-syllabic form (`ve vodě`, but `v domě`).
+_Avoid_: vocalised preposition
+
+**Syllabic form**:
+A non-syllabic preposition with a vowel added: `ve`, `se`, `ke`, `ze`.
+_Avoid_: version (that is a numeral's), vocalised form, long form
+
+**Non-syllabic form**:
+A non-syllabic preposition as it is, with no vowel: `v`, `s`, `k`, `z`.
+_Avoid_: plain form, short form
+
 ### Numerals
 
 **Range**:
