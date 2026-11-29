@@ -12,8 +12,11 @@ export interface SentenceRules<Noun extends SentenceNounItem, Kind extends strin
   readonly kind: Kind
   /** The cases the quiz offers, in case order: a round asks only for these, and the filter shows only their rows. */
   readonly cases: readonly C[]
-  /** The base form of the first blank's word in a round on `noun`: one of its adjectives, or always `ten`. */
-  baseForm(noun: Noun, random: () => number): string
+  /**
+   * The base form of the first blank's word in a round on `noun` in `caseId`: one of its adjectives, or always `ten`,
+   * whatever the case.
+   */
+  baseForm(noun: Noun, caseId: C, random: () => number): string
 }
 
 /** What one round asks: the first blank's word (named by its kind) with its noun, in a case and a number, after a governing verb's form. */
@@ -103,8 +106,8 @@ export function drawPerson(verb: GoverningVerbItem, caseId: CaseId, number: Gram
 }
 
 /**
- * A new round, each part drawn uniformly in turn: a noun (see drawNoun), the first blank's word for it
- * (`rules.baseForm`), a case and a number (see drawForm), a governing verb followed by that case, and a person and
+ * A new round, each part drawn uniformly in turn: a noun (see drawNoun), a case and a number (see drawForm), the first
+ * blank's word for the noun in that case (`rules.baseForm`), a governing verb followed by the case, and a person and
  * number for the verb (see drawPerson). The vocative has no verb. Undefined when nothing is left to draw.
  */
 export function drawSentenceOf<Noun extends SentenceNounItem, Kind extends string, C extends CaseId>(
@@ -117,8 +120,8 @@ export function drawSentenceOf<Noun extends SentenceNounItem, Kind extends strin
 ): SentenceDraw<Noun, Kind, C> | undefined {
   const noun = drawNoun(rules.cases, nouns, verbs, filter, previous, random)
   if (!noun) return undefined
-  const word = named(rules.kind, rules.baseForm(noun, random))
   const { caseId, number } = drawForm(rules.cases, noun, verbs, filter, random)
+  const word = named(rules.kind, rules.baseForm(noun, caseId, random))
   if (!isGoverningCase(caseId)) return { noun, ...word, caseId, number }
 
   const item = pick(

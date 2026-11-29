@@ -573,11 +573,11 @@ typed lists; nothing is discovered dynamically.
   `src/quizzes/adjective-noun-declension/`. Its noun item is a `SentenceNounItem` (sentence-items.ts, with the checks its
   contract is made of). A quiz of two fields, a word and the noun after the verb form, is a `TwoFieldSentencePage`
   (sentence-page.ts) made of its rules (`TwoFieldSentenceRules`: what fills the first blank, with its base form for a
-  noun and its accepted forms in a case and number, and the cases the quiz offers) and its meters; its texts have every
-  `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`, the first field's label, and `field.noun`; its
-  mount builds the page with what it takes from the shell and the learned language (`sentencePageHost`, the preposition
-  rule from `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
-  (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
+  noun in a case and its accepted forms in a case and number, and the cases the quiz offers) and its meters; its texts
+  have every `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`, the first field's label, and
+  `field.noun`; its mount builds the page with what it takes from the shell and the learned language
+  (`sentencePageHost`, the preposition rule from `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator
+  to `mountTwoFieldSentenceQuiz` (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
   draw (made of the steps in sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its
   own view of the round to `mountSentenceRounds`. Its dataset is a joined dataset (below) whose join is
   `joinSentenceQuiz` (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithoutVocative`
