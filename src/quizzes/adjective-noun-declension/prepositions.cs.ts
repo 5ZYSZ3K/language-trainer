@@ -1,10 +1,12 @@
 import type { PrepositionRule } from './prepositions'
 
-// The Czech preposition rule, settled with the owner (#16). Its sources: the owner's teacher's handout (Handout 5,
+// The Czech preposition rule, settled with the owner (#16, #21). Its sources: the owner's teacher's handout (Handout 5,
 // p. 4), which gives the same or a similar consonant, a vowel or one consonant, and "often" before a group of
 // consonants; and the IJP's Vokalizace předložek (https://prirucka.ujc.cas.cz/?id=770), which agrees with it and adds
-// the second consonant r, ř or l, with its exceptions. There is no list of exceptions: the IJP's fixed phrases
-// (`ve hře`, `ve mlýně`) are knowingly not covered.
+// the second consonant r, ř or l, with its exceptions, and the second consonant the same as the preposition's
+// ("Zvláště frekventovaná je vokalizace tam, kde druhá souhláska skupiny je stejná jako souhláska předložky, např. ve
+// dveřích, ve svém, ke skoku"). There is no list of exceptions: the IJP's fixed phrases (`ve hře`, `ve mlýně`) are
+// knowingly not covered.
 
 /** The consonants before which each non-syllabic preposition takes its syllabic form: the same one, or a similar one. */
 const SYLLABIC_BEFORE: Readonly<Partial<Record<string, readonly string[]>>> = {
@@ -49,7 +51,9 @@ function firstTwoLetters(word: string): string[] {
  * 2. a vowel, or one consonant and then a vowel: the non-syllabic form (`v obchodě`, `k domu`, `s chatou`);
  * 3. two consonants, the second `r`, `ř` or `l`, but not `tř`, `dř`, `sl`, `zr` or `zl`: the non-syllabic form
  *    (`s bratrem`, `z Prahy`, `s chlebem`);
- * 4. otherwise: both forms, the non-syllabic one first, joined by a slash (`k/ke stolu`, `v/ve třech`).
+ * 4. two consonants, the second the preposition's own, the same and not a similar one: the syllabic form
+ *    (`ve dveřích`, `ve svém`, `ke skoku`, `se psem`, but `s/se tvým`);
+ * 5. otherwise: both forms, the non-syllabic one first, joined by a slash (`k/ke stolu`, `v/ve třech`).
  */
 export const czechPrepositions: PrepositionRule = {
   formBefore(preposition, word) {
@@ -59,6 +63,7 @@ export const czechPrepositions: PrepositionRule = {
     if (syllabicBefore.includes(first)) return `${preposition}e`
     if (isVowel(first) || isVowel(second)) return preposition
     if (LIQUIDS.includes(second) && !BOTH_FORMS_BEFORE.includes(first + second)) return preposition
+    if (second === preposition) return `${preposition}e`
     return `${preposition}/${preposition}e`
   },
 }

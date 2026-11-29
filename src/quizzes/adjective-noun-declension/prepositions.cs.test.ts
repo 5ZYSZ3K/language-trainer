@@ -25,7 +25,7 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
   })
 
   it('takes the first step that matches: the same consonant first, though a vowel or r, ř or l follows', () => {
-    const phrases = ['se sovou', 'ze zrnka', 'se slovem', 've vlaku', 'ke křesťanovi', 'ze zlata']
+    const phrases = ['se sovou', 'ze zrnka', 'se slovem', 've vlaku', 'ke křesťanovi', 'ze zlata', 'se svým', 'ze svého']
     expect(asWritten(phrases)).toEqual(phrases)
   })
 
@@ -44,13 +44,23 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
     expect(asWritten(phrases)).toEqual(phrases)
   })
 
+  it('is the syllabic form before two consonants whose second is the preposition’s own: ve svém, ke skoku, se psem', () => {
+    const phrases = ['ve dveřích', 've svém', 've tvém', 've květnu', 've chvíli', 've Lvově', 'ke skoku', 'ke škole', 'se psem', 'se vstupem']
+    expect(asWritten(phrases)).toEqual(phrases)
+  })
+
+  it('is still both forms when the second consonant is another non-syllabic preposition’s, not its own: k/ke svému, s/se tvým', () => {
+    const phrases = ['k/ke stolu', 'v/ve středu', 'v/ve škole', 's/se tvým', 'k/ke svému', 'k/ke tvému', 'z/ze tvého', 'z/ze čtvrti']
+    expect(asWritten(phrases)).toEqual(phrases)
+  })
+
   it('is both forms before tř, dř, sl, zr and zl, though their second consonant is ř, r or l', () => {
     const phrases = ['v/ve třech', 'z/ze dřeva', 'k/ke slibu', 'k/ke zrodu', 'k/ke zlatu']
     expect(asWritten(phrases)).toEqual(phrases)
   })
 
   it('is both forms, non-syllabic first, joined by a slash, before any other two consonants', () => {
-    const phrases = ['k/ke stolu', 'v/ve středu', 'v/ve správě', 's/se vstupem', 'z/ze čtvrti', 'v/ve dveřích', 'k/ke skoku']
+    const phrases = ['k/ke stolu', 'v/ve středu', 'v/ve správě', 'z/ze čtvrti']
     expect(asWritten(phrases)).toEqual(phrases)
   })
 

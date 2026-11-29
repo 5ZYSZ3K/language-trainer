@@ -730,16 +730,20 @@ still need to be reviewed.
      `z kavárny`, `k řece`, `s chatou`.
   3. Two consonants, the second `r`, `ř` or `l`, except `tř`, `dř`, `sl`, `zr`, `zl`: the non-syllabic form.
      `s bratrem`, `z Prahy`, `v trávě`, `k práci`, `s přísností`, `s hranolky`, `s chlebem`.
-  4. Otherwise both forms, non-syllabic first, joined by a slash with no spaces: `k/ke stolu`, `v/ve středu`,
-     `v/ve správě`, `s/se vstupem`, `z/ze čtvrti`, `v/ve dveřích`, `k/ke skoku`, `v/ve třech`, `z/ze dřeva`,
+  4. Two consonants, the second the preposition's own, the same and not a similar one: the syllabic form.
+     `ve dveřích`, `ve svém`, `ve tvém`, `ve květnu`, `ve chvíli`, `ve Lvově`, `ke skoku`, `ke škole`, `se psem`,
+     `se vstupem`.
+  5. Otherwise both forms, non-syllabic first, joined by a slash with no spaces: `k/ke stolu`, `v/ve středu`,
+     `v/ve správě`, `z/ze čtvrti`, `v/ve škole`, `s/se tvým`, `k/ke svému`, `z/ze tvého`, `v/ve třech`, `z/ze dřeva`,
      `k/ke slibu`, `k/ke zrodu`.
 
-  The sources are the owner's teacher's handout (Handout 5, p. 4), which gives steps 1, 2 and 4 ("often" before a group
+  The sources are the owner's teacher's handout (Handout 5, p. 4), which gives steps 1, 2 and 5 ("often" before a group
   of consonants), and the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), which agrees with them and
   gives step 3 ("Předložka se většinou nevokalizuje, je-li druhou souhláskou neslabičné r (ř) nebo l", with the
-  exceptions `tř`, `dř`, `sl`, `zr`, `zl`). There is no list of exceptions: the IJP's fixed phrases (`ve hře`, `ve
-  mlýně`) are knowingly not covered, so `hra` gives `v hře`. The learner never types the preposition, and the page does
-  not explain the slash. The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
+  exceptions `tř`, `dř`, `sl`, `zr`, `zl`) and step 4 ("Zvláště frekventovaná je vokalizace tam, kde druhá souhláska
+  skupiny je stejná jako souhláska předložky", #21). There is no list of exceptions: the IJP's fixed phrases (`ve hře`,
+  `ve mlýně`) are knowingly not covered, so `hra` gives `v hře`. The learner never types the preposition, and the page
+  does not explain the slash. The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
   `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the three sentence quizzes; the data keeps the
   non-syllabic form.
 - The adjective's accepted forms come from the language's adjective declension generator (the round's case and
@@ -815,8 +819,8 @@ still need to be reviewed.
   adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from the
   pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel, so the
   one with the field is always non-syllabic: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above
-  `K ___ jdu.`, `Bydlím v/ve dveřích.` above `Bydlím v ___.` (`nich`). When the preposition starts the sentence, only
-  its first letter is capitalised: `V/ve dveřích bydlím.`, `Ke klíči jdu.`.
+  `K ___ jdu.`, `Bydlím ve dveřích.` above `Bydlím v ___.` (`nich`). When the preposition starts the sentence, only
+  its first letter is capitalised: `V/ve škole bydlím.`, `Ke klíči jdu.`.
 - The pronoun's accepted forms come from the language's personal pronoun table, for the round's case and number and the
   noun's gender, or its plural gender in the plural (`To jsou ony`, for `děti`), and depend on the position: after the
   verb, the forms without a preposition (`Pomáhám jemu / mu.`); after a preposition, only the forms after one (`Mluvím o
