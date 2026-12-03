@@ -146,8 +146,10 @@ export const SYLLABIC_PREPOSITION_HITS: Readonly<Partial<Record<string, readonly
 }
 
 /**
- * The rows of each non-syllabic preposition, by its non-syllabic form, most hits first. In these rows `without` holds
- * a word's hits after the non-syllabic form (`v`) and `withE` its hits after the syllabic form (`ve`).
+ * The exceptions of each non-syllabic preposition, by its non-syllabic form, most hits first: only the word forms whose
+ * hits give them another form than #27's letter steps do (`ve městě`, where the steps give `v`), not every word form
+ * SYN2020 has. In these rows `without` holds a word's hits after the non-syllabic form (`v`) and `withE` its hits after
+ * the syllabic form (`ve`).
  */
 export const NON_SYLLABIC_PREPOSITION_HITS: Readonly<Partial<Record<string, readonly CorpusRow[]>>> = {
   v: [
