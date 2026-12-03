@@ -167,9 +167,23 @@ _Avoid_: version (that is a numeral's), vocalised form, long form
 A non-syllabic preposition as it is, with no vowel: `v`, `s`, `k`, `z`.
 _Avoid_: plain form, short form
 
+**Syllabic preposition**:
+`před`, `nad`, `pod`, `bez`, `od` or `přes`: a preposition with a vowel of its own that still takes an `e` before
+some words (`ode dne`, `přede dveřmi`, but `před domem`). Other prepositions with a vowel (`o`, `na`, `do`, `proti`)
+never change their form and are not called this.
+_Avoid_: vowel-taking preposition
+
+**Form with e**:
+A syllabic preposition with an `e` added: `přede`, `nade`, `pode`, `beze`, `ode`, `přese`.
+_Avoid_: syllabic form (that is a non-syllabic preposition's), vocalised form, long form
+
+**Form without e**:
+A syllabic preposition as it is: `před`, `nad`, `pod`, `bez`, `od`, `přes`.
+_Avoid_: non-syllabic form (that is a non-syllabic preposition's), plain form, short form
+
 **Preposition rule**:
-A learned language's rules for which form a non-syllabic preposition takes before a given word: its syllabic form,
-its non-syllabic form, or both, where either is right (`ve vodě`, `v domě`, `k/ke stolu`).
+A learned language's rules for which form a non-syllabic or syllabic preposition takes before a given word: one of
+its two forms, or both, where either is right (`ve vodě`, `v domě`, `ode dne`, `od dveří` and `ode dveří`).
 _Avoid_: vocalisation rule
 
 ### Numerals
