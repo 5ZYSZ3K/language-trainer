@@ -34,6 +34,12 @@ const MIN_SHARE = 0.1
 const passes = (hits: number, { without, withE }: CorpusRow): boolean => hits >= MIN_HITS && hits / (without + withE) >= MIN_SHARE
 
 /**
+ * `preposition` with an `e` added: a non-syllabic preposition's syllabic form (`ve`), a syllabic preposition's form with
+ * e (`ode`).
+ */
+const withAddedE = (preposition: string): string => `${preposition}e`
+
+/**
  * Both forms of `preposition`, where either is right: `preposition` as it is (a non-syllabic preposition's non-syllabic
  * form, a syllabic preposition's form without e), then `(e)` (`k(e)`, `od(e)`).
  */
@@ -47,7 +53,7 @@ const bothForms = (preposition: string): string => `${preposition}(e)`
 function syllabicPrepositionBefore(preposition: string, rows: readonly CorpusRow[], word: string): string {
   const row = rows.find((candidate) => candidate.word === word)
   if (!row || !passes(row.withE, row)) return preposition
-  return passes(row.without, row) ? bothForms(preposition) : `${preposition}e`
+  return passes(row.without, row) ? bothForms(preposition) : withAddedE(preposition)
 }
 
 /** The consonants before which each non-syllabic preposition takes its syllabic form: the same one, or a similar one. */
@@ -114,11 +120,11 @@ export const czechPrepositions: PrepositionRule = {
     const syllabicBefore = SYLLABIC_BEFORE[preposition]
     if (!syllabicBefore) return preposition
     const [first = '', second = '', third = ''] = firstThreeLetters(word.toLowerCase())
-    if (syllabicBefore.includes(first)) return `${preposition}e`
+    if (syllabicBefore.includes(first)) return withAddedE(preposition)
     if (isVowel(first) || isVowel(second)) return preposition
     if (LIQUIDS.includes(second) && !BOTH_FORMS_BEFORE.includes(first + second)) return preposition
-    if (second === preposition) return `${preposition}e`
-    if (isConsonant(third)) return `${preposition}e`
+    if (second === preposition) return withAddedE(preposition)
+    if (isConsonant(third)) return withAddedE(preposition)
     return bothForms(preposition)
   },
 }
