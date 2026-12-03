@@ -15,8 +15,8 @@ const asWritten = (phrases: readonly string[], preposition?: string) =>
     return `${czech.formBefore(preposition ?? form!.charAt(0).toLowerCase(), word!)} ${word}`
   })
 
-// Hits are SYN2020's, a word's hits without e | with e: after a non-syllabic preposition's non-syllabic form | its
-// syllabic form, or after a syllabic preposition's form without e | its form with e.
+// Hits are SYN2020's: a word's hits after a non-syllabic preposition's non-syllabic form | its syllabic form, or after a
+// syllabic preposition's form without e | its form with e.
 describe('the Czech form of a non-syllabic preposition before a word', () => {
   it('is the form its row gives before any step: ve hře (2 | 1,946), where step 6 gives v; ze dřeva (22 | 699)', () => {
     const phrases = ['ve hře', 'ze dřeva']
@@ -48,8 +48,8 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
       // ve formě 1 | 2,543, se svým 1 | 7,147, ke konci 0 | 2,321, ze svého 3 | 3,282.
       const phrases = ['ve formě', 'se svým', 'ke konci', 'ze svého']
       expect(asWritten(phrases)).toEqual(phrases)
-      const more = ['ve vodě', 've filmu', 've Washingtonu', 'se sýrem', 'se žampióny', 'ze školy', 'ze železa', 'ke kavárně', 'ke galerii']
-      expect(asWritten(more)).toEqual(more)
+      const eachSimilarConsonant = ['ve vodě', 've filmu', 've Washingtonu', 'se sýrem', 'se žampióny', 'ze školy', 'ze železa', 'ke kavárně', 'ke galerii']
+      expect(asWritten(eachSimilarConsonant)).toEqual(eachSimilarConsonant)
     })
 
     it('1. comes first, though a vowel, r, ř or l, or a syllabic r or l follows: se sovou, ze zrnka, ve vlaku', () => {
@@ -61,8 +61,8 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
       // v době 12,940 | 0, s dětmi 3,770 | 0, k jídlu 1,449 | 0, z pohledu 3,164 | 0.
       const phrases = ['v době', 's dětmi', 'k jídlu', 'z pohledu']
       expect(asWritten(phrases)).toEqual(phrases)
-      const more = ['v obchodě', 's obědem', 'k domu', 'z kavárny', 'k řece']
-      expect(asWritten(more)).toEqual(more)
+      const vowelFirstOrSecond = ['v obchodě', 's obědem', 'k domu', 'z kavárny', 'k řece']
+      expect(asWritten(vowelFirstOrSecond)).toEqual(vowelFirstOrSecond)
     })
 
     it('2. takes r or l for a syllabic one with a consonant before it and a consonant or the word’s end after it: v zrcadle, k srdci, s prvním, v slzách (244 | 0)', () => {
@@ -74,11 +74,11 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
       // ve svém 37 | 11,559, se čtyřmi 2 | 719, ke stolu 2 | 1,834, ze čtyř 3 | 1,106.
       const phrases = ['ve svém', 'se čtyřmi', 'ke stolu', 'ze čtyř']
       expect(asWritten(phrases)).toEqual(phrases)
-      const more = [
+      const whateverConsonantFollows = [
         've škole', 've skladišti', 've středu', 've správě', 've čtvrtek', 'ke skoku', 'ke škole', 'ke středu', 'ke svému', 'ke slibu',
         'ke zrodu', 'ke zlatu', 'ke zvratnému', 'ze čtvrti',
       ]
-      expect(asWritten(more)).toEqual(more)
+      expect(asWritten(whateverConsonantFollows)).toEqual(whateverConsonantFollows)
     })
 
     it('4. for s, z and k, v and then s, z, š or ž: the syllabic form', () => {
@@ -97,8 +97,8 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
       // v práci 3,731 | 0, s vlastním 603 | 0, k práci 830 | 0, z hlavních 1,680 | 0.
       const phrases = ['v práci', 's vlastním', 'k práci', 'z hlavních']
       expect(asWritten(phrases)).toEqual(phrases)
-      const more = ['s bratrem', 'z Prahy', 'v trávě', 's přísností', 's hranolky', 's chlebem', 'z dřevěného']
-      expect(asWritten(more)).toEqual(more)
+      const whateverConsonantFirst = ['s bratrem', 'z Prahy', 'v trávě', 's přísností', 's hranolky', 's chlebem', 'z dřevěného']
+      expect(asWritten(whateverConsonantFirst)).toEqual(whateverConsonantFirst)
     })
 
     it('7. any other two consonants, by the group of the first two, for v: ve before chv and dv; v before hn, kn, kv, mn, ps, th and tv', () => {
@@ -126,8 +126,8 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
       const phrases = ['v(e) hmotě', 's dcerou', 'k(e) hvězdám', 'z(e) jmen']
       expect(asWritten(phrases)).toEqual(phrases)
       // s tvým 206 | 0, s tvrdým 73 | 0.
-      const s = ['s knihou', 's tvým', 's tvrdým']
-      expect(asWritten(s)).toEqual(s)
+      const sWhateverTheGroup = ['s knihou', 's tvým', 's tvrdým']
+      expect(asWritten(sWhateverTheGroup)).toEqual(sWhateverTheGroup)
     })
   })
 

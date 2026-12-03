@@ -16,7 +16,7 @@ import { PREPOSITION_HITS, type CorpusRow } from './prepositions.cs.corpus'
 // word only the form without e is right.
 //
 // The non-syllabic prepositions (#16, #21, #27). Before a word without a row they go by its first letters, in the
-// steps below (see czechPrepositions), which SYN2020 settled (#27): a step gives one form only where that form is right
+// steps below (see formByLetters), which SYN2020 settled (#27): a step gives one form only where that form is right
 // for at least 90% of the word forms in SYN2020 that reach it, and otherwise both; a group of two consonants has a rule
 // of its own only where at least 10 word forms back it. Their table's rows are the word forms whose hits give them
 // another form than the steps do, chosen against exactly these steps: changing a step means querying SYN2020 again.
@@ -55,13 +55,17 @@ function formByHits(preposition: string, row: CorpusRow): string {
   return passes(row.without, row) ? bothForms(preposition) : withAddedE(preposition)
 }
 
-/** `s`, `z`, `š` and `ž`. */
-const SIBILANTS: readonly string[] = ['s', 'z', 'š', 'ž']
+/**
+ * `s`, `z`, `š` and `ž`: `s` and `z` and the consonants similar to them, before which `s` and `z` take their syllabic
+ * form (step 1). Before a group of two consonants that starts with one of them (step 3), or with `v` and then one of
+ * them (step 4), every non-syllabic preposition takes its syllabic form.
+ */
+const LIKE_S_AND_Z: readonly string[] = ['s', 'z', 'š', 'ž']
 
 /** The form a letter step gives a non-syllabic preposition: its syllabic form, its non-syllabic form, or both. */
 type StepForm = 'syllabic' | 'non-syllabic' | 'both'
 
-/** What a non-syllabic preposition's letter steps (see czechPrepositions) give only it. */
+/** What a non-syllabic preposition's letter steps (see formByLetters) give only it. */
 interface OwnSteps {
   /** Step 1: the consonants before which it takes its syllabic form, the same one or a similar one. */
   readonly sameOrSimilar: readonly string[]
@@ -75,10 +79,7 @@ interface OwnSteps {
   readonly otherGroups: StepForm
 }
 
-/**
- * Each non-syllabic preposition's own steps, by its non-syllabic form. A group of two consonants has a rule of its own
- * only where at least 10 word forms in SYN2020 back it (#27).
- */
+/** Each non-syllabic preposition's own steps, by its non-syllabic form, as SYN2020 settled them (see the header). */
 const OWN_STEPS: Readonly<Partial<Record<string, OwnSteps>>> = {
   v: {
     sameOrSimilar: ['v', 'f', 'w'],
@@ -87,10 +88,10 @@ const OWN_STEPS: Readonly<Partial<Record<string, OwnSteps>>> = {
     nonSyllabicGroups: ['hn', 'kn', 'kv', 'mn', 'ps', 'th', 'tv'],
     otherGroups: 'both',
   },
-  s: { sameOrSimilar: SIBILANTS, beforeTř: 'non-syllabic', syllabicGroups: [], nonSyllabicGroups: [], otherGroups: 'non-syllabic' },
+  s: { sameOrSimilar: LIKE_S_AND_Z, beforeTř: 'non-syllabic', syllabicGroups: [], nonSyllabicGroups: [], otherGroups: 'non-syllabic' },
   k: { sameOrSimilar: ['k', 'g'], beforeTř: 'both', syllabicGroups: [], nonSyllabicGroups: ['mn', 'ps', 'tv'], otherGroups: 'both' },
   z: {
-    sameOrSimilar: SIBILANTS,
+    sameOrSimilar: LIKE_S_AND_Z,
     beforeTř: 'both',
     syllabicGroups: [],
     nonSyllabicGroups: ['hn', 'kn', 'kt', 'kv', 'th', 'tv', 'vn'],
@@ -130,26 +131,32 @@ function firstThreeLetters(word: string): string[] {
 }
 
 /**
- * The form the letter steps (see czechPrepositions) give a non-syllabic preposition with `steps`, its own, before `word`
- * (in lower case), the first step that matches deciding.
+ * The form the letter steps give a non-syllabic preposition with `steps`, its own, before `word` (in lower case): the
+ * first step that matches decides.
  */
 function formByLetters(steps: OwnSteps, word: string): StepForm {
   const [first = '', second = '', third = ''] = firstThreeLetters(word)
-  // 1. The same or a similar consonant.
+  const firstTwo = first + second
+  // 1. The same or a similar consonant first (`v` before `v`, `f` or `w`; `s` and `z` before `s`, `z`, `š` or `ž`; `k`
+  //    before `k` or `g`): the syllabic form (`ve formě`, `se svým`, `ke konci`, `ze svého`).
   if (steps.sameOrSimilar.includes(first)) return 'syllabic'
-  // 2. A vowel, or a consonant and then a vowel or a syllabic r or l.
+  // 2. A vowel first, or a consonant and then a vowel or a syllabic r or l: the non-syllabic form (`v době`,
+  //    `v zrcadle`, `k srdci`, `s prvním`).
   if (isVowel(first) || isVowel(second) || (isConsonant(first) && isSyllabicROrL(second, third))) return 'non-syllabic'
-  // 3. `s`, `z`, `š` or `ž` and then a consonant, or `čt`.
-  if ((SIBILANTS.includes(first) && isConsonant(second)) || first + second === 'čt') return 'syllabic'
-  // 4. `v` and then `s`, `z`, `š` or `ž`.
-  if (first === 'v' && SIBILANTS.includes(second)) return 'syllabic'
-  // 5. `tř`.
-  if (first + second === 'tř') return steps.beforeTř
-  // 6. A consonant and then `r`, `ř` or `l`.
+  // 3. `s`, `z`, `š` or `ž` first and then a consonant, or `čt`: the syllabic form (`ve svém`, `ke stolu`, `ze čtyř`).
+  if ((LIKE_S_AND_Z.includes(first) && isConsonant(second)) || firstTwo === 'čt') return 'syllabic'
+  // 4. `v` and then `s`, `z`, `š` or `ž` (for `s`, `z` and `k`; step 1 has taken `v`): the syllabic form (`se všemi`,
+  //    `ke vzniku`, `ze všech`).
+  if (first === 'v' && LIKE_S_AND_Z.includes(second)) return 'syllabic'
+  // 5. `tř`: the non-syllabic form for `s` (`s třásněmi`), both forms for `v`, `k` and `z` (`v(e) třicátých`).
+  if (firstTwo === 'tř') return steps.beforeTř
+  // 6. A consonant and then `r`, `ř` or `l`: the non-syllabic form (`v práci`, `s vlastním`, `z hlavních`).
   if (LIQUIDS.includes(second)) return 'non-syllabic'
-  // 7. Any other two consonants, by the group.
-  if (steps.syllabicGroups.includes(first + second)) return 'syllabic'
-  if (steps.nonSyllabicGroups.includes(first + second)) return 'non-syllabic'
+  // 7. Any other two consonants, by the group of the first two, each preposition's own (see OWN_STEPS): `ve chvíli`,
+  //    `v knize`, `k mnoha`, `z vnitřní`, `s dcerou`, and both forms before a group with no rule of its own for `v`,
+  //    `k` and `z` (`v(e) hmotě`, `k(e) hvězdám`, `z(e) jmen`).
+  if (steps.syllabicGroups.includes(firstTwo)) return 'syllabic'
+  if (steps.nonSyllabicGroups.includes(firstTwo)) return 'non-syllabic'
   return steps.otherGroups
 }
 
@@ -166,27 +173,14 @@ const inStepForm = (preposition: string, form: StepForm): string =>
  * Before a word with a row in the table, any of the ten takes the form the row's hits give it (see formByHits), before
  * any step: `ode dne`, `od(e) dveří`, `přede mnou`, `před dvěma`, `ve hře`, `v(e) tvém`, `ve třech`, `k dceři`.
  * Before any other word, a syllabic preposition keeps its form without e (`od stolu`, `před domem`), and a non-syllabic
- * preposition goes by the word's first three letters (`ch` and `dž` one letter each), the first step that matches
- * deciding:
- *
- * 1. the same or a similar consonant first (`v` before `v`, `f` or `w`; `s` and `z` before `s`, `z`, `š` or `ž`; `k`
- *    before `k` or `g`): the syllabic form (`ve formě`, `se svým`, `ke konci`, `ze svého`);
- * 2. a vowel first, or a consonant and then a vowel or a syllabic r or l: the non-syllabic form (`v době`, `v zrcadle`,
- *    `k srdci`, `s prvním`);
- * 3. `s`, `z`, `š` or `ž` first and then a consonant, or `čt`: the syllabic form (`ve svém`, `ke stolu`, `ze čtyř`);
- * 4. `v` and then `s`, `z`, `š` or `ž` (for `s`, `z` and `k`; step 1 has taken `v`): the syllabic form (`se všemi`,
- *    `ke vzniku`, `ze všech`);
- * 5. `tř`: the non-syllabic form for `s` (`s třásněmi`), both forms for `v`, `k` and `z` (`v(e) třicátých`);
- * 6. a consonant and then `r`, `ř` or `l`: the non-syllabic form (`v práci`, `s vlastním`, `z hlavních`);
- * 7. any other two consonants, by the group of the first two, each preposition's own (see OWN_STEPS): `ve chvíli`,
- *    `v knize`, `k mnoha`, `z vnitřní`, `s dcerou`, and both forms before a group with no rule of its own for `v`, `k`
- *    and `z` (`v(e) hmotě`, `k(e) hvězdám`, `z(e) jmen`).
+ * preposition goes by the word's first three letters, `ch` and `dž` one letter each, in the steps of formByLetters.
  */
 export const czechPrepositions: PrepositionRule = {
   formBefore(preposition, word) {
-    const row = PREPOSITION_HITS[preposition]?.find((candidate) => candidate.word === word.toLowerCase())
+    const lowerCaseWord = word.toLowerCase()
+    const row = PREPOSITION_HITS[preposition]?.find((candidate) => candidate.word === lowerCaseWord)
     if (row) return formByHits(preposition, row)
     const steps = OWN_STEPS[preposition]
-    return steps ? inStepForm(preposition, formByLetters(steps, word.toLowerCase())) : preposition
+    return steps ? inStepForm(preposition, formByLetters(steps, lowerCaseWord)) : preposition
   },
 }
