@@ -855,6 +855,53 @@
       ]
     },
     {
+      "prompt": "bratr",
+      "gender": "m. živ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "bratr" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "bratra" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "bratrovi" }, { "value": "bratru" }]
+        },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "bratra" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "bratře" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "bratrovi" }, { "value": "bratru" }]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "bratrem" }] },
+        {
+          "id": "nom-pl",
+          "acceptedForms": [{ "value": "bratři" }, { "value": "bratří" }]
+        },
+        {
+          "id": "gen-pl",
+          "acceptedForms": [{ "value": "bratrů" }, { "value": "bratří" }]
+        },
+        {
+          "id": "dat-pl",
+          "acceptedForms": [{ "value": "bratrům" }, { "value": "bratřím" }]
+        },
+        {
+          "id": "acc-pl",
+          "acceptedForms": [{ "value": "bratry" }, { "value": "bratří" }]
+        },
+        {
+          "id": "voc-pl",
+          "acceptedForms": [{ "value": "bratři" }, { "value": "bratří" }]
+        },
+        {
+          "id": "loc-pl",
+          "acceptedForms": [{ "value": "bratrech" }, { "value": "bratřích" }]
+        },
+        {
+          "id": "ins-pl",
+          "acceptedForms": [{ "value": "bratry" }, { "value": "bratřími" }]
+        }
+      ]
+    },
+    {
       "prompt": "bratranec",
       "gender": "m. živ.",
       "cells": [
@@ -2014,6 +2061,75 @@
       ]
     },
     {
+      "prompt": "dělník",
+      "gender": "m. živ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "dělník" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "dělníka" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "dělníkovi" }, { "value": "dělníku" }]
+        },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "dělníka" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "dělníku" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "dělníkovi" }, { "value": "dělníku" }]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "dělníkem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "dělníci" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "dělníků" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "dělníkům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "dělníky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "dělníci" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "dělnících" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "dělníky" }] }
+      ]
+    },
+    {
+      "prompt": "dělo",
+      "gender": "s.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "dělo" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "děla" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "dělu" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "dělo" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "dělo" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "děle" }, { "value": "dělu" }]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "dělem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "děla" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "děl" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "dělům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "děla" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "děla" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "dělech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "děly" }] }
+      ]
+    },
+    {
+      "prompt": "demokracie",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "demokracie" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "demokracie" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "demokracii" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "demokracii" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "demokracie" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "demokracii" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "demokracií" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "demokracie" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "demokracií" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "demokraciím" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "demokracie" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "demokracie" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "demokraciích" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "demokraciemi" }] }
+      ]
+    },
+    {
       "prompt": "den",
       "gender": "m. neživ.",
       "cells": [
@@ -2052,6 +2168,296 @@
         },
         { "id": "loc-pl", "acceptedForms": [{ "value": "dnech" }] },
         { "id": "ins-pl", "acceptedForms": [{ "value": "dny" }] }
+      ]
+    },
+    {
+      "prompt": "déšť",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "déšť" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "deště" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "dešti" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "déšť" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "dešti" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "dešti" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "deštěm" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "deště" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "dešťů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "dešťům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "deště" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "deště" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "deštích" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "dešti" }] }
+      ]
+    },
+    {
+      "prompt": "děvče",
+      "gender": "s.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "děvče" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "děvčete" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "děvčeti" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "děvče" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "děvče" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "děvčeti" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "děvčetem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "děvčata" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "děvčat" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "děvčatům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "děvčata" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "děvčata" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "děvčatech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "děvčaty" }] }
+      ]
+    },
+    {
+      "prompt": "diář",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "diář" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "diáře" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "diáři" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "diář" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "diáři" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "diáři" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "diářem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "diáře" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "diářů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "diářům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "diáře" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "diáře" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "diářích" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "diáři" }] }
+      ]
+    },
+    {
+      "prompt": "dikce",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "dikce" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "dikce" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "dikci" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "dikci" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "dikce" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "dikci" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "dikcí" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "dikce" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "dikcí" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "dikcím" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "dikce" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "dikce" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "dikcích" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "dikcemi" }] }
+      ]
+    },
+    {
+      "prompt": "diktátor",
+      "gender": "m. živ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "diktátor" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "diktátora" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [
+            { "value": "diktátorovi" },
+            { "value": "diktátoru" }
+          ]
+        },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "diktátora" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "diktátore" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [
+            { "value": "diktátorovi" },
+            { "value": "diktátoru" }
+          ]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "diktátorem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "diktátoři" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "diktátorů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "diktátorům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "diktátory" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "diktátoři" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "diktátorech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "diktátory" }] }
+      ]
+    },
+    {
+      "prompt": "dilema",
+      "gender": "s.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "dilema" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "dilematu" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "dilematu" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "dilema" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "dilema" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "dilematu" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "dilematem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "dilemata" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "dilemat" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "dilematům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "dilemata" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "dilemata" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "dilematech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "dilematy" }] }
+      ]
+    },
+    {
+      "prompt": "dílo",
+      "gender": "s.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "dílo" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "díla" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "dílu" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "dílo" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "dílo" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "díle" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "dílem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "díla" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "děl" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "dílům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "díla" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "díla" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "dílech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "díly" }] }
+      ]
+    },
+    {
+      "prompt": "diplomat",
+      "gender": "m. živ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "diplomat" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "diplomata" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [
+            { "value": "diplomatovi" },
+            { "value": "diplomatu" }
+          ]
+        },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "diplomata" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "diplomate" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [
+            { "value": "diplomatovi" },
+            { "value": "diplomatu" }
+          ]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "diplomatem" }] },
+        {
+          "id": "nom-pl",
+          "acceptedForms": [{ "value": "diplomaté" }, { "value": "diplomati" }]
+        },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "diplomatů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "diplomatům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "diplomaty" }] },
+        {
+          "id": "voc-pl",
+          "acceptedForms": [{ "value": "diplomati" }, { "value": "diplomaté" }]
+        },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "diplomatech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "diplomaty" }] }
+      ]
+    },
+    {
+      "prompt": "díra",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "díra" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "díry" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "díře" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "díru" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "díro" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "díře" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "dírou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "díry" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "děr" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "dírám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "díry" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "díry" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "dírách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "dírami" }] }
+      ]
+    },
+    {
+      "prompt": "disciplína",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "disciplína" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "disciplíny" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "disciplíně" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "disciplínu" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "disciplíno" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "disciplíně" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "disciplínou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "disciplíny" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "disciplín" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "disciplínám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "disciplíny" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "disciplíny" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "disciplínách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "disciplínami" }] }
+      ]
+    },
+    {
+      "prompt": "disk",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "disk" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "disku" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "disku" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "disk" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "disku" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "disku" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "diskem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "disky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "disků" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "diskům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "disky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "disky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "discích" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "disky" }] }
+      ]
+    },
+    {
+      "prompt": "diskotéka",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "diskotéka" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "diskotéky" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "diskotéce" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "diskotéku" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "diskotéko" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "diskotéce" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "diskotékou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "diskotéky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "diskoték" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "diskotékám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "diskotéky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "diskotéky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "diskotékách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "diskotékami" }] }
+      ]
+    },
+    {
+      "prompt": "diskuse",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "diskuse" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "diskuse" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "diskusi" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "diskusi" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "diskuse" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "diskusi" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "diskusí" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "diskuse" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "diskusí" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "diskusím" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "diskuse" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "diskuse" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "diskusích" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "diskusemi" }] }
       ]
     },
     {
@@ -9398,6 +9804,47 @@
       ]
     },
     {
+      "prompt": "manžel",
+      "gender": "m. živ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "manžel" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "manžela" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "manželovi" }, { "value": "manželu" }]
+        },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "manžela" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "manželi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "manželovi" }, { "value": "manželu" }]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "manželem" }] },
+        {
+          "id": "nom-pl",
+          "acceptedForms": [{ "value": "manželé" }, { "value": "manželové" }]
+        },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "manželů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "manželům" }] },
+        {
+          "id": "acc-pl",
+          "acceptedForms": [{ "value": "manžele" }, { "value": "manžely" }]
+        },
+        {
+          "id": "voc-pl",
+          "acceptedForms": [{ "value": "manželé" }, { "value": "manželové" }]
+        },
+        {
+          "id": "loc-pl",
+          "acceptedForms": [{ "value": "manželech" }, { "value": "manželích" }]
+        },
+        {
+          "id": "ins-pl",
+          "acceptedForms": [{ "value": "manželi" }, { "value": "manžely" }]
+        }
+      ]
+    },
+    {
       "prompt": "mapa",
       "gender": "ž.",
       "cells": [
@@ -9820,6 +10267,35 @@
         { "id": "voc-pl", "acceptedForms": [{ "value": "minisukně" }] },
         { "id": "loc-pl", "acceptedForms": [{ "value": "minisukních" }] },
         { "id": "ins-pl", "acceptedForms": [{ "value": "minisukněmi" }] }
+      ]
+    },
+    {
+      "prompt": "míra",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "míra" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "míry" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "míře" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "míru" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "míro" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "míře" }] },
+        {
+          "id": "ins-sg",
+          "acceptedForms": [{ "value": "měrou" }, { "value": "mírou" }]
+        },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "míry" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "měr" }] },
+        {
+          "id": "dat-pl",
+          "acceptedForms": [{ "value": "měrám" }, { "value": "mírám" }]
+        },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "míry" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "míry" }] },
+        {
+          "id": "loc-pl",
+          "acceptedForms": [{ "value": "měrách" }, { "value": "mírách" }]
+        },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "mírami" }] }
       ]
     },
     {
@@ -11151,6 +11627,35 @@
         { "id": "voc-pl", "acceptedForms": [{ "value": "noci" }] },
         { "id": "loc-pl", "acceptedForms": [{ "value": "nocích" }] },
         { "id": "ins-pl", "acceptedForms": [{ "value": "nocemi" }] }
+      ]
+    },
+    {
+      "prompt": "noha",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "noha" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "nohy" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "noze" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "nohu" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "noho" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "noze" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "nohou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "nohy" }] },
+        {
+          "id": "gen-pl",
+          "acceptedForms": [{ "value": "noh" }, { "value": "nohou" }]
+        },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "nohám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "nohy" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "nohy" }] },
+        {
+          "id": "loc-pl",
+          "acceptedForms": [{ "value": "nohách" }, { "value": "nohou" }]
+        },
+        {
+          "id": "ins-pl",
+          "acceptedForms": [{ "value": "nohama" }, { "value": "nohami" }]
+        }
       ]
     },
     {
@@ -14504,6 +15009,330 @@
         { "id": "voc-pl", "acceptedForms": [{ "value": "profesoři" }] },
         { "id": "loc-pl", "acceptedForms": [{ "value": "profesorech" }] },
         { "id": "ins-pl", "acceptedForms": [{ "value": "profesory" }] }
+      ]
+    },
+    {
+      "prompt": "profesorka",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "profesorka" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "profesorky" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "profesorce" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "profesorku" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "profesorko" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "profesorce" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "profesorkou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "profesorky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "profesorek" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "profesorkám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "profesorky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "profesorky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "profesorkách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "profesorkami" }] }
+      ]
+    },
+    {
+      "prompt": "prohra",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "prohra" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "prohry" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "prohře" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "prohru" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "prohro" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "prohře" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "prohrou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "prohry" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "proher" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "prohrám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "prohry" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "prohry" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "prohrách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "prohrami" }] }
+      ]
+    },
+    {
+      "prompt": "procházka",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "procházka" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "procházky" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "procházce" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "procházku" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "procházko" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "procházce" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "procházkou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "procházky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "procházek" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "procházkám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "procházky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "procházky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "procházkách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "procházkami" }] }
+      ]
+    },
+    {
+      "prompt": "propiska",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "propiska" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "propisky" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "propisce" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "propisku" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "propisko" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "propisce" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "propiskou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "propisky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "propisek" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "propiskám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "propisky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "propisky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "propiskách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "propiskami" }] }
+      ]
+    },
+    {
+      "prompt": "propisovačka",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "propisovačka" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "propisovačky" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "propisovačce" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "propisovačku" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "propisovačko" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "propisovačce" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "propisovačkou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "propisovačky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "propisovaček" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "propisovačkám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "propisovačky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "propisovačky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "propisovačkách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "propisovačkami" }] }
+      ]
+    },
+    {
+      "prompt": "prosinec",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "prosinec" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "prosince" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "prosinci" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "prosinec" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "prosinci" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "prosinci" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "prosincem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "prosince" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "prosinců" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "prosincům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "prosince" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "prosince" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "prosincích" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "prosinci" }] }
+      ]
+    },
+    {
+      "prompt": "protivítr",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "protivítr" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "protivětru" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "protivětru" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "protivítr" }] },
+        {
+          "id": "voc-sg",
+          "acceptedForms": [
+            { "value": "protivětre" },
+            { "value": "protivětře" }
+          ]
+        },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "protivětru" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "protivětrem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "protivětry" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "protivětrů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "protivětrům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "protivětry" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "protivětry" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "protivětrech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "protivětry" }] }
+      ]
+    },
+    {
+      "prompt": "protivník",
+      "gender": "m. živ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "protivník" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "protivníka" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [
+            { "value": "protivníkovi" },
+            { "value": "protivníku" }
+          ]
+        },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "protivníka" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "protivníku" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [
+            { "value": "protivníkovi" },
+            { "value": "protivníku" }
+          ]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "protivníkem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "protivníci" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "protivníků" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "protivníkům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "protivníky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "protivníci" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "protivnících" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "protivníky" }] }
+      ]
+    },
+    {
+      "prompt": "prs",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "prs" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "prsu" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "prsu" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "prs" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "prse" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "prsu" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "prsem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "prsy" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "prsů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "prsům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "prsy" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "prsy" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "prsech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "prsy" }] }
+      ]
+    },
+    {
+      "prompt": "prst",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "prst" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "prstu" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "prstu" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "prst" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "prste" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "prstě" }, { "value": "prstu" }]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "prstem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "prsty" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "prstů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "prstům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "prsty" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "prsty" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "prstech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "prsty" }] }
+      ]
+    },
+    {
+      "prompt": "prsteník",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "prsteník" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "prsteníku" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "prsteníku" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "prsteník" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "prsteníku" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "prsteníku" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "prsteníkem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "prsteníky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "prsteníků" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "prsteníkům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "prsteníky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "prsteníky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "prstenících" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "prsteníky" }] }
+      ]
+    },
+    {
+      "prompt": "průkaz",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "průkaz" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "průkazu" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "průkazu" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "průkaz" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "průkaze" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "průkaze" }, { "value": "průkazu" }]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "průkazem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "průkazy" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "průkazů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "průkazům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "průkazy" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "průkazy" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "průkazech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "průkazy" }] }
+      ]
+    },
+    {
+      "prompt": "průmysl",
+      "gender": "m. neživ.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "průmysl" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "průmyslu" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "průmyslu" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "průmysl" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "průmysle" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "průmyslu" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "průmyslem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "průmysly" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "průmyslů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "průmyslům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "průmysly" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "průmysly" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "průmyslech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "průmysly" }] }
+      ]
+    },
+    {
+      "prompt": "předložka",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "předložka" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "předložky" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "předložce" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "předložku" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "předložko" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "předložce" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "předložkou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "předložky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "předložek" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "předložkám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "předložky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "předložky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "předložkách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "předložkami" }] }
+      ]
+    },
+    {
+      "prompt": "přednáška",
+      "gender": "ž.",
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "přednáška" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "přednášky" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "přednášce" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "přednášku" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "přednáško" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "přednášce" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "přednáškou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "přednášky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "přednášek" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "přednáškám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "přednášky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "přednášky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "přednáškách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "přednáškami" }] }
       ]
     },
     {
