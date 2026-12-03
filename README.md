@@ -774,58 +774,95 @@ still need to be reviewed.
 - **A non-syllabic or syllabic preposition** (`v`, `s`, `k`, `z`; `před`, `nad`, `pod`, `bez`, `od`, `přes`) is written
   in the form the word right after it needs, in the sentence as it should read: here the adjective, in its first
   accepted form. So the preposition before the fields takes the form the round's adjective form needs: `Mluvím se ___
-  ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`, `Bydlím v(e) ___ ___.` for `starý`. The adjective's base form
-  is already shown above the sentence, so this gives nothing away. The page never shows a form it isn't sure is right;
-  where both forms are right, it writes the preposition as it is (its non-syllabic form, or its form without e), then
-  `(e)`, with no spaces: `v(e) škole`, `od(e) dveří`. When the preposition starts the sentence (personal pronouns),
-  only its first letter is capitalised: `K(e) dceři jdu.`, `Od(e) dveří se vrátím.`. The learner never types the
-  preposition, and the page does not explain the parentheses.
+  ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`, `Bydlím ve ___ ___.` for `starý`, `Bydlím v(e) ___ ___.` for
+  `druhý` in the singular. The adjective's base form is already shown above the sentence, so this gives nothing away.
+  The page never shows a form it isn't sure is right; where both forms are right, it writes the preposition as it is
+  (its non-syllabic form, or its form without e), then `(e)`, with no spaces: `v(e) tvém`, `k(e) tvému`, `od(e) dveří`.
+  When the preposition starts the sentence (personal pronouns), only its first letter is capitalised: `K(e) hvězdám
+  jdu.`, `Od(e) dveří se vrátím.`. The learner never types the preposition, and the page does not explain the
+  parentheses.
 
-  **A non-syllabic preposition.** The word's first three letters decide, whatever their case; `ch` and `dž` each count
-  as one consonant, the vowels are `a á e é ě i í o ó u ú ů y ý` and every other letter is a consonant. The first step
-  that matches wins:
-  1. The same or a similar consonant (`v` before `v` or `f`; `s` and `z` before `s`, `z`, `š` or `ž`; `k` before `k`
-     or `g`): the syllabic form. `ve vodě`, `ve filmu`, `ve Vratislavi`, `se sýrem`, `se žampióny`, `ze školy`,
-     `ze železa`, `ke kavárně`, `ke galerii`.
-  2. A vowel, or one consonant and then a vowel: the non-syllabic form. `v obchodě`, `s obědem`, `k domu`,
-     `z kavárny`, `k řece`, `s chatou`.
-  3. Two consonants, the second `r`, `ř` or `l`, except `tř`, `dř`, `sl`, `zr`, `zl`: the non-syllabic form, whatever
-     follows. `s bratrem`, `z Prahy`, `v trávě`, `k práci`, `s přísností`, `s hranolky`, `s chlebem`, `s prvním`,
-     `s plným`, `s hrdinou`, `z mrkve`.
-  4. Two consonants, the second the preposition's own, the same and not a similar one: the syllabic form.
-     `ve dveřích`, `ve svém`, `ve tvém`, `ve květnu`, `ve chvíli`, `ve Lvově`, `ke skoku`, `ke škole`, `se psem`,
-     `se vstupem`.
-  5. Three consonants: the syllabic form. `ke středu`, `ve skladišti`, `se vstupem`, `ze vzpomínek`, `ve středu`,
-     `ve správě`, `ze čtvrti`, `ve čtvrtek`, `se tvrdým`, `ke zvratnému`, `ve slzavém`.
-  6. Otherwise both forms, non-syllabic first and then `(e)`: `k(e) stolu`, `v(e) škole`, `s(e) tvým`, `k(e) svému`,
-     `z(e) tvého`, `v(e) třech`, `z(e) dřeva`, `k(e) slibu`, `k(e) zrodu`.
+  **A non-syllabic preposition** (#27). Its form comes from SYN2020, as a syllabic preposition's does (below, with what
+  a *hit* is and the two thresholds): from a table of rows first, and from letter steps before any other word.
+  - **A word with a row** takes the form its hits give, exactly as before a syllabic preposition: both forms if both
+    pass the thresholds (at least 5 hits and at least 10% of the word's hits), otherwise the one that does. A row
+    decides before any step. The rows are the word forms whose hits give them another form than the steps do (1,415
+    rows: `v` 476, `s` 231, `k` 289, `z` 419): `ve hře` (2 | 1,946, where step 6 gives `v`), `ve městě` (189 | 6,212),
+    `ve třech` (5 | 1,916, where `tř` gives both), `ze dřeva` (22 | 699), `se psem` (1 | 490), `k dceři` (87 | 2),
+    `v(e) tvém` (189 | 172, where `tv` gives `v`), `v(e) mlýně` (10 | 32), `k(e) tvému` (86 | 10).
+  - **Any other word** goes by its letters, whatever their case. `ch` and `dž` each count as one letter, the vowels are
+    `a á e é ě i í o ó u ú ů y ý` and every other letter is a consonant. A *syllabic r or l* is an `r` or `l` with a
+    consonant before it and a consonant or the end of the word after it (`prvním`, `slzách`, `vlk`). The first step that
+    matches decides:
+    1. The same or a similar consonant first (`v` before `v`, `f` or `w`; `s` and `z` before `s`, `z`, `š` or `ž`; `k`
+       before `k` or `g`): the syllabic form. `ve formě`, `ve vodě`, `se svým`, `se sýrem`, `ke konci`, `ke galerii`,
+       `ze svého`, `ze školy`.
+    2. A vowel first, or a consonant and then a vowel or a syllabic r or l: the non-syllabic form. `v době`,
+       `v obchodě`, `s dětmi`, `s chatou`, `k jídlu`, `z pohledu`, `v zrcadle`, `v slzách`, `k srdci`, `s prvním`.
+    3. `s`, `z`, `š` or `ž` first and then a consonant, or `čt`: the syllabic form. `ve svém`, `ve škole`, `ke stolu`,
+       `ke svému`, `ke slibu`, `se čtyřmi`, `ze čtyř`.
+    4. For `s`, `z` and `k`, `v` and then `s`, `z`, `š` or `ž`: the syllabic form. `se všemi`, `se vstupem`,
+       `ke vzniku`, `ze všech`.
+    5. `tř`: `s` takes its non-syllabic form (`s třásněmi`); `v`, `k` and `z` take both forms (`v(e) třicátých`,
+       `k(e) třetímu`, `z(e) třídy`).
+    6. A consonant and then `r`, `ř` or `l`: the non-syllabic form. `v práci`, `s vlastním`, `s bratrem`, `k práci`,
+       `z hlavních`, `z Prahy`.
+    7. Any other two consonants, by the word's first two letters:
+       - `v`: `chv` and `dv` give `ve` (`ve chvíli`, `ve dveřích`); `hn`, `kn`, `kv`, `mn`, `ps`, `th` and `tv` give `v`
+         (`v knize`, `v kvalitě`, `v květnu`, `v tvrdé`); any other group gives both forms (`v(e) hmotě`).
+       - `s`: the non-syllabic form, whatever the group (`s dcerou`, `s knihou`, `s tvým`, `s tvrdým`).
+       - `k`: `mn`, `ps` and `tv` give `k` (`k mnoha`, `k tvrdému`); any other group gives both forms (`k(e) hvězdám`).
+       - `z`: `hn`, `kn`, `kt`, `kv`, `th`, `tv` and `vn` give `z` (`z knihy`, `z tvrdého`, `z vnitřní`); any other
+         group gives both forms (`z(e) jmen`).
 
-  The sources are the owner's teacher's handout (Handout 5, p. 4), which gives steps 1, 2 and 6 ("often" before a group
-  of consonants), and the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), which agrees with them and
-  gives step 3 ("Předložka se většinou nevokalizuje, je-li druhou souhláskou neslabičné r (ř) nebo l", with the
-  exceptions `tř`, `dř`, `sl`, `zr`, `zl`), step 4 ("Zvláště frekventovaná je vokalizace tam, kde druhá souhláska
-  skupiny je stejná jako souhláska předložky", #21) and step 5 ("Před skupinou tří souhlásek neslabičné předložky
-  většinou vokalizujeme", #21). The IJP doesn't define a group of three consonants, and says nothing of a word whose
-  second consonant, `r` or `l`, is its syllable's vowel (`prst`, `vlk`): step 3 keeps its non-syllabic form even before
-  a third consonant (`s prvním`), a choice the owner may revisit. There is no list of exceptions: the IJP's fixed
-  phrases (`ve hře`, `ve mlýně`) are knowingly not covered, so `hra` gives `v hře`.
+  How the steps were chosen: a step gives one form only where that form is right, by the thresholds, for at least 90%
+  of the SYN2020 word forms that reach it; otherwise it gives both forms. A group of two consonants got its own rule
+  only where at least 10 word forms back it. The shares of the word forms reaching each step whose hits make its form
+  right:
+
+  | Step | `v` | `s` | `k` | `z` |
+  |---|---:|---:|---:|---:|
+  | 1. Same or similar consonant | 99.7% of 1,732 | 97.9% of 2,975 | 98.5% of 662 | 97.9% of 2,175 |
+  | 2. Vowel, or syllabic r or l, after at most one consonant | 100% of 16,596 | 100% of 14,228 | 99.8% of 7,400 | 99.9% of 10,433 |
+  | 3. `s`, `z`, `š`, `ž` or `čt`, then a consonant | 98.3% of 1,901 | 100% of 32 | 98.8% of 928 | 100% of 24 |
+  | 4. `v`, then `s`, `z`, `š` or `ž` | (step 1) | 94.7% of 95 | 91.8% of 49 | 95.8% of 71 |
+  | 5. `tř` | both | 96.4% of 56 | both | both |
+  | 6. A consonant, then `r`, `ř` or `l` | 99.6% of 2,657 | 100% of 2,564 | 98.1% of 1,113 | 99.6% of 1,920 |
+  | 7. Groups with their own rule | 98.0% of 293 | — | 96.4% of 55 | 99.2% of 130 |
+  | 7. Any other group | both | 91.8% of 466 | both | both |
+
+  The rows were chosen against exactly these steps and thresholds, so changing a step or a threshold means querying
+  SYN2020 again. With the rows, every pair of a non-syllabic preposition and a word form that the four sentence quizzes
+  can show, and that SYN2020 has enough hits to judge (4,915 of 9,452), shows the form SYN2020 gives; the other 4,537
+  go by the steps. There is no step for a dropped vowel (`ze dne`, `se psem`): telling one apart needs the word's
+  dictionary form as well as the word (`dne` from `den`, but `dna` from `dno`), and the rows already cover those words.
+
+  The source of the steps and the rows is SYN2020, cited with its method in the paragraph on a syllabic preposition
+  (below) and in the table's header. The rows for `v`, `s`, `k` and `z` were queried the same day as those, 2026-12-03,
+  with one query for each of the eight forms, `ve` for example: `[lc="ve" & tag="R.*"]`, then the frequency of the next word (attribute
+  `lc`, node +1), every page of it; the tag keeps out the reflexive `se`. Left out are the word forms that are not all
+  letters, and those with no vowel and no syllabic r or l, abbreviations such as `tzv` and `dph`, which no quiz shows.
+  The sources of the earlier steps stay as background: the owner's teacher's handout (Handout 5, p. 4), which gives the
+  same or a similar consonant and a vowel, and the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770),
+  which agrees and adds the second consonant `r`, `ř` or `l`, as steps 1, 2 and 6 do.
 
   **A syllabic preposition** (#19). Its form with e (`přede`, `nade`, `pode`, `beze`, `ode`, `přese`) comes before
   some words only, and which ones depends on the word, not on its letters, so instead of letter steps the rule reads
   counts from SYN2020, about 100 million words of published Czech. A *hit* is one occurrence of the two words together:
-  `ode dveří` has 345 hits and `od dveří` 181. A table lists, for each syllabic preposition, every word form that
-  follows its form with e in SYN2020 at least 5 times, with that word's hits without e and with e (95 rows):
-  - Before a word in the table, a form is right if it has at least **5 hits** and at least **10%** of that word's hits.
+  `ode dveří` has 345 hits and `od dveří` 181. The table (one for all ten prepositions) has a row, for each syllabic
+  preposition, for every word form that follows its form with e in SYN2020 at least 5 times, with that word's hits
+  without e and with e (95 rows):
+  - Before a word with a row, a form is right if it has at least **5 hits** and at least **10%** of that word's hits.
     If both forms pass, the page shows both; otherwise the one that does. `ode dne` (7 | 587), `od(e) dveří`
     (181 | 345), `před(e) dveřmi` (142 | 492), `před(e) dnem` (26 | 41), `nade dnem` (4 | 25: the form without e has
     fewer than 5 hits), `přede mnou` (7 | 2,280), but `před dvěma` (2,803 | 223: the form with e has only 7%).
   - Before any other word, the form without e: `od stolu`, `před domem`, `přes dveře`, `bez starého`, `od svého`. In
     SYN2020 the form with e never or almost never comes before such a word.
 
-  The word is read whatever its case. No adjective is in the table, so here the preposition always takes its form
-  without e: `Žiji bez ___ ___.`, `Stojím před ___ ___.` (SYN2020 agrees: `od svého` 3,799 | 0, `před svým` 1,375 | 0,
-  `bez starého` 12 | 0). With today's data the form with e appears only in personal pronouns, in the sentence with the
-  noun (`dveře`, `den`, `jméno`).
+  The word is read whatever its case. No adjective has a syllabic preposition's row, so here the preposition always
+  takes its form without e: `Žiji bez ___ ___.`, `Stojím před ___ ___.` (SYN2020 agrees: `od svého` 3,799 | 0,
+  `před svým` 1,375 | 0, `bez starého` 12 | 0). With today's data the form with e appears only in personal pronouns,
+  in the sentence with the noun (`dveře`, `den`, `jméno`).
 
   The sources are the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), section "Předložky slabičné"
   ("Ve valné většině se slabičné předložky nevokalizují", and vocalisation "není jev ustálený"); the IJP's dictionary
@@ -840,9 +877,10 @@ still need to be reviewed.
   gives every word that ever follows the form with e; then `[lc="před|přede"][lc="<those words>"]`, then the frequency
   of the two words together (`lc`), which gives both counts. Left out are the words with fewer than 5 hits with e,
   which could never pass, and `přede a`, where `přede` is the verb `příst`. The table is written once, from those
-  counts, in `src/quizzes/adjective-noun-declension/prepositions.cs.corpus.ts`, whose header states its source; the two
-  thresholds are named constants of the rule (`MIN_HITS`, `MIN_SHARE`), so changing one needs no new query. Nothing
-  reads the corpus at scrape, join, build or run time.
+  counts and the non-syllabic prepositions' (above), in
+  `src/quizzes/adjective-noun-declension/prepositions.cs.corpus.ts`, whose header states its source; the two thresholds
+  are named constants of the rule (`MIN_HITS`, `MIN_SHARE`), so changing one needs no new query for the syllabic
+  prepositions, though it does for the non-syllabic ones. Nothing reads the corpus at scrape, join, build or run time.
 
   The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
   `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the four sentence quizzes; the data keeps a
@@ -880,8 +918,9 @@ still need to be reviewed.
   the pronoun and one for the noun, then a full stop: `Pomáháme ___ ___.`, `Mluvím o ___ ___.`, and in the nominative
   `To je ___ ___.` / `To jsou ___ ___.`. The noun never starts the sentence. A non-syllabic or syllabic preposition
   takes the form the pronoun after it needs, by the preposition rule, as in adjectives with nouns (above); every form
-  of `ten` starts with `t` and a vowel, so in practice a non-syllabic preposition always takes its non-syllabic form:
-  `s tím`, `v tom`, `k tomu`, `z toho`; and no form of `ten` is in the syllabic prepositions' table, so a syllabic
+  of `ten` starts with `t` and a vowel, and none that a sentence puts after a non-syllabic preposition has a row (only
+  `z to` has, and `z` takes the genitive here), so a non-syllabic preposition always takes its non-syllabic form:
+  `s tím`, `v tom`, `k tomu`, `z toho`; and no form of `ten` has a syllabic preposition's row, so a syllabic
   preposition always takes its form without e: `bez toho`, `od té`, `přes ten`, `před tím`, `nad těmi`.
 - The pronoun's accepted form comes from the language's demonstrative pronoun table: the round's case and number, and
   the noun's gender, or its plural gender in the plural (`To jsou ty děti`, not `ta děti`). The noun's accepted forms
@@ -921,15 +960,16 @@ still need to be reviewed.
 - Each of the two sentences writes a non-syllabic or syllabic preposition in its own form, by the preposition rule, as
   in adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from
   the pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel,
-  and none is in the syllabic prepositions' table, so the one with the field always takes the non-syllabic form or the
+  and none has a row in the table, so the one with the field always takes the non-syllabic form or the
   form without e: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above `K ___ jdu.`, `Bydlím ve dveřích.`
   above `Bydlím v ___.` (`nich`), `Vrátím se ode dne.` above `Vrátím se od ___.` (`něho`), `Stojím před(e) dveřmi.`
   above `Stojím před ___.` (`nimi`). With today's data the sentence with the noun is the only place a form with e
   appears: before `dveře` (`Vrátím se od(e) dveří.`, `Stojím před(e) dveřmi.`, `Zvítězím nad(e) dveřmi.`, `Ležím pod(e)
   dveřmi.`, but `Žiji bez dveří.` and `Jdu přes dveře.`), `den` (`Vrátím se ode dne.`, `Stojím před(e) dnem.`, `Zvítězím
   nade dnem.`, `Ležím pode dnem.`) and `jméno` (`Žiji bez(e) jména.`, `Žiji beze jmen.`); every other noun takes the
-  form without e. When the preposition starts the sentence, only its first letter is capitalised: `V(e) škole bydlím.`,
-  `K(e) dceři jdu.`, `Ke klíči jdu.`, `Od(e) dveří se vrátím.`, `Před(e) dveřmi stojím.`.
+  form without e. When the preposition starts the sentence, only its first letter is capitalised: `Ve škole bydlím.`,
+  `K dceři jdu.`, `Ke klíči jdu.`, `V(e) hmotě bydlím.`, `K(e) hvězdám jdu.`, `Od(e) dveří se vrátím.`, `Před(e)
+  dveřmi stojím.`.
 - The pronoun's accepted forms come from the language's personal pronoun table, for the round's case and number and the
   noun's gender, or its plural gender in the plural (`To jsou ony`, for `děti`), and depend on the position: after the
   verb, the forms without a preposition (`Pomáhám jemu / mu.`); after a preposition, only the forms after one (`Mluvím o
@@ -968,9 +1008,9 @@ still need to be reviewed.
   personal pronouns' (and the noun quiz's): `mí` *less common* `/ moji`, and the same for `tví` and `sví` (`sví` only
   in the table: no sentence asks `svůj` in the nominative). No other form has one.
 - A non-syllabic or syllabic preposition takes the form the pronoun after it needs, in its first accepted form, by the
-  preposition rule, as in adjectives with nouns (above): `s mým`, `se svým`, `s(e) tvým`, `ve svém`, `ve tvém`,
-  `k mému`, `k(e) tvému`, `ze svého`. No form of `můj`, `tvůj` or `svůj` is in the syllabic prepositions' table, so a
-  syllabic one always takes its form without e: `bez mého`, `od svého`, `před tvým`.
+  preposition rule, as in adjectives with nouns (above): `s mým`, `se svým`, `s tvým`, `ve svém`, `v(e) tvém`,
+  `k mému`, `k(e) tvému`, `ze svého`, `z tvého`. No form of `můj`, `tvůj` or `svůj` has a syllabic preposition's row,
+  so a syllabic one always takes its form without e: `bez mého`, `od svého`, `před tvým`.
 - Enter, "Check all", "Skip" / "Next sentence", the matching rules, the filter dialog with its 12 forms (all ticked at
   first), the *The current filters leave nothing to ask for.* line, the special-character buttons and the typing
   shortcuts work as in demonstratives with nouns.

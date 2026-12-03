@@ -51,8 +51,8 @@ export const klíč: SentenceNounItem = { kind: 'noun', prompt: 'klíč', gender
 /** Inanimate masculine, with its genitive singular only: `ode dne`, the form with e alone. */
 export const den: SentenceNounItem = { kind: 'noun', prompt: 'den', gender: 'm. neživ.', cells: [{ id: 'gen-sg', acceptedForms: [{ value: 'dne' }] }] }
 
-/** Feminine, with its locative singular only: `v(e) škole`, both forms. */
-export const škola: SentenceNounItem = { kind: 'noun', prompt: 'škola', gender: 'ž.', cells: [{ id: 'loc-sg', acceptedForms: [{ value: 'škole' }] }] }
+/** Feminine, with its locative singular only: `v(e) hmotě`, both forms (8 | 26 in SYN2020). */
+export const hmota: SentenceNounItem = { kind: 'noun', prompt: 'hmota', gender: 'ž.', cells: [{ id: 'loc-sg', acceptedForms: [{ value: 'hmotě' }] }] }
 
 /** A governing verb of every case, as the Czech module has them. */
 export const verbs: PronounVerbItem[] = [být, bátSe, bydletU, pomáhat, věřit, děkovat, bojovatProti, vidět, dívatSeNa, mluvitO, hýbat]
