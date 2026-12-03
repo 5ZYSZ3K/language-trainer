@@ -1,41 +1,59 @@
-// The table of the Czech preposition rule for the syllabic prepositions (#19): for each of them, every word form that
-// follows its form with e at least 5 times in SYN2020, with that word's hits after the form without e and after the
-// form with e. A hit is one occurrence of the two words together.
+// The table of the Czech preposition rule (#19, #27), one for all ten prepositions: for each of them, word forms with
+// their hits in SYN2020 after each of the preposition's two forms. A hit is one occurrence of the two words together.
+// What a row holds differs by kind of preposition:
+// - a syllabic preposition (#19) has a row for every word form that follows its form with e at least 5 times;
+// - a non-syllabic preposition (#27) has a row only for a word form whose hits, judged by #19's thresholds, give it
+//   another form than the rule's letter steps (prepositions.cs.ts) do: its exceptions, not every word form SYN2020 has.
+// The non-syllabic prepositions' rows were chosen against exactly those steps, so changing a step means querying SYN2020
+// again; changing a threshold needs no new query for the syllabic prepositions, but for the non-syllabic ones it does.
 //
 // Source: Křen, M. et al.: SYN2020: reprezentativní korpus psané češtiny. Ústav Českého národního korpusu FF UK, Praha
 // 2020. Available at www.korpus.cz. About 100 million words of published Czech.
 //
 // Queried on 2026-12-03 through KonText (https://www.korpus.cz/kontext/query?corpname=syn2020), without an account.
-// Two queries for each preposition, `před` for example:
+// Two queries for each syllabic preposition, `před` for example:
 // 1. `[lc="přede"]`, then the frequency of the next word (attribute `lc`, node +1): every word that ever follows the
 //    form with e;
 // 2. `[lc="před|přede"][lc="<those words>"]`, then the frequency of the two words together (`lc`): both counts.
-//
 // Left out: the words with fewer than 5 hits after the form with e, which could never pass the rule's thresholds, and
-// `přede a`, where `přede` is the verb `příst`. The rows were written once, from the counts in the issue; nothing reads
-// the corpus at scrape, join, build or run time.
+// `přede a`, where `přede` is the verb `příst`.
 //
-// Below it, the rows of the non-syllabic prepositions (#27), which nothing reads yet: for each of them, every word form
-// whose hits, judged by #19's thresholds, give it another form than #27's letter steps do, with that word's hits after
-// the non-syllabic form and after the syllabic form. Queried on 2026-12-03 the same way, with one query for each of the
-// eight forms, `ve` for example: `[lc="ve" & tag="R.*"]`, then the frequency of the next word (attribute `lc`, node
-// +1), every page of it. The tag keeps out the reflexive `se`, and with it some hits of the preposition `se` that the
-// tagger takes for the reflexive one (2 of the 25 lines read for `se tv…`). Left out: the word forms that are not all
-// letters, and those with no vowel and no syllabic r or l, abbreviations such as `tzv` and `dph`, which no quiz shows.
-// The rows were written once, from the saved counts, as #19's were.
+// For the non-syllabic prepositions, the same day, one query for each of the eight forms, `ve` for example:
+// `[lc="ve" & tag="R.*"]`, then the frequency of the next word (attribute `lc`, node +1), every page of it. The tag keeps
+// out the reflexive `se`, and with it some hits of the preposition `se` that the tagger takes for the reflexive one (2 of
+// the 25 lines read for `se tv…`). Left out: the word forms that are not all letters, and those with no vowel and no
+// syllabic r or l, abbreviations such as `tzv` and `dph`, which no quiz shows.
+//
+// The rows were written once, #19's from the counts in its issue and #27's from the saved counts; nothing reads the
+// corpus at scrape, join, build or run time.
 
-/** One word form after a syllabic preposition, with its hits in SYN2020 after the form without e and after the form with e. */
+/**
+ * One word form after a preposition, with its hits in SYN2020 after each of the preposition's two forms: for a syllabic
+ * preposition, its form without e and its form with e; for a non-syllabic preposition, its non-syllabic form and its
+ * syllabic form.
+ */
 export interface CorpusRow {
   /** The word form, in lower case, as the queries' `lc` attribute gives it. */
   readonly word: string
-  /** Its hits after the form without e (`od dveří`). */
+  /**
+   * Its hits after a syllabic preposition's form without e (`od dveří`), or after a non-syllabic preposition's
+   * non-syllabic form (`v tvém`).
+   */
   readonly without: number
-  /** Its hits after the form with e (`ode dveří`). */
+  /**
+   * Its hits after a syllabic preposition's form with e (`ode dveří`), or after a non-syllabic preposition's syllabic
+   * form (`ve tvém`).
+   */
   readonly withE: number
 }
 
-/** The rows of each syllabic preposition, by its form without e, in the issue's order. */
-export const SYLLABIC_PREPOSITION_HITS: Readonly<Partial<Record<string, readonly CorpusRow[]>>> = {
+/**
+ * The rows of each of the ten prepositions, by the form the data keeps it in. First the syllabic prepositions, by their
+ * form without e, in #19's order: every word form after the form with e. Then the non-syllabic prepositions, by their
+ * non-syllabic form, most hits first: only the word forms whose hits give them another form than the letter steps do
+ * (`ve městě`, where the steps give `v`).
+ */
+export const PREPOSITION_HITS: Readonly<Partial<Record<string, readonly CorpusRow[]>>> = {
   od: [
     { word: 'mě', without: 6, withE: 2127 },
     { word: 'všech', without: 600, withE: 78 },
@@ -143,15 +161,7 @@ export const SYLLABIC_PREPOSITION_HITS: Readonly<Partial<Record<string, readonly
     { word: 'vše', without: 4, withE: 8 },
     { word: 'mne', without: 0, withE: 5 },
   ],
-}
-
-/**
- * The exceptions of each non-syllabic preposition, by its non-syllabic form, most hits first: only the word forms whose
- * hits give them another form than #27's letter steps do (`ve městě`, where the steps give `v`), not every word form
- * SYN2020 has. In these rows `without` holds a word's hits after the non-syllabic form (`v`) and `withE` its hits after
- * the syllabic form (`ve`).
- */
-export const NON_SYLLABIC_PREPOSITION_HITS: Readonly<Partial<Record<string, readonly CorpusRow[]>>> = {
+  // The non-syllabic prepositions (#27): only their exceptions to the letter steps.
   v: [
     { word: 'kterém', without: 285, withE: 6122 },
     { word: 'městě', without: 189, withE: 6212 },

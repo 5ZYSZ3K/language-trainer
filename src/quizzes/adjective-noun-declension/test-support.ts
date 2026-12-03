@@ -82,7 +82,7 @@ export const mluvitS: GoverningVerbItem = {
   case: 'ins',
   forms: { '1sg': 'mluvím', '2sg': 'mluvíš', '3sg': 'mluví', '1pl': 'mluvíme', '2pl': 'mluvíte', '3pl': 'mluví' },
 }
-/** Another: `Bydlím v dobrém`, `Bydlím v(e) starém`. */
+/** Another: `Bydlím v dobrém`, `Bydlím ve starém`, `Bydlím v(e) druhém`. */
 export const bydletV: GoverningVerbItem = {
   kind: 'verb',
   verb: 'bydlet',

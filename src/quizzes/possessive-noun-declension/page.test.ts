@@ -76,12 +76,12 @@ describe('a sentence', () => {
     }
   })
 
-  it('puts a non-syllabic preposition in the form the pronoun’s first form needs: s mým, s(e) tvým, se svým', () => {
+  it('puts a non-syllabic preposition in the form the pronoun’s first form needs: s mým, s tvým, se svým, v(e) tvém', () => {
     const leadOf = (verb: GoverningVerbItem, random: () => number) => pageOf([advokát, verb], singular(verb.case), random).page.sentence?.lead
-    expect([MŮJ, TVŮJ, SVŮJ].map((random) => leadOf(mluvitS, random))).toEqual(['Mluvím s', 'Mluvíme s(e)', 'Mluví se'])
-    expect([MŮJ, TVŮJ, SVŮJ].map((random) => leadOf(bydletV, random))).toEqual(['Bydlím v', 'Bydlíme ve', 'Bydlí ve'])
-    expect([MŮJ, TVŮJ, SVŮJ].map((random) => leadOf(jítK, random))).toEqual(['Jdu k', 'Jdeme k(e)', 'Jdou k(e)'])
-    expect([MŮJ, TVŮJ, SVŮJ].map((random) => leadOf(jítZ, random))).toEqual(['Jdu z', 'Jdeme z(e)', 'Jdou ze'])
+    expect([MŮJ, TVŮJ, SVŮJ].map((random) => leadOf(mluvitS, random))).toEqual(['Mluvím s', 'Mluvíme s', 'Mluví se'])
+    expect([MŮJ, TVŮJ, SVŮJ].map((random) => leadOf(bydletV, random))).toEqual(['Bydlím v', 'Bydlíme v(e)', 'Bydlí ve'])
+    expect([MŮJ, TVŮJ, SVŮJ].map((random) => leadOf(jítK, random))).toEqual(['Jdu k', 'Jdeme k(e)', 'Jdou ke'])
+    expect([MŮJ, TVŮJ, SVŮJ].map((random) => leadOf(jítZ, random))).toEqual(['Jdu z', 'Jdeme z', 'Jdou ze'])
   })
 })
 

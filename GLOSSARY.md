@@ -193,6 +193,12 @@ One occurrence, in SYN2020, of a word right after one form of a preposition: eve
 `dne` after `ode`. A form is right before a word when it has enough hits with it, both forms when both have.
 _Avoid_: occurrence, count
 
+**Syllabic r or l**:
+An `r` or `l` that carries its syllable, as a vowel would: one with a consonant before it and a consonant or the
+word's end after it (`prvním`, `slzách`, `vlk`). The preposition rule reads a consonant and then a syllabic r or l as
+it reads a consonant and then a vowel (`s prvním`, `v slzách`).
+_Avoid_: vocalic r or l, syllabic consonant
+
 ### Numerals
 
 **Range**:

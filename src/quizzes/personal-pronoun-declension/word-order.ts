@@ -12,7 +12,7 @@ export interface PronounSentence {
   readonly number: GrammaticalNumber
   /**
    * The sentence with the noun in its form, capitalised, with a full stop: `Pomáhám advokátovi.`, `Advokáta se bojím.`; a
-   * non-syllabic or syllabic preposition is in the form the noun needs (`Jdu ke klíči.`, `V(e) škole bydlím.`,
+   * non-syllabic or syllabic preposition is in the form the noun needs (`Jdu ke klíči.`, `V(e) hmotě bydlím.`,
    * `Vrátím se ode dne.`).
    */
   readonly withNoun: string

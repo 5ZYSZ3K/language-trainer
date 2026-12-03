@@ -60,8 +60,10 @@ describe('a sentence', () => {
     expect(leadOf('strašný', advokát, mluvitS)).toBe('Mluvím se')
     // zdravím alone would take se: the adjective after the preposition decides, not the noun.
     expect(leadOf('dobrý', zdraví, mluvitS)).toBe('Mluvím s')
-    expect(leadOf('kvalitní', advokát, mluvitS)).toBe('Mluvím s(e)')
-    expect(leadOf('starý', advokát, bydletV)).toBe('Bydlím v(e)')
+    expect(leadOf('kvalitní', advokát, mluvitS)).toBe('Mluvím s')
+    expect(leadOf('starý', advokát, bydletV)).toBe('Bydlím ve')
+    // v druhém 960 | ve druhém 2,439 in SYN2020: both forms are right.
+    expect(leadOf('druhý', advokát, bydletV)).toBe('Bydlím v(e)')
   })
 
   it('puts a syllabic preposition in its form without e before an adjective, which is never in the table: Žiji bez ___ ___. for starý', () => {

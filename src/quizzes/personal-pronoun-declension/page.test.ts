@@ -5,7 +5,7 @@ import type { PersonalPronounItem } from './items'
 import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import { PersonalPronounPage } from './page'
 import { PERSONAL_PRONOUN_TABLES } from './tables'
-import { advokát, bátSe, bojovatProti, bydletV, den, dítě, dveře, jítK, klíč, mluvitS, pomáhat, být, státPřed, škola, vrátitSeOd, zdraví } from './test-support'
+import { advokát, bátSe, bojovatProti, bydletV, den, dítě, dveře, hmota, jítK, klíč, mluvitS, pomáhat, být, státPřed, vrátitSeOd, zdraví } from './test-support'
 
 // The page without its DOM: the shared sentence mount draws what this model says and hands it every key press and click.
 
@@ -84,9 +84,9 @@ describe('a non-syllabic preposition', () => {
     expect(plural.fields[0]?.acceptedForms).toEqual(['nich'])
   })
 
-  it('starting the sentence, has only its first letter capitalised: Ke klíči jdu. / K ___ jdu., V(e) škole bydlím. / V ___ bydlím.', () => {
+  it('starting the sentence, has only its first letter capitalised: Ke klíči jdu. / K ___ jdu., V(e) hmotě bydlím. / V ___ bydlím.', () => {
     expect(pageOf([klíč, jítK], dativeSingular).page.sentence).toMatchObject({ withNoun: 'Ke klíči jdu.', lead: 'K', tail: 'jdu' })
-    expect(pageOf([škola, bydletV], saved('loc')).page.sentence).toMatchObject({ withNoun: 'V(e) škole bydlím.', lead: 'V', tail: 'bydlím' })
+    expect(pageOf([hmota, bydletV], saved('loc')).page.sentence).toMatchObject({ withNoun: 'V(e) hmotě bydlím.', lead: 'V', tail: 'bydlím' })
   })
 
   it('lets the instrumental be asked after a preposition: S advokátem mluvím. / S ___ mluvím. (ním), Mluví s advokáty. (nimi)', () => {
