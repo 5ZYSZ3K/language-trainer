@@ -12,9 +12,9 @@ export interface GoverningVerb {
   readonly subject?: string
   readonly case: GoverningCase
   /**
-   * Czech: a non-syllabic preposition, kept in its non-syllabic form (`v`, `s`, `k`, `z`), whose form the page picks for
-   * each sentence (`ve vodě`, `v obchodě`; see PrepositionRule), or one that never changes its form; not `před`, `nad`,
-   * `pod`, `bez`, `od` or `přes`, which take a vowel before some words too (#19).
+   * Czech: a non-syllabic preposition, kept in its non-syllabic form (`v`, `s`, `k`, `z`), or a syllabic preposition,
+   * kept in its form without e (`před`, `nad`, `pod`, `bez`, `od`, `přes`), whose form the page picks for each sentence
+   * (`ve vodě`, `v obchodě`, `ode dne`, `od stolu`; see PrepositionRule), or one that never changes its form.
    */
   readonly preposition?: string
   /** The variant a sentence shows for a person, where the verb dataset's first variant is the wrong one. */

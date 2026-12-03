@@ -38,10 +38,20 @@ export const jítK = verb('jít', 'dat', ['jdu', 'jdeš', 'jde', 'jdeme', 'jdete
 export const bydletV = verb('bydlet', 'loc', ['bydlím', 'bydlíš', 'bydlí', 'bydlíme', 'bydlíte', 'bydlí'], { preposition: 'v' })
 export const mluvitS = verb('mluvit', 'ins', ['mluvím', 'mluvíš', 'mluví', 'mluvíme', 'mluvíte', 'mluví'], { preposition: 's' })
 
+/**
+ * Verbs with a syllabic preposition, whose form each sentence picks for itself by the table: `Vrátím se ode dne.`, then
+ * `Vrátím se od ___.`. They are not among `verbs`.
+ */
+export const vrátitSeOd = verb('vrátit se', 'gen', ['vrátím', 'vrátíš', 'vrátí', 'vrátíme', 'vrátíte', 'vrátí'], { preposition: 'od', reflexive: 'se' })
+export const státPřed = verb('stát', 'ins', ['stojím', 'stojíš', 'stojí', 'stojíme', 'stojíte', 'stojí'], { preposition: 'před' })
+
 /** Inanimate masculine, with its dative singular only: `ke klíči`. */
 export const klíč: SentenceNounItem = { kind: 'noun', prompt: 'klíč', gender: 'm. neživ.', cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'klíči' }] }] }
 
-/** Feminine, with its locative singular only: `v/ve škole`, both forms. */
+/** Inanimate masculine, with its genitive singular only: `ode dne`, the form with e alone. */
+export const den: SentenceNounItem = { kind: 'noun', prompt: 'den', gender: 'm. neživ.', cells: [{ id: 'gen-sg', acceptedForms: [{ value: 'dne' }] }] }
+
+/** Feminine, with its locative singular only: `v(e) škole`, both forms. */
 export const škola: SentenceNounItem = { kind: 'noun', prompt: 'škola', gender: 'ž.', cells: [{ id: 'loc-sg', acceptedForms: [{ value: 'škole' }] }] }
 
 /** A governing verb of every case, as the Czech module has them. */

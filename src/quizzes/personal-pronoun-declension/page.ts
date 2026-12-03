@@ -41,7 +41,7 @@ export class PersonalPronounPage extends SentenceRoundPage<PronounDraw, Governin
 
   /**
    * The round on the page (see sentenceOf), or undefined when the filter leaves nothing to ask for. Before the field, a
-   * non-syllabic preposition takes the form the pronoun's first accepted form needs.
+   * non-syllabic or syllabic preposition takes the form the pronoun's first accepted form needs.
    */
   get sentence(): PronounSentence | undefined {
     return this.draw && sentenceOf(this.draw, this.fields[0]!.acceptedForms[0]!, this.prepositionRule)

@@ -1,21 +1,25 @@
 import type { GoverningVerb } from './governing-verbs'
 
 /**
- * The Czech governing verbs, settled with the owner (#11, #16), in the order of the cases. Each verb is a prompt of
+ * The Czech governing verbs, settled with the owner (#11, #16, #19), in the order of the cases. Each verb is a prompt of
  * `cs/prirucka/verb-present-tense`. Every sentence quiz has them: run `npm run join:cs:adjectives`,
- * `npm run join:cs:demonstratives` and `npm run join:cs:personal-pronouns` after changing them.
+ * `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns` and `npm run join:cs:possessives` after
+ * changing them.
  *
- * A preposition is either a non-syllabic preposition, kept in its non-syllabic form (`v`, `s`, `k`, `z`), whose form the
- * page picks for each sentence (`se strašným`, `s dobrým`), or one that never changes its form. So not `před`, `nad`,
- * `pod`, `bez`, `od` or `přes`, which take a vowel before some words too (`přede všemi`, `ode dveří`): #19.
+ * A preposition is a non-syllabic preposition, kept in its non-syllabic form (`v`, `s`, `k`, `z`), or a syllabic
+ * preposition, kept in its form without e (`před`, `nad`, `pod`, `bez`, `od`, `přes`), whose form the page picks for
+ * each sentence by the preposition rule (`se strašným`, `s dobrým`, `ode dne`, `od stolu`), or one that never changes
+ * its form.
  *
  * A verb is here only if, with its preposition, it takes one case and no other: the sentence alone must say which
  * case to use. So not `mávat` (`mávat někomu`, dative), `chlubit se` (`chlubit se někomu`), `stát se`
  * (`stát se někomu`), `radit` (`radit klid`, accusative), `čekat na` (`čekat na nádraží`, locative), `psát o`
- * (`psát o pomoc`, accusative) or `jít za` (`jít za roh`, accusative). Not `žít mezi` either: `mezi` needs more than
- * one thing, and the draw also asks for the singular. `být` alone also takes the instrumental (`Jsem dobrým
- * advokátem`), so the nominative's sentence is `To je ___ ___.` / `To jsou ___ ___.`: after `to`, only the nominative
- * fits.
+ * (`psát o pomoc`, accusative) or `jít za` (`jít za roh`, accusative). `před`, `nad` and `pod` also take the accusative
+ * of direction (`před dům`), so they are here only with verbs that can't express direction: not `jít před`, `jít pod`,
+ * `utíkat před`, `sednout si pod`, `skočit pod`, `letět nad` or `pracovat pod` (`pod vedením`, `pod cenu`), which take
+ * both cases. Not `žít mezi` either: `mezi` needs more than one thing, and the draw also asks for the singular. `být`
+ * alone also takes the instrumental (`Jsem dobrým advokátem`), so the nominative's sentence is `To je ___ ___.` /
+ * `To jsou ___ ___.`: after `to`, only the nominative fits.
  */
 export const czechGoverningVerbs: readonly GoverningVerb[] = [
   { verb: 'být', subject: 'to', case: 'nom', show: { '3sg': 'je' } },
@@ -28,6 +32,8 @@ export const czechGoverningVerbs: readonly GoverningVerb[] = [
   { verb: 'bydlet', preposition: 'u', case: 'gen' },
   { verb: 'jít', preposition: 'z', case: 'gen' },
   { verb: 'vrátit se', preposition: 'z', case: 'gen' },
+  { verb: 'žít', preposition: 'bez', case: 'gen' },
+  { verb: 'vrátit se', preposition: 'od', case: 'gen' },
 
   { verb: 'pomáhat', case: 'dat' },
   { verb: 'věřit', case: 'dat' },
@@ -50,6 +56,7 @@ export const czechGoverningVerbs: readonly GoverningVerb[] = [
   { verb: 'dívat se', preposition: 'na', case: 'acc' },
   { verb: 'myslet', preposition: 'na', case: 'acc' },
   { verb: 'zajímat se', preposition: 'o', case: 'acc' },
+  { verb: 'jít', preposition: 'přes', case: 'acc' },
 
   { verb: 'mluvit', preposition: 'o', case: 'loc' },
   { verb: 'vědět', preposition: 'o', case: 'loc' },
@@ -64,4 +71,7 @@ export const czechGoverningVerbs: readonly GoverningVerb[] = [
   { verb: 'pohybovat', case: 'ins' },
   { verb: 'mluvit', preposition: 's', case: 'ins' },
   { verb: 'souhlasit', preposition: 's', case: 'ins' },
+  { verb: 'stát', preposition: 'před', case: 'ins' },
+  { verb: 'zvítězit', preposition: 'nad', case: 'ins' },
+  { verb: 'ležet', preposition: 'pod', case: 'ins' },
 ]

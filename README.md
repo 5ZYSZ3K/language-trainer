@@ -193,34 +193,37 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
     forms of the governing verbs.
   - **The governing verbs**, `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` (one module per learned
     language): each a verb of the verb dataset, the case it is always followed by (`nom`, `gen`, `dat`, `acc`, `loc` or
-    `ins`) and at most one preposition: a non-syllabic preposition (`v`, `s`, `k`, `z`, see the glossary), whose form
-    the page picks for each sentence (see *Page behaviour in short*), or one that never changes its form. Not `před`,
-    `nad`, `pod`, `bez`, `od` or `přes`, which take a vowel before some words too (`přede všemi`, `ode dveří`; #19). A
-    verb is there only if, with its preposition, it takes that case and no other (not `mávat`, which also takes the
-    dative in `mávat někomu`). An entry may put a subject before the verb, which is then always in the third person
-    (`být` has `to`, because `Jsem dobrým advokátem` takes the instrumental but `To je` only the nominative), and may
-    name the variant to show for a person where the verb dataset's first one is the wrong one (`být` shows `je`, not
-    `jest`). Each verb, or verb with its preposition, is there once. The dative has `bojovat proti` and `plakat kvůli`
-    among them (`proti` and `kvůli` take only the dative and never change their form), so that personal pronouns can
-    ask it after a preposition. With a non-syllabic preposition there are `jít z` and `vrátit se z` (genitive), `jít k`
-    and `přijít k` (dative), `bydlet v` and `pracovat v` (locative), and `mluvit s` and `souhlasit s` (instrumental),
-    each judged by the owner to take that case and no other; so personal pronouns ask the instrumental after a
-    preposition too (`s ním`, `s ní`, `s nimi`). Only the joins and `check-data` read it; the page gets the verbs from
-    the dataset.
+    `ins`) and at most one preposition: a non-syllabic preposition (`v`, `s`, `k`, `z`) or a syllabic preposition
+    (`před`, `nad`, `pod`, `bez`, `od`, `přes`; see the glossary), whose form the page picks for each sentence (see
+    *Page behaviour in short*), or one that never changes its form. A verb is there only if, with its preposition, it
+    takes that case and no other (not `mávat`, which also takes the dative in `mávat někomu`). An entry may put a
+    subject before the verb, which is then always in the third person (`být` has `to`, because `Jsem dobrým advokátem`
+    takes the instrumental but `To je` only the nominative), and may name the variant to show for a person where the
+    verb dataset's first one is the wrong one (`být` shows `je`, not `jest`). Each verb, or verb with its preposition,
+    is there once. The dative has `bojovat proti` and `plakat kvůli` among them (`proti` and `kvůli` take only the
+    dative and never change their form), so that personal pronouns can ask it after a preposition. With a non-syllabic
+    preposition there are `jít z` and `vrátit se z` (genitive), `jít k` and `přijít k` (dative), `bydlet v` and
+    `pracovat v` (locative), and `mluvit s` and `souhlasit s` (instrumental), each judged by the owner to take that case
+    and no other; so personal pronouns ask the instrumental after a preposition too (`s ním`, `s ní`, `s nimi`). With a
+    syllabic preposition there are `žít bez` and `vrátit se od` (genitive), `jít přes` (accusative), and `stát před`,
+    `zvítězit nad` and `ležet pod` (instrumental), judged the same way. `před`, `nad` and `pod` also take the accusative
+    of direction (`před dům`), so they are there only with verbs that can't express direction: not `jít před`, `utíkat
+    před`, `sednout si pod`, `letět nad` or `pracovat pod` (`pod vedením`, `pod cenu`), which take both cases. Only the
+    joins and `check-data` read it; the page gets the verbs from the dataset.
 
   Its items are the nouns, in pairing order, then the verbs, in module order: `{ "kind": "noun", "prompt": "dítě",
   "gender": "s.", "pluralGender": "ž.", "adjectives": ["boží", …], "cells": [ { "id": "nom-sg", "acceptedForms": [{
   "value": "dítě" }] }, … ] }` and `{ "kind": "verb", "verb": "mluvit", "preposition": "o", "case": "loc", "forms": {
   "1sg": "mluvím", "2sg": "mluvíš", "3sg": "mluví", "1pl": "mluvíme", "2pl": "mluvíte", "3pl": "mluví" } }`; a verb with
-  a subject has it too (`"subject": "to"`), and a non-syllabic preposition is kept in its non-syllabic form
-  (`"preposition": "s"`). A noun's gender is the noun dataset's, `pluralGender` is the pairing's
-  `plural-gender` (only when it is given), and its `cells` are its noun dataset cells, every case included, without the
-  variants marked `non-final` (the noun ends the phrase, so *advokát*'s `dat-sg` is just `advokátovi`) and without any
-  remark (this quiz shows none). A verb's `forms` hold one form per person: the verb dataset's first variant, unless the
-  entry names another. The contract checks both shapes, and keeps a noun's key (`noun:<prompt>`) apart from a verb's
-  (`verb:<verb>`, plus `+<preposition>`). The adjective forms are not data: the language's adjective declension
-  generator decides them (`src/quizzes/adjective-noun-declension/declension-of-adjectives_with_nouns.ts`, the owner's,
-  for Czech).
+  a subject has it too (`"subject": "to"`), a non-syllabic preposition is kept in its non-syllabic form (`"preposition":
+  "s"`) and a syllabic preposition in its form without e (`"preposition": "před"`). A noun's gender is the noun
+  dataset's, `pluralGender` is the pairing's `plural-gender` (only when it is given), and its `cells` are its noun
+  dataset cells, every case included, without the variants marked `non-final` (the noun ends the phrase, so *advokát*'s
+  `dat-sg` is just `advokátovi`) and without any remark (this quiz shows none). A verb's `forms` hold one form per
+  person: the verb dataset's first variant, unless the entry names another. The contract checks both shapes, and keeps a
+  noun's key (`noun:<prompt>`) apart from a verb's (`verb:<verb>`, plus `+<preposition>`). The adjective forms are not
+  data: the language's adjective declension generator decides them
+  (`src/quizzes/adjective-noun-declension/declension-of-adjectives_with_nouns.ts`, the owner's, for Czech).
 
   The join writes the file laid out by Prettier and replaced in one step, as the scraper does. It writes nothing,
   lists every problem and exits 1 if a pairing noun is not a noun of the noun dataset, has no gender there or another
@@ -530,7 +533,8 @@ src/
                shares, each part taking the cases the quiz offers, its texts and its meters: the items and their
                contract checks (sentence-items.ts), the keys that every Czech adapter looks a form up by in the
                owner's files (grammar-keys.cs.ts), the preposition rule of each learned language, which picks the
-               form of a non-syllabic preposition for each sentence (prepositions.ts; Czech's is prepositions.cs.ts),
+               form of a non-syllabic or syllabic preposition for each sentence (prepositions.ts; Czech's is
+               prepositions.cs.ts, with its table of SYN2020 counts in prepositions.cs.corpus.ts),
                the draw of a round and its steps, the noun, the case and number and the verb's person
                (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over
                the noun quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of
@@ -766,12 +770,19 @@ still need to be reviewed.
   ___ ___.`, `Mluvím o ___ ___.`, `Dívám se na ___ ___.`, and in the vocative `___ ___!`. There is no personal pronoun.
   On a narrow screen the sentence wraps and the fields keep their order. Sentences can be absurd (`Pomáhám zajímavé
   aktivitě`): it is a grammar drill, and the data cannot tell an animate feminine noun from an inanimate one.
-- **A non-syllabic preposition** (`v`, `s`, `k`, `z`) is written in the form the word right after it needs, in the
-  sentence as it should read: here the adjective, in its first accepted form. So the preposition before the fields
-  takes the form the round's adjective form needs: `Mluvím se ___ ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`,
-  `Bydlím v/ve ___ ___.` for `starý`. The adjective's base form is already shown above the sentence, so this gives
-  nothing away. The word's first three letters decide, whatever their case; `ch` and `dž` each count as one consonant,
-  the vowels are `a á e é ě i í o ó u ú ů y ý` and every other letter is a consonant. The first step that matches wins:
+- **A non-syllabic or syllabic preposition** (`v`, `s`, `k`, `z`; `před`, `nad`, `pod`, `bez`, `od`, `přes`) is written
+  in the form the word right after it needs, in the sentence as it should read: here the adjective, in its first
+  accepted form. So the preposition before the fields takes the form the round's adjective form needs: `Mluvím se ___
+  ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`, `Bydlím v(e) ___ ___.` for `starý`. The adjective's base form
+  is already shown above the sentence, so this gives nothing away. The page never shows a form it isn't sure is right;
+  where both forms are right, it writes the one without a vowel, then `(e)`, with no spaces: `v(e) škole`,
+  `od(e) dveří`. When the preposition starts the sentence (personal pronouns), only its first letter is capitalised:
+  `K(e) dceři jdu.`, `Od(e) dveří se vrátím.`. The learner never types the preposition, and the page does not explain
+  the parentheses.
+
+  **A non-syllabic preposition.** The word's first three letters decide, whatever their case; `ch` and `dž` each count
+  as one consonant, the vowels are `a á e é ě i í o ó u ú ů y ý` and every other letter is a consonant. The first step
+  that matches wins:
   1. The same or a similar consonant (`v` before `v` or `f`; `s` and `z` before `s`, `z`, `š` or `ž`; `k` before `k`
      or `g`): the syllabic form. `ve vodě`, `ve filmu`, `ve Vratislavi`, `se sýrem`, `se žampióny`, `ze školy`,
      `ze železa`, `ke kavárně`, `ke galerii`.
@@ -785,8 +796,8 @@ still need to be reviewed.
      `se vstupem`.
   5. Three consonants: the syllabic form. `ke středu`, `ve skladišti`, `se vstupem`, `ze vzpomínek`, `ve středu`,
      `ve správě`, `ze čtvrti`, `ve čtvrtek`, `se tvrdým`, `ke zvratnému`, `ve slzavém`.
-  6. Otherwise both forms, non-syllabic first, joined by a slash with no spaces: `k/ke stolu`, `v/ve škole`,
-     `s/se tvým`, `k/ke svému`, `z/ze tvého`, `v/ve třech`, `z/ze dřeva`, `k/ke slibu`, `k/ke zrodu`.
+  6. Otherwise both forms, non-syllabic first and then `(e)`: `k(e) stolu`, `v(e) škole`, `s(e) tvým`, `k(e) svému`,
+     `z(e) tvého`, `v(e) třech`, `z(e) dřeva`, `k(e) slibu`, `k(e) zrodu`.
 
   The sources are the owner's teacher's handout (Handout 5, p. 4), which gives steps 1, 2 and 6 ("often" before a group
   of consonants), and the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), which agrees with them and
@@ -796,10 +807,45 @@ still need to be reviewed.
   většinou vokalizujeme", #21). The IJP doesn't define a group of three consonants, and says nothing of a word whose
   second consonant, `r` or `l`, is its syllable's vowel (`prst`, `vlk`): step 3 keeps its non-syllabic form even before
   a third consonant (`s prvním`), a choice the owner may revisit. There is no list of exceptions: the IJP's fixed
-  phrases (`ve hře`, `ve mlýně`) are knowingly not covered, so `hra` gives `v hře`. The learner never types the
-  preposition, and the page does not explain the slash. The preposition rule is the learned language's
-  (`PREPOSITION_RULES`; Czech's is `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the four
-  sentence quizzes; the data keeps the non-syllabic form.
+  phrases (`ve hře`, `ve mlýně`) are knowingly not covered, so `hra` gives `v hře`.
+
+  **A syllabic preposition** (#19). Its form with e (`přede`, `nade`, `pode`, `beze`, `ode`, `přese`) comes before
+  some words only, and which ones depends on the word, not on its letters, so instead of letter steps the rule reads
+  counts from SYN2020, about 100 million words of published Czech. A *hit* is one occurrence of the two words together:
+  `ode dveří` has 345 hits and `od dveří` 181. A table lists, for each syllabic preposition, every word form that
+  follows its form with e in SYN2020 at least 5 times, with that word's hits without e and with e (95 rows):
+  - Before a word in the table, a form is right if it has at least **5 hits** and at least **10%** of that word's hits.
+    If both forms pass, the page shows both; otherwise the one that does. `ode dne` (7 | 587), `od(e) dveří`
+    (181 | 345), `před(e) dveřmi` (142 | 492), `před(e) dnem` (26 | 41), `nade dnem` (4 | 25: the form without e has
+    fewer than 5 hits), `přede mnou` (7 | 2,280), but `před dvěma` (2,803 | 223: the form with e has only 7%).
+  - Before any other word, the form without e: `od stolu`, `před domem`, `přes dveře`, `bez starého`, `od svého`. In
+    SYN2020 the form with e never or almost never comes before such a word.
+
+  The word is read whatever its case. No adjective is in the table, so here the preposition always takes its form
+  without e: `Žiji bez ___ ___.`, `Stojím před ___ ___.` (SYN2020 agrees: `od svého` 3,799 | 0, `před svým` 1,375 | 0,
+  `bez starého` 12 | 0). With today's data the form with e appears only in personal pronouns, in the sentence with the
+  noun (`dveře`, `den`, `jméno`).
+
+  The sources are the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), section "Předložky slabičné"
+  ("Ve valné většině se slabičné předložky nevokalizují", and vocalisation "není jev ustálený"); the IJP's dictionary
+  entries, which include the SSJČ and SSČ text (the SSJČ gives the form with e "jen před někt. slovy"):
+  [od](https://prirucka.ujc.cas.cz/?slovo=od), [bez](https://prirucka.ujc.cas.cz/?slovo=beze),
+  [nad](https://prirucka.ujc.cas.cz/?slovo=nad), [pod](https://prirucka.ujc.cas.cz/?slovo=pod),
+  [před](https://prirucka.ujc.cas.cz/?slovo=p%C5%99ed), [přes](https://prirucka.ujc.cas.cz/?slovo=p%C5%99es); and
+  SYN2020: Křen, M. et al.: *SYN2020: reprezentativní korpus psané češtiny*. Ústav Českého národního korpusu FF UK,
+  Praha 2020. Available at www.korpus.cz. The counts were queried once, on 2026-12-03, through
+  [KonText](https://www.korpus.cz/kontext/query?corpname=syn2020) without an account, with two queries for each
+  preposition, `před` for example: `[lc="přede"]`, then the frequency of the next word (attribute `lc`, node +1), which
+  gives every word that ever follows the form with e; then `[lc="před|přede"][lc="<those words>"]`, then the frequency
+  of the two words together (`lc`), which gives both counts. Left out are the words with fewer than 5 hits with e,
+  which could never pass, and `přede a`, where `přede` is the verb `příst`. The table is written once, from those
+  counts, in `src/quizzes/adjective-noun-declension/prepositions.cs.corpus.ts`, whose header states its source; the two
+  thresholds are named constants of the rule (`MIN_HITS`, `MIN_SHARE`), so changing one needs no new query. Nothing
+  reads the corpus at scrape, join, build or run time.
+
+  The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
+  `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the four sentence quizzes; the data keeps a
+  non-syllabic preposition in its non-syllabic form and a syllabic preposition in its form without e.
 - The adjective's accepted forms come from the language's adjective declension generator (the round's case and
   number, the noun's gender, and its plural gender in the plural); the noun's are its cell's. The matching rules are
   the usual ones. The special-character buttons and the typing shortcuts work in both fields.
@@ -831,9 +877,11 @@ still need to be reviewed.
   `ten · advokát — 3. dative, singular`. It is `ten` whatever the noun, and the gender is not shown: knowing it is part
   of the drill. The sentence is the verb form, after its subject and with its preposition, capitalised, then a field for
   the pronoun and one for the noun, then a full stop: `Pomáháme ___ ___.`, `Mluvím o ___ ___.`, and in the nominative
-  `To je ___ ___.` / `To jsou ___ ___.`. The noun never starts the sentence. A non-syllabic preposition takes the
-  form the pronoun after it needs, by the preposition rule, as in adjectives with nouns (above); every form of `ten`
-  starts with `t` and a vowel, so in practice it is always non-syllabic: `s tím`, `v tom`, `k tomu`, `z toho`.
+  `To je ___ ___.` / `To jsou ___ ___.`. The noun never starts the sentence. A non-syllabic or syllabic preposition
+  takes the form the pronoun after it needs, by the preposition rule, as in adjectives with nouns (above); every form
+  of `ten` starts with `t` and a vowel, so in practice a non-syllabic one is always non-syllabic: `s tím`, `v tom`,
+  `k tomu`, `z toho`; and no form of `ten` is in the syllabic prepositions' table, so a syllabic one always takes its
+  form without e: `bez toho`, `od té`, `přes ten`, `před tím`, `nad těmi`.
 - The pronoun's accepted form comes from the language's demonstrative pronoun table: the round's case and number, and
   the noun's gender, or its plural gender in the plural (`To jsou ty děti`, not `ta děti`). The noun's accepted forms
   are its cell's.
@@ -869,12 +917,18 @@ still need to be reviewed.
   the noun, the reflexive particle, which is always second, the verb form: `Advokáta se bojím.`, `Na advokáta se
   dívám.`, `O advokátovi mluvím.`. The first word is capitalised and a full stop ends the sentence. The page does not
   name the position: the sentence shows it, and there is no filter of positions. Sentences can be absurd.
-- Each of the two sentences writes a non-syllabic preposition in its own form, by the preposition rule, as in
-  adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from the
-  pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel, so the
-  one with the field is always non-syllabic: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above
-  `K ___ jdu.`, `Bydlím ve dveřích.` above `Bydlím v ___.` (`nich`). When the preposition starts the sentence, only
-  its first letter is capitalised: `V/ve škole bydlím.`, `Ke klíči jdu.`.
+- Each of the two sentences writes a non-syllabic or syllabic preposition in its own form, by the preposition rule, as
+  in adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from
+  the pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel,
+  and none is in the syllabic prepositions' table, so the one with the field always takes the non-syllabic form or the
+  form without e: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above `K ___ jdu.`, `Bydlím ve dveřích.`
+  above `Bydlím v ___.` (`nich`), `Vrátím se ode dne.` above `Vrátím se od ___.` (`něho`), `Stojím před(e) dveřmi.`
+  above `Stojím před ___.` (`nimi`). With today's data the sentence with the noun is the only place a form with e
+  appears: before `dveře` (`Vrátím se od(e) dveří.`, `Stojím před(e) dveřmi.`, `Zvítězím nad(e) dveřmi.`, `Ležím pod(e)
+  dveřmi.`, but `Žiji bez dveří.` and `Jdu přes dveře.`), `den` (`Vrátím se ode dne.`, `Stojím před(e) dnem.`, `Zvítězím
+  nade dnem.`, `Ležím pode dnem.`) and `jméno` (`Žiji bez(e) jména.`, `Žiji beze jmen.`); every other noun takes the
+  form without e. When the preposition starts the sentence, only its first letter is capitalised: `V(e) škole bydlím.`,
+  `K(e) dceři jdu.`, `Ke klíči jdu.`, `Od(e) dveří se vrátím.`, `Před(e) dveřmi stojím.`.
 - The pronoun's accepted forms come from the language's personal pronoun table, for the round's case and number and the
   noun's gender, or its plural gender in the plural (`To jsou ony`, for `děti`), and depend on the position: after the
   verb, the forms without a preposition (`Pomáhám jemu / mu.`); after a preposition, only the forms after one (`Mluvím o
@@ -912,9 +966,10 @@ still need to be reviewed.
   In the pronoun's answer line a form with remarks is followed by a chip per remark, in the UI language and styled like
   personal pronouns' (and the noun quiz's): `mí` *less common* `/ moji`, and the same for `tví` and `sví` (`sví` only
   in the table: no sentence asks `svůj` in the nominative). No other form has one.
-- A non-syllabic preposition takes the form the pronoun after it needs, in its first accepted form, by the preposition
-  rule, as in adjectives with nouns (above): `s mým`, `se svým`, `s/se tvým`, `ve svém`, `ve tvém`, `k mému`,
-  `k/ke tvému`, `ze svého`.
+- A non-syllabic or syllabic preposition takes the form the pronoun after it needs, in its first accepted form, by the
+  preposition rule, as in adjectives with nouns (above): `s mým`, `se svým`, `s(e) tvým`, `ve svém`, `ve tvém`,
+  `k mému`, `k(e) tvému`, `ze svého`. No form of `můj`, `tvůj` or `svůj` is in the syllabic prepositions' table, so a
+  syllabic one always takes its form without e: `bez mého`, `od svého`, `před tvým`.
 - Enter, "Check all", "Skip" / "Next sentence", the matching rules, the filter dialog with its 12 forms (all ticked at
   first), the *The current filters leave nothing to ask for.* line, the special-character buttons and the typing
   shortcuts work as in demonstratives with nouns.
