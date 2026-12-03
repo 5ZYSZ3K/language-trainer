@@ -2,7 +2,8 @@ import type { PrepositionRule } from './prepositions'
 import { SYLLABIC_PREPOSITION_HITS, type CorpusRow } from './prepositions.cs.corpus'
 
 // The Czech preposition rule, settled with the owner (#16, #19, #21). It never shows a form it isn't sure is right;
-// where both forms are right, it shows both, the one without a vowel first and then `(e)`: `k(e) stolu`, `od(e) dveří`.
+// where both forms are right, it shows both, the preposition as it is (its non-syllabic form or its form without e)
+// first and then `(e)`: `k(e) stolu`, `od(e) dveří`.
 //
 // The non-syllabic prepositions (#16, #21). Its sources: the owner's teacher's handout (Handout 5, p. 4), which gives the
 // same or a similar consonant, a vowel or one consonant, and "often" before a group of consonants; and the IJP's
@@ -32,7 +33,10 @@ const MIN_SHARE = 0.1
 /** Whether a form with `hits` of `row`'s hits is right before its word: it passes both thresholds. */
 const passes = (hits: number, { without, withE }: CorpusRow): boolean => hits >= MIN_HITS && hits / (without + withE) >= MIN_SHARE
 
-/** Both forms of `preposition`, where either is right: the one without a vowel, then `(e)` (`k(e)`, `od(e)`). */
+/**
+ * Both forms of `preposition`, where either is right: `preposition` as it is (a non-syllabic preposition's non-syllabic
+ * form, a syllabic preposition's form without e), then `(e)` (`k(e)`, `od(e)`).
+ */
 const bothForms = (preposition: string): string => `${preposition}(e)`
 
 /**
@@ -85,7 +89,8 @@ function firstThreeLetters(word: string): string[] {
 /**
  * The Czech non-syllabic prepositions, `v`, `s`, `k` and `z`, and the syllabic prepositions, `před`, `nad`, `pod`, `bez`,
  * `od` and `přes`, in the form the word after them needs, whatever its case; any other preposition never changes its
- * form. Both forms, where either is right, are written the one without a vowel first and then `(e)`.
+ * form. Both forms, where either is right, are written the preposition as it is first (its non-syllabic form, or its
+ * form without e) and then `(e)`.
  *
  * A syllabic preposition takes the form its table gives the word (see syllabicPrepositionBefore): `ode dne`,
  * `od(e) dveří`, `přede mnou`, `před dvěma`, and `od stolu`, `před domem` for words not in it.

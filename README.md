@@ -775,10 +775,10 @@ still need to be reviewed.
   accepted form. So the preposition before the fields takes the form the round's adjective form needs: `Mluvím se ___
   ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`, `Bydlím v(e) ___ ___.` for `starý`. The adjective's base form
   is already shown above the sentence, so this gives nothing away. The page never shows a form it isn't sure is right;
-  where both forms are right, it writes the one without a vowel, then `(e)`, with no spaces: `v(e) škole`,
-  `od(e) dveří`. When the preposition starts the sentence (personal pronouns), only its first letter is capitalised:
-  `K(e) dceři jdu.`, `Od(e) dveří se vrátím.`. The learner never types the preposition, and the page does not explain
-  the parentheses.
+  where both forms are right, it writes the preposition as it is (its non-syllabic form, or its form without e), then
+  `(e)`, with no spaces: `v(e) škole`, `od(e) dveří`. When the preposition starts the sentence (personal pronouns),
+  only its first letter is capitalised: `K(e) dceři jdu.`, `Od(e) dveří se vrátím.`. The learner never types the
+  preposition, and the page does not explain the parentheses.
 
   **A non-syllabic preposition.** The word's first three letters decide, whatever their case; `ch` and `dž` each count
   as one consonant, the vowels are `a á e é ě i í o ó u ú ů y ý` and every other letter is a consonant. The first step
@@ -879,9 +879,9 @@ still need to be reviewed.
   the pronoun and one for the noun, then a full stop: `Pomáháme ___ ___.`, `Mluvím o ___ ___.`, and in the nominative
   `To je ___ ___.` / `To jsou ___ ___.`. The noun never starts the sentence. A non-syllabic or syllabic preposition
   takes the form the pronoun after it needs, by the preposition rule, as in adjectives with nouns (above); every form
-  of `ten` starts with `t` and a vowel, so in practice a non-syllabic one is always non-syllabic: `s tím`, `v tom`,
-  `k tomu`, `z toho`; and no form of `ten` is in the syllabic prepositions' table, so a syllabic one always takes its
-  form without e: `bez toho`, `od té`, `přes ten`, `před tím`, `nad těmi`.
+  of `ten` starts with `t` and a vowel, so in practice a non-syllabic preposition always takes its non-syllabic form:
+  `s tím`, `v tom`, `k tomu`, `z toho`; and no form of `ten` is in the syllabic prepositions' table, so a syllabic
+  preposition always takes its form without e: `bez toho`, `od té`, `přes ten`, `před tím`, `nad těmi`.
 - The pronoun's accepted form comes from the language's demonstrative pronoun table: the round's case and number, and
   the noun's gender, or its plural gender in the plural (`To jsou ty děti`, not `ta děti`). The noun's accepted forms
   are its cell's.
