@@ -778,9 +778,9 @@ still need to be reviewed.
   `druhý` in the singular. The adjective's base form is already shown above the sentence, so this gives nothing away.
   The page never shows a form it isn't sure is right; where both forms are right, it writes the preposition as it is
   (its non-syllabic form, or its form without e), then `(e)`, with no spaces: `v(e) tvém`, `k(e) tvému`, `od(e) dveří`.
-  When the preposition starts the sentence (personal pronouns), only its first letter is capitalised: `K(e) hvězdám
-  jdu.`, `Od(e) dveří se vrátím.`. The learner never types the preposition, and the page does not explain the
-  parentheses.
+  When the preposition starts the sentence (personal pronouns), only its first letter is capitalised: `K dceři jdu.`,
+  `K(e) hvězdám jdu.`, `Od(e) dveří se vrátím.`. The learner never types the preposition, and the page does not explain
+  the parentheses.
 
   **A non-syllabic preposition** (#27). Its form comes from SYN2020, as a syllabic preposition's does (below, with what
   a *hit* is and the two thresholds): from a table of rows first, and from letter steps before any other word.
@@ -839,12 +839,13 @@ still need to be reviewed.
 
   The source of the steps and the rows is SYN2020, cited with its method in the paragraph on a syllabic preposition
   (below) and in the table's header. The rows for `v`, `s`, `k` and `z` were queried the same day as those, 2026-12-03,
-  with one query for each of the eight forms, `ve` for example: `[lc="ve" & tag="R.*"]`, then the frequency of the next word (attribute
-  `lc`, node +1), every page of it; the tag keeps out the reflexive `se`. Left out are the word forms that are not all
-  letters, and those with no vowel and no syllabic r or l, abbreviations such as `tzv` and `dph`, which no quiz shows.
-  The sources of the earlier steps stay as background: the owner's teacher's handout (Handout 5, p. 4), which gives the
-  same or a similar consonant and a vowel, and the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770),
-  which agrees and adds the second consonant `r`, `ř` or `l`, as steps 1, 2 and 6 do.
+  with one query for each of the eight forms, `ve` for example: `[lc="ve" & tag="R.*"]`, then the frequency of the next
+  word (attribute `lc`, node +1), every page of it; the tag keeps out the reflexive `se`. Left out are the word forms
+  that are not all letters, and those with no vowel and no syllabic r or l, abbreviations such as `tzv` and `dph`, which
+  no quiz shows. The sources of the earlier steps stay as background: the owner's teacher's handout (Handout 5, p. 4),
+  which gives the same or a similar consonant and a vowel, and the IJP's
+  [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), which agrees and adds the second consonant `r`, `ř` or
+  `l`, as steps 1, 2 and 6 do.
 
   **A syllabic preposition** (#19). Its form with e (`přede`, `nade`, `pode`, `beze`, `ode`, `přese`) comes before
   some words only, and which ones depends on the word, not on its letters, so instead of letter steps the rule reads
@@ -960,7 +961,7 @@ still need to be reviewed.
 - Each of the two sentences writes a non-syllabic or syllabic preposition in its own form, by the preposition rule, as
   in adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from
   the pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel,
-  and none has a row in the table, so the one with the field always takes the non-syllabic form or the
+  and none has a row in the ten prepositions' table, so the one with the field always takes the non-syllabic form or the
   form without e: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above `K ___ jdu.`, `Bydlím ve dveřích.`
   above `Bydlím v ___.` (`nich`), `Vrátím se ode dne.` above `Vrátím se od ___.` (`něho`), `Stojím před(e) dveřmi.`
   above `Stojím před ___.` (`nimi`). With today's data the sentence with the noun is the only place a form with e
