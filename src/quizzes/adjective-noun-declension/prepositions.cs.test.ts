@@ -4,13 +4,14 @@ import { PREPOSITION_RULES } from './prepositions'
 const czech = PREPOSITION_RULES.cs!
 
 /**
- * Each of `phrases` (`ve vodě`, `k/ke stolu`) as the rule writes it: the non-syllabic preposition that the phrase's first
- * letter names, in the form the rule gives it before the phrase's word, then the word.
+ * Each of `phrases` (`ve vodě`, `k(e) stolu`, `od(e) dveří`) as the rule writes it: the preposition, in the form the rule
+ * gives it before the phrase's word, then the word. The preposition is `preposition`, a syllabic preposition in its form
+ * without e, if given, and otherwise the non-syllabic preposition that the phrase's first letter names.
  */
-const asWritten = (phrases: readonly string[]) =>
+const asWritten = (phrases: readonly string[], preposition?: string) =>
   phrases.map((expected) => {
     const [form, word] = expected.split(' ')
-    return `${czech.formBefore(form!.charAt(0).toLowerCase(), word!)} ${word}`
+    return `${czech.formBefore(preposition ?? form!.charAt(0).toLowerCase(), word!)} ${word}`
   })
 
 describe('the Czech form of a non-syllabic preposition before a word', () => {
@@ -20,7 +21,7 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
   })
 
   it('reads the word whatever its case: ve Vratislavi, s Chebem, ze Šumavy', () => {
-    const phrases = ['ve Vratislavi', 's Chebem', 'ze Šumavy', 've Středočeském', 'k/ke SLIBU']
+    const phrases = ['ve Vratislavi', 's Chebem', 'ze Šumavy', 've Středočeském', 'k(e) SLIBU']
     expect(asWritten(phrases)).toEqual(phrases)
   })
 
@@ -59,13 +60,13 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
     expect(asWritten(phrases)).toEqual(phrases)
   })
 
-  it('is still both forms when the second consonant is another non-syllabic preposition’s, not its own: k/ke svému, s/se tvým', () => {
-    const phrases = ['k/ke stolu', 'v/ve škole', 's/se tvým', 'k/ke svému', 'k/ke tvému', 'z/ze tvého']
+  it('is still both forms when the second consonant is another non-syllabic preposition’s, not its own: k(e) svému, s(e) tvým', () => {
+    const phrases = ['k(e) stolu', 'v(e) škole', 's(e) tvým', 'k(e) svému', 'k(e) tvému', 'z(e) tvého']
     expect(asWritten(phrases)).toEqual(phrases)
   })
 
   it('is both forms before tř, dř, sl, zr and zl and then a vowel, though their second consonant is ř, r or l', () => {
-    const phrases = ['v/ve třech', 'z/ze dřeva', 'k/ke slibu', 'k/ke zrodu', 'k/ke zlatu']
+    const phrases = ['v(e) třech', 'z(e) dřeva', 'k(e) slibu', 'k(e) zrodu', 'k(e) zlatu']
     expect(asWritten(phrases)).toEqual(phrases)
   })
 
@@ -73,8 +74,8 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
     expect(asWritten(['ve slzavém'])).toEqual(['ve slzavém'])
   })
 
-  it('is both forms, non-syllabic first, joined by a slash, before any other two consonants and then a vowel', () => {
-    const phrases = ['k/ke stolu', 'v/ve škole', 's/se tvým']
+  it('is both forms, written non-syllabic and then (e), before any other two consonants and then a vowel', () => {
+    const phrases = ['k(e) stolu', 'v(e) škole', 's(e) tvým']
     expect(asWritten(phrases)).toEqual(phrases)
   })
 
@@ -86,5 +87,68 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
     for (const preposition of ['do', 'na', 'o', 'u', 'proti', 'kvůli']) {
       for (const word of ['domu', 'stolu', 'obědu']) expect(czech.formBefore(preposition, word), `${preposition} ${word}`).toBe(preposition)
     }
+  })
+})
+
+describe('the Czech form of a syllabic preposition before a word', () => {
+  it('is the form with e alone when only it passes both thresholds: ode dne (7 | 587)', () => {
+    expect(asWritten(['ode dne'], 'od')).toEqual(['ode dne'])
+  })
+
+  it('is both forms, written without e and then (e), when both pass: od(e) dveří (181 | 345), před(e) dnem (26 | 41)', () => {
+    expect(asWritten(['od(e) dveří'], 'od')).toEqual(['od(e) dveří'])
+    expect(asWritten(['nad(e) dveřmi'], 'nad')).toEqual(['nad(e) dveřmi'])
+    expect(asWritten(['pod(e) dveřmi'], 'pod')).toEqual(['pod(e) dveřmi'])
+    expect(asWritten(['před(e) dveřmi', 'před(e) dnem'], 'před')).toEqual(['před(e) dveřmi', 'před(e) dnem'])
+  })
+
+  it('is the form with e alone when the form without e has fewer than 5 hits, whatever its share: nade dnem (4 | 25), pode dnem (3 | 8)', () => {
+    expect(asWritten(['nade dnem'], 'nad')).toEqual(['nade dnem'])
+    expect(asWritten(['pode dnem'], 'pod')).toEqual(['pode dnem'])
+  })
+
+  it('is the form with e alone before a word that almost always takes it: přede mnou (7 | 2,280)', () => {
+    expect(asWritten(['přede mnou'], 'před')).toEqual(['přede mnou'])
+  })
+
+  it('is the form without e alone when the form with e has less than 10% of the hits, however many: před dvěma (2,803 | 223)', () => {
+    expect(asWritten(['před dvěma'], 'před')).toEqual(['před dvěma'])
+  })
+
+  it('is the form without e before a word not in the table: od stolu, před domem, bez starého, od svého, přes dveře', () => {
+    expect(asWritten(['od stolu', 'od svého'], 'od')).toEqual(['od stolu', 'od svého'])
+    expect(asWritten(['před domem'], 'před')).toEqual(['před domem'])
+    expect(asWritten(['bez starého'], 'bez')).toEqual(['bez starého'])
+    expect(asWritten(['přes dveře'], 'přes')).toEqual(['přes dveře'])
+  })
+
+  it('reads the word whatever its case: od(e) Dveří, ODE DNE', () => {
+    expect(asWritten(['od(e) Dveří', 'ode DNE'], 'od')).toEqual(['od(e) Dveří', 'ode DNE'])
+  })
+
+  it('gives every word of the table what the issue’s table shows for it (#19), all 95 rows', () => {
+    const shown: Record<string, string[]> = {
+      od: ['ode mě', 'od(e) všech', 'ode mne', 'ode dne', 'od(e) dveří', 'ode dneška', 'od(e) všeho', 'od(e) zdi', 'od(e) dna', 'od(e) zdí', 'od(e) dvora', 'ode mně'],
+      nad: [
+        'nade mnou', 'nad(e) vším', 'nad(e) všemi', 'nade vše', 'nad(e) dveřmi', 'nad(e) všechny', 'nad(e) všechno', 'nade vši', 'nad(e) vší',
+        'nade dnem', 'nade mě', 'nad(e) dveře', 'nad(e) všechna', 'nade všechnu', 'nade všecko',
+      ],
+      pod: ['pode mnou', 'pod(e) dveřmi', 'pode dnem', 'pode mě'],
+      před: [
+        'před dvěma', 'přede mnou', 'před(e) dveřmi', 'před(e) všemi', 'přede mě', 'před(e) vším', 'před(e) dveře', 'před(e) dnem', 'přede mne',
+        'před(e) všema', 'před(e) dveřma',
+      ],
+      bez: [
+        'beze slova', 'beze zbytku', 'beze slov', 'beze stopy', 'beze mě', 'bez(e) změny', 'bez(e) strachu', 'beze spěchu', 'bez ztráty',
+        'beze změn', 'bez(e) všeho', 'bez(e) špetky', 'bez(e) studu', 'bez(e) všech', 'bez(e) spánku', 'bez(e) smyslu', 'bez(e) jména',
+        'bez(e) zvuku', 'beze stop', 'beze zbraně', 'beze mne', 'beze svědků', 'bez(e) ztrát', 'beze zbraní', 'bez(e) světla', 'bez(e) sněhu',
+        'beze snů', 'bez(e) vší', 'bez(e) srážek', 'beze sporu', 'bez(e) stínu', 'bez(e) spár', 'bez(e) zpráv', 'bez(e) dna', 'bez(e) skla',
+        'bez(e) skvrn', 'beze škod', 'beze zdí', 'beze jmen', 'beze srandy', 'beze zbytků', 'beze zloby', 'beze škody', 'beze cti', 'beze stěn',
+        'beze švů', 'beze smyslů',
+      ],
+      přes: ['přes všechny', 'přes(e) všechno', 'přes(e) všechnu', 'přese mě', 'přese vše', 'přese mne'],
+    }
+    expect(Object.values(shown).flat()).toHaveLength(95)
+    for (const [preposition, phrases] of Object.entries(shown)) expect(asWritten(phrases, preposition), preposition).toEqual(phrases)
   })
 })

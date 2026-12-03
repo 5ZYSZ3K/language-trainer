@@ -2,13 +2,14 @@ import { czechPrepositions } from './prepositions.cs'
 
 /**
  * A learned language's preposition rule: the form a preposition takes before a word. The data keeps a preposition in
- * one form (Czech: a non-syllabic preposition in its non-syllabic form, `s`); the page of every sentence quiz picks its
- * form for each sentence (`se sýrem`, `s obědem`).
+ * one form (Czech: a non-syllabic preposition in its non-syllabic form, `s`, and a syllabic preposition in its form
+ * without e, `od`); the page of every sentence quiz picks its form for each sentence (`se sýrem`, `s obědem`, `ode dne`).
  */
 export interface PrepositionRule {
   /**
    * `preposition`, as the data keeps it, in the form a sentence writes it right before `word`, the word after it in the
-   * sentence as it should read: one form, or both joined by a slash where either is right (Czech `v/ve`).
+   * sentence as it should read: one form, or both where either is right, as the language writes them (Czech `v(e)`,
+   * `od(e)`).
    */
   formBefore(preposition: string, word: string): string
 }

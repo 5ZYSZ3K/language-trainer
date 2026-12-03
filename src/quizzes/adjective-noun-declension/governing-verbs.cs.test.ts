@@ -7,9 +7,16 @@ describe('the Czech governing verbs', () => {
     expect(keys.filter((key, i) => keys.indexOf(key) !== i)).toEqual([])
   })
 
-  it('use none of před, nad, pod, bez, od and přes, which take a vowel before some words (přede všemi, ode dveří): #19', () => {
-    const vowelTaking = czechGoverningVerbs.filter(({ preposition }) => preposition !== undefined && ['před', 'nad', 'pod', 'bez', 'od', 'přes'].includes(preposition))
-    expect(vowelTaking).toEqual([])
+  it('have the syllabic prepositions před, nad, pod, bez, od and přes, each verb in the one case the owner judged it takes with it', () => {
+    const withSyllabic = czechGoverningVerbs.filter(({ preposition }) => preposition !== undefined && ['před', 'nad', 'pod', 'bez', 'od', 'přes'].includes(preposition))
+    expect(withSyllabic).toEqual([
+      { verb: 'žít', preposition: 'bez', case: 'gen' },
+      { verb: 'vrátit se', preposition: 'od', case: 'gen' },
+      { verb: 'jít', preposition: 'přes', case: 'acc' },
+      { verb: 'stát', preposition: 'před', case: 'ins' },
+      { verb: 'zvítězit', preposition: 'nad', case: 'ins' },
+      { verb: 'ležet', preposition: 'pod', case: 'ins' },
+    ])
   })
 
   it('have the non-syllabic prepositions v, s, k and z, each verb in the one case the owner judged it takes with it', () => {

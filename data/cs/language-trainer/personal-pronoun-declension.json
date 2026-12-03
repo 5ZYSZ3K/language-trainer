@@ -13008,6 +13008,35 @@
     },
     {
       "kind": "verb",
+      "verb": "žít",
+      "preposition": "bez",
+      "case": "gen",
+      "forms": {
+        "1sg": "žiji",
+        "2sg": "žiješ",
+        "3sg": "žije",
+        "1pl": "žijeme",
+        "2pl": "žijete",
+        "3pl": "žijí"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "vrátit se",
+      "reflexive": "se",
+      "preposition": "od",
+      "case": "gen",
+      "forms": {
+        "1sg": "vrátím",
+        "2sg": "vrátíš",
+        "3sg": "vrátí",
+        "1pl": "vrátíme",
+        "2pl": "vrátíte",
+        "3pl": "vrátí"
+      }
+    },
+    {
+      "kind": "verb",
       "verb": "pomáhat",
       "case": "dat",
       "forms": {
@@ -13278,6 +13307,20 @@
     },
     {
       "kind": "verb",
+      "verb": "jít",
+      "preposition": "přes",
+      "case": "acc",
+      "forms": {
+        "1sg": "jdu",
+        "2sg": "jdeš",
+        "3sg": "jde",
+        "1pl": "jdeme",
+        "2pl": "jdete",
+        "3pl": "jdou"
+      }
+    },
+    {
+      "kind": "verb",
       "verb": "mluvit",
       "preposition": "o",
       "case": "loc",
@@ -13440,6 +13483,48 @@
         "1pl": "souhlasíme",
         "2pl": "souhlasíte",
         "3pl": "souhlasí"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "stát",
+      "preposition": "před",
+      "case": "ins",
+      "forms": {
+        "1sg": "stojím",
+        "2sg": "stojíš",
+        "3sg": "stojí",
+        "1pl": "stojíme",
+        "2pl": "stojíte",
+        "3pl": "stojí"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "zvítězit",
+      "preposition": "nad",
+      "case": "ins",
+      "forms": {
+        "1sg": "zvítězím",
+        "2sg": "zvítězíš",
+        "3sg": "zvítězí",
+        "1pl": "zvítězíme",
+        "2pl": "zvítězíte",
+        "3pl": "zvítězí"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "ležet",
+      "preposition": "pod",
+      "case": "ins",
+      "forms": {
+        "1sg": "ležím",
+        "2sg": "ležíš",
+        "3sg": "leží",
+        "1pl": "ležíme",
+        "2pl": "ležíte",
+        "3pl": "leží"
       }
     }
   ]

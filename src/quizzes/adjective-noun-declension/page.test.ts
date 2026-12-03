@@ -5,7 +5,7 @@ import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
 import type { AdjectiveNounItem, GoverningVerbItem, PairedNounItem } from './items'
 import { SentencePage } from './page'
 import { PREPOSITION_RULES } from './prepositions'
-import { advokát, bydletV, být, dívatSeNa, mluvitS, otherVerbs, pomáhat, zdraví } from './test-support'
+import { advokát, bydletV, být, dívatSeNa, mluvitS, otherVerbs, pomáhat, zdraví, žítBez } from './test-support'
 
 // The page without its DOM: mount.ts draws what this model says and hands it every key press and click.
 
@@ -60,8 +60,13 @@ describe('a sentence', () => {
     expect(leadOf('strašný', advokát, mluvitS)).toBe('Mluvím se')
     // zdravím alone would take se: the adjective after the preposition decides, not the noun.
     expect(leadOf('dobrý', zdraví, mluvitS)).toBe('Mluvím s')
-    expect(leadOf('kvalitní', advokát, mluvitS)).toBe('Mluvím s/se')
-    expect(leadOf('starý', advokát, bydletV)).toBe('Bydlím v/ve')
+    expect(leadOf('kvalitní', advokát, mluvitS)).toBe('Mluvím s(e)')
+    expect(leadOf('starý', advokát, bydletV)).toBe('Bydlím v(e)')
+  })
+
+  it('puts a syllabic preposition in its form without e before an adjective, which is never in the table: Žiji bez ___ ___. for starý', () => {
+    const { page } = pageOf([{ ...advokát, adjectives: ['starý'] }, žítBez], saved('gen'))
+    expect(page.sentence?.lead).toBe('Žiji bez')
   })
 
   it('in the nominative, puts to before být, which agrees with the noun: To je dobrý advokát, To jsou malé děti', () => {
