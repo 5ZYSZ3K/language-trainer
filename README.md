@@ -207,9 +207,10 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
     and no other; so personal pronouns ask the instrumental after a preposition too (`s ním`, `s ní`, `s nimi`). With a
     syllabic preposition there are `žít bez` and `vrátit se od` (genitive), `jít přes` (accusative), and `stát před`,
     `zvítězit nad` and `ležet pod` (instrumental), judged the same way. `před`, `nad` and `pod` also take the accusative
-    of direction (`před dům`), so they are there only with verbs that can't express direction: not `jít před`, `utíkat
-    před`, `sednout si pod`, `letět nad` or `pracovat pod` (`pod vedením`, `pod cenu`), which take both cases. Only the
-    joins and `check-data` read it; the page gets the verbs from the dataset.
+    of direction (`před dům`), so they are there only with verbs that can't express direction: not `jít před`,
+    `jít pod`, `utíkat před`, `sednout si pod`, `skočit pod`, `letět nad` or `pracovat pod` (`pod vedením`,
+    `pod cenu`), which take both cases. Only the joins and `check-data` read it; the page gets the verbs from the
+    dataset.
 
   Its items are the nouns, in pairing order, then the verbs, in module order: `{ "kind": "noun", "prompt": "dítě",
   "gender": "s.", "pluralGender": "ž.", "adjectives": ["boží", …], "cells": [ { "id": "nom-sg", "acceptedForms": [{
