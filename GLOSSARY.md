@@ -183,8 +183,15 @@ _Avoid_: non-syllabic form (that is a non-syllabic preposition's), plain form, s
 
 **Preposition rule**:
 A learned language's rules for which form a non-syllabic or syllabic preposition takes before a given word: one of
-its two forms, or both, where either is right (`ve vodě`, `v domě`, `ode dne`, `od dveří` and `ode dveří`).
+its two forms, or both, where either is right (`ve vodě`, `v domě`, `ode dne`, `od dveří` and `ode dveří`). Czech's
+goes by the word's hits where SYN2020 has enough of them; otherwise a non-syllabic preposition goes by the word's first
+letters, and a syllabic preposition keeps its form without e.
 _Avoid_: vocalisation rule
+
+**Hit**:
+One occurrence, in SYN2020, of a word right after one form of a preposition: every `ode dne` in the corpus is a hit of
+`dne` after `ode`. A form is right before a word when it has enough hits with it, both forms when both have.
+_Avoid_: occurrence, count
 
 ### Numerals
 
