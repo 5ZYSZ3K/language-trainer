@@ -4,13 +4,14 @@ import { PREPOSITION_RULES } from './prepositions'
 const czech = PREPOSITION_RULES.cs!
 
 /**
- * Each of `phrases` (`ve vodě`, `k(e) stolu`) as the rule writes it: the non-syllabic preposition that the phrase's first
- * letter names, in the form the rule gives it before the phrase's word, then the word.
+ * Each of `phrases` (`ve vodě`, `k(e) stolu`, `od(e) dveří`) as the rule writes it: the preposition, in the form the rule
+ * gives it before the phrase's word, then the word. The preposition is `preposition`, a syllabic preposition in its form
+ * without e, if given, and otherwise the non-syllabic preposition that the phrase's first letter names.
  */
-const asWritten = (phrases: readonly string[]) =>
+const asWritten = (phrases: readonly string[], preposition?: string) =>
   phrases.map((expected) => {
     const [form, word] = expected.split(' ')
-    return `${czech.formBefore(form!.charAt(0).toLowerCase(), word!)} ${word}`
+    return `${czech.formBefore(preposition ?? form!.charAt(0).toLowerCase(), word!)} ${word}`
   })
 
 describe('the Czech form of a non-syllabic preposition before a word', () => {
@@ -89,50 +90,40 @@ describe('the Czech form of a non-syllabic preposition before a word', () => {
   })
 })
 
-/**
- * Each of `phrases` (`ode dne`, `od(e) dveří`) as the rule writes it: `preposition`, the syllabic preposition in its form
- * without e, in the form the rule gives it before the phrase's word, then the word.
- */
-const asWrittenAfter = (preposition: string, phrases: readonly string[]) =>
-  phrases.map((expected) => {
-    const word = expected.split(' ')[1]!
-    return `${czech.formBefore(preposition, word)} ${word}`
-  })
-
 describe('the Czech form of a syllabic preposition before a word', () => {
   it('is the form with e alone when only it passes both thresholds: ode dne (7 | 587)', () => {
-    expect(asWrittenAfter('od', ['ode dne'])).toEqual(['ode dne'])
+    expect(asWritten(['ode dne'], 'od')).toEqual(['ode dne'])
   })
 
   it('is both forms, written without e and then (e), when both pass: od(e) dveří (181 | 345), před(e) dnem (26 | 41)', () => {
-    expect(asWrittenAfter('od', ['od(e) dveří'])).toEqual(['od(e) dveří'])
-    expect(asWrittenAfter('nad', ['nad(e) dveřmi'])).toEqual(['nad(e) dveřmi'])
-    expect(asWrittenAfter('pod', ['pod(e) dveřmi'])).toEqual(['pod(e) dveřmi'])
-    expect(asWrittenAfter('před', ['před(e) dveřmi', 'před(e) dnem'])).toEqual(['před(e) dveřmi', 'před(e) dnem'])
+    expect(asWritten(['od(e) dveří'], 'od')).toEqual(['od(e) dveří'])
+    expect(asWritten(['nad(e) dveřmi'], 'nad')).toEqual(['nad(e) dveřmi'])
+    expect(asWritten(['pod(e) dveřmi'], 'pod')).toEqual(['pod(e) dveřmi'])
+    expect(asWritten(['před(e) dveřmi', 'před(e) dnem'], 'před')).toEqual(['před(e) dveřmi', 'před(e) dnem'])
   })
 
   it('is the form with e alone when the form without e has fewer than 5 hits, whatever its share: nade dnem (4 | 25), pode dnem (3 | 8)', () => {
-    expect(asWrittenAfter('nad', ['nade dnem'])).toEqual(['nade dnem'])
-    expect(asWrittenAfter('pod', ['pode dnem'])).toEqual(['pode dnem'])
+    expect(asWritten(['nade dnem'], 'nad')).toEqual(['nade dnem'])
+    expect(asWritten(['pode dnem'], 'pod')).toEqual(['pode dnem'])
   })
 
   it('is the form with e alone before a word that almost always takes it: přede mnou (7 | 2,280)', () => {
-    expect(asWrittenAfter('před', ['přede mnou'])).toEqual(['přede mnou'])
+    expect(asWritten(['přede mnou'], 'před')).toEqual(['přede mnou'])
   })
 
   it('is the form without e alone when the form with e has less than 10% of the hits, however many: před dvěma (2,803 | 223)', () => {
-    expect(asWrittenAfter('před', ['před dvěma'])).toEqual(['před dvěma'])
+    expect(asWritten(['před dvěma'], 'před')).toEqual(['před dvěma'])
   })
 
   it('is the form without e before a word not in the table: od stolu, před domem, bez starého, od svého, přes dveře', () => {
-    expect(asWrittenAfter('od', ['od stolu', 'od svého'])).toEqual(['od stolu', 'od svého'])
-    expect(asWrittenAfter('před', ['před domem'])).toEqual(['před domem'])
-    expect(asWrittenAfter('bez', ['bez starého'])).toEqual(['bez starého'])
-    expect(asWrittenAfter('přes', ['přes dveře'])).toEqual(['přes dveře'])
+    expect(asWritten(['od stolu', 'od svého'], 'od')).toEqual(['od stolu', 'od svého'])
+    expect(asWritten(['před domem'], 'před')).toEqual(['před domem'])
+    expect(asWritten(['bez starého'], 'bez')).toEqual(['bez starého'])
+    expect(asWritten(['přes dveře'], 'přes')).toEqual(['přes dveře'])
   })
 
   it('reads the word whatever its case: od(e) Dveří, ODE DNE', () => {
-    expect(asWrittenAfter('od', ['od(e) Dveří', 'ode DNE'])).toEqual(['od(e) Dveří', 'ode DNE'])
+    expect(asWritten(['od(e) Dveří', 'ode DNE'], 'od')).toEqual(['od(e) Dveří', 'ode DNE'])
   })
 
   it('gives every word of the table what the issue’s table shows for it (#19), all 95 rows', () => {
@@ -158,6 +149,6 @@ describe('the Czech form of a syllabic preposition before a word', () => {
       přes: ['přes všechny', 'přes(e) všechno', 'přes(e) všechnu', 'přese mě', 'přese vše', 'přese mne'],
     }
     expect(Object.values(shown).flat()).toHaveLength(95)
-    for (const [preposition, phrases] of Object.entries(shown)) expect(asWrittenAfter(preposition, phrases), preposition).toEqual(phrases)
+    for (const [preposition, phrases] of Object.entries(shown)) expect(asWritten(phrases, preposition), preposition).toEqual(phrases)
   })
 })
