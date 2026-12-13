@@ -4023,6 +4023,888 @@
         "nom-pl": ["226"],
         "loc-pl": ["228"]
       }
+    },
+    {
+      "prompt": "šunka",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "šun-ka<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>Obsah masa v šunkách se sleduje pomocí obsahu čistých svalových bílkovin.</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "nom-pl": ["202"], "gen-pl": ["250"] }
+    },
+    {
+      "prompt": "švagr",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "šva-gr<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. živ.", "footnotes": [] },
+        {
+          "label": "příbuzná slova",
+          "html": "<a href=\"https://prirucka.ujc.cas.cz/?id=%C5%A1vagrov%C3%A1&amp;ref=%C5%A1vagr\">švagrová</a><sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref5&quot;, &quot;699&quot;); return false\">5</a></sup>",
+          "footnotes": ["699"]
+        }
+      ],
+      "cellFootnotes": {
+        "dat-sg": ["224"],
+        "voc-sg": ["225"],
+        "loc-sg": ["224"],
+        "nom-pl": ["226"]
+      }
+    },
+    {
+      "prompt": "tabule",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ta-bu-le<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "tabulka",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ta-bul-ka<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "gen-pl": ["250"] }
+    },
+    {
+      "prompt": "tah",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tah<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"],
+        "loc-pl": ["228"]
+      }
+    },
+    {
+      "prompt": "táhlo",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "táh-lo<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "s.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "loc-sg": ["260"] }
+    },
+    {
+      "prompt": "tajemnice",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ta-jem-ni-ce<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>tajemnice městského úřadu; notářská tajemnice</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "gen-pl": ["255"] }
+    },
+    {
+      "prompt": "taktika",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tak-ti-ka<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "talíř",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ta-líř<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "voc-sg": ["225"] }
+    },
+    {
+      "prompt": "taška",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ta-š-ka<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "gen-pl": ["250"] }
+    },
+    {
+      "prompt": "tatínek",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ta-tí-nek<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. živ.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>Požádal jsem ji, aby se za mě u tatínka přimluvila. Tatínek svoje děti vždycky rád vídal.</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {
+        "dat-sg": ["224"],
+        "voc-sg": ["225"],
+        "loc-sg": ["224"],
+        "nom-pl": ["226"],
+        "loc-pl": ["228"]
+      }
+    },
+    {
+      "prompt": "taxík",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ta-xík<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "acc-sg": ["201"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"],
+        "loc-pl": ["228"]
+      }
+    },
+    {
+      "prompt": "technika",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tech-ni-ka<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "televize",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "te-le-vi-ze<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>Česká televize; televize Prima<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;188&quot;); return false\">3</a></sup></em>",
+          "footnotes": ["188"]
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "tělocvik",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tě-lo-cvik<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>hodina tělocviku<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref7&quot;, &quot;180&quot;); return false\">7</a></sup></em>",
+          "footnotes": ["180"]
+        }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"],
+        "loc-pl": ["228"]
+      }
+    },
+    {
+      "prompt": "tenis",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "te-nis<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"],
+        "loc-pl": ["228"]
+      }
+    },
+    {
+      "prompt": "terárium",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "te-rá-rium<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "s.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "nom-sg": ["263"] }
+    },
+    {
+      "prompt": "tesař",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "te-sař<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. živ.", "footnotes": [] },
+        {
+          "label": "příbuzná slova",
+          "html": "tesařka<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref5&quot;, &quot;699&quot;); return false\">5</a></sup>",
+          "footnotes": ["699"]
+        }
+      ],
+      "cellFootnotes": {
+        "dat-sg": ["224"],
+        "voc-sg": ["225"],
+        "loc-sg": ["224"],
+        "nom-pl": ["226"]
+      }
+    },
+    {
+      "prompt": "test",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "test<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"]
+      }
+    },
+    {
+      "prompt": "teta",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "te-ta<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] },
+        {
+          "label": "příbuzná slova",
+          "html": "<a href=\"https://prirucka.ujc.cas.cz/?id=tetka&amp;ref=teta\">tetka</a>, <a href=\"https://prirucka.ujc.cas.cz/?id=teti%C4%8Dka&amp;ref=teta\">tetička</a>, <a href=\"https://prirucka.ujc.cas.cz/?id=tetinka&amp;ref=teta\">tetinka</a>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "tchyně",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tchy-ně<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "tiára",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tiá-ra<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "výslovnost",
+          "html": "[tyjára]<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;902&quot;); return false\">2</a>,<a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;914&quot;); return false\">3</a></sup>",
+          "footnotes": ["902", "914"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "tíha",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tí-ha<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "ticho",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ti-cho<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "jiné je",
+          "html": "<a href=\"https://prirucka.ujc.cas.cz/?id=ticho_1&amp;ref=ticho\">ticho</a>, přísl.",
+          "footnotes": []
+        },
+        { "label": "rod", "html": "s.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>Zakřičel: Ticho! Následovalo rozpačité ticho. Drželi minutu ticha. Měl strach z ticha.</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "loc-sg": ["260"], "loc-pl": ["262"] }
+    },
+    {
+      "prompt": "tisíc",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ti-síc<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>dva tisíce pět set dvacet tři Kč<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;786&quot;); return false\">4</a>,<a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref5&quot;, &quot;791&quot;); return false\">5</a></sup>; dva tisíce pět set dvacet tři korun; 2.523 Kč; <br>2 523 Kč; měřítko 1 : 1000<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref6&quot;, &quot;785&quot;); return false\">6</a></sup>; s třemi tisíci diváků/diváky<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref7&quot;, &quot;792&quot;); return false\">7</a></sup>; MXM/1990<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref8&quot;, &quot;793&quot;); return false\">8</a></sup> <br>Tisíce diváků přišly, aby se zúčastnili/zúčastnily<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref9&quot;, &quot;602&quot;); return false\">9</a></sup> demonstrace.</em>",
+          "footnotes": ["786", "791", "785", "792", "793", "602"]
+        },
+        { "label": "poznámky k heslu", "html": "číslovka", "footnotes": [] }
+      ],
+      "cellFootnotes": { "voc-sg": ["225"], "gen-pl": ["227"] }
+    },
+    {
+      "prompt": "tiskárna",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ti-s-kár-na<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "gen-pl": ["250"] }
+    },
+    {
+      "prompt": "titul",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ti-tul<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>psaní titulů<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref6&quot;, &quot;782&quot;); return false\">6</a></sup>; pořadí titulů<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref7&quot;, &quot;783&quot;); return false\">7</a></sup></em>",
+          "footnotes": ["782", "783"]
+        }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"],
+        "loc-pl": ["228"]
+      }
+    },
+    {
+      "prompt": "tón",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tón<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"]
+      }
+    },
+    {
+      "prompt": "trám",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "trám<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"]
+      }
+    },
+    {
+      "prompt": "tramvaj",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tram-vaj<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "tráva",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "trá-va<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>zdi opevnění porostlé travou/trávou a křovinami</em>",
+          "footnotes": []
+        },
+        {
+          "label": "poznámky k heslu",
+          "html": "Přestože kodifikace uvádí v 7. p. j. č. pouze dlouhý tvar <em>trávou</em>, ve spisovném úzu se vyskytuje i krátký tvar <em>travou</em>. I tuto podobu považujeme za přijatelnou.",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "gen-pl": ["250"] }
+    },
+    {
+      "prompt": "trn",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "trn<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"]
+      }
+    },
+    {
+      "prompt": "trojúhelník",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "troj-úhel-ník<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"],
+        "loc-pl": ["228"]
+      }
+    },
+    {
+      "prompt": "trolejbus",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tro-lej-bus<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"],
+        "loc-pl": ["228"]
+      }
+    },
+    {
+      "prompt": "tuha",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tu-ha<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "turista",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tu-ri-s-ta<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. živ.", "footnotes": [] },
+        {
+          "label": "příbuzná slova",
+          "html": "<a href=\"https://prirucka.ujc.cas.cz/?id=turistka&amp;ref=turista\">turistka</a><sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref5&quot;, &quot;699&quot;); return false\">5</a></sup>",
+          "footnotes": ["699"]
+        }
+      ],
+      "cellFootnotes": {
+        "dat-sg": ["224"],
+        "voc-sg": ["225"],
+        "loc-sg": ["224"],
+        "nom-pl": ["226"]
+      }
+    },
+    {
+      "prompt": "tužka",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tuž-ka<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "gen-pl": ["250"] }
+    },
+    {
+      "prompt": "tvar",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tvar<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"]
+      }
+    },
+    {
+      "prompt": "tvář",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tvář<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "tvor",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tvor<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. živ.", "footnotes": [] },
+        {
+          "label": "poznámky k heslu",
+          "html": "SSJČ uvádí jako řídké i neživotné tvary (2. p. j. č. <em>tvoru</em>; 4. p. j. č. <em>tvor</em>; 1. p. mn. č. <em>tvory</em>), ty se však v úzu nevyskytují a ostatní současné příručky je neuvádějí.",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {
+        "dat-sg": ["224"],
+        "voc-sg": ["225"],
+        "loc-sg": ["224"],
+        "nom-pl": ["226"]
+      }
+    },
+    {
+      "prompt": "tvorba",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tvor-ba<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "gen-pl": ["250"] }
+    },
+    {
+      "prompt": "tvrz",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tvrz<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>zemanská tvrz</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "tvůrce",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tvůr-ce<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. živ.", "footnotes": [] },
+        {
+          "label": "příbuzná slova",
+          "html": "<a href=\"https://prirucka.ujc.cas.cz/?id=tv%C5%AFrkyn%C4%9B&amp;ref=tv%C5%AFrce\">tvůrkyně</a><sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref5&quot;, &quot;699&quot;); return false\">5</a></sup>",
+          "footnotes": ["699"]
+        }
+      ],
+      "cellFootnotes": {
+        "dat-sg": ["224"],
+        "voc-sg": ["225"],
+        "loc-sg": ["224"],
+        "nom-pl": ["226"]
+      }
+    },
+    {
+      "prompt": "týden",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tý-den<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>svatý/Svatý týden; velikonoční týden</em>",
+          "footnotes": []
+        },
+        {
+          "label": "poznámky k heslu",
+          "html": "V kontextu náboženských textů lze ve spojení <em>Svatý týden</em> („týden před Božím hodem velikonočním“) užít i velké písmeno, jak doporučuje například příručka Jak zacházet s náboženskými výrazy. Ve významu „týden před maturitní zkouškou“ je namístě pouze malé počáteční písmeno.",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "dat-sg": ["220"], "voc-sg": ["225"] }
+    },
+    {
+      "prompt": "typ",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "typ<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "jiné je",
+          "html": "<a href=\"https://prirucka.ujc.cas.cz/?id=tip_1&amp;ref=typ\">tip</a>",
+          "footnotes": []
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>zvláštní typ člověka; typ půdy; různé typy písma</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"]
+      }
+    },
+    {
+      "prompt": "ubytování",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "uby-to-vá-ní<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "s.", "footnotes": [] }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "učebnice",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "učeb-ni-ce<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "gen-pl": ["255"] }
+    },
+    {
+      "prompt": "účet",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "účet<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] },
+        {
+          "label": "příklady",
+          "html": "<em>spořicí účet</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"]
+      }
+    },
+    {
+      "prompt": "učitel",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "uči-tel<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. živ.", "footnotes": [] },
+        {
+          "label": "příbuzná slova",
+          "html": "<a href=\"https://prirucka.ujc.cas.cz/?id=u%C4%8Ditelka&amp;ref=u%C4%8Ditel\">učitelka</a><sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref6&quot;, &quot;699&quot;); return false\">6</a></sup>",
+          "footnotes": ["699"]
+        },
+        {
+          "label": "příklady",
+          "html": "<em>učitel dějepisu; třídní učitel; Komenský – Učitel národů</em>",
+          "footnotes": []
+        },
+        {
+          "label": "poznámky k heslu",
+          "html": "Pravidla českého pravopisu z r. 1993 (§ 68a) řadí spojení <em>Učitel národů</em> k vlastním jménům označujícím přídomky a uvádí ho s velkým písmenem. V SSJČ a SSČ je uvedeno psaní s písmenem malým: <em>Komenský, učitel národů</em>.",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {
+        "dat-sg": ["224"],
+        "voc-sg": ["225"],
+        "loc-sg": ["224"],
+        "nom-pl": ["226"],
+        "loc-pl": ["228"]
+      }
+    },
+    {
+      "prompt": "učitelka",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "uči-tel-ka<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "ž.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "gen-pl": ["250"] }
+    },
+    {
+      "prompt": "uhlí",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "uh-lí<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "s.", "footnotes": [] }
+      ],
+      "cellFootnotes": { "nom-sg": ["202"] }
+    },
+    {
+      "prompt": "úhor",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "úhor<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"]
+      }
+    },
+    {
+      "prompt": "úkol",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "úkol<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        { "label": "rod", "html": "m. neživ.", "footnotes": [] }
+      ],
+      "cellFootnotes": {
+        "gen-sg": ["221"],
+        "voc-sg": ["225"],
+        "loc-sg": ["223"],
+        "loc-pl": ["228"]
+      }
     }
   ],
   "footnotes": {
@@ -4049,6 +4931,7 @@
     "193": "<h1>Velká písmena – akce, soutěže</h1>\n\t<p>S&nbsp;velkým písmenem se píšou oficiální názvy politických, společenských, obchodních, kulturních, sportovních&nbsp;aj. akcí a&nbsp;soutěží:</p>\n<ul>\n<li>výstavy a&nbsp;veletrhy: <em>Země živitelka, Zahrada Čech, 34.</em> (=&nbsp;<em>Třicátý čtvrtý</em>) <em>mezinárodní strojírenský veletrh v&nbsp;Brně, 19.&nbsp;</em>(=&nbsp;<em>Devatenáctý</em>) <em>pražský veletrh hraček, her a&nbsp;potřeb pro děti</em>,</li>\n<li>festivaly a&nbsp;další kulturní akce: <em>Mezinárodní hudební festival Pražské jaro, Mezinárodní televizní festival Zlatá Praha, 30.&nbsp;</em>(=&nbsp;<em>Třicátý</em>) <em>mezinárodní filmový festival Karlovy Vary, Smiřický hrnec, 8.&nbsp;</em>(=&nbsp;<em>Osmé</em>) <em>hudební slavnosti Emy Destinnové, Miss České republiky 2007</em> (=&nbsp;název soutěže, ale <em>miss České republiky</em>&nbsp;= vítězka soutěže),</li>\n<li>sportovní akce a&nbsp;soutěže: <em>Velká cena Španělska, Velká pardubická steeplechase, Jizerská padesátka, Novinářská laťka, Pražský mezinárodní maraton, Světový pohár v&nbsp;alpském lyžování 2022/2023, Memoriál Evy Bosákové, XX.&nbsp;</em>(=&nbsp;<em>Dvacáté</em>) <em>zimní olympijské hry, Letní olympijské hry 2008, Mistrovství světa ve fotbale 2006</em>.</li>\n</ul>",
     "194": "<h1>Velká písmena – vyznamenání</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Řády</a>\n<ol>\n<li><a href=\"#nadpis_2\">Spojení podstatného jména <em>řád</em> s&nbsp;dalším výrazem</a></li>\n<li><a href=\"#nadpis_3\">Spojení přídavného jména (dvou přídavných jmen) a&nbsp;podstatného jména <em>řád</em></a></li>\n</ol></li>\n<li><a href=\"#nadpis_4\">Ceny</a></li>\n<li><a href=\"#nadpis_5\">Medaile a&nbsp;plakety</a></li>\n<li><a href=\"#nadpis_6\">Ostatní pojmenování</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_49_1\"></a>Řády</h2>\n<h3 id=\"nadpis_2\"><a id=\"ref_id_49_1_1\"></a>Spojení podstatného jména <em>řád</em> s&nbsp;dalším výrazem</h3>\n<p>Slovo <em>řád</em> (ve významu vyznamenání) se píše s&nbsp;velkým písmenem, ostatní výrazy podle toho, co pojmenovávají: <em>Řád osvobození, Řád hvězdy, Řád dobročinnosti, Řád republiky, Řád práce, Řád lásky, Řád johanitů</em> (ale <em>řád johanitů</em>&nbsp;= sdružení johanitů, viz&nbsp;43.10), <em>Řád za zásluhy, Řád za dobročinnost, Řád za statečnost, Řád za svobodu</em>&nbsp;–⁠⁠⁠⁠⁠⁠ za jménem <em>řád</em> následují obecná podstatná jména; <em>Řád bílého lva, Řád bílé orlice, Řád bílé růže, Řád černé orlice, Řád jižního kříže, Řád zlatého rouna, Řád tří zlatých roun, Řád vycházejícího slunce, Řád národní ekonomie, Řád národní slávy, Řád rudé hvězdy, Řád pracovních zásluh, Řád sportovních zásluh</em>&nbsp;–⁠⁠⁠⁠⁠⁠ za jménem <em>řád</em> následují spojení, která se sama o&nbsp;sobě píšou s&nbsp;malým písmenem; <em>Řád T.&nbsp;G. Masaryka, Řád Františka Josefa, Řád Karla&nbsp;III., Řád Marie Anny, Řád Nilu, Řád Sokola</em> (=&nbsp;název organizace)&nbsp;–⁠⁠⁠⁠⁠⁠ za jménem <em>řád</em> následují vlastní jména; <em>Řád sv.&nbsp;Anny, Řád sv.&nbsp;Michala, Řád sv.&nbsp;Kateřiny, Řád sv.&nbsp;Karla</em>.</p>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_49_1_2\"></a>Spojení přídavného jména (dvou přídavných jmen) a&nbsp;podstatného jména <em>řád</em></h3>\n<p>Jestliže jde o&nbsp;oficiální název řádu, píše se s&nbsp;velkým písmenem jen první přídavné jméno, jméno <em>řád</em> s&nbsp;malým písmenem a&nbsp;jména za ním podle skutečnosti, kterou pojmenovávají: <em>Královský řád, Záslužný řád, Civilní záslužný řád, Civilní savojský záslužný řád, Vojenský záslužný řád, Karlův vojenský řád, Královský pruský řád johanitů, Domácí řád věrnosti, Domácí řád dokonalého přátelství, Císařský řád sjednocení, Nassavský domácí řád zlatého lva, Indický řád za zásluhy, Národní řád za civilní služby, Národní řád za vojenské služby, Záslužný řád Spolkové republiky Německo, Královský řád Kambodže, Vojenský řád Marie Terezie, Královský řád Viktorie a&nbsp;Alberta, Domácí rytířský řád sv.&nbsp;Huberta, Vojenský řád sv.&nbsp;Bernardina</em>.</p>\n<p>O&nbsp;psaní velkých písmen u&nbsp;řádů ve významu ‚sdružení lidí spojených určitými pravidly‘ viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=188\">Velká písmena –⁠⁠⁠⁠⁠⁠ organizace (státy, správní oblasti, zastupitelské sbory, ministerstva, školy, divadla apod.)</a>.</p>\n<h2 id=\"nadpis_4\"><a id=\"ref_id_49_2\"></a>Ceny</h2>\n<p>Stojí‑li výraz <em>cena</em> na prvním místě a&nbsp;poté následuje výraz ve 2.&nbsp;p. nebo předložkové spojení, píše se s&nbsp;velkým písmenem a&nbsp;ostatní jména podle toho, co označují: <em>Cena Thálie, Cena Karla Čapka, Cena Evropské unie za literaturu</em>. Jestliže stojí před tímto výrazem přídavné jméno, píše se s&nbsp;velkým písmenem a&nbsp;slovo <em>cena</em> s&nbsp;malým:<em> Nobelova cena míru, Nobelova cena za medicínu, Čestná cena mincovního obchodu</em>.</p>\n<h2 id=\"nadpis_5\"><a id=\"ref_id_49_3\"></a>Medaile a&nbsp;plakety</h2>\n<p>Výrazy <em>medaile</em> a&nbsp;<em>plaketa</em> se píšou s&nbsp;malým písmenem: <em>zlatá (stříbrná, bronzová) medaile, stříbrná medaile prof. MUDr.&nbsp;Jana Janského, medaile Za&nbsp;zásluhy, medaile Za&nbsp;hrdinství, medaile M.&nbsp;Horákové, medaile Jiřího z&nbsp;Poděbrad, čestná plaketa Nadace Charty&nbsp;77</em>.</p>\n<h2 id=\"nadpis_6\"><a id=\"ref_id_49_4\"></a>Ostatní pojmenování</h2>\n<p>K&nbsp;ostatním pojmenováním např.&nbsp;patří: <em>Oscar, Emmy, Grammy, Anděl, Louskáček, Český lev, Český slavík, Křišťálový glóbus, Malý křišťálový glóbus, Zlatý glóbus</em>. Výraz <em>cena</em> není součástí vlastního jména, a&nbsp;proto se píše s&nbsp;malým písmenem: <em>získal cenu Anděl</em>.</p>\n<p>S&nbsp;malým písmenem by se měla psát pojmenování označující vítěze různých soutěží, ať už sportovních, nebo společenských: <em>mistr světa (mistr světa v&nbsp;biatlonu), mistr Evropy, mistryně světa (mistryně světa v&nbsp;krasobruslení), mistryně Evropy, fotbalista roku 2007, zasloužilý/národní umělec, zlatý slavík Karel Gott, obec roku 2005, banka roku 2013</em>&nbsp;atp.</p>",
     "200": "<h1>Rod podstatných jmen</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Podstatná jména, která mají v&nbsp;1.&nbsp;p.&nbsp;j.&nbsp;č. jeden tvar</a>\n<ol>\n<li><a href=\"#nadpis_2\">Typ <em>nešika</em></a></li>\n<li><a href=\"#nadpis_3\">Typ <em>kyčel</em></a></li>\n<li><a href=\"#nadpis_4\">Typ <em>Pankrác, Florenc</em></a></li>\n</ol></li>\n<li><a href=\"#nadpis_5\">Podstatná jména, která mají v&nbsp;1.&nbsp;p.&nbsp;j.&nbsp;č. dvojí tvar (<em>brambor</em> i&nbsp;<em>brambora</em>)</a></li>\n<li><a href=\"#nadpis_6\">Podstatná jména, která jsou různého rodu ve tvarech jednotného a&nbsp;množného čísla</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_69_1\"></a>Podstatná jména, která mají v&nbsp;1.&nbsp;p.&nbsp;j.&nbsp;č. jeden tvar</h2>\n<h3 id=\"nadpis_2\"><a id=\"ref_id_69_1_1\"></a>Typ <em>nešika</em></h3>\n<p>Některá podstatná jména domácího původu mohou pojmenovávat jak osobu mužského rodu životného, tak osobu rodu ženského, ale v&nbsp;1.&nbsp;p.&nbsp;j.&nbsp;č. existuje pro obojí pojmenování stejný tvar, např.&nbsp;<em>nešika, průvodčí, Jarka, Míša, popleta, choť</em> a&nbsp;další. Kterou osobu mluvčí při konkrétním užití pojmenovává, pozná příjemce sdělení až při skloňování jména, popř. tam, kde je vyjádřena také shoda, např.&nbsp;<em>bratr Jarka</em> i&nbsp;<em>sestra Jarka, vnuk Míša</em> i&nbsp;<em>vnučka Míša, vlakový průvodčí</em> i&nbsp;<em>vlaková průvodčí</em>, dále <em>malý popleta, nešika, nekňuba, padavka, všetečka</em> i&nbsp;<em>malá popleta, nešika, nekňuba, padavka, všetečka; choť</em>, v&nbsp;7.&nbsp;p.&nbsp;j.&nbsp;č. <em>s&nbsp;mým chotěm</em> i&nbsp;<em>s&nbsp;mou chotí; ve vlaku byli dva průvodčí&nbsp;–⁠⁠⁠⁠⁠ ve vlaku byly dvě průvodčí&nbsp;–⁠⁠⁠⁠⁠ ve vlaku byli dva průvodčí, muž a&nbsp;žena</em>.</p>\n<p>Výjimečné je kolísání podstatného jména mezi (přirozeným) rodem mužským a&nbsp;(gramatickým) středním, např.&nbsp;u&nbsp;podstatného jména <em>kápo</em>, popř. mezi (přirozeným) rodem mužským nebo rodem ženským a&nbsp;(gramatickým) rodem středním, jako je tomu v&nbsp;případě podstatného jména <em>rukojmí</em>.</p>\n<p>Přejaté podstatné jméno <em>rikša</em> řadíme k&nbsp;podstatným jménům rodu muž.&nbsp;živ., pojmenovává‑li člověka, který řídí/tahá lehký vozík pro dopravu lidí; sám tento vozík se nazývá rovněž <em>rikša</em>, ale v&nbsp;tom případě toto podstatné jméno řadíme mezi podstatná jména ženská a&nbsp;skloňujeme ho podle vzoru ženského.</p>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_69_1_2\"></a>Typ <em>kyčel</em></h3>\n<p>Některá obecná podstatná jména domácí i&nbsp;přejatá, která končí v&nbsp;1.&nbsp;p.&nbsp;j.&nbsp;č. na souhlásku, např.&nbsp;<em>esej, hřídel, kyčel, píštěl, prestiž, příčel, rez, smeč, trnož</em> a&nbsp;další, můžeme skloňovat buď jako muž.&nbsp;neživ., nebo žen. Vzhledem k&nbsp;tomu, že tvar 1.&nbsp;p.&nbsp;j.&nbsp;č. je u&nbsp;nich pouze jeden, pak to, o&nbsp;který rod při konkrétním užití jde, poznáme právě až při skloňování, a&nbsp;to jen u&nbsp;některých pádových tvarů, popř. až podle tvarové shody s&nbsp;přísudkovým slovesem nebo s&nbsp;rozvíjejícím přídavným jménem. Významově jde o&nbsp;rovnocenné, zaměnitelné varianty: <em>pacientovi byl operován vadný kyčel</em> i&nbsp;<em>pacientovi byla operována vadná kyčel; Václav Cílek je znám svými zajímavými eseji</em> i&nbsp;<em>esejemi</em>.</p>\n<p>U&nbsp;některých podstatných jmen se rodové varianty liší frekvenčně, např.&nbsp;slovo <em>píštěl</em> je v&nbsp;úzu častěji řazeno k&nbsp;rodu ženskému než mužskému; dále regionálně, např.&nbsp;s&nbsp;<em>kredencí</em> se setkáme v&nbsp;Čechách, ale s&nbsp;<em>kredencem</em> na Moravě; a&nbsp;někdy i&nbsp;vývojově, např.&nbsp;knižní <em>vrkoč</em> je dnes rodu mužského, ale K.&nbsp;Světlá či J.&nbsp;V. Sládek ho užívali v&nbsp;rodě ženském; v&nbsp;MČ2 z&nbsp;r.&nbsp;1986 je <em>sprej</em> ve výčtu podstatných jmen kolísajících v&nbsp;rodě, ale PČP z&nbsp;r. 1993 ho klasifikují už jen jako podstatné jméno rodu mužského.</p>\n<p>U&nbsp;malého počtu podstatných jmen, která kolísají v&nbsp;rodě a&nbsp;mají pouze jeden tvar v&nbsp;1.&nbsp;p.&nbsp;j.&nbsp;č., ale mají více než jeden význam, může rodové přiřazení signalizovat, o&nbsp;který význam při konkrétním užití jde. Například slovo <em>svízel</em> ve významu ‚potíž, nesnáz‘ můžeme řadit jak mezi podstatná jména rodu muž.&nbsp;neživ., tak mezi podstatná jména ženská, ale ve významu ‚polní bylina‘ je pouze rodu mužského. Oba významy sice od původu souvisejí, ale etymologický vývoj od významu konkrétního (‚plevelná bylina opatřená háčky‘) k&nbsp;významu přenesenému (‚co se na člověka chytá, lepí a&nbsp;tím ho svazuje‘) je pro dnešní jazykové uživatele už zastřený.</p>\n<h3 id=\"nadpis_4\"><a id=\"ref_id_69_1_3\"></a>Typ <em>Pankrác, Florenc</em></h3>\n<p>Některá jména místní, např. <em>B</em><em>ohdaneč, Bubeneč, Ostřihom, Pankrác</em> a&nbsp;další, můžeme řadit ve spisovné češtině buď k&nbsp;rodu mužskému, nebo k&nbsp;rodu ženskému, např.&nbsp;ten <em>Pankrác</em> i&nbsp;ta <em>Pankrác</em>. Některá jiná, např.&nbsp;<em>Bochum, Břeclav, Florenc, Kroměříž, Litovel, Olomouc, Třebíč</em>, patří ve spisovné češtině jen k&nbsp;rodu ženskému, v&nbsp;místním úzu se však s&nbsp;nimi může zacházet jako se jmény rodu mužského, popř. u&nbsp;nich povědomí o&nbsp;rodu kolísá (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=372\">Zeměpisná jména ženská zakončená ve výslovnosti na souhlásku</a>).</p>\n<h2 id=\"nadpis_5\"><a id=\"ref_id_69_2\"></a>Podstatná jména, která mají v&nbsp;1.&nbsp;p.&nbsp;j.&nbsp;č. dvojí tvar (<em>brambor</em> i&nbsp;<em>brambora</em>)</h2>\n<p>U&nbsp;podstatných jmen, která mají dvě různé podoby v&nbsp;1.&nbsp;p.&nbsp;j.&nbsp;č., může, ale nemusí rozdíl mezi podobami souviset s&nbsp;rozdílem ve významu. Významový rozdíl není např.&nbsp;mezi variantami podstatného jména <em>kedluben</em>, muž., resp.&nbsp;<em>kedlubna</em>, žen. Obě varianty mají stejný význam a&nbsp;obě jsou plně spisovné. Jindy může být jedna z&nbsp;obou variant regionální. Např.&nbsp;u&nbsp;slova <em>okurka</em> uvádí SSČ jednu spisovnou podobu, a&nbsp;to variantu <em>okurka</em>, která je běžná v&nbsp;Čechách, zatímco typicky moravská varianta <em>okurek</em> je nespisovná. Význam obou variant je stejný.</p>\n<p>V&nbsp;některých jiných případech však mezi variantními podobami významový rozdíl existuje, např.&nbsp;<em>brambor</em>&nbsp;–⁠⁠⁠⁠⁠ ‚plodina‘, <em>brambor</em> i&nbsp;<em>brambora</em>&nbsp;–⁠⁠⁠⁠⁠ ‚potravina nebo krmivo‘; <em>pásek</em>&nbsp;–⁠⁠⁠⁠⁠ kožený, látkový, magnetofonový, <em>páska</em>&nbsp;–⁠⁠⁠⁠⁠ cílová, lepicí, izolační, magnetická apod.; <em>hyacint</em> i&nbsp;<em>hyacinta</em>&nbsp;–⁠⁠⁠⁠⁠ ‚rostlina‘, ale pouze <em>hyacint</em>&nbsp;–⁠⁠⁠⁠⁠ ‚drahý kámen‘; jen <em>fazol</em>, muž., jako název botanický, ale (častěji) <em>fazole</em>, žen., i&nbsp;<em>fazol</em>, muž., jak ve významu ‚bylina (luštěnina)‘, tak i&nbsp;ve významu ‚pokrm‘. U&nbsp;slov běžné slovní zásoby, zejména u&nbsp;pojmenování předmětů denního života, nebývá rozlišení ostré, např.&nbsp;<em>prostor</em>, muž., znamená jednak ‚místo neohraničené, bez hranic, rozkládající se všemi směry‘, jednak ‚prostředí blíže vymezené‘; <em>prostora</em>, žen., je&nbsp;užívaný ekvivalent podstatného jména <em>prostor</em> ve významu ‚místo ohraničené‘. Podobně <em>náruč</em>, žen.&nbsp;–⁠⁠⁠⁠⁠ <em>náručí</em>, stř., je ‚prostor mezi rukama vztaženýma dopředu‘ i&nbsp;‚množství, které se do náručí vejde‘.</p>\n<p>Některé přejímky, často přejímky nové, zprvu nesklonné, které se teprve začínají začleňovat do českého tvaroslovného systému a&nbsp;postupně přijímají české koncovky (alespoň v&nbsp;některých pádech), jsou doloženy ve dvou základních podobách, které se liší mluvnickým rodem. Dublety jsou např.&nbsp;u&nbsp;slov <em>apartmá</em>, neskl. stř.&nbsp;–⁠⁠⁠⁠⁠ <em>apartmán</em>, muž.; <em>tangens</em>, neskl.&nbsp;muž.&nbsp;–⁠⁠⁠⁠⁠ <em>tangenta</em>, žen.; <em>bufet</em> [bifé], neskl.&nbsp;stř.&nbsp;–⁠⁠⁠⁠⁠ <em>bufet</em> [bufet], muž.; <em>image</em> [imič], 2.&nbsp;p. [imidže], muž. i&nbsp;žen.; <em>filé</em>, neskl.&nbsp;stř.&nbsp;–⁠⁠⁠⁠⁠ <em>filet</em>, muž., a&nbsp;rovněž <em>fileta</em>, žen. Jistým pomocným vodítkem pro rodovou příslušnost může být zakončení v&nbsp;1.&nbsp;p.&nbsp;j.&nbsp;č.: jestliže slovo končí ve výslovnosti na měkkou souhlásku, je buď rodu mužského, nebo ženského, ale nikoli rodu středního (srov.&nbsp;např.&nbsp;<em>image</em> [imič]). Naproti tomu např.&nbsp;<em>show</em> [šou] řadíme zpravidla k&nbsp;ženskému rodu, ta <em>show</em>, řidčeji i&nbsp;k&nbsp;rodu střednímu, to <em>show</em>.</p>\n<h2 id=\"nadpis_6\"><a id=\"ref_id_69_3\"></a>Podstatná jména, která jsou různého rodu ve tvarech jednotného a&nbsp;množného čísla</h2>\n<p>Podstatných jmen, která jsou různého rodu ve tvarech j.&nbsp;č. a&nbsp;mn.&nbsp;č., je jen několik. Patří sem <em>dítě</em>, stř., ale <em>děti</em>, žen.; <em>kníže, hrabě</em>, muž., ale <em>knížata, hrabata</em>, stř.; <em>oko, ucho</em>, stř., ale <em>oči, uši</em>, žen. (vedle <em>oka, ucha</em>, stř.).</p>",
+    "201": "<h1>Životnost podstatných jmen</h1>\n\t<p>Kategorie životnosti se v&nbsp;češtině projevuje při výběru koncovek u&nbsp;podstatných jmen mužského rodu. Rozdílné koncovky se vyskytují v&nbsp;těchto případech:</p>\n<ol type=\"1\">\n<li>Ve&nbsp;4.&nbsp;p.&nbsp;j.&nbsp;č. mají podstatná jména životná (s&nbsp;výjimkou vzoru „soudce“) na rozdíl od podstatných jmen neživotných podobu odlišnou od 1.&nbsp;p.: <em>pán&nbsp;–⁠⁠⁠⁠⁠⁠⁠ pán‑a, muž&nbsp;–⁠⁠⁠⁠⁠⁠⁠ muž‑e, předsed‑a&nbsp;–⁠⁠⁠⁠⁠⁠⁠ předsed‑u</em>. Srov.&nbsp;neživotné <em>hrad&nbsp;–⁠⁠⁠⁠⁠⁠⁠ hrad, stroj&nbsp;–⁠⁠⁠⁠⁠⁠⁠ stroj</em>.</li>\n<li>Odlišnou podobu od prvního pádu u&nbsp;všech životných vzorů má také 4.&nbsp;p.&nbsp;mn.&nbsp;č.: <em>pán‑i&nbsp;(pán‑ové)&nbsp;–⁠⁠⁠⁠⁠⁠⁠ pán‑y, muž‑i&nbsp;(muž‑ové)&nbsp;–⁠⁠⁠⁠⁠⁠⁠ muž‑e, předsed-ové&nbsp;–⁠⁠⁠⁠⁠⁠⁠ předsed‑y, soudc‑i&nbsp;(soudc-ové)&nbsp;–⁠⁠⁠⁠⁠⁠⁠ soudc‑e</em>. Srov.&nbsp;neživotné <em>hrad‑y&nbsp;–⁠⁠⁠⁠⁠⁠⁠ hrad‑y, stroj‑e&nbsp;–⁠⁠⁠⁠⁠⁠⁠ stroj‑e</em>.</li>\n<li>Ve&nbsp;3.&nbsp;a&nbsp;6.&nbsp;p.&nbsp;j.&nbsp;č. mají životná podstatná jména na rozdíl od neživotných koncovky <em>‑ovi</em>: <em>pán‑ovi</em> (i&nbsp;<em>pán‑u</em>), <em>muž‑ovi</em> (i&nbsp;<em>muž‑i</em>), <em>předsed-ovi, soudc-ovi</em> (i&nbsp;<em>soudc‑i</em>)&nbsp;–⁠⁠⁠⁠⁠⁠⁠ viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=224\">Skloňování mužských životných jmen –⁠⁠⁠ konkurence krátkých a&nbsp;dlouhých tvarů ve 3. (6.) p.&nbsp;j.&nbsp;č.</a></li>\n<li>V&nbsp;1.&nbsp;p.&nbsp;mn.&nbsp;č. mají životná podstatná jména na rozdíl od neživotných koncovky <em>‑ové</em>: <em>pán‑ové</em> (i&nbsp;<em>pán‑i</em>), <em>muž‑ové</em> (i&nbsp;<em>muž‑i</em>), <em>předsed-ové, soudc-ové</em> (i&nbsp;<em>soudc‑i</em>)&nbsp;–⁠⁠⁠⁠⁠⁠⁠ viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=226\">Skloňování mužských životných jmen –⁠⁠⁠⁠⁠⁠⁠ 1.&nbsp;p.&nbsp;mn.&nbsp;č.</a></li>\n</ol>\n<p>Životností/neživotností mužských podstatných jmen se řídí i&nbsp;forma shodných přídavných jmen, zájmen a&nbsp;příčestí, např.&nbsp;<em>krásní muži</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠ <em>krásné stroje, tito muži</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠ <em>tyto stroje, muži bořili</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠ <em>stroje bořily&nbsp;</em>(viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=600\">Shoda přísudku s&nbsp;podmětem jednoduchým</a>). Na&nbsp;komplikovanější případy upozorňujeme níže.</p>\n<p>Životnost je kategorie gramatická, nesouvisí proto přímo s&nbsp;„životností“ reálnou&nbsp;–⁠⁠⁠⁠⁠⁠⁠ bývají proto rozlišovány pojmy životnost (v&nbsp;gramatice) a&nbsp;živost (v&nbsp;realitě). (Ne)životnost a&nbsp;(ne)živost spolu běžně kolidují, máme tak například neživotné, ale živé <em>stromy, keře</em>, naopak zase životné, ale neživé <em>sněhuláky</em> a&nbsp;<em>strašáky</em>. Specifická jsou podstatná jména <em>rodič</em> a&nbsp;<em>kůň</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠ ačkoli jsou obě tato podstatná jména životná, v&nbsp;1.&nbsp;a&nbsp;5.&nbsp;p.&nbsp;mn.&nbsp;č. mají koncovky neživotné: <em>rodiče, koně </em>(viz <a href=\"https://prirucka.ujc.cas.cz/?id=600\">Shoda přísudku s&nbsp;podmětem jednoduchým</a>).</p>\n<p>U&nbsp;některých podstatných jmen označujících neživé věci můžeme užívat jak koncovek životných, tak i&nbsp;neživotných. Jde o&nbsp;podstatná jména tvořená příponou <em>‑tel, ‑ec</em>: <em>ledoborce</em> i&nbsp;<em>ledoborci, ukazatelé</em> i&nbsp;<em>ukazatele, činitelé</em> i&nbsp;<em>činitele</em> (ve smyslu ‚faktory, věci či okolnosti na něco působící‘), dále názvy rybích výrobků: <em>uzenáči</em> i&nbsp;<em>uzenáče, slanečky</em> i&nbsp;<em>slanečci</em>, pojmenování některých hraček: <em>koníčky</em> i&nbsp;<em>koníčci</em> (může být použito též ve významu ‚záliba‘: <em>mám koníček</em> i&nbsp;<em>mám koníčka</em>), <em>maňásky</em> i&nbsp;<em>maňásci</em>, některé archaismy, např.&nbsp;<em>dnové, hrobové</em> apod., podstatná jména <em>bacil</em> (<em>bacili</em> i&nbsp;<em>bacily</em>), <em>mikrob</em> (<em>mikrobi</em> i&nbsp;<em>mikroby</em>) a&nbsp;<em>probiont</em> (<em>probionty</em> i&nbsp;<em>probionti</em>). Shoda u&nbsp;těchto podstatných jmen se plně řídí tím, užijeme‑li tvar životný, či neživotný&nbsp;–⁠⁠⁠⁠⁠⁠⁠ máme například <em>ledoborce vypluly, mikroby se množily, uzenáče se připravovaly</em>, ale <em>ledoborci vypluli, mikrobi se množili, uzenáči se připravovali</em> atp. (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=600\">Shoda přísudku s&nbsp;podmětem jednoduchým</a>).</p>\n<p>Složitější je situace u&nbsp;názvů hub. Ačkoli je obecně chápeme jako neživotné, objevují se ve&nbsp;4.&nbsp;p.&nbsp;j.&nbsp;č. běžně tvary obojí (živ. i&nbsp;neživ.), např.&nbsp;<em>najít ryzec</em> i&nbsp;<em>ryzce, hřib</em> i&nbsp;<em>hřiba, klouzek</em> i&nbsp;<em>klouzka</em>. U&nbsp;některých hub se vyskytují životné tvary rovněž v&nbsp;1.&nbsp;p.&nbsp;mn.&nbsp;č., např.&nbsp;<em>na pasece rostou klouzci</em> i&nbsp;<em>klouzky, kozáci</em> i&nbsp;<em>kozáky</em>, ale pouze např.&nbsp;<em>hřiby</em> (nikoli *<em>hřibi</em> či *<em>hřibové</em>). Životné podoby názvů hub nemusejí být vždy vnímány jako zcela neutrální, ve formálnějších projevech proto doporučujeme používat spíše tvary neživotné, např.<em> v&nbsp;tamních lesích můžeme najít klouzek kravský a&nbsp;slizák růžový, na pasece rostou choroše, křemenáče, ryzce, podmásníky</em>. Podobně se chovají rovněž podstatná jména typu <em>indiánek</em> (cukrářský výrobek),<em> beran</em> (nástroj) apod.: ve 4.&nbsp;p.&nbsp;j.&nbsp;č. <em>(snědla) indiánek</em> i&nbsp;<em>indiánka, upevnit beran </em>i<em>&nbsp;berana</em>.</p>\n<p>V&nbsp;řadě případů se užitím životných a&nbsp;neživotných koncovek živost a&nbsp;neživost rozlišuje. Existují např.&nbsp;<em>korály</em> (‚vápnitá schránka korálů nebo kulička k&nbsp;navlékání‘) a&nbsp;<em>koráli</em> (‚drobní mořští živočichové‘), <em>nakladače</em> (‚stroje určené k&nbsp;nakládání‘) a&nbsp;<em>nakladači</em> (‚lidé, kteří nakládají‘), <em>průvodci</em> (‚lidé, kteří provázejí‘ nebo ‚informační příručky‘) a&nbsp;<em>průvodce</em> (‚informační příručky‘). Takovéto rozlišování živosti a&nbsp;neživosti prostřednictvím rozlišení životných a&nbsp;neživotných koncovek chápeme jako plně funkční a&nbsp;domníváme se, že je nelze hodnotit jako chybné ani v&nbsp;těch případech, u&nbsp;kterých dosud nebylo neživotné skloňování zachyceno kodifikací&nbsp;–⁠⁠⁠⁠⁠⁠⁠ v&nbsp;úzu se totiž často rozlišují např.&nbsp;<em>agenty</em> (‚počítačové programy‘) a&nbsp;<em>agenti</em> (‚příslušníci tajných služeb‘), <em>červy</em> (‚počítačové programy‘) a&nbsp;<em>červi</em> (‚živočichové‘), <em>manažery</em> (‚typ počítačových programů‘) a&nbsp;<em>manažeři</em> (‚osoby vedoucí nějakou firmu‘), <em>veterány</em> (‚historická vozidla‘) a&nbsp;<em>veteráni</em> (‚vysloužilí vojáci‘), <em>velikány</em> (‚neobyčejně velké věci, např.&nbsp;pohoří‘) a&nbsp;<em>velikáni</em> (‚významní lidé‘) atp. Zároveň však nelze ve významu „neživém“ striktně odmítnout ani podobu životnou, i&nbsp;ta se v&nbsp;úzu objevuje (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=600\">Shoda přísudku s&nbsp;podmětem jednoduchým</a>).</p>\n<p>Expresivní platnost má užití životných koncovek u&nbsp;některých podstatných jmen neživotných, např.&nbsp;<em>vstřelit góla, sníst buřta, skočit flopa, vypnout mobila</em>&nbsp;atp.</p>\n<p>Životnost a&nbsp;neživotnost může kolísat u&nbsp;organizací, jejichž označení je původně životné obecné pojmenování mužského rodu (<em>Junák, Pionýr, Sokol, Skaut</em>). Ve&nbsp;4.&nbsp;p.&nbsp;j.&nbsp;č. se&nbsp;užívají jak tvary&nbsp;životné, tak&nbsp;neživotné (<em>navštěvovat Pionýra, Sokola </em>i<em>&nbsp;navštěvovat Pionýr, Sokol</em>). Obě varianty považujeme za přípustné. Ve&nbsp;tvarech mn.&nbsp;č. se užívají pouze tvary neživotné (<em>čtyři Sokoly v&nbsp;kraji</em>).</p>\n<p>Podobným případem kolísání životnosti jsou pojmenování některých cen (především <em>Oscar/Oskar</em>). Zde je ve&nbsp;4.&nbsp;p.&nbsp;j.&nbsp;č. základní tvar životný (<em>dostal Oscara/Oskara</em>), zcela vyloučit však nelze ani tvary neživotné (<em>dostal Oscar/Oskar</em>). V&nbsp;1.&nbsp;p.&nbsp;mn.&nbsp;č. jsou naopak základní tvary neživotné (<em>udělovaly se filmové Oscary/Oskary, filmové Oscary/Oskary byly uděleny</em>), objevují se však i&nbsp;tvary životné (<em>filmoví Oscaři/Oskaři</em> apod.), které nelze striktně zavrhovat.</p>\n<p>Specifickým případem je slovo <em>den</em>. V&nbsp;1.&nbsp;i&nbsp;4.&nbsp;p.&nbsp;mn.&nbsp;č. totiž máme hned dva tvary: <em>dny</em> a&nbsp;<em>dni</em>. Obě tyto podoby jsou neživotné (u&nbsp;druhé varianty je to dáno historickým vývojem češtiny), čímž se řídí i&nbsp;jejich shoda (např.&nbsp;<em>Dny se krátily</em> i&nbsp;<em>Dni se krátily</em>). Životným tvarem byla podoba <em>dnové</em>, která se však již mnoho desetiletí neužívá.</p>\n<p>Kategorie životnosti může rozhodovat o&nbsp;shodě u&nbsp;iniciálových zkratek (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=600\">Shoda přísudku s&nbsp;podmětem jednoduchým</a>).</p>",
     "202": "<h1>Číslo podstatných jmen (<em>dvoje housle, hromady listí</em>)</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Jména, která mají pouze nebo převážně tvary jednotného čísla</a>\n<ol>\n<li><a href=\"#nadpis_2\">Vlastní jména</a></li>\n<li><a href=\"#nadpis_3\">Abstraktní jména</a></li>\n<li><a href=\"#nadpis_4\">Jména látková</a></li>\n<li><a href=\"#nadpis_5\">Jména hromadná</a></li>\n</ol></li>\n<li><a href=\"#nadpis_6\">Jména, která mají pouze nebo převážně tvary množného čísla&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ podstatná jména pomnožná</a></li>\n<li><a href=\"#nadpis_7\">Pozůstatky dvojného čísla v&nbsp;češtině (<em>oběma rukama</em>)</a>\n<ol>\n<li><a href=\"#nadpis_8\"><em>Ruce, nohy, oči, uši, ramena, kolena</em></a></li>\n</ol>\n</li>\n</ol>\n</div><p>Gramatickou kategorii čísla podstatných jmen můžeme vysvětlit jako schopnost podstatného jména reflektovat ve svých formách vztah k&nbsp;množství. Základním protikladem je zde jednost (singularita)&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ „jeden“ (<em>muž</em>) a&nbsp;nejednost (pluralita)&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ „víc než jeden“ (<em>muži</em>), které jsou vyjadřovány tzv.&nbsp;číslem jednotným a&nbsp;množným. Význam množství je pak utvářen kombinací podstatných jmen s&nbsp;číslovkami (<em>deset lidí</em>) nebo s&nbsp;jinými slovy, která pojmenovávají množství (např.&nbsp;<em>tisícovka lidí</em>).</p>\n<p>Většina podstatných jmen má schopnost vytvářet tvary jednotného i&nbsp;množného čísla. Jména s&nbsp;touto schopností řadíme mezi jména počitatelná. Nepočitatelným jménům chybí určitý soubor tvarů (buď jednotné, nebo množné číslo) nebo tvorbu tvarů realizují s&nbsp;jistými omezeními (například z&nbsp;důvodů významových, viz níže).</p>\n<p>Existují jména, která mají pouze (převážně) tvary čísla jednotného, a&nbsp;jména, která mají pouze tvary čísla množného.</p>\n<h2 id=\"nadpis_1\"><a id=\"ref_id_71_1\"></a>Jména, která mají pouze nebo převážně tvary jednotného čísla</h2>\n<p>Jména mající pouze nebo převážně tvary j.&nbsp;č. označují předměty, jevy svou povahou jedinečné, nehmotné, jež neexistují samostatně, popřípadě jsou amorfní, nerozčleněné či označují více předmětů téhož druhu souborně. Tato jména však často mívají tvary množného čísla&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ předpoklady jsou pro to dány důvody formálními (potenciálně lze tvořit tvary obou čísel&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ <em>dobrá vína</em>) a&nbsp;významovými (změny, modifikace významu, např.&nbsp;<em>láska</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ <em>lásky malé plavovlásky</em>).</p>\n<h3 id=\"nadpis_2\"><a id=\"ref_id_71_1_1\"></a>Vlastní jména</h3>\n<p>Vlastní jména odlišují určitého jedince nebo jednotlivinu od ostatních téhož druhu. Jsou tedy spjata jen s&nbsp;jediným označovaným objektem. Při tvorbě tvarů množného čísla tak u&nbsp;vlastních jmen dochází k&nbsp;přenášení názvu jednoho objektu na mnoho jiných na základě společných rysů. Jde o:</p>\n<ol type=\"a\">\n<li>metaforické přenesení (<em>Einsteinů není mnoho</em>),</li>\n<li>metonymické přenesení (<em>několik Munchů v&nbsp;pražské galerii</em>).</li>\n</ol>\n<p>K&nbsp;přenášení názvu objektu na základě společných rysů nedochází v&nbsp;případě názvů, které označují jevy téhož jména, zde jde o&nbsp;prosté množné číslo: <em>svátek Karlíků, pět Janů v&nbsp;naší třídě</em>.</p>\n<p>Pravidelné soubory tvarů j.&nbsp;č. a&nbsp;mn.&nbsp;č. jsou vytvářeny i&nbsp;na základě významového přehodnocení vlastních jmen nebo na základě metonymického vztahu (označení celé třídy předmětů):</p>\n<ol type=\"a\">\n<li>významové přehodnocení: <em>donchuán</em> (‚záletník‘), <em>lazar</em> (‚nemocný člověk‘, ale i&nbsp;‚lenoch‘), <em>mecenáš</em> (‚sponzor, štědrý člověk‘), v&nbsp;mn.&nbsp;č. <em>donchuáni, lazaři, mecenášové</em>. Podrobný výklad k&nbsp;psaní velkých písmen u&nbsp;tohoto typu jmen viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=181\">Velká písmena –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ jména živých bytostí a&nbsp;přídavná jména od nich odvozená</a>,</li>\n<li>metonymický vztah: <em>rentgen</em> (‚jednotka‘), <em>škodovka</em> (‚auto‘), v&nbsp;mn.&nbsp;č. <em>rentgeny, škodovky</em>.</li>\n</ol>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_71_1_2\"></a>Abstraktní jména</h3>\n<p>Abstraktní jména (abstrakta) pojmenovávají:</p>\n<ol type=\"a\">\n<li>děje, tato podstatná jména jsou odvozena od sloves (<em>myšlení, četba</em>),</li>\n<li>vlastnosti, tato jména jsou nezřídka odvozena od jmen přídavných (<em>moudrost, svěžest</em>).</li>\n</ol>\n<p>Vytváříme‑li tvary množného čísla od podstatných jmen abstraktních, měníme tím jejich výchozí význam, například:</p>\n<ol type=\"a\">\n<li>vlastnost (<em>radost, hloupost</em>) je modifikována na projevy vlastností (<em>mnoho radostí, samé hlouposti</em>),</li>\n<li>děje (<em>příjem, stavba, tlesknutí, shýbnutí</em>) nabývají významu výsledku tohoto děje (<em>příjmy, stavby</em>), popřípadě významu realizace tohoto děje (<em>pět tlesknutí, dvě shýbnutí navíc</em>).</li>\n</ol>\n<h3 id=\"nadpis_4\"><a id=\"ref_id_71_1_3\"></a>Jména látková</h3>\n<p>Jména látková označují hmotu nebo látku jevící se jako amorfní či kompaktní, nerozčleněný celek. Mezi jména látková jsou řazeny názvy některých potravin (<em>maso, mouka, tvaroh</em>), nápoje (<em>mléko, pivo, voda</em>), tekutiny (<em>benzín, olej, voňavka</em>), kulturní plodiny (<em>čočka, obilí, zelí</em>), užitkové hmoty (<em>dřevo, palivo, mýdlo</em>), přírodní jevy (<em>písek, světlo, vzduch</em>), kovy (<em>ocel, stříbro, zlato</em>), chemické prvky (<em>kyslík, síra, vápník</em>). Jména látková můžeme počítat, ale kvantitativní vztahy jsou pak vyjadřovány lexikálně, pomocí jiných slov: <em>kousek železa, zrnko obilí, plátek šunky</em>. Množné číslo poté vyjadřuje různé druhy látek (<em>bílá a&nbsp;červená vína</em>) nebo jistá ustálená množství látek (<em>tři čaje</em>). Množným číslem lze také zdůraznit velkou míru, intenzitu, popř. opakovaný výskyt jevu (<em>uhodily mrazy</em>).</p>\n<h3 id=\"nadpis_5\"><a id=\"ref_id_71_1_4\"></a>Jména hromadná</h3>\n<p>Jména hromadná jsou názvy lidských a&nbsp;zvířecích kolektivů, rostlinných porostů, souborů věcí a&nbsp;přírodních jevů. Podstatné jméno hromadné pojmenovává soubor (souhrn, celek) počitatelných jednotlivin téhož druhu, což se vyjadřuje i&nbsp;slovotvornými prostředky, příponami: <em>‑í, ‑oví, ‑stvo,</em> ‑<em>ctvo</em> (<em>listí, stromoví, panstvo, námořnictvo</em>). Některá jména hromadná však nejsou tvořena specifickými příponami, „hromadnost“ není vyjadřována slovotvorně. Jsou to jména: <em>dobytek, hmyz, skot, brav</em>. U&nbsp;nich je „hromadnost“ vlastní základnímu, neodvozenému tvaru podstatného jména.</p>\n<p>Podstatná jména hromadná lze počítat jen jako celky&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ ve spojení s&nbsp;druhovými číslovkami (<em>dvojí cukroví</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ dva druhy cukroví, např.&nbsp;linecké a&nbsp;kokosové) nebo pomocí neurčitých kvantitativních výrazů&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ <em>mnoho, málo</em> (<em>mnoho listí</em>).</p>\n<h2 id=\"nadpis_6\"><a id=\"ref_id_71_2\"></a>Jména, která mají pouze nebo převážně tvary množného čísla&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ podstatná jména pomnožná</h2>\n<p>Jména pomnožná mohou svými tvary označovat jak množství, tak jednotlivinu: <em>jedny</em> nebo <em>dvoje housle</em>, nebo v&nbsp;některých případech jednotlivinu vůbec neoznačují (<em>mluvidla</em>). Tvary množného čísla jsou zde bezpříznakové, o&nbsp;množství nic nevypovídají. Množství se proto vyjadřuje pomocí číslovek druhových (<em>dvojí plavky</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ dva druhy, např.&nbsp;jednodílné a&nbsp;dvoudílné) nebo souborových (<em>troje kalhoty</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ tři kusy tohoto druhu oblečení) nebo je množství dáno kontextem.</p>\n<p>Mezi jména pomnožná patří:</p>\n<ol type=\"a\">\n<li>názvy částí těla: <em>ústa, játra, záda</em>,</li>\n<li>názvy oděvů: <em>plavky, punčocháče, kalhoty, šaty</em>,</li>\n<li>názvy nemocí: <em>spalničky, zarděnky, neštovice</em>,</li>\n<li>názvy nástrojů a&nbsp;zařízení: <em>housle, varhany, kleště, nůžky</em>,</li>\n<li>názvy svátků, událostí: <em>Velikonoce, Vánoce, prázdniny, narozeniny</em>,</li>\n<li>názvy zeměpisné, názvy míst: <em>Čechy, Atény, Postoloprty, blata, tropy</em>,</li>\n<li>některá jména látková: <em>kolínka, halušky, splašky, pomyje</em>,</li>\n<li>názvy písemností: <em>memoáry, noviny, dějiny</em>,</li>\n<li>názvy her: <em>kostky, šachy, karty</em>,</li>\n<li>některá podstatná jména označující smysly vnímatelné věci s&nbsp;rysem složenosti, soubornosti: <em>peníze, finance, reálie</em>.</li>\n</ol>\n<h2 id=\"nadpis_7\"><a id=\"ref_id_71_3\"></a>Pozůstatky dvojného čísla v&nbsp;češtině (<em>oběma rukama</em>)</h2>\n<p>Hovoříme‑li o&nbsp;kategorii čísla, je třeba se alespoň stručně zmínit o&nbsp;tom, že v&nbsp;jistém období svého vývoje měla čeština i&nbsp;tzv.&nbsp;číslo dvojné neboli duál. Vedle jedné soustavy tvarů pro číslo jednotné a&nbsp;druhé pro číslo množné existoval pro ohebná slova ještě třetí soubor tvarů, který byl užíván v&nbsp;případě, byly‑li osoby, věci atp. právě dvě.</p>\n<p>Tato gramatická kategorie již v&nbsp;češtině dávno zanikla (nyní ji najdeme jen v&nbsp;několika málo slovanských jazycích, např.&nbsp;ve slovinštině), přesto však po sobě zanechala několik stop, které jsou patrné i&nbsp;v&nbsp;současné češtině. Narazíme na ně při skloňování podstatných jmen označujících párové části těla&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ <em>ruce, nohy, oči, uši</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ a&nbsp;číslovek&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ <em>dva</em>, <em>oba</em>, <em>dvě stě</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=670\"><em>Dva, oba</em></a>).</p>\n<h3 id=\"nadpis_8\"><a id=\"ref_id_71_3_1\"></a><a id=\"opravidlo_8\"></a><em>Ruce, nohy, oči, uši, ramena, kolena</em></h3>\n<p>Pokud podstatná jména <em>ruce, nohy, oči, uši</em> označují části těla lidí či zvířat, jsou v&nbsp;7.&nbsp;p.&nbsp;mn.&nbsp;č. zakončena na <em>‑a</em>, a&nbsp;to i&nbsp;v&nbsp;případě, že jde o&nbsp;zdrobněliny stejného významu (tedy ‚části těla‘). Jestliže jsou tato podstatná jména rozvita přídavnými jmény, zájmeny či číslovkami, i&nbsp;ony budou zakončeny v&nbsp;7.&nbsp;p.&nbsp;mn.&nbsp;č. na&nbsp;<em>‑a</em>.</p>\n<p>Naopak, neoznačují‑li zmíněná jména části těla, ale předměty, jevy, které pouze části těla připomínají, skloňují se pravidelně podle svých vzorů, např.&nbsp;<em>řemeslník se šikovnýma ručičkama</em> × <em>hodinky se zlatými ručičkami — dítě vztekle kopalo nohama</em> × <em>židle s&nbsp;přeraženými nohami — brouk třepal svýma malýma nožičkama</em> × <em>na stolku s&nbsp;ocelovými nožičkami — dívka s&nbsp;krásnýma očima</em> × <em>žena s&nbsp;oky na punčoše — morče zamrkalo očkama</em> × <em>motýl s&nbsp;modrými očky na křídlech — zajíc zastříhal dlouhýma ušima</em> × <em>košík s&nbsp;velkými uchy.</em></p>\n<p>Ve spojeních, v&nbsp;nichž podstatné jméno <em>ruka </em>označuje součást stroje nebo zařízení, doporučujeme u&nbsp;jména <em>ruka</em> užívat v&nbsp;mn.&nbsp;č. stejné tvary jako u&nbsp;výrazu označujícího části těla: <em>ocelové ruce, montáž hydraulických rukou, robot s&nbsp;mechanickýma rukama</em>.</p>\n<p>Podstatná jména <em>rameno, koleno</em> ve významu ‚části těla‘ mají ve 2.&nbsp;a&nbsp;6.&nbsp;p.&nbsp;mn.&nbsp;č. od původu duálové tvary: <em>ramenou, kolenou</em>: <em>sundal náklad z&nbsp;ramenou</em> (i&nbsp;<em>z&nbsp;ramen</em>) × <em>blížíme se k&nbsp;jednomu z&nbsp;ramen řeky — nesl dítě na ramenou</em> (i&nbsp;<em>na ramenech</em>) × <em>vrtule na ramenech vzducholodí — zvedl lokty z&nbsp;kolenou</em> (i&nbsp;<em>z&nbsp;kolen</em>) × <em>poškození u&nbsp;kolen potrubí — klečel na kolenou</em> (i&nbsp;<em>na kolenech</em>) × <em>stopy po svařování na kolenech výfuků.</em></p>",
     "203": "<h1>Spojení typu <em>ve městě Olomouc</em></h1>\n\t<p>Ve&nbsp;spojeních typu <em>ve městě Olomouc / ve městě Olomouci</em> jsou obě uvedené možnosti správné. Buď tedy skloňujeme celé spojení: <em>v&nbsp;obci Louňovicích, v&nbsp;hotelu Františku, v&nbsp;restauraci Vyhlídce, na řece Labi, na hradě Okoři, na hoře Řípu</em> atp., nebo název ponecháme v&nbsp;1.&nbsp;pádě, v&nbsp;tzv.&nbsp;nominativu jmenovacím: <em>v&nbsp;obci Louňovice, v&nbsp;hotelu František, v&nbsp;restauraci Vyhlídka, na řece Labe, na hradě Okoř, na hoře Říp</em>.</p>\n<p>Přestože jsou obě možnosti ve většině případů chápány jako rovnocenné, můžeme i&nbsp;zde najít určité stylistické rozdíly a&nbsp;vývojové tendence. Nominativ jmenovací je novější a&nbsp;je užíván zvláště tehdy, je‑li konkrétní jméno cizího původu. Obvykle proto píšeme: <em>u&nbsp;jezera Ontario, na poušti Karakum, ve městě Monrovia, o&nbsp;knize Alamut, s&nbsp;firmou Lisca, se společností Hewlett Packard, o&nbsp;internetovém obchodě Fler</em> atp. Toto řešení je hojně využíváno také v&nbsp;případech, ve kterých je domácí jméno neobvyklé, řídce užívané, např.&nbsp;<em>na potoku Mastník, na hoře Mezivrata, za osadou Táboráček, v&nbsp;bývalé prodejně Naoko</em>.</p>\n<p>Od&nbsp;jmen cizího původu, která jsou nesklonná (<em>hrdina města Los Angeles, starosta Kóbe</em>) anebo v&nbsp;češtině obtížněji skloňovatelná (<em>v&nbsp;jeskyni Domica, o&nbsp;regionu Guadeloupe, ve městě Nižnij Tagil, o&nbsp;hlavním městě Praia</em>), se užívání 1.&nbsp;p. rozšířilo i&nbsp;ke jménům domácím, a&nbsp;to zvláště pokud jde o&nbsp;jméno dlouhé nebo by skloňováním určitého jména došlo k&nbsp;méně průhlednému zřetězení pádů. Proto píšeme <em>obyvatelé města Dvůr Králové nad Labem; sledujeme seriál Morava, krásná zem</em> spíše než <em>obyvatelé města Dvora Králové nad Labem; sledujeme seriál Moravu, krásnou zem</em>.</p>\n<p>Také u&nbsp;známých jmen si někdy nemusíme být jisti lokálním územ&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ zda je obvyklejší <em>ve městě Mělníku</em>, nebo <em>Mělníce</em>, <em>o&nbsp;městě Nymburku</em>, nebo <em>o&nbsp;Nymburce.</em> I&nbsp;v&nbsp;takových případech si často pomáháme nominativem jmenovacím (<em>ve městě Mělník, služby města Nymburk</em>).</p>\n<p>Dalším pravidlem je, že skloňována jsou obvykle jména měst starobylých, s&nbsp;dlouhou tradicí. V&nbsp;mnoha případech jsou však stejnou měrou užívána obě řešení, především pokud je jméno starobylé a&nbsp;zároveň víceslovné (bez obav lze např.&nbsp;psát: <em>nový tajemník Magistrátu města České Budějovice</em> i&nbsp;<em>nový tajemník Magistrátu</em><em>&nbsp;</em><em>města Českých Budějovic</em>).</p>\n<p>V&nbsp;administrativním stylu je obvyklejší užívání nominativu jmenovacího. Důvodem je přehlednost, která je zvláště žádoucí např.&nbsp;v&nbsp;hlavičkách dokumentů (např.&nbsp;<em>smlouva s&nbsp;ČKD&nbsp;Vagonka a&nbsp;Lokotka, a.&nbsp;s.</em>). Lze však psát: <em>Magistrát města Pardubic</em> i&nbsp;<em>Magistrát města Pardubice, vyhláška města Holešov</em> i&nbsp;<em>vyhláška města Holešova, volby Rady města Čáslav</em> i&nbsp;<em>volby Rady města Čáslavi, starosta města Žďár</em> i&nbsp;<em>starosta města Žďáru</em>.</p>\n<p>Je&nbsp;rovněž velmi vhodné zvolit si jeden způsob řešení (skloňování jména, nebo jeho ponechání v&nbsp;1.&nbsp;p.) a&nbsp;ten užívat v&nbsp;celém textu, aby byl zachován jeho jednotný styl.</p>\n<p>Na&nbsp;závěr ještě dodáváme, že ve spojení obecného a&nbsp;vlastního jména lidí se nominativu jmenovacího neužívá, správně je pouze: <em>se správcem Friedrichem</em>, nikoli *<em>se správcem Friedrich</em>. Totéž se týká adjektivních názvů ulic, a&nbsp;to bez ohledu na to, stojí‑li přídavné jméno na prvním či druhém místě: <em>bydlí v&nbsp;Hellichově ulici, bydlí v&nbsp;ulici Hellichově</em>, nikoli *<em>v&nbsp;ulici Hellichova</em>, <em>pracuje v&nbsp;Letenské ulici, pracuje v&nbsp;ulici Letenské</em>, nikoli *<em>pracuje v&nbsp;ulici Letenská</em>. Jiná situace nastává, pokud výraz <em>ulice, třída</em> apod. vynecháme, například při psaní adres: <em>sídlí na adrese Hellichova 535/22, 118 00&nbsp; Praha 1.</em></p>",
     "220": "<h1>Skloňování mužských jmen kolísajících mezi měkkým a tvrdým skloňováním</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Životná podstatná jména</a>\n<ol>\n<li><a href=\"#nadpis_2\">Jména zakončená na <em>‑l</em></a></li>\n<li><a href=\"#nadpis_3\">Jména zakončená na <em>‑s, ‑z</em></a></li>\n</ol></li>\n<li><a href=\"#nadpis_4\">Neživotná podstatná jména</a>\n<ol>\n<li><a href=\"#nadpis_5\">Jména zakončená na <em>‑l</em></a></li>\n<li><a href=\"#nadpis_6\">Jména zakončená na <em>‑s</em></a></li>\n<li><a href=\"#nadpis_7\">Jména zakončená na <em>‑en, den</em> a&nbsp;<em>týden</em></a></li>\n<li><a href=\"#nadpis_8\">Podstatné jméno <em>loket</em></a></li>\n<li><a href=\"#nadpis_9\">Podstatné jméno <em>hospic</em></a></li>\n</ol>\n</li>\n</ol>\n</div><p>Mužská životná i&nbsp;neživotná podstatná jména zakončená na <em>‑l, ‑s, ‑z</em>&nbsp;se podle koncovek 2.&nbsp;p.&nbsp;j.&nbsp;č. přiřazují k&nbsp;tvrdému, nebo měkkému podtypu. Životná mohou patřit ke vzoru „pán“ (<em>krokodýl, pštros, plaz</em>), nebo „muž“ (<em>učitel, vítěz</em>), neživotná ke vzoru „hrad“/„les“ (<em>hotel, nápis,&nbsp;oves, </em><em>rybíz</em>), nebo „stroj“ (<em>pytel, peníz</em>). Některá jména kolísají mezi oběma vzory.</p>\n<h2 id=\"nadpis_1\"><a id=\"ref_id_73_1\"></a>Životná podstatná jména</h2>\n<h3 id=\"nadpis_2\"><a id=\"ref_id_73_1_1\"></a>Jména zakončená na <em>‑l</em></h3>\n<p>K&nbsp;životným jménům zakončeným na <em>‑l</em> (<em>‑el</em>) patří podstatná jména <em>strašpytel, anděl, manžel</em>:</p>\n<h5>a) <em>strašpytel</em></h5>\n<p>Mezi tvrdým a&nbsp;měkkým skloňováním kolísá podstatné jméno <em>strašpytel</em> (2.&nbsp;p.&nbsp;<em>strašpytla</em> i&nbsp;<em>strašpytle</em>), v&nbsp;celém paradigmatu má tvary podle obou vzorů, tzn.&nbsp;že v&nbsp;7.&nbsp;p.&nbsp;mn.&nbsp;č. lze volit mezi podobou <em>strašpytly</em> a&nbsp;<em>strašpytli</em>.</p>\n<h5>b) <em>anděl, manžel</em></h5>\n<p>Podstatná jména <em>manžel</em> a&nbsp;<em>anděl</em>, která se skloňují podle tvrdého vzoru „pán“, mají v&nbsp;5.&nbsp;p.&nbsp;j.&nbsp;č. tvary podle měkkého vzoru „muž“: <em>manželi, anděli</em>. V&nbsp;1.&nbsp;p.&nbsp;mn.&nbsp;č. jsou tvary <em>manželé</em> (‚manželské páry‘) nebo <em>manželé, manželové</em> (‚ženatí muži‘); <em>andělé</em>, řidč. <em>andělové</em>.</p>\n<p><em>Manžel</em> má ve 4., 6.&nbsp;a&nbsp;7.&nbsp;p.&nbsp;mn.&nbsp;č. dvojí koncovky: 4.&nbsp;p.&nbsp;<em>manžele</em> i&nbsp;<em>manžely</em>, 6.&nbsp;p.&nbsp;<em>manželech</em> i&nbsp;<em>manželích</em>, 7.&nbsp;p.&nbsp;<em>manželi</em> i&nbsp;<em>manžely</em>. Obě podoby lze užít jak pro manželské dvojice, tak pro ženaté muže; v&nbsp;praxi ve 4.&nbsp;p. ve významu ‚manželské páry‘ výrazně převládá tvar <em>manžele</em>, ve významu ‚ženatí muži‘ je frekventovanější tvar <em>manžely</em>.</p>\n<p class=\"poznamka\">Pozn.: Mluvnice uvádějí u&nbsp;slova <em>manžel</em> dubletní skloňování ve 4.&nbsp;a&nbsp;7.&nbsp;p.&nbsp;mn.&nbsp;č., dubletní tvar je však i&nbsp;v&nbsp;6.&nbsp;p.&nbsp;<em>Anděl</em> má podle mluvnic i&nbsp;PČP v&nbsp;množném čísle jen tvary podle vzoru „pán“, vlivem slova <em>manžel</em> pronikly do 4., 6. a&nbsp;7.&nbsp;p.&nbsp;mn.&nbsp;č. tvary podle vzoru „muž“; i&nbsp;ty jsou správné.</p>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_73_1_2\"></a>Jména zakončená na <em>‑s, ‑z</em></h3>\n<p>Ze&nbsp;jmen na <em>‑s</em>&nbsp;a&nbsp;<em>‑z</em>&nbsp;kolísají podle mluvnic češtiny obecná podstatná jména <em>rorýs, platýs, pilous, markýz</em> a&nbsp;dále jména zakončená na <em>‑kaz</em>: <em>všekaz, stávkokaz, penězokaz, listokaz, dřevokaz, zrnokaz, révokaz</em>. Nověji k&nbsp;nim patří i&nbsp;<em>boss</em>. <span style=\"font-size: 11.5pt; line-height: 107%; font-family: 'Arial',sans-serif; mso-fareast-font-family: Calibri; mso-ansi-language: CS; mso-fareast-language: CS; mso-bidi-language: AR-SA;\">Vedle původních tvarů podle vzoru „pán“ se tvary odpovídající vzoru „muž“ prosadily, a&nbsp;to ne ve všech pádech rovnoměrně, i&nbsp;u&nbsp;dalších slov (některá jsou expresivní):<em> chuďas, chabrus, ibis, kakabus, kandrdas, karas, kliďas, konipas, mamlas, morous, mrňous, muzikus, primas, primus, ťulpas, vágus.<span style=\"color: red;\"> </span></em></span></p>\n<p>O&nbsp;vlastních jménech typu <em>Alois, Mánes</em> viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=320\">Osobní jména mužská zakončená ve výslovnosti na souhlásku</a>. O&nbsp;6.&nbsp;p.&nbsp;mn.&nbsp;č. viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=228\">Skloňování mužských jmen –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ 6.&nbsp;p.&nbsp;mn.&nbsp;č.</a></p>\n<h2 id=\"nadpis_4\">Neživotná podstatná jména</h2>\n<h3 id=\"nadpis_5\"><a id=\"ref_id_73_2_1\"></a>Jména zakončená na <em>‑l</em></h3>\n<p>U&nbsp;některých jmen s&nbsp;tvarotvorným základem na <em>‑l</em> se kromě pravidelného skloňování podle měkkého vzoru „stroj“ objevuje zároveň i&nbsp;skloňování podle tvrdého vzoru „hrad“. Paradigma těchto jmen má dva samostatné tvarové soubory skloňování tvrdého i&nbsp;měkkého.</p>\n<p>Jde o&nbsp;podstatná jména na <em>‑el</em>: <em>hnědel, chmel, krevel, kužel, plevel, tmel, zádrhel</em>, jména s&nbsp;vkladným <em>‑e‑</em>: <em>chrchel, kotel, sopel, uhel</em> a&nbsp;dále jména <em>apríl, artikul, koukol, rubl, úběl</em> (viz též&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=221\">Skloňování mužských jmen vzoru „hrad“ –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ 2.&nbsp;p.&nbsp;j.&nbsp;č.</a>, <a href=\"https://prirucka.ujc.cas.cz/?id=223\">Skloňování mužských jmen vzoru „hrad“ –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ 6.&nbsp;p.&nbsp;j.&nbsp;č.</a>&nbsp;a&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=228\">Skloňování mužských jmen –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ 6.&nbsp;p.&nbsp;mn.&nbsp;č.</a>).</p>\n<p>Obě podoby se neuplatňují u&nbsp;všech jmen a&nbsp;ve všech pádech vždy rovnoměrně vedle sebe, např.&nbsp;se užívá jen <em>na chmelu</em>, ale <em>v&nbsp;kotli</em>.</p>\n<table>\n<tbody>\n<tr><th>&nbsp;&nbsp;</th><th>jednotné číslo</th><th>množné číslo</th></tr>\n<tr><th>1.&nbsp;p.</th>\n<td><em>–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em></td>\n<td><em>‑y / ‑e</em></td>\n</tr>\n<tr><th>2.&nbsp;p.</th>\n<td><em>‑u(a) / ‑e</em></td>\n<td><em>‑ů</em></td>\n</tr>\n<tr><th>3.&nbsp;p.</th>\n<td><em>‑u&nbsp;/ ‑i</em></td>\n<td><em>‑ům</em></td>\n</tr>\n<tr><th>4.&nbsp;p.</th>\n<td><em>–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em></td>\n<td><em>‑y / ‑e</em></td>\n</tr>\n<tr><th>5.&nbsp;p.</th>\n<td><em>‑e / ‑i</em></td>\n<td><em>‑y / ‑e</em></td>\n</tr>\n<tr><th>6.&nbsp;p.</th>\n<td><em>‑u&nbsp;/ ‑e / ‑i</em></td>\n<td><em>‑ech / ‑ích</em></td>\n</tr>\n<tr><th>7.&nbsp;p.</th>\n<td><em>‑em</em></td>\n<td><em>‑y / ‑i</em></td>\n</tr>\n</tbody>\n</table>\n<p>Podle PMČ je dnes těchto skutečně kolísajících podstatných jmen pouze několik: <em>kotel, plevel, kužel, chrchel</em>. Projevuje se totiž silná tendence příklonu jmen tohoto typu ke tvrdému skloňování, zvláště ve 3.&nbsp;a&nbsp;6.&nbsp;p.&nbsp;j.&nbsp;č. (<em>plevelu, kuželu</em>) a&nbsp;v&nbsp;6.&nbsp;p.&nbsp;mn.&nbsp;č. (<em>o&nbsp;plevelech, kuželech, v&nbsp;kotlech</em>).</p>\n<p>Dubletní tvary podle obou vzorů má rovněž podstatné jméno <em>popel</em>, ve 2.&nbsp;p.&nbsp;j.&nbsp;č. má dokonce tři tvary: <em>popela, popelu, popele</em>.</p>\n<p>Podstatné jméno <em>korál</em> je životné i&nbsp;neživotné. Neživotné se v&nbsp;j.&nbsp;č. skloňuje podle vzoru „hrad“, v&nbsp;mn.&nbsp;č. podle „hrad“ i&nbsp;„stroj“: 1.&nbsp;a&nbsp;4.&nbsp;p.&nbsp;<em>korály</em> i&nbsp;<em>korále</em>, 7.&nbsp;p.&nbsp;<em>korály</em> i&nbsp;<em>koráli</em> (viz též&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=200\">Rod podstatných jmen</a> ).</p>\n<p>O&nbsp;6.&nbsp;p.&nbsp;mn.&nbsp;č. u&nbsp;neživotných jmen na <em>‑l, ‑s, ‑z</em>&nbsp;viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=228\">Skloňování mužských jmen –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ 6.&nbsp;p.&nbsp;mn.&nbsp;č.</a></p>\n<p class=\"poznamka\">Pozn.: V&nbsp;praxi se lze setkat s&nbsp;příklonem k&nbsp;tvrdému skloňování i&nbsp;u&nbsp;dalších slov, např.&nbsp;<em>šťavel&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ šťavelu, jitrocel&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ jitrocelu, jetel&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ jetelu, šindel&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ šindelu, obratel&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ po obratlu</em>, náležité skloňování je však jen podle měkkého vzoru.</p>\n<h3 id=\"nadpis_6\"><a id=\"ref_id_73_2_2\"></a>Jména zakončená na <em>‑s</em></h3>\n<p>Neživotná podstatná jména zakončená na <em>‑s</em>&nbsp;jsou zastoupena pouze slovem <em>městys</em>.</p>\n<p>Podstatné jméno <em>městys</em> má vedle skloňování podle vzoru „stroj“ (které uvádí SSJČ, MČ2 a&nbsp;SSČ) také dubletní skloňování podle vzoru „hrad“: tedy ve 2.&nbsp;p.&nbsp;j.&nbsp;č. <em>městyse</em> i&nbsp;<em>městysu</em>, v&nbsp;1.&nbsp;a&nbsp;4.&nbsp;p.&nbsp;mn.&nbsp;č. <em>městyse</em> i&nbsp;<em>městysy</em>, v&nbsp;7.&nbsp;p.&nbsp;mn.&nbsp;č. <em>s&nbsp;městysi</em> i&nbsp;<em>s&nbsp;městysy</em>; v&nbsp;6.&nbsp;p.&nbsp;mn.&nbsp;č. je obvyklá podoba <em>městysech</em>.</p>\n<h3 id=\"nadpis_7\"><a id=\"ref_id_73_2_3\"></a>Jména zakončená na <em>‑en, den</em> a&nbsp;<em>týden</em></h3>\n<p>Zvláštním typem jsou některá podstatná jména na <em>‑en</em> (<em>hřeben, ječmen, kámen, kmen, kořen, křemen, plamen, pramen, řemen</em>), která mívají v&nbsp;důsledku staršího způsobu skloňování v&nbsp;jednotném čísle tvary podle měkkého vzoru „stroj“ i&nbsp;tvrdého vzoru „hrad“ (ale v&nbsp;množném čísle jen podle vzoru „hrad“).</p>\n<p>Ve&nbsp;2.&nbsp;p.&nbsp;j.&nbsp;č. mají tato jména koncovky <em>‑e</em> a&nbsp;<em>‑u</em>: <em>hřebene/hřebenu, kamene/kamenu, kmene/kmenu, kořene/kořenu, křemene/křemenu, plamene/plamenu, pramene/pramenu, řemene/řemenu</em> (ale <em>ječmene/ječmena</em>).</p>\n<p>Ve&nbsp;3.&nbsp;a&nbsp;6.&nbsp;p. mají tato jména koncovky <em>‑i</em>&nbsp;a&nbsp;<em>‑u</em>: <em>hřebeni/hřebenu, ječmeni/ječmenu, kameni/kamenu, kmeni/kmenu, kořeni/kořenu, křemeni/křemenu, plameni/plamenu, prameni/pramenu, řemeni/řemenu</em>. <em>Ječmen, kámen</em> a&nbsp;<em>řemen</em> mohou mít v&nbsp;6.&nbsp;p.&nbsp;j.&nbsp;č. navíc ještě koncovku <em>‑ě</em>: <em>ječmeně, kameně, řemeně</em>; v&nbsp;praxi se však dnes uplatňuje výjimečně.</p>\n<p>Jméno <em>den</em> má v&nbsp;j.&nbsp;č. tvary: 2.&nbsp;p.&nbsp;<em>dne</em>, 3.&nbsp;a&nbsp;6.&nbsp;p. tvary <em>dni, dnu</em> (ale <em>ve dne</em>), 7.&nbsp;p.&nbsp;<em>dnem</em>; v&nbsp;mn.&nbsp;č. tvary: 1.&nbsp;p.&nbsp;<em>dni, dny</em>, arch. <em>dnové</em>, 2.&nbsp;p.&nbsp;<em>dní, dnů</em>, 3.&nbsp;p.&nbsp;<em>dnům</em>, 4.&nbsp;p.&nbsp;<em>dni, dny</em>, 6.&nbsp;p.&nbsp;<em>dnech</em>, 7.&nbsp;p.&nbsp;<em>dny</em>.</p>\n<p>Jméno <em>týden</em> má v&nbsp;j.&nbsp;č. tvary: 2.&nbsp;p.&nbsp;<em>týdne</em>, 3.&nbsp;a&nbsp;6.&nbsp;p. tvary <em>týdni, týdnu</em>, 7.&nbsp;p.&nbsp;<em>týdnem</em>; v&nbsp;mn.&nbsp;č. tvary podle vzoru „hrad“.</p>\n<h3 id=\"nadpis_8\"><a id=\"ref_id_73_2_4\"></a>Podstatné jméno <em>loket</em></h3>\n<p>Jméno <em>loket</em> má v&nbsp;jednotném čísle dubletní tvary: 2.&nbsp;p.&nbsp;<em>lokte</em> i&nbsp;<em>loktu</em>, 3.&nbsp;p.&nbsp;<em>lokti</em> i&nbsp;<em>loktu</em>, v&nbsp;6.&nbsp;p. jsou tři možnosti: <em>lokti, loktu</em> i&nbsp;<em>loktě</em>; množné číslo má ve významu ‚část těla‘ skloňování podle vzoru „hrad“, ve významu ‚délková míra‘ jsou&nbsp;v&nbsp;1. a&nbsp;4.&nbsp;p. tvary <em>lokte </em>i<em>&nbsp;lokty</em>, 2.&nbsp;p.&nbsp;<em>loktů</em> i&nbsp;<em>loket</em>.</p>\n<h3 id=\"nadpis_9\">Podstatné jméno <em>hospic</em></h3>\n<p>Tvary podle vzoru „stroj“ i&nbsp;„hrad“ má podstatné jméno <em>hospic</em>: ve 2.&nbsp;p.&nbsp;j.&nbsp;č. <em>hospice</em> i&nbsp;<em>hospicu</em>, v&nbsp;mn.&nbsp;č. tvary: 1. a&nbsp;4.&nbsp;p. <em>hospice</em> i&nbsp;<em>hospicy</em>, 6.&nbsp;p. <em>hospicích</em> i&nbsp;<em>hospicech</em>, 7.&nbsp;p. <em>hospici</em> i&nbsp;<em>hospicy</em>. V&nbsp;úzu převažují tvary podle měkkého vzoru „stroj“. (O&nbsp;psaní <em>i, í</em> a<em>&nbsp;y, ý</em> po písmenu<em> c</em> viz <a href=\"https://prirucka.ujc.cas.cz/?id=103\">Psaní <em>i, í –⁠⁠⁠⁠ y, ý</em></a>.)</p>\n<p>&nbsp;&nbsp;</p>",
@@ -4078,7 +4961,12 @@
     "770": "<h1>Vokalizace předložek (<em>v třetí – ve třetí</em>)</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Předložky neslabičné (<em>k, s, v, z</em>)</a></li>\n<li><a href=\"#nadpis_2\">Předložky slabičné</a></li>\n<li><a href=\"#nadpis_3\">Další poznámky k&nbsp;vokalizaci předložek</a></li>\n</ol>\n</div><p>V&nbsp;češtině je běžné, že se některé předložky v&nbsp;určitých pozicích tzv.&nbsp;vokalizují, jinými slovy, že se k&nbsp;nim přidává samohláska (vokál) ‑<em>e</em>. Příčiny vzniku tohoto jevu byly jednak historické (souvisí s&nbsp;vývojem systému českých samohlásek), jednak fonetické (snaha o&nbsp;usnadnění výslovnosti). Dnes se tak s&nbsp;vokalizací můžeme setkat u&nbsp;nejrůznějších předložek (slabičných i&nbsp;neslabičných), vokalizace však nepronikla k&nbsp;předložkám sekundárním neboli nevlastním (např.&nbsp;<em>uprostřed, kolem</em>).</p>\n<p>Vokalizace předložek není jev ustálený, jednotlivé podoby předložek často kolísají (v&nbsp;češtině se například zcela běžně setkáváme s&nbsp;variantami <em>ve třetí</em> i&nbsp;<em>v&nbsp;třetí</em>). Rozhodující roli pro psaní té které varianty tak hraje úzus.</p>\n<p>Pro přehlednost rozlišíme v&nbsp;následujícím výkladu předložky na několik skupin.</p>\n<h2 id=\"nadpis_1\"><a id=\"ref_id_68_1\"></a>Předložky neslabičné (<em>k, s, v, z</em>)</h2>\n<ol type=\"1\">\n<li>\n<p>Před slovem začínajícím samohláskou se neslabičné předložky nevokalizují, např.&nbsp;<em>k&nbsp;ústavě, s&nbsp;ementálem, v&nbsp;okolí, z&nbsp;Asie</em>.</p>\n</li>\n<li>\n<p>Před slovem, které začíná stejnou souhláskou jako předložka, vokalizujeme vždy, např.&nbsp;<em>ke kořenům, se sestrou, ve vejci, ze země</em>. Výjimku tvoří ustálené spojení <em>s&nbsp;sebou</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=111\">Psaní předložek <em>s</em>, <em>z</em>&nbsp;(<em>z&nbsp;postele</em>, <em>s&nbsp;knihou</em>, <em>s&nbsp;sebou</em> × <em>sebou</em>)</a>).</p>\n</li>\n<li>\n<p>Tendence k&nbsp;vokalizaci je silná, pokud předložka stojí před slovem začínajícím podobnou souhláskou, tedy&nbsp;<em>s</em>&nbsp;před <em>z‑, ž‑, š‑</em>; <em>z</em>&nbsp;před <em>s‑, š‑, ž‑</em>; <em>v</em>&nbsp;před <em>f‑</em>; <em>k</em>&nbsp;před <em>g‑</em>. Důležitou roli zde hraje právě faktor výslovnosti, např.&nbsp;<em>ke groši, ke gauči, ke guláši, ke Grónsku</em> (zde je vokalizace prakticky bez výjimky); <em>se zemí, se ženou, se švestkou</em> (u&nbsp;tohoto typu se ve velmi malé míře vyskytují i&nbsp;varianty nevokalizované, hlavně tam, kde příliš nepřekážejí výslovnosti&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ např.&nbsp;<em>s&nbsp;žaketem</em>); <em>ve Finsku, ve Francii, ve fasciklu</em> (zcela převažují podoby vokalizované); <em>ze stromu, ze šuplete, ze železa</em> (i&nbsp;zde se v&nbsp;případech, kdy to nepřekáží výslovnosti, v&nbsp;malé míře vyskytují nevokalizované podoby).</p>\n</li>\n<li>\n<p>Předložky stojící před slovem, které začíná jinou souhláskou, se někdy vokalizují, jindy ne. Záleží tu především na složitosti (resp. vyslovitelnosti) souhláskové skupiny na začátku slova.</p>\n<ol type=\"a\">\n<li>Před jednou souhláskou se neslabičné předložky nevokalizují, např.&nbsp;<em>k&nbsp;řece, s&nbsp;pentličkami, v&nbsp;zimě, z&nbsp;vesnic</em>.</li>\n<li>Před skupinou dvou souhlásek:</li>\n<ol type=\"a\">\n<li>Předložka se většinou nevokalizuje, je‑li druhou souhláskou neslabičné&nbsp;<em>r </em>(<em>ř</em>) nebo&nbsp;<em>l</em>, např.&nbsp;<em>s&nbsp;prací, s&nbsp;bratrem, s&nbsp;přísností, s&nbsp;Břeňkem, s&nbsp;klackem, z&nbsp;Prahy, z&nbsp;brodu, z&nbsp;kraje, z&nbsp;příčiny, z&nbsp;kláštera, v&nbsp;trávě, v&nbsp;Hradci, v&nbsp;křoví, v&nbsp;kříži, v&nbsp;hlavě, k&nbsp;bráně, k&nbsp;práci, k&nbsp;příhodě, k&nbsp;předpisům, k&nbsp;pláči</em>. Spíše se však vokalizují neslabičné předložky před spojením souhlásek <em>tř, dř, sl, zr, zl</em>, např.&nbsp;<em>ve třech, ke třem, ze třídy, se třením, ze dřeva</em> (ale spíše <em>k&nbsp;dřevěné</em>), <em>ve sluji, ke slibu, ze slamníku, se zrádcem, ke zrodu, ve zrání, se zlodějem, ke zlatu, ve zlatě</em>. Vyskytují se ještě další případy, kdy vokalizujeme, např.&nbsp;<em>ve mlýně</em> a&nbsp;<em>ve hře</em> (ale <em>s&nbsp;hrou</em>), obvykle však jde o&nbsp;ustálená spojení.</li>\n<li>Ve&nbsp;prospěch vokalizace svědčí úzus, je‑li na druhém místě jiná souhláska než&nbsp;<em>r</em> (<em>ř</em>), <em>l</em>. Zvláště frekventovaná je vokalizace tam, kde druhá souhláska skupiny je stejná jako souhláska předložky, např.&nbsp;<em>ve dveřích, ve svém, ke skoku</em>.</li>\n</ol>\n<li>Před skupinou tří souhlásek neslabičné předložky většinou vokalizujeme, např.&nbsp;<em>ke středu, se vstupem, ve skladišti, ze vzpomínek</em>.</li>\n</ol></li>\n<li>\n<p>Předložka&nbsp;<em>k</em>&nbsp;má kromě standardní vokalizované podoby <em>ke</em> také podobu <em>ku</em>, která se však dochovala pouze v&nbsp;některých ustálených spojeních, a&nbsp;to jen před slovy začínajícími retnou souhláskou, zejména&nbsp;<em>p</em> (např.&nbsp;<em>ku příkladu, ku prospěchu</em>), a&nbsp;ve vyjadřování poměrnosti (např.&nbsp;<em>pět ku sedmi, patnáct ku devíti</em>).</p>\n</li>\n</ol>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_68_2\"></a>Předložky slabičné</h2>\n<p>Ve&nbsp;valné většině se slabičné předložky nevokalizují, a&nbsp;to ani&nbsp;tehdy, když slovo začíná stejnou souhláskou, kterou končí předložka, např.&nbsp;<em>před domem, bez zámlky, přes silnici, od dětí</em> atp. Vokalizují se pouze v&nbsp;určitých případech: před zájmenem <em>všechen</em> (<em>přede všemi, beze všeho, nade vše, přese vše</em>), před tvary zájmena <em>já</em> (<em>beze mne, pode mnou</em>) a&nbsp;v&nbsp;některých dalších případech (<em>beze studu, ode dveří</em>).</p>\n<h2 id=\"nadpis_3\"><a id=\"ref_id_68_3\"></a>Další poznámky k&nbsp;vokalizaci předložek</h2>\n<p>Užití vokalizované či nevokalizované podoby v&nbsp;rozkolísaných případech bývá ovlivněno individuálním územ&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ někteří lidé upřednostňují spíše varianty vokalizované, jiní spíše varianty nevokalizované.</p>\n<p>Připomínáme, že nevokalizované (a&nbsp;tedy neslabičné) předložky <em>k, s, v, z</em>&nbsp;bychom neměli nechávat stát na konci řádku. Jejich vokalizované varianty <em>ke, se, ve, ze</em> však na konci řádku mohou stát bez výjimky (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=880\">Zalomení řádků a&nbsp;nevhodné výrazy na jejich konci</a>).</p>",
     "780": "<h1>Zkratky čistě grafické (<em>p., mil., mld., s. r. o., tzn., fa</em>)</h1>\n\t<p>Nejobvyklejší způsob zkracování je ten, že se vypíše první písmeno slova nebo slov daného spojení či charakteristická počáteční skupina písmen, někdy slabika nebo i&nbsp;více slabik, pokud možno tak, aby zkratka končila souhláskou. Za&nbsp;slovem takto zkráceným se píše tečka, po níž pak následuje buď mezera, nebo jiné interpunkční znaménko než tečka (např.&nbsp;čárka, dvojtečka, otazník, vykřičník); dvě tečky vedle sebe se nepíšou –⁠⁠⁠⁠⁠⁠⁠⁠⁠ tečka za zkratkou na konci věty ukončuje zkratku i&nbsp;větu.</p>\n<p>Většina zkratek je ustálená, píše se vždy stejným způsobem. Důležité je, aby zkratka byla pro čtenáře srozumitelná. Pokud by zkrácení neznamenalo podstatnou úsporu nebo pokud by zkratka nebyla v&nbsp;daném kontextu jednoznačná, ponechává se slovo či víceslovné pojmenování v&nbsp;textu v&nbsp;plném znění.</p>\n<p>Žádný soupis všech zkratek neexistuje, protože výše uvedeným způsobem bychom mohli zkrátit většinu slov, mnohé výrazy lze dokonce zkrátit i&nbsp;dvěma způsoby (např.&nbsp;<em>s.&nbsp;r.&nbsp;o.</em> i&nbsp;<em>spol. s&nbsp;r.&nbsp;o.</em>). Existuje však Slovník zkratek (Encyklopedický dům, Praha 1994) a&nbsp;malý rejstřík zkratek má jako jeden z&nbsp;dodatků také SSČ.</p>\n<p>Zkratky zpravidla slouží pro všechny tvary zkracovaných výrazů v&nbsp;různém pádě i&nbsp;čísle, např.&nbsp;<em>p.</em>&nbsp;= pan, paní, <em>sl.</em>&nbsp;= slečna, <em>s., str.</em>&nbsp;= strana, <em>č., čís.</em>&nbsp;= číslo, <em>č.&nbsp;j.</em> (i&nbsp;<em>čj.</em>)&nbsp;= číslo jednací, <em>č.&nbsp;p.</em> (i&nbsp;<em>čp.</em>)&nbsp;= číslo popisné, <em>j.&nbsp;č.</em>&nbsp;= jednotné číslo, <em>mn.&nbsp;č.</em>&nbsp;= množné číslo, <em>r.</em>&nbsp;= rok, <em>t.&nbsp;r.</em>&nbsp;= toho, tohoto roku, <em>t.&nbsp;č.</em> (i&nbsp;<em>tč.</em>)&nbsp;= toho času, <em>n.&nbsp;l.</em>&nbsp;= našeho letopočtu, <em>př.&nbsp;n.&nbsp;l.</em>&nbsp;= před naším letopočtem, <em>př.&nbsp;Kr.</em>&nbsp;= před Kristem, <em>n.&nbsp;m.</em>&nbsp;= nad mořem, <em>s.&nbsp;š.</em>&nbsp;= severní šířka, <em>mil.</em>&nbsp;= milion, <em>ml.</em>&nbsp;= mladší, <em>st.</em>&nbsp;=&nbsp;starší, <em>zvl.</em>&nbsp;= zvláště, <em>a.&nbsp;s.</em>&nbsp;= akciová společnost, <em>s.&nbsp;r.&nbsp;o.</em> nebo <em>spol. s&nbsp;r.&nbsp;o.</em>&nbsp;= společnost s&nbsp;ručením omezeným, <em>k.&nbsp;s.</em>&nbsp;= komanditní společnost, <em>v.&nbsp;o.&nbsp;s.</em>&nbsp;= veřejná obchodní společnost, <em>o.&nbsp;s.</em>&nbsp;=&nbsp;občanské sdružení, <em>o.&nbsp;p.&nbsp;s.</em>&nbsp;= obecně prospěšná společnost, <em>v.&nbsp;v. i.</em>&nbsp;= veřejná výzkumná instituce, <em>z.&nbsp;s.</em>&nbsp;= zapsaný spolek, <em>z.&nbsp;ú.</em>&nbsp;= zapsaný ústav, <em>ved.&nbsp;odd.</em>&nbsp;= vedoucí oddělení, <em>v.&nbsp;r.</em>&nbsp;= vlastní rukou (jinak je však utvořena zkratka <em>v&nbsp;z., vz.</em>&nbsp;= v&nbsp;zastoupení&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=860\">Podpisy</a>).</p>\n<p>Velmi často se zkracují rodná jména, a&nbsp;to buď na počáteční písmeno, např.&nbsp;<em>M.</em>&nbsp;= Markéta, Marie, Martin, Miroslav…, nebo na charakteristickou počáteční skupinu končící souhláskou: <em>Al.</em>&nbsp;= Alois, Alexandra…, <em>Jar.</em>&nbsp;= Jaromír, Jaroslava… Podobně se zkracují přívlastky a&nbsp;bližší místní určení v&nbsp;zeměpisných jménech, např.&nbsp;<em>Ml.&nbsp;Boleslav,&nbsp;K.&nbsp;Vary, Mor.&nbsp;Krumlov, Ústí n.&nbsp;L., Žďár n.&nbsp;Sáz.</em> (v&nbsp;případě úsporného zápisu s&nbsp;lomítkem však bez teček a&nbsp;mezer: <em>Ústí&nbsp;n/L, Žďár&nbsp;n/S</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=167\">Lomítko</a>).</p>\n<p>Zkratka se tvoří z&nbsp;psané podoby slova, např.&nbsp;<em>špan.</em>&nbsp;= španělský (nikoli *<em>špaň.</em>), <em>lat.</em>&nbsp;= latinský, <em>zák.&nbsp;chrán.</em>&nbsp;= zákonem chráněný, <em>ve zn.&nbsp;pozd.&nbsp;předpisů</em>&nbsp;= ve znění pozdějších předpisů, <em>zeměd.</em>&nbsp;=&nbsp;zemědělský, <em>odd.</em>&nbsp;= oddíl, oddělení.</p>\n<p>Závaznou podobu mají oficiální zkratky současných a&nbsp;v&nbsp;minulosti udílených akademických i&nbsp;jiných titulů a&nbsp;rovněž vojenských a&nbsp;policejních hodností (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=782\">Zkratky titulů a&nbsp;hodností</a>).</p>\n<p>Některé ustálené zkratky jsou tvořeny tak, že se píšou jen souhlásky (samohlásky se vypouštějí). Tak se např.&nbsp;zkracují některé vojenské a&nbsp;policejní hodnosti: <em>kpt.</em>&nbsp;= kapitán, kapitánka, <em>mjr.</em>&nbsp;= major, <em>nstržm.</em>&nbsp;= nadstrážmistr, <em>plk.</em>&nbsp;= plukovník, <em>pplk.</em>&nbsp;= podplukovník (ale <em>gen.</em>&nbsp;= generál). Podobně jsou utvořeny také zkratky <em>dg.</em>&nbsp;= diagnóza, <em>mld.</em>&nbsp;= miliarda, <em>rkp.</em>&nbsp;= rukopis, <em>rtg.</em>&nbsp;= rentgen, <em>vs.</em>&nbsp;= versus.</p>\n<p>Ve&nbsp;složených a&nbsp;sloučených zkratkách se počáteční písmena, resp. skupiny písmen obou částí, z&nbsp;nichž je zkratka utvořena, spojují a&nbsp;píšou dohromady, jako by šlo o&nbsp;zkratku slova jednoho: <em>čs.</em>&nbsp;= československý, <em>stč.</em>&nbsp;= staročeský, <em>sevvých.</em>&nbsp;= severovýchodní, <em>čj.</em> (i&nbsp;<em>č.&nbsp;j.</em>)&nbsp;= číslo jednací, <em>tzv.</em>&nbsp;= takzvaný, tak zvaný, <em>tzn.</em>&nbsp;= to znamená, <em>tj.</em>&nbsp;=&nbsp;to je, to jest, <em>mj.</em>&nbsp;= mimo jiné, <em>např.</em>&nbsp;= například, na příklad, <em>kupř.</em>&nbsp;=&nbsp;kupříkladu, ku příkladu, <em>popř.</em>&nbsp;= popřípadě, po případě, <em>atd.</em>&nbsp;= a&nbsp;tak dále, <em>apod.</em>&nbsp;= a&nbsp;podobně, <em>atp.</em>&nbsp;= a&nbsp;tak podobně.</p>\n<p>Po&nbsp;takzvaných kontrakčních (stažených) zkratkách, které se tvoří z&nbsp;prvního a&nbsp;posledního písmena, výjimečně z&nbsp;poslední slabiky zkracovaného slova, tečku nepíšeme, např.&nbsp;<em>ca, cca</em>&nbsp;= cirka, <em>fa</em>&nbsp;= firma nebo faktura, <em>fy</em>&nbsp;= firmy nebo faktury, <em>fě</em>&nbsp;= firmě, <em>čna</em>&nbsp;= června, <em>čce</em>&nbsp;= července, <em>fce</em>&nbsp;= funkce, <em>bří</em>&nbsp;= bratří, <em>pí</em>&nbsp;= paní. Kontrakční zkratky obvykle končí samohláskou.</p>\n<p>Za&nbsp;zkratku bývá mylně považováno slovo <em>viz</em>, které je však tvarem rozkazovacího způsobu od slovesa <em>vidět</em>. Nestojí‑li <em>viz</em> na konci věty, tečka se za ním nepíše. Podrobněji o&nbsp;<em>viz</em> viz <em><a href=\"https://prirucka.ujc.cas.cz/?id=620#viz_co\">Viz co</a></em>.</p>\n<p>O&nbsp;interpunkci u&nbsp;zkratek typu <em>spol. s&nbsp;r.&nbsp;o., a.&nbsp;s.</em> apod. viz též&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=151\">Psaní čárky ve větě jednoduché</a>. O&nbsp;interpunkci před zkratkami <em>apod., atd., atp.,&nbsp;aj.</em> viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=153\">Psaní čárky před spojkami <em>a, i, ani</em></a>.</p>",
     "781": "<h1>Zkratky iniciálové (<em>ČR, DIČ, SMS, SÚKL, IKEA</em>)</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Tvoření iniciálových zkratek</a></li>\n<li><a href=\"#nadpis_2\">Výslovnost iniciálových zkratek</a>\n<ol>\n<li><a href=\"#nadpis_3\">Zkratky domácího původu</a></li>\n<li><a href=\"#nadpis_4\">Zkratky cizího původu</a></li>\n<li><a href=\"#nadpis_5\">Iniciálová zkratková slova</a></li>\n</ol></li>\n<li><a href=\"#nadpis_6\">Rod iniciálových zkratek</a></li>\n<li><a href=\"#nadpis_7\">Psaní iniciálových zkratek a&nbsp;značek ve spojení s&nbsp;podstatnými jmény</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_140_1\"></a>Tvoření iniciálových zkratek</h2>\n<p>Iniciálové zkratky jsou zkratky tvořené z&nbsp;počátečních písmen víceslovných názvů. Píšeme je velkými písmeny (iniciálami) a&nbsp;bez teček podobně jako značky, protože nabývají značkového charakteru (viz <a href=\"https://prirucka.ujc.cas.cz/?id=785\">Značky, čísla a&nbsp;číslice</a>). Síla ustáleného grafického obrazu se projevuje i&nbsp;v&nbsp;ručně psaném textu, kde velká písmena nebývají psána způsobem obvyklým v&nbsp;ostatním rukopise, nýbrž hůlkovým písmem.</p>\n<p>Takto se zkracují např.&nbsp;víceslovné názvy států (<em>ČR</em>&nbsp;= Česká republika, <em>SR</em>&nbsp;= Slovenská republika, <em>SRN</em>&nbsp;= Spolková republika Německo), názvy různých institucí, organizací, podniků a&nbsp;jejich orgánů, organizačních jednotek, oddělení apod. (<em>OSN</em>&nbsp;= Organizace spojených národů, <em>IRA</em>&nbsp;= Irská republikánská armáda, <em>MHMP</em>&nbsp;= Magistrát hlavního města Prahy, <em>MČ</em>&nbsp;= městská část, <em>FÚ</em>&nbsp;= finanční úřad, <em>SZ</em>&nbsp;= Strana zelených, <em>OKD</em>&nbsp;= Ostravsko-karvinské doly), názvy některých veřejných událostí, akcí a&nbsp;významných dní (<em>MFF</em>&nbsp;= mezinárodní filmový festival, <em>MDD</em>&nbsp;= Mezinárodní den dětí) a&nbsp;různé další názvy (<em>CNS</em> =&nbsp;centrální nervový systém, <em>DIČ</em>&nbsp;= daňové identifikační číslo). Povahu značek mají též ustálené zkratky názvů novin a&nbsp;časopisů: <em>HN</em>&nbsp;= Hospodářské noviny, <em>NŘ</em>&nbsp;= Naše řeč, <em>VTM</em>&nbsp;= Věda, technika a&nbsp;my apod. Za&nbsp;iniciálové zkratky lze považovat i&nbsp;monogramy osob: <em>TGM</em>&nbsp;= Tomáš Garrigue Masaryk, <em>BB</em>&nbsp;= Brigitte Bardot (lze však i&nbsp;<em>T.&nbsp;G.&nbsp;M., B.&nbsp;B.</em>).</p>\n<p>Při tvoření iniciálových zkratek zpravidla nezohledňujeme předložky a&nbsp;spojky (pokud jsou ve víceslovných názvech obsaženy), diakritika bývá zachována. Složené zkratky se pro přehlednost obvykle člení mezerami, např.&nbsp;<em>ÚJČ&nbsp;AV&nbsp;ČR</em>&nbsp;= Ústav pro jazyk český Akademie věd České republiky, <em>FF&nbsp;UK</em>&nbsp;= Filozofická fakulta Univerzity Karlovy, <em>PS&nbsp;PČR </em>i<em>&nbsp;PSP ČR</em> = Poslanecká sněmovna Parlamentu České republiky. U&nbsp;některých iniciálových zkratek dokonce nejsou zastoupena ani všechna počáteční písmena všech významových slov, např.&nbsp;<em>FAMU</em>&nbsp;= pův. Filmová a&nbsp;televizní fakulta Akademie múzických umění.</p>\n<p>V&nbsp;případech, kdy se shodují iniciálové zkratky různých názvů a&nbsp;mohlo by dojít k&nbsp;jejich záměně nebo nejednoznačnosti, lze do iniciálových zkratek vložit rozlišující malá písmena&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ např.&nbsp;<em>Český rozhlas</em> má zkratku<em> ČRo </em>(odlišuje se tak od zkratky <em>ČR</em>). Podobně se rozlišují fakulty právnická (<em>PF</em>), přírodovědecká (<em>PřF</em>), pedagogická (<em>PedF</em>) nebo ministerstva zdravotnictví (<em>MZ</em>) a&nbsp;zemědělství (<em>MZe</em>). Součástí iniciálové zkratky se mohou stát i&nbsp;slova neplnovýznamová: <em>SaS</em>&nbsp;= Slovo a&nbsp;slovesnost (odlišuje se tak od zkratky <em>SS</em>). Jen ve výjimečných případech je iniciálová zkratka vytvořena pouze z&nbsp;jediného slova: <em>EKG</em>&nbsp;= elektrokardiogram, <em>TBC</em>&nbsp;= tuberkulóza, <em>TNT</em>&nbsp;=&nbsp;trinitrotoluen.</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_140_2\"></a>Výslovnost iniciálových zkratek</h2>\n<p>Iniciálové zkratky a&nbsp;zkratková slova zapojujeme do věty jako podstatná jména. Na&nbsp;rozdíl od čistě grafických zkratek (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=780\">Zkratky čistě grafické (<em>p., mil., mld., s. r. o., tzn., fa</em>)</a>), které zkracujeme zpravidla jen v&nbsp;psaném projevu, ale u&nbsp;nichž vyslovujeme jejich plnou formu, a&nbsp;to v&nbsp;příslušném gramatickém tvaru podle větné platnosti, jsou iniciálové zkratky graficko-fonické. To&nbsp;znamená, že je vyslovujeme po jednotlivých písmenech, často vokalizovaných (u&nbsp;přejímaných cizojazyčných zkratek buď podle úzu českého, nebo vlastního jazyku původnímu), pokud nemohou být vyslovovány jako jedno slovo.</p>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_140_2_1\"></a>Zkratky domácího původu</h3>\n<p>Domácí iniciálové zkratky obvykle nečiní uživatelům potíže. Čteme je hláskovacím způsobem, např.&nbsp;<em>ČT</em> [čé&nbsp;té]&nbsp;= Česká televize, <em>ČTK</em> [čé&nbsp;té ká]&nbsp;= Česká tisková kancelář, <em>ODS</em> [ó&nbsp;dé es]&nbsp;= Občanská demokratická strana.</p>\n<h3 id=\"nadpis_4\"><a id=\"ref_id_140_2_2\"></a>Zkratky cizího původu</h3>\n<p>Hláskovacím způsobem se většinou čtou i&nbsp;iniciálové zkratky cizího původu, např.&nbsp;<em>USA</em> [ú&nbsp;es&nbsp;á]&nbsp;= z&nbsp;angl. United States of America, <em>IMF</em> [í&nbsp;em ef]&nbsp;= z&nbsp;angl. International Monetary Fund (vedle toho existuje i&nbsp;česká zkratka <em>MMF</em>&nbsp;=&nbsp;Mezinárodní měnový fond), ale žádná obecná či striktní pravidla pro výslovnost cizích zkratek neexistují. Ustálení výslovnosti zkratek není vždy systematické: např.&nbsp;zatímco starší <em>LP</em> deska se četla [el&nbsp;pí], odtud hovorově <em>elpíčko</em>, u&nbsp;novější zkratky <em>CD</em> [cé&nbsp;dé], hovorově <em>cédéčko</em>, se s&nbsp;anglickým hláskováním [sí&nbsp;dý] setkáme jen ojediněle, ale česky i&nbsp;anglicky slýcháme zkratku pro <em>DVD</em> [dé&nbsp;vé dé] i&nbsp;[dý&nbsp;ví dý], hovorově <em>dévédéčko</em> i&nbsp;<em>dývídýčko</em>. Fakt, že se v&nbsp;praxi některé zkratky čtou jak počeštěně, tak s&nbsp;nápodobou cizí, zejména anglické výslovnosti, je způsoben především vlivem rostoucího kontaktu s&nbsp;cizími jazyky, např. zkratku ve spojení <em>QR kód</em> můžeme vyslovovat jako [kjú ár] i&nbsp;[kvé er], zkratku televizní stanice <em>HBO </em>jako [ejdž bí ou] i&nbsp;[há&nbsp;bé&nbsp;ó], zkratku pro čerpací stanice <em>OMV</em> lze hláskovat německy [ó&nbsp;em fau] i&nbsp;česky [ó&nbsp;em vé]. Zatímco mnohdy může čtení zkratek cizího původu podle cizích hláskovacích zvyklostí působit příznakově až přepjatě a&nbsp;znesnadnit porozumění, např.&nbsp;<em>USA</em> jako [jú&nbsp;es ej], <em>NHL</em> jako [en&nbsp;ejč el] místo vžitého čtení [ú&nbsp;es&nbsp;á] a&nbsp;[en&nbsp;há&nbsp;el], u&nbsp;jiných zkratek se naopak s&nbsp;českou výslovností prakticky nesetkáme, např.&nbsp;<em>MTV</em> [em&nbsp;tý ví], <em>BBC</em> [bí&nbsp;bí sí], <em>FBI</em> [ef&nbsp;bí aj], <em>TGV</em> [té&nbsp;žé vé]. Ojediněle se shoduje česká výslovnost s&nbsp;výslovností původní: <em>SMS</em> [es&nbsp;em es], hovorově <em>esemeska</em>.</p>\n<h3 id=\"nadpis_5\"><a id=\"ref_id_140_2_3\"></a>Iniciálová zkratková slova</h3>\n<p>Někdy je složení iniciálové zkratky takové, že umožňuje i&nbsp;jiné čtení než hláskování, např.<em> SÚKL</em> [súkl] = Státní ústav pro kontrolu léčiv,&nbsp;<em>ČEZ</em> [čes]&nbsp;= pův. České energetické závody, <em>FOK</em> [fok]&nbsp;= z&nbsp;původního spojení „film&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ opera&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ koncert“, <em>GA&nbsp;ČR</em> [gačr]&nbsp;= Grantová agentura České republiky, <em>ČAS</em> [čas] = Česká agentura pro standardizaci, <em>KAN</em> [kan]&nbsp;= Klub angažovaných nestraníků, <em>VONS</em> [vons]&nbsp;= Výbor na obranu nespravedlivě stíhaných, <em>ODA</em> [oda]&nbsp;= Občanská demokratická aliance, <em>ESA</em> [esa]&nbsp;= Edice světových autorů, <em>ČIA</em> [čija]&nbsp;= Česká informační agentura, <em>IKEA</em> [ikea]&nbsp;= podle iniciál zakladatele podniku Ingvara Kamprada, názvu farmy Elmtaryd, kde vyrůstal, a&nbsp;blízké vesnice Agunnaryd. V&nbsp;takovém případě může vzniknout samostatné zkratkové slovo, které lze v&nbsp;mluveném projevu skloňovat, a&nbsp;to s&nbsp;přízvukem vyslovovaným na první slabice&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ viz <a href=\"https://prirucka.ujc.cas.cz/?id=398\">Skloňování názvů institucí a&nbsp;firem</a> a&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=784\">Zkratková slova</a>.</p>\n<h2 id=\"nadpis_6\"><a id=\"ref_id_140_3\"></a>Rod iniciálových zkratek</h2>\n<p>Rod domácích iniciálových zkratek se zpravidla řídí základovým podstatným jménem nezkráceného názvu, např. <em>ÚJČ </em>(Ústav pro jazyk český)<em> vydává nový ASSČ </em>(Akademický slovník současné češtiny),<em> ČT</em> (Česká televize)<em> odvysílala pořad O&nbsp;češtině, ČD </em>(České dráhy)<em> zdražily jízdné, ČVUT </em>(České vysoké učení technické)<em> a&nbsp;UK </em>(Univerzita Karlova)<em> vyhlásily studijní volno</em>.</p>\n<p>Také u&nbsp;cizích iniciálových zkratek se prosazuje rod základového podstatného jména, přičemž se obvykle vychází z&nbsp;přeloženého názvu, např. <em>USA</em> (Spojené státy americké)<em> obchodovaly, NHL </em>(Národní hokejová liga)<em> byla rozšířena, přišla nová SMS </em>(= krátká textová zpráva).</p>\n<p>Toto pravidlo však neplatí vždy. V&nbsp;praxi řazení iniciálových zkratek k&nbsp;rodu kolísá. Zvláště v&nbsp;případech, kdy jejich původ není všeobecně znám, se tyto zkratky často přirozeně řadí k&nbsp;rodu střednímu, např. <em>ČSAD vypravilo nový posilový spoj</em> (i&nbsp;<em>vypravila</em> podle původního&nbsp;názvu Československá automobilová doprava),<em> OSN bylo založeno</em> (i&nbsp;<em>byla založena</em> podle názvu Organizace spojených národů) –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ <a href=\"https://prirucka.ujc.cas.cz/?id=602\">Složitější případy shody přísudku s&nbsp;podmětem</a>.</p>\n<p>Iniciálové zkratky označující látky (<em>DDT, TNT, LSD</em>) jsou zpravidla rodu středního.</p>\n<p>O&nbsp;iniciálových zkratkových slovech viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=784\">Zkratková slova</a>.</p>\n<h2 id=\"nadpis_7\"><a id=\"ref_id_140_4\"></a>Psaní iniciálových zkratek a&nbsp;značek ve spojení s&nbsp;podstatnými jmény</h2>\n<p>Odborná pojmenování typu <em>C‑vitamin, Rh-faktor, pH-metr, UV-filtr, DNA-kyselina, alfa‑záření, X‑paprsky, RM-systém, SWOT-analýza</em> apod. doporučují PČP psát se spojovníkem (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=164\">Spojovník</a>). Praxe však ukazuje, že se od psaní spojovníku upouští (<em>Rh&nbsp;faktor, DNA kyselina</em>). Při opačném pořadí slov se spojovník neužívá (<em>faktor&nbsp;Rh, kyselina DNA</em>). Skutečnost, že se názvy vyskytují ve třech různých podobách, je způsobena tím, že struktura těchto výrazů není po gramatické stránce dostatečně jednoznačná. Specifikující výrazy typu&nbsp;<em>C, Rh, pH, UV, DNA</em> apod. totiž dovolují, aby byly mluvnicky chápány buď jako neshodné přívlastky substantivní (<em>faktor&nbsp;Rh</em>), nebo jako první, určující složka složeného slova (<em>Rh-faktor</em>), anebo konečně jako přívlastek adjektivní (<em>Rh&nbsp;faktor</em>). Za&nbsp;přípustné lze pokládat všechny tři uvedené způsoby (z&nbsp;nichž žádný není vlastně zcela nový), přestože tato nejednotnost není z&nbsp;hlediska praxe příliš vhodná.</p>\n<p>Obdobným způsobem bychom mohli zapsat i&nbsp;spojení <em>CD-disk / CD&nbsp;disk / disk&nbsp;CD, SMS-zpráva / SMS&nbsp;zpráva / zpráva&nbsp;SMS, LCD-displej / LCD&nbsp;displej / displej&nbsp;LCD</em>. Ze&nbsp;slovotvorného hlediska jde v&nbsp;těchto případech o&nbsp;redundantní spojení (<em>CD</em>&nbsp;=&nbsp;kompaktní disk, <em>SMS</em>&nbsp;= krátká textová zpráva, <em>LCD</em>&nbsp;= displej z&nbsp;tekutých krystalů), nicméně českým mluvčím je často původ těchto zkratek neznámý. Velkou roli hraje navíc i&nbsp;ustálenost těchto spojení, konvence.</p>",
+    "782": "<h1>Zkratky titulů a hodností</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Zkratky akademických, akademicko‑vědeckých a&nbsp;vědecko-pedagogických titulů</a>\n<ol>\n<li><a href=\"#nadpis_2\">Zkratky akademických titulů</a></li>\n<li><a href=\"#nadpis_3\">Zkratky akademicko‑vědeckých titulů</a></li>\n<li><a href=\"#nadpis_4\">Zkratky vědecko-pedagogických titulů</a></li>\n</ol></li>\n<li><a href=\"#nadpis_5\">Zkratka <em>DiS.</em></a></li>\n<li><a href=\"#nadpis_6\">Zkratky zahraničních a&nbsp;profesních titulů</a></li>\n<li><a href=\"#nadpis_7\">Zkratky vojenských hodností</a></li>\n<li><a href=\"#nadpis_8\">Zkratky policejních hodností</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_142_1\"></a>Zkratky akademických, akademicko‑vědeckých a&nbsp;vědecko-pedagogických titulů</h2>\n<p>Akademické tituly jsou v&nbsp;České republice oprávněny udělovat pouze vysoké školy na základě zákona o&nbsp;vysokých školách (zákon č.&nbsp;111/1998&nbsp;Sb.). V&nbsp;tomto zákoně jsou uvedeny všechny akademické tituly a&nbsp;vědecko-pedagogické hodnosti, které lze v&nbsp;současné době získat na českých vysokých školách.</p>\n<h3 id=\"nadpis_2\"><a id=\"ref_id_142_1_1\"></a>Zkratky akademických titulů</h3>\n<p>Zkratky akademických titulů se uvádějí před jménem. Zkratky absolventů bakalářského studia jsou <em>Bc.</em> (bakalář), <em>BcA.</em> (bakalář umění). Zkratky absolventů magisterských studijních programů jsou <em>Ing.</em> (inženýr, dříve uváděn i&nbsp;ve zkratce <em>ing.</em>)&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ titul pro absolventy magisterského studia v&nbsp;oblasti ekonomie, technických věd a&nbsp;technologií, zemědělství, lesnictví a&nbsp;vojenství, <em>Ing.&nbsp;arch.</em> (inženýr architekt, dříve uváděn i&nbsp;ve zkratce <em>ing.&nbsp;arch.</em>), <em>MUDr.</em> (doktor všeobecného lékařství), <em>MDDr.</em> (doktor zubního lékařství, dříve <em>MSDr.</em>), <em>MVDr.</em> (doktor veterinárního lékařství), <em>MgA.</em> (magistr umění), <em>Mgr.</em> (magistr)&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ titul pro absolventy magisterských studijních programů v&nbsp;ostatních oblastech.</p>\n<p>Absolventi magisterských studijních programů, kteří získali akademický titul <em>magistr</em>, mohou vykonat v&nbsp;téže oblasti studia státní rigorózní zkoušku, jejíž součástí je obhajoba rigorózní práce. Po&nbsp;jejím vykonání se udělují tyto akademické tituly: <em>JUDr.</em> (doktor práv), <em>RNDr.</em> (doktor přírodních věd), <em>PharmDr.</em> (doktor farmacie), <em>ThDr.</em> (doktor teologie) nebo <em>ThLic.</em> (licenciát teologie⁠⁠⁠⁠⁠ v&nbsp;oboru katolické teologie), <em>PhDr.</em> (doktor filozofie&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ titul za studium v&nbsp;oblasti humanitních, pedagogických a&nbsp;společenských věd). Podle platného vysokoškolského zákona se již neudělují dřívější tituly <em>PaedDr</em><em>.</em>&nbsp;(doktor pedagogiky), <em>RSDr.</em> (doktor sociálních věd), <em>RCDr.</em> (doktor obchodních věd) a&nbsp;<em>RTDr.</em> (doktor technických věd).</p>\n<p>V&nbsp;méně oficiálních, neúředních dokumentech lze výše uvedené doktorské tituly zkrátit rovněž na&nbsp;<em>dr.</em></p>\n<p>Aby byl výčet zkratek akademických titulů úplný, doplňme ještě dřívější tituly <em>ak.&nbsp;arch. / akad.&nbsp;arch.</em> (akademický architekt), <em>ak.&nbsp;mal. / akad.&nbsp;mal.</em> (akademický malíř), <em>ak.&nbsp;soch. / akad.&nbsp;soch.</em> (akademický sochař) a&nbsp;bývalé označení člena Československé akademie věd <em>akad.</em> (akademik).</p>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_142_1_2\"></a>Zkratky akademicko‑vědeckých titulů</h3>\n<p>Zkratky akademicko‑vědeckých titulů píšeme za jménem. Tyto tituly se udělují absolventům doktorských studijních programů (postgraduálního studia), kteří složili státní doktorskou zkoušku a&nbsp;obhájili disertační práci: <em>Ph.D.</em> (doktor)&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ píšeme bez mezery po první tečce a&nbsp;vyslovujeme [pé&nbsp;há dé], popř. [pí&nbsp;ejdž dý], <em>Th.D.</em> (doktor teologie)&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ píšeme bez mezery po první tečce a&nbsp;vyslovujeme [té&nbsp;há dé], popř. [tý&nbsp;ejdž dý].</p>\n<p>Vysokoškolský zákon již neuvádí akademicko‑vědecké tituly udělované v&nbsp;minulosti: <em>CSc.</em> (kandidát věd), <em>DrSc.</em> (doktor věd), <em>Dr.</em> (doktor)&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ zkratka titulu udělovaného krátce po roce 1990, která byla později nahrazena zkratkou <em>Ph.D.</em></p>\n<p>Vysokoškolský zákon neuvádí ani vědecký titul <em>DSc.</em> (doktor věd), který uděluje Akademie věd ČR od roku 2003, a&nbsp;titul <em>dr.&nbsp;h.&nbsp;c.</em> (doctor honoris causa&nbsp;= čestný doktor).</p>\n<p>Zkratky akademicko‑vědeckých titulů, uváděné za jménem, jsou ve větě v&nbsp;pozici tzv.&nbsp;přístavku, proto je oddělujeme z&nbsp;obou stran čárkami, stejně jako bychom oddělili jejich plná vyjádření: <em>zúčastnil se také doktor Nový, kandidát věd, a&nbsp;připomněl…, zúčastnil se také PhDr.&nbsp;Jan Nový, CSc., a&nbsp;připomněl…</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=151\">Psaní čárky ve větě jednoduché</a>).</p>\n<p>Také akademicko‑vědecké doktorské tituly mohou být v&nbsp;méně oficiálních, neúředních textech zastoupeny zkratkou<em> dr.</em>, uvedenou před jménem (viz <a href=\"#ref_id_142_1_1\">bod 1.1</a>).</p>\n<h3 id=\"nadpis_4\"><a id=\"ref_id_142_1_3\"></a>Zkratky vědecko-pedagogických titulů</h3>\n<p>Zkratky vědeckých titulů vysokoškolských pedagogů píšeme před jménem: <em>doc.</em> (docent), <em>prof.</em> (profesor). Tyto zkratky doporučujeme psát (pokud jimi nezačíná větný celek) s&nbsp;malým počátečním písmenem, a&nbsp;to i&nbsp;na vizitkách a&nbsp;jmenovkách na dveřích. O&nbsp;pořadí titulů viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=783\">Pořadí titulů</a>.</p>\n<h2 id=\"nadpis_5\"><a id=\"ref_id_142_2\"></a>Zkratka <em>DiS.</em></h2>\n<p>Zkratka označení absolventů vyššího odborného studia <em>DiS.</em> (diplomovaný specialista) je od roku 1998 pro všechny obory vyšších odborných škol stejná a&nbsp;uvádí se vždy za jménem absolventa. Ve&nbsp;větné souvislosti stojí za jménem v&nbsp;pozici přístavku, proto ji oddělujeme z&nbsp;obou stran čárkami: <em>Jan Novák, DiS., podal přihlášku do výběrového řízení.</em></p>\n<h2 id=\"nadpis_6\"><a id=\"ref_id_142_3\"></a>Zkratky zahraničních a&nbsp;profesních titulů</h2>\n<p>Zahraniční a&nbsp;profesní tituly nikde soustavně popsány nejsou. Způsob psaní jejich zkratek není zcela jednotný, kolísá hlavně (ne)psaní teček a&nbsp;mezer po tečce. Ve&nbsp;většině případů tyto zkratky píšeme po čárce za příjmením. Z&nbsp;velkého množství zahraničních a&nbsp;profesních titulů zde uvádíme jen některé, např.&nbsp;<em>BBA</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Bachelor of Business Administration (bakalář managementu), <em>MBA</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Master of Business Administration (magistr managementu), <em>BPA</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Bachelor of Public Administration (bakalář veřejné správy), <em>MPA</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Master of Public Administration (magistr veřejné správy), <em>B.Th.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Bachelor of Theology (bakalář teologie), <em>M.Th.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Master of Theology (magistr teologie), <em>B.A.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Bachelor of Arts (bakalář humanitních věd), <em>M.A.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Master of Arts (magistr humanitních věd), <em>BSc.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> Bachelor of Science (bakalář věd), <em>MSc.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Master of Science (magistr věd), <em>BLaw, LL.B.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Bachelor of Laws (bakalář práv), <em>MLaw, LL.M.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Master of Laws (magistr práv), <em>MMed</em>.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Master of Medicine (magistr medicíny), <em>M.D.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Doctor of Medicine (doktor medicíny), <em>Dipl.‑Ing.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Diplom-Ingenieur (inženýr), <em>EngD.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Doctor of Engineering (doktor technických věd).</p>\n<h2 id=\"nadpis_7\"><a id=\"ref_id_142_4\"></a>Zkratky vojenských hodností</h2>\n<p>Zkratky vojenských hodností se uvádějí před jménem. Zkratky hodností Armády České republiky jsou od roku 2011 následující:</p>\n<ul>\n<li>mužstvo: <em>voj.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> vojín,<em> svob.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> svobodník,</li>\n<li>poddůstojníci: <em>des.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> desátník, <em>čet.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> četař, <em>rtn.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> rotný,</li>\n<li>praporčíci: <em>rtm.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> rotmistr, <em>nrtm.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> nadrotmistr, <em>prap.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> praporčík, <em>nprap.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> nadpraporčík, <em>št.&nbsp;prap.</em> nebo <em>šprap.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> štábní praporčík,</li>\n<li>nižší důstojníci: <em>por.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> poručík, <em>npor.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> nadporučík, <em>kpt.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> kapitán,</li>\n<li>vyšší důstojníci: <em>mjr.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> major, <em>pplk.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> podplukovník, <em>plk.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> plukovník,</li>\n<li>generálové: <em>brig.&nbsp;gen.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> brigádní generál, <em>genmjr.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> generálmajor, <em>genpor.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> generálporučík, <em>arm.&nbsp;gen.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠</em> armádní generál.</li>\n</ul>\n<p class=\"poznamka\">Pozn.: V&nbsp;bývalé Československé lidové armádě byly také hodnosti podpraporčík (<em>pprap.</em>), podporučík (<em>ppor.</em>) a&nbsp;generálplukovník (<em>genplk.</em>).</p>\n<h2 id=\"nadpis_8\"><a id=\"ref_id_142_5\"></a>Zkratky policejních hodností</h2>\n<p>Zkratky policejních hodností se uvádějí před jménem. Zkratky hodností Policie České republiky jsou následující:</p>\n<ul>\n<li>praporčíci: <em>rtn.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ rotný, <em>stržm.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ strážmistr, <em>nstržm.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ nadstrážmistr, <em>pprap.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ podpraporčík, <em>prap.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ praporčík, <em>nprap.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ nadpraporčík,</li>\n<li>důstojníci: <em>ppor.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ podporučík, <em>por.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ poručík, <em>npor.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ nadporučík, <em>kpt.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ kapitán, <em>mjr.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ major, <em>pplk.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ podplukovník, <em>plk.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ plukovník,</li>\n<li>generálové: <em>brig.&nbsp;gen.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ brigádní generál, <em>genmjr.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ generálmajor, <em>genpor.</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ generálporučík.</li>\n</ul>",
+    "783": "<h1>Pořadí titulů</h1>\n\t<p>Pořadí titulů žádné normativní příručky ani vysokoškolský zákon neuvádějí a&nbsp;striktně neurčují, ale v&nbsp;praxi je úzus poměrně ustálený. Pokud osoba získala více titulů, obvykle píšeme vyšší titul před nižším (nebo nižší vůbec neuvádíme&nbsp;–⁠⁠⁠ např.&nbsp;titul <em>Bc.</em>). V&nbsp;případě titulů ze stejného stupně vzdělávání píšeme hned u&nbsp;jména titul, který osoba získala dřív.</p>\n<p>Tituly před jménem neoddělujeme čárkou. Tituly za jménem čárkou oddělujeme (jsou v&nbsp;pozici tzv.&nbsp;přístavku&nbsp;–⁠⁠⁠ viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=151\">Psaní čárky ve větě jednoduché</a>).</p>\n<p>Například pan Novák nejdříve ukončil magisterské studium na&nbsp;na právnické fakultě a&nbsp;před svým jménem uvádí titul <em>Mgr.</em> Po&nbsp;ukončení inženýrského studia získal další titul <em>Ing.</em>, který si bude psát před již užívaným <em>Mgr.&nbsp;Jan Novák</em>&nbsp;–⁠⁠⁠ tedy <em>Ing. Mgr.&nbsp;Jan Novák</em>. Získal‑li pan Novák nejdříve titul <em>Ing.</em> a&nbsp;pak <em>Mgr.</em>, doporučili bychom obrácené pořadí: <em>Mgr. Ing.&nbsp;Jan Novák</em>.</p>\n<p>Možné je i&nbsp;to, že pan Novák získá více titulů <em>Mgr.</em> a&nbsp;bude je chtít uvádět současně. V&nbsp;takovém případě je vhodné mezi zkratkami shodných titulů psát znak <em>&amp;</em> nebo latinskou spojku <em>et</em>&nbsp;–⁠⁠⁠ ty se vkládají pouze mezi dva stejné tituly (např.&nbsp;<em>Mgr. et&nbsp;Mgr., Ing. &amp;&nbsp;Ing.</em>, nikoli *<em>JUDr. et Ing.,</em> *<em>Mgr. et Ing.,</em> *<em>Mgr. &amp;&nbsp;Bc.</em>).</p>\n<p>Jestliže pan Novák na právnické fakultě následně obdrží po titulu <em>Mgr.</em> i&nbsp;titul <em>JUDr.</em>, bude své tituly psát bez ohledu na to, kterou školu studoval dřív, v&nbsp;pořadí <em>JUDr. Ing.&nbsp;Jan Novák</em>, protože titul <em>JUDr.</em> je „vyšší“ (udělení titulu <em>JUDr.</em> vyžaduje složení rigorózní zkoušky) a&nbsp;magisterský titul získaný na právech se už pak neuvádí.</p>\n<p>Pan Novák může&nbsp;po úspěšném absolvování&nbsp;postgraduálního studia získat také doktorský titul <em>Ph.D.</em> (tzv.&nbsp;velký doktorát)&nbsp;–⁠⁠⁠ stane se z&nbsp;něj tedy <em>JUDr. Ing.&nbsp;Jan Novák, Ph.D.</em></p>\n<p>Získá‑li pan Novák ještě vědecko-pedagogickou hodnost, píše ji před jménem: nejdříve <em>doc. JUDr. Ing.&nbsp;Jan Novák, Ph.D.</em>, po obhájení profesury se z&nbsp;něj stane <em>prof. JUDr. Ing.&nbsp;Jan Novák, Ph.D.</em></p>\n<p>Rovněž tituly za jménem se obvykle píšou v&nbsp;takovém pořadí, v&nbsp;jakém byly získány, tj.&nbsp;u&nbsp;jména je titul, který byl získán dřív. Pokud prof. Novák získá také titul <em>doctor honoris causa</em>, píše tituly za jménem v&nbsp;tomto pořadí: <em>prof. JUDr. Ing.&nbsp;Jan Novák, Ph.D., dr.&nbsp;h.&nbsp;c.</em> (za jménem píšeme čárku i&nbsp;mezi tituly).</p>\n<p>Stojí‑li před jménem akademický titul a&nbsp;vojenská nebo policejní hodnost, na prvním místě se uvádí vojenská nebo policejní hodnost: <em>kpt. Bc.&nbsp;Anna Plachá; mjr. Ing.&nbsp;Rudolf Kopecký; pplk. Mgr.&nbsp;Gabriela Vránová, Ph.D.; genmjr. prof. JUDr. Ing.&nbsp;Jan Novák, Ph.D., dr.&nbsp;h.&nbsp;c.</em></p>",
+    "785": "<h1>Značky, čísla a číslice</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Obecné poučení</a></li>\n<li><a href=\"#nadpis_2\">Písmenné značky</a></li>\n<li><a href=\"#nadpis_3\">Značky ve spojení s&nbsp;číselnými hodnotami</a></li>\n<li><a href=\"#nadpis_4\">Čísla a&nbsp;matematické znaky</a></li>\n<li><a href=\"#nadpis_5\">Psaní číslic a&nbsp;číslovek</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_144_1\"></a>Obecné poučení</h2>\n<p>Jako značek se užívá jednak zkratek s&nbsp;ustáleným grafickým obrazem (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=781\">Zkratky iniciálové (<em>ČR, DIČ, SMS, SÚKL, IKEA</em>)</a>), jednak písmen z&nbsp;cizích abeced a&nbsp;různých nepísmenných grafických znaků. Pokud značky nestojí na konci věty, tečky se za nimi nepíšou.</p>\n<p>Většina značek vznikla ze zkratek slov domácích i&nbsp;cizích, odlišila se však od vlastních zkratek tím, že se stala přímým označením pojmu, nevázaným již na jeho jazykové vyjádření. Pro vyjádření značek se kromě písmen latinské abecedy často užívá různých jiných znaků (např.&nbsp;<em>@</em>&nbsp;= zavináč, <em>€</em>&nbsp;= euro, <em>$</em>&nbsp;= dolar, <em>&amp;</em>&nbsp;= ampersand, <em>§</em>&nbsp;= paragraf, <em>%</em>&nbsp;= procento, <em>‰</em>&nbsp;= promile, <em>°</em>&nbsp;= stupeň, ∅&nbsp;= průměr, <em>∞</em>&nbsp;= nekonečno, <em>*</em>&nbsp;= hvězdička, mj. značka pro narození, †&nbsp;= křížek, značka pro úmrtí) nebo písmen z&nbsp;jiných abeced než latinské (např.&nbsp;řec. μ&nbsp;= mikro‑, řec. <em>Ω</em>&nbsp;= značka pro jednotku odporu ohm, řec. <em>∑</em>&nbsp;= značka pro celkový součet).</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_144_2\"></a>Písmenné značky</h2>\n<p>Zkratky, které se staly mezinárodně kodifikovanými písmennými značkami označujícími matematické, fyzikální, astronomické a&nbsp;jiné jednotky, podléhají odlišným pravopisným zásadám než zkratky čistě grafické. Velkými písmeny se např.&nbsp;označují všechny jednotky pocházející z&nbsp;vlastních jmen, i&nbsp;když jejich plná forma je psána s&nbsp;písmenem malým: <em>230&nbsp;V</em>&nbsp;(voltů&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ volt je jednotka elektrického napětí nazvaná podle A.&nbsp;Volty), <em>75&nbsp;W</em> (wattů&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ watt je jednotka výkonu nazvaná podle J.&nbsp;Watta), <em>9,81&nbsp;N</em> (newtonů&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ newton je jednotka síly nazvaná podle I.&nbsp;Newtona).</p>\n<p>Velké <em>M</em> (mega‑) je označení pro miliontý násobek fyzikální jednotky, malé&nbsp;<em>m</em> (mili‑) pro její tisícinu.</p>\n<p>U&nbsp;značek chemických prvků (ve vzorcích chemických látek) se píše počáteční písmeno vždy velké, např.&nbsp;<em>C</em>&nbsp;= uhlík, <em>Al</em>&nbsp;= hliník, <em>H<sub>2</sub>O</em>&nbsp;= voda, <em>NaCl</em>&nbsp;= chlorid sodný.</p>\n<p>K&nbsp;písmenným značkám náleží zejména značky měr jako <em>m</em>&nbsp;= metr, <em>m²</em>&nbsp;= metr čtvereční, <em>m³</em>&nbsp;= metr krychlový, <em>km</em>&nbsp;= kilometr, <em>cm</em>&nbsp;= centimetr, <em>mm</em>&nbsp;= milimetr, <em>μm</em>&nbsp;= mikrometr, <em>l</em>&nbsp;= litr, <em>hl</em>&nbsp;=&nbsp;hektolitr, <em>a</em>&nbsp;= ar, <em>ha</em>&nbsp;= hektar; značky hmotností jako <em>g</em>&nbsp;=&nbsp;gram, <em>dg</em>&nbsp;= decigram, <em>dag, dkg</em>&nbsp;= dekagram, <em>kg</em>&nbsp;= kilogram, <em>t</em>&nbsp;= tuna, <em>q</em>&nbsp;= cent atp.; značky měn jako <em>Kč</em>&nbsp;= koruna česká, <em>Ft</em>&nbsp;= forint, <em>€</em>&nbsp;= euro (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=786\">Peněžní částky, značky měn</a>); další značky veličin a&nbsp;jednotek jako <em>t</em>&nbsp;= čas, <em>s</em>&nbsp;= dráha, <em>g</em>&nbsp;= tíhové zrychlení, <em>cd</em>&nbsp;= kandela, <em>lx</em>&nbsp;= lux, <em>mA&nbsp;=</em>&nbsp;miliampér, <em>hPa</em>&nbsp;= hektopascal, <em>b</em>&nbsp;=&nbsp;bit, <em>kb</em>&nbsp;= kilobit, <em>B</em>&nbsp;= byte [bajt], <em>kB</em>&nbsp;= kilobyte, <em>MB</em>&nbsp;= megabyte, <em>GB</em>&nbsp;= gigabyte, <em>TB </em>= terabyte, <em>ft</em>&nbsp;= stopa, <em>in</em>&nbsp;= palec atp.; značky pojmů matematických jako <em>r</em>&nbsp;= poloměr (rádius), <em>sin</em>&nbsp;= sinus, <em>tg</em>&nbsp;= tangens, <em>log</em>&nbsp;= logaritmus atd.; značky pojmů hudebních jako <em>p</em>&nbsp;= piano, <em>ff</em>&nbsp;= fortissimo&nbsp;atp.</p>\n<h2 id=\"nadpis_3\"><a id=\"ref_id_144_3\"></a><a id=\"opravidlo_3\"></a>Značky ve spojení s&nbsp;číselnými hodnotami</h2>\n<p>Značky se od číselné hodnoty oddělují mezerou, číslo a&nbsp;značka se umísťují na stejný řádek (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=880\">Zalomení řádků a&nbsp;nevhodné výrazy na jejich konci</a>), např.&nbsp;<em>10&nbsp;ha</em>&nbsp;= 10&nbsp;hektarů, <em>3&nbsp;kg</em>&nbsp;= 3&nbsp;kilogramy, <em>14&nbsp;%</em>&nbsp;= 14&nbsp;procent, <em>§&nbsp;9</em>&nbsp;= paragraf&nbsp;9 (v&nbsp;případě více paragrafů se značka nezdvojuje), <em>100&nbsp;kWh</em>&nbsp;= 100&nbsp;kilowatthodin, rychlost <em>50&nbsp;km/h</em>&nbsp;= 50&nbsp;kilometrů za hodinu, hustota <em>5&nbsp;g.m<sup>−</sup>³</em>&nbsp;= 5&nbsp;gramů na metr krychlový, <em>teplota <span class=\"nezalamovat\">12–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠15</span>&nbsp;°C</em>&nbsp;= 12 až 15&nbsp;stupňů Celsia. V&nbsp;textu se značky užívají obvykle ve spojení s&nbsp;číselnou hodnotou, přičemž po číslovce čteme značku ve tvaru 2.&nbsp;pádu nebo ve tvaru počítaného předmětu (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=792\">Počítaný předmět po číslovkách</a>). V&nbsp;ostatních případech se značky vypisují: <em>Bude třeba několik metrů látky. Úřad postupoval podle uvedeného paragrafu</em>.</p>\n<p>Značky pro úhlový stupeň, minutu, vteřinu a&nbsp;pro stopy a&nbsp;palce se v&nbsp;textovém procesoru připojují k&nbsp;číslu bez mezery, např.&nbsp;<em>úhel&nbsp;60°</em>&nbsp;= 60&nbsp;stupňů, <em>spád 17°&nbsp;15′</em>&nbsp;=&nbsp;17&nbsp;stupňů a&nbsp;15&nbsp;minut, <em>12′&nbsp;10″</em>&nbsp;= 12&nbsp;stop a&nbsp;10&nbsp;palců. Při zápisu zeměpisných souřadnic se mezi jednotlivými složkami mezera nepíše, např.&nbsp;<em>50°5′5″</em> <em>severní šířky a&nbsp;14°24′10″ východní délky</em>.</p>\n<p>V&nbsp;případě, že pomocí číslice a&nbsp;značky vyjadřujeme přídavné jméno, mezeru nevkládáme: <em>8km&nbsp;=</em>&nbsp;8kilometrový, osmikilometrový, <em>20%&nbsp;=</em>&nbsp;20procentní, dvacetiprocentní, <em>12°&nbsp;=</em>&nbsp;12stupňový, dvanáctistupňový, <span style=\"font-size: 11.5pt; font-family: 'Arial',sans-serif; mso-fareast-font-family: Calibri; mso-fareast-theme-font: minor-latin; mso-ansi-language: CS; mso-fareast-language: CS; mso-bidi-language: AR-SA;\"><em>24h</em> = 24hodinový, dvacetičtyřhodinový i&nbsp;<span style=\"background: white;\">čtyřiadvacetihodinový</span></span>. Chybné jsou zápisy *<em>8‑mi-kilometrový,</em> *<em>8mikilometrový,</em> *<em>12-ti-procentní,</em> *<em>12tiprocentní</em> apod. (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=790\">Tvoření a psaní výrazů složených z číslic a slov (typ <em>12procentní, 20krát</em>)</a>). Koncové <em>‑ti</em> a&nbsp;<em>‑mi</em> nepíšeme ani u&nbsp;základních číslovek: <em>pro děti od 10 let, za účasti 58&nbsp;% oprávněných voličů, od 5 do 8&nbsp;h</em>, nikoli *<em>od 5‑ti do 8‑mi h</em> ani *<em>od 5ti do 8mi h</em>.</p>\n<h2 id=\"nadpis_4\"><a id=\"ref_id_144_4\"></a><a id=\"opravidlo_4\"></a>Čísla a&nbsp;matematické znaky</h2>\n<p>Ke&nbsp;zkratkám čistě grafickým patří také matematické znaky jako plus&nbsp;(<em>+</em>), minus&nbsp;(<em>−</em>), krát&nbsp;(×), plus minus&nbsp;(±), děleno&nbsp;(:), menší než&nbsp;(&lt;), menší než nebo rovno&nbsp;(≤), větší než nebo rovno&nbsp;(≥), větší než&nbsp;(&gt;), odmocnina&nbsp;(<em>√</em>), rovná se&nbsp;(<em>=</em>)&nbsp;atd.</p>\n<p>S&nbsp;mezerami píšeme znaky pro sčítání, odčítání, násobení a&nbsp;dělení v&nbsp;matematických operacích a&nbsp;dále při uvádění poměru a&nbsp;rozměru, např.&nbsp;<em>3&nbsp;+&nbsp;5&nbsp;−&nbsp;2&nbsp;= 6, 20&nbsp;×&nbsp;5&nbsp;= 100, 21&nbsp;:&nbsp;7&nbsp;= 3, roztok ředíme v&nbsp;poměru 3&nbsp;:&nbsp;2, mapa v&nbsp;měřítku 1&nbsp;:&nbsp;50&nbsp;000</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=161\">Dvojtečka</a>), <em>plocha 3&nbsp;m&nbsp;×&nbsp;4&nbsp;m</em>&nbsp;atd.</p>\n<p>Pokud je&nbsp;× součástí jednoho složeného slova společně s&nbsp;číslem, píšeme tyto výrazy dohromady: <em>20×&nbsp;=</em>&nbsp;20krát, dvacetkrát. Vyjadřují‑li znaménka <em>+</em> nebo <em>−</em> kladnou nebo zápornou hodnotu čísla, přiléhají k&nbsp;číslici bez mezer: <em>+24&nbsp;°C, −273,15 °C</em>. Bez mezer zapisujeme také exponenty a&nbsp;indexy: <em>5³, 10<sup>−</sup>², n<sub>1</sub>, n<sub>2</sub>…</em></p>\n<p>Nahrazuje‑li <em>x</em> (nebo&nbsp;<em>n</em>) proměnnou číselnou hodnotu, je písmeno ustálený způsob psaní se spojovníkem: <em>x‑stupňový, n‑tá odmocnina</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=164\">Spojovník</a>).</p>\n<p>Podle ČSN&nbsp;01&nbsp;6910 je v&nbsp;korespondenci dovoleno znak&nbsp;minus (−) nahradit pomlčkou (–⁠⁠⁠⁠⁠) a⁠⁠⁠⁠⁠ znak krát (×) malým pímenem <em>x</em>.</p>\n<h2 id=\"nadpis_5\"><a id=\"ref_id_144_5\"></a>Psaní číslic a&nbsp;číslovek</h2>\n<p>Číslice jsou tzv.&nbsp;arabské: <em>0,&nbsp;1, 2, 3,&nbsp;…, 9</em> a&nbsp;římské: <em>I,&nbsp;V, X, L, C, D, M</em>. Pokud zvolíme zápis čísel pomocí arabských číslic, oddělujeme trojice řádů před a&nbsp;za desetinnou čárkou mezerami, čtyřciferná čísla lze psát v&nbsp;některých případech bez mezery (podrobněji o&nbsp;členění čísel viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=791\">Členění čísel, víceslovné číslovkové výrazy (typ <em>365, 2 582</em>) a desetinná čísla</a>). Římské číslice se nečlení, např.&nbsp;<em>MCMLXVIII, MCMXCIX</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=793\">Římské číslice</a>).</p>\n<p>Psaní teček po číslicích se řídí následujícími pravidly:</p>\n<ol type=\"a\">\n<li>Za&nbsp;číslicemi, které označují číslovku základní, se tečka nepíše, např.&nbsp;<em>25&nbsp;ran, 365&nbsp;dní, formát&nbsp;A4, oddíl&nbsp;Ia), poštovní přihrádka&nbsp;25, Alšova&nbsp;2a, V&nbsp;Zátiší 15, Praha&nbsp;10&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ Zahradní Město</em>.</li>\n<li>Za&nbsp;číslicemi, které označují číslovku řadovou, píšeme tečku, např.&nbsp;<em>1.</em>&nbsp;= první, <em>2.</em>&nbsp;= druhý; <em>1.&nbsp;máj</em>&nbsp;= První máj (Svátek práce), <em>o&nbsp;8.&nbsp;hodině</em>&nbsp;= o&nbsp;osmé hodině (ale <em>v&nbsp;8&nbsp;hodin</em>), <em>28.&nbsp;října</em>&nbsp;= dvacátého osmého října, <em>XIX.</em> nebo <em>19.&nbsp;ročník</em>&nbsp;= devatenáctý ročník, <em>ve 3.&nbsp;svazku</em>&nbsp;= ve třetím svazku, <em>2.&nbsp;odstavec 5.&nbsp;kapitoly</em>&nbsp;= druhý odstavec páté kapitoly, <em>3.</em>&nbsp;nebo <em>III.&nbsp;patro</em>&nbsp;= třetí patro, <em>třída 1.&nbsp;A</em>&nbsp;= třída první&nbsp;A, <em>žáci VII.&nbsp;B</em>&nbsp;= žáci sedmé&nbsp;B, <em>Karel&nbsp;IV.</em>&nbsp;= Karel Čtvrtý (nikoli však *<em>o&nbsp;8mé,</em> *<em>o&nbsp;8‑mé,</em> *<em>8mý,</em> *<em>8‑mý,</em> *<em>19tý,</em> *<em>19‑tý</em> apod.), viz též <a href=\"https://prirucka.ujc.cas.cz/?id=160\">Tečka</a>.</li>\n<li>Jestliže se číslo může číst jako číslovka základní i&nbsp;řadová, tečka se za číslicí nepíše; v&nbsp;tom případě stojí číslice vždy za jménem. Bývá to při uvádění letopočtů: <em>narodil se roku 1972</em>, v&nbsp;bibliografických údajích: <em>viz Jungmannův Slovník&nbsp;V, 113</em>&nbsp;= Jungmannův Slovník, díl&nbsp;V, s.&nbsp;113; <em>§&nbsp;9 odst. 1 písm.&nbsp;a) zákona č. 12/2020 Sb.</em>&nbsp;apod.</li>\n</ol>\n<p>Ve&nbsp;všech případech opět platí, že zkratky a&nbsp;značky, jež jsou spojeny s&nbsp;číselným údajem (ať už mu předcházejí, nebo po něm následují), by s&nbsp;ním měly stát na stejném řádku (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=880\">Zalomení řádků a&nbsp;nevhodné výrazy na jejich konci</a>).</p>\n<p>Vypisujeme‑li číslovky slovy, píšeme je zvlášť, např.&nbsp;<em>dvacet jedna, dva tisíce dvě stě třicet jedna; dvacátý pátý, stý padesátý, tisící devítistý</em> <em>sedmdesátý čtvrtý</em>. Dohromady se píšou složené číslovkové výrazy typu <em>pětadvacet, devětadevadesát; pětadvacátý, stopadesátý, devítistý</em> apod. (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=791\">Členění čísel, víceslovné číslovkové výrazy (typ <em>365, 2 582</em>) a desetinná čísla</a>).</p>",
+    "786": "<h1>Peněžní částky, značky měn</h1>\n\t<p>Značku měny lze uvádět&nbsp;za peněžní částkou, popř. i&nbsp;před ní. Číslo a&nbsp;značku oddělujeme mezerou: <em>100&nbsp;Kč</em>&nbsp;= sto korun českých, <em>2&nbsp;000&nbsp;000&nbsp;Kč&nbsp;=</em>&nbsp;dva miliony korun českých (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=785\">Značky, čísla a&nbsp;číslice</a>). Pokud mezi číslem a&nbsp;značkou mezera není, čteme složený výraz jako přídavné jméno: <em>100Kč</em>&nbsp;= stokorunový (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=790\">Tvoření a psaní výrazů složených z číslic a slov (typ <em>12procentní, 20krát</em>)</a>).</p>\n<p>Částky a&nbsp;značky měn píšeme na stejném řádku, trojice číselných řádů oddělujeme mezerou (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=880\">Zalomení řádků a&nbsp;nevhodné výrazy na jejich konci</a>). Skupiny tří číslic lze v&nbsp;textech administrativní povahy oddělovat místo mezery tečkou, např.&nbsp;<em>cena bytu je </em><em>7 250&nbsp;000&nbsp;Kč</em> (lze i&nbsp;<em>7.250.000&nbsp;Kč</em>), <em>poplatky se zvýšily o&nbsp;1&nbsp;805,50&nbsp;Kč</em> (lze i&nbsp;<em>1.805,50&nbsp;Kč</em>).</p>\n<p>V&nbsp;běžném textu je u&nbsp;celých čísel uvádění pomlčky po desetinné čárce nadbytečné a&nbsp;nevhodné. Místo <em class=\"nezalamovat\">Kč&nbsp;500,–⁠⁠⁠⁠</em> či <em class=\"nezalamovat\">500,–⁠⁠⁠⁠&nbsp;Kč</em> doporučujeme psát <em>500&nbsp;Kč</em>.</p>\n<p>Jestliže se v&nbsp;sestavách uvádějí i&nbsp;desetinné hodnoty (např.&nbsp;haléře), za celými částkami se píšou nuly, aby byl počet desetinných míst u&nbsp;jednotlivých částek shodný: <em>500,00&nbsp;Kč</em>.</p>\n<p>Měnové jednotky v&nbsp;textu buď vypisujeme slovem, např.&nbsp;<em>účtujeme 500&nbsp;korun českých, eur</em> (nikoli *<em>účtujeme 500 euro</em> –⁠⁠⁠⁠ slovo <em>euro</em> se skloňuje zcela pravidelně podle vzoru „město“), <em>dolarů, liber, jenů</em>, nebo používáme značky měn, a&nbsp;to písmenné: <em>Kč</em> (=&nbsp;koruna česká), <em>zł</em> (=&nbsp;zlotý), <em>Ft</em> (=&nbsp;forint) či značky z&nbsp;písmen různě upravených: <em>€</em> (=&nbsp;euro), <em>$</em> (=&nbsp;dolar), <em>£</em> (=&nbsp;libra), <em>¥</em> (=&nbsp;jen) atd. Mezinárodní třípísmenné kódy (<em>CZK, PLN, HUF, EUR, USD, GBP, JPY</em> apod.) se obvykle používají pouze v&nbsp;bankovní praxi a&nbsp;v&nbsp;korespondenci se zahraničím.</p>\n<p>V&nbsp;textu se značky měn obvykle užívají ve spojení s&nbsp;konkrétní číselnou hodnotou, přičemž po číslovce čteme značky ve tvaru 2.&nbsp;pádu nebo uplatňujeme shodu podle posledního členu číslovky, např.&nbsp;<em>účtujeme Vám 2&nbsp;583&nbsp;Kč</em> (slovy: <em>dva tisíce pět set osmdesát tři korun českých</em> nebo <em>dva tisíce pět set osmdesát tři koruny české</em>)&nbsp;–⁠⁠⁠⁠ viz kap.&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=791\">Členění čísel, víceslovné číslovkové výrazy (typ <em>365, 2 582</em>) a desetinná čísla</a>&nbsp;a&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=792\">Počítaný předmět po číslovkách</a>.</p>",
     "791": "<h1>Členění čísel, víceslovné číslovkové výrazy (typ <em>365, 2 582</em>) a desetinná čísla</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Členění čísel</a></li>\n<li><a href=\"#nadpis_2\">Skloňování víceslovných číslovkových výrazů</a></li>\n<li><a href=\"#nadpis_3\">Čtení desetinných čísel</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_121_1\"></a>Členění čísel</h2>\n<p>Pokud zvolíme zápis čísel pomocí číslic, oddělujeme trojice řádů před a&nbsp;za desetinnou čárkou mezerami, tzn.&nbsp;že čísla, která mají více než tři místa vlevo nebo vpravo od desetinné čárky, členíme do skupin o&nbsp;třech číslicích: <em>6&nbsp;378&nbsp;km; 30&nbsp;000&nbsp;let; 2&nbsp;500&nbsp;000&nbsp;obyvatel; 11&nbsp;430,5&nbsp;l; 34&nbsp;145,50&nbsp;Kč; 3,536&nbsp;2&nbsp;kg; 2,345&nbsp;27&nbsp;g</em> apod. PČP umožňují psát čtyřciferná čísla bez mezery (<em>4256&nbsp;km, 2000&nbsp;slov</em>). Letopočty se nikdy nečlení (<em>rok&nbsp;1953, 2008</em>). Před desetinnou čárkou ani za ní mezera není (<em>2,18&nbsp;km</em>), mezeru však klademe mezi číslovku a&nbsp;značku (kromě případů uvedených v&nbsp;kap.&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=785\">Značky, čísla a&nbsp;číslice</a>).</p>\n<p>Při psaní peněžních částek v&nbsp;textech administrativní povahy lze skupiny tří číslic oddělit místo mezer tečkami: <em>604.351,50&nbsp;Kč; 1.000.000&nbsp;Kč</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=786\">Peněžní částky, značky měn</a>).</p>\n<p>V&nbsp;odborných a&nbsp;administrativních textech se dává přednost uvedení čísel a&nbsp;počtu jevů číslicemi. Vypisujeme‑li číslovky slovy, píšeme každé slovo zvlášť, např.&nbsp;<em>dvacet jedna, padesát čtyři, devět set, dva tisíce (jedno) sto šedesát osm, dva tisíce dvě stě třicet jedna, jeden milion tři sta tisíc sedm set osmdesát tři; dvacátý pátý, stý padesátý, čtyřstý sedmdesátý osmý, tisící devítistý padesátý šestý</em>. Jen ve výjimečných případech, např.&nbsp;na složenkách, lze takové číslovkové výrazy psát celé dohromady (značku měny píšeme vždy zvlášť: <em>dvatisícedvěstětřicetjedna korun českých</em>).</p>\n<p>Dohromady se píšou složené číslovkové výrazy <em>jedenadvacet</em> i&nbsp;<em>jednadvacet, dvaadvacet, čtyřiapadesát, devětadevadesát; pětadvacátý, stopadesátý, devítistý</em> apod. O&nbsp;psaní číslic a&nbsp;číslovek viz též&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=785\">Značky, čísla a&nbsp;číslice</a>.</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_121_2\"></a>Skloňování víceslovných číslovkových výrazů</h2>\n<p>Ve&nbsp;větné souvislosti se víceslovné číslovkové výrazy zpravidla skloňují. Máme více možností:</p>\n<ol type=\"a\">\n<li>Skloňujeme všechny části výrazu. Číslovkový výraz ve větě <em>Teploty vystoupí k&nbsp;27&nbsp;°C</em> čteme a&nbsp;píšeme <em>k&nbsp;dvaceti sedmi stupňům</em> nebo i&nbsp;obráceně <em>sedmadvaceti stupňům</em> (v&nbsp;takovém případě píšeme číslovku dohromady); <em>před 365&nbsp;lety&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ před třemi sty šedesáti pěti (před třemi sty pětašedesáti) lety; bez 1&nbsp;847&nbsp;Kč&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ bez tisíce osmi set čtyřiceti sedmi korun.</em></li>\n<li>Skloňujeme jen jméno počítaného předmětu a&nbsp;část číslovkového výrazu (obvykle řád desítek a&nbsp;jednotek), zbytek ponecháváme nesklonný. Výraz <em>před 365&nbsp;lety</em> můžeme také přečíst <em>před tři sta šedesáti pěti (pětašedesáti) lety</em> a&nbsp;obdobně <em>bez 1&nbsp;847&nbsp;Kč&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ bez tisíc osm set čtyřiceti sedmi (sedmačtyřiceti) korun; o&nbsp;1&nbsp;358&nbsp;423&nbsp;dokladech&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ o&nbsp;milion tři sta padesát osm tisíc čtyři sta dvaceti třech (třiadvaceti) dokladech</em>.</li>\n<li>V&nbsp;některých situacích, většinou v&nbsp;mluvené řeči, např.&nbsp;při diktování a&nbsp;při početních operacích s&nbsp;čísly, může zůstat celý víceslovný číslovkový výraz neskloňovaný, např.&nbsp;<em>k&nbsp;tisíc sedm set dvacet dva korunám</em>. V&nbsp;psaných textech se v&nbsp;takových případech dává přednost zápisu čísel číslicemi.</li>\n</ol>\n<h2 id=\"nadpis_3\"><a id=\"ref_id_121_3\"></a><a id=\"opravidlo_3\"></a>Čtení desetinných čísel</h2>\n<p>Výrazy obsahující desetinné číslo, které nemají počítaný předmět, bychom měli číst: 0,1&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>nula/žádná celá jedna (desetina)</em>; 0,2&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>nula/žádná celá dvě (desetiny)</em>, popř. <em>nula/žádná celá dva</em>; 0,5&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>nula/žádná celá pět (desetin)</em>; 1,2&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>jedna celá dvě (desetiny)</em>, popř. <em>jedna celá dva</em>; 1,4&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>jedna celá čtyři (desetiny)</em>; 1,9&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>jedna celá devět (desetin)</em>; 2,3&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>dvě celé tři (desetiny)</em>; 5,1&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>pět celých jedna (desetina)</em>; 25,4&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>dvacet pět celých čtyři (desetiny)</em>, nikoli <em>*pětadvacet celých čtyři</em>; 100,6&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>sto celých šest (desetin)</em>; 103,8&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>sto tři celé/celých osm (desetin)</em>; 1000,05&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>tisíc celých pět setin</em>; 1024,007&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>tisíc dvacet čtyři celé/celých sedm tisícin</em> atd. O&nbsp;tvaru počítaného předmětu viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=792\">Počítaný předmět po číslovkách</a>.</p>",
+    "792": "<h1>Počítaný předmět po číslovkách</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Počítaný předmět po celých číslech</a></li>\n<li><a href=\"#nadpis_2\">Počítaný předmět po desetinných číslech</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_122_1\"></a>Počítaný předmět po celých číslech</h2>\n<p>Forma spojení číslovky a&nbsp;počítaného předmětu je dána původním slovnědruhovým charakterem číslovky. Podle Gebauerovy Historické mluvnice jazyka českého jsou číslovky <em>jeden, dva, tři, čtyři</em> svou povahou přídavná jména, tudíž se musí mluvnicky shodovat se jménem počítaného předmětu (<em>jeden muž, jednoho muže, jednomu muži; dvě ženy, dvou žen, dvěma ženám; tři města, tří měst, třem městům</em>).</p>\n<p>U&nbsp;ostatních základních číslovek, které jsou svou povahou podstatná jména, se jako základní prostředek vyjádření kvantovosti ustálil počítaný předmět ve 2.&nbsp;p.&nbsp;mn.&nbsp;č. (tzv.&nbsp;numerativ, genitiv numerativní: <em>pět mužů&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ pěti mužů, tisíc žen&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ tisíce žen, milion měst&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ milionu měst</em>).</p>\n<p>Základní číslovky pro hodnoty <span class=\"nezalamovat\">5–⁠⁠⁠⁠⁠⁠⁠⁠99</span> a&nbsp;rovněž neurčité číslovky <em>kolik, několik, tolik</em> vytvářejí s&nbsp;počítaným předmětem svébytné paradigma: v&nbsp;přímých pádech je řídícím členem shody číslovka, v&nbsp;nepřímých pádech počítaný předmět: 1., 4.&nbsp;p.&nbsp;<em>pět mužů, žen, měst</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ 2.&nbsp;p.&nbsp;<em>pěti mužů, žen, měst</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ 3.&nbsp;p.&nbsp;<em>pěti mužům, ženám, městům</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ 6.&nbsp;p.&nbsp;<em>o&nbsp;pěti mužích, ženách, městech</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ 7.&nbsp;p.&nbsp;<em>s&nbsp;pěti muži, ženami, městy</em>.</p>\n<p>Po&nbsp;složených číslovkách končících na <em>jeden, dva, tři, čtyři</em> jsou v&nbsp;1.&nbsp;p. možné tvary: <em>dvacet jeden žák</em> i&nbsp;<em>dvacet jedna žáků, dvacet dva/tři/čtyři žáci</em> i&nbsp;<em>žáků</em> nebo <em>jedenadvacet</em> i&nbsp;<em>jednadvacet, dvaadvacet, třiadvacet, čtyřiadvacet žáků.</em> Mluvnická shoda mezi podmětem vyjádřeným jmennou skupinou, která obsahuje číslovky <em>jeden, dva, tři, čtyři</em>, a&nbsp;přísudkem se řídí tvarem podstatného jména v&nbsp;podmětu. Je‑li podstatné jméno v&nbsp;1.&nbsp;p., nastupuje shoda podle posledního členu složené číslovky (<em>dvacet jeden žák byl…, dvacet čtyři žáci byli…</em>). Je‑li podstatné jméno ve 2.&nbsp;p., pak je přísudkové sloveso ve středním rodě j.&nbsp;č.: <em>dvacet jedna žáků</em> (i&nbsp;<em>jedenadvacet</em> nebo <em>jednadvacet žáků</em>) <em>bylo…, dvacet čtyři žáků</em> (i&nbsp;<em>čtyřiadvacet žáků</em>) <em>bylo…</em> Tvary 2.&nbsp;p. jsou běžnější a&nbsp;přirozenější.</p>\n<p>Ve&nbsp;spojení číslovek <em>sto, tisíc, milion, miliarda</em> s&nbsp;počítaným předmětem je vedle 2.&nbsp;p. možná i&nbsp;shoda pádu počítaného předmětu s&nbsp;pádem číslovky: <em>s&nbsp;třemi tisíci diváků/diváky, před třemi sty tisíci let/lety</em>.</p>\n<p>Číslovka <em>sto</em> se skloňuje podle vzoru „město“, ale ve spojení s&nbsp;počítaným předmětem někdy zůstává nesklonná, např.&nbsp;<em>bez sto korun, ke sto korunám, o&nbsp;sto korunách, se sto korunami</em> (vedle pravidelně skloňovaných tvarů <em>bez sta korun, ke stu korun/korunám, o&nbsp;stu korun/korunách, se stem korun</em>), <em>k&nbsp;dvě stě lidem, o&nbsp;dvě stě lidech</em> (vedle pravidelně skloňovaných tvarů <em>k&nbsp;dvěma stům lidem/lidí, o&nbsp;dvou stech lidech/lidí</em>). Je‑li číslovka <em>sto</em> ve spojení s&nbsp;jinou číslovkou, která po ní následuje, zpravidla se neskloňuje, např.&nbsp;<em>ve sto dvaceti případech, po sto padesáti letech</em>.</p>\n<p>Ve&nbsp;spojení číslovek úhrnných (např.&nbsp;<em>patero, desatero, několikero</em>) s&nbsp;počítaným předmětem je buď pád vyjádřen číslovkou a&nbsp;počítaný předmět zůstává ve 2.&nbsp;p.&nbsp;mn.&nbsp;č. (<em>bez patera ponožek, o&nbsp;pateru ponožek, s&nbsp;paterem ponožek</em>), nebo je tvar číslovky ustrnulý a&nbsp;roli vyjádření pádu přebírá počítaný předmět (<em>bez patero ponožek, o&nbsp;patero ponožkách, s&nbsp;patero ponožkami</em>).</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_122_2\"></a>Počítaný předmět po desetinných číslech</h2>\n<p>Shoda počítaného předmětu po desetinných číslech se řídí podle desetin, setin atd., tvar počítaného předmětu je proto ve 2.&nbsp;p.&nbsp;j.&nbsp;č.: <em>0,2&nbsp;metru, 0,5&nbsp;metru, 1,1&nbsp;metru, po 1,2&nbsp;metru, 2,2&nbsp;metru (do 2,2&nbsp;metru, skočit 2,2&nbsp;metru), 2,36&nbsp;litru, do 3,5&nbsp;tuny, 10,548&nbsp;milionu, 14,25&nbsp;sekundy</em>. O&nbsp;čtení desetinných čísel viz <a href=\"https://prirucka.ujc.cas.cz/?id=791\">Členění čísel, víceslovné číslovkové výrazy (typ <em>365, 2 582</em>) a desetinná čísla</a>.</p>\n<p>V&nbsp;textech pracovního charakteru (např.&nbsp;vystoupení na poradě, referáty obsahující statistické údaje atd.) se často objevuje počítaný předmět po desetinných číslech také ve tvaru 2.&nbsp;p.&nbsp;mn.&nbsp;č. nebo se zde uplatňuje pádová shoda podle číslovky nacházející se za desetinnou čárkou: <em>0,2&nbsp;metrů/metry, 0,5&nbsp;metrů, 1,1&nbsp;metrů/metr, 2,2&nbsp;metrů/metry (do 2,2&nbsp;metrů, skočit 2,2&nbsp;metrů/metry), 2,36 litrů/litry, do 3,5&nbsp;tun, 10,548&nbsp;milionů, 14,25&nbsp;sekund</em> (čteme např.&nbsp;<em>nula/žádná celá dva metrů/metry, do dvou celých dvou metrů</em> atd.). Oba způsoby lze u&nbsp;stylově nižších útvarů tolerovat, v&nbsp;kultivovaných projevech bychom však radili se jim vyhnout.</p>\n<p>O&nbsp;shodě ve větách s&nbsp;číselným výrazem v&nbsp;podmětu viz <a href=\"https://prirucka.ujc.cas.cz/?id=602\">Složitější případy shody přísudku s&nbsp;podmětem</a>.</p>",
     "793": "<h1>Římské číslice</h1>\n\t<p>Římské číslice se píšou velkými písmeny abecedy: <em>I</em>&nbsp;= 1, <em>V</em>&nbsp;= 5, <em>X</em>&nbsp;= 10, <em>L</em>&nbsp;= 50, <em>C</em>&nbsp;= 100, <em>D</em>&nbsp;= 500, <em>M</em>&nbsp;= 1000. Číslice zapisujeme od nejvyšších hodnot k&nbsp;nejnižším: <em>MDL</em>&nbsp;= 1550, <em>LX</em>&nbsp;= 60, <em>CV</em>&nbsp;= 105. Menší číslice před větší znamená odečet: <em>IV</em>&nbsp;= 4, <em>IX</em>&nbsp;=&nbsp;9, <em>XC</em> = 90.</p>\n<p>Při zápisu pomocí římských číslic v&nbsp;podstatě neexistuje žádná směrodatná norma. Obvykle se kombinují nejvýše tři stejné římské číslice (<em>III</em>&nbsp;=&nbsp;3, <em>XXX</em>&nbsp;= 30). Někdy mohou být kombinovány i&nbsp;čtyři stejné římské číslice (např.&nbsp;<em>IIII</em>&nbsp;=&nbsp;4&nbsp;bylo běžné na hodinách, číslo&nbsp;90 můžeme zapsat <em>LXXXX</em> nebo <em>XC</em>).</p>\n<p>Většinou se před vyšší číslicí odečítá pouze jediná římská číslice, jen ojediněle i&nbsp;dvě stejné číslice: např.&nbsp;číslo&nbsp;18 můžeme zapsat <em>XVIII</em> i&nbsp;<em>XIIX</em>. Pro odčítání se obvykle používají pouze římské číslice <em>I, X, C</em> (římské číslice <em>V, L, D</em> se pro odečítání nepoužívají). Obvykle se také odečítá od znaku téhož nebo nejblíže vyššího řádu, tedy&nbsp;<em>IV, IX, XL, XC,&nbsp;CD, CM</em>.&nbsp;Např. číslo&nbsp;80 zapíšeme <em>LXXX</em> (nikoli *<em>XXC</em>), číslo&nbsp;95 zapíšeme <em>LXXXXV</em> nebo <em>XCV</em> (nikoli *<em>VC</em>), číslo 99 zapíšeme <em>XCIX</em> (nikoli *<em>IC</em>).</p>\n<p>Číslice <em>I</em>&nbsp;se pro odečítání většinou užívá jen před <em>V</em>&nbsp;a&nbsp;<em>X</em>. Rok 1999 se tedy píše <em>MCMXCIX</em> nebo <em>MCMXCVIIII</em> (nikoli *<em>MIM</em>).</p>\n<p>Za&nbsp;číslicemi, které označují číslovku řadovou, se píše tečka a&nbsp;mezera: <em>XIX.&nbsp;ročník</em>&nbsp;= devatenáctý ročník, <em>III.&nbsp;patro</em>&nbsp;= třetí patro, <em>8.&nbsp;V. 1945</em>&nbsp;=&nbsp;osmého května 1945, <em>Karel&nbsp;IV.</em>&nbsp;= Karel Čtvrtý, <em>třída I.&nbsp;A</em>&nbsp;= třída první&nbsp;A, <em>žáci VII.&nbsp;B</em>&nbsp;= žáci sedmé&nbsp;B. Jestliže se číslo může číst jako číslovka základní i&nbsp;řadová, tečka se nepíše. V&nbsp;tom případě však číslice stojí vždy za jménem: <em>Hlava&nbsp;XXII, díl&nbsp;V, odd.&nbsp;IIIb</em> (viz&nbsp;kap.&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=160\">Tečka</a>, <a href=\"https://prirucka.ujc.cas.cz/?id=785\">Značky, čísla a&nbsp;číslice</a>).</p>",
     "810": "<h1>Kalendářní datum a místo původu</h1>\n\t<p>Pokud píšeme datum vzestupně (den, měsíc, rok), je možné napsat měsíc arabskými číslicemi (<em>1.&nbsp;3.&nbsp;2024</em>) nebo vypsat slovem (<em>1.&nbsp;března 2024</em>). Za&nbsp;řadovými číslovkami označujícími den a&nbsp;měsíc se po tečce píše mezera (viz&nbsp;kap.&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=160\">Tečka</a>, <a href=\"https://prirucka.ujc.cas.cz/?id=785\">Značky, čísla a&nbsp;číslice</a>).</p>\n<p>Vypisování názvu měsíce slovně je běžné zvláště v&nbsp;osobní a&nbsp;soukromé korespondenci, v&nbsp;právních písemnostech, na peněžních dokladech apod., např.&nbsp;<em>Praha 25.&nbsp;května 2020, V&nbsp;Kutné Hoře 11.&nbsp;listopadu 2021.</em> Slovní zápis měsíce se doporučuje i&nbsp;v&nbsp;dopisech do zahraničí. Údaje o&nbsp;místě a&nbsp;datu napsání se čárkami neoddělují (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=151\">Psaní čárky ve větě jednoduché</a>).</p>\n<p>V&nbsp;obchodní a&nbsp;úřední korespondenci se měsíc v&nbsp;datu přednostně vyjadřuje číselně. Pokud se uvádí místo původu dopisu, je v&nbsp;1.&nbsp;pádě, např.&nbsp;<em>Praha 25.&nbsp;5. 2020, Kutná Hora 11.&nbsp;11. 2021; faktura ze dne 6.&nbsp;10. 2022, odpovídáme na Vaši reklamaci z&nbsp;3.&nbsp;4. 2023</em>.</p>\n<p>Vedle tohoto základního způsobu zápisu <em>1.&nbsp;2. 2007, 8.&nbsp;10. 2008, 21.&nbsp;6. 2014</em> či <em>31.&nbsp;12. 2022</em> (tj.&nbsp;s&nbsp;mezerou po tečce bez ohledu na počet číslic v&nbsp;kalendářním dni či měsíci) připouští ČSN&nbsp;01&nbsp;6910 v&nbsp;obchodní a&nbsp;úřední korespondenci tzv.&nbsp;dvoumístný způsob vzestupného psaní data, např.&nbsp;<em>01.02.2007, 08.10.2008, 21.06.2014</em> či <em>31.12.2022</em> (v&nbsp;tom případě doplňujeme před jednociferné kalendářní dny a&nbsp;měsíce nulu, aby byly dvoumístné, a&nbsp;vypouštíme mezery mezi dny, měsíci a&nbsp;roky; nikoli tedy např.&nbsp;<em>*1.2.2007, *8.10.2008, *21.6.2014</em> ani <em>*01.&nbsp;02.&nbsp;2007, *08.&nbsp;10.&nbsp;2008, *21.&nbsp;06.&nbsp;2014</em>).</p>\n<p>Dvoumístný způsob zápisu dní a&nbsp;měsíců se užívá také u&nbsp;kalendářních dat psaných sestupně (rok, měsíc, den), při němž se mezi jednotlivé údaje klade spojovník: <em><span class=\"nezalamovat\">1998-05-13</span>, <span class=\"nezalamovat\">2022-06-01</span></em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=164\">Spojovník</a>). Tento způsob psaní dat je vhodný pro pořizování i&nbsp;uchovávání elektronických záznamů a&nbsp;všude tam, kde umožňuje nebo usnadňuje řazení záznamů a&nbsp;vyhledávání, např.&nbsp;v&nbsp;přehledech, sestavách, odvolacích údajích a&nbsp;různých údajích o&nbsp;dokumentu. V&nbsp;souvislém textu, mimo obchodní a&nbsp;úřední korespondenci nebo odbornou literaturu, jeho užití spíše nedoporučujeme.</p>\n<p>Letopočty je vhodné psát čtyřmístně, aby nedošlo k&nbsp;záměně (lépe tedy <em class=\"nezalamovat\">2022-12-04</em>, nikoli <span class=\"nezalamovat\">*<em>22-12-04</em></span>). V&nbsp;administrativních textech se letopočty píšou čtyřmístně vždy&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ způsob zápisu letopočtu s&nbsp;odsuvníkem (apostrofem) <em>’98</em> se již nepoužívá a&nbsp;nepoužívá se ani zápis data s&nbsp;lomítkem <em>8/5&nbsp;1945</em>, popř. měsícem psaným římskými číslicemi <em>8/V&nbsp;1945</em> a&nbsp;<em>8.&nbsp;V. 1945</em>.</p>\n<p>Data ve významu ‚až‘ píšeme s&nbsp;pomlčkou. Pokud je pomlčka mezi jednoslovnými výrazy, neoddělujeme ji mezerami: <em>v&nbsp;letech <span class=\"nezalamovat\">1974–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠2024</span>, <span class=\"nezalamovat\">leden–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠březen</span>, <span class=\"nezalamovat\">16.–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠17. června</span>, <span class=\"nezalamovat\">1.–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠31.</span>&nbsp;1. 1999, <span class=\"nezalamovat\">14.–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠17.</span>&nbsp;10. 2022.</em> Pokud se však pomlčka objeví mezi výrazy víceslovnými, doporučujeme mezery vkládat, aby nedocházelo k&nbsp;nežádoucímu spojení výrazů přiléhajících těsně k&nbsp;pomlčce, tedy např.&nbsp;<em>1.&nbsp;ledna&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ 31.&nbsp;prosince 2014, 16.&nbsp;6.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ 18.&nbsp;6., 14.&nbsp;5.&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ 17.&nbsp;8. 2022, 1.&nbsp;1. 1998&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ 31.&nbsp;12. 2023 </em>(viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=165\">Pomlčka</a>).</p>",
     "850": "<h1>Oslovení a závěrečný pozdrav</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Oslovení</a></li>\n<li><a href=\"#nadpis_2\">Závěrečný pozdrav</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_149_6_1\"></a>Oslovení</h2>\n<p>Mezi heslovitým vyjádřením obsahu dopisu (dříve označovaným slovem „Věc“) a&nbsp;oslovením se vynechává mezera o&nbsp;výšce dvou řádků základního textu dopisu. V&nbsp;obchodních a&nbsp;úředních dopisech začíná oslovení vždy od levé svislice a&nbsp;končí čárkou (srov.&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=151\">Psaní čárky ve větě jednoduché</a>), následující text pak začíná malým písmenem. Mezi oslovením a&nbsp;následujícím textem se zpravidla ponechává mezera o&nbsp;výšce jednoho řádku.</p>\n<p>Každý oficiální dopis (a&nbsp;rovněž e‑mail) je náležité začít oslovením v&nbsp;5.&nbsp;p. (i&nbsp;v&nbsp;případě písemné komunikace s&nbsp;institucemi, kdy jméno příjemce neznáme, např.&nbsp;<em>Vážené paní, vážení pánové, Vážená paní / Vážený pane, Vážení partneři, Vážení klienti</em>).</p>\n<p>Pozn.: V&nbsp;e‑mailové komunikaci se užívá nejen oslovení v&nbsp;5.&nbsp;p., kterému předchází přívlastek<em> Vážený</em> (např. <em>Vážená paní inženýrko, Vážený pane Procházko</em>), ale též oslovení v&nbsp;kombinaci s&nbsp;pozdravem <em>Dobrý den</em> (např. <em>Dobrý den, paní inženýrko, Dobrý den, pane Procházko</em>). Je však třeba zdůraznit, že čím je komunikace oficiálnější, tím spíše je preferováno oslovení s&nbsp;přívlastkem <em>Vážený</em>. V určitých situacích, zejména pokud v&nbsp;e‑mailové korespondenci neznáme konkrétního adresáta, je mnohými uživateli jazyka za zdvořilý považován i&nbsp;samotný pozdrav <em>Dobrý den.</em></p>\n<p>Při oslovování má pracovní funkce, např.&nbsp;<em>Vážený pane ministře, poslanče, rektore, starosto, předsedo, řediteli, jednateli, primáři, redaktore</em>, a&nbsp;vojenská/policejní hodnost, např.&nbsp;<em>Vážený pane plukovníku, majore, kapitáne, poručíku</em>, zpravidla přednost před akademickým titulem, např.&nbsp;<em>Vážený pane profesore, docente, doktore, inženýre, magistře</em> (viz kap.&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=782\">Zkratky titulů a&nbsp;hodností</a>&nbsp;a&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=783\">Pořadí titulů</a>). Nižšími funkcemi a&nbsp;tituly obvykle neoslovujeme. Pokud adresát nemá takovou funkci, hodnost nebo titul, oslovujeme ho v&nbsp;dopise příjmením v&nbsp;5.&nbsp;p., např.&nbsp;<em>Vážený pane Kučero, Vážený pane Pleskači</em>. Vynikající umělce, tvůrce, interprety lze oslovit i&nbsp;<em>Vážený Mistře</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=181\">Velká písmena –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ jména živých bytostí a&nbsp;přídavná jména od nich odvozená</a>). Ponechání příjmení v&nbsp;1.&nbsp;p. (<em>*Vážený pane Novák</em>) není při oslovování spisovné a&nbsp;považujeme ho za projev značné neformálnosti či neznalosti. To&nbsp;se týká nejen psaných textů, ale i&nbsp;kultivovaných spisovných projevů mluvených&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ ani tam oslovování 1.&nbsp;pádem nepatří.</p>\n<p>Ženy se oslovují přechýleným tvarem své funkce, např.&nbsp;<em>Vážená paní ministryně, poslankyně, předsedkyně, ředitelko, náměstkyně</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=699\">Přechylování obecných jmen</a>), vojenské/policejní hodnosti, např.&nbsp;<em>Vážená paní plukovnice, majorko, kapitánko, poručice</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=699\">Přechylování obecných jmen</a>), nebo akademického titulu, např.&nbsp;<em>Vážená paní profesorko, docentko, doktorko, inženýrko, magistro</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=700\">Přechylování příjmení ve veřejné komunikaci</a>). Pokud adresátka nemá takovou funkci, hodnost nebo titul, oslovujeme ji jejím příjmením v&nbsp;5.&nbsp;p., např.&nbsp;<em>Vážená paní Kučerová, Vážená paní Pleskačová</em>. Oslovení žen podle funkce či titulu jejich manžela, např.&nbsp;<em>*paní ředitelová, *paní profesorová, *paní doktorová</em>, či nepřechýlenou podobou titulu, např.&nbsp;<em>*paní docent, *paní doktor</em>, se považuje za silně zastaralé a&nbsp;nekorektní. Také v&nbsp;případě oslovení slečen, tedy svobodných dívek a&nbsp;žen, se doporučuje zvolit bezpříznakové oslovení <em>paní</em> (ať už ve spojení s&nbsp;funkcí, či titulem, nebo jen s&nbsp;příjmením).</p>\n<p>Není obvyklé oslovovat funkcí (titulem) a&nbsp;příjmením současně, např.&nbsp;<em>*Vážená paní doktorko Nováková, *Vážený pane inženýre Nováku, *Vážená paní ministryně Nováková</em>. V&nbsp;takových případech je namístě oslovovat pouze titulem nebo funkcí: <em>Vážená paní doktorko, Vážený pane inženýre, Vážená paní ministryně</em>.</p>\n<p>Oslovování církevních hodnostářů je pevně vázané tradicí a&nbsp;etiketou. Hlava katolické církve je oslovována titulem <em>Vaše Svatosti</em> nebo <em>Svatý Otče</em> (jiné je <em>Svatý otec</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=181\">Velká písmena –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ jména živých bytostí a&nbsp;přídavná jména od nich odvozená</a>). V&nbsp;adrese se pak píše <em>Jeho Svatost papež František</em>. Ke&nbsp;kardinálovi se obracíme prostřednictvím titulu <em>Eminence</em> (<em>Vaše Eminence</em>), v&nbsp;adrese <em>Jeho Eminence</em>, popř. <em>Jeho Eminence nejdůstojnější pán</em> (křestní jméno) <em>kardinál</em> (příjmení). Arcibiskupovi a&nbsp;biskupovi patří oslovení <em>Excelence</em> (<em>Vaše Excelence</em> nebo<em> Vaše Excelence pane arcibiskupe</em>), v&nbsp;adrese <em>Jeho Excelence pan arcibiskup</em>. Preláti a&nbsp;kanovníci se oslovují <em>Vaše Milosti</em>, popř. ještě dalším titulem, např.&nbsp;<em>Vaše Milosti nejdůstojnější pane preláte (děkane, probošte)</em>, ostatní hodnostáři pak např.&nbsp;<em>Vážený pane faráři, kaplane, děkane</em>. Biskupové evangelické církve se oslovují <em>Vážený pane biskupe</em> (v&nbsp;adrese <em>Vážený pan biskup</em>), obdobně i&nbsp;další hodnostáři, např.&nbsp;<em>Vážený pane faráři, Vážená paní farářko</em>&nbsp;apod.</p>\n<p>Upozorňujeme, že tvary osobních a&nbsp;přivlastňovacích zájmen <em>Vy, Vám, Váš</em> píšeme jako vyjádření úcty a&nbsp;zdvořilosti v&nbsp;dopise vždy s&nbsp;velkým počátečním písmenem, ať píšeme jednotlivci, několika osobám, nebo kolektivu (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=180\">Psaní velkých písmen –⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ obecné poučení</a>).</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_149_6_2\"></a>Závěrečný pozdrav</h2>\n<p>Závěrečný pozdrav se považuje za samostatný odstavec. Začíná vždy od stejné svislice jako předcházející odstavce. Pozdrav či závěrečná formule na konci dopisu mohou být povahy:</p>\n<ul>\n<li>nevětné, např.&nbsp;<em>S&nbsp;pozdravem, S&nbsp;přátelským pozdravem, Se&nbsp;srdečnými pozdravy</em>, v&nbsp;e‑mailu lze také <em>S&nbsp;přáním pěkného dne</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ za těmito pozdravnými formulemi se nepíše žádné interpunkční znaménko,</li>\n<li>větné s&nbsp;pokračováním na dalším řádku, např.&nbsp;<em>Zdraví</em> | <em>Miroslav Koštíř</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ ani za těmito pozdravnými formulemi se nepíše žádné interpunkční znaménko,</li>\n<li>větné, např.&nbsp;<em>Děkujeme za spolupráci a&nbsp;přejeme mnoho úspěchů. Těšíme se na brzké setkání a&nbsp;srdečně zdravíme.</em> Za&nbsp;těmito pozdravnými formulemi píšeme tečku (v&nbsp;méně formální komunikaci eventuálně vykřičník nebo tři tečky).</li>\n</ul>\n<p>&nbsp;&nbsp;</p>",
