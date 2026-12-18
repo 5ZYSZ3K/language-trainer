@@ -34,12 +34,12 @@ import {
 import type { GoverningVerb } from '../src/quizzes/adjective-noun-declension/governing-verbs'
 import { czechGoverningVerbs } from '../src/quizzes/adjective-noun-declension/governing-verbs.cs'
 import { adjectivePartsProblems } from '../src/quizzes/adjective-noun-declension/items'
-import { isText } from '../src/quizzes/adjective-noun-declension/sentence-items'
 import { CZECH_ADJECTIVE_LIST, czechAdjectivesWithNouns, namedNounsAlreadyFitted } from './joins/adjective-noun-declension'
 import { verbGaps, type GapNoun } from './joins/gaps'
 import { parseInput, readFilesBelow } from './joins/join'
+import { listedNames, listEntries } from './joins/list-entries'
 import { POSITION_NAMES, positionGaps, type PositionGapVerb } from './joins/personal-pronoun-declension'
-import { CZECH_NOUN_LIST, CZECH_NOUNS } from './joins/sentence'
+import { CZECH_NOUN_LIST, CZECH_NOUNS, datasetOf } from './joins/sentence'
 
 /** What the report reads of an adjective, an entry of the adjective list: its base form, and the categories it fits and the nouns it names. */
 export interface ReportAdjective extends AdjectiveToFit {
@@ -207,23 +207,18 @@ function readInputs(
   }
   const nounList = listOf(report.nounList, 'nouns')
   const adjectiveList = listOf(report.adjectiveList, 'adjectives')
-  const dataset = parseInput(`data/${datasetPath(report.nouns)}`, data[datasetPath(report.nouns)], problems)
-  const items = isRecord(dataset) && Array.isArray(dataset.items) ? (dataset.items as unknown[]) : undefined
-  if (dataset !== undefined && !items) problems.push(`data/${datasetPath(report.nouns)} has no item list`)
+  const items = datasetOf(report.nouns, data, problems)?.items
   if (!nounList || !adjectiveList || !items) return { nouns: [], adjectives: [], problems }
 
-  /** What `read` makes of each entry of a list, known by its `what` key; an entry it makes nothing of is a problem. */
-  const entriesOf = <Read>(list: readonly unknown[], what: 'noun' | 'adjective', read: (entry: Record<string, unknown>, name: string) => Read | undefined): Read[] => {
-    const seen = new Set<string>()
-    return list.flatMap((entry, i): Read[] => {
-      const name = isRecord(entry) && isText(entry[what]) ? entry[what] : undefined
-      const made = isRecord(entry) && name !== undefined && !seen.has(name) ? read(entry, name) : undefined
-      if (name !== undefined) seen.add(name)
+  /** What `read` makes of each entry of a list (see listEntries); an entry it makes nothing of is a problem. */
+  const entriesOf = <Read>(list: readonly unknown[], what: 'noun' | 'adjective', read: (entry: Record<string, unknown>, name: string) => Read | undefined): Read[] =>
+    listEntries(list, what).flatMap((listed): Read[] => {
+      const made = listed.fault === undefined ? read(listed.entry, listed.name) : undefined
       if (made !== undefined) return [made]
-      problems.push(`${name === undefined ? `${what} list entry ${i + 1}` : `${what} ${JSON.stringify(name)}`} cannot be read (${report.joinCommand} says why)`)
+      const { number, name } = listed
+      problems.push(`${name === undefined ? `${what} list entry ${number}` : `${what} ${JSON.stringify(name)}`} cannot be read (${report.joinCommand} says why)`)
       return []
     })
-  }
 
   const cells = new Map<string, { id: string }[]>()
   for (const item of items) {
@@ -238,7 +233,7 @@ function readInputs(
     return has === undefined || categoriesProblems(entry.categories).length > 0 ? undefined : { prompt, categories: entry.categories as Category[], cells: has }
   })
   // A noun whose entry cannot be read is still a noun of the noun list: naming it is not a second problem.
-  const listed = new Set(nounList.flatMap((entry) => (isRecord(entry) && isText(entry.noun) ? [entry.noun] : [])))
+  const listed = listedNames(nounList, 'noun')
   const adjectives = entriesOf(adjectiveList, 'adjective', (entry): ReportAdjective | undefined => {
     if (adjectivePartsProblems(entry).length > 0) return undefined
     const adjective = entry as unknown as ReportAdjective

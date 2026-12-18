@@ -768,7 +768,8 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                parts and what `--prune` makes of the adjective list (pure, tested), and the command, which with
                `--prune` rewrites that list (tested against a temporary repo)
   joins/       the joined datasets (index.ts: `JOINS`), what a join is, reads and gives (join.ts), what the joins of
-               the sentence quizzes share (sentence.ts), the gaps they only warn about (gaps.ts: every noun of each
+               the sentence quizzes share (sentence.ts), how they and the report walk the entries of the noun list
+               and the adjective list (list-entries.ts), the gaps they only warn about (gaps.ts: every noun of each
                gap), and each join: adjective-noun-declension.ts, the Czech adjectives
                with nouns, which also reads the adjective list, makes the adjective items and warns about an
                adjective that fits no noun or names nouns its categories already fit (which nouns those are, the

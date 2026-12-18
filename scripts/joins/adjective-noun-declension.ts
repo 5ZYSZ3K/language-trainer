@@ -1,4 +1,3 @@
-import { isRecord } from '../../src/core/is-record'
 import { adjectiveFitsNoun, isCategory, type AdjectiveToFit, type Category, type NamedNounToFit } from '../../src/quizzes/adjective-noun-declension/categories'
 import { splitItems } from '../../src/quizzes/adjective-noun-declension/draw'
 import { ADJECTIVE_DECLENSION_GENERATORS, type AdjectiveDeclensionGenerator } from '../../src/quizzes/adjective-noun-declension/generators'
@@ -13,6 +12,7 @@ import { isText } from '../../src/quizzes/adjective-noun-declension/sentence-ite
 import { agreementOf } from '../../src/quizzes/adjective-noun-declension/sentence-page'
 import { partsOf } from '../../src/quizzes/noun-declension'
 import type { Join, JoinResult } from './join'
+import { faultyEntryProblem, listedNames, listEntries } from './list-entries'
 import { czechSentenceJoin, joinSentenceQuiz, VERBS_AS_THEY_ARE, type SentenceJoinInputs, type SentenceNounRules, type SentenceWordRules } from './sentence'
 
 export interface AdjectiveNounJoinInputs extends SentenceJoinInputs {
@@ -100,27 +100,18 @@ function adjectiveRules(adjectiveList: unknown, nounList: unknown, generator: Ad
         problems.push('the adjective list must be a list of adjectives')
         return []
       }
-      const listed = nounsListed(nounList)
-      const seen = new Set<string>()
+      // The nouns of the noun list, whether or not the join could make them: a noun with a problem of its own is still one.
+      const nounsListed = Array.isArray(nounList) ? listedNames(nounList, 'noun') : undefined
       const read: AdjectiveToFit[] = []
       const joined: AdjectiveItem[] = []
 
-      for (const [i, entry] of adjectiveList.entries()) {
-        if (!isRecord(entry)) {
-          problems.push(`adjective list entry ${i + 1} must be an object with an adjective and the categories it fits, the nouns it names or both`)
+      for (const listed of listEntries(adjectiveList, 'adjective')) {
+        if (listed.fault !== undefined) {
+          problems.push(faultyEntryProblem(listed, 'adjective', 'an adjective and the categories it fits, the nouns it names or both'))
           continue
         }
-        const adjective = entry.adjective
-        if (!isText(adjective)) {
-          problems.push(`adjective list entry ${i + 1} has no adjective`)
-          continue
-        }
+        const { entry, name: adjective } = listed
         const what = adjectiveName(adjective)
-        if (seen.has(adjective)) {
-          problems.push(`${what} is in the adjective list twice`)
-          continue
-        }
-        seen.add(adjective)
 
         const before = problems.length
         problems.push(...adjectivePartsProblems(entry).map((problem) => `${what}: ${problem}`))
@@ -128,7 +119,7 @@ function adjectiveRules(adjectiveList: unknown, nounList: unknown, generator: Ad
         read.push(fit)
         for (const noun of fit.nouns) {
           // Without a noun list there is nothing to look a name up in, and the join has said so.
-          if (listed && !listed.has(noun)) problems.push(`${what} names the noun ${JSON.stringify(noun)}, which is not in the noun list`)
+          if (nounsListed && !nounsListed.has(noun)) problems.push(`${what} names the noun ${JSON.stringify(noun)}, which is not in the noun list`)
         }
         const problem = declensionProblem(generator, adjective, nouns.filter((noun) => adjectiveFitsNoun(fit, noun)))
         if (problem !== undefined) problems.push(`${what} cannot be declined in ${problem}`)
@@ -144,15 +135,6 @@ function adjectiveRules(adjectiveList: unknown, nounList: unknown, generator: Ad
       return joined
     },
   }
-}
-
-/**
- * The nouns of the noun list, by the name an adjective names them by, whether or not the join could make them (a noun
- * with a problem of its own is still in the noun list); undefined if the noun list is not a list.
- */
-function nounsListed(nounList: unknown): Set<string> | undefined {
-  if (!Array.isArray(nounList)) return undefined
-  return new Set(nounList.flatMap((entry: unknown) => (isRecord(entry) && typeof entry.noun === 'string' ? [entry.noun] : [])))
 }
 
 /**

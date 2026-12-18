@@ -19,6 +19,7 @@ import { nounCellId, nounDeclensionContract, partsOf, type NounItem, type NounRe
 import { verbPresentTenseContract } from '../../src/quizzes/verb-present-tense'
 import { verbGaps, verbGapWarning } from './gaps'
 import { parseInput, type Join, type JoinResult } from './join'
+import { faultyEntryProblem, listEntries } from './list-entries'
 
 // What the joins of the sentence quizzes share: they read the same noun list, noun and verb datasets and governing
 // verbs, and make the same governing verb items; each makes its nouns its own way (see SentenceNounRules), and
@@ -193,25 +194,15 @@ function joinNouns<Noun extends SentenceNounItem>({ nounList, nouns }: SentenceJ
     return []
   }
   const { valid, invalid } = byPrompt<NounItem>(nouns, (value) => nounDeclensionContract.validateItem(value))
-  const seen = new Set<string>()
   const joined: Noun[] = []
 
-  for (const [i, entry] of nounList.entries()) {
-    if (!isRecord(entry)) {
-      problems.push(`noun list entry ${i + 1} must be an object with a noun, its gender and its categories`)
+  for (const listed of listEntries(nounList, 'noun')) {
+    if (listed.fault !== undefined) {
+      problems.push(faultyEntryProblem(listed, 'noun', 'a noun, its gender and its categories'))
       continue
     }
-    const prompt = entry.noun
-    if (typeof prompt !== 'string' || prompt.trim() === '') {
-      problems.push(`noun list entry ${i + 1} has no noun`)
-      continue
-    }
+    const { entry, name: prompt } = listed
     const noun = `noun ${JSON.stringify(prompt)}`
-    if (seen.has(prompt)) {
-      problems.push(`${noun} is in the noun list twice`)
-      continue
-    }
-    seen.add(prompt)
 
     // Every problem of this noun is listed: a check is left out only where it cannot run.
     const before = problems.length
@@ -373,8 +364,11 @@ function czechSentenceInputs(
   return problems.length > 0 || !nouns || !verbs ? undefined : { nounList, nouns, verbs }
 }
 
-/** The items of a dataset the join reads, or undefined, with the reason, if its file cannot be read. */
-function datasetOf(pool: Pool, data: Readonly<Record<string, string>>, problems: string[]): InputDataset | undefined {
+/**
+ * The items of a dataset a join reads, or the report does (scripts/report-sentences.ts), from the files of data/ as text,
+ * by path; undefined, with the reason, if its file is missing, is not valid JSON or has no item list.
+ */
+export function datasetOf(pool: Pool, data: Readonly<Record<string, string>>, problems: string[]): InputDataset | undefined {
   const where = `data/${datasetPath(pool)}`
   const parsed = parseInput(where, data[datasetPath(pool)], problems)
   if (parsed === undefined) return undefined
