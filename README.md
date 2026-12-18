@@ -947,8 +947,9 @@ still need to be reviewed.
 
 ### Adjectives with nouns
 
-- Each round draws, each uniformly: a noun (never the same one twice in a row, unless there is only one), one of its
-  adjectives, a case, a number, a governing verb of that case that fits the noun, and a person and number for the verb.
+- Each round draws, each uniformly and in this order: a noun (never the same one twice in a row, unless there is only
+  one), a case, a number, an adjective that fits the noun, a governing verb of that case that fits the noun, and a
+  person and number for the verb.
   A case is left to ask for a noun when the filter ticks a form the noun has in it and, unless it is the vocative, some
   governing verb of that case **fits the noun** (the fit rule, see *Data*); the number is one the filter ticks in that
   case and the noun has (`dveře` is always plural, `zdraví` always singular). So with the genitive singular and plural
