@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { CaseId } from '../noun-declension/cells'
 import { allCells, cellsOfCase, type CellFilter } from '../noun-declension/filter'
-import { drawSentence, splitItems, type Draw } from './draw'
-import { advokát, být, dívatSeNa, dveře, otherVerbs, pomáhat, seeded, zdraví } from './test-support'
+import { adjectivesFitting, drawSentence, splitItems, type Draw } from './draw'
+import type { AdjectiveItem } from './items'
+import { adjectiveFor, advokát, být, chytrý, dívatSeNa, dobrý, dřevěný, dveře, otherVerbs, pomáhat, seeded, zdraví } from './test-support'
 
 const all = allCells()
-const items = [advokát, dveře, zdraví, být, pomáhat, dívatSeNa, ...otherVerbs]
-const { nouns, verbs } = splitItems(items)
+const items = [advokát, dveře, zdraví, dobrý, dřevěný, chytrý, být, pomáhat, dívatSeNa, ...otherVerbs]
+const { nouns, adjectives, verbs } = splitItems(items)
 
 /** A filter with both cells of each of `caseIds` ticked, and nothing else. */
 const casesTicked = (...caseIds: CaseId[]): CellFilter => new Set(caseIds.flatMap(cellsOfCase))
@@ -14,21 +15,39 @@ const casesTicked = (...caseIds: CaseId[]): CellFilter => new Set(caseIds.flatMa
 const formOf = (draw: Draw) => `${draw.caseId}-${draw.number}`
 
 /** `count` rounds in a row, each drawn after the one before, as the page does. */
-function draws(filter: CellFilter, count = 300, from = nouns, seed = 1): Draw[] {
+function draws(filter: CellFilter, count = 300, from = nouns, seed = 1, among = adjectives): Draw[] {
   const random = seeded(seed)
   const drawn: Draw[] = []
   for (let i = 0; i < count; i++) {
-    const draw = drawSentence(from, verbs, filter, drawn.at(-1)?.noun, random)
+    const draw = drawSentence(from, among, verbs, filter, drawn.at(-1)?.noun, random)
     if (!draw) break
     drawn.push(draw)
   }
   return drawn
 }
 
+/** The adjectives drawn for `noun` in `drawn`. */
+const adjectivesOf = (drawn: readonly Draw[], noun: unknown) => new Set(drawn.filter((draw) => draw.noun === noun).map((draw) => draw.adjective))
+
 describe('splitItems', () => {
-  it('parts the dataset into its nouns and its governing verbs, each in dataset order', () => {
+  it('parts the dataset into its nouns, its adjectives and its governing verbs, each in dataset order', () => {
     expect(nouns).toEqual([advokát, dveře, zdraví])
+    expect(adjectives).toEqual([dobrý, dřevěný, chytrý])
     expect(verbs).toEqual([být, pomáhat, dívatSeNa, ...otherVerbs])
+  })
+})
+
+describe('adjectivesFitting', () => {
+  it('gives the adjectives that fit a noun, in dataset order: those that name it and those that fit one of its categories', () => {
+    const hodný: AdjectiveItem = { kind: 'adjective', adjective: 'hodný', categories: ['person', 'animal'] }
+    expect(adjectivesFitting([dobrý, dřevěný, hodný, chytrý], advokát)).toEqual([dobrý, hodný, chytrý])
+    expect(adjectivesFitting([dobrý, dřevěný, hodný, chytrý], dveře)).toEqual([dřevěný])
+  })
+
+  it('gives a noun with no category only the adjectives that name it', () => {
+    const každý: AdjectiveItem = { kind: 'adjective', adjective: 'každý', categories: ['person', 'thing', 'idea'] }
+    expect(adjectivesFitting([dobrý, každý], zdraví)).toEqual([dobrý])
+    expect(adjectivesFitting([každý], zdraví)).toEqual([])
   })
 })
 
@@ -69,9 +88,29 @@ describe('drawSentence', () => {
     expect(numbersOf(advokát)).toEqual(new Set(['sg', 'pl']))
   })
 
-  it('draws one of the noun’s own adjectives', () => {
-    for (const draw of draws(all)) expect(draw.noun.adjectives).toContain(draw.adjective)
-    expect(new Set(draws(all).filter((draw) => draw.noun === advokát).map((draw) => draw.adjective))).toEqual(new Set(['dobrý', 'chytrý']))
+  it('draws an adjective that names the noun, and every one that does', () => {
+    const drawn = draws(all)
+    expect(adjectivesOf(drawn, advokát)).toEqual(new Set(['dobrý', 'chytrý']))
+    expect(adjectivesOf(drawn, dveře)).toEqual(new Set(['dřevěný']))
+    expect(adjectivesOf(drawn, zdraví)).toEqual(new Set(['dobrý']))
+  })
+
+  it('draws an adjective that fits one of the noun’s categories, whether or not it names the noun', () => {
+    const hodný: AdjectiveItem = { kind: 'adjective', adjective: 'hodný', categories: ['person', 'animal'] }
+    const těžký: AdjectiveItem = { kind: 'adjective', adjective: 'těžký', categories: ['thing'], nouns: ['zdraví'] }
+    const drawn = draws(all, 300, nouns, 1, [hodný, těžký, chytrý])
+    expect(adjectivesOf(drawn, advokát)).toEqual(new Set(['hodný', 'chytrý']))
+    expect(adjectivesOf(drawn, dveře)).toEqual(new Set(['těžký']))
+    // zdraví has no category: only the adjective that names it is drawn.
+    expect(adjectivesOf(drawn, zdraví)).toEqual(new Set(['těžký']))
+  })
+
+  it('draws the adjective uniformly among those that fit: one that fits by name and by category counts once', () => {
+    const both: AdjectiveItem = { ...adjectiveFor('dobrý', advokát), categories: ['person'] }
+    const drawn = draws(all, 4000, [advokát], 1, [both, chytrý, dřevěný])
+    const share = (adjective: string) => drawn.filter((draw) => draw.adjective === adjective).length / drawn.length
+    expect(share('dobrý')).toBeCloseTo(0.5, 1)
+    expect(share('chytrý')).toBeCloseTo(0.5, 1)
   })
 
   it('never draws the same noun twice in a row, unless there is only one', () => {
@@ -100,7 +139,7 @@ describe('drawSentence', () => {
   it('puts a verb with a subject in the third person in any case, since the subject is', () => {
     const toPomáhat = { ...pomáhat, subject: 'to' }
     const random = seeded(1)
-    const persons = Array.from({ length: 300 }, () => drawSentence(nouns, [toPomáhat], casesTicked('dat'), undefined, random)?.verb?.person)
+    const persons = Array.from({ length: 300 }, () => drawSentence(nouns, adjectives, [toPomáhat], casesTicked('dat'), undefined, random)?.verb?.person)
     expect(new Set(persons)).toEqual(new Set(['3sg', '3pl']))
   })
 
@@ -111,9 +150,9 @@ describe('drawSentence', () => {
   })
 
   it('draws nothing when the filter has nothing ticked, only forms no noun has, or only cases that no governing verb is followed by', () => {
-    expect(drawSentence(nouns, verbs, new Set(), undefined, seeded(1))).toBeUndefined()
-    expect(drawSentence([dveře], verbs, new Set(['gen-sg', 'ins-sg']), undefined, seeded(1))).toBeUndefined()
-    expect(drawSentence(nouns, [být], casesTicked('dat', 'ins'), undefined, seeded(1))).toBeUndefined()
-    expect(drawSentence([], verbs, all, undefined, seeded(1))).toBeUndefined()
+    expect(drawSentence(nouns, adjectives, verbs, new Set(), undefined, seeded(1))).toBeUndefined()
+    expect(drawSentence([dveře], adjectives, verbs, new Set(['gen-sg', 'ins-sg']), undefined, seeded(1))).toBeUndefined()
+    expect(drawSentence(nouns, adjectives, [být], casesTicked('dat', 'ins'), undefined, seeded(1))).toBeUndefined()
+    expect(drawSentence([], adjectives, verbs, all, undefined, seeded(1))).toBeUndefined()
   })
 })

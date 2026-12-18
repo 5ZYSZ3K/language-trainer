@@ -22,8 +22,8 @@ export interface PersonalPronounJoinInputs extends SentenceJoinInputs {
 }
 
 /**
- * The dataset of personal pronouns, joined from the noun list (its adjectives are not read), the noun and verb datasets
- * and the governing verbs (see joinSentenceQuiz): the nouns in noun list order, each without its vocative cells, which
+ * The dataset of personal pronouns, joined from the noun list, the noun and verb datasets and the governing verbs (see
+ * joinSentenceQuiz): the nouns in noun list order, each without its vocative cells, which
  * this quiz never asks, as demonstratives with nouns makes them; then the verbs in module order, each with
  * a reflexive verb's particle kept apart from its forms. Besides what every sentence quiz's join refuses, nothing is
  * made, and every problem is listed, if the table gives no form for a cell a noun has in some position, a plural gender

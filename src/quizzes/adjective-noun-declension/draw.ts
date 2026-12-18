@@ -1,31 +1,46 @@
-import { pickNext } from '../../core/pick'
 import { nounCaseIds, type CaseId } from '../noun-declension/cells'
 import type { CellFilter } from '../noun-declension/filter'
-import type { AdjectiveNounItem, GoverningVerbItem, PairedNounItem } from './items'
-import { drawSentenceOf, splitItems as splitSentenceItems, type SentenceDraw, type SentenceRules } from './sentence-draw'
+import { adjectiveFitsNoun } from './categories'
+import type { AdjectiveItem, AdjectiveNounItem, GoverningVerbItem, SentenceNounItem } from './items'
+import { drawSentenceOf, pick, type SentenceDraw, type SentenceRules } from './sentence-draw'
 
 /** What one round asks: an adjective with its noun, in a case and a number, after a governing verb's form. */
-export type Draw = SentenceDraw<PairedNounItem, 'adjective', CaseId>
+export type Draw = SentenceDraw<SentenceNounItem, 'adjective', CaseId>
 
-/** The draw of adjectives with nouns: one of the noun's adjectives in the first blank, in any of the seven cases. */
-export const ADJECTIVE_DRAW: SentenceRules<PairedNounItem, 'adjective', CaseId> = {
+/**
+ * The adjectives that fit `noun`, in dataset order: those that name it and those that fit one of its categories (see
+ * adjectiveFitsNoun). The join leaves no noun of the dataset without one.
+ */
+export const adjectivesFitting = (adjectives: readonly AdjectiveItem[], noun: SentenceNounItem): AdjectiveItem[] =>
+  adjectives.filter((adjective) => adjectiveFitsNoun(adjective, noun))
+
+/**
+ * The draw of adjectives with nouns: in the first blank one of `adjectives`, the dataset's, that fits the noun, each as
+ * likely as another, in any of the seven cases.
+ */
+export const adjectiveDraw = (adjectives: readonly AdjectiveItem[]): SentenceRules<SentenceNounItem, 'adjective', CaseId> => ({
   kind: 'adjective',
   cases: nounCaseIds,
-  baseForm: (noun, _caseId, random) => pickNext(noun.adjectives, undefined, random),
-}
+  baseForm: (noun, _caseId, random) => pick(adjectivesFitting(adjectives, noun), random).adjective,
+})
 
-/** The dataset's nouns and its governing verbs, each in dataset order. */
-export const splitItems = (items: readonly AdjectiveNounItem[]): { nouns: PairedNounItem[]; verbs: GoverningVerbItem[] } => splitSentenceItems(items)
+/** The dataset's nouns, its adjectives and its governing verbs, each in dataset order. */
+export const splitItems = (items: readonly AdjectiveNounItem[]): { nouns: SentenceNounItem[]; adjectives: AdjectiveItem[]; verbs: GoverningVerbItem[] } => ({
+  nouns: items.filter((item) => item.kind === 'noun'),
+  adjectives: items.filter((item) => item.kind === 'adjective'),
+  verbs: items.filter((item) => item.kind === 'verb'),
+})
 
 /**
  * A new round, each part drawn uniformly in turn: a noun (never `previous` again, unless it is the only one), a case, a
- * number, one of the noun's adjectives, a governing verb of that case that fits the noun and a person and number for the
- * verb (see drawSentenceOf, the draw every sentence quiz shares). Undefined when nothing is left to draw.
+ * number, one of `adjectives` that fits the noun, a governing verb of that case that fits the noun and a person and
+ * number for the verb (see drawSentenceOf, the draw every sentence quiz shares). Undefined when nothing is left to draw.
  */
 export const drawSentence = (
-  nouns: readonly PairedNounItem[],
+  nouns: readonly SentenceNounItem[],
+  adjectives: readonly AdjectiveItem[],
   verbs: readonly GoverningVerbItem[],
   filter: CellFilter,
-  previous: PairedNounItem | undefined,
+  previous: SentenceNounItem | undefined,
   random: () => number,
-): Draw | undefined => drawSentenceOf(ADJECTIVE_DRAW, nouns, verbs, filter, previous, random)
+): Draw | undefined => drawSentenceOf(adjectiveDraw(adjectives), nouns, verbs, filter, previous, random)

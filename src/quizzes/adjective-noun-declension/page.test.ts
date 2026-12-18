@@ -2,29 +2,29 @@ import { describe, expect, it } from 'vitest'
 import type { CaseId } from '../noun-declension/cells'
 import { allCells, cellsOfCase } from '../noun-declension/filter'
 import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
-import type { AdjectiveNounItem, GoverningVerbItem, PairedNounItem } from './items'
+import type { AdjectiveItem, AdjectiveNounItem, GoverningVerbItem, SentenceNounItem } from './items'
 import { SentencePage } from './page'
 import { PREPOSITION_RULES } from './prepositions'
-import { advokát, bydletV, být, dívatSeNa, mluvitS, otherVerbs, pomáhat, zdraví, žítBez } from './test-support'
+import { adjectiveFor, advokát, bydletV, být, dívatSeNa, dobrý, dřevěný, dveře, mluvitS, otherVerbs, pomáhat, zdraví, žítBez } from './test-support'
 
 // The page without its DOM: mount.ts draws what this model says and hands it every key press and click.
 
 const czech = ADJECTIVE_DECLENSION_GENERATORS.cs!
-const dobrýAdvokát: PairedNounItem = { ...advokát, adjectives: ['dobrý'] }
-const dítě: PairedNounItem = {
+const dítě: SentenceNounItem = {
   kind: 'noun',
   prompt: 'dítě',
   gender: 's.',
   pluralGender: 'ž.',
   categories: ['person'],
-  adjectives: ['malý'],
   cells: [{ id: 'nom-pl', acceptedForms: [{ value: 'děti' }] }],
 }
+const malý = adjectiveFor('malý', dítě)
 
 /**
  * A page over `items` with `saved` settings. `random` is 0 unless given, so every draw takes the first choice there is:
- * the first noun (other than the one before), its first adjective, the first case with a ticked form, singular if it is
- * ticked and the noun has it, the first verb of the case, the 1st person.
+ * the first noun (other than the one before), the first adjective that fits it (`dobrý` names advokát and zdraví), the
+ * first case with a ticked form, singular if it is ticked and the noun has it, the first verb of the case, the 1st
+ * person.
  */
 function pageOf(items: readonly AdjectiveNounItem[], saved?: unknown, random = () => 0) {
   const records: [string, boolean][] = []
@@ -46,18 +46,18 @@ const dative = saved('dat')
 
 describe('a sentence', () => {
   it('shows the adjective and the noun in their base forms, the case and the number, and the verb form, capitalised', () => {
-    const { page } = pageOf([dobrýAdvokát, pomáhat], dative)
+    const { page } = pageOf([advokát, dobrý,pomáhat], dative)
     expect(page.sentence).toEqual({ adjective: 'dobrý', noun: 'advokát', caseId: 'dat', number: 'sg', lead: 'Pomáhám', end: '.' })
   })
 
   it('puts the preposition after the verb form, reflexive particle included', () => {
-    const { page } = pageOf([dobrýAdvokát, dívatSeNa], saved('acc'))
+    const { page } = pageOf([advokát, dobrý,dívatSeNa], saved('acc'))
     expect(page.sentence?.lead).toBe('Dívám se na')
   })
 
   it('puts a non-syllabic preposition in the form the adjective needs, whatever the noun: Mluvím se strašným, s dobrým zdravím', () => {
-    const leadOf = (adjective: string, noun: PairedNounItem, verb: GoverningVerbItem) =>
-      pageOf([{ ...noun, adjectives: [adjective] }, verb], saved(verb.case)).page.sentence?.lead
+    const leadOf = (adjective: string, noun: SentenceNounItem, verb: GoverningVerbItem) =>
+      pageOf([noun, adjectiveFor(adjective, noun), verb], saved(verb.case)).page.sentence?.lead
     expect(leadOf('strašný', advokát, mluvitS)).toBe('Mluvím se')
     // zdravím alone would take se: the adjective after the preposition decides, not the noun.
     expect(leadOf('dobrý', zdraví, mluvitS)).toBe('Mluvím s')
@@ -68,26 +68,38 @@ describe('a sentence', () => {
   })
 
   it('puts a syllabic preposition in its form without e before an adjective, which is never in the table: Žiji bez ___ ___. for starý', () => {
-    const { page } = pageOf([{ ...advokát, adjectives: ['starý'] }, žítBez], saved('gen'))
+    const { page } = pageOf([advokát, adjectiveFor('starý', advokát), žítBez], saved('gen'))
     expect(page.sentence?.lead).toBe('Žiji bez')
   })
 
   it('in the nominative, puts to before být, which agrees with the noun: To je dobrý advokát, To jsou malé děti', () => {
-    expect(pageOf([dobrýAdvokát, být], saved('nom')).page.sentence?.lead).toBe('To je')
-    const { page } = pageOf([dítě, být], saved('nom'))
+    expect(pageOf([advokát, dobrý,být], saved('nom')).page.sentence?.lead).toBe('To je')
+    const { page } = pageOf([dítě, malý, být], saved('nom'))
     expect(page.sentence).toMatchObject({ number: 'pl', lead: 'To jsou' })
     // děti agree in the feminine plural: malé, not malá.
     page.enter(0, 'malá')
     expect(page.fields[0]).toEqual({ state: 'wrong', acceptedForms: ['malé'] })
   })
 
+  it('takes its adjective from the dataset’s adjective items: one that fits the noun, by one of its categories or by its name', () => {
+    const hodný: AdjectiveItem = { kind: 'adjective', adjective: 'hodný', categories: ['animal', 'person'] }
+    // dřevěný comes first in the dataset, but names only dveře; hodný fits a person.
+    const { page } = pageOf([advokát, dveře, dřevěný, hodný, pomáhat], dative)
+    expect(page.sentence).toMatchObject({ adjective: 'hodný', noun: 'advokát' })
+    page.checkAll(['', ''])
+    expect(page.fields[0]).toEqual({ state: 'wrong', acceptedForms: ['hodnému'] })
+    // The next noun is dveře, which no category of hodný fits: the adjective that names it.
+    page.start()
+    expect(page.sentence).toMatchObject({ adjective: 'dřevěný', noun: 'dveře', number: 'pl' })
+  })
+
   it('in the vocative, has no verb and ends with an exclamation mark', () => {
-    const { page } = pageOf([dobrýAdvokát, pomáhat], saved('voc'))
+    const { page } = pageOf([advokát, dobrý,pomáhat], saved('voc'))
     expect(page.sentence).toMatchObject({ caseId: 'voc', lead: '', end: '!' })
   })
 
   it('has two open fields, the adjective and the noun, whose accepted forms come from the generator and the noun’s cell', () => {
-    const { page } = pageOf([dobrýAdvokát, pomáhat], dative)
+    const { page } = pageOf([advokát, dobrý,pomáhat], dative)
     expect(page.fields.map((field) => field.state)).toEqual(['open', 'open'])
     page.checkAll(['', ''])
     expect(page.fields).toEqual([
@@ -99,7 +111,7 @@ describe('a sentence', () => {
 
 describe('Enter', () => {
   it('checks the field it is in and moves to the next open one; once both are checked, it starts the next sentence', () => {
-    const { page } = pageOf([dobrýAdvokát, zdraví, pomáhat], dative)
+    const { page } = pageOf([advokát, zdraví, dobrý, pomáhat], dative)
     expect(page.sentence?.noun).toBe('advokát')
     expect(page.enter(0, 'dobrému')).toBe(1)
     expect(page.fields[0]?.state).toBe('correct')
@@ -115,7 +127,7 @@ describe('Enter', () => {
   })
 
   it('in an empty field checks nothing and moves on to the next open field, or stays when there is none', () => {
-    const { page, records } = pageOf([dobrýAdvokát, pomáhat], dative)
+    const { page, records } = pageOf([advokát, dobrý,pomáhat], dative)
     expect(page.enter(0, '  ')).toBe(1)
     expect(page.fields[0]?.state).toBe('open')
     page.enter(0, 'dobrému')
@@ -125,7 +137,7 @@ describe('Enter', () => {
   })
 
   it('in the noun field first, checks it and goes back to the adjective', () => {
-    const { page } = pageOf([dobrýAdvokát, pomáhat], dative)
+    const { page } = pageOf([advokát, dobrý,pomáhat], dative)
     expect(page.enter(1, 'advokátovi')).toBe(0)
     expect(page.fields.map((field) => field.state)).toEqual(['open', 'correct'])
   })
@@ -133,7 +145,7 @@ describe('Enter', () => {
 
 describe('the meters', () => {
   it('count each checked adjective and noun field, and each completed sentence, fully correct or not', () => {
-    const { page, records } = pageOf([dobrýAdvokát, zdraví, pomáhat], dative)
+    const { page, records } = pageOf([advokát, zdraví, dobrý, pomáhat], dative)
     page.enter(0, 'Dobrému ')
     page.enter(1, 'advokátu')
     expect(records).toEqual([
@@ -152,7 +164,7 @@ describe('the meters', () => {
   })
 
   it('count both fields with Check all, which counts an empty one as wrong, and complete the sentence', () => {
-    const { page, records } = pageOf([dobrýAdvokát, pomáhat], dative)
+    const { page, records } = pageOf([advokát, dobrý,pomáhat], dative)
     page.checkAll(['dobrému', ''])
     expect(records).toEqual([
       ['adjectives', true],
@@ -165,7 +177,7 @@ describe('the meters', () => {
   })
 
   it('count only what a skipped sentence checked, and never complete it', () => {
-    const { page, records } = pageOf([dobrýAdvokát, zdraví, pomáhat], dative)
+    const { page, records } = pageOf([advokát, zdraví, dobrý, pomáhat], dative)
     page.enter(0, 'dobrého')
     page.start()
     expect(records).toEqual([['adjectives', false]])
@@ -176,7 +188,7 @@ describe('the meters', () => {
 
 describe('the filter dialog', () => {
   it('opens on the saved filter of forms, a case and a number each', () => {
-    const { page } = pageOf([dobrýAdvokát, pomáhat], { cells: ['dat-pl', 'ins-sg'] })
+    const { page } = pageOf([advokát, dobrý,pomáhat], { cells: ['dat-pl', 'ins-sg'] })
     expect(page.filter).toEqual(new Set(['dat-pl', 'ins-sg']))
     page.openFilter()
     expect(page.filterDraft.ticked).toEqual(new Set(['dat-pl', 'ins-sg']))
@@ -184,7 +196,7 @@ describe('the filter dialog', () => {
 
   it('ticks every form when nothing is saved, or what an older build saved (its filter of cases, never published)', () => {
     for (const value of [undefined, { cases: ['dat', 'ins'] }, { cases: [] }]) {
-      const { page } = pageOf([dobrýAdvokát, pomáhat], value)
+      const { page } = pageOf([advokát, dobrý,pomáhat], value)
       expect(page.filter, JSON.stringify(value)).toEqual(allCells())
       page.openFilter()
       expect(page.filterDraft.ticked, JSON.stringify(value)).toEqual(allCells())
@@ -192,14 +204,14 @@ describe('the filter dialog', () => {
   })
 
   it('asks only for the number the filter ticks: with only the dative plural, Pomáhám dobrým advokátům', () => {
-    const { page } = pageOf([dobrýAdvokát, pomáhat], { cells: ['dat-pl'] })
+    const { page } = pageOf([advokát, dobrý,pomáhat], { cells: ['dat-pl'] })
     expect(page.sentence).toMatchObject({ caseId: 'dat', number: 'pl', lead: 'Pomáhám' })
     page.checkAll(['', ''])
     expect(page.fields.map((field) => field.acceptedForms)).toEqual([['dobrým'], ['advokátům']])
   })
 
   it('applies the choice when it closes, saves it for the pool and starts a new sentence, if anything changed', () => {
-    const { page, saved } = pageOf([dobrýAdvokát, zdraví, pomáhat, ...otherVerbs], dative)
+    const { page, saved } = pageOf([advokát, zdraví, dobrý, pomáhat, ...otherVerbs], dative)
     page.openFilter()
     page.filterDraft.toggleCase('dat')
     page.filterDraft.set('ins-sg', true)
@@ -209,7 +221,7 @@ describe('the filter dialog', () => {
   })
 
   it('saves a column the same way: the forms of a number, in display order', () => {
-    const { page, saved } = pageOf([dobrýAdvokát, zdraví, pomáhat, ...otherVerbs], dative)
+    const { page, saved } = pageOf([advokát, zdraví, dobrý, pomáhat, ...otherVerbs], dative)
     page.openFilter()
     page.filterDraft.clearAll()
     page.filterDraft.toggleNumber('pl')
@@ -220,7 +232,7 @@ describe('the filter dialog', () => {
   })
 
   it('changes nothing when it closes with the same ticks', () => {
-    const { page, saved } = pageOf([dobrýAdvokát, zdraví, pomáhat], dative)
+    const { page, saved } = pageOf([advokát, zdraví, dobrý, pomáhat], dative)
     page.enter(0, 'dobrému')
     page.openFilter()
     page.filterDraft.selectAll()
@@ -234,7 +246,7 @@ describe('the filter dialog', () => {
   })
 
   it('with nothing ticked, leaves nothing to ask for: no sentence, Check all disabled, Next sentence highlighted, nothing scored', () => {
-    const { page, records, saved } = pageOf([dobrýAdvokát, pomáhat], dative)
+    const { page, records, saved } = pageOf([advokát, dobrý,pomáhat], dative)
     page.openFilter()
     page.filterDraft.clearAll()
     expect(page.closeFilter()).toBe(true)
@@ -251,7 +263,7 @@ describe('the filter dialog', () => {
   })
 
   it('with only forms no noun has ticked, leaves nothing to ask for either, and scores nothing', () => {
-    const { page, records } = pageOf([zdraví, pomáhat], dative)
+    const { page, records } = pageOf([zdraví, dobrý, pomáhat], dative)
     page.openFilter()
     page.filterDraft.clearAll()
     page.filterDraft.toggleNumber('pl')
@@ -263,6 +275,6 @@ describe('the filter dialog', () => {
   })
 
   it('with nothing ticked saved for the pool, starts with nothing to ask for', () => {
-    expect(pageOf([dobrýAdvokát, pomáhat], { cells: [] }).page.sentence).toBeUndefined()
+    expect(pageOf([advokát, dobrý,pomáhat], { cells: [] }).page.sentence).toBeUndefined()
   })
 })

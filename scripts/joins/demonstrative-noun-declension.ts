@@ -8,8 +8,8 @@ export interface DemonstrativeNounJoinInputs extends SentenceJoinInputs {
 }
 
 /**
- * The dataset of demonstratives with nouns, joined from the noun list (its adjectives are not read), the noun and verb
- * datasets and the governing verbs (see joinSentenceQuiz): the nouns in noun list order, each without its vocative
+ * The dataset of demonstratives with nouns, joined from the noun list, the noun and verb datasets and the governing
+ * verbs (see joinSentenceQuiz): the nouns in noun list order, each without its vocative
  * cells, which this quiz never asks, then the verbs in module order. Besides what every sentence quiz's join
  * refuses, nothing is made, and every problem is listed, if the table gives no form for a cell a noun has, or a plural
  * gender is not one the table knows.

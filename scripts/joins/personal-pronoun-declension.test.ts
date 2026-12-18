@@ -57,8 +57,8 @@ const governingVerbs: GoverningVerb[] = [
 
 const inputs = (change: Partial<PersonalPronounJoinInputs> = {}): PersonalPronounJoinInputs => ({
   nounList: [
-    { noun: 'advokát', gender: 'm. živ.', categories: ['person'], adjectives: ['dobrý', 'chytrý'] },
-    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'], adjectives: ['malý'] },
+    { noun: 'advokát', gender: 'm. živ.', categories: ['person'] },
+    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'] },
   ],
   nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, noha, vedoucí] },
   verbs: { name: 'cs/prirucka/verb-present-tense', items: verbs },
@@ -85,7 +85,7 @@ describe('joinPersonalPronouns', () => {
     ])
   })
 
-  it('makes a noun as demonstratives with nouns does: its categories, no adjectives, no vocative cells, no non-final variants, no remarks', () => {
+  it('makes a noun as demonstratives with nouns does: its categories, no vocative cells, no non-final variants, no remarks', () => {
     const [advokátItem, dítěItem] = joinPersonalPronouns(inputs()).items
     expect(advokátItem).toEqual({
       kind: 'noun',

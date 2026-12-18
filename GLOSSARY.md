@@ -53,9 +53,9 @@ joined dataset.
 
 **Joined dataset**:
 A manual dataset that a join makes from other datasets and hand-written input, rather than one scraped or written by
-hand: adjectives with nouns takes its nouns' forms, its verbs' forms and the adjectives paired with each noun, and
-demonstratives with nouns, personal pronouns and possessives with nouns the same without the adjectives. The build
-refuses one that differs from what its join would make of its inputs now.
+hand: adjectives with nouns takes its nouns' forms and categories, its verbs' forms and its adjectives, each with the
+nouns it fits, and demonstratives with nouns, personal pronouns and possessives with nouns the same without the
+adjectives. The build refuses one that differs from what its join would make of its inputs now.
 
 **Join**:
 The build-time step that makes one joined dataset from its inputs, as an adapter makes a scraped one; also one run of
@@ -67,10 +67,11 @@ _Avoid_: merge, generate
 
 **Item**:
 One thing a quiz can ask about: a word with its cells (verbs, nouns), a number range (numerals), a noun of a sentence
-quiz with its categories, and in adjectives with nouns the adjectives it may be paired with, or a Polish word or phrase
-with the one cell of its translations (translation from Polish). The dataset of a sentence quiz also holds its governing
-verbs as items, each with the forms its sentences show and the categories it fits, if it says any; they frame a round
-but are never asked about.
+quiz with its categories, or a Polish word or phrase with the one cell of its translations (translation from Polish).
+The dataset of adjectives with nouns also holds its adjectives as items, each with the categories it fits, the nouns it
+names, or both: a round on a noun takes an adjective that fits it. The dataset of a sentence quiz also holds its
+governing verbs as items, each with the forms its sentences show and the categories it fits, if it says any; they frame
+a round but are never asked about.
 _Avoid_: entry, card, question, word (numerals items are not words)
 
 **Prompt**:
@@ -222,7 +223,7 @@ version.
 **Sentence quiz**:
 A quiz type whose round is a sentence built around a governing verb: adjectives with nouns, demonstratives with nouns,
 personal pronouns and possessives with nouns. They take their nouns from one list, the noun list, and share the
-governing verbs.
+governing verbs. Adjectives with nouns takes its adjectives from a list of its own, the adjective list.
 
 **Sentence**:
 What a round of a sentence quiz shows: a governing verb's form, after its subject and with its preposition if it has
@@ -289,10 +290,11 @@ _Avoid_: owner (that is the repository's maintainer)
 ### Building the data
 
 **List**:
-The input that alone decides which words a dataset holds, for one language: the words a scrape fetches, by prompt, or
-the noun list, the nouns of the sentence quizzes, each with its categories and the adjectives it may be paired with,
-which the join of every sentence quiz takes (only adjectives with nouns takes the adjectives). A word removed from it is
-removed from the data at the next scrape or join.
+The input that alone decides which words a dataset holds, for one language: the words a scrape fetches, by prompt; the
+noun list, the nouns of the sentence quizzes, each with its categories, which the join of every sentence quiz takes; or
+the adjective list, the adjectives of adjectives with nouns, each with the categories it fits, the nouns it names, or
+both, which only the join of adjectives with nouns takes. A word removed from it is removed from the data at the next
+scrape or join.
 _Avoid_: vocabulary, word bank
 
 **Vocabulary**:

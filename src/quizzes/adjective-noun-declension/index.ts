@@ -9,11 +9,12 @@ export {
   adjectiveNounContract,
   GOVERNING_CASES,
   PERSONS,
+  type AdjectiveItem,
   type AdjectiveNounItem,
   type GoverningCase,
   type GoverningVerbItem,
-  type PairedNounItem,
   type Person,
+  type SentenceNounItem,
 } from './items'
 export { caseLabelKey, formText, numberLabelKey } from './texts'
 
@@ -26,7 +27,7 @@ const meters: readonly Meter<AdjectiveNounTextKey>[] = [
 
 /**
  * Decline an adjective together with its noun, in the case a sentence's governing verb asks for. The items are the
- * nouns, each with the adjectives it may be paired with, and the governing verbs (a joined dataset); the adjective's
+ * nouns, the adjectives, each saying which nouns it fits, and the governing verbs (a joined dataset); the adjective's
  * accepted forms come from the language's adjective declension generator.
  */
 export const adjectiveNounDeclension: QuizType<AdjectiveNounItem> = {

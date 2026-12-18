@@ -54,8 +54,8 @@ const governingVerbs: GoverningVerb[] = [
 
 const inputs = (change: Partial<PossessiveNounJoinInputs> = {}): PossessiveNounJoinInputs => ({
   nounList: [
-    { noun: 'advokát', gender: 'm. živ.', categories: ['person'], adjectives: ['dobrý', 'chytrý'] },
-    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'], adjectives: ['malý'] },
+    { noun: 'advokát', gender: 'm. živ.', categories: ['person'] },
+    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'] },
   ],
   nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, noha, vedoucí] },
   verbs: { name: 'cs/prirucka/verb-present-tense', items: verbs },
@@ -77,7 +77,7 @@ describe('joinPossessivesWithNouns', () => {
     ])
   })
 
-  it('makes the nouns of demonstratives with nouns: a gender, a plural gender only when the noun list gives one, the categories, no adjectives', () => {
+  it('makes the nouns of demonstratives with nouns: a gender, a plural gender only when the noun list gives one, the categories and the cells', () => {
     const [advokátItem, dítěItem] = joinPossessivesWithNouns(inputs()).items
     expect(Object.keys(advokátItem!)).toEqual(['kind', 'prompt', 'gender', 'categories', 'cells'])
     expect(dítěItem).toEqual({

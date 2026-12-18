@@ -8,8 +8,8 @@ export interface PossessiveNounJoinInputs extends SentenceJoinInputs {
 }
 
 /**
- * The dataset of possessives with nouns, joined from the noun list (its adjectives are not read), the noun and verb
- * datasets and the governing verbs (see joinSentenceQuiz): exactly the items of demonstratives with nouns, the nouns in
+ * The dataset of possessives with nouns, joined from the noun list, the noun and verb datasets and the governing verbs
+ * (see joinSentenceQuiz): exactly the items of demonstratives with nouns, the nouns in
  * noun list order, each without its vocative cells, which this quiz never asks, then the verbs in module order.
  * Besides what every sentence quiz's join refuses, nothing is made, and every problem is listed, if the table gives no
  * form of one of its pronouns for a cell a noun has, or a plural gender is not one the table knows.

@@ -14,8 +14,8 @@ export interface SentenceRules<Noun extends SentenceNounItem, Kind extends strin
   /** The cases the quiz offers, in case order: a round asks only for these, and the filter shows only their rows. */
   readonly cases: readonly C[]
   /**
-   * The base form of the first blank's word in a round on `noun` in `caseId`: one of its adjectives, or always `ten`,
-   * whatever the case.
+   * The base form of the first blank's word in a round on `noun` in `caseId`: an adjective that fits it, or always
+   * `ten`, whatever the case.
    */
   baseForm(noun: Noun, caseId: C, random: () => number): string
 }

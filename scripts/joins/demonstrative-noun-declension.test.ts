@@ -55,8 +55,8 @@ const governingVerbs: GoverningVerb[] = [
 
 const inputs = (change: Partial<DemonstrativeNounJoinInputs> = {}): DemonstrativeNounJoinInputs => ({
   nounList: [
-    { noun: 'advokát', gender: 'm. živ.', categories: ['person'], adjectives: ['dobrý', 'chytrý'] },
-    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'], adjectives: ['malý'] },
+    { noun: 'advokát', gender: 'm. živ.', categories: ['person'] },
+    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'] },
   ],
   nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, noha, vedoucí] },
   verbs: { name: 'cs/prirucka/verb-present-tense', items: verbs },
@@ -82,7 +82,7 @@ describe('joinDemonstrativesWithNouns', () => {
     ])
   })
 
-  it('gives a noun its gender, its plural gender only when the noun list gives one, its categories and its cells, but not its adjectives', () => {
+  it('gives a noun its gender, its plural gender only when the noun list gives one, its categories and its cells', () => {
     const [advokátItem, dítěItem] = joinDemonstrativesWithNouns(inputs()).items
     expect(Object.keys(advokátItem!)).toEqual(['kind', 'prompt', 'gender', 'categories', 'cells'])
     expect(dítěItem).toEqual({
@@ -119,16 +119,12 @@ describe('joinDemonstrativesWithNouns', () => {
     expect(nohaItem).toMatchObject({ cells: [cell('nom-sg', 'noha'), cell('gen-pl', 'noh', 'nohou')] })
   })
 
-  it('reads no adjectives: a noun list entry without them, or with a list that adjectives with nouns refuses, is joined', () => {
-    const { problems } = joinDemonstrativesWithNouns(
-      inputs(
-        nounListWith(
-          { noun: 'advokát', gender: 'm. živ.', categories: ['person'] },
-          { noun: 'dítě', gender: 's.', categories: ['person'], adjectives: ['rychle', 'rychle'] },
-        ),
-      ),
+  it('reads nothing of a noun list entry but its noun, its genders and its categories: whatever else it holds, the noun is joined without it', () => {
+    const { items, problems } = joinDemonstrativesWithNouns(
+      inputs(nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['person'] }, { noun: 'dítě', gender: 's.', categories: ['person'], note: ['dítě', 3] })),
     )
     expect(problems).toEqual([])
+    expect(Object.keys(items[1]!)).toEqual(['kind', 'prompt', 'gender', 'categories', 'cells'])
   })
 
   it('makes a governing verb exactly as adjectives with nouns does', () => {

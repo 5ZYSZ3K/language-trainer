@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CaseId } from '../noun-declension/cells'
 import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
-import type { PairedNounItem } from './items'
+import type { SentenceNounItem } from './items'
 import { SentencePage } from './page'
 import { PREPOSITION_RULES } from './prepositions'
 import { answerLineNodes, twoFieldView } from './sentence-mount'
@@ -24,7 +24,7 @@ describe('the round of a sentence quiz of two fields', () => {
   })
 
   it('without a page, which shows no round, gives the first field no label key rather than one without its kind', () => {
-    expect(labels(twoFieldView<PairedNounItem, 'adjective', CaseId>(undefined, t).html)).toEqual(['field.noun'])
+    expect(labels(twoFieldView<SentenceNounItem, 'adjective', CaseId>(undefined, t).html)).toEqual(['field.noun'])
   })
 })
 

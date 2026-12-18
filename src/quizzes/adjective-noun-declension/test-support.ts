@@ -1,17 +1,16 @@
-import type { GoverningCase, GoverningVerbItem, PairedNounItem } from './items'
+import type { AdjectiveItem, GoverningCase, GoverningVerbItem, SentenceNounItem } from './items'
 
 // Small items of adjectives with nouns, as the join makes them, for the tests of the draw and the page. The nouns have
-// the categories the noun list gives them.
+// the categories the noun list gives them, and each adjective names the nouns it fits, as the adjective list does.
 
 const cells = (forms: Record<string, string | string[]>) =>
   Object.entries(forms).map(([id, values]) => ({ id, acceptedForms: [values].flat().map((value) => ({ value })) }))
 
-export const advokát: PairedNounItem = {
+export const advokát: SentenceNounItem = {
   kind: 'noun',
   prompt: 'advokát',
   gender: 'm. živ.',
   categories: ['person'],
-  adjectives: ['dobrý', 'chytrý'],
   cells: cells({
     'nom-sg': 'advokát',
     'gen-sg': 'advokáta',
@@ -31,24 +30,35 @@ export const advokát: PairedNounItem = {
 }
 
 /** Plural only. */
-export const dveře: PairedNounItem = {
+export const dveře: SentenceNounItem = {
   kind: 'noun',
   prompt: 'dveře',
   gender: 'ž.',
   categories: ['thing'],
-  adjectives: ['dřevěný'],
   cells: cells({ 'nom-pl': 'dveře', 'gen-pl': 'dveří', 'dat-pl': 'dveřím', 'acc-pl': 'dveře', 'voc-pl': 'dveře', 'loc-pl': 'dveřích', 'ins-pl': 'dveřmi' }),
 }
 
-/** Singular only, and a noun with no category. */
-export const zdraví: PairedNounItem = {
+/** Singular only, and a noun with no category: only an adjective that names it fits it. */
+export const zdraví: SentenceNounItem = {
   kind: 'noun',
   prompt: 'zdraví',
   gender: 's.',
   categories: [],
-  adjectives: ['dobrý'],
   cells: cells({ 'nom-sg': 'zdraví', 'gen-sg': 'zdraví', 'dat-sg': 'zdraví', 'acc-sg': 'zdraví', 'voc-sg': 'zdraví', 'loc-sg': 'zdraví', 'ins-sg': 'zdravím' }),
 }
+
+/** An adjective that fits the nouns it names (`nouns`, items or prompts), whatever their categories. */
+export const adjectiveFor = (adjective: string, ...nouns: (SentenceNounItem | string)[]): AdjectiveItem => ({
+  kind: 'adjective',
+  adjective,
+  nouns: nouns.map((noun) => (typeof noun === 'string' ? noun : noun.prompt)),
+})
+
+/** The adjectives of the three nouns, in adjective list order: advokát has dobrý and chytrý, dveře dřevěný, zdraví dobrý. */
+export const dobrý = adjectiveFor('dobrý', advokát, zdraví)
+export const dřevěný = adjectiveFor('dřevěný', dveře)
+export const chytrý = adjectiveFor('chytrý', advokát)
+export const adjectives: AdjectiveItem[] = [dobrý, dřevěný, chytrý]
 
 const verb = (name: string, caseId: GoverningCase, stem: string, preposition?: string): GoverningVerbItem => ({
   kind: 'verb',
