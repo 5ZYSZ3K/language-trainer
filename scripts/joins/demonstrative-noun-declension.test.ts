@@ -2,6 +2,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { Variant } from '../../src/core/cell'
+import type { Category } from '../../src/quizzes/adjective-noun-declension/categories'
 import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/governing-verbs'
 import { DEMONSTRATIVE_TABLES } from '../../src/quizzes/demonstrative-noun-declension'
 import { checkJoins, readDataFiles } from '../check-data'
@@ -63,7 +64,11 @@ const inputs = (change: Partial<DemonstrativeNounJoinInputs> = {}): Demonstrativ
   table: czech,
   ...change,
 })
+/** The governing verbs, those named in `categories` fitting only these categories. */
+const fitting = (categories: Readonly<Record<string, Category[]>>): GoverningVerb[] =>
+  governingVerbs.map((entry) => (entry.verb in categories ? { ...entry, categories: categories[entry.verb]! } : entry))
 const problemsOf = (change: Partial<DemonstrativeNounJoinInputs>) => joinDemonstrativesWithNouns(inputs(change)).problems
+const warningsOf = (change: Partial<DemonstrativeNounJoinInputs>) => joinDemonstrativesWithNouns(inputs(change)).warnings
 const nounListWith = (...entries: unknown[]) => ({ nounList: entries })
 const KNOWN =
   'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
@@ -275,6 +280,75 @@ describe('joinDemonstrativesWithNouns', () => {
       ])
     })
   })
+
+  describe('only warns, and makes the dataset all the same, about', () => {
+    it('the nouns that have a form in a case but no governing verb of that case that fits them, one line per case', () => {
+      // advokát, a person, has a dative and an instrumental; dítě, a person too, has neither, so it lacks nothing there.
+      const { items, problems, warnings } = joinDemonstrativesWithNouns(inputs({ governingVerbs: fitting({ pomáhat: ['animal'], hýbat: ['thing', 'animal'] }) }))
+      expect(problems).toEqual([])
+      expect(items).toHaveLength(8)
+      expect(warnings).toEqual([
+        '1 noun is never asked in dat: no governing verb fits it (advokát)',
+        '1 noun is never asked in ins: no governing verb fits it (advokát)',
+      ])
+    })
+
+    it('with the count of such nouns and the first five of them, in noun list order', () => {
+      const clothes = [
+        { noun: 'čepice', gender: 'ž.' },
+        { noun: 'kalhotky', gender: 'ž.' },
+        { noun: 'kožich', gender: 'm. neživ.' },
+        { noun: 'minisukně', gender: 'ž.' },
+        { noun: 'oděv', gender: 'm. neživ.' },
+        { noun: 'plášť', gender: 'm. neživ.' },
+        { noun: 'šála', gender: 'ž.' },
+      ]
+      const worn = (count: number): Partial<DemonstrativeNounJoinInputs> => ({
+        nounList: clothes.slice(0, count).map((entry) => ({ ...entry, categories: ['clothing'] })),
+        nouns: {
+          name: 'cs/prirucka/noun-declension',
+          items: clothes.map(({ noun, gender }) => ({ prompt: noun, gender, cells: [cell('nom-sg', noun), cell('ins-sg', `${noun} (ins)`)] })),
+        },
+        governingVerbs: fitting({ hýbat: ['person'] }),
+      })
+      expect(joinDemonstrativesWithNouns(inputs(worn(7))).warnings).toEqual([
+        '7 nouns are never asked in ins: no governing verb fits them (čepice, kalhotky, kožich, minisukně, oděv and 2 more)',
+      ])
+      expect(joinDemonstrativesWithNouns(inputs(worn(5))).warnings).toEqual([
+        '5 nouns are never asked in ins: no governing verb fits them (čepice, kalhotky, kožich, minisukně, oděv)',
+      ])
+    })
+
+    it('nothing while every governing verb fits every noun, as none has categories', () => {
+      expect(joinDemonstrativesWithNouns(inputs()).warnings).toEqual([])
+    })
+
+    it('nothing where another governing verb of the case fits the noun: by a category they share, or, having none, as it fits every noun', () => {
+      // pomáhat fits only animals, so the dative of advokát is left to a second verb of the dative, mluvit k.
+      const dative = (categories?: Category[]): GoverningVerb[] => [
+        ...fitting({ pomáhat: ['animal'] }),
+        { verb: 'mluvit', preposition: 'k', case: 'dat', ...(categories === undefined ? {} : { categories }) },
+      ]
+      const GAP = ['1 noun is never asked in dat: no governing verb fits it (advokát)']
+      const person = nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['work', 'person'] })
+      expect(warningsOf({ ...person, governingVerbs: dative(['thing', 'group']) })).toEqual(GAP)
+      expect(warningsOf({ ...person, governingVerbs: dative(['group', 'person']) })).toEqual([])
+      expect(warningsOf({ ...person, governingVerbs: dative() })).toEqual([])
+      // A noun with no category is fitted only by a verb with no categories.
+      const uncategorised = nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: [] })
+      expect(warningsOf({ ...uncategorised, governingVerbs: dative(['group', 'person']) })).toEqual(GAP)
+      expect(warningsOf({ ...uncategorised, governingVerbs: dative() })).toEqual([])
+    })
+
+    it('nothing when it writes nothing: a gap is one of a dataset that was made', () => {
+      const { items, problems, warnings } = joinDemonstrativesWithNouns(
+        inputs({ governingVerbs: [...fitting({ pomáhat: ['animal'] }), { verb: 'pomoct', case: 'dat' }] }),
+      )
+      expect(items).toEqual([])
+      expect(problems).toEqual(['governing verb "pomoct" is not a verb of cs/prirucka/verb-present-tense'])
+      expect(warnings).toEqual([])
+    })
+  })
 })
 
 describe('check-data, on the committed Czech demonstratives with nouns', () => {
@@ -290,15 +364,15 @@ describe('check-data, on the committed Czech demonstratives with nouns', () => {
     expect(JOINS).toContain(czechDemonstrativesWithNouns)
     const { data, lists } = await committed()
     expect(data[FILE]).toBeDefined()
-    expect(await checkJoins([czechDemonstrativesWithNouns], { data, lists }, root)).toEqual([])
+    expect((await checkJoins([czechDemonstrativesWithNouns], { data, lists }, root)).problems).toEqual([])
   })
 
   it('fails once the file is stale: a noun was taken off the noun list since it was joined, or the file is gone', async () => {
     const { data, lists } = await committed()
     const nounList = JSON.parse(lists['cs/sentence-nouns.json']!) as unknown[]
     const shorter = { 'cs/sentence-nouns.json': JSON.stringify(nounList.slice(1)) }
-    expect(await checkJoins([czechDemonstrativesWithNouns], { data, lists: shorter }, root)).toEqual([STALE])
+    expect((await checkJoins([czechDemonstrativesWithNouns], { data, lists: shorter }, root)).problems).toEqual([STALE])
     const { [FILE]: _gone, ...withoutIt } = data
-    expect(await checkJoins([czechDemonstrativesWithNouns], { data: withoutIt, lists }, root)).toEqual([STALE])
+    expect((await checkJoins([czechDemonstrativesWithNouns], { data: withoutIt, lists }, root)).problems).toEqual([STALE])
   })
 })

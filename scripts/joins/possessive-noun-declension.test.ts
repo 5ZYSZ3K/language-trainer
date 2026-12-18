@@ -258,6 +258,21 @@ describe('joinPossessivesWithNouns', () => {
       ])
     })
   })
+
+  describe('only warns, and makes the dataset all the same, about', () => {
+    it('the nouns that have a form in a case but no governing verb of that case that fits them, as every sentence quiz does', () => {
+      // advokát, a person, has a dative; dítě, a person too, has none, so it lacks nothing there.
+      const onlyAnimals = governingVerbs.map((entry): GoverningVerb => (entry.verb === 'pomáhat' ? { ...entry, categories: ['animal'] } : entry))
+      const { items, problems, warnings } = joinPossessivesWithNouns(inputs({ governingVerbs: onlyAnimals }))
+      expect(problems).toEqual([])
+      expect(items).toHaveLength(8)
+      expect(warnings).toEqual(['1 noun is never asked in dat: no governing verb fits it (advokát)'])
+    })
+
+    it('nothing while every governing verb fits every noun, as none has categories', () => {
+      expect(joinPossessivesWithNouns(inputs()).warnings).toEqual([])
+    })
+  })
 })
 
 describe('check-data, on the committed Czech possessives with nouns', () => {
@@ -273,15 +288,15 @@ describe('check-data, on the committed Czech possessives with nouns', () => {
     expect(JOINS).toContain(czechPossessivesWithNouns)
     const { data, lists } = await committed()
     expect(data[FILE]).toBeDefined()
-    expect(await checkJoins([czechPossessivesWithNouns], { data, lists }, root)).toEqual([])
+    expect((await checkJoins([czechPossessivesWithNouns], { data, lists }, root)).problems).toEqual([])
   })
 
   it('fails once the file is stale: a noun was taken off the noun list since it was joined, or the file is gone', async () => {
     const { data, lists } = await committed()
     const nounList = JSON.parse(lists['cs/sentence-nouns.json']!) as unknown[]
     const shorter = { 'cs/sentence-nouns.json': JSON.stringify(nounList.slice(1)) }
-    expect(await checkJoins([czechPossessivesWithNouns], { data, lists: shorter }, root)).toEqual([STALE])
+    expect((await checkJoins([czechPossessivesWithNouns], { data, lists: shorter }, root)).problems).toEqual([STALE])
     const { [FILE]: _gone, ...withoutIt } = data
-    expect(await checkJoins([czechPossessivesWithNouns], { data: withoutIt, lists }, root)).toEqual([STALE])
+    expect((await checkJoins([czechPossessivesWithNouns], { data: withoutIt, lists }, root)).problems).toEqual([STALE])
   })
 })

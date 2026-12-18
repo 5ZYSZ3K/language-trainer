@@ -17,6 +17,7 @@ import {
 import { agreementOf, type AgreementForm } from '../../src/quizzes/adjective-noun-declension/sentence-page'
 import { nounCellId, nounDeclensionContract, partsOf, type NounItem, type NounRemarkCode } from '../../src/quizzes/noun-declension'
 import { verbPresentTenseContract } from '../../src/quizzes/verb-present-tense'
+import { verbGaps, verbGapWarning } from './gaps'
 import { parseInput, type Join, type JoinResult } from './join'
 
 // What the joins of the sentence quizzes share: they read the same noun list, noun and verb datasets and governing
@@ -132,6 +133,9 @@ const INS_PL = nounCellId('ins', 'pl')
  * variant it lacks, a governing verb's `categories` are empty or not a list of categories, each once, a case other than
  * the vocative has no governing verb, or an item made breaks `contract`. A verb item has `categories` only when its
  * governing verb does.
+ *
+ * With the dataset made, it warns, one line per governing case, about the nouns that are never asked in the case: they
+ * have a form in it, but no governing verb of the case fits them (see verbGaps). That is a gap, not a mistake.
  */
 export function joinSentenceQuiz<Noun extends SentenceNounItem, Own, Verb extends GoverningVerbItem>(
   inputs: SentenceJoinInputs,
@@ -153,7 +157,8 @@ export function joinSentenceQuiz<Noun extends SentenceNounItem, Own, Verb extend
     const what = item.kind === 'noun' ? `noun ${JSON.stringify(item.prompt)}` : `governing verb ${JSON.stringify(verbName(item))}`
     for (const problem of contract.validateItem(item)) problems.push(`${what}: ${problem}`)
   }
-  return problems.length > 0 ? { items: [], problems } : { items, problems }
+  if (problems.length > 0) return { items: [], problems, warnings: [] }
+  return { items, problems, warnings: verbGaps(nouns, verbs).map(verbGapWarning) }
 }
 
 const verbName = ({ verb, preposition }: { verb: string; preposition?: string }) => (preposition === undefined ? verb : `${verb} ${preposition}`)
@@ -340,7 +345,7 @@ export function czechSentenceJoin<Declension>({ quizType, command, declensions, 
       const inputs = czechSentenceInputs(data, lists, problems)
       const declension = declensions.cs
       if (!declension) problems.push(`there is no Czech ${declensionName}`)
-      if (problems.length > 0 || !inputs || !declension) return { items: [], problems }
+      if (problems.length > 0 || !inputs || !declension) return { items: [], problems, warnings: [] }
       return join({ ...inputs, governingVerbs: czechGoverningVerbs }, declension)
     },
   }

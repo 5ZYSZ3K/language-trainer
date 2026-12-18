@@ -13,9 +13,9 @@ export type Position = (typeof POSITIONS)[number]
 /**
  * Whether a sentence of `verb` can have the noun in `position`: after the verb if the verb has no preposition, after a
  * preposition if it has one, and at the start if it has neither a preposition nor a subject (`To je on.` cannot start
- * with `on`).
+ * with `on`). It reads only the verb's preposition and subject, so an entry of the governing verbs can be given too.
  */
-export function fits(verb: GoverningVerbItem, position: Position): boolean {
+export function fits(verb: Pick<GoverningVerbItem, 'preposition' | 'subject'>, position: Position): boolean {
   if (position === 'after-preposition') return verb.preposition !== undefined
   if (position === 'after-verb') return verb.preposition === undefined
   return verb.preposition === undefined && verb.subject === undefined

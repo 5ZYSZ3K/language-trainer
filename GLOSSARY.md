@@ -60,7 +60,7 @@ refuses one that differs from what its join would make of its inputs now.
 **Join**:
 The build-time step that makes one joined dataset from its inputs, as an adapter makes a scraped one; also one run of
 it. The owner runs it by hand, like a scrape, after any of its inputs changes; the build runs it too, writing nothing,
-to check the committed dataset against it.
+to check the committed dataset against it. A problem in its inputs stops it; a gap it only warns about.
 _Avoid_: merge, generate
 
 ### A round
@@ -249,6 +249,13 @@ What kind of thing a noun names, as far as a sentence cares (a person, a buildin
 them, usually one or two, and may have none. A governing verb or an adjective *fits* a noun when it takes one of the
 noun's categories; an adjective also fits a noun it names.
 _Avoid_: tag, class, type, kind (that is an item's)
+
+**Gap**:
+The nouns a sentence quiz never asks in a case, because no governing verb of that case fits them; in personal pronouns
+also the nouns it never asks in a position of a case, because no governing verb that fits them allows that position. A
+gap is not a mistake: a governing verb is never made to fit a noun just to fill one. A join warns about a gap and makes
+its dataset all the same.
+_Avoid_: hole, missing verb, error
 
 **Plural gender**:
 The gender a noun's plural agrees in, where it differs from the noun's own: `dítě` is neuter, `děti` are feminine.

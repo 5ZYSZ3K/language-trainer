@@ -294,4 +294,19 @@ describe('joinAdjectivesWithNouns', () => {
       ])
     })
   })
+
+  describe('only warns, and makes the dataset all the same, about', () => {
+    it('the nouns that have a form in a case but no governing verb of that case that fits them, as every sentence quiz does', () => {
+      // advokát, a person, has a dative; dítě, a person too, has none, so it lacks nothing there.
+      const onlyAnimals = governingVerbs.map((entry): GoverningVerb => (entry.verb === 'pomáhat' ? { ...entry, categories: ['animal'] } : entry))
+      const { items, problems, warnings } = joinAdjectivesWithNouns(inputs({ governingVerbs: onlyAnimals }))
+      expect(problems).toEqual([])
+      expect(items).not.toEqual([])
+      expect(warnings).toEqual(['1 noun is never asked in dat: no governing verb fits it (advokát)'])
+    })
+
+    it('nothing while every governing verb fits every noun, as none has categories', () => {
+      expect(joinAdjectivesWithNouns(inputs()).warnings).toEqual([])
+    })
+  })
 })

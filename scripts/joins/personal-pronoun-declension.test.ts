@@ -2,12 +2,13 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { Variant } from '../../src/core/cell'
+import type { Category } from '../../src/quizzes/adjective-noun-declension/categories'
 import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/governing-verbs'
 import { PERSONAL_PRONOUN_TABLES, type PersonalPronounTable } from '../../src/quizzes/personal-pronoun-declension'
 import { checkJoins, readDataFiles } from '../check-data'
 import { JOINS } from './index'
 import { readFilesBelow } from './join'
-import { czechPersonalPronouns, joinPersonalPronouns, type PersonalPronounJoinInputs } from './personal-pronoun-declension'
+import { czechPersonalPronouns, joinPersonalPronouns, positionGaps, type PersonalPronounJoinInputs } from './personal-pronoun-declension'
 
 const czech = PERSONAL_PRONOUN_TABLES.cs!
 
@@ -65,7 +66,11 @@ const inputs = (change: Partial<PersonalPronounJoinInputs> = {}): PersonalPronou
   table: czech,
   ...change,
 })
+/** The governing verbs, those named in `categories` fitting only these categories. */
+const fitting = (categories: Readonly<Record<string, Category[]>>): GoverningVerb[] =>
+  governingVerbs.map((entry) => (entry.verb in categories ? { ...entry, categories: categories[entry.verb]! } : entry))
 const problemsOf = (change: Partial<PersonalPronounJoinInputs>) => joinPersonalPronouns(inputs(change)).problems
+const warningsOf = (change: Partial<PersonalPronounJoinInputs>) => joinPersonalPronouns(inputs(change)).warnings
 const nounListWith = (...entries: unknown[]) => ({ nounList: entries })
 const KNOWN =
   'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
@@ -288,6 +293,98 @@ describe('joinPersonalPronouns', () => {
       ])
     })
   })
+
+  describe('only warns, and makes the dataset all the same, about', () => {
+    it('the nouns with a governing verb that fits them in a case, but none that allows a position of that case, one line per case and position', () => {
+      // pomáhat has a noun after the verb or at the start, mluvit k after its preposition. advokát is no animal, so only
+      // mluvit k is left to him; dítě has no dative, so it lacks nothing there.
+      const dative: GoverningVerb[] = [...fitting({ pomáhat: ['animal'] }), { verb: 'mluvit', preposition: 'k', case: 'dat' }]
+      const { items, problems, warnings } = joinPersonalPronouns(inputs({ governingVerbs: dative }))
+      expect(problems).toEqual([])
+      expect(items).toHaveLength(10)
+      expect(warnings).toEqual([
+        '1 noun is never asked in dat after the verb: no governing verb that fits it allows the position (advokát)',
+        '1 noun is never asked in dat at the start: no governing verb that fits it allows the position (advokát)',
+      ])
+    })
+
+    it('the nouns that no governing verb of a case fits, as every sentence quiz does, first: they are in no gap of a position', () => {
+      expect(warningsOf({ governingVerbs: fitting({ pomáhat: ['animal'] }) })).toEqual(['1 noun is never asked in dat: no governing verb fits it (advokát)'])
+      // In the instrumental hýbat fits only things, and mluvit s, which fits advokát, has him after its preposition.
+      const instrumental: GoverningVerb[] = [...fitting({ pomáhat: ['animal'], hýbat: ['thing'] }), { verb: 'mluvit', preposition: 's', case: 'ins' }]
+      expect(warningsOf({ governingVerbs: instrumental })).toEqual([
+        '1 noun is never asked in dat: no governing verb fits it (advokát)',
+        '1 noun is never asked in ins after the verb: no governing verb that fits it allows the position (advokát)',
+        '1 noun is never asked in ins at the start: no governing verb that fits it allows the position (advokát)',
+      ])
+    })
+
+    it('with the count of such nouns and the first five of them, in noun list order', () => {
+      const clothes = ['čepice', 'kalhotky', 'minisukně', 'sukně', 'šála', 'košile']
+      const { warnings } = joinPersonalPronouns(
+        inputs({
+          nounList: clothes.map((noun) => ({ noun, gender: 'ž.', categories: ['clothing'] })),
+          nouns: {
+            name: 'cs/prirucka/noun-declension',
+            items: clothes.map((noun) => ({ prompt: noun, gender: 'ž.', cells: [cell('nom-sg', noun), cell('dat-sg', `${noun} (dat)`)] })),
+          },
+          governingVerbs: [...fitting({ pomáhat: ['person'] }), { verb: 'mluvit', preposition: 'k', case: 'dat' }],
+        }),
+      )
+      expect(warnings).toEqual([
+        '6 nouns are never asked in dat after the verb: no governing verb that fits them allows the position (čepice, kalhotky, minisukně, sukně, šála and 1 more)',
+        '6 nouns are never asked in dat at the start: no governing verb that fits them allows the position (čepice, kalhotky, minisukně, sukně, šála and 1 more)',
+      ])
+    })
+
+    it('nothing while every governing verb fits every noun: a position that no verb of a case allows is no gap', () => {
+      // Nothing is said of the nominative at the start (být has a subject), nor of the locative after the verb (mluvit o).
+      expect(warningsOf({})).toEqual([])
+    })
+
+    it('nothing when it writes nothing', () => {
+      const { problems, warnings } = joinPersonalPronouns(
+        inputs({ governingVerbs: [...fitting({ pomáhat: ['animal'] }), { verb: 'mluvit', preposition: 'k', case: 'dat' }, { verb: 'pomoct', case: 'dat' }] }),
+      )
+      expect(problems).toEqual(['governing verb "pomoct" is not a verb of cs/prirucka/verb-present-tense'])
+      expect(warnings).toEqual([])
+    })
+  })
+})
+
+describe('positionGaps', () => {
+  const noun = (prompt: string, categories: Category[], ...cells: string[]) => ({ prompt, categories, cells: cells.map((id) => ({ id })) })
+  const CLOTHES = ['čepice', 'kalhotky', 'kožich', 'minisukně', 'oděv', 'plášť', 'šála']
+  const nouns = [
+    noun('advokát', ['person'], 'nom-sg', 'dat-sg', 'ins-sg'),
+    ...CLOTHES.map((prompt) => noun(prompt, ['clothing'], 'nom-sg', 'dat-sg', 'ins-sg')),
+    noun('zdraví', [], 'nom-sg', 'dat-sg'),
+  ]
+  // The governing verbs as their module writes them: an entry is read as an item of a dataset is.
+  const entries: GoverningVerb[] = [
+    { verb: 'být', subject: 'to', case: 'nom' },
+    { verb: 'pomáhat', case: 'dat', categories: ['person'] },
+    { verb: 'jít', preposition: 'k', case: 'dat', categories: ['person', 'clothing'] },
+    { verb: 'hýbat', case: 'ins', categories: ['clothing'] },
+    { verb: 'mluvit', preposition: 's', case: 'ins', categories: ['person'] },
+  ]
+
+  it('gives, for each case and each position some verb of it allows, every noun that a verb of the case fits but none in that position', () => {
+    expect(positionGaps(nouns, entries)).toEqual([
+      // Nothing of the nominative: být fits every noun, and no verb of it allows another position than after the verb.
+      // Nothing of zdraví in the dative either: no verb of the dative fits it, which is the gap of the case.
+      { case: 'dat', position: 'after-verb', nouns: CLOTHES },
+      { case: 'dat', position: 'start', nouns: CLOTHES },
+      { case: 'ins', position: 'after-verb', nouns: ['advokát'] },
+      { case: 'ins', position: 'after-preposition', nouns: CLOTHES },
+      { case: 'ins', position: 'start', nouns: ['advokát'] },
+    ])
+  })
+
+  it('has no gap while every verb fits every noun: each position of a case is then allowed by a verb that fits', () => {
+    const withoutCategories: GoverningVerb[] = entries.map(({ categories: _categories, ...entry }) => entry)
+    expect(positionGaps(nouns, withoutCategories)).toEqual([])
+  })
 })
 
 describe('check-data, on the committed Czech personal pronouns', () => {
@@ -303,15 +400,15 @@ describe('check-data, on the committed Czech personal pronouns', () => {
     expect(JOINS).toContain(czechPersonalPronouns)
     const { data, lists } = await committed()
     expect(data[FILE]).toBeDefined()
-    expect(await checkJoins([czechPersonalPronouns], { data, lists }, root)).toEqual([])
+    expect((await checkJoins([czechPersonalPronouns], { data, lists }, root)).problems).toEqual([])
   })
 
   it('fails once the file is stale: a noun was taken off the noun list since it was joined, or the file is gone', async () => {
     const { data, lists } = await committed()
     const nounList = JSON.parse(lists['cs/sentence-nouns.json']!) as unknown[]
     const shorter = { 'cs/sentence-nouns.json': JSON.stringify(nounList.slice(1)) }
-    expect(await checkJoins([czechPersonalPronouns], { data, lists: shorter }, root)).toEqual([STALE])
+    expect((await checkJoins([czechPersonalPronouns], { data, lists: shorter }, root)).problems).toEqual([STALE])
     const { [FILE]: _gone, ...withoutIt } = data
-    expect(await checkJoins([czechPersonalPronouns], { data: withoutIt, lists }, root)).toEqual([STALE])
+    expect((await checkJoins([czechPersonalPronouns], { data: withoutIt, lists }, root)).problems).toEqual([STALE])
   })
 })

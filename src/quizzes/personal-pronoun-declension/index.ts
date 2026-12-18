@@ -5,7 +5,7 @@ import { PRONOUN_METER } from './page'
 import { personalPronounTexts, type PersonalPronounTextKey } from './texts'
 
 export { PERSONAL_PRONOUN_TABLES, PRONOUN_REMARKS, type PersonalPronounTable, type PronounRemark, type PronounVariant } from './tables'
-export { acceptedPronouns, POSITIONS, type Position } from './positions'
+export { acceptedPronouns, fits, POSITIONS, type Position } from './positions'
 export {
   personalPronounContract,
   reflexiveOf,

@@ -57,9 +57,9 @@ owner runs by hand.
    the noun list's adjectives aside. Run all four after a noun or verb scrape, or after editing the noun list or the
    governing verbs, and commit the result. They fetch nothing.
 3. **Build.** `npm run build` type-checks, runs `scripts/check-data.ts` (it fails the build on an invalid
-   dataset, when no dataset holds any item, or when a joined dataset is out of step with its inputs), then Vite
-   builds the page into `dist/`. Each dataset is bundled into the page as its own JavaScript chunk; the page fetches
-   no data file and never calls the source site.
+   dataset, when no dataset holds any item, or when a joined dataset is out of step with its inputs; what a join only
+   warns about is printed and fails nothing), then Vite builds the page into `dist/`. Each dataset is bundled into the
+   page as its own JavaScript chunk; the page fetches no data file and never calls the source site.
 4. **Publish.** `npm run publish-pages` commits `dist/` to the local `gh-pages` branch; you push that branch
    yourself.
 
@@ -285,6 +285,16 @@ there must be an item of the noun dataset, so add it to `lists/cs/noun-declensio
   an id that is not a category or holds one twice; or a case other than the vocative has no governing verb. It also
   refuses a noun list that is not a list of nouns or names a noun twice, an input dataset item that breaks its own
   contract, and anything it makes that breaks this quiz's contract.
+
+  The join **only warns** about a **gap**: for each case a governing verb can be followed by, the nouns that have a
+  form in that case but no governing verb of the case that fits them, so that no sentence ever asks them in it. A gap
+  is not a mistake: the owner decided that a verb must never be made to fit a noun just to fill one. So the file is
+  written all the same, the exit code stays 0, and after its `Joined …` line the join lists what it warns about
+  (`<n> warning(s):`, then one line each): one line per case, with the count and the first five nouns, in noun list
+  order, as `181 nouns are never asked in ins: no governing verb fits them (čepice, kalhotky, kožich, minisukně,
+  oděv and 176 more)`. A warning does not name the dataset, because the four joins give the same ones about verbs. A
+  join that writes nothing gives no warning. While no governing verb names categories, every verb fits every noun, so
+  there is no gap and no warning.
 - **Demonstratives with nouns** (`data/cs/language-trainer/demonstrative-noun-declension.json`, `manual: true`): a
   joined dataset too, made by `npm run join:cs:demonstratives` from the inputs of adjectives with nouns, which the
   sentence quizzes share: the noun list's nouns, genders, plural genders and categories (its adjectives are not read),
@@ -306,7 +316,8 @@ there must be an item of the noun dataset, so add it to `lists/cs/noun-declensio
   names a variant the verb does not have; a governing verb's `categories` that is empty, holds an id that is not a
   category or holds one twice; a case other than the vocative with no governing verb; a noun list that is not a list of
   nouns or names a noun twice; an input dataset item that breaks its own contract; and anything it makes that breaks
-  this quiz's contract. It also refuses a noun one of whose cells the table gives no form for.
+  this quiz's contract. It also refuses a noun one of whose cells the table gives no form for. It only warns about the
+  gaps adjectives with nouns warns about, in the same words.
 - **Personal pronouns** (`data/cs/language-trainer/personal-pronoun-declension.json`, `manual: true`): a joined dataset
   too, made by `npm run join:cs:personal-pronouns` from the same inputs as demonstratives with nouns.
 
@@ -325,6 +336,13 @@ there must be an item of the noun dataset, so add it to `lists/cs/noun-declensio
   demonstratives with nouns, with the personal pronoun's table in the demonstrative pronoun's: a noun one of whose cells
   the table gives no form for, in any position (at the start, the unstressed forms do not count). It also refuses a
   reflexive verb whose form, for any person, does not end with its particle.
+
+  Besides the gaps every sentence quiz's join warns about, this one warns about the gaps of a position: for each case
+  and each position that some governing verb of the case allows, the nouns that have a form in the case and a governing
+  verb of the case that fits them, but none that allows the position. One line per case and position, after the lines
+  of the cases and worded the same way: `181 nouns are never asked in ins after the verb: no governing verb that fits
+  them allows the position (čepice, kalhotky, kožich, minisukně, oděv and 176 more)`. A noun that no verb of the case
+  fits is in the case's gap only.
 - **Possessives with nouns** (`data/cs/language-trainer/possessive-noun-declension.json`, `manual: true`): a joined
   dataset too, made by `npm run join:cs:possessives` from the same inputs as demonstratives with nouns.
 
@@ -338,7 +356,9 @@ there must be an item of the noun dataset, so add it to `lists/cs/noun-declensio
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
   demonstratives with nouns, with the possessive pronoun table in the demonstrative pronoun's: a noun one of whose cells
   the table gives no form for, for any of its three pronouns (`svůj` in the nominative too, though no sentence asks
-  it). The four joins share their code (`scripts/joins/sentence.ts`), and `check-data` runs all four on every build.
+  it). It only warns about the gaps adjectives with nouns warns about. The four joins share their code
+  (`scripts/joins/sentence.ts`, and `scripts/joins/gaps.ts` for the gaps), and `check-data` runs all four on every
+  build.
 - **Layout:** valid JSON formatted with [Prettier](https://prettier.io/) (the repository's Prettier config, if
   there is one, otherwise Prettier's defaults). The scraper formats the file as it saves it, so saving it from
   an editor that formats on save changes nothing.
@@ -360,7 +380,10 @@ there must be an item of the noun dataset, so add it to `lists/cs/noun-declensio
   what the join would write now (or is missing), it fails with `data/cs/language-trainer/adjective-noun-declension.json
   is out of step with its inputs. Run: npm run join:cs:adjectives`. So a re-scrape or an edit of an input can never
   reach the site with a stale joined dataset. It prints `Data OK: <n> items in <n> dataset file(s), <n>
-  source-material file(s).`
+  source-material file(s).` What a join only warns about (a gap, above) is no problem: after that line, or after the
+  problems of a check that fails, it lists each distinct warning once (`<n> warning(s):`, then one line each), since
+  the four joins give the same ones about verbs, and a warning never changes the exit code. With nothing else wrong it
+  still says `Data OK` and exits 0.
 - **Delivery.** The only implemented delivery is `bundled` (above). A `github` delivery is typed in
   `src/sources/source.ts` but has no loader: `loadDataset` rejects it with a clear error, and no source uses it.
 
@@ -649,8 +672,9 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                against a temporary repo); registry.test.ts: checks the registries and the scraper's adapters against
                each other; join.ts: the command that writes a joined dataset (`npm run join:cs:adjectives`,
                `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns`, `npm run join:cs:possessives`)
-  joins/       the joined datasets (index.ts: `JOINS`), what a join is and reads (join.ts), what the joins of the
-               sentence quizzes share (sentence.ts), and each join: adjective-noun-declension.ts, the Czech adjectives
+  joins/       the joined datasets (index.ts: `JOINS`), what a join is, reads and gives (join.ts), what the joins of
+               the sentence quizzes share (sentence.ts), the gaps they only warn about (gaps.ts: every noun of each
+               gap), and each join: adjective-noun-declension.ts, the Czech adjectives
                with nouns, demonstrative-noun-declension.ts, the Czech demonstratives with nouns,
                personal-pronoun-declension.ts, the Czech personal pronouns, and possessive-noun-declension.ts, the
                Czech possessives with nouns (pure, tested)
@@ -714,8 +738,9 @@ typed lists; nothing is discovered dynamically.
   needed. The build validates it like any other.
 - **A joined dataset.** Add the `provides` entry with `manual: true` (no adapter makes it), write its join in
   `scripts/joins/` (a `Join`: the pool it makes, the npm script that writes it, the datasets and lists it reads, and a
-  `make` that turns those inputs into items or lists every problem, without throwing), add it to `JOINS` in
-  `scripts/joins/index.ts` and its npm script (`tsx scripts/join.ts <language>/<source>/<quiz type>`) to
+  `make` that turns those inputs into items or lists every problem, without throwing; it also gives its `warnings`,
+  what the owner should know that is not a mistake and stops nothing, an empty list if there is none), add it to
+  `JOINS` in `scripts/joins/index.ts` and its npm script (`tsx scripts/join.ts <language>/<source>/<quiz type>`) to
   `package.json`. Run the script and commit the file. `check-data` then runs it on every build, so the file cannot fall
   out of step with its inputs. A joined dataset for another learned language is one more `Join` the same way; for
   adjectives with nouns it also needs that language's governing verbs (`governing-verbs.<id>.ts`) and its adjective

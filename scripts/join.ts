@@ -4,8 +4,9 @@
  *
  * Makes a joined dataset again from its committed inputs (scripts/joins) and writes it to data/, laid out by Prettier
  * and replaced in one step like the scraper's files. If the join finds any problem in its inputs, it writes nothing,
- * lists every problem and exits 1. Run it after any of its inputs changes, then commit the file; check-data fails the
- * build while the committed file is out of step.
+ * lists every problem and exits 1. What it only warns about (a gap, see scripts/joins/gaps.ts) is listed after the
+ * `Joined` line: the file is written and the exit code is 0 all the same. Run it after any of its inputs changes, then
+ * commit the file; check-data fails the build while the committed file is out of step.
  */
 import { realpathSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -13,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 import { writeData } from '../scraper/harness/data-file'
 import { datasetPath, poolKey } from '../src/datasets/pool'
 import { JOINS } from './joins'
-import { readJoinInputs, type Join } from './joins/join'
+import { readJoinInputs, warningLines, type Join } from './joins/join'
 
 /** Where the file is written first, in the repository root, before it is renamed over the dataset (git-ignored). */
 const TMP_FILE = '.join-data.tmp'
@@ -27,7 +28,10 @@ export interface JoinOptions {
   readonly log: (line: string) => void
 }
 
-/** Runs the join `key` names over the repository at `root`. Gives the exit code: 0 written, 1 refused, 2 bad usage. */
+/**
+ * Runs the join `key` names over the repository at `root`. Gives the exit code: 0 written, 1 refused, 2 bad usage. What
+ * the join only warns about is listed after the `Joined` line and changes neither the file nor the exit code.
+ */
 export async function runJoin({ root, key, joins, log }: JoinOptions): Promise<number> {
   const chosen = joins.find((entry) => poolKey(entry.pool) === key)
   if (!chosen) {
@@ -35,7 +39,7 @@ export async function runJoin({ root, key, joins, log }: JoinOptions): Promise<n
     return 2
   }
   const file = `data/${datasetPath(chosen.pool)}`
-  const { items, problems } = chosen.make(await readJoinInputs(root, chosen))
+  const { items, problems, warnings } = chosen.make(await readJoinInputs(root, chosen))
   if (problems.length > 0) {
     log(`Nothing written: ${file} cannot be joined, ${problems.length} problem(s):`)
     for (const problem of problems) log(`  - ${problem}`)
@@ -43,6 +47,7 @@ export async function runJoin({ root, key, joins, log }: JoinOptions): Promise<n
   }
   await writeData(join(root, file), join(root, TMP_FILE), { ...chosen.pool, items })
   log(`Joined ${file}: ${items.length} items.`)
+  for (const line of warningLines(warnings)) log(line)
   return 0
 }
 

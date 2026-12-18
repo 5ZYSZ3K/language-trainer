@@ -10,10 +10,16 @@ export interface JoinInputs {
   readonly lists: Readonly<Record<string, string>>
 }
 
-/** What a join gives: the dataset's items, none if there is any problem, and every problem. */
+/**
+ * What a join gives: the dataset's items, none if there is any problem; every problem, each of which stops the join; and
+ * every warning, which stops nothing: what the owner should know about the dataset that is not a mistake (a gap, see
+ * gaps.ts). A warning's text does not name the dataset, since several joins may give the same one. A join with a
+ * problem gives no warning.
+ */
 export interface JoinResult<Item = unknown> {
   readonly items: Item[]
   readonly problems: string[]
+  readonly warnings: string[]
 }
 
 /**
@@ -30,8 +36,13 @@ export interface Join {
   readonly datasets: readonly Pool[]
   /** The lists it reads, by path below lists/. */
   readonly lists: readonly string[]
-  /** The items, from `inputs` alone, or every problem that stops the join. Must not throw. */
+  /** The items, from `inputs` alone, with what the join only warns about, or every problem that stops the join. Must not throw. */
   make(inputs: JoinInputs): JoinResult
+}
+
+/** The lines that list `warnings`, as `npm run join:…` and check-data print them after their own: a count, then one line each. None if there is none. */
+export function warningLines(warnings: readonly string[]): string[] {
+  return warnings.length === 0 ? [] : [`${warnings.length} warning(s):`, ...warnings.map((warning) => `  - ${warning}`)]
 }
 
 /** The files at `paths` below `dir`, keyed by those paths; a missing one is left out. */
