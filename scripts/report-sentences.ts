@@ -17,10 +17,9 @@
  * exits 1.
  */
 import { realpathSync } from 'node:fs'
-import { rename, writeFile } from 'node:fs/promises'
 import { dirname, join as joinPath, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { format, resolveConfig } from 'prettier'
+import { writeJson } from '../scraper/harness/data-file'
 import { isRecord } from '../src/core/is-record'
 import { datasetPath, type Pool } from '../src/datasets/pool'
 import {
@@ -249,9 +248,10 @@ const TMP_FILE = '.prune-list.tmp'
 
 /**
  * Prints the report of the learned language `args` name, over the repository at `root`; with `--prune`, rewrites its
- * adjective list instead (see pruneAdjectiveList), laid out by Prettier and replaced in one step, as a join writes its
- * dataset, and says what it removed; a list with nothing to remove is left as it is. Gives the exit code: 0 printed or
- * pruned; 1 refused: nothing is printed or written, and every problem is listed (see readInputs); 2 bad usage.
+ * adjective list instead (see pruneAdjectiveList), laid out by Prettier and replaced in one step, by what writes a
+ * join's dataset (see writeJson), and says what it removed; a list with nothing to remove is left as it is. Gives the
+ * exit code: 0 printed or pruned; 1 refused: nothing is printed or written, and every problem is listed (see
+ * readInputs); 2 bad usage.
  */
 export async function runReport({ root, args, reports, log }: ReportOptions): Promise<number> {
   const [language, ...flags] = args
@@ -280,9 +280,7 @@ export async function runReport({ root, args, reports, log }: ReportOptions): Pr
     log(`Nothing to prune in ${where}: no adjective names a noun that its categories already fit.`)
     return 0
   }
-  const file = joinPath(root, where)
-  await writeFile(joinPath(root, TMP_FILE), await format(JSON.stringify(list), { ...((await resolveConfig(file)) ?? {}), parser: 'json' }))
-  await rename(joinPath(root, TMP_FILE), file)
+  await writeJson(joinPath(root, where), joinPath(root, TMP_FILE), list)
   log(`Pruned ${where}: removed ${removed.reduce((sum, { nouns }) => sum + nouns.length, 0)} noun(s) from ${removed.length} adjective(s).`)
   for (const { adjective, nouns } of removed) log(`  - ${adjective}: ${nouns.length}`)
   log(`Run: ${report.joinCommand}`)

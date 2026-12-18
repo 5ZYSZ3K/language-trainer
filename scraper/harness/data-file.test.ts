@@ -5,7 +5,7 @@ import { format, type Options } from 'prettier'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { Item } from '../../src/core/cell'
 import type { Dataset } from '../../src/datasets/dataset'
-import { readItems, serialise, writeData, type DataTarget } from './data-file'
+import { readItems, serialise, writeData, writeJson, type DataTarget } from './data-file'
 
 let dir: string
 beforeEach(async () => {
@@ -171,5 +171,28 @@ describe('writeData', () => {
     await writeFile(file, 'previous contents')
     await expect(writeData(file, join(dir, 'no-such-dir', '.tmp'), data)).rejects.toThrow()
     expect(await readFile(file, 'utf8')).toBe('previous contents')
+  })
+})
+
+describe('writeJson', () => {
+  const list = [{ adjective: 'hodný', categories: ['person', 'animal'] }, { adjective: 'malý', nouns: ['dítě'] }]
+
+  it('writes a value as it is, with no envelope, laid out by Prettier as the editor lays it out on save', async () => {
+    const file = join(dir, 'lists', 'cs', 'x.json')
+    await writeJson(file, join(dir, '.tmp'), list)
+    const text = await readFile(file, 'utf8')
+    expect(JSON.parse(text)).toEqual(list)
+    expect(text).toBe(await format(JSON.stringify(list), { parser: 'json' }))
+    expect(await readdir(dir)).toEqual(['lists'])
+  })
+
+  it('formats with the Prettier config of the repository, and replaces the file in one step, as writeData does', async () => {
+    await writeFile(join(dir, '.prettierrc'), '{ "tabWidth": 4 }')
+    const file = join(dir, 'x.json')
+    await writeFile(file, 'previous contents')
+    await expect(writeJson(file, join(dir, 'no-such-dir', '.tmp'), list)).rejects.toThrow()
+    expect(await readFile(file, 'utf8')).toBe('previous contents')
+    await writeJson(file, join(dir, '.tmp'), list)
+    expect(await readFile(file, 'utf8')).toBe(await format(JSON.stringify(list), { parser: 'json', tabWidth: 4 }))
   })
 })
