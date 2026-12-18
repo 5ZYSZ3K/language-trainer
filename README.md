@@ -823,8 +823,8 @@ typed lists; nothing is discovered dynamically.
 - **A category** (see the glossary). Add its id to `CATEGORIES`
   (`src/quizzes/adjective-noun-declension/categories.ts`) and its row to the table in *Data*: a test compares the two.
   Nothing else changes: the contracts and the joins then accept the id in a noun's `categories`, a governing verb's
-  and an adjective's, and it has no UI text. Describe it in `docs/sentence-categories.md`, give it to the nouns it holds in the noun list,
-  and run the four joins.
+  and an adjective's, and it has no UI text. Describe it in `docs/sentence-categories.md`, give it to the nouns it
+  holds in the noun list, and run the four joins.
 - **A source.** (It shows up in the selector as soon as a second source provides something for the language.)
   Add `src/sources/<id>.ts` (name, url, trust, license, attribution, `provides`) and register it
   in `src/sources/index.ts`. Add `scraper/sources/<id>/` with a request policy and one adapter per provided
