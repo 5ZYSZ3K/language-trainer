@@ -4,8 +4,9 @@
  * Validates the committed datasets in data/ against the registries, so that a broken or empty site is never
  * built, and therefore never published; then the side files in source-material/ against their datasets; then each
  * joined dataset against what its join (scripts/joins) makes of its inputs now. Lists every problem, then exits 1.
- * What a join only warns about (a gap, see scripts/joins/gaps.ts) is listed too, each distinct warning once, and is no
- * problem: with nothing else wrong, it says `Data OK` and exits 0.
+ * What a join only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that fits no noun or names nouns its
+ * categories already fit) is listed too, each distinct warning once, and is no problem: with nothing else wrong, it says
+ * `Data OK` and exits 0.
  */
 import { realpathSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
@@ -244,7 +245,7 @@ export interface JoinsCheck {
  * `lists` the lists the joins read) and reports, for each joined dataset, every problem its join finds in its inputs,
  * or, if there is none, that the committed file is out of step when it differs from what the join would write now
  * (also when it is missing). So a re-scrape or an edit of an input can never reach the site with a stale joined dataset.
- * What a join only warns about (a gap) is no problem: it is given apart, each distinct warning once.
+ * What a join only warns about is no problem: it is given apart, each distinct warning once.
  * `root`, if given, is where the repository's Prettier config is looked up.
  */
 export async function checkJoins(joins: readonly Join[], inputs: JoinInputs, root?: string): Promise<JoinsCheck> {

@@ -2,10 +2,11 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { Variant } from '../../src/core/cell'
+import type { Category } from '../../src/quizzes/adjective-noun-declension/categories'
 import { ADJECTIVE_DECLENSION_GENERATORS, type AdjectiveDeclensionGenerator } from '../../src/quizzes/adjective-noun-declension/generators'
 import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/governing-verbs'
 import { checkJoins, readDataFiles } from '../check-data'
-import { czechAdjectivesWithNouns, joinAdjectivesWithNouns, type AdjectiveNounJoinInputs } from './adjective-noun-declension'
+import { czechAdjectivesWithNouns, joinAdjectivesWithNouns, namedNounsAlreadyFitted, type AdjectiveNounJoinInputs } from './adjective-noun-declension'
 import { JOINS } from './index'
 import { readFilesBelow } from './join'
 
@@ -27,6 +28,7 @@ const advokát = {
 }
 const soudce = { prompt: 'soudce', gender: 'm. živ.', cells: [cell('nom-sg', 'soudce'), cell('gen-sg', 'soudce'), cell('nom-pl', 'soudci')] }
 const dítě = { prompt: 'dítě', gender: 's.', cells: [cell('nom-sg', 'dítě'), cell('nom-pl', 'děti')] }
+const kufr = { prompt: 'kufr', gender: 'm. neživ.', cells: [cell('nom-sg', 'kufr'), cell('nom-pl', 'kufry')] }
 const noha = { prompt: 'noha', gender: 'ž.', cells: [cell('nom-sg', 'noha'), cell('ins-pl', { value: 'nohama', remarks: ['dual'] }, 'nohami')] }
 const vedoucí = { prompt: 'vedoucí', cells: [cell('nom-sg', 'vedoucí'), cell('gen-sg', 'vedoucího')] }
 
@@ -56,6 +58,7 @@ const governingVerbs: GoverningVerb[] = [
 const advokátEntry = { noun: 'advokát', gender: 'm. živ.', categories: ['person'] }
 const dítěEntry = { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'] }
 const nohaEntry = { noun: 'noha', gender: 'ž.', categories: ['body-part'] }
+const kufrEntry = { noun: 'kufr', gender: 'm. neživ.', categories: ['thing'] }
 const dobrý = { adjective: 'dobrý', nouns: ['advokát'] }
 const chytrý = { adjective: 'chytrý', nouns: ['advokát'] }
 const malý = { adjective: 'malý', nouns: ['dítě'] }
@@ -64,10 +67,11 @@ const lidský = { adjective: 'lidský', categories: ['person'] }
 const inputs = (change: Partial<AdjectiveNounJoinInputs> = {}): AdjectiveNounJoinInputs => ({
   nounList: [advokátEntry, dítěEntry],
   adjectiveList: [dobrý, chytrý, malý],
-  nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, soudce, noha, vedoucí] },
+  nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, soudce, noha, vedoucí, kufr] },
   verbs: { name: 'cs/prirucka/verb-present-tense', items: verbs },
   governingVerbs,
   generator: czech,
+  prune: 'npm run report:cs:sentences -- --prune',
   ...change,
 })
 const problemsOf = (change: Partial<AdjectiveNounJoinInputs>) => joinAdjectivesWithNouns(inputs(change)).problems
@@ -402,9 +406,71 @@ describe('joinAdjectivesWithNouns', () => {
       expect(warnings).toEqual(['1 noun is never asked in dat: no governing verb fits it (advokát)'])
     })
 
+    it('an adjective that fits no noun: it names none, and no noun has a category it fits, one line each', () => {
+      const { items, problems, warnings } = joinAdjectivesWithNouns(
+        inputs(adjectiveListWith(dobrý, { adjective: 'dřevěný', categories: ['thing', 'building'] }, malý, { adjective: 'mořský', categories: ['water'] })),
+      )
+      expect(problems).toEqual([])
+      expect(items.filter((item) => item.kind === 'adjective')).toHaveLength(4)
+      expect(warnings).toEqual([
+        'adjective "dřevěný" fits no noun: it names none, and no noun has a category it fits (thing, building)',
+        'adjective "mořský" fits no noun: it names none, and no noun has a category it fits (water)',
+      ])
+    })
+
+    it('an adjective that names nouns its categories already fit, one line each after those, with how many they are and the command that removes them', () => {
+      const { problems, warnings } = joinAdjectivesWithNouns(
+        inputs({
+          nounList: [advokátEntry, dítěEntry, kufrEntry],
+          ...adjectiveListWith(
+            { adjective: 'hodný', categories: ['person'], nouns: ['advokát', 'kufr', 'dítě'] },
+            { adjective: 'mořský', categories: ['water'] },
+            { adjective: 'malý', categories: ['thing', 'animal'], nouns: ['dítě', 'kufr'] },
+          ),
+        }),
+      )
+      expect(problems).toEqual([])
+      expect(warnings).toEqual([
+        'adjective "mořský" fits no noun: it names none, and no noun has a category it fits (water)',
+        'adjective "hodný" names 2 nouns that its categories already fit. Run: npm run report:cs:sentences -- --prune',
+        'adjective "malý" names 1 noun that its categories already fit. Run: npm run report:cs:sentences -- --prune',
+      ])
+    })
+
     it('nothing while every governing verb fits every noun, as none has categories', () => {
       expect(joinAdjectivesWithNouns(inputs()).warnings).toEqual([])
     })
+
+    it('nothing when it writes nothing', () => {
+      const { problems, warnings } = joinAdjectivesWithNouns(inputs(adjectiveListWith(dobrý, { adjective: 'mořský', categories: ['water'] })))
+      expect(problems).toEqual(['noun "dítě" has no adjective that fits it'])
+      expect(warnings).toEqual([])
+    })
+
+    it('nothing about an adjective that fits a noun and names none that its categories fit, whichever of the two it has', () => {
+      const things = { nounList: [advokátEntry, dítěEntry, kufrEntry] }
+      expect(joinAdjectivesWithNouns(inputs({ ...things, ...adjectiveListWith(lidský, { adjective: 'malý', categories: ['person'], nouns: ['kufr'] }) })).warnings).toEqual([])
+    })
+  })
+})
+
+describe('namedNounsAlreadyFitted', () => {
+  const nouns = [
+    { prompt: 'advokát', categories: ['person'] },
+    { prompt: 'banka', categories: ['group', 'building'] },
+    { prompt: 'kufr', categories: ['thing'] },
+    { prompt: 'zdraví', categories: [] },
+  ] satisfies { prompt: string; categories: Category[] }[]
+
+  it('gives the nouns an adjective names that one of its categories fits too, in the order it names them', () => {
+    expect(namedNounsAlreadyFitted({ categories: ['building', 'person'], nouns: ['kufr', 'banka', 'zdraví', 'advokát'] }, nouns)).toEqual(['banka', 'advokát'])
+  })
+
+  it('gives none for an adjective that fits by its categories alone or by its names alone, or that names only nouns its categories do not fit', () => {
+    expect(namedNounsAlreadyFitted({ categories: ['person'] }, nouns)).toEqual([])
+    expect(namedNounsAlreadyFitted({ nouns: ['advokát', 'kufr'] }, nouns)).toEqual([])
+    // A noun with no category is fitted by its name only; a noun that is not among the nouns is fitted by nothing.
+    expect(namedNounsAlreadyFitted({ categories: ['person'], nouns: ['kufr', 'zdraví', 'pes'] }, nouns)).toEqual([])
   })
 })
 

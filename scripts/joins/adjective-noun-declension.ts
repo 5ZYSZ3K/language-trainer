@@ -1,5 +1,6 @@
 import { isRecord } from '../../src/core/is-record'
-import { adjectiveFitsNoun, isCategory, type AdjectiveToFit, type Category } from '../../src/quizzes/adjective-noun-declension/categories'
+import { adjectiveFitsNoun, isCategory, type AdjectiveToFit, type Category, type NamedNounToFit } from '../../src/quizzes/adjective-noun-declension/categories'
+import { splitItems } from '../../src/quizzes/adjective-noun-declension/draw'
 import { ADJECTIVE_DECLENSION_GENERATORS, type AdjectiveDeclensionGenerator } from '../../src/quizzes/adjective-noun-declension/generators'
 import {
   adjectiveNounContract,
@@ -19,6 +20,11 @@ export interface AdjectiveNounJoinInputs extends SentenceJoinInputs {
   readonly adjectiveList: unknown
   /** The learned language's adjective declension generator, which every adjective must decline with. */
   readonly generator: AdjectiveDeclensionGenerator
+  /**
+   * The command that removes from the adjective list the nouns an adjective names that its categories already fit (the
+   * report's `--prune`), which the warning about them names.
+   */
+  readonly prune: string
 }
 
 /**
@@ -28,14 +34,52 @@ export interface AdjectiveNounJoinInputs extends SentenceJoinInputs {
  * module order (see `SentenceNounItem`, `AdjectiveItem`, `GoverningVerbItem`). Besides what every sentence quiz's join
  * refuses, nothing is made, and every problem is listed, if a plural gender is not one the generator knows, the
  * adjective list or one of its adjectives cannot be used (see adjectives), or no adjective fits a noun.
+ *
+ * Besides what every sentence quiz's join warns about, it warns about an adjective that fits no noun, and about one
+ * that names nouns its categories already fit (see adjectiveWarnings).
  */
-export function joinAdjectivesWithNouns({ generator, adjectiveList, ...inputs }: AdjectiveNounJoinInputs): JoinResult<AdjectiveNounItem> {
+export function joinAdjectivesWithNouns({ generator, adjectiveList, prune, ...inputs }: AdjectiveNounJoinInputs): JoinResult<AdjectiveNounItem> {
   // A noun is every sentence quiz's, with all its cells: what an adjective makes of it is checked with the adjectives.
   const nouns: SentenceNounRules<SentenceNounItem> = { genders: generator.genders, make: (noun) => noun, problems: () => [] }
-  return joinSentenceQuiz(inputs, nouns, adjectiveNounContract, VERBS_AS_THEY_ARE, adjectives(adjectiveList, inputs.nounList, generator))
+  const joined = joinSentenceQuiz(inputs, nouns, adjectiveNounContract, VERBS_AS_THEY_ARE, adjectives(adjectiveList, inputs.nounList, generator))
+  if (joined.problems.length > 0) return joined
+  const made = splitItems(joined.items)
+  return { ...joined, warnings: [...joined.warnings, ...adjectiveWarnings(made.nouns, made.adjectives, prune)] }
 }
 
 const adjectiveName = (adjective: string): string => `adjective ${JSON.stringify(adjective)}`
+
+/**
+ * The nouns `adjective` names that its `categories` already fit, in the order it names them: those of `nouns` that are
+ * among its `nouns` and share a category with it (see adjectiveFitsNoun). Naming them changes nothing, so the join warns
+ * about them and the report's `--prune` removes them. None for an adjective without `categories` or without `nouns`.
+ */
+export function namedNounsAlreadyFitted(adjective: AdjectiveToFit, nouns: readonly NamedNounToFit[]): string[] {
+  if (adjective.categories === undefined || adjective.nouns === undefined) return []
+  const byCategories: AdjectiveToFit = { categories: adjective.categories }
+  const fitted = new Set(nouns.filter((noun) => adjectiveFitsNoun(byCategories, noun)).map((noun) => noun.prompt))
+  return adjective.nouns.filter((noun) => fitted.has(noun))
+}
+
+/**
+ * What the join warns about its adjectives, one line each: first, in adjective list order, every adjective that fits no
+ * noun (it names none, since a noun it names is in the noun list, so no noun has one of its categories); then, in the
+ * same order, every adjective that names nouns its categories already fit, with how many they are and `prune`, the
+ * command that removes them (see namedNounsAlreadyFitted). Neither is a mistake: the first is never drawn, and the
+ * names of the second change nothing.
+ */
+function adjectiveWarnings(nouns: readonly SentenceNounItem[], adjectives: readonly AdjectiveItem[], prune: string): string[] {
+  const unused = adjectives.filter((adjective) => !nouns.some((noun) => adjectiveFitsNoun(adjective, noun)))
+  return [
+    ...unused.map(
+      ({ adjective, categories = [] }) => `${adjectiveName(adjective)} fits no noun: it names none, and no noun has a category it fits (${categories.join(', ')})`,
+    ),
+    ...adjectives.flatMap((adjective) => {
+      const fitted = namedNounsAlreadyFitted(adjective, nouns).length
+      return fitted === 0 ? [] : [`${adjectiveName(adjective.adjective)} names ${fitted} ${fitted === 1 ? 'noun' : 'nouns'} that its categories already fit. Run: ${prune}`]
+    }),
+  ]
+}
 
 /**
  * The adjectives of adjectives with nouns: an item for each entry of the adjective list, in its order. A problem is
@@ -149,6 +193,8 @@ function declensionProblem(generator: AdjectiveDeclensionGenerator, adjective: s
 
 /** The Czech adjective list, below lists/: the adjectives of the Czech adjectives with nouns, each with the categories it fits, the nouns it names or both. */
 export const CZECH_ADJECTIVE_LIST = 'cs/sentence-adjectives.json'
+/** The command that removes from the Czech adjective list the nouns an adjective names that its categories already fit (scripts/report-sentences.ts). */
+export const CZECH_PRUNE = 'npm run report:cs:sentences -- --prune'
 
 /**
  * `npm run join:cs:adjectives`: the Czech adjectives with nouns, from `lists/cs/sentence-nouns.json`,
@@ -161,5 +207,5 @@ export const czechAdjectivesWithNouns: Join = czechSentenceJoin({
   lists: [CZECH_ADJECTIVE_LIST],
   declensions: ADJECTIVE_DECLENSION_GENERATORS,
   declensionName: 'adjective declension generator',
-  join: (inputs, generator, lists) => joinAdjectivesWithNouns({ ...inputs, adjectiveList: lists[CZECH_ADJECTIVE_LIST], generator }),
+  join: (inputs, generator, lists) => joinAdjectivesWithNouns({ ...inputs, adjectiveList: lists[CZECH_ADJECTIVE_LIST], generator, prune: CZECH_PRUNE }),
 })

@@ -4,9 +4,10 @@
  *
  * Makes a joined dataset again from its committed inputs (scripts/joins) and writes it to data/, laid out by Prettier
  * and replaced in one step like the scraper's files. If the join finds any problem in its inputs, it writes nothing,
- * lists every problem and exits 1. What it only warns about (a gap, see scripts/joins/gaps.ts) is listed after the
- * `Joined` line: the file is written and the exit code is 0 all the same. Run it after any of its inputs changes, then
- * commit the file; check-data fails the build while the committed file is out of step.
+ * lists every problem and exits 1. What it only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that
+ * fits no noun or names nouns its categories already fit) is listed after the `Joined` line: the file is written and the
+ * exit code is 0 all the same. Run it after any of its inputs changes, then commit the file; check-data fails the build
+ * while the committed file is out of step.
  */
 import { realpathSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'

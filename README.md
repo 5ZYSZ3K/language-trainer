@@ -57,6 +57,9 @@ owner runs by hand.
    the one of possessives with nouns, `data/cs/language-trainer/possessive-noun-declension.json`, from the same inputs,
    the adjective list aside. Run all four after a noun or verb scrape, or after editing the noun list or the
    governing verbs, and the first after editing the adjective list; commit the result. They fetch nothing.
+   `npm run report:cs:sentences` is not a step: it prints what the two lists and the governing verbs give those four
+   quizzes, for choosing the categories of an adjective or a governing verb (see *Data*), and writes nothing unless it
+   is asked to prune the adjective list.
 3. **Build.** `npm run build` type-checks, runs `scripts/check-data.ts` (it fails the build on an invalid
    dataset, when no dataset holds any item, or when a joined dataset is out of step with its inputs; what a join only
    warns about is printed and fails nothing), then Vite builds the page into `dist/`. Each dataset is bundled into the
@@ -80,6 +83,8 @@ npm run join:cs:adjectives   # make the adjectives with nouns again from their i
 npm run join:cs:demonstratives   # the same for the demonstratives with nouns
 npm run join:cs:personal-pronouns   # the same for the personal pronouns
 npm run join:cs:possessives   # the same for the possessives with nouns
+npm run report:cs:sentences   # what the noun list, the adjective list and the governing verbs give (see "Data" below)
+npm run report:cs:sentences -- --prune   # drop from the adjective list the nouns an adjective's categories already fit
 ```
 
 To put a new version on the site:
@@ -104,7 +109,8 @@ reflexives are written like `bát se`, `dát si`; whitespace is collapsed and em
 ignored). Add nouns to [`lists/cs/noun-declension.txt`](lists/cs/noun-declension.txt) the same way, as plain
 dictionary forms (`pán`, `dveře`). Those files are the single source of truth for the scraper: a word that is
 removed from one is also removed from the data when the next scrape starts. The next scrape only fetches the new
-words. Only the scraper and the joins read lists; the page picks words from the dataset alone.
+words. Only the scraper, the joins and the report (`npm run report:cs:sentences`) read lists; the page picks words
+from the dataset alone.
 (`lists/cs/vocabulary/` is raw material, not read by anything.)
 
 The nouns of the sentence quizzes (adjectives with nouns, demonstratives with nouns, personal pronouns and possessives
@@ -120,6 +126,12 @@ fits, the `nouns` it names, or both. A new noun needs an adjective that fits it,
 an adjective whose `categories` hold one of the noun's fits it already; otherwise add the noun to the `nouns` of the
 adjectives that go with it. A new adjective is one more entry there, with at least one of the two keys. Then run
 `npm run join:cs:adjectives`.
+
+To choose the `categories` of an adjective or of a governing verb, run `npm run report:cs:sentences` first (see
+*Data*): it prints, for each adjective, how the nouns it names spread over the categories, then every gap in full, then
+the nouns that the fewest adjectives fit. Once an adjective has `categories`, it no longer needs to name the nouns they
+fit: the join warns about those, and `npm run report:cs:sentences -- --prune` removes them from the adjective list.
+Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
 
 ## Data
 
@@ -236,16 +248,16 @@ adjectives that go with it. A new adjective is one more entry there, with at lea
     which nouns the dataset holds: `[{ "noun": "dítě", "gender": "s.", "plural-gender": "ž.", "categories": ["person"]
     }, …]`, with each noun's categories. `plural-gender` is there only where the plural agrees in another gender than
     the noun (`dítě`, `dóže`). `categories` is always there: a list of category ids, each once, and an empty list for a
-    noun with no category (`zdraví`). The joins of all four sentence quizzes read it.
+    noun with no category (`zdraví`). The joins of all four sentence quizzes read it, and so does the report (below).
   - **The adjective list**, [`lists/cs/sentence-adjectives.json`](lists/cs/sentence-adjectives.json), the list that
     alone decides which adjectives the dataset holds: `[{ "adjective": "hodný", "categories": ["person", "animal"],
     "nouns": ["pes"] }, …]`. An adjective has `categories` (the ids of the categories it fits, each once), `nouns` (the
     nouns of the noun list it names, each once) or both, and never neither; a key with nothing to hold is left out,
     not left empty. It fits the nouns it names and the nouns one of whose categories it fits (the fit rule, above).
-    Only this join reads it. Today every adjective names its nouns and none has `categories`: the list was converted
-    from the adjectives that each noun of the noun list used to carry, so a noun is fitted by exactly the adjectives
-    that were picked for it by hand. It is in Czech alphabetical order, and each adjective names its nouns in noun list
-    order. Giving the adjectives their categories is the owner's (#32).
+    Only this join and the report read it. Today every adjective names its nouns and none has `categories`: the list
+    was converted from the adjectives that each noun of the noun list used to carry, so a noun is fitted by exactly the
+    adjectives that were picked for it by hand. It is in Czech alphabetical order, and each adjective names its nouns
+    in noun list order. Giving the adjectives their categories is the owner's (#32).
   - **`cs/prirucka/noun-declension`**: the cells and gender of each noun of the noun list;
     **`cs/prirucka/verb-present-tense`**: the forms of the governing verbs.
   - **The governing verbs**, `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` (one module per learned
@@ -268,8 +280,8 @@ adjectives that go with it. A new adjective is one more entry there, with at lea
     `jít pod`, `utíkat před`, `sednout si pod`, `skočit pod`, `letět nad` or `pracovat pod` (`pod vedením`,
     `pod cenu`), which take both cases. An entry may also name the categories it fits (`categories`, a non-empty list
     of category ids, each once); an entry without `categories` fits every noun, a noun with no category too. No Czech
-    entry names any yet: giving the verbs their categories is the owner's (#32). Only the joins and `check-data` read
-    it; the page gets the verbs from the dataset.
+    entry names any yet: giving the verbs their categories is the owner's (#32). Only the joins, `check-data` and the
+    report read it; the page gets the verbs from the dataset.
 
   Its items are the nouns, in noun list order, then the adjectives, in adjective list order, then the verbs, in module
   order: `{ "kind": "noun", "prompt": "dítě", "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "cells":
@@ -326,6 +338,14 @@ adjectives that go with it. A new adjective is one more entry there, with at lea
   oděv and 176 more)`. A warning does not name the dataset, because the four joins give the same ones about verbs. A
   join that writes nothing gives no warning. While no governing verb names categories, every verb fits every noun, so
   there is no gap and no warning.
+
+  After the gaps, and in the same way, the join warns about two things about its adjectives that are no mistake either,
+  one line each: first every adjective that **fits no noun**, so that no round ever draws it (`adjective "mořský" fits
+  no noun: it names none, and no noun has a category it fits (water)`), then every adjective that **names nouns its
+  `categories` already fit**, with how many they are and the command that removes them (`adjective "hodný" names 28
+  nouns that its categories already fit. Run: npm run report:cs:sentences -- --prune`; see *The report*, below). Each
+  kind is in adjective list order. While no adjective has `categories`, there is neither: every adjective names at
+  least one noun, and fits its nouns by naming them alone.
 - **Demonstratives with nouns** (`data/cs/language-trainer/demonstrative-noun-declension.json`, `manual: true`): a
   joined dataset too, made by `npm run join:cs:demonstratives` from the inputs of adjectives with nouns that the
   sentence quizzes share: the noun list, `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the same
@@ -390,6 +410,41 @@ adjectives that go with it. A new adjective is one more entry there, with at lea
   it). It only warns about the gaps adjectives with nouns warns about. The four joins share their code
   (`scripts/joins/sentence.ts`, and `scripts/joins/gaps.ts` for the gaps), and `check-data` runs all four on every
   build.
+- **The report** (`npm run report:cs:sentences`, `scripts/report-sentences.ts`): what the noun list, the adjective
+  list, the noun dataset and the governing verbs give the four sentence quizzes, printed for the owner, who chooses
+  the categories of the adjectives and of the governing verbs from it (#32). It reads those four and not the verb
+  dataset, so it also reports on a governing verb that is not scraped yet. It writes nothing. Its three parts, each
+  under a heading:
+  - **For each adjective**, in adjective list order, how many nouns it names and how they spread over the categories,
+    each against how many nouns of the noun list the category has: `hodný (31 named): person 28 of 100, animal 3 of
+    40`. The categories it names most nouns of come first, the others in the order of the table above. A noun with two
+    categories counts in both, and the nouns with no category come last (`no category 3 of 41`). An adjective that has
+    `categories` also says which, and which of the nouns it names they do not cover: `hodný, fits person (31 named):
+    person 28 of 100, animal 3 of 40; its categories do not cover kočka, kůň, pes`, or `its categories cover them
+    all`. One that names no noun reads `lidský, fits person (none named)`.
+  - **Every gap in full**, where a join's warning names five nouns: one line per case with a gap (`in ins (181):
+    čepice, kalhotky, …`), then, for personal pronouns, one per case and position with one (`personal pronouns, in ins
+    after the verb (12): …`). `none` while there is no gap.
+  - **The nouns that the fewest adjectives fit**, fewest first and then in noun list order, each with how many fit it
+    and which: `kvasnice: 1 (čerstvý)`. It names the 20 nouns with the fewest, and every noun with as few as the last
+    of them, then counts the rest: `and 597 more nouns, with 3 or more each`.
+
+  With `--prune` (`npm run report:cs:sentences -- --prune`) it prints no report and **rewrites the adjective list**
+  instead: it removes from each adjective's `nouns` the nouns that its `categories` already fit, and the `nouns` key
+  when none is left. That changes no round: those nouns are fitted all the same. The list is laid out by Prettier and
+  replaced in one step, like a joined dataset; nothing else in it changes (an entry keeps its other keys, each in its
+  place), and when there is nothing to remove, as while no adjective has `categories`, the file is not written at all.
+  It says what it removed, `Pruned lists/cs/sentence-adjectives.json: removed 19 noun(s) from 2 adjective(s).`, then
+  each adjective with its number, then `Run: npm run join:cs:adjectives`, because the dataset holds each adjective's
+  nouns too and is now out of step.
+
+  The report prints and writes nothing, lists every problem and exits 1 if a file it reads is missing or is not valid
+  JSON, a list is not a list, the noun dataset has no item list, or it cannot read an entry of a list (`adjective
+  "hodný" cannot be read (npm run join:cs:adjectives says why)`): a noun without a name, with the name of an earlier
+  one, whose `categories` are not a list of categories or that is not a noun of the noun dataset, and an adjective
+  without a name, with the name of an earlier one, whose `categories` or `nouns` are not what an adjective may have, or
+  that names a noun that is not in the noun list. The join of adjectives with nouns refuses every such entry too, and
+  says what is wrong with it.
 - **Layout:** valid JSON formatted with [Prettier](https://prettier.io/) (the repository's Prettier config, if
   there is one, otherwise Prettier's defaults). The scraper formats the file as it saves it, so saving it from
   an editor that formats on save changes nothing.
@@ -411,10 +466,10 @@ adjectives that go with it. A new adjective is one more entry there, with at lea
   what the join would write now (or is missing), it fails with `data/cs/language-trainer/adjective-noun-declension.json
   is out of step with its inputs. Run: npm run join:cs:adjectives`. So a re-scrape or an edit of an input can never
   reach the site with a stale joined dataset. It prints `Data OK: <n> items in <n> dataset file(s), <n>
-  source-material file(s).` What a join only warns about (a gap, above) is no problem: after that line, or after the
-  problems of a check that fails, it lists each distinct warning once (`<n> warning(s):`, then one line each), since
-  the four joins give the same ones about verbs, and a warning never changes the exit code. With nothing else wrong it
-  still says `Data OK` and exits 0.
+  source-material file(s).` What a join only warns about (a gap, or one of the two things about an adjective, above)
+  is no problem: after that line, or after the problems of a check that fails, it lists each distinct warning once
+  (`<n> warning(s):`, then one line each), since the four joins give the same ones about verbs, and a warning never
+  changes the exit code. With nothing else wrong it still says `Data OK` and exits 0.
 - **Delivery.** The only implemented delivery is `bundled` (above). A `github` delivery is typed in
   `src/sources/source.ts` but has no loader: `loadDataset` rejects it with a clear error, and no source uses it.
 
@@ -621,7 +676,8 @@ lists/<language>/sentence-nouns.json  a join's input: the noun list, the nouns o
                                       categories, which the joins of every sentence quiz read
 lists/<language>/sentence-adjectives.json   a join's input: the adjective list, the adjectives of adjectives with
                                       nouns with the categories they fit and the nouns they name, which only its join
-                                      reads; only the scraper and the joins read lists
+                                      reads, and the report's `--prune` rewrites; only the scraper, the joins and the
+                                      report read lists
 data/<language>/<source>/<quiz type>.json   the committed datasets
 source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.json
                                       each dataset's committed side files: source material, never shipped
@@ -641,7 +697,8 @@ src/
                a noun, an adjective or a governing verb),
                the owner's Czech adjective declension generator (declension-of-adjectives_with_nouns.ts, used as it
                is), its adapter to the quiz's ids (cs.ts) and the generators by language (generators.ts), the
-               governing verbs of each learned language (governing-verbs.<id>.ts, read only by the joins), what fills
+               governing verbs of each learned language (governing-verbs.<id>.ts, read only by the joins and the
+               report), what fills
                its first blank, an adjective of the dataset that fits the round's noun (draw.ts, page.ts), and its
                mount (mount.ts). It also holds what every sentence quiz
                shares, each part taking the cases the quiz offers, its texts and its meters: the items and their
@@ -706,11 +763,16 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                each joined dataset is in step; publish-pages.ts: commits dist/ to the local gh-pages branch (tested
                against a temporary repo); registry.test.ts: checks the registries and the scraper's adapters against
                each other; join.ts: the command that writes a joined dataset (`npm run join:cs:adjectives`,
-               `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns`, `npm run join:cs:possessives`)
+               `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns`, `npm run join:cs:possessives`);
+               report-sentences.ts: the report of the sentence quizzes (`npm run report:cs:sentences`), its three
+               parts and what `--prune` makes of the adjective list (pure, tested), and the command, which with
+               `--prune` rewrites that list (tested against a temporary repo)
   joins/       the joined datasets (index.ts: `JOINS`), what a join is, reads and gives (join.ts), what the joins of
                the sentence quizzes share (sentence.ts), the gaps they only warn about (gaps.ts: every noun of each
                gap), and each join: adjective-noun-declension.ts, the Czech adjectives
-               with nouns, which also reads the adjective list and makes the adjective items,
+               with nouns, which also reads the adjective list, makes the adjective items and warns about an
+               adjective that fits no noun or names nouns its categories already fit (which nouns those are, the
+               report's `--prune` takes from it),
                demonstrative-noun-declension.ts, the Czech demonstratives with nouns,
                personal-pronoun-declension.ts, the Czech personal pronouns, and possessive-noun-declension.ts, the
                Czech possessives with nouns (pure, tested)
@@ -783,8 +845,10 @@ typed lists; nothing is discovered dynamically.
   `package.json`. Run the script and commit the file. `check-data` then runs it on every build, so the file cannot fall
   out of step with its inputs. A joined dataset for another learned language is one more `Join` the same way; for
   adjectives with nouns it also needs that language's governing verbs (`governing-verbs.<id>.ts`), its adjective list
-  (`lists/<id>/sentence-adjectives.json`) and its adjective
-  declension generator in `ADJECTIVE_DECLENSION_GENERATORS`, for demonstratives with nouns the same governing verbs
+  (`lists/<id>/sentence-adjectives.json`), its adjective
+  declension generator in `ADJECTIVE_DECLENSION_GENERATORS` and, for the report and its `--prune`, which the join's
+  warning names, an entry in `SENTENCE_REPORTS` (`scripts/report-sentences.ts`) with its npm script
+  (`tsx scripts/report-sentences.ts <id>`), for demonstratives with nouns the same governing verbs
   and its demonstrative pronoun table in `DEMONSTRATIVE_TABLES`, for personal pronouns the same governing verbs and its
   personal pronoun table in `PERSONAL_PRONOUN_TABLES`, and for possessives with nouns the same governing verbs and its
   possessive pronoun table in `POSSESSIVE_TABLES`, with the pronouns whose possessor is the sentence's subject, which

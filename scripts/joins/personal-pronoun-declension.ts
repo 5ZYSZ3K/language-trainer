@@ -46,7 +46,8 @@ export function joinPersonalPronouns({ table, ...inputs }: PersonalPronounJoinIn
   return { ...joined, warnings: [...joined.warnings, ...gaps.map(positionGapWarning)] }
 }
 
-const POSITION_NAMES: Readonly<Record<Position, string>> = { 'after-verb': 'after the verb', 'after-preposition': 'after a preposition', start: 'at the start' }
+/** A position, as a problem, a warning and the report name it after a cell or a case: `ins after the verb`. */
+export const POSITION_NAMES: Readonly<Record<Position, string>> = { 'after-verb': 'after the verb', 'after-preposition': 'after a preposition', start: 'at the start' }
 
 /** What a gap of a position reads of a governing verb, an item or an entry of the governing verbs: also what says which positions it allows (see fits). */
 export interface PositionGapVerb extends GapVerb {

@@ -16,6 +16,7 @@
     "join:cs:demonstratives": "tsx scripts/join.ts cs/language-trainer/demonstrative-noun-declension",
     "join:cs:personal-pronouns": "tsx scripts/join.ts cs/language-trainer/personal-pronoun-declension",
     "join:cs:possessives": "tsx scripts/join.ts cs/language-trainer/possessive-noun-declension",
+    "report:cs:sentences": "tsx scripts/report-sentences.ts cs",
     "publish-pages": "tsx scripts/publish-pages.ts"
   },
   "devDependencies": {

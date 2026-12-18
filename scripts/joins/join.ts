@@ -13,8 +13,9 @@ export interface JoinInputs {
 /**
  * What a join gives: the dataset's items, none if there is any problem; every problem, each of which stops the join; and
  * every warning, which stops nothing: what the owner should know about the dataset that is not a mistake (a gap, see
- * gaps.ts). A warning's text does not name the dataset, since several joins may give the same one. A join with a
- * problem gives no warning.
+ * gaps.ts; in adjectives with nouns also an adjective that fits no noun, or names nouns its categories already fit). A
+ * warning's text does not name the dataset, since several joins may give the same one. A join with a problem gives no
+ * warning.
  */
 export interface JoinResult<Item = unknown> {
   readonly items: Item[]
