@@ -2,6 +2,7 @@
   {
     "noun": "adjektivum",
     "gender": "s.",
+    "categories": ["term"],
     "adjectives": [
       "anglický",
       "český",
@@ -24,6 +25,7 @@
   {
     "noun": "advokát",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "bohatý",
@@ -50,6 +52,7 @@
   {
     "noun": "aktivita",
     "gender": "ž.",
+    "categories": ["event"],
     "adjectives": [
       "další",
       "hazardní",
@@ -73,6 +76,7 @@
   {
     "noun": "aktovka",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "černý",
       "červený",
@@ -97,6 +101,7 @@
   {
     "noun": "akuzativ",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": [
       "český",
       "německý",
@@ -111,6 +116,7 @@
   {
     "noun": "akvárium",
     "gender": "s.",
+    "categories": ["thing"],
     "adjectives": [
       "drahý",
       "hranatý",
@@ -131,11 +137,13 @@
   {
     "noun": "aluminium",
     "gender": "s.",
+    "categories": ["substance"],
     "adjectives": ["laciný", "levný", "měkký", "ohnutý", "stříbrný"]
   },
   {
     "noun": "ambasáda",
     "gender": "ž.",
+    "categories": ["group", "site"],
     "adjectives": [
       "anglický",
       "český",
@@ -154,6 +162,7 @@
   {
     "noun": "Američan",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "bohatý",
@@ -174,6 +183,7 @@
   {
     "noun": "Angličan",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "bohatý",
       "elegantní",
@@ -193,6 +203,7 @@
   {
     "noun": "angličtina",
     "gender": "ž.",
+    "categories": ["language"],
     "adjectives": [
       "dobrý",
       "moderní",
@@ -209,6 +220,7 @@
   {
     "noun": "antikvariát",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "malý",
       "oblíbený",
@@ -223,11 +235,13 @@
   {
     "noun": "asimilace",
     "gender": "ž.",
+    "categories": ["term"],
     "adjectives": ["český", "rychlý", "společenský", "úplný"]
   },
   {
     "noun": "auto",
     "gender": "s.",
+    "categories": ["vehicle"],
     "adjectives": [
       "bílý",
       "černý",
@@ -268,6 +282,7 @@
   {
     "noun": "autobus",
     "gender": "m. neživ.",
+    "categories": ["vehicle"],
     "adjectives": [
       "červený",
       "další",
@@ -292,6 +307,7 @@
   {
     "noun": "automobil",
     "gender": "m. neživ.",
+    "categories": ["vehicle"],
     "adjectives": [
       "bílý",
       "černý",
@@ -322,6 +338,7 @@
   {
     "noun": "automobilista",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "český",
       "hloupý",
@@ -339,6 +356,7 @@
   {
     "noun": "autonomie",
     "gender": "ž.",
+    "categories": ["idea"],
     "adjectives": [
       "moravský",
       "nový",
@@ -352,6 +370,7 @@
   {
     "noun": "autor",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "anglický",
       "český",
@@ -381,6 +400,7 @@
   {
     "noun": "babička",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "aktivní",
       "drahý",
@@ -406,6 +426,7 @@
   {
     "noun": "bagr",
     "gender": "m. neživ.",
+    "categories": ["vehicle"],
     "adjectives": [
       "elektrický",
       "malý",
@@ -424,6 +445,7 @@
   {
     "noun": "bakalář",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "budoucí",
@@ -439,6 +461,7 @@
   {
     "noun": "banka",
     "gender": "ž.",
+    "categories": ["group", "building"],
     "adjectives": [
       "bohatý",
       "český",
@@ -463,6 +486,7 @@
   {
     "noun": "bar",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "drahý",
       "elegantní",
@@ -486,6 +510,7 @@
   {
     "noun": "báseň",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": [
       "anglický",
       "český",
@@ -519,6 +544,7 @@
   {
     "noun": "batoh",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "černý",
       "červený",
@@ -546,6 +572,7 @@
   {
     "noun": "běh",
     "gender": "m. neživ.",
+    "categories": ["event"],
     "adjectives": [
       "další",
       "dlouhý",
@@ -562,6 +589,7 @@
   {
     "noun": "bělidlo",
     "gender": "s.",
+    "categories": ["substance"],
     "adjectives": [
       "domácí",
       "laciný",
@@ -575,6 +603,7 @@
   {
     "noun": "biolog",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "budoucí",
@@ -596,6 +625,7 @@
   {
     "noun": "biologie",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": [
       "kvantový",
       "moderní",
@@ -609,11 +639,13 @@
   {
     "noun": "bit",
     "gender": "m. neživ.",
+    "categories": ["measure"],
     "adjectives": ["další", "kvantový", "poslední"]
   },
   {
     "noun": "blbec",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "hotový",
       "mladý",
@@ -628,6 +660,7 @@
   {
     "noun": "bobr",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": [
       "divoký",
       "hladový",
@@ -643,6 +676,7 @@
   {
     "noun": "bohemista",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "anglický",
@@ -667,6 +701,7 @@
   {
     "noun": "bohemistika",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": [
       "český",
       "chorvatský",
@@ -683,6 +718,7 @@
   {
     "noun": "borovice",
     "gender": "ž.",
+    "categories": ["plant"],
     "adjectives": [
       "černý",
       "krásný",
@@ -703,6 +739,7 @@
   {
     "noun": "brambor",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "grilovaný",
@@ -720,6 +757,7 @@
   {
     "noun": "bratranec",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "bohatý",
       "hodný",
@@ -738,6 +776,7 @@
   {
     "noun": "brk",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "bílý",
       "černý",
@@ -751,6 +790,7 @@
   {
     "noun": "brko",
     "gender": "s.",
+    "categories": ["thing"],
     "adjectives": [
       "bílý",
       "černý",
@@ -764,6 +804,7 @@
   {
     "noun": "brouk",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": [
       "černý",
       "hnědý",
@@ -782,6 +823,7 @@
   {
     "noun": "břeh",
     "gender": "m. neživ.",
+    "categories": ["site"],
     "adjectives": [
       "divoký",
       "holý",
@@ -799,11 +841,13 @@
   {
     "noun": "břemeno",
     "gender": "s.",
+    "categories": ["thing"],
     "adjectives": ["další", "ohromný", "osobní", "těžký", "tíživý", "velký"]
   },
   {
     "noun": "břicho",
     "gender": "s.",
+    "categories": ["body-part"],
     "adjectives": [
       "bílý",
       "hladový",
@@ -820,6 +864,7 @@
   {
     "noun": "bříza",
     "gender": "ž.",
+    "categories": ["plant"],
     "adjectives": [
       "bílý",
       "holý",
@@ -836,6 +881,7 @@
   {
     "noun": "býk",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": [
       "černý",
       "divoký",
@@ -854,6 +900,7 @@
   {
     "noun": "byt",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "drahý",
       "exkluzivní",
@@ -879,6 +926,7 @@
   {
     "noun": "centrum",
     "gender": "s.",
+    "categories": ["area"],
     "adjectives": [
       "hlavní",
       "malý",
@@ -895,11 +943,13 @@
   {
     "noun": "ceremoniář",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["elegantní", "hlavní", "mladý", "starý", "vážný", "známý"]
   },
   {
     "noun": "cesta",
     "gender": "ž.",
+    "categories": ["site", "event"],
     "adjectives": [
       "celý",
       "další",
@@ -926,6 +976,7 @@
   {
     "noun": "cibule",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": [
       "bílý",
       "čerstvý",
@@ -942,6 +993,7 @@
   {
     "noun": "cigareta",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "další",
       "dlouhý",
@@ -958,6 +1010,7 @@
   {
     "noun": "cíl",
     "gender": "m. neživ.",
+    "categories": ["idea"],
     "adjectives": [
       "ambiciózní",
       "budoucí",
@@ -978,6 +1031,7 @@
   {
     "noun": "citoslovce",
     "gender": "s.",
+    "categories": ["term"],
     "adjectives": [
       "anglický",
       "český",
@@ -994,6 +1048,7 @@
   {
     "noun": "civilizace",
     "gender": "ž.",
+    "categories": [],
     "adjectives": [
       "budoucí",
       "celý",
@@ -1012,6 +1067,7 @@
   {
     "noun": "cizinec",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "bohatý",
       "elegantní",
@@ -1036,16 +1092,19 @@
   {
     "noun": "cukr",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": ["bílý", "drahý", "hnědý", "hrubý", "laciný", "levný"]
   },
   {
     "noun": "cukrkandl",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": ["bílý", "hnědý", "tvrdý"]
   },
   {
     "noun": "cvičení",
     "gender": "s.",
+    "categories": ["event", "work"],
     "adjectives": [
       "další",
       "deklinační",
@@ -1066,6 +1125,7 @@
   {
     "noun": "čaj",
     "gender": "m. neživ.",
+    "categories": ["drink"],
     "adjectives": [
       "anglický",
       "bílý",
@@ -1091,6 +1151,7 @@
   {
     "noun": "čas",
     "gender": "m. neživ.",
+    "categories": ["time"],
     "adjectives": [
       "budoucí",
       "další",
@@ -1114,6 +1175,7 @@
   {
     "noun": "časopis",
     "gender": "m. neživ.",
+    "categories": ["thing", "work"],
     "adjectives": [
       "dámský",
       "dětský",
@@ -1136,6 +1198,7 @@
   {
     "noun": "část",
     "gender": "ž.",
+    "categories": [],
     "adjectives": [
       "další",
       "dolní",
@@ -1160,6 +1223,7 @@
   {
     "noun": "částice",
     "gender": "ž.",
+    "categories": ["term"],
     "adjectives": [
       "drobný",
       "elementární",
@@ -1176,6 +1240,7 @@
   {
     "noun": "Čech",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "bohatý",
       "chytrý",
@@ -1192,6 +1257,7 @@
   {
     "noun": "čelo",
     "gender": "s.",
+    "categories": ["body-part"],
     "adjectives": [
       "bledý",
       "hladký",
@@ -1208,6 +1274,7 @@
   {
     "noun": "čepice",
     "gender": "ž.",
+    "categories": ["clothing"],
     "adjectives": [
       "baseballový",
       "bílý",
@@ -1230,6 +1297,7 @@
   {
     "noun": "čert",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "černý",
       "hloupý",
@@ -1249,6 +1317,7 @@
   {
     "noun": "česnek",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "český",
@@ -1265,6 +1334,7 @@
   {
     "noun": "čeština",
     "gender": "ž.",
+    "categories": ["language"],
     "adjectives": [
       "bezchybný",
       "dobrý",
@@ -1285,6 +1355,7 @@
   {
     "noun": "čich",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": [
       "citlivý",
       "dobrý",
@@ -1302,6 +1373,7 @@
   {
     "noun": "číslo",
     "gender": "s.",
+    "categories": ["measure"],
     "adjectives": [
       "celý",
       "desetinný",
@@ -1325,6 +1397,7 @@
   {
     "noun": "číslovka",
     "gender": "ž.",
+    "categories": ["term"],
     "adjectives": [
       "dílový",
       "druhový",
@@ -1339,6 +1412,7 @@
   {
     "noun": "člověk",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "bohatý",
       "cizí",
@@ -1366,6 +1440,7 @@
   {
     "noun": "čokoláda",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": [
       "belgický",
       "bílý",
@@ -1387,11 +1462,13 @@
   {
     "noun": "čtvrtek",
     "gender": "m. neživ.",
+    "categories": ["time"],
     "adjectives": ["celý", "další", "minulý", "poslední", "příští", "zelený"]
   },
   {
     "noun": "ďábel",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "černý",
       "krutý",
@@ -1410,6 +1487,7 @@
   {
     "noun": "dáma",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "bílý",
       "černý",
@@ -1431,6 +1509,7 @@
   {
     "noun": "dárek",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "drahý",
       "hezký",
@@ -1453,11 +1532,13 @@
   {
     "noun": "dativ",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": ["český", "německý", "polský", "ruský", "správný"]
   },
   {
     "noun": "dcera",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "drahý",
@@ -1487,6 +1568,7 @@
   {
     "noun": "dědeček",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "aktivní",
       "drahý",
@@ -1509,6 +1591,7 @@
   {
     "noun": "děj",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": [
       "dramatický",
       "hlavní",
@@ -1529,6 +1612,7 @@
   {
     "noun": "dějepis",
     "gender": "m. neživ.",
+    "categories": ["field"],
     "adjectives": [
       "církevní",
       "český",
@@ -1546,6 +1630,7 @@
   {
     "noun": "děkan",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "budoucí",
@@ -1563,6 +1648,7 @@
   {
     "noun": "den",
     "gender": "m. neživ.",
+    "categories": ["time"],
     "adjectives": [
       "celý",
       "další",
@@ -1597,6 +1683,7 @@
     "noun": "dítě",
     "gender": "s.",
     "plural-gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "boží",
       "hladový",
@@ -1627,6 +1714,7 @@
   {
     "noun": "div",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": [
       "další",
       "hotový",
@@ -1640,6 +1728,7 @@
   {
     "noun": "divadlo",
     "gender": "s.",
+    "categories": ["building"],
     "adjectives": [
       "krásný",
       "letní",
@@ -1662,6 +1751,7 @@
   {
     "noun": "dívka",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "bohatý",
@@ -1693,11 +1783,13 @@
   {
     "noun": "díže",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["malý", "nový", "plný", "starý", "těžký", "velký"]
   },
   {
     "noun": "dluh",
     "gender": "m. neživ.",
+    "categories": ["trouble", "measure"],
     "adjectives": [
       "další",
       "dávný",
@@ -1718,6 +1810,7 @@
   {
     "noun": "doba",
     "gender": "ž.",
+    "categories": ["time"],
     "adjectives": [
       "budoucí",
       "dávný",
@@ -1739,6 +1832,7 @@
   {
     "noun": "docent",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "budoucí",
@@ -1760,6 +1854,7 @@
   {
     "noun": "doktor",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "dobrý",
       "hodný",
@@ -1781,6 +1876,7 @@
   {
     "noun": "doktorka",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "dobrý",
       "hodný",
@@ -1802,6 +1898,7 @@
   {
     "noun": "domácnost",
     "gender": "ž.",
+    "categories": ["group"],
     "adjectives": [
       "bohatý",
       "celý",
@@ -1819,6 +1916,7 @@
   {
     "noun": "dominikán",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "mladý",
       "mlčenlivý",
@@ -1832,6 +1930,7 @@
   {
     "noun": "dopis",
     "gender": "m. neživ.",
+    "categories": ["thing", "work"],
     "adjectives": [
       "další",
       "dávný",
@@ -1856,6 +1955,7 @@
   {
     "noun": "doupě",
     "gender": "s.",
+    "categories": ["area"],
     "adjectives": [
       "lesní",
       "malý",
@@ -1870,6 +1970,7 @@
   {
     "noun": "dovolená",
     "gender": "ž.",
+    "categories": ["time"],
     "adjectives": [
       "aktivní",
       "celý",
@@ -1896,6 +1997,7 @@
     "noun": "dóže",
     "gender": "m. živ.",
     "plural-gender": "s.",
+    "categories": ["person"],
     "adjectives": [
       "benátský",
       "bohatý",
@@ -1911,6 +2013,7 @@
   {
     "noun": "drát",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "dlouhý",
       "elektrický",
@@ -1929,6 +2032,7 @@
   {
     "noun": "drogerie",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "drahý",
       "laciný",
@@ -1943,6 +2047,7 @@
   {
     "noun": "dřevo",
     "gender": "s.",
+    "categories": ["substance"],
     "adjectives": [
       "borový",
       "březový",
@@ -1963,16 +2068,19 @@
   {
     "noun": "dřez",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["malý", "mělký", "nový", "plný", "starý", "špinavý", "velký"]
   },
   {
     "noun": "duha",
     "gender": "ž.",
+    "categories": ["phenomenon"],
     "adjectives": ["celý", "krásný", "letní", "ohromný", "úchvatný", "velký"]
   },
   {
     "noun": "důl",
     "gender": "m. neživ.",
+    "categories": ["area", "site"],
     "adjectives": [
       "hlavní",
       "měděný",
@@ -1987,6 +2095,7 @@
   {
     "noun": "dům",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "bílý",
       "boží",
@@ -2010,6 +2119,7 @@
   {
     "noun": "dveře",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "bílý",
       "hlavní",
@@ -2028,6 +2138,7 @@
   {
     "noun": "džungle",
     "gender": "ž.",
+    "categories": ["area"],
     "adjectives": [
       "divoký",
       "nebezpečný",
@@ -2040,6 +2151,7 @@
   {
     "noun": "e-mail",
     "gender": "m. neživ.",
+    "categories": ["work"],
     "adjectives": [
       "další",
       "dlouhý",
@@ -2060,16 +2172,19 @@
   {
     "noun": "Egypťan",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["bohatý", "mladý", "slavný", "starověký", "starý"]
   },
   {
     "noun": "ekologie",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": ["lesní", "moderní", "regionální", "zajímavý"]
   },
   {
     "noun": "ekonom",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "český",
@@ -2089,11 +2204,13 @@
   {
     "noun": "ekonomie",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": ["konzervativní", "moderní", "zajímavý", "základní"]
   },
   {
     "noun": "elektrárna",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "hlavní",
       "malý",
@@ -2108,6 +2225,7 @@
   {
     "noun": "estetika",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": [
       "moderní",
       "osobní",
@@ -2120,11 +2238,13 @@
   {
     "noun": "euro",
     "gender": "s.",
+    "categories": ["measure"],
     "adjectives": ["další", "poslední", "silný"]
   },
   {
     "noun": "Evropa",
     "gender": "ž.",
+    "categories": ["area"],
     "adjectives": [
       "bohatý",
       "budoucí",
@@ -2140,6 +2260,7 @@
   {
     "noun": "fakulta",
     "gender": "ž.",
+    "categories": ["group", "site"],
     "adjectives": [
       "celý",
       "humanitní",
@@ -2153,6 +2274,7 @@
   {
     "noun": "fantazie",
     "gender": "ž.",
+    "categories": [],
     "adjectives": [
       "bohatý",
       "divoký",
@@ -2166,11 +2288,13 @@
   {
     "noun": "fara",
     "gender": "ž.",
+    "categories": ["site"],
     "adjectives": ["krásný", "malý", "nový", "starý", "velký", "zbořený"]
   },
   {
     "noun": "femininum",
     "gender": "s.",
+    "categories": ["term"],
     "adjectives": [
       "český",
       "německý",
@@ -2184,6 +2308,7 @@
   {
     "noun": "fialka",
     "gender": "ž.",
+    "categories": ["plant"],
     "adjectives": [
       "bílý",
       "fialový",
@@ -2197,6 +2322,7 @@
   {
     "noun": "film",
     "gender": "m. neživ.",
+    "categories": ["work"],
     "adjectives": [
       "anglický",
       "český",
@@ -2228,6 +2354,7 @@
   {
     "noun": "filologie",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": [
       "anglický",
       "český",
@@ -2243,16 +2370,19 @@
   {
     "noun": "filtr",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["nový", "selektivní", "starý", "špinavý", "univerzální"]
   },
   {
     "noun": "Fin",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "mlčenlivý", "plachý", "starý", "sympatický"]
   },
   {
     "noun": "fólie",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "bílý",
       "černý",
@@ -2265,6 +2395,7 @@
   {
     "noun": "forma",
     "gender": "ž.",
+    "categories": ["term"],
     "adjectives": [
       "dlouhý",
       "dobrý",
@@ -2293,6 +2424,7 @@
   {
     "noun": "fotbal",
     "gender": "m. neživ.",
+    "categories": ["event", "field"],
     "adjectives": [
       "anglický",
       "český",
@@ -2308,6 +2440,7 @@
   {
     "noun": "fotografie",
     "gender": "ž.",
+    "categories": ["thing", "work"],
     "adjectives": [
       "krásný",
       "nový",
@@ -2323,6 +2456,7 @@
   {
     "noun": "francouzština",
     "gender": "ž.",
+    "categories": ["language"],
     "adjectives": [
       "dobrý",
       "krásný",
@@ -2339,6 +2473,7 @@
   {
     "noun": "fyzik",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "chytrý",
       "inteligentní",
@@ -2352,11 +2487,13 @@
   {
     "noun": "galanterie",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": ["levný", "malý", "nový", "starý"]
   },
   {
     "noun": "garáž",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "malý",
       "nový",
@@ -2372,11 +2509,13 @@
   {
     "noun": "generálmajor",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["ambiciózní", "krutý", "mladý", "slavný", "starý", "vážný"]
   },
   {
     "noun": "genitiv",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": [
       "český",
       "německý",
@@ -2390,31 +2529,37 @@
   {
     "noun": "génius",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "pravý", "skvělý", "slavný", "starý", "zlý"]
   },
   {
     "noun": "gentleman",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["anglický", "elegantní", "mladý", "pravý", "starý"]
   },
   {
     "noun": "geologie",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": ["moderní", "zajímavý", "základní"]
   },
   {
     "noun": "germanistika",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": ["český", "moderní", "polský", "zahraniční"]
   },
   {
     "noun": "golf",
     "gender": "m. neživ.",
+    "categories": ["event", "field"],
     "adjectives": ["drahý", "exkluzivní", "oblíbený"]
   },
   {
     "noun": "gramatika",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": [
       "anglický",
       "český",
@@ -2433,11 +2578,13 @@
   {
     "noun": "grog",
     "gender": "m. neživ.",
+    "categories": ["drink"],
     "adjectives": ["horký", "hřejivý", "silný", "teplý"]
   },
   {
     "noun": "guláš",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": [
       "dobrý",
       "horký",
@@ -2455,16 +2602,19 @@
   {
     "noun": "gymnázium",
     "gender": "s.",
+    "categories": ["group", "site"],
     "adjectives": ["malý", "moderní", "nový", "starý", "velký", "známý"]
   },
   {
     "noun": "gyps",
     "gender": "m. neživ.",
+    "categories": ["substance"],
     "adjectives": ["bílý", "tvrdý", "ztuhlý"]
   },
   {
     "noun": "habilitace",
     "gender": "ž.",
+    "categories": ["event"],
     "adjectives": [
       "další",
       "nový",
@@ -2477,6 +2627,7 @@
   {
     "noun": "hádanka",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": [
       "další",
       "hloupý",
@@ -2495,6 +2646,7 @@
   {
     "noun": "hadice",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "dlouhý",
       "krátký",
@@ -2509,16 +2661,19 @@
   {
     "noun": "hajný",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["hodný", "mladý", "mlčenlivý", "moudrý", "starý", "zlý"]
   },
   {
     "noun": "hájovna",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": ["lesní", "malý", "starý", "tajemný", "tichý", "zbořený"]
   },
   {
     "noun": "hala",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "hlavní",
       "malý",
@@ -2536,27 +2691,37 @@
   {
     "noun": "halas",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": ["ohromný", "ranní", "velký", "veselý"]
   },
   {
     "noun": "haléř",
     "gender": "m. neživ.",
+    "categories": ["measure"],
     "adjectives": ["poslední", "starý", "ztracený"]
   },
   {
     "noun": "halogen",
     "gender": "m. neživ.",
+    "categories": ["substance"],
     "adjectives": ["nový", "silný", "starý"]
   },
   {
     "noun": "halucinace",
     "gender": "ž.",
+    "categories": ["trouble"],
     "adjectives": ["další", "nebezpečný", "nevysvětlitelný", "zvláštní", "živý"]
   },
-  { "noun": "hanba", "gender": "ž.", "adjectives": ["ohromný", "velký"] },
+  {
+    "noun": "hanba",
+    "gender": "ž.",
+    "categories": ["trouble"],
+    "adjectives": ["ohromný", "velký"]
+  },
   {
     "noun": "hangár",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "letadlový",
       "nový",
@@ -2570,26 +2735,31 @@
   {
     "noun": "harfa",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["drahý", "krásný", "malý", "starý", "velký"]
   },
   {
     "noun": "harlekýn",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["smutný", "starý", "veselý"]
   },
   {
     "noun": "harmonogram",
     "gender": "m. neživ.",
+    "categories": ["work", "idea"],
     "adjectives": ["hlavní", "hotový", "napsaný", "nový"]
   },
   {
     "noun": "hašiš",
     "gender": "m. neživ.",
+    "categories": ["substance"],
     "adjectives": ["drahý", "laciný", "levný", "silný"]
   },
   {
     "noun": "havárie",
     "gender": "ž.",
+    "categories": [],
     "adjectives": [
       "další",
       "nebezpečný",
@@ -2602,16 +2772,19 @@
   {
     "noun": "hazard",
     "gender": "m. neživ.",
+    "categories": ["trouble"],
     "adjectives": ["nebezpečný", "velký"]
   },
   {
     "noun": "hektar",
     "gender": "m. neživ.",
+    "categories": ["measure"],
     "adjectives": ["celý", "další", "obdělavatelný", "obhospodařovatelný"]
   },
   {
     "noun": "herec",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "anglický",
       "český",
@@ -2634,6 +2807,7 @@
   {
     "noun": "herečka",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "anglický",
       "český",
@@ -2658,11 +2832,13 @@
   {
     "noun": "heretik",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "nebezpečný", "slavný", "starý"]
   },
   {
     "noun": "heslo",
     "gender": "s.",
+    "categories": ["work"],
     "adjectives": [
       "dlouhý",
       "krátký",
@@ -2677,6 +2853,7 @@
   {
     "noun": "historie",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": [
       "celý",
       "český",
@@ -2695,16 +2872,19 @@
   {
     "noun": "hit",
     "gender": "m. neživ.",
+    "categories": ["work"],
     "adjectives": ["horký", "letní", "nový", "oblíbený", "starý", "velký"]
   },
   {
     "noun": "hlad",
     "gender": "m. neživ.",
+    "categories": ["trouble"],
     "adjectives": ["ohromný", "velký", "vlčí"]
   },
   {
     "noun": "hlas",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": [
       "ironický",
       "krásný",
@@ -2730,16 +2910,19 @@
   {
     "noun": "hláska",
     "gender": "ž.",
+    "categories": ["term"],
     "adjectives": ["dlouhý", "krátký", "měkký", "neznělý", "tvrdý", "znělý"]
   },
   {
     "noun": "hlemýžď",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["maličký", "malý", "velký"]
   },
   {
     "noun": "hlína",
     "gender": "ž.",
+    "categories": ["substance"],
     "adjectives": [
       "černý",
       "čerstvý",
@@ -2753,21 +2936,25 @@
   {
     "noun": "hlt",
     "gender": "m. neživ.",
+    "categories": ["measure"],
     "adjectives": ["další", "dlouhý", "malý", "poslední", "velký"]
   },
   {
     "noun": "hluk",
     "gender": "m. neživ.",
+    "categories": ["trouble"],
     "adjectives": ["nevysvětlitelný", "ohromný", "ranní", "velký"]
   },
   {
     "noun": "hmota",
     "gender": "ž.",
+    "categories": ["substance"],
     "adjectives": ["hutný", "měkký", "plastický", "tuhý", "tvrdý"]
   },
   {
     "noun": "hodina",
     "gender": "ž.",
+    "categories": ["event", "time"],
     "adjectives": [
       "celý",
       "další",
@@ -2782,6 +2969,7 @@
   {
     "noun": "hodiny",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "elektrický",
       "kostelní",
@@ -2796,6 +2984,7 @@
   {
     "noun": "hoch",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "hezký",
       "hloupý",
@@ -2811,6 +3000,7 @@
   {
     "noun": "hokej",
     "gender": "m. neživ.",
+    "categories": ["event", "field"],
     "adjectives": [
       "český",
       "moderní",
@@ -2824,11 +3014,13 @@
   {
     "noun": "holič",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["dobrý", "mladý", "mlčenlivý", "oblíbený", "starý", "špatný"]
   },
   {
     "noun": "holka",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "hezký",
       "hloupý",
@@ -2845,6 +3037,7 @@
   {
     "noun": "hora",
     "gender": "ž.",
+    "categories": ["site"],
     "adjectives": [
       "holý",
       "lesnatý",
@@ -2860,11 +3053,13 @@
   {
     "noun": "horník",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "nemocný", "pracovitý", "silný", "starý", "špinavý"]
   },
   {
     "noun": "horolezec",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "mladý",
@@ -2877,6 +3072,7 @@
   {
     "noun": "hospoda",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "laciný",
       "levný",
@@ -2893,11 +3089,13 @@
   {
     "noun": "host",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["další", "milý", "nový", "vážený", "zahraniční"]
   },
   {
     "noun": "hotel",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "drahý",
       "elegantní",
@@ -2917,11 +3115,13 @@
   {
     "noun": "housle",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["drahý", "krásný", "malý", "starý"]
   },
   {
     "noun": "houslista",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "mladý",
       "nervózní",
@@ -2935,6 +3135,7 @@
   {
     "noun": "hra",
     "gender": "ž.",
+    "categories": ["event", "work"],
     "adjectives": [
       "další",
       "hazardní",
@@ -2950,11 +3151,13 @@
   {
     "noun": "hrábě",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["dlouhý", "nový", "starý"]
   },
   {
     "noun": "hráč",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "aktivní",
       "hazardní",
@@ -2971,6 +3174,7 @@
   {
     "noun": "hrad",
     "gender": "m. neživ.",
+    "categories": ["site"],
     "adjectives": [
       "český",
       "jihočeský",
@@ -2986,11 +3190,13 @@
   {
     "noun": "hrách",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": ["uschlý", "vařený", "zelený"]
   },
   {
     "noun": "hrdina",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "hlavní",
       "mladý",
@@ -3004,6 +3210,7 @@
   {
     "noun": "hrnec",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "horký",
       "malý",
@@ -3017,21 +3224,25 @@
   {
     "noun": "hroch",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["hladový", "malý", "ohromný", "velký"]
   },
   {
     "noun": "hrot",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["ohnutý", "ostrý", "vytažený"]
   },
   {
     "noun": "hrouda",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["hnědý", "tuhý", "tvrdý", "velký"]
   },
   {
     "noun": "hruška",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "grilovaný",
@@ -3044,37 +3255,58 @@
       "žlutý"
     ]
   },
-  { "noun": "hřad", "gender": "m. neživ.", "adjectives": ["dlouhý", "vysoký"] },
+  {
+    "noun": "hřad",
+    "gender": "m. neživ.",
+    "categories": ["thing"],
+    "adjectives": ["dlouhý", "vysoký"]
+  },
   {
     "noun": "hřbet",
     "gender": "m. neživ.",
+    "categories": ["body-part"],
     "adjectives": ["holý", "ohnutý", "ztuhlý"]
   },
   {
     "noun": "hřib",
     "gender": "m. neživ.",
+    "categories": ["plant", "food"],
     "adjectives": ["čerstvý", "jedlý", "smažený", "uschlý", "velký"]
   },
   {
     "noun": "hříbě",
     "gender": "s.",
+    "categories": ["animal"],
     "adjectives": ["hnědý", "malý", "mladý", "plachý", "plavý"]
   },
   {
     "noun": "hříbek",
     "gender": "m. neživ.",
+    "categories": ["plant", "food"],
     "adjectives": ["čerstvý", "jedlý", "malý", "smažený"]
   },
-  { "noun": "hříčka", "gender": "ž.", "adjectives": ["slovní", "zábavný"] },
-  { "noun": "hříšník", "gender": "m. živ.", "adjectives": ["starý", "velký"] },
+  {
+    "noun": "hříčka",
+    "gender": "ž.",
+    "categories": ["work"],
+    "adjectives": ["slovní", "zábavný"]
+  },
+  {
+    "noun": "hříšník",
+    "gender": "m. živ.",
+    "categories": ["person"],
+    "adjectives": ["starý", "velký"]
+  },
   {
     "noun": "hřiště",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": ["fotbalový", "malý", "nový", "starý", "velký"]
   },
   {
     "noun": "hudba",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": [
       "český",
       "francouzský",
@@ -3092,31 +3324,37 @@
   {
     "noun": "hudebník",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "skvělý", "slavný", "starý", "známý"]
   },
   {
     "noun": "hůl",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["dlouhý", "lískový", "ohnutý", "starý", "tvrdý"]
   },
   {
     "noun": "humor",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": ["anglický", "ironický", "zvláštní"]
   },
   {
     "noun": "husa",
     "gender": "ž.",
+    "categories": ["animal", "food"],
     "adjectives": ["bílý", "hloupý", "vařený", "velký"]
   },
   {
     "noun": "huť",
     "gender": "ž.",
+    "categories": ["building", "site"],
     "adjectives": ["nový", "starý", "velký", "zbořený"]
   },
   {
     "noun": "hvězda",
     "gender": "ž.",
+    "categories": ["person", "phenomenon"],
     "adjectives": [
       "malý",
       "mladý",
@@ -3134,6 +3372,7 @@
   {
     "noun": "hvězdárna",
     "gender": "ž.",
+    "categories": ["building", "site"],
     "adjectives": [
       "malý",
       "moderní",
@@ -3147,41 +3386,49 @@
   {
     "noun": "hvozd",
     "gender": "m. neživ.",
+    "categories": ["area"],
     "adjectives": ["divoký", "ohromný", "starý", "tajemný", "tichý"]
   },
   {
     "noun": "hydrant",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["červený", "nový", "pokažený", "starý"]
   },
   {
     "noun": "hygiena",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["dobrý", "osobní", "špatný", "základní"]
   },
   {
     "noun": "hýl",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["červený", "malý", "plachý"]
   },
   {
     "noun": "hypnóza",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["nebezpečný", "zvláštní"]
   },
   {
     "noun": "hypochondr",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "nervózní", "nešťastný", "starý"]
   },
   {
     "noun": "hypotéka",
     "gender": "ž.",
+    "categories": ["measure"],
     "adjectives": ["drahý", "levný", "nízký", "nový", "tíživý", "vysoký"]
   },
   {
     "noun": "chata",
     "gender": "ž.",
+    "categories": ["building", "site"],
     "adjectives": [
       "krásný",
       "lesní",
@@ -3197,27 +3444,37 @@
   {
     "noun": "chemik",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["chytrý", "mladý", "skvělý", "slavný", "starý", "známý"]
   },
   {
     "noun": "chichot",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": ["hloupý", "ironický", "nervózní", "tichý"]
   },
   {
     "noun": "chips",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": ["česnekový", "laciný", "smažený", "ztuchlý"]
   },
   {
     "noun": "chirurgie",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": ["moderní", "plastický"]
   },
-  { "noun": "chlad", "gender": "m. neživ.", "adjectives": ["ranní", "zimní"] },
+  {
+    "noun": "chlad",
+    "gender": "m. neživ.",
+    "categories": ["trouble"],
+    "adjectives": ["ranní", "zimní"]
+  },
   {
     "noun": "chléb",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": [
       "bílý",
       "černý",
@@ -3235,16 +3492,19 @@
   {
     "noun": "chlév",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": ["kozí", "starý", "špinavý", "zbořený", "ztuchlý"]
   },
   {
     "noun": "choutka",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["další", "mlsný", "zvláštní"]
   },
   {
     "noun": "chrám",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "boží",
       "krásný",
@@ -3260,16 +3520,19 @@
   {
     "noun": "chrt",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["hladový", "mladý", "rychlý", "starý", "štíhlý"]
   },
   {
     "noun": "chudák",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["hloupý", "malý", "nemocný", "nešťastný", "starý"]
   },
   {
     "noun": "chuť",
     "gender": "ž.",
+    "categories": [],
     "adjectives": [
       "dobrý",
       "kyselý",
@@ -3284,11 +3547,13 @@
   {
     "noun": "chůze",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["dlouhý", "elegantní", "rychlý", "těžký"]
   },
   {
     "noun": "chvíle",
     "gender": "ž.",
+    "categories": ["time"],
     "adjectives": [
       "další",
       "dlouhý",
@@ -3304,16 +3569,19 @@
   {
     "noun": "chvojí",
     "gender": "s.",
+    "categories": ["substance"],
     "adjectives": ["borový", "čerstvý", "uschlý", "zelený"]
   },
   {
     "noun": "chvost",
     "gender": "m. neživ.",
+    "categories": ["body-part"],
     "adjectives": ["černý", "dlouhý", "hnědý", "krátký"]
   },
   {
     "noun": "chyba",
     "gender": "ž.",
+    "categories": [],
     "adjectives": [
       "další",
       "gramatický",
@@ -3330,6 +3598,7 @@
   {
     "noun": "idiot",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "hotový",
       "mladý",
@@ -3342,21 +3611,25 @@
   {
     "noun": "imunita",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["aktivní", "silný", "úplný"]
   },
   {
     "noun": "indikátor",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["důležitý", "hlavní", "nový", "selektivní", "základní"]
   },
   {
     "noun": "individualita",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["silný", "unikátní", "zajímavý", "zvláštní"]
   },
   {
     "noun": "infinitiv",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": [
       "český",
       "dokonavý",
@@ -3370,11 +3643,13 @@
   {
     "noun": "instrumentál",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": ["český", "polský", "ruský", "správný"]
   },
   {
     "noun": "Ital",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "bohatý",
       "elegantní",
@@ -3388,6 +3663,7 @@
   {
     "noun": "jablíčko",
     "gender": "s.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "červený",
@@ -3403,6 +3679,7 @@
   {
     "noun": "jablko",
     "gender": "s.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "červený",
@@ -3421,6 +3698,7 @@
   {
     "noun": "jahoda",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "červený",
@@ -3436,6 +3714,7 @@
   {
     "noun": "jaro",
     "gender": "s.",
+    "categories": ["time"],
     "adjectives": [
       "celý",
       "další",
@@ -3450,6 +3729,7 @@
   {
     "noun": "jazyk",
     "gender": "m. neživ.",
+    "categories": ["body-part", "language"],
     "adjectives": [
       "anglický",
       "cizí",
@@ -3475,6 +3755,7 @@
   {
     "noun": "jedle",
     "gender": "ž.",
+    "categories": ["plant"],
     "adjectives": [
       "mladý",
       "ohromný",
@@ -3489,6 +3770,7 @@
   {
     "noun": "jeskyně",
     "gender": "ž.",
+    "categories": ["area"],
     "adjectives": [
       "krásný",
       "nebezpečný",
@@ -3503,11 +3785,13 @@
   {
     "noun": "jeviště",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": ["hlavní", "malý", "nový", "starý", "velký"]
   },
   {
     "noun": "jezero",
     "gender": "s.",
+    "categories": ["water"],
     "adjectives": [
       "krásný",
       "lesní",
@@ -3522,6 +3806,7 @@
   {
     "noun": "jezevčík",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": [
       "černý",
       "hladový",
@@ -3537,6 +3822,7 @@
   {
     "noun": "jídelna",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "levný",
       "malý",
@@ -3551,6 +3837,7 @@
   {
     "noun": "jídlo",
     "gender": "s.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "český",
@@ -3581,11 +3868,13 @@
   {
     "noun": "jitro",
     "gender": "s.",
+    "categories": ["time"],
     "adjectives": ["krásný", "letní", "mlžný", "studený", "tichý", "zimní"]
   },
   {
     "noun": "jméno",
     "gender": "s.",
+    "categories": ["term"],
     "adjectives": [
       "dlouhý",
       "hebrejský",
@@ -3608,6 +3897,7 @@
   {
     "noun": "jogurt",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": [
       "bílý",
       "čerstvý",
@@ -3623,16 +3913,19 @@
   {
     "noun": "kabinet",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": ["malý", "nový", "starý", "univerzitní"]
   },
   {
     "noun": "kachna",
     "gender": "ž.",
+    "categories": ["animal", "food"],
     "adjectives": ["bílý", "divoký", "grilovaný", "malý", "vařený", "velký"]
   },
   {
     "noun": "kalhotky",
     "gender": "ž.",
+    "categories": ["clothing"],
     "adjectives": [
       "bílý",
       "černý",
@@ -3646,6 +3939,7 @@
   {
     "noun": "kamarád",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "dávný",
       "dobrý",
@@ -3660,6 +3954,7 @@
   {
     "noun": "kamarádka",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "dávný",
       "dobrý",
@@ -3674,6 +3969,7 @@
   {
     "noun": "kámen",
     "gender": "m. neživ.",
+    "categories": ["thing", "substance"],
     "adjectives": [
       "bílý",
       "černý",
@@ -3694,6 +3990,7 @@
   {
     "noun": "kancelář",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "hlavní",
       "malý",
@@ -3709,11 +4006,13 @@
   {
     "noun": "kanystr",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["červený", "nový", "plný", "starý"]
   },
   {
     "noun": "kapitola",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": [
       "celý",
       "další",
@@ -3731,6 +4030,7 @@
   {
     "noun": "kartáček",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "elektrický",
       "malý",
@@ -3744,11 +4044,13 @@
   {
     "noun": "kašel",
     "gender": "m. neživ.",
+    "categories": ["trouble"],
     "adjectives": ["ošklivý", "ranní", "silný"]
   },
   {
     "noun": "káva",
     "gender": "ž.",
+    "categories": ["drink"],
     "adjectives": [
       "černý",
       "čerstvý",
@@ -3765,6 +4067,7 @@
   {
     "noun": "kavárna",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "drahý",
       "italský",
@@ -3781,21 +4084,25 @@
   {
     "noun": "kibic",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mlčenlivý", "nervózní", "starý"]
   },
   {
     "noun": "kino",
     "gender": "s.",
+    "categories": ["building"],
     "adjectives": ["letní", "malý", "nový", "starý", "velký", "zbořený"]
   },
   {
     "noun": "kiosk",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": ["malý", "nádražní", "nový", "starý"]
   },
   {
     "noun": "klíč",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "hlavní",
       "malý",
@@ -3810,11 +4117,13 @@
   {
     "noun": "klid",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": ["příjemný", "svatý", "úplný", "velký"]
   },
   {
     "noun": "klobása",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": [
       "domácí",
       "grilovaný",
@@ -3830,11 +4139,13 @@
   {
     "noun": "klokan",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["hnědý", "malý", "mladý", "rychlý", "velký"]
   },
   {
     "noun": "klub",
     "gender": "m. neživ.",
+    "categories": ["group", "building"],
     "adjectives": [
       "čtenářský",
       "exkluzivní",
@@ -3853,11 +4164,13 @@
   {
     "noun": "klučina",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["hodný", "chytrý", "malý", "mladý", "veselý"]
   },
   {
     "noun": "kluk",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "hezký",
       "hloupý",
@@ -3875,16 +4188,19 @@
   {
     "noun": "kmotr",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["bohatý", "hodný", "starý"]
   },
   {
     "noun": "kněžna",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": ["bohatý", "elegantní", "krásný", "mladý", "slavný", "starý"]
   },
   {
     "noun": "kniha",
     "gender": "ž.",
+    "categories": ["thing", "work"],
     "adjectives": [
       "celý",
       "další",
@@ -3912,6 +4228,7 @@
   {
     "noun": "knihovna",
     "gender": "ž.",
+    "categories": ["thing", "building"],
     "adjectives": [
       "domácí",
       "mahagonový",
@@ -3931,11 +4248,13 @@
   {
     "noun": "knížečka",
     "gender": "ž.",
+    "categories": ["thing", "work"],
     "adjectives": ["maličký", "malý", "nový", "starý", "zajímavý"]
   },
   {
     "noun": "koberec",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "červený",
       "drahý",
@@ -3955,6 +4274,7 @@
   {
     "noun": "kocour",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": [
       "bílý",
       "černý",
@@ -3974,6 +4294,7 @@
   {
     "noun": "kočička",
     "gender": "ž.",
+    "categories": ["animal"],
     "adjectives": [
       "bílý",
       "černý",
@@ -3988,6 +4309,7 @@
   {
     "noun": "kočka",
     "gender": "ž.",
+    "categories": ["animal"],
     "adjectives": [
       "bílý",
       "černý",
@@ -4005,6 +4327,7 @@
   {
     "noun": "koláč",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "domácí",
@@ -4020,6 +4343,7 @@
   {
     "noun": "kolega",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "budoucí",
@@ -4040,6 +4364,7 @@
   {
     "noun": "kolegyně",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "budoucí",
@@ -4060,6 +4385,7 @@
   {
     "noun": "kolej",
     "gender": "ž.",
+    "categories": ["site"],
     "adjectives": [
       "hlavní",
       "nový",
@@ -4074,6 +4400,7 @@
   {
     "noun": "kolo",
     "gender": "s.",
+    "categories": ["vehicle", "thing"],
     "adjectives": [
       "červený",
       "další",
@@ -4091,21 +4418,25 @@
   {
     "noun": "kominík",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["černý", "mladý", "starý", "špinavý"]
   },
   {
     "noun": "komunikace",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["hlavní", "nový", "obchodní", "osobní", "rychlý"]
   },
   {
     "noun": "komunismus",
     "gender": "m. neživ.",
+    "categories": ["field", "idea"],
     "adjectives": ["český", "polský", "ruský"]
   },
   {
     "noun": "koncert",
     "gender": "m. neživ.",
+    "categories": ["event"],
     "adjectives": [
       "další",
       "krásný",
@@ -4120,6 +4451,7 @@
   {
     "noun": "koncovka",
     "gender": "ž.",
+    "categories": ["term"],
     "adjectives": [
       "deklinační",
       "dlouhý",
@@ -4136,16 +4468,19 @@
   {
     "noun": "konec",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": ["nešťastný", "rychlý", "smutný", "tichý", "úplný", "zadní"]
   },
   {
     "noun": "konev",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["malý", "nový", "plný", "starý", "velký", "zelený"]
   },
   {
     "noun": "konference",
     "gender": "ž.",
+    "categories": ["event"],
     "adjectives": [
       "další",
       "jazykovědný",
@@ -4161,6 +4496,7 @@
   {
     "noun": "konjugace",
     "gender": "ž.",
+    "categories": ["term"],
     "adjectives": [
       "český",
       "německý",
@@ -4174,11 +4510,13 @@
   {
     "noun": "konsonant",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": ["měkký", "neznělý", "tvrdý", "znělý"]
   },
   {
     "noun": "konstrukce",
     "gender": "ž.",
+    "categories": ["thing", "term"],
     "adjectives": [
       "gramatický",
       "moderní",
@@ -4191,6 +4529,7 @@
   {
     "noun": "kontinent",
     "gender": "m. neživ.",
+    "categories": ["site"],
     "adjectives": [
       "celý",
       "nový",
@@ -4203,6 +4542,7 @@
   {
     "noun": "konzerva",
     "gender": "ž.",
+    "categories": ["thing", "food"],
     "adjectives": [
       "hermetický",
       "laciný",
@@ -4216,6 +4556,7 @@
   {
     "noun": "koruna",
     "gender": "ž.",
+    "categories": ["thing", "measure"],
     "adjectives": [
       "celý",
       "český",
@@ -4229,11 +4570,13 @@
   {
     "noun": "korzo",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": ["hlavní", "starý", "velký"]
   },
   {
     "noun": "kořen",
     "gender": "m. neživ.",
+    "categories": ["plant", "term"],
     "adjectives": [
       "dlouhý",
       "ohlodaný",
@@ -4247,16 +4590,19 @@
   {
     "noun": "kořenka",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["malý", "nový", "plný", "starý"]
   },
   {
     "noun": "kořist",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["bohatý", "další", "ohromný", "poslední", "velký"]
   },
   {
     "noun": "kostel",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "krásný",
       "malý",
@@ -4274,16 +4620,19 @@
   {
     "noun": "koš",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["malý", "nový", "plný", "starý", "špinavý", "velký"]
   },
   {
     "noun": "košík",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["malý", "nový", "plný", "starý", "velký"]
   },
   {
     "noun": "koťátko",
     "gender": "s.",
+    "categories": ["animal"],
     "adjectives": [
       "bílý",
       "černý",
@@ -4297,6 +4646,7 @@
   {
     "noun": "kotě",
     "gender": "s.",
+    "categories": ["animal"],
     "adjectives": [
       "bílý",
       "černý",
@@ -4310,6 +4660,7 @@
   {
     "noun": "koupaliště",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": [
       "krásný",
       "letní",
@@ -4323,6 +4674,7 @@
   {
     "noun": "koupelna",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "malý",
       "moderní",
@@ -4338,11 +4690,13 @@
   {
     "noun": "kout",
     "gender": "m. neživ.",
+    "categories": ["area"],
     "adjectives": ["malý", "špinavý", "tichý", "zadní"]
   },
   {
     "noun": "koza",
     "gender": "ž.",
+    "categories": ["animal"],
     "adjectives": [
       "bílý",
       "černý",
@@ -4356,11 +4710,13 @@
   {
     "noun": "koženka",
     "gender": "ž.",
+    "categories": ["substance"],
     "adjectives": ["černý", "hnědý", "laciný", "levný"]
   },
   {
     "noun": "kožich",
     "gender": "m. neživ.",
+    "categories": ["clothing"],
     "adjectives": [
       "bílý",
       "černý",
@@ -4376,11 +4732,13 @@
   {
     "noun": "krabička",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["hranatý", "maličký", "malý", "nový", "plný", "starý"]
   },
   {
     "noun": "kraj",
     "gender": "m. neživ.",
+    "categories": ["area"],
     "adjectives": [
       "celý",
       "divoký",
@@ -4395,6 +4753,7 @@
   {
     "noun": "králík",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": [
       "bílý",
       "černý",
@@ -4411,11 +4770,13 @@
   {
     "noun": "kráva",
     "gender": "ž.",
+    "categories": ["animal"],
     "adjectives": ["bílý", "černý", "hloupý", "hnědý", "mladý", "starý"]
   },
   {
     "noun": "kritika",
     "gender": "ž.",
+    "categories": ["work", "idea"],
     "adjectives": [
       "další",
       "estetický",
@@ -4432,37 +4793,49 @@
   {
     "noun": "krk",
     "gender": "m. neživ.",
+    "categories": ["body-part"],
     "adjectives": ["dlouhý", "holý", "krátký", "oholený", "štíhlý", "ztuhlý"]
   },
   {
     "noun": "krkavec",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["černý", "chytrý", "starý", "velký"]
   },
   {
     "noun": "krtek",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["černý", "malý", "slepý"]
   },
   {
     "noun": "krůta",
     "gender": "ž.",
+    "categories": ["animal", "food"],
     "adjectives": ["grilovaný", "vařený", "velký"]
   },
   {
     "noun": "krytina",
     "gender": "ž.",
+    "categories": ["substance"],
     "adjectives": ["měděný", "nový", "starý"]
   },
-  { "noun": "křen", "gender": "m. neživ.", "adjectives": ["čerstvý", "ostrý"] },
+  {
+    "noun": "křen",
+    "gender": "m. neživ.",
+    "categories": ["food"],
+    "adjectives": ["čerstvý", "ostrý"]
+  },
   {
     "noun": "křepelka",
     "gender": "ž.",
+    "categories": ["animal"],
     "adjectives": ["hnědý", "malý", "plachý"]
   },
   {
     "noun": "křeslo",
     "gender": "s.",
+    "categories": ["thing"],
     "adjectives": [
       "houpací",
       "kožený",
@@ -4477,12 +4850,19 @@
   {
     "noun": "křižovatka",
     "gender": "ž.",
+    "categories": ["site"],
     "adjectives": ["hlavní", "nebezpečný", "velký"]
   },
-  { "noun": "křovina", "gender": "ž.", "adjectives": ["uschlý", "zelený"] },
+  {
+    "noun": "křovina",
+    "gender": "ž.",
+    "categories": ["plant"],
+    "adjectives": ["uschlý", "zelený"]
+  },
   {
     "noun": "kufr",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "kožený",
       "malý",
@@ -4497,11 +4877,13 @@
   {
     "noun": "kufřík",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["kožený", "malý", "nový", "starý"]
   },
   {
     "noun": "kuchyně",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "český",
       "francouzský",
@@ -4518,6 +4900,7 @@
   {
     "noun": "kuře",
     "gender": "s.",
+    "categories": ["animal", "food"],
     "adjectives": [
       "čerstvý",
       "grilovaný",
@@ -4531,11 +4914,13 @@
   {
     "noun": "kutr",
     "gender": "m. neživ.",
+    "categories": ["vehicle"],
     "adjectives": ["malý", "nový", "pokažený", "rychlý", "starý"]
   },
   {
     "noun": "kůže",
     "gender": "ž.",
+    "categories": ["body-part", "substance"],
     "adjectives": [
       "hrubý",
       "hříběcí",
@@ -4550,17 +4935,25 @@
   {
     "noun": "kvalita",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["dobrý", "neporovnatelný", "nízký", "špatný", "vysoký"]
   },
   {
     "noun": "kvartál",
     "gender": "m. neživ.",
+    "categories": ["time"],
     "adjectives": ["další", "minulý", "poslední", "příští"]
   },
-  { "noun": "kvasnice", "gender": "ž.", "adjectives": ["čerstvý"] },
+  {
+    "noun": "kvasnice",
+    "gender": "ž.",
+    "categories": ["food"],
+    "adjectives": ["čerstvý"]
+  },
   {
     "noun": "květ",
     "gender": "m. neživ.",
+    "categories": ["plant"],
     "adjectives": [
       "bílý",
       "červený",
@@ -4575,11 +4968,13 @@
   {
     "noun": "květák",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": ["grilovaný", "kvašený", "smažený", "vařený"]
   },
   {
     "noun": "květina",
     "gender": "ž.",
+    "categories": ["plant"],
     "adjectives": [
       "bílý",
       "červený",
@@ -4591,15 +4986,22 @@
       "žlutý"
     ]
   },
-  { "noun": "kyj", "gender": "m. neživ.", "adjectives": ["dlouhý", "těžký"] },
+  {
+    "noun": "kyj",
+    "gender": "m. neživ.",
+    "categories": ["thing"],
+    "adjectives": ["dlouhý", "těžký"]
+  },
   {
     "noun": "kytara",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["elektrický", "mahagonový", "nový", "starý"]
   },
   {
     "noun": "láhev",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "další",
       "drahý",
@@ -4614,16 +5016,19 @@
   {
     "noun": "laminát",
     "gender": "m. neživ.",
+    "categories": ["substance"],
     "adjectives": ["laciný", "levný", "nalepený", "nový", "starý"]
   },
   {
     "noun": "laser",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["červený", "nebezpečný", "nový", "silný", "zelený"]
   },
   {
     "noun": "lavice",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "dlouhý",
       "kostelní",
@@ -4637,11 +5042,13 @@
   {
     "noun": "lečo",
     "gender": "s.",
+    "categories": ["food"],
     "adjectives": ["domácí", "horký", "chutný", "teplý", "výborný"]
   },
   {
     "noun": "legenda",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": [
       "benátský",
       "český",
@@ -4659,6 +5066,7 @@
   {
     "noun": "legitimace",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "čtenářský",
       "nový",
@@ -4671,11 +5079,13 @@
   {
     "noun": "legrace",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["ohromný", "pořádný", "velký"]
   },
   {
     "noun": "lékař",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "budoucí",
       "dobrý",
@@ -4694,6 +5104,7 @@
   {
     "noun": "lektor",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "anglický",
       "český",
@@ -4711,11 +5122,13 @@
   {
     "noun": "lektorát",
     "gender": "m. neživ.",
+    "categories": ["group", "site"],
     "adjectives": ["anglický", "český", "nový", "univerzitní", "zahraniční"]
   },
   {
     "noun": "les",
     "gender": "m. neživ.",
+    "categories": ["area"],
     "adjectives": [
       "borový",
       "březový",
@@ -4732,6 +5145,7 @@
   {
     "noun": "letadlo",
     "gender": "s.",
+    "categories": ["vehicle"],
     "adjectives": [
       "elektrický",
       "malý",
@@ -4747,6 +5161,7 @@
   {
     "noun": "letiště",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": [
       "hlavní",
       "malý",
@@ -4760,6 +5175,7 @@
   {
     "noun": "léto",
     "gender": "s.",
+    "categories": ["time"],
     "adjectives": [
       "celý",
       "dlouhý",
@@ -4775,22 +5191,31 @@
   {
     "noun": "liána",
     "gender": "ž.",
+    "categories": ["plant"],
     "adjectives": ["dlouhý", "uschlý", "zelený"]
   },
   {
     "noun": "lichokopytník",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["divoký", "velký"]
   },
-  { "noun": "likvidace", "gender": "ž.", "adjectives": ["rychlý", "úplný"] },
+  {
+    "noun": "likvidace",
+    "gender": "ž.",
+    "categories": [],
+    "adjectives": ["rychlý", "úplný"]
+  },
   {
     "noun": "linie",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["dlouhý", "hlavní", "mužský", "nový", "štíhlý", "ženský"]
   },
   {
     "noun": "lístek",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "další",
       "malý",
@@ -4803,6 +5228,7 @@
   {
     "noun": "listí",
     "gender": "s.",
+    "categories": ["substance"],
     "adjectives": [
       "březový",
       "čerstvý",
@@ -4816,6 +5242,7 @@
   {
     "noun": "literatura",
     "gender": "ž.",
+    "categories": ["field", "work"],
     "adjectives": [
       "anglický",
       "český",
@@ -4842,11 +5269,13 @@
   {
     "noun": "litr",
     "gender": "m. neživ.",
+    "categories": ["measure"],
     "adjectives": ["celý", "další", "poslední"]
   },
   {
     "noun": "loď",
     "gender": "ž.",
+    "categories": ["vehicle"],
     "adjectives": [
       "benátský",
       "letadlový",
@@ -4863,11 +5292,13 @@
   {
     "noun": "lokál",
     "gender": "m. neživ.",
+    "categories": ["building", "term"],
     "adjectives": ["český", "oblíbený", "polský", "ruský", "správný", "starý"]
   },
   {
     "noun": "lokomotiva",
     "gender": "ž.",
+    "categories": ["vehicle"],
     "adjectives": [
       "elektrický",
       "nový",
@@ -4881,11 +5312,13 @@
   {
     "noun": "lotr",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "prohnaný", "starý", "zlý"]
   },
   {
     "noun": "louka",
     "gender": "ž.",
+    "categories": ["site"],
     "adjectives": [
       "krásný",
       "lesní",
@@ -4899,30 +5332,55 @@
   {
     "noun": "loutka",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["krásný", "malý", "nový", "starý"]
   },
-  { "noun": "loutna", "gender": "ž.", "adjectives": ["krásný", "starý"] },
-  { "noun": "lůj", "gender": "m. neživ.", "adjectives": ["vepřový", "ztuhlý"] },
+  {
+    "noun": "loutna",
+    "gender": "ž.",
+    "categories": ["thing"],
+    "adjectives": ["krásný", "starý"]
+  },
+  {
+    "noun": "lůj",
+    "gender": "m. neživ.",
+    "categories": ["substance"],
+    "adjectives": ["vepřový", "ztuhlý"]
+  },
   {
     "noun": "lustr",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["drahý", "elegantní", "krásný", "spadlý", "starý", "velký"]
   },
-  { "noun": "lýko", "gender": "s.", "adjectives": ["měkký"] },
-  { "noun": "lysina", "gender": "ž.", "adjectives": ["malý", "velký"] },
+  {
+    "noun": "lýko",
+    "gender": "s.",
+    "categories": ["substance"],
+    "adjectives": ["měkký"]
+  },
+  {
+    "noun": "lysina",
+    "gender": "ž.",
+    "categories": ["body-part"],
+    "adjectives": ["malý", "velký"]
+  },
   {
     "noun": "lyžař",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "nervózní", "rychlý", "skvělý", "slavný", "starý"]
   },
   {
     "noun": "lžíce",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["malý", "ohnutý", "stříbrný", "špinavý", "velký"]
   },
   {
     "noun": "Maďar",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "bohatý",
       "mladý",
@@ -4936,26 +5394,31 @@
   {
     "noun": "mafie",
     "gender": "ž.",
+    "categories": ["group"],
     "adjectives": ["celý", "italský", "krutý", "nebezpečný", "ruský"]
   },
   {
     "noun": "magie",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": ["bílý", "černý", "dávný", "pravý", "starověký", "tajemný"]
   },
   {
     "noun": "magistr",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["ambiciózní", "budoucí", "mladý", "nový"]
   },
   {
     "noun": "mák",
     "gender": "m. neživ.",
+    "categories": ["plant", "food"],
     "adjectives": ["čerstvý", "červený", "modrý", "vlčí"]
   },
   {
     "noun": "malina",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "červený",
@@ -4969,6 +5432,7 @@
   {
     "noun": "máma",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "budoucí",
       "hodný",
@@ -4988,21 +5452,25 @@
   {
     "noun": "mandl",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["elektrický", "starý", "těžký", "velký"]
   },
   {
     "noun": "maniak",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["fotbalový", "mladý", "nebezpečný", "úplný"]
   },
   {
     "noun": "manipulace",
     "gender": "ž.",
+    "categories": ["trouble"],
     "adjectives": ["další", "nebezpečný", "ohavný"]
   },
   {
     "noun": "mapa",
     "gender": "ž.",
+    "categories": ["thing", "work"],
     "adjectives": [
       "malý",
       "nový",
@@ -5017,6 +5485,7 @@
   {
     "noun": "maskulinum",
     "gender": "s.",
+    "categories": ["term"],
     "adjectives": [
       "český",
       "nepravidelný",
@@ -5030,6 +5499,7 @@
   {
     "noun": "máslo",
     "gender": "s.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "česnekový",
@@ -5047,6 +5517,7 @@
   {
     "noun": "maso",
     "gender": "s.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "drahý",
@@ -5068,10 +5539,16 @@
       "ztuchlý"
     ]
   },
-  { "noun": "měď", "gender": "ž.", "adjectives": ["drahý", "měkký"] },
+  {
+    "noun": "měď",
+    "gender": "ž.",
+    "categories": ["substance"],
+    "adjectives": ["drahý", "měkký"]
+  },
   {
     "noun": "medvěd",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": [
       "bílý",
       "černý",
@@ -5088,11 +5565,13 @@
   {
     "noun": "medvídek",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["hladový", "hnědý", "maličký", "malý", "mlsný"]
   },
   {
     "noun": "mechanismus",
     "gender": "m. neživ.",
+    "categories": ["thing", "idea"],
     "adjectives": [
       "hlavní",
       "kvantový",
@@ -5106,6 +5585,7 @@
   {
     "noun": "meloun",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "chutný",
@@ -5119,6 +5599,7 @@
   {
     "noun": "menza",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "laciný",
       "levný",
@@ -5132,6 +5613,7 @@
   {
     "noun": "měsíc",
     "gender": "m. neživ.",
+    "categories": ["time", "phenomenon"],
     "adjectives": [
       "celý",
       "další",
@@ -5147,6 +5629,7 @@
   {
     "noun": "městečko",
     "gender": "s.",
+    "categories": ["area"],
     "adjectives": [
       "jihočeský",
       "krásný",
@@ -5160,6 +5643,7 @@
   {
     "noun": "město",
     "gender": "s.",
+    "categories": ["area"],
     "adjectives": [
       "celý",
       "hlavní",
@@ -5183,6 +5667,7 @@
   {
     "noun": "metro",
     "gender": "s.",
+    "categories": ["vehicle"],
     "adjectives": [
       "moderní",
       "nový",
@@ -5196,21 +5681,25 @@
   {
     "noun": "milénium",
     "gender": "s.",
+    "categories": ["time"],
     "adjectives": ["další", "minulý", "nový", "příští"]
   },
   {
     "noun": "miliarda",
     "gender": "ž.",
+    "categories": ["measure"],
     "adjectives": ["celý", "další", "poslední"]
   },
   {
     "noun": "milion",
     "gender": "m. neživ.",
+    "categories": ["measure"],
     "adjectives": ["celý", "další", "poslední"]
   },
   {
     "noun": "ministr",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "ambiciózní",
       "budoucí",
@@ -5226,11 +5715,13 @@
   {
     "noun": "minisukně",
     "gender": "ž.",
+    "categories": ["clothing"],
     "adjectives": ["černý", "červený", "kožený", "krátký", "nový"]
   },
   {
     "noun": "místnost",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "celý",
       "malý",
@@ -5249,6 +5740,7 @@
   {
     "noun": "místo",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": [
       "další",
       "hlavní",
@@ -5268,16 +5760,19 @@
   {
     "noun": "místodržitel",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["krutý", "nový", "slavný", "starý"]
   },
   {
     "noun": "místopředseda",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["ambiciózní", "budoucí", "mladý", "nový", "starý"]
   },
   {
     "noun": "mistr",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "mladý",
       "moudrý",
@@ -5291,12 +5786,19 @@
   {
     "noun": "mistrovství",
     "gender": "s.",
+    "categories": ["event"],
     "adjectives": ["další", "fotbalový", "poslední", "příští"]
   },
-  { "noun": "míza", "gender": "ž.", "adjectives": ["březový", "čerstvý"] },
+  {
+    "noun": "míza",
+    "gender": "ž.",
+    "categories": ["substance"],
+    "adjectives": ["březový", "čerstvý"]
+  },
   {
     "noun": "mládě",
     "gender": "s.",
+    "categories": ["animal"],
     "adjectives": [
       "hladový",
       "holý",
@@ -5311,21 +5813,25 @@
   {
     "noun": "mládenec",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["hezký", "plachý", "starý", "veselý"]
   },
   {
     "noun": "mládež",
     "gender": "ž.",
+    "categories": ["group"],
     "adjectives": ["český", "moderní", "nevychovaný", "studentský", "zvlčilý"]
   },
   {
     "noun": "mládí",
     "gender": "s.",
+    "categories": [],
     "adjectives": ["celý", "dávný", "divoký", "krásný", "ztracený"]
   },
   {
     "noun": "mléko",
     "gender": "s.",
+    "categories": ["drink"],
     "adjectives": [
       "čerstvý",
       "horký",
@@ -5342,11 +5848,13 @@
   {
     "noun": "mlha",
     "gender": "ž.",
+    "categories": ["phenomenon"],
     "adjectives": ["bílý", "ranní", "studený"]
   },
   {
     "noun": "mobil",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "drahý",
       "laciný",
@@ -5360,6 +5868,7 @@
   {
     "noun": "móda",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": [
       "exkluzivní",
       "francouzský",
@@ -5376,16 +5885,19 @@
   {
     "noun": "monitor",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["malý", "nový", "pokažený", "starý", "velký"]
   },
   {
     "noun": "morous",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mlčenlivý", "starý"]
   },
   {
     "noun": "moře",
     "gender": "s.",
+    "categories": ["water"],
     "adjectives": [
       "černý",
       "divoký",
@@ -5402,43 +5914,61 @@
   {
     "noun": "motýl",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["bílý", "krásný", "malý", "modrý", "velký", "žlutý"]
   },
   {
     "noun": "mouka",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": ["bílý", "hrubý", "levný", "ztuchlý"]
   },
   {
     "noun": "mráček",
     "gender": "m. neživ.",
+    "categories": ["phenomenon"],
     "adjectives": ["bílý", "maličký", "malý"]
   },
   {
     "noun": "mravenec",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["černý", "červený", "maličký", "malý", "pracovitý"]
   },
   {
     "noun": "mravenečník",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["hladový", "velký"]
   },
   {
     "noun": "mrazík",
     "gender": "m. neživ.",
+    "categories": ["phenomenon"],
     "adjectives": ["malý", "ranní", "zimní"]
   },
   {
     "noun": "mrkev",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": ["čerstvý", "malý", "vařený", "velký"]
   },
-  { "noun": "mše", "gender": "ž.", "adjectives": ["dlouhý", "ranní", "svatý"] },
-  { "noun": "mucholapka", "gender": "ž.", "adjectives": ["nový", "plný"] },
+  {
+    "noun": "mše",
+    "gender": "ž.",
+    "categories": ["event"],
+    "adjectives": ["dlouhý", "ranní", "svatý"]
+  },
+  {
+    "noun": "mucholapka",
+    "gender": "ž.",
+    "categories": ["plant", "thing"],
+    "adjectives": ["nový", "plný"]
+  },
   {
     "noun": "muž",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "bohatý",
       "elegantní",
@@ -5462,76 +5992,100 @@
       "zlý"
     ]
   },
-  { "noun": "mýdlo", "gender": "s.", "adjectives": ["levný", "nový", "tuhý"] },
+  {
+    "noun": "mýdlo",
+    "gender": "s.",
+    "categories": ["thing"],
+    "adjectives": ["levný", "nový", "tuhý"]
+  },
   {
     "noun": "mysl",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["chorý", "nemocný", "zdravý", "živý"]
   },
   {
     "noun": "myš",
     "gender": "ž.",
+    "categories": ["animal"],
     "adjectives": ["bílý", "hladový", "maličký", "malý"]
   },
   {
     "noun": "naděje",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["malý", "pohasínající", "poslední", "velký"]
   },
   {
     "noun": "nádraží",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": ["hlavní", "malý", "nový", "starý", "velký", "zbořený"]
   },
-  { "noun": "nafta", "gender": "ž.", "adjectives": ["drahý", "levný"] },
+  {
+    "noun": "nafta",
+    "gender": "ž.",
+    "categories": ["substance"],
+    "adjectives": ["drahý", "levný"]
+  },
   {
     "noun": "náhoda",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["nepravděpodobný", "nešťastný", "zvláštní"]
   },
   {
     "noun": "náměstí",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": ["hlavní", "krásný", "malý", "starý", "velký"]
   },
   {
     "noun": "nápis",
     "gender": "m. neživ.",
+    "categories": ["work"],
     "adjectives": ["malý", "nalepený", "nový", "starý", "tajemný", "velký"]
   },
   {
     "noun": "náplň",
     "gender": "ž.",
+    "categories": ["thing", "food"],
     "adjectives": ["nový", "ořechový", "ovocný", "rybízový"]
   },
   {
     "noun": "narozeniny",
     "gender": "ž.",
+    "categories": ["event"],
     "adjectives": ["další", "krásný", "poslední", "příští"]
   },
   {
     "noun": "nářez",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": ["pořádný", "studený"]
   },
   {
     "noun": "nástroj",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["nový", "ostrý", "starý", "univerzální"]
   },
   {
     "noun": "nástupiště",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": ["další", "hlavní", "plný"]
   },
   {
     "noun": "náušnice",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["malý", "nový", "stříbrný", "ztracený"]
   },
   {
     "noun": "návštěva",
     "gender": "ž.",
+    "categories": ["event"],
     "adjectives": [
       "další",
       "dlouhý",
@@ -5547,21 +6101,25 @@
   {
     "noun": "nebe",
     "gender": "s.",
+    "categories": ["phenomenon"],
     "adjectives": ["celý", "černý", "krásný", "letní", "modrý"]
   },
   {
     "noun": "nebezpečí",
     "gender": "s.",
+    "categories": ["trouble"],
     "adjectives": ["další", "hlavní", "nový", "ohromný", "vážný", "velký"]
   },
   {
     "noun": "nedorozumění",
     "gender": "s.",
+    "categories": [],
     "adjectives": ["další", "hloupý", "malý", "politováníhodný", "velký"]
   },
   {
     "noun": "nemocnice",
     "gender": "ž.",
+    "categories": ["group", "building"],
     "adjectives": [
       "malý",
       "moderní",
@@ -5576,17 +6134,25 @@
   {
     "noun": "nepořádek",
     "gender": "m. neživ.",
+    "categories": ["trouble"],
     "adjectives": ["ohavný", "ohromný", "úplný", "velký"]
   },
-  { "noun": "nerv", "gender": "m. neživ.", "adjectives": ["hlavní", "silný"] },
+  {
+    "noun": "nerv",
+    "gender": "m. neživ.",
+    "categories": ["body-part"],
+    "adjectives": ["hlavní", "silný"]
+  },
   {
     "noun": "nesmysl",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": ["další", "hloupý", "hotový", "úplný", "velký"]
   },
   {
     "noun": "nestvůra",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "divoký",
       "hladový",
@@ -5601,6 +6167,7 @@
   {
     "noun": "neteř",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "hodný",
       "chytrý",
@@ -5614,22 +6181,31 @@
   {
     "noun": "neutrum",
     "gender": "s.",
+    "categories": ["term"],
     "adjectives": ["český", "německý", "polský", "ruský"]
   },
   {
     "noun": "nihilismus",
     "gender": "m. neživ.",
+    "categories": ["field", "idea"],
     "adjectives": ["moderní", "ruský"]
   },
-  { "noun": "nikotin", "gender": "m. neživ.", "adjectives": ["nebezpečný"] },
+  {
+    "noun": "nikotin",
+    "gender": "m. neživ.",
+    "categories": ["substance"],
+    "adjectives": ["nebezpečný"]
+  },
   {
     "noun": "nit",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["bílý", "černý", "červený", "dlouhý", "stříbrný"]
   },
   {
     "noun": "noc",
     "gender": "ž.",
+    "categories": ["time"],
     "adjectives": [
       "celý",
       "další",
@@ -5649,16 +6225,19 @@
   {
     "noun": "nominativ",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": ["český", "německý", "polský", "ruský", "správný"]
   },
   {
     "noun": "nos",
     "gender": "m. neživ.",
+    "categories": ["body-part"],
     "adjectives": ["červený", "dlouhý", "malý", "ohrnutý", "studený", "velký"]
   },
   {
     "noun": "noviny",
     "gender": "ž.",
+    "categories": ["thing", "work"],
     "adjectives": [
       "český",
       "oblíbený",
@@ -5671,6 +6250,7 @@
   {
     "noun": "nůž",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": [
       "malý",
       "nebezpečný",
@@ -5685,6 +6265,7 @@
   {
     "noun": "občan",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "aktivní",
       "český",
@@ -5700,6 +6281,7 @@
   {
     "noun": "období",
     "gender": "s.",
+    "categories": ["time"],
     "adjectives": [
       "celý",
       "další",
@@ -5719,6 +6301,7 @@
   {
     "noun": "oběd",
     "gender": "m. neživ.",
+    "categories": ["event", "food"],
     "adjectives": [
       "dobrý",
       "domácí",
@@ -5736,6 +6319,7 @@
   {
     "noun": "oběť",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": [
       "další",
       "hrdinský",
@@ -5749,11 +6333,13 @@
   {
     "noun": "obhajoba",
     "gender": "ž.",
+    "categories": ["event"],
     "adjectives": ["další", "hrdinský", "poslední", "silný"]
   },
   {
     "noun": "obchod",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "drahý",
       "exkluzivní",
@@ -5771,6 +6357,7 @@
   {
     "noun": "objekt",
     "gender": "m. neživ.",
+    "categories": ["thing", "building", "term"],
     "adjectives": [
       "hlavní",
       "malý",
@@ -5785,6 +6372,7 @@
   {
     "noun": "obor",
     "gender": "m. neživ.",
+    "categories": ["field"],
     "adjectives": [
       "hlavní",
       "humanitní",
@@ -5797,6 +6385,7 @@
   {
     "noun": "obr",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "hloupý",
       "hodný",
@@ -5810,6 +6399,7 @@
   {
     "noun": "obrat",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": [
       "ohromný",
       "rychlý",
@@ -5822,6 +6412,7 @@
   {
     "noun": "obraz",
     "gender": "m. neživ.",
+    "categories": ["thing", "work"],
     "adjectives": [
       "drahý",
       "krásný",
@@ -5838,6 +6429,7 @@
   {
     "noun": "obrázek",
     "gender": "m. neživ.",
+    "categories": ["thing", "work"],
     "adjectives": [
       "hezký",
       "krásný",
@@ -5851,21 +6443,25 @@
   {
     "noun": "obývák",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": ["malý", "nový", "starý", "teplý", "velký"]
   },
   {
     "noun": "obyvatel",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["další", "mladý", "nový", "starý"]
   },
   {
     "noun": "óda",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": ["dlouhý", "krásný", "napsaný", "slavný"]
   },
   {
     "noun": "oděv",
     "gender": "m. neživ.",
+    "categories": ["clothing"],
     "adjectives": [
       "drahý",
       "elegantní",
@@ -5885,12 +6481,19 @@
   {
     "noun": "odjezd",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": ["další", "poslední", "ranní", "rychlý"]
   },
-  { "noun": "odpadek", "gender": "m. neživ.", "adjectives": ["další", "malý"] },
+  {
+    "noun": "odpadek",
+    "gender": "m. neživ.",
+    "categories": ["thing"],
+    "adjectives": ["další", "malý"]
+  },
   {
     "noun": "odpoledne",
     "gender": "s.",
+    "categories": ["time"],
     "adjectives": [
       "celý",
       "horký",
@@ -5906,6 +6509,7 @@
   {
     "noun": "odpověď",
     "gender": "ž.",
+    "categories": ["work", "idea"],
     "adjectives": [
       "další",
       "dlouhý",
@@ -5923,16 +6527,19 @@
   {
     "noun": "oháňka",
     "gender": "ž.",
+    "categories": ["body-part"],
     "adjectives": ["černý", "dlouhý", "hnědý", "krátký"]
   },
   {
     "noun": "ohař",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["hnědý", "mladý", "rychlý", "starý", "věrný"]
   },
   {
     "noun": "oheň",
     "gender": "m. neživ.",
+    "categories": ["trouble", "phenomenon"],
     "adjectives": [
       "hřejivý",
       "malý",
@@ -5946,43 +6553,61 @@
   {
     "noun": "ohlávka",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["kožený", "nový", "starý"]
   },
   {
     "noun": "ohrada",
     "gender": "ž.",
+    "categories": ["area"],
     "adjectives": ["nízký", "nový", "starý", "vysoký", "zbořený"]
   },
   {
     "noun": "ohřívadlo",
     "gender": "s.",
+    "categories": ["thing"],
     "adjectives": ["elektrický", "nový", "starý"]
   },
   {
     "noun": "okno",
     "gender": "s.",
+    "categories": ["thing"],
     "adjectives": ["malý", "nový", "starý", "špinavý", "velký", "zadní"]
   },
-  { "noun": "oměj", "gender": "m. neživ.", "adjectives": ["modrý"] },
+  {
+    "noun": "oměj",
+    "gender": "m. neživ.",
+    "categories": ["plant"],
+    "adjectives": ["modrý"]
+  },
   {
     "noun": "omyl",
     "gender": "m. neživ.",
+    "categories": [],
     "adjectives": ["další", "hloupý", "politováníhodný", "velký"]
   },
   {
     "noun": "opera",
     "gender": "ž.",
+    "categories": ["building", "work"],
     "adjectives": ["český", "italský", "krásný", "nový", "oblíbený", "slavný"]
   },
-  { "noun": "opozitum", "gender": "s.", "adjectives": ["pravý", "úplný"] },
+  {
+    "noun": "opozitum",
+    "gender": "s.",
+    "categories": ["term"],
+    "adjectives": ["pravý", "úplný"]
+  },
   {
     "noun": "organismus",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["celý", "chorý", "mladý", "zdravý", "živý"]
   },
   {
     "noun": "organizace",
     "gender": "ž.",
+    "categories": ["group"],
     "adjectives": [
       "aktivní",
       "celý",
@@ -5998,21 +6623,25 @@
   {
     "noun": "ořech",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": ["čerstvý", "lískový", "spadlý", "tvrdý"]
   },
   {
     "noun": "osel",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["hloupý", "mladý", "starý"]
   },
   {
     "noun": "osika",
     "gender": "ž.",
+    "categories": ["plant"],
     "adjectives": ["mladý", "starý", "vysoký"]
   },
   {
     "noun": "oslava",
     "gender": "ž.",
+    "categories": ["event"],
     "adjectives": [
       "další",
       "krásný",
@@ -6027,11 +6656,13 @@
   {
     "noun": "osobnost",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": ["silný", "slavný", "zajímavý", "známý", "zvláštní"]
   },
   {
     "noun": "ostrov",
     "gender": "m. neživ.",
+    "categories": ["site"],
     "adjectives": [
       "chorvatský",
       "krásný",
@@ -6044,6 +6675,7 @@
   {
     "noun": "otázka",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": [
       "další",
       "důležitý",
@@ -6058,75 +6690,94 @@
       "zvláštní"
     ]
   },
-  { "noun": "otěž", "gender": "ž.", "adjectives": ["dlouhý", "kožený"] },
+  {
+    "noun": "otěž",
+    "gender": "ž.",
+    "categories": ["thing"],
+    "adjectives": ["dlouhý", "kožený"]
+  },
   {
     "noun": "otoman",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["kožený", "pohodlný", "starý"]
   },
   {
     "noun": "ovce",
     "gender": "ž.",
+    "categories": ["animal"],
     "adjectives": ["bílý", "černý", "hloupý", "mladý", "starý"]
   },
   {
     "noun": "ovoce",
     "gender": "s.",
+    "categories": ["food"],
     "adjectives": ["čerstvý", "chutný", "kyselý", "levný"]
   },
   {
     "noun": "pád",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": ["další", "nebezpečný", "rychlý", "správný", "tvrdý", "volný"]
   },
   {
     "noun": "pahorek",
     "gender": "m. neživ.",
+    "categories": ["site"],
     "adjectives": ["holý", "lesnatý", "malý", "zelený"]
   },
   {
     "noun": "památka",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["krásný", "slavný", "starověký", "starý", "unikátní"]
   },
   {
     "noun": "pán",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["bohatý", "elegantní", "hodný", "mladý", "starý", "vážený"]
   },
   {
     "noun": "panenka",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["krásný", "malý", "nový", "starý"]
   },
   {
     "noun": "paní",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": ["elegantní", "hodný", "milý", "mladý", "starý", "vážený"]
   },
   {
     "noun": "panika",
     "gender": "ž.",
+    "categories": ["trouble"],
     "adjectives": ["nevysvětlitelný", "ohromný", "úplný", "velký"]
   },
   {
     "noun": "panna",
     "gender": "ž.",
+    "categories": ["person"],
     "adjectives": ["krásný", "mladý", "starý", "svatý"]
   },
   {
     "noun": "panoptikum",
     "gender": "s.",
+    "categories": ["building"],
     "adjectives": ["starý", "tajemný", "zvláštní"]
   },
   {
     "noun": "paranoik",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "nervózní", "starý", "úplný"]
   },
   {
     "noun": "párek",
     "gender": "m. neživ.",
+    "categories": ["food"],
     "adjectives": [
       "horký",
       "chutný",
@@ -6141,6 +6792,7 @@
   {
     "noun": "park",
     "gender": "m. neživ.",
+    "categories": ["area"],
     "adjectives": [
       "anglický",
       "krásný",
@@ -6155,12 +6807,19 @@
   {
     "noun": "parkoviště",
     "gender": "s.",
+    "categories": ["site"],
     "adjectives": ["hlavní", "malý", "nový", "plný", "podzemní", "velký"]
   },
-  { "noun": "past", "gender": "ž.", "adjectives": ["nebezpečný", "velký"] },
+  {
+    "noun": "past",
+    "gender": "ž.",
+    "categories": ["thing"],
+    "adjectives": ["nebezpečný", "velký"]
+  },
   {
     "noun": "pasta",
     "gender": "ž.",
+    "categories": ["food", "substance"],
     "adjectives": [
       "česnekový",
       "domácí",
@@ -6173,16 +6832,19 @@
   {
     "noun": "pátek",
     "gender": "m. neživ.",
+    "categories": ["time"],
     "adjectives": ["celý", "další", "minulý", "poslední", "příští"]
   },
   {
     "noun": "páv",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": ["bílý", "krásný", "modrý"]
   },
   {
     "noun": "péče",
     "gender": "ž.",
+    "categories": [],
     "adjectives": [
       "dobrý",
       "domácí",
@@ -6195,6 +6857,7 @@
   {
     "noun": "pejsek",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": [
       "černý",
       "hladový",
@@ -6206,31 +6869,46 @@
       "věrný"
     ]
   },
-  { "noun": "pěna", "gender": "ž.", "adjectives": ["bílý", "měkký", "tuhý"] },
-  { "noun": "penicilin", "gender": "m. neživ.", "adjectives": ["silný"] },
+  {
+    "noun": "pěna",
+    "gender": "ž.",
+    "categories": ["substance"],
+    "adjectives": ["bílý", "měkký", "tuhý"]
+  },
+  {
+    "noun": "penicilin",
+    "gender": "m. neživ.",
+    "categories": ["substance"],
+    "adjectives": ["silný"]
+  },
   {
     "noun": "peníze",
     "gender": "m. neživ.",
+    "categories": ["measure"],
     "adjectives": ["další", "malý", "poslední", "velký", "vlastní", "ztracený"]
   },
   {
     "noun": "pero",
     "gender": "s.",
+    "categories": ["thing"],
     "adjectives": ["bílý", "drahý", "nový", "ohlodaný", "starý", "ztracený"]
   },
   {
     "noun": "peří",
     "gender": "s.",
+    "categories": ["substance"],
     "adjectives": ["bílý", "černý", "měkký", "prachový"]
   },
   {
     "noun": "peřinka",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["hřejivý", "malý", "měkký", "prachový", "teplý"]
   },
   {
     "noun": "pes",
     "gender": "m. živ.",
+    "categories": ["animal"],
     "adjectives": [
       "bílý",
       "bitý",
@@ -6257,11 +6935,13 @@
   {
     "noun": "pesticid",
     "gender": "m. neživ.",
+    "categories": ["substance"],
     "adjectives": ["levný", "nebezpečný", "nový", "selektivní", "silný"]
   },
   {
     "noun": "pirát",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "divoký",
       "krutý",
@@ -6275,11 +6955,13 @@
   {
     "noun": "písek",
     "gender": "m. neživ.",
+    "categories": ["substance"],
     "adjectives": ["bílý", "horký", "hrubý", "měkký", "teplý", "žlutý"]
   },
   {
     "noun": "píseň",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": [
       "český",
       "dlouhý",
@@ -6303,11 +6985,13 @@
   {
     "noun": "pískovec",
     "gender": "m. neživ.",
+    "categories": ["substance"],
     "adjectives": ["červený", "hrubý", "měkký", "tvrdý", "žlutý"]
   },
   {
     "noun": "písnička",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": [
       "krásný",
       "krátký",
@@ -6323,6 +7007,7 @@
   {
     "noun": "pivo",
     "gender": "s.",
+    "categories": ["drink"],
     "adjectives": [
       "čerstvý",
       "český",
@@ -6343,6 +7028,7 @@
   {
     "noun": "planeta",
     "gender": "ž.",
+    "categories": ["site"],
     "adjectives": [
       "celý",
       "malý",
@@ -6357,6 +7043,7 @@
   {
     "noun": "plášť",
     "gender": "m. neživ.",
+    "categories": ["clothing"],
     "adjectives": [
       "bílý",
       "černý",
@@ -6371,11 +7058,13 @@
   {
     "noun": "plurál",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": ["český", "nepravidelný", "polský", "pravidelný", "ruský"]
   },
   {
     "noun": "podchod",
     "gender": "m. neživ.",
+    "categories": ["area"],
     "adjectives": [
       "dlouhý",
       "nádražní",
@@ -6388,6 +7077,7 @@
   {
     "noun": "podíl",
     "gender": "m. neživ.",
+    "categories": ["measure"],
     "adjectives": [
       "hlavní",
       "malý",
@@ -6401,6 +7091,7 @@
   {
     "noun": "podlaha",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "nový",
       "pokrytý",
@@ -6411,10 +7102,16 @@
       "tvrdý"
     ]
   },
-  { "noun": "poetismus", "gender": "m. neživ.", "adjectives": ["český"] },
+  {
+    "noun": "poetismus",
+    "gender": "m. neživ.",
+    "categories": ["field"],
+    "adjectives": ["český"]
+  },
   {
     "noun": "pohádka",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": [
       "český",
       "dávný",
@@ -6433,11 +7130,13 @@
   {
     "noun": "pohanka",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": ["chutný", "teplý", "vařený"]
   },
   {
     "noun": "pohled",
     "gender": "m. neživ.",
+    "categories": ["idea"],
     "adjectives": [
       "další",
       "estetický",
@@ -6459,43 +7158,61 @@
   {
     "noun": "pohlednice",
     "gender": "ž.",
+    "categories": ["thing", "work"],
     "adjectives": ["krásný", "napsaný", "nový", "pěkný", "starý"]
   },
   {
     "noun": "pohoří",
     "gender": "s.",
+    "categories": ["area"],
     "adjectives": ["celý", "krásný", "lesnatý", "vysoký"]
   },
-  { "noun": "pohotovost", "gender": "ž.", "adjectives": ["nový"] },
+  {
+    "noun": "pohotovost",
+    "gender": "ž.",
+    "categories": ["group", "site"],
+    "adjectives": ["nový"]
+  },
   {
     "noun": "pohovka",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["kožený", "měkký", "nový", "pohodlný", "starý", "velký"]
   },
   {
     "noun": "pohrabáč",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["horký", "starý"]
   },
   {
     "noun": "pohroma",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["další", "hotový", "ohromný", "velký"]
   },
   {
     "noun": "pochod",
     "gender": "m. neživ.",
+    "categories": ["event"],
     "adjectives": ["dlouhý", "ranní", "rychlý", "slavný", "těžký"]
   },
   {
     "noun": "pochvala",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": ["další", "osobní", "velký"]
   },
-  { "noun": "pochyba", "gender": "ž.", "adjectives": ["další", "velký"] },
+  {
+    "noun": "pochyba",
+    "gender": "ž.",
+    "categories": ["trouble"],
+    "adjectives": ["další", "velký"]
+  },
   {
     "noun": "pojem",
     "gender": "m. neživ.",
+    "categories": ["term"],
     "adjectives": [
       "další",
       "gramatický",
@@ -6509,6 +7226,7 @@
   {
     "noun": "pokoj",
     "gender": "m. neživ.",
+    "categories": ["building"],
     "adjectives": [
       "malý",
       "připravený",
@@ -6523,20 +7241,28 @@
       "ztuchlý"
     ]
   },
-  { "noun": "pól", "gender": "m. neživ.", "adjectives": ["severní"] },
+  {
+    "noun": "pól",
+    "gender": "m. neživ.",
+    "categories": ["site"],
+    "adjectives": ["severní"]
+  },
   {
     "noun": "Polák",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "pracovitý", "slavný", "starý", "sympatický"]
   },
   {
     "noun": "poledne",
     "gender": "s.",
+    "categories": ["time"],
     "adjectives": ["horký", "letní", "tichý"]
   },
   {
     "noun": "polévka",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": [
       "česnekový",
       "gulášový",
@@ -6554,16 +7280,19 @@
   {
     "noun": "police",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": ["mahagonový", "nový", "plný", "starý", "velký"]
   },
   {
     "noun": "policie",
     "gender": "ž.",
+    "categories": ["group", "site"],
     "adjectives": ["český", "německý", "polský", "ruský"]
   },
   {
     "noun": "politik",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "aktivní",
       "ambiciózní",
@@ -6582,37 +7311,49 @@
   {
     "noun": "poloautomat",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["nebezpečný", "nový"]
   },
   {
     "noun": "polonistika",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": ["český", "moderní", "zahraniční"]
   },
   {
     "noun": "polština",
     "gender": "ž.",
+    "categories": ["language"],
     "adjectives": ["dobrý", "moderní", "správný", "špatný"]
   },
   {
     "noun": "pomník",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["slavný", "starý", "velký", "zbořený"]
   },
   {
     "noun": "pomoc",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["boží", "další", "odborný", "osobní", "rychlý", "velký"]
   },
   {
     "noun": "pondělí",
     "gender": "s.",
+    "categories": ["time"],
     "adjectives": ["celý", "další", "minulý", "poslední", "příští"]
   },
-  { "noun": "pořadí", "gender": "s.", "adjectives": ["nový", "správný"] },
+  {
+    "noun": "pořadí",
+    "gender": "s.",
+    "categories": ["idea"],
+    "adjectives": ["nový", "správný"]
+  },
   {
     "noun": "posluchač",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "aktivní",
       "mladý",
@@ -6627,6 +7368,7 @@
   {
     "noun": "posluchárna",
     "gender": "ž.",
+    "categories": ["building"],
     "adjectives": [
       "hlavní",
       "malý",
@@ -6641,6 +7383,7 @@
   {
     "noun": "postel",
     "gender": "ž.",
+    "categories": ["thing"],
     "adjectives": [
       "mahagonový",
       "malý",
@@ -6657,35 +7400,46 @@
       "zahřátý"
     ]
   },
-  { "noun": "postmodernismus", "gender": "m. neživ.", "adjectives": ["český"] },
+  {
+    "noun": "postmodernismus",
+    "gender": "m. neživ.",
+    "categories": ["field"],
+    "adjectives": ["český"]
+  },
   {
     "noun": "postup",
     "gender": "m. neživ.",
+    "categories": ["idea"],
     "adjectives": ["další", "nekomplikovaný", "nový", "rychlý", "správný"]
   },
   {
     "noun": "pošta",
     "gender": "ž.",
+    "categories": ["group", "site"],
     "adjectives": ["hlavní", "malý", "nádražní", "nový", "starý"]
   },
   {
     "noun": "poštmistr",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "nový", "starý"]
   },
   {
     "noun": "potíž",
     "gender": "ž.",
+    "categories": ["trouble"],
     "adjectives": ["další", "malý", "osobní", "vážný", "velký"]
   },
   {
     "noun": "potok",
     "gender": "m. neživ.",
+    "categories": ["water"],
     "adjectives": ["lesní", "malý", "mělký", "studený", "tichý"]
   },
   {
     "noun": "potravina",
     "gender": "ž.",
+    "categories": ["food"],
     "adjectives": [
       "čerstvý",
       "levný",
@@ -6695,26 +7449,40 @@
       "ztuchlý"
     ]
   },
-  { "noun": "poupě", "gender": "s.", "adjectives": ["krásný", "malý"] },
+  {
+    "noun": "poupě",
+    "gender": "s.",
+    "categories": ["plant"],
+    "adjectives": ["krásný", "malý"]
+  },
   {
     "noun": "poušť",
     "gender": "ž.",
+    "categories": ["area", "site"],
     "adjectives": ["horký", "ohromný", "velký"]
   },
-  { "noun": "pouť", "gender": "ž.", "adjectives": ["dlouhý", "svatý"] },
+  {
+    "noun": "pouť",
+    "gender": "ž.",
+    "categories": ["event"],
+    "adjectives": ["dlouhý", "svatý"]
+  },
   {
     "noun": "povídka",
     "gender": "ž.",
+    "categories": ["work"],
     "adjectives": ["dlouhý", "krátký", "napsaný", "zajímavý"]
   },
   {
     "noun": "póvl",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["bílý", "starý", "špinavý"]
   },
   {
     "noun": "pozice",
     "gender": "ž.",
+    "categories": ["idea"],
     "adjectives": [
       "hlavní",
       "neutrální",
@@ -6728,6 +7496,7 @@
   {
     "noun": "poznámka",
     "gender": "ž.",
+    "categories": ["work", "idea"],
     "adjectives": [
       "další",
       "ironický",
@@ -6742,6 +7511,7 @@
   {
     "noun": "práce",
     "gender": "ž.",
+    "categories": ["event", "work"],
     "adjectives": [
       "celý",
       "další",
@@ -6768,27 +7538,37 @@
   {
     "noun": "prádelník",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["hnědý", "mahagonový", "nový", "starý", "velký"]
   },
   {
     "noun": "prádlo",
     "gender": "s.",
+    "categories": ["clothing"],
     "adjectives": ["bílý", "čerstvý", "špinavý", "teplý", "ztuhlý", "ztuchlý"]
   },
   {
     "noun": "práh",
     "gender": "m. neživ.",
+    "categories": ["thing"],
     "adjectives": ["nízký", "starý", "vysoký"]
   },
-  { "noun": "prach", "gender": "m. neživ.", "adjectives": ["bílý", "starý"] },
+  {
+    "noun": "prach",
+    "gender": "m. neživ.",
+    "categories": ["substance"],
+    "adjectives": ["bílý", "starý"]
+  },
   {
     "noun": "prám",
     "gender": "m. neživ.",
+    "categories": ["vehicle"],
     "adjectives": ["dlouhý", "plný", "starý", "velký"]
   },
   {
     "noun": "prase",
     "gender": "s.",
+    "categories": ["animal"],
     "adjectives": [
       "divoký",
       "domácí",
@@ -6802,16 +7582,19 @@
   {
     "noun": "pravda",
     "gender": "ž.",
+    "categories": [],
     "adjectives": ["celý", "holý", "krutý", "smutný", "svatý", "tvrdý", "úplný"]
   },
   {
     "noun": "pravice",
     "gender": "ž.",
+    "categories": ["body-part", "group"],
     "adjectives": ["český", "konzervativní", "nový"]
   },
   {
     "noun": "pravidlo",
     "gender": "s.",
+    "categories": ["idea"],
     "adjectives": [
       "další",
       "důležitý",
@@ -6828,11 +7611,13 @@
   {
     "noun": "právo",
     "gender": "s.",
+    "categories": ["field", "idea"],
     "adjectives": ["nový", "obchodní", "osobní", "římský", "svatý", "základní"]
   },
   {
     "noun": "praxe",
     "gender": "ž.",
+    "categories": [],
     "adjectives": [
       "dlouhý",
       "dobrý",
@@ -6845,6 +7630,7 @@
   {
     "noun": "prázdniny",
     "gender": "ž.",
+    "categories": ["time"],
     "adjectives": [
       "celý",
       "dlouhý",
@@ -6861,11 +7647,13 @@
   {
     "noun": "prepozice",
     "gender": "ž.",
+    "categories": ["term"],
     "adjectives": ["anglický", "český", "německý", "polský", "ruský"]
   },
   {
     "noun": "prezentace",
     "gender": "ž.",
+    "categories": ["event", "work"],
     "adjectives": [
       "další",
       "dlouhý",
@@ -6881,11 +7669,13 @@
   {
     "noun": "privilegium",
     "gender": "s.",
+    "categories": ["idea"],
     "adjectives": ["nový", "osobní", "starý", "velký", "zvláštní"]
   },
   {
     "noun": "problém",
     "gender": "m. neživ.",
+    "categories": ["trouble"],
     "adjectives": [
       "další",
       "důležitý",
@@ -6911,6 +7701,7 @@
   {
     "noun": "problematika",
     "gender": "ž.",
+    "categories": ["field"],
     "adjectives": [
       "celý",
       "jazykovědný",
@@ -6923,11 +7714,13 @@
   {
     "noun": "profesionál",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": ["mladý", "pravý", "skvělý", "slavný", "výborný"]
   },
   {
     "noun": "profesor",
     "gender": "m. živ.",
+    "categories": ["person"],
     "adjectives": [
       "hodný",
       "konzervativní",
@@ -6947,6 +7740,7 @@
   {
     "noun": "zdraví",
     "gender": "s.",
+    "categories": [],
     "adjectives": ["dobrý", "špatný", "výborný"]
   }
 ]
