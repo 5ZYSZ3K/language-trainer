@@ -8,9 +8,9 @@ export interface DemonstrativeNounJoinInputs extends SentenceJoinInputs {
 }
 
 /**
- * The dataset of demonstratives with nouns, joined from the pairing (its nouns only: the adjectives are not read), the
- * noun and verb datasets and the governing verbs (see joinSentenceQuiz): the nouns in pairing order, each without its
- * vocative cells, which this quiz never asks, then the verbs in module order. Besides what every sentence quiz's join
+ * The dataset of demonstratives with nouns, joined from the noun list (its adjectives are not read), the noun and verb
+ * datasets and the governing verbs (see joinSentenceQuiz): the nouns in noun list order, each without its vocative
+ * cells, which this quiz never asks, then the verbs in module order. Besides what every sentence quiz's join
  * refuses, nothing is made, and every problem is listed, if the table gives no form for a cell a noun has, or a plural
  * gender is not one the table knows.
  */
@@ -21,9 +21,8 @@ export function joinDemonstrativesWithNouns({ table, ...inputs }: DemonstrativeN
 }
 
 /**
- * `npm run join:cs:demonstratives`: the Czech demonstratives with nouns, from the nouns of
- * `lists/cs/adjective-noun-declension.json`, `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the
- * Czech governing verbs.
+ * `npm run join:cs:demonstratives`: the Czech demonstratives with nouns, from `lists/cs/sentence-nouns.json`,
+ * `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the Czech governing verbs.
  */
 export const czechDemonstrativesWithNouns: Join = czechSentenceJoin({
   quizType: 'demonstrative-noun-declension',

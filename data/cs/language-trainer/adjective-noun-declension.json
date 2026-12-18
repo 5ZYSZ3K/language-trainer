@@ -7,6 +7,7 @@
       "kind": "noun",
       "prompt": "adjektivum",
       "gender": "s.",
+      "categories": ["term"],
       "adjectives": [
         "anglický",
         "český",
@@ -46,6 +47,7 @@
       "kind": "noun",
       "prompt": "advokát",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "bohatý",
@@ -89,6 +91,7 @@
       "kind": "noun",
       "prompt": "aktivita",
       "gender": "ž.",
+      "categories": ["event"],
       "adjectives": [
         "další",
         "hazardní",
@@ -129,6 +132,7 @@
       "kind": "noun",
       "prompt": "aktovka",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "černý",
         "červený",
@@ -170,6 +174,7 @@
       "kind": "noun",
       "prompt": "akuzativ",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": [
         "český",
         "německý",
@@ -201,6 +206,7 @@
       "kind": "noun",
       "prompt": "akvárium",
       "gender": "s.",
+      "categories": ["thing"],
       "adjectives": [
         "drahý",
         "hranatý",
@@ -238,6 +244,7 @@
       "kind": "noun",
       "prompt": "aluminium",
       "gender": "s.",
+      "categories": ["substance"],
       "adjectives": ["laciný", "levný", "měkký", "ohnutý", "stříbrný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "aluminium" }] },
@@ -260,6 +267,7 @@
       "kind": "noun",
       "prompt": "ambasáda",
       "gender": "ž.",
+      "categories": ["group", "site"],
       "adjectives": [
         "anglický",
         "český",
@@ -295,6 +303,7 @@
       "kind": "noun",
       "prompt": "Američan",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "bohatý",
@@ -335,6 +344,7 @@
       "kind": "noun",
       "prompt": "Angličan",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "elegantní",
@@ -377,6 +387,7 @@
       "kind": "noun",
       "prompt": "angličtina",
       "gender": "ž.",
+      "categories": ["language"],
       "adjectives": [
         "dobrý",
         "moderní",
@@ -410,6 +421,7 @@
       "kind": "noun",
       "prompt": "antikvariát",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "malý",
         "oblíbený",
@@ -447,6 +459,7 @@
       "kind": "noun",
       "prompt": "asimilace",
       "gender": "ž.",
+      "categories": ["term"],
       "adjectives": ["český", "rychlý", "společenský", "úplný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "asimilace" }] },
@@ -469,6 +482,7 @@
       "kind": "noun",
       "prompt": "auto",
       "gender": "s.",
+      "categories": ["vehicle"],
       "adjectives": [
         "bílý",
         "černý",
@@ -529,6 +543,7 @@
       "kind": "noun",
       "prompt": "autobus",
       "gender": "m. neživ.",
+      "categories": ["vehicle"],
       "adjectives": [
         "červený",
         "další",
@@ -573,6 +588,7 @@
       "kind": "noun",
       "prompt": "automobil",
       "gender": "m. neživ.",
+      "categories": ["vehicle"],
       "adjectives": [
         "bílý",
         "černý",
@@ -620,6 +636,7 @@
       "kind": "noun",
       "prompt": "automobilista",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "český",
         "hloupý",
@@ -654,6 +671,7 @@
       "kind": "noun",
       "prompt": "autonomie",
       "gender": "ž.",
+      "categories": ["idea"],
       "adjectives": [
         "moravský",
         "nový",
@@ -684,6 +702,7 @@
       "kind": "noun",
       "prompt": "autor",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "anglický",
         "český",
@@ -730,6 +749,7 @@
       "kind": "noun",
       "prompt": "babička",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "aktivní",
         "drahý",
@@ -772,6 +792,7 @@
       "kind": "noun",
       "prompt": "bagr",
       "gender": "m. neživ.",
+      "categories": ["vehicle"],
       "adjectives": [
         "elektrický",
         "malý",
@@ -810,6 +831,7 @@
       "kind": "noun",
       "prompt": "bakalář",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "budoucí",
@@ -848,6 +870,7 @@
       "kind": "noun",
       "prompt": "banka",
       "gender": "ž.",
+      "categories": ["group", "building"],
       "adjectives": [
         "bohatý",
         "český",
@@ -889,6 +912,7 @@
       "kind": "noun",
       "prompt": "bar",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "drahý",
         "elegantní",
@@ -929,6 +953,7 @@
       "kind": "noun",
       "prompt": "báseň",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": [
         "anglický",
         "český",
@@ -979,6 +1004,7 @@
       "kind": "noun",
       "prompt": "batoh",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "černý",
         "červený",
@@ -1023,6 +1049,7 @@
       "kind": "noun",
       "prompt": "běh",
       "gender": "m. neživ.",
+      "categories": ["event"],
       "adjectives": [
         "další",
         "dlouhý",
@@ -1056,6 +1083,7 @@
       "kind": "noun",
       "prompt": "bělidlo",
       "gender": "s.",
+      "categories": ["substance"],
       "adjectives": [
         "domácí",
         "laciný",
@@ -1089,6 +1117,7 @@
       "kind": "noun",
       "prompt": "biolog",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "budoucí",
@@ -1127,6 +1156,7 @@
       "kind": "noun",
       "prompt": "biologie",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": [
         "kvantový",
         "moderní",
@@ -1157,6 +1187,7 @@
       "kind": "noun",
       "prompt": "bit",
       "gender": "m. neživ.",
+      "categories": ["measure"],
       "adjectives": ["další", "kvantový", "poslední"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bit" }] },
@@ -1179,6 +1210,7 @@
       "kind": "noun",
       "prompt": "blbec",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "hotový",
         "mladý",
@@ -1216,6 +1248,7 @@
       "kind": "noun",
       "prompt": "bobr",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": [
         "divoký",
         "hladový",
@@ -1248,6 +1281,7 @@
       "kind": "noun",
       "prompt": "bohemista",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "anglický",
@@ -1289,6 +1323,7 @@
       "kind": "noun",
       "prompt": "bohemistika",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": [
         "český",
         "chorvatský",
@@ -1322,6 +1357,7 @@
       "kind": "noun",
       "prompt": "borovice",
       "gender": "ž.",
+      "categories": ["plant"],
       "adjectives": [
         "černý",
         "krásný",
@@ -1359,6 +1395,7 @@
       "kind": "noun",
       "prompt": "brambor",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "grilovaný",
@@ -1393,6 +1430,7 @@
       "kind": "noun",
       "prompt": "bratranec",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "hodný",
@@ -1440,6 +1478,7 @@
       "kind": "noun",
       "prompt": "brk",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "bílý",
         "černý",
@@ -1470,6 +1509,7 @@
       "kind": "noun",
       "prompt": "brko",
       "gender": "s.",
+      "categories": ["thing"],
       "adjectives": [
         "bílý",
         "černý",
@@ -1500,6 +1540,7 @@
       "kind": "noun",
       "prompt": "brouk",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": [
         "černý",
         "hnědý",
@@ -1535,6 +1576,7 @@
       "kind": "noun",
       "prompt": "břeh",
       "gender": "m. neživ.",
+      "categories": ["site"],
       "adjectives": [
         "divoký",
         "holý",
@@ -1569,6 +1611,7 @@
       "kind": "noun",
       "prompt": "břemeno",
       "gender": "s.",
+      "categories": ["thing"],
       "adjectives": ["další", "ohromný", "osobní", "těžký", "tíživý", "velký"],
       "cells": [
         {
@@ -1613,6 +1656,7 @@
       "kind": "noun",
       "prompt": "břicho",
       "gender": "s.",
+      "categories": ["body-part"],
       "adjectives": [
         "bílý",
         "hladový",
@@ -1649,6 +1693,7 @@
       "kind": "noun",
       "prompt": "bříza",
       "gender": "ž.",
+      "categories": ["plant"],
       "adjectives": [
         "bílý",
         "holý",
@@ -1682,6 +1727,7 @@
       "kind": "noun",
       "prompt": "býk",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": [
         "černý",
         "divoký",
@@ -1717,6 +1763,7 @@
       "kind": "noun",
       "prompt": "byt",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "drahý",
         "exkluzivní",
@@ -1762,6 +1809,7 @@
       "kind": "noun",
       "prompt": "centrum",
       "gender": "s.",
+      "categories": ["area"],
       "adjectives": [
         "hlavní",
         "malý",
@@ -1795,6 +1843,7 @@
       "kind": "noun",
       "prompt": "ceremoniář",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["elegantní", "hlavní", "mladý", "starý", "vážný", "známý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ceremoniář" }] },
@@ -1829,6 +1878,7 @@
       "kind": "noun",
       "prompt": "cesta",
       "gender": "ž.",
+      "categories": ["site", "event"],
       "adjectives": [
         "celý",
         "další",
@@ -1872,6 +1922,7 @@
       "kind": "noun",
       "prompt": "cibule",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": [
         "bílý",
         "čerstvý",
@@ -1905,6 +1956,7 @@
       "kind": "noun",
       "prompt": "cigareta",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "další",
         "dlouhý",
@@ -1938,6 +1990,7 @@
       "kind": "noun",
       "prompt": "cíl",
       "gender": "m. neživ.",
+      "categories": ["idea"],
       "adjectives": [
         "ambiciózní",
         "budoucí",
@@ -1975,6 +2028,7 @@
       "kind": "noun",
       "prompt": "citoslovce",
       "gender": "s.",
+      "categories": ["term"],
       "adjectives": [
         "anglický",
         "český",
@@ -2008,6 +2062,7 @@
       "kind": "noun",
       "prompt": "civilizace",
       "gender": "ž.",
+      "categories": [],
       "adjectives": [
         "budoucí",
         "celý",
@@ -2043,6 +2098,7 @@
       "kind": "noun",
       "prompt": "cizinec",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "elegantní",
@@ -2090,6 +2146,7 @@
       "kind": "noun",
       "prompt": "cukr",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": ["bílý", "drahý", "hnědý", "hrubý", "laciný", "levný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "cukr" }] },
@@ -2115,6 +2172,7 @@
       "kind": "noun",
       "prompt": "cukrkandl",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": ["bílý", "hnědý", "tvrdý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "cukrkandl" }] },
@@ -2137,6 +2195,7 @@
       "kind": "noun",
       "prompt": "cvičení",
       "gender": "s.",
+      "categories": ["event", "work"],
       "adjectives": [
         "další",
         "deklinační",
@@ -2174,6 +2233,7 @@
       "kind": "noun",
       "prompt": "čaj",
       "gender": "m. neživ.",
+      "categories": ["drink"],
       "adjectives": [
         "anglický",
         "bílý",
@@ -2216,6 +2276,7 @@
       "kind": "noun",
       "prompt": "čas",
       "gender": "m. neživ.",
+      "categories": ["time"],
       "adjectives": [
         "budoucí",
         "další",
@@ -2259,6 +2320,7 @@
       "kind": "noun",
       "prompt": "časopis",
       "gender": "m. neživ.",
+      "categories": ["thing", "work"],
       "adjectives": [
         "dámský",
         "dětský",
@@ -2301,6 +2363,7 @@
       "kind": "noun",
       "prompt": "část",
       "gender": "ž.",
+      "categories": [],
       "adjectives": [
         "další",
         "dolní",
@@ -2342,6 +2405,7 @@
       "kind": "noun",
       "prompt": "částice",
       "gender": "ž.",
+      "categories": ["term"],
       "adjectives": [
         "drobný",
         "elementární",
@@ -2375,6 +2439,7 @@
       "kind": "noun",
       "prompt": "Čech",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "chytrý",
@@ -2414,6 +2479,7 @@
       "kind": "noun",
       "prompt": "čelo",
       "gender": "s.",
+      "categories": ["body-part"],
       "adjectives": [
         "bledý",
         "hladký",
@@ -2447,6 +2513,7 @@
       "kind": "noun",
       "prompt": "čepice",
       "gender": "ž.",
+      "categories": ["clothing"],
       "adjectives": [
         "baseballový",
         "bílý",
@@ -2486,6 +2553,7 @@
       "kind": "noun",
       "prompt": "čert",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "černý",
         "hloupý",
@@ -2522,6 +2590,7 @@
       "kind": "noun",
       "prompt": "česnek",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "český",
@@ -2555,6 +2624,7 @@
       "kind": "noun",
       "prompt": "čeština",
       "gender": "ž.",
+      "categories": ["language"],
       "adjectives": [
         "bezchybný",
         "dobrý",
@@ -2592,6 +2662,7 @@
       "kind": "noun",
       "prompt": "čich",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": [
         "citlivý",
         "dobrý",
@@ -2629,6 +2700,7 @@
       "kind": "noun",
       "prompt": "číslo",
       "gender": "s.",
+      "categories": ["measure"],
       "adjectives": [
         "celý",
         "desetinný",
@@ -2672,6 +2744,7 @@
       "kind": "noun",
       "prompt": "číslovka",
       "gender": "ž.",
+      "categories": ["term"],
       "adjectives": [
         "dílový",
         "druhový",
@@ -2703,6 +2776,7 @@
       "kind": "noun",
       "prompt": "člověk",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "cizí",
@@ -2759,6 +2833,7 @@
       "kind": "noun",
       "prompt": "čokoláda",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": [
         "belgický",
         "bílý",
@@ -2797,6 +2872,7 @@
       "kind": "noun",
       "prompt": "čtvrtek",
       "gender": "m. neživ.",
+      "categories": ["time"],
       "adjectives": ["celý", "další", "minulý", "poslední", "příští", "zelený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "čtvrtek" }] },
@@ -2819,6 +2895,7 @@
       "kind": "noun",
       "prompt": "ďábel",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "černý",
         "krutý",
@@ -2860,6 +2937,7 @@
       "kind": "noun",
       "prompt": "dáma",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "bílý",
         "černý",
@@ -2901,6 +2979,7 @@
       "kind": "noun",
       "prompt": "dárek",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "drahý",
         "hezký",
@@ -2940,6 +3019,7 @@
       "kind": "noun",
       "prompt": "dativ",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": ["český", "německý", "polský", "ruský", "správný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "dativ" }] },
@@ -2962,6 +3042,7 @@
       "kind": "noun",
       "prompt": "dcera",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "drahý",
@@ -3008,6 +3089,7 @@
       "kind": "noun",
       "prompt": "dědeček",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "aktivní",
         "drahý",
@@ -3053,6 +3135,7 @@
       "kind": "noun",
       "prompt": "děj",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": [
         "dramatický",
         "hlavní",
@@ -3090,6 +3173,7 @@
       "kind": "noun",
       "prompt": "dějepis",
       "gender": "m. neživ.",
+      "categories": ["field"],
       "adjectives": [
         "církevní",
         "český",
@@ -3127,6 +3211,7 @@
       "kind": "noun",
       "prompt": "děkan",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "budoucí",
@@ -3167,6 +3252,7 @@
       "kind": "noun",
       "prompt": "den",
       "gender": "m. neživ.",
+      "categories": ["time"],
       "adjectives": [
         "celý",
         "další",
@@ -3239,6 +3325,7 @@
       "prompt": "dítě",
       "gender": "s.",
       "pluralGender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "boží",
         "hladový",
@@ -3286,6 +3373,7 @@
       "kind": "noun",
       "prompt": "div",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": [
         "další",
         "hotový",
@@ -3316,6 +3404,7 @@
       "kind": "noun",
       "prompt": "divadlo",
       "gender": "s.",
+      "categories": ["building"],
       "adjectives": [
         "krásný",
         "letní",
@@ -3358,6 +3447,7 @@
       "kind": "noun",
       "prompt": "dívka",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "bohatý",
@@ -3406,6 +3496,7 @@
       "kind": "noun",
       "prompt": "díže",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["malý", "nový", "plný", "starý", "těžký", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "díže" }] },
@@ -3428,6 +3519,7 @@
       "kind": "noun",
       "prompt": "dluh",
       "gender": "m. neživ.",
+      "categories": ["trouble", "measure"],
       "adjectives": [
         "další",
         "dávný",
@@ -3465,6 +3557,7 @@
       "kind": "noun",
       "prompt": "doba",
       "gender": "ž.",
+      "categories": ["time"],
       "adjectives": [
         "budoucí",
         "dávný",
@@ -3503,6 +3596,7 @@
       "kind": "noun",
       "prompt": "docent",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "budoucí",
@@ -3541,6 +3635,7 @@
       "kind": "noun",
       "prompt": "doktor",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "dobrý",
         "hodný",
@@ -3579,6 +3674,7 @@
       "kind": "noun",
       "prompt": "doktorka",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "dobrý",
         "hodný",
@@ -3617,6 +3713,7 @@
       "kind": "noun",
       "prompt": "domácnost",
       "gender": "ž.",
+      "categories": ["group"],
       "adjectives": [
         "bohatý",
         "celý",
@@ -3651,6 +3748,7 @@
       "kind": "noun",
       "prompt": "dominikán",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "mladý",
         "mlčenlivý",
@@ -3681,6 +3779,7 @@
       "kind": "noun",
       "prompt": "dopis",
       "gender": "m. neživ.",
+      "categories": ["thing", "work"],
       "adjectives": [
         "další",
         "dávný",
@@ -3725,6 +3824,7 @@
       "kind": "noun",
       "prompt": "doupě",
       "gender": "s.",
+      "categories": ["area"],
       "adjectives": [
         "lesní",
         "malý",
@@ -3756,6 +3856,7 @@
       "kind": "noun",
       "prompt": "dovolená",
       "gender": "ž.",
+      "categories": ["time"],
       "adjectives": [
         "aktivní",
         "celý",
@@ -3799,6 +3900,7 @@
       "prompt": "dóže",
       "gender": "m. živ.",
       "pluralGender": "s.",
+      "categories": ["person"],
       "adjectives": [
         "benátský",
         "bohatý",
@@ -3831,6 +3933,7 @@
       "kind": "noun",
       "prompt": "drát",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "dlouhý",
         "elektrický",
@@ -3869,6 +3972,7 @@
       "kind": "noun",
       "prompt": "drogerie",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "drahý",
         "laciný",
@@ -3900,6 +4004,7 @@
       "kind": "noun",
       "prompt": "dřevo",
       "gender": "s.",
+      "categories": ["substance"],
       "adjectives": [
         "borový",
         "březový",
@@ -3940,6 +4045,7 @@
       "kind": "noun",
       "prompt": "dřez",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "malý",
         "mělký",
@@ -3970,6 +4076,7 @@
       "kind": "noun",
       "prompt": "duha",
       "gender": "ž.",
+      "categories": ["phenomenon"],
       "adjectives": ["celý", "krásný", "letní", "ohromný", "úchvatný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "duha" }] },
@@ -3992,6 +4099,7 @@
       "kind": "noun",
       "prompt": "důl",
       "gender": "m. neživ.",
+      "categories": ["area", "site"],
       "adjectives": [
         "hlavní",
         "měděný",
@@ -4026,6 +4134,7 @@
       "kind": "noun",
       "prompt": "dům",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "bílý",
         "boží",
@@ -4069,6 +4178,7 @@
       "kind": "noun",
       "prompt": "dveře",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "bílý",
         "hlavní",
@@ -4097,6 +4207,7 @@
       "kind": "noun",
       "prompt": "džungle",
       "gender": "ž.",
+      "categories": ["area"],
       "adjectives": [
         "divoký",
         "nebezpečný",
@@ -4126,6 +4237,7 @@
       "kind": "noun",
       "prompt": "e-mail",
       "gender": "m. neživ.",
+      "categories": ["work"],
       "adjectives": [
         "další",
         "dlouhý",
@@ -4163,6 +4275,7 @@
       "kind": "noun",
       "prompt": "Egypťan",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["bohatý", "mladý", "slavný", "starověký", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "Egypťan" }] },
@@ -4185,6 +4298,7 @@
       "kind": "noun",
       "prompt": "ekologie",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": ["lesní", "moderní", "regionální", "zajímavý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ekologie" }] },
@@ -4207,6 +4321,7 @@
       "kind": "noun",
       "prompt": "ekonom",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "český",
@@ -4243,6 +4358,7 @@
       "kind": "noun",
       "prompt": "ekonomie",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": ["konzervativní", "moderní", "zajímavý", "základní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ekonomie" }] },
@@ -4265,6 +4381,7 @@
       "kind": "noun",
       "prompt": "elektrárna",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "hlavní",
         "malý",
@@ -4296,6 +4413,7 @@
       "kind": "noun",
       "prompt": "estetika",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": [
         "moderní",
         "osobní",
@@ -4325,6 +4443,7 @@
       "kind": "noun",
       "prompt": "euro",
       "gender": "s.",
+      "categories": ["measure"],
       "adjectives": ["další", "poslední", "silný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "euro" }] },
@@ -4347,6 +4466,7 @@
       "kind": "noun",
       "prompt": "Evropa",
       "gender": "ž.",
+      "categories": ["area"],
       "adjectives": [
         "bohatý",
         "budoucí",
@@ -4372,6 +4492,7 @@
       "kind": "noun",
       "prompt": "fakulta",
       "gender": "ž.",
+      "categories": ["group", "site"],
       "adjectives": [
         "celý",
         "humanitní",
@@ -4402,6 +4523,7 @@
       "kind": "noun",
       "prompt": "fantazie",
       "gender": "ž.",
+      "categories": [],
       "adjectives": [
         "bohatý",
         "divoký",
@@ -4432,6 +4554,7 @@
       "kind": "noun",
       "prompt": "fara",
       "gender": "ž.",
+      "categories": ["site"],
       "adjectives": ["krásný", "malý", "nový", "starý", "velký", "zbořený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "fara" }] },
@@ -4454,6 +4577,7 @@
       "kind": "noun",
       "prompt": "femininum",
       "gender": "s.",
+      "categories": ["term"],
       "adjectives": [
         "český",
         "německý",
@@ -4484,6 +4608,7 @@
       "kind": "noun",
       "prompt": "fialka",
       "gender": "ž.",
+      "categories": ["plant"],
       "adjectives": [
         "bílý",
         "fialový",
@@ -4514,6 +4639,7 @@
       "kind": "noun",
       "prompt": "film",
       "gender": "m. neživ.",
+      "categories": ["work"],
       "adjectives": [
         "anglický",
         "český",
@@ -4562,6 +4688,7 @@
       "kind": "noun",
       "prompt": "filologie",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": [
         "anglický",
         "český",
@@ -4594,6 +4721,7 @@
       "kind": "noun",
       "prompt": "filtr",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["nový", "selektivní", "starý", "špinavý", "univerzální"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "filtr" }] },
@@ -4619,6 +4747,7 @@
       "kind": "noun",
       "prompt": "Fin",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "mlčenlivý", "plachý", "starý", "sympatický"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "Fin" }] },
@@ -4647,6 +4776,7 @@
       "kind": "noun",
       "prompt": "fólie",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "bílý",
         "černý",
@@ -4676,6 +4806,7 @@
       "kind": "noun",
       "prompt": "forma",
       "gender": "ž.",
+      "categories": ["term"],
       "adjectives": [
         "dlouhý",
         "dobrý",
@@ -4721,6 +4852,7 @@
       "kind": "noun",
       "prompt": "fotbal",
       "gender": "m. neživ.",
+      "categories": ["event", "field"],
       "adjectives": [
         "anglický",
         "český",
@@ -4756,6 +4888,7 @@
       "kind": "noun",
       "prompt": "fotografie",
       "gender": "ž.",
+      "categories": ["thing", "work"],
       "adjectives": [
         "krásný",
         "nový",
@@ -4788,6 +4921,7 @@
       "kind": "noun",
       "prompt": "francouzština",
       "gender": "ž.",
+      "categories": ["language"],
       "adjectives": [
         "dobrý",
         "krásný",
@@ -4821,6 +4955,7 @@
       "kind": "noun",
       "prompt": "fyzik",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "chytrý",
         "inteligentní",
@@ -4857,6 +4992,7 @@
       "kind": "noun",
       "prompt": "galanterie",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": ["levný", "malý", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "galanterie" }] },
@@ -4879,6 +5015,7 @@
       "kind": "noun",
       "prompt": "garáž",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "malý",
         "nový",
@@ -4911,6 +5048,7 @@
       "kind": "noun",
       "prompt": "generálmajor",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "krutý",
@@ -4940,6 +5078,7 @@
       "kind": "noun",
       "prompt": "genitiv",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": [
         "český",
         "německý",
@@ -4973,6 +5112,7 @@
       "kind": "noun",
       "prompt": "génius",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "pravý", "skvělý", "slavný", "starý", "zlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "génius" }] },
@@ -4995,6 +5135,7 @@
       "kind": "noun",
       "prompt": "gentleman",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["anglický", "elegantní", "mladý", "pravý", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "gentleman" }] },
@@ -5017,6 +5158,7 @@
       "kind": "noun",
       "prompt": "geologie",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": ["moderní", "zajímavý", "základní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "geologie" }] },
@@ -5039,6 +5181,7 @@
       "kind": "noun",
       "prompt": "germanistika",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": ["český", "moderní", "polský", "zahraniční"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "germanistika" }] },
@@ -5061,6 +5204,7 @@
       "kind": "noun",
       "prompt": "golf",
       "gender": "m. neživ.",
+      "categories": ["event", "field"],
       "adjectives": ["drahý", "exkluzivní", "oblíbený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "golf" }] },
@@ -5083,6 +5227,7 @@
       "kind": "noun",
       "prompt": "gramatika",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": [
         "anglický",
         "český",
@@ -5118,6 +5263,7 @@
       "kind": "noun",
       "prompt": "grog",
       "gender": "m. neživ.",
+      "categories": ["drink"],
       "adjectives": ["horký", "hřejivý", "silný", "teplý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "grog" }] },
@@ -5143,6 +5289,7 @@
       "kind": "noun",
       "prompt": "guláš",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": [
         "dobrý",
         "horký",
@@ -5177,6 +5324,7 @@
       "kind": "noun",
       "prompt": "gymnázium",
       "gender": "s.",
+      "categories": ["group", "site"],
       "adjectives": ["malý", "moderní", "nový", "starý", "velký", "známý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "gymnázium" }] },
@@ -5199,6 +5347,7 @@
       "kind": "noun",
       "prompt": "gyps",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["bílý", "tvrdý", "ztuhlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "gyps" }] },
@@ -5221,6 +5370,7 @@
       "kind": "noun",
       "prompt": "habilitace",
       "gender": "ž.",
+      "categories": ["event"],
       "adjectives": [
         "další",
         "nový",
@@ -5250,6 +5400,7 @@
       "kind": "noun",
       "prompt": "hádanka",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": [
         "další",
         "hloupý",
@@ -5285,6 +5436,7 @@
       "kind": "noun",
       "prompt": "hadice",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "dlouhý",
         "krátký",
@@ -5316,6 +5468,7 @@
       "kind": "noun",
       "prompt": "hajný",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["hodný", "mladý", "mlčenlivý", "moudrý", "starý", "zlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hajný" }] },
@@ -5338,6 +5491,7 @@
       "kind": "noun",
       "prompt": "hájovna",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": ["lesní", "malý", "starý", "tajemný", "tichý", "zbořený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hájovna" }] },
@@ -5360,6 +5514,7 @@
       "kind": "noun",
       "prompt": "hala",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "hlavní",
         "malý",
@@ -5394,6 +5549,7 @@
       "kind": "noun",
       "prompt": "halas",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": ["ohromný", "ranní", "velký", "veselý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "halas" }] },
@@ -5416,6 +5572,7 @@
       "kind": "noun",
       "prompt": "haléř",
       "gender": "m. neživ.",
+      "categories": ["measure"],
       "adjectives": ["poslední", "starý", "ztracený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "haléř" }] },
@@ -5438,6 +5595,7 @@
       "kind": "noun",
       "prompt": "halogen",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["nový", "silný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "halogen" }] },
@@ -5460,6 +5618,7 @@
       "kind": "noun",
       "prompt": "halucinace",
       "gender": "ž.",
+      "categories": ["trouble"],
       "adjectives": [
         "další",
         "nebezpečný",
@@ -5488,6 +5647,7 @@
       "kind": "noun",
       "prompt": "hanba",
       "gender": "ž.",
+      "categories": ["trouble"],
       "adjectives": ["ohromný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hanba" }] },
@@ -5513,6 +5673,7 @@
       "kind": "noun",
       "prompt": "hangár",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "letadlový",
         "nový",
@@ -5543,6 +5704,7 @@
       "kind": "noun",
       "prompt": "harfa",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["drahý", "krásný", "malý", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "harfa" }] },
@@ -5565,6 +5727,7 @@
       "kind": "noun",
       "prompt": "harlekýn",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["smutný", "starý", "veselý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "harlekýn" }] },
@@ -5587,6 +5750,7 @@
       "kind": "noun",
       "prompt": "harmonogram",
       "gender": "m. neživ.",
+      "categories": ["work", "idea"],
       "adjectives": ["hlavní", "hotový", "napsaný", "nový"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "harmonogram" }] },
@@ -5609,6 +5773,7 @@
       "kind": "noun",
       "prompt": "hašiš",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["drahý", "laciný", "levný", "silný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hašiš" }] },
@@ -5624,6 +5789,7 @@
       "kind": "noun",
       "prompt": "havárie",
       "gender": "ž.",
+      "categories": [],
       "adjectives": [
         "další",
         "nebezpečný",
@@ -5653,6 +5819,7 @@
       "kind": "noun",
       "prompt": "hazard",
       "gender": "m. neživ.",
+      "categories": ["trouble"],
       "adjectives": ["nebezpečný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hazard" }] },
@@ -5675,6 +5842,7 @@
       "kind": "noun",
       "prompt": "hektar",
       "gender": "m. neživ.",
+      "categories": ["measure"],
       "adjectives": ["celý", "další", "obdělavatelný", "obhospodařovatelný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hektar" }] },
@@ -5697,6 +5865,7 @@
       "kind": "noun",
       "prompt": "herec",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "anglický",
         "český",
@@ -5742,6 +5911,7 @@
       "kind": "noun",
       "prompt": "herečka",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "anglický",
         "český",
@@ -5783,6 +5953,7 @@
       "kind": "noun",
       "prompt": "heretik",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "nebezpečný", "slavný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "heretik" }] },
@@ -5811,6 +5982,7 @@
       "kind": "noun",
       "prompt": "heslo",
       "gender": "s.",
+      "categories": ["work"],
       "adjectives": [
         "dlouhý",
         "krátký",
@@ -5845,6 +6017,7 @@
       "kind": "noun",
       "prompt": "historie",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": [
         "celý",
         "český",
@@ -5880,6 +6053,7 @@
       "kind": "noun",
       "prompt": "hit",
       "gender": "m. neživ.",
+      "categories": ["work"],
       "adjectives": ["horký", "letní", "nový", "oblíbený", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hit" }] },
@@ -5902,6 +6076,7 @@
       "kind": "noun",
       "prompt": "hlad",
       "gender": "m. neživ.",
+      "categories": ["trouble"],
       "adjectives": ["ohromný", "velký", "vlčí"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hlad" }] },
@@ -5924,6 +6099,7 @@
       "kind": "noun",
       "prompt": "hlas",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": [
         "ironický",
         "krásný",
@@ -5969,6 +6145,7 @@
       "kind": "noun",
       "prompt": "hláska",
       "gender": "ž.",
+      "categories": ["term"],
       "adjectives": ["dlouhý", "krátký", "měkký", "neznělý", "tvrdý", "znělý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hláska" }] },
@@ -5991,6 +6168,7 @@
       "kind": "noun",
       "prompt": "hlemýžď",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["maličký", "malý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hlemýžď" }] },
@@ -6019,6 +6197,7 @@
       "kind": "noun",
       "prompt": "hlína",
       "gender": "ž.",
+      "categories": ["substance"],
       "adjectives": [
         "černý",
         "čerstvý",
@@ -6049,6 +6228,7 @@
       "kind": "noun",
       "prompt": "hlt",
       "gender": "m. neživ.",
+      "categories": ["measure"],
       "adjectives": ["další", "dlouhý", "malý", "poslední", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hlt" }] },
@@ -6071,6 +6251,7 @@
       "kind": "noun",
       "prompt": "hluk",
       "gender": "m. neživ.",
+      "categories": ["trouble"],
       "adjectives": ["nevysvětlitelný", "ohromný", "ranní", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hluk" }] },
@@ -6093,6 +6274,7 @@
       "kind": "noun",
       "prompt": "hmota",
       "gender": "ž.",
+      "categories": ["substance"],
       "adjectives": ["hutný", "měkký", "plastický", "tuhý", "tvrdý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hmota" }] },
@@ -6115,6 +6297,7 @@
       "kind": "noun",
       "prompt": "hodina",
       "gender": "ž.",
+      "categories": ["event", "time"],
       "adjectives": [
         "celý",
         "další",
@@ -6146,6 +6329,7 @@
       "kind": "noun",
       "prompt": "hodiny",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "elektrický",
         "kostelní",
@@ -6170,6 +6354,7 @@
       "kind": "noun",
       "prompt": "hoch",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "hezký",
         "hloupý",
@@ -6202,6 +6387,7 @@
       "kind": "noun",
       "prompt": "hokej",
       "gender": "m. neživ.",
+      "categories": ["event", "field"],
       "adjectives": [
         "český",
         "moderní",
@@ -6232,6 +6418,7 @@
       "kind": "noun",
       "prompt": "holič",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "dobrý",
         "mladý",
@@ -6267,6 +6454,7 @@
       "kind": "noun",
       "prompt": "holka",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "hezký",
         "hloupý",
@@ -6300,6 +6488,7 @@
       "kind": "noun",
       "prompt": "hora",
       "gender": "ž.",
+      "categories": ["site"],
       "adjectives": [
         "holý",
         "lesnatý",
@@ -6332,6 +6521,7 @@
       "kind": "noun",
       "prompt": "horník",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "mladý",
         "nemocný",
@@ -6361,6 +6551,7 @@
       "kind": "noun",
       "prompt": "horolezec",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "mladý",
@@ -6402,6 +6593,7 @@
       "kind": "noun",
       "prompt": "hospoda",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "laciný",
         "levný",
@@ -6435,6 +6627,7 @@
       "kind": "noun",
       "prompt": "host",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["další", "milý", "nový", "vážený", "zahraniční"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "host" }] },
@@ -6466,6 +6659,7 @@
       "kind": "noun",
       "prompt": "hotel",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "drahý",
         "elegantní",
@@ -6505,6 +6699,7 @@
       "kind": "noun",
       "prompt": "housle",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["drahý", "krásný", "malý", "starý"],
       "cells": [
         { "id": "nom-pl", "acceptedForms": [{ "value": "housle" }] },
@@ -6520,6 +6715,7 @@
       "kind": "noun",
       "prompt": "houslista",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "mladý",
         "nervózní",
@@ -6550,6 +6746,7 @@
       "kind": "noun",
       "prompt": "hra",
       "gender": "ž.",
+      "categories": ["event", "work"],
       "adjectives": [
         "další",
         "hazardní",
@@ -6582,6 +6779,7 @@
       "kind": "noun",
       "prompt": "hrábě",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["dlouhý", "nový", "starý"],
       "cells": [
         { "id": "nom-pl", "acceptedForms": [{ "value": "hrábě" }] },
@@ -6597,6 +6795,7 @@
       "kind": "noun",
       "prompt": "hráč",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "aktivní",
         "hazardní",
@@ -6636,6 +6835,7 @@
       "kind": "noun",
       "prompt": "hrad",
       "gender": "m. neživ.",
+      "categories": ["site"],
       "adjectives": [
         "český",
         "jihočeský",
@@ -6671,6 +6871,7 @@
       "kind": "noun",
       "prompt": "hrách",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": ["uschlý", "vařený", "zelený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hrách" }] },
@@ -6702,6 +6903,7 @@
       "kind": "noun",
       "prompt": "hrdina",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "hlavní",
         "mladý",
@@ -6732,6 +6934,7 @@
       "kind": "noun",
       "prompt": "hrnec",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "horký",
         "malý",
@@ -6762,6 +6965,7 @@
       "kind": "noun",
       "prompt": "hroch",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["hladový", "malý", "ohromný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hroch" }] },
@@ -6784,6 +6988,7 @@
       "kind": "noun",
       "prompt": "hrot",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["ohnutý", "ostrý", "vytažený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hrot" }] },
@@ -6809,6 +7014,7 @@
       "kind": "noun",
       "prompt": "hrouda",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["hnědý", "tuhý", "tvrdý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hrouda" }] },
@@ -6831,6 +7037,7 @@
       "kind": "noun",
       "prompt": "hruška",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "grilovaný",
@@ -6863,6 +7070,7 @@
       "kind": "noun",
       "prompt": "hřad",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["dlouhý", "vysoký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hřad" }] },
@@ -6888,6 +7096,7 @@
       "kind": "noun",
       "prompt": "hřbet",
       "gender": "m. neživ.",
+      "categories": ["body-part"],
       "adjectives": ["holý", "ohnutý", "ztuhlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hřbet" }] },
@@ -6913,6 +7122,7 @@
       "kind": "noun",
       "prompt": "hřib",
       "gender": "m. neživ.",
+      "categories": ["plant", "food"],
       "adjectives": ["čerstvý", "jedlý", "smažený", "uschlý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hřib" }] },
@@ -6941,6 +7151,7 @@
       "kind": "noun",
       "prompt": "hříbě",
       "gender": "s.",
+      "categories": ["animal"],
       "adjectives": ["hnědý", "malý", "mladý", "plachý", "plavý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hříbě" }] },
@@ -6963,6 +7174,7 @@
       "kind": "noun",
       "prompt": "hříbek",
       "gender": "m. neživ.",
+      "categories": ["plant", "food"],
       "adjectives": ["čerstvý", "jedlý", "malý", "smažený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hříbek" }] },
@@ -7000,6 +7212,7 @@
       "kind": "noun",
       "prompt": "hříčka",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": ["slovní", "zábavný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hříčka" }] },
@@ -7022,6 +7235,7 @@
       "kind": "noun",
       "prompt": "hříšník",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hříšník" }] },
@@ -7044,6 +7258,7 @@
       "kind": "noun",
       "prompt": "hřiště",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": ["fotbalový", "malý", "nový", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hřiště" }] },
@@ -7066,6 +7281,7 @@
       "kind": "noun",
       "prompt": "hudba",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": [
         "český",
         "francouzský",
@@ -7100,6 +7316,7 @@
       "kind": "noun",
       "prompt": "hudebník",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "skvělý", "slavný", "starý", "známý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hudebník" }] },
@@ -7122,6 +7339,7 @@
       "kind": "noun",
       "prompt": "hůl",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["dlouhý", "lískový", "ohnutý", "starý", "tvrdý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hůl" }] },
@@ -7144,6 +7362,7 @@
       "kind": "noun",
       "prompt": "humor",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": ["anglický", "ironický", "zvláštní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "humor" }] },
@@ -7166,6 +7385,7 @@
       "kind": "noun",
       "prompt": "husa",
       "gender": "ž.",
+      "categories": ["animal", "food"],
       "adjectives": ["bílý", "hloupý", "vařený", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "husa" }] },
@@ -7191,6 +7411,7 @@
       "kind": "noun",
       "prompt": "huť",
       "gender": "ž.",
+      "categories": ["building", "site"],
       "adjectives": ["nový", "starý", "velký", "zbořený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "huť" }] },
@@ -7225,6 +7446,7 @@
       "kind": "noun",
       "prompt": "hvězda",
       "gender": "ž.",
+      "categories": ["person", "phenomenon"],
       "adjectives": [
         "malý",
         "mladý",
@@ -7259,6 +7481,7 @@
       "kind": "noun",
       "prompt": "hvězdárna",
       "gender": "ž.",
+      "categories": ["building", "site"],
       "adjectives": [
         "malý",
         "moderní",
@@ -7289,6 +7512,7 @@
       "kind": "noun",
       "prompt": "hvozd",
       "gender": "m. neživ.",
+      "categories": ["area"],
       "adjectives": ["divoký", "ohromný", "starý", "tajemný", "tichý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hvozd" }] },
@@ -7314,6 +7538,7 @@
       "kind": "noun",
       "prompt": "hydrant",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["červený", "nový", "pokažený", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hydrant" }] },
@@ -7336,6 +7561,7 @@
       "kind": "noun",
       "prompt": "hygiena",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["dobrý", "osobní", "špatný", "základní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hygiena" }] },
@@ -7358,6 +7584,7 @@
       "kind": "noun",
       "prompt": "hýl",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["červený", "malý", "plachý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hýl" }] },
@@ -7386,6 +7613,7 @@
       "kind": "noun",
       "prompt": "hypnóza",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["nebezpečný", "zvláštní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hypnóza" }] },
@@ -7408,6 +7636,7 @@
       "kind": "noun",
       "prompt": "hypochondr",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "nervózní", "nešťastný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hypochondr" }] },
@@ -7430,6 +7659,7 @@
       "kind": "noun",
       "prompt": "hypotéka",
       "gender": "ž.",
+      "categories": ["measure"],
       "adjectives": ["drahý", "levný", "nízký", "nový", "tíživý", "vysoký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hypotéka" }] },
@@ -7452,6 +7682,7 @@
       "kind": "noun",
       "prompt": "chata",
       "gender": "ž.",
+      "categories": ["building", "site"],
       "adjectives": [
         "krásný",
         "lesní",
@@ -7484,6 +7715,7 @@
       "kind": "noun",
       "prompt": "chemik",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["chytrý", "mladý", "skvělý", "slavný", "starý", "známý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chemik" }] },
@@ -7512,6 +7744,7 @@
       "kind": "noun",
       "prompt": "chichot",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": ["hloupý", "ironický", "nervózní", "tichý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chichot" }] },
@@ -7534,6 +7767,7 @@
       "kind": "noun",
       "prompt": "chips",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": ["česnekový", "laciný", "smažený", "ztuchlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chips" }] },
@@ -7556,6 +7790,7 @@
       "kind": "noun",
       "prompt": "chirurgie",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": ["moderní", "plastický"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chirurgie" }] },
@@ -7578,6 +7813,7 @@
       "kind": "noun",
       "prompt": "chlad",
       "gender": "m. neživ.",
+      "categories": ["trouble"],
       "adjectives": ["ranní", "zimní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chlad" }] },
@@ -7600,6 +7836,7 @@
       "kind": "noun",
       "prompt": "chléb",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": [
         "bílý",
         "černý",
@@ -7637,6 +7874,7 @@
       "kind": "noun",
       "prompt": "chlév",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": ["kozí", "starý", "špinavý", "zbořený", "ztuchlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chlév" }] },
@@ -7659,6 +7897,7 @@
       "kind": "noun",
       "prompt": "choutka",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["další", "mlsný", "zvláštní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "choutka" }] },
@@ -7681,6 +7920,7 @@
       "kind": "noun",
       "prompt": "chrám",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "boží",
         "krásný",
@@ -7716,6 +7956,7 @@
       "kind": "noun",
       "prompt": "chrt",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["hladový", "mladý", "rychlý", "starý", "štíhlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chrt" }] },
@@ -7738,6 +7979,7 @@
       "kind": "noun",
       "prompt": "chudák",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["hloupý", "malý", "nemocný", "nešťastný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chudák" }] },
@@ -7760,6 +8002,7 @@
       "kind": "noun",
       "prompt": "chuť",
       "gender": "ž.",
+      "categories": [],
       "adjectives": [
         "dobrý",
         "kyselý",
@@ -7803,6 +8046,7 @@
       "kind": "noun",
       "prompt": "chůze",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["dlouhý", "elegantní", "rychlý", "těžký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chůze" }] },
@@ -7825,6 +8069,7 @@
       "kind": "noun",
       "prompt": "chvíle",
       "gender": "ž.",
+      "categories": ["time"],
       "adjectives": [
         "další",
         "dlouhý",
@@ -7857,6 +8102,7 @@
       "kind": "noun",
       "prompt": "chvojí",
       "gender": "s.",
+      "categories": ["substance"],
       "adjectives": ["borový", "čerstvý", "uschlý", "zelený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chvojí" }] },
@@ -7872,6 +8118,7 @@
       "kind": "noun",
       "prompt": "chvost",
       "gender": "m. neživ.",
+      "categories": ["body-part"],
       "adjectives": ["černý", "dlouhý", "hnědý", "krátký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chvost" }] },
@@ -7894,6 +8141,7 @@
       "kind": "noun",
       "prompt": "chyba",
       "gender": "ž.",
+      "categories": [],
       "adjectives": [
         "další",
         "gramatický",
@@ -7927,6 +8175,7 @@
       "kind": "noun",
       "prompt": "idiot",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "hotový",
         "mladý",
@@ -7956,6 +8205,7 @@
       "kind": "noun",
       "prompt": "imunita",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["aktivní", "silný", "úplný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "imunita" }] },
@@ -7978,6 +8228,7 @@
       "kind": "noun",
       "prompt": "indikátor",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["důležitý", "hlavní", "nový", "selektivní", "základní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "indikátor" }] },
@@ -8000,6 +8251,7 @@
       "kind": "noun",
       "prompt": "individualita",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["silný", "unikátní", "zajímavý", "zvláštní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "individualita" }] },
@@ -8022,6 +8274,7 @@
       "kind": "noun",
       "prompt": "infinitiv",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": [
         "český",
         "dokonavý",
@@ -8052,6 +8305,7 @@
       "kind": "noun",
       "prompt": "instrumentál",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": ["český", "polský", "ruský", "správný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "instrumentál" }] },
@@ -8074,6 +8328,7 @@
       "kind": "noun",
       "prompt": "Ital",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "elegantní",
@@ -8104,6 +8359,7 @@
       "kind": "noun",
       "prompt": "jablíčko",
       "gender": "s.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "červený",
@@ -8136,6 +8392,7 @@
       "kind": "noun",
       "prompt": "jablko",
       "gender": "s.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "červený",
@@ -8174,6 +8431,7 @@
       "kind": "noun",
       "prompt": "jahoda",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "červený",
@@ -8206,6 +8464,7 @@
       "kind": "noun",
       "prompt": "jaro",
       "gender": "s.",
+      "categories": ["time"],
       "adjectives": [
         "celý",
         "další",
@@ -8240,6 +8499,7 @@
       "kind": "noun",
       "prompt": "jazyk",
       "gender": "m. neživ.",
+      "categories": ["body-part", "language"],
       "adjectives": [
         "anglický",
         "cizí",
@@ -8285,6 +8545,7 @@
       "kind": "noun",
       "prompt": "jedle",
       "gender": "ž.",
+      "categories": ["plant"],
       "adjectives": [
         "mladý",
         "ohromný",
@@ -8316,6 +8577,7 @@
       "kind": "noun",
       "prompt": "jeskyně",
       "gender": "ž.",
+      "categories": ["area"],
       "adjectives": [
         "krásný",
         "nebezpečný",
@@ -8350,6 +8612,7 @@
       "kind": "noun",
       "prompt": "jeviště",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": ["hlavní", "malý", "nový", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "jeviště" }] },
@@ -8372,6 +8635,7 @@
       "kind": "noun",
       "prompt": "jezero",
       "gender": "s.",
+      "categories": ["water"],
       "adjectives": [
         "krásný",
         "lesní",
@@ -8406,6 +8670,7 @@
       "kind": "noun",
       "prompt": "jezevčík",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": [
         "černý",
         "hladový",
@@ -8438,6 +8703,7 @@
       "kind": "noun",
       "prompt": "jídelna",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "levný",
         "malý",
@@ -8469,6 +8735,7 @@
       "kind": "noun",
       "prompt": "jídlo",
       "gender": "s.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "český",
@@ -8519,6 +8786,7 @@
       "kind": "noun",
       "prompt": "jitro",
       "gender": "s.",
+      "categories": ["time"],
       "adjectives": ["krásný", "letní", "mlžný", "studený", "tichý", "zimní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "jitro" }] },
@@ -8541,6 +8809,7 @@
       "kind": "noun",
       "prompt": "jméno",
       "gender": "s.",
+      "categories": ["term"],
       "adjectives": [
         "dlouhý",
         "hebrejský",
@@ -8583,6 +8852,7 @@
       "kind": "noun",
       "prompt": "jogurt",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": [
         "bílý",
         "čerstvý",
@@ -8615,6 +8885,7 @@
       "kind": "noun",
       "prompt": "kabinet",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": ["malý", "nový", "starý", "univerzitní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kabinet" }] },
@@ -8640,6 +8911,7 @@
       "kind": "noun",
       "prompt": "kachna",
       "gender": "ž.",
+      "categories": ["animal", "food"],
       "adjectives": ["bílý", "divoký", "grilovaný", "malý", "vařený", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kachna" }] },
@@ -8662,6 +8934,7 @@
       "kind": "noun",
       "prompt": "kalhotky",
       "gender": "ž.",
+      "categories": ["clothing"],
       "adjectives": [
         "bílý",
         "černý",
@@ -8685,6 +8958,7 @@
       "kind": "noun",
       "prompt": "kamarád",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "dávný",
         "dobrý",
@@ -8716,6 +8990,7 @@
       "kind": "noun",
       "prompt": "kamarádka",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "dávný",
         "dobrý",
@@ -8747,6 +9022,7 @@
       "kind": "noun",
       "prompt": "kámen",
       "gender": "m. neživ.",
+      "categories": ["thing", "substance"],
       "adjectives": [
         "bílý",
         "černý",
@@ -8793,6 +9069,7 @@
       "kind": "noun",
       "prompt": "kancelář",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "hlavní",
         "malý",
@@ -8825,6 +9102,7 @@
       "kind": "noun",
       "prompt": "kanystr",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["červený", "nový", "plný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kanystr" }] },
@@ -8850,6 +9128,7 @@
       "kind": "noun",
       "prompt": "kapitola",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": [
         "celý",
         "další",
@@ -8884,6 +9163,7 @@
       "kind": "noun",
       "prompt": "kartáček",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "elektrický",
         "malý",
@@ -8920,6 +9200,7 @@
       "kind": "noun",
       "prompt": "kašel",
       "gender": "m. neživ.",
+      "categories": ["trouble"],
       "adjectives": ["ošklivý", "ranní", "silný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kašel" }] },
@@ -8942,6 +9223,7 @@
       "kind": "noun",
       "prompt": "káva",
       "gender": "ž.",
+      "categories": ["drink"],
       "adjectives": [
         "černý",
         "čerstvý",
@@ -8975,6 +9257,7 @@
       "kind": "noun",
       "prompt": "kavárna",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "drahý",
         "italský",
@@ -9008,6 +9291,7 @@
       "kind": "noun",
       "prompt": "kibic",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mlčenlivý", "nervózní", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kibic" }] },
@@ -9036,6 +9320,7 @@
       "kind": "noun",
       "prompt": "kino",
       "gender": "s.",
+      "categories": ["building"],
       "adjectives": ["letní", "malý", "nový", "starý", "velký", "zbořený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kino" }] },
@@ -9061,6 +9346,7 @@
       "kind": "noun",
       "prompt": "kiosk",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": ["malý", "nádražní", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kiosk" }] },
@@ -9083,6 +9369,7 @@
       "kind": "noun",
       "prompt": "klíč",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "hlavní",
         "malý",
@@ -9114,6 +9401,7 @@
       "kind": "noun",
       "prompt": "klid",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": ["příjemný", "svatý", "úplný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "klid" }] },
@@ -9136,6 +9424,7 @@
       "kind": "noun",
       "prompt": "klobása",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": [
         "domácí",
         "grilovaný",
@@ -9168,6 +9457,7 @@
       "kind": "noun",
       "prompt": "klokan",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["hnědý", "malý", "mladý", "rychlý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "klokan" }] },
@@ -9190,6 +9480,7 @@
       "kind": "noun",
       "prompt": "klub",
       "gender": "m. neživ.",
+      "categories": ["group", "building"],
       "adjectives": [
         "čtenářský",
         "exkluzivní",
@@ -9225,6 +9516,7 @@
       "kind": "noun",
       "prompt": "klučina",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["hodný", "chytrý", "malý", "mladý", "veselý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "klučina" }] },
@@ -9247,6 +9539,7 @@
       "kind": "noun",
       "prompt": "kluk",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "hezký",
         "hloupý",
@@ -9281,6 +9574,7 @@
       "kind": "noun",
       "prompt": "kmotr",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["bohatý", "hodný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kmotr" }] },
@@ -9309,6 +9603,7 @@
       "kind": "noun",
       "prompt": "kněžna",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "elegantní",
@@ -9338,6 +9633,7 @@
       "kind": "noun",
       "prompt": "kniha",
       "gender": "ž.",
+      "categories": ["thing", "work"],
       "adjectives": [
         "celý",
         "další",
@@ -9382,6 +9678,7 @@
       "kind": "noun",
       "prompt": "knihovna",
       "gender": "ž.",
+      "categories": ["thing", "building"],
       "adjectives": [
         "domácí",
         "mahagonový",
@@ -9418,6 +9715,7 @@
       "kind": "noun",
       "prompt": "knížečka",
       "gender": "ž.",
+      "categories": ["thing", "work"],
       "adjectives": ["maličký", "malý", "nový", "starý", "zajímavý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "knížečka" }] },
@@ -9440,6 +9738,7 @@
       "kind": "noun",
       "prompt": "koberec",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "červený",
         "drahý",
@@ -9476,6 +9775,7 @@
       "kind": "noun",
       "prompt": "kocour",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": [
         "bílý",
         "černý",
@@ -9512,6 +9812,7 @@
       "kind": "noun",
       "prompt": "kočička",
       "gender": "ž.",
+      "categories": ["animal"],
       "adjectives": [
         "bílý",
         "černý",
@@ -9543,6 +9844,7 @@
       "kind": "noun",
       "prompt": "kočka",
       "gender": "ž.",
+      "categories": ["animal"],
       "adjectives": [
         "bílý",
         "černý",
@@ -9577,6 +9879,7 @@
       "kind": "noun",
       "prompt": "koláč",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "domácí",
@@ -9609,6 +9912,7 @@
       "kind": "noun",
       "prompt": "kolega",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "budoucí",
@@ -9646,6 +9950,7 @@
       "kind": "noun",
       "prompt": "kolegyně",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "budoucí",
@@ -9686,6 +9991,7 @@
       "kind": "noun",
       "prompt": "kolej",
       "gender": "ž.",
+      "categories": ["site"],
       "adjectives": [
         "hlavní",
         "nový",
@@ -9717,6 +10023,7 @@
       "kind": "noun",
       "prompt": "kolo",
       "gender": "s.",
+      "categories": ["vehicle", "thing"],
       "adjectives": [
         "červený",
         "další",
@@ -9751,6 +10058,7 @@
       "kind": "noun",
       "prompt": "kominík",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["černý", "mladý", "starý", "špinavý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kominík" }] },
@@ -9773,6 +10081,7 @@
       "kind": "noun",
       "prompt": "komunikace",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["hlavní", "nový", "obchodní", "osobní", "rychlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "komunikace" }] },
@@ -9795,6 +10104,7 @@
       "kind": "noun",
       "prompt": "komunismus",
       "gender": "m. neživ.",
+      "categories": ["field", "idea"],
       "adjectives": ["český", "polský", "ruský"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "komunismus" }] },
@@ -9817,6 +10127,7 @@
       "kind": "noun",
       "prompt": "koncert",
       "gender": "m. neživ.",
+      "categories": ["event"],
       "adjectives": [
         "další",
         "krásný",
@@ -9851,6 +10162,7 @@
       "kind": "noun",
       "prompt": "koncovka",
       "gender": "ž.",
+      "categories": ["term"],
       "adjectives": [
         "deklinační",
         "dlouhý",
@@ -9884,6 +10196,7 @@
       "kind": "noun",
       "prompt": "konec",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": [
         "nešťastný",
         "rychlý",
@@ -9913,6 +10226,7 @@
       "kind": "noun",
       "prompt": "konev",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["malý", "nový", "plný", "starý", "velký", "zelený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "konev" }] },
@@ -9935,6 +10249,7 @@
       "kind": "noun",
       "prompt": "konference",
       "gender": "ž.",
+      "categories": ["event"],
       "adjectives": [
         "další",
         "jazykovědný",
@@ -9967,6 +10282,7 @@
       "kind": "noun",
       "prompt": "konjugace",
       "gender": "ž.",
+      "categories": ["term"],
       "adjectives": [
         "český",
         "německý",
@@ -9997,6 +10313,7 @@
       "kind": "noun",
       "prompt": "konsonant",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": ["měkký", "neznělý", "tvrdý", "znělý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "konsonant" }] },
@@ -10019,6 +10336,7 @@
       "kind": "noun",
       "prompt": "konstrukce",
       "gender": "ž.",
+      "categories": ["thing", "term"],
       "adjectives": [
         "gramatický",
         "moderní",
@@ -10048,6 +10366,7 @@
       "kind": "noun",
       "prompt": "kontinent",
       "gender": "m. neživ.",
+      "categories": ["site"],
       "adjectives": [
         "celý",
         "nový",
@@ -10083,6 +10402,7 @@
       "kind": "noun",
       "prompt": "konzerva",
       "gender": "ž.",
+      "categories": ["thing", "food"],
       "adjectives": [
         "hermetický",
         "laciný",
@@ -10113,6 +10433,7 @@
       "kind": "noun",
       "prompt": "koruna",
       "gender": "ž.",
+      "categories": ["thing", "measure"],
       "adjectives": [
         "celý",
         "český",
@@ -10143,6 +10464,7 @@
       "kind": "noun",
       "prompt": "korzo",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": ["hlavní", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "korzo" }] },
@@ -10168,6 +10490,7 @@
       "kind": "noun",
       "prompt": "kořen",
       "gender": "m. neživ.",
+      "categories": ["plant", "term"],
       "adjectives": [
         "dlouhý",
         "ohlodaný",
@@ -10207,6 +10530,7 @@
       "kind": "noun",
       "prompt": "kořenka",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["malý", "nový", "plný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kořenka" }] },
@@ -10229,6 +10553,7 @@
       "kind": "noun",
       "prompt": "kořist",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["bohatý", "další", "ohromný", "poslední", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kořist" }] },
@@ -10257,6 +10582,7 @@
       "kind": "noun",
       "prompt": "kostel",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "krásný",
         "malý",
@@ -10294,6 +10620,7 @@
       "kind": "noun",
       "prompt": "koš",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["malý", "nový", "plný", "starý", "špinavý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "koš" }] },
@@ -10316,6 +10643,7 @@
       "kind": "noun",
       "prompt": "košík",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["malý", "nový", "plný", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "košík" }] },
@@ -10341,6 +10669,7 @@
       "kind": "noun",
       "prompt": "koťátko",
       "gender": "s.",
+      "categories": ["animal"],
       "adjectives": [
         "bílý",
         "černý",
@@ -10371,6 +10700,7 @@
       "kind": "noun",
       "prompt": "kotě",
       "gender": "s.",
+      "categories": ["animal"],
       "adjectives": [
         "bílý",
         "černý",
@@ -10401,6 +10731,7 @@
       "kind": "noun",
       "prompt": "koupaliště",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": [
         "krásný",
         "letní",
@@ -10431,6 +10762,7 @@
       "kind": "noun",
       "prompt": "koupelna",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "malý",
         "moderní",
@@ -10463,6 +10795,7 @@
       "kind": "noun",
       "prompt": "kout",
       "gender": "m. neživ.",
+      "categories": ["area"],
       "adjectives": ["malý", "špinavý", "tichý", "zadní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kout" }] },
@@ -10491,6 +10824,7 @@
       "kind": "noun",
       "prompt": "koza",
       "gender": "ž.",
+      "categories": ["animal"],
       "adjectives": [
         "bílý",
         "černý",
@@ -10521,6 +10855,7 @@
       "kind": "noun",
       "prompt": "koženka",
       "gender": "ž.",
+      "categories": ["substance"],
       "adjectives": ["černý", "hnědý", "laciný", "levný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "koženka" }] },
@@ -10543,6 +10878,7 @@
       "kind": "noun",
       "prompt": "kožich",
       "gender": "m. neživ.",
+      "categories": ["clothing"],
       "adjectives": [
         "bílý",
         "černý",
@@ -10575,6 +10911,7 @@
       "kind": "noun",
       "prompt": "krabička",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["hranatý", "maličký", "malý", "nový", "plný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "krabička" }] },
@@ -10597,6 +10934,7 @@
       "kind": "noun",
       "prompt": "kraj",
       "gender": "m. neživ.",
+      "categories": ["area"],
       "adjectives": [
         "celý",
         "divoký",
@@ -10628,6 +10966,7 @@
       "kind": "noun",
       "prompt": "králík",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": [
         "bílý",
         "černý",
@@ -10661,6 +11000,7 @@
       "kind": "noun",
       "prompt": "kráva",
       "gender": "ž.",
+      "categories": ["animal"],
       "adjectives": ["bílý", "černý", "hloupý", "hnědý", "mladý", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kráva" }] },
@@ -10692,6 +11032,7 @@
       "kind": "noun",
       "prompt": "kritika",
       "gender": "ž.",
+      "categories": ["work", "idea"],
       "adjectives": [
         "další",
         "estetický",
@@ -10725,6 +11066,7 @@
       "kind": "noun",
       "prompt": "krk",
       "gender": "m. neživ.",
+      "categories": ["body-part"],
       "adjectives": ["dlouhý", "holý", "krátký", "oholený", "štíhlý", "ztuhlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "krk" }] },
@@ -10747,6 +11089,7 @@
       "kind": "noun",
       "prompt": "krkavec",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["černý", "chytrý", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "krkavec" }] },
@@ -10775,6 +11118,7 @@
       "kind": "noun",
       "prompt": "krtek",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["černý", "malý", "slepý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "krtek" }] },
@@ -10797,6 +11141,7 @@
       "kind": "noun",
       "prompt": "krůta",
       "gender": "ž.",
+      "categories": ["animal", "food"],
       "adjectives": ["grilovaný", "vařený", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "krůta" }] },
@@ -10819,6 +11164,7 @@
       "kind": "noun",
       "prompt": "krytina",
       "gender": "ž.",
+      "categories": ["substance"],
       "adjectives": ["měděný", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "krytina" }] },
@@ -10841,6 +11187,7 @@
       "kind": "noun",
       "prompt": "křen",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": ["čerstvý", "ostrý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "křen" }] },
@@ -10863,6 +11210,7 @@
       "kind": "noun",
       "prompt": "křepelka",
       "gender": "ž.",
+      "categories": ["animal"],
       "adjectives": ["hnědý", "malý", "plachý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "křepelka" }] },
@@ -10885,6 +11233,7 @@
       "kind": "noun",
       "prompt": "křeslo",
       "gender": "s.",
+      "categories": ["thing"],
       "adjectives": [
         "houpací",
         "kožený",
@@ -10916,6 +11265,7 @@
       "kind": "noun",
       "prompt": "křižovatka",
       "gender": "ž.",
+      "categories": ["site"],
       "adjectives": ["hlavní", "nebezpečný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "křižovatka" }] },
@@ -10938,6 +11288,7 @@
       "kind": "noun",
       "prompt": "křovina",
       "gender": "ž.",
+      "categories": ["plant"],
       "adjectives": ["uschlý", "zelený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "křovina" }] },
@@ -10960,6 +11311,7 @@
       "kind": "noun",
       "prompt": "kufr",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "kožený",
         "malý",
@@ -10994,6 +11346,7 @@
       "kind": "noun",
       "prompt": "kufřík",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["kožený", "malý", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kufřík" }] },
@@ -11019,6 +11372,7 @@
       "kind": "noun",
       "prompt": "kuchyně",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "český",
         "francouzský",
@@ -11055,6 +11409,7 @@
       "kind": "noun",
       "prompt": "kuře",
       "gender": "s.",
+      "categories": ["animal", "food"],
       "adjectives": [
         "čerstvý",
         "grilovaný",
@@ -11085,6 +11440,7 @@
       "kind": "noun",
       "prompt": "kutr",
       "gender": "m. neživ.",
+      "categories": ["vehicle"],
       "adjectives": ["malý", "nový", "pokažený", "rychlý", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kutr" }] },
@@ -11110,6 +11466,7 @@
       "kind": "noun",
       "prompt": "kůže",
       "gender": "ž.",
+      "categories": ["body-part", "substance"],
       "adjectives": [
         "hrubý",
         "hříběcí",
@@ -11141,6 +11498,7 @@
       "kind": "noun",
       "prompt": "kvalita",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["dobrý", "neporovnatelný", "nízký", "špatný", "vysoký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kvalita" }] },
@@ -11163,6 +11521,7 @@
       "kind": "noun",
       "prompt": "kvartál",
       "gender": "m. neživ.",
+      "categories": ["time"],
       "adjectives": ["další", "minulý", "poslední", "příští"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kvartál" }] },
@@ -11188,6 +11547,7 @@
       "kind": "noun",
       "prompt": "kvasnice",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": ["čerstvý"],
       "cells": [
         { "id": "nom-pl", "acceptedForms": [{ "value": "kvasnice" }] },
@@ -11203,6 +11563,7 @@
       "kind": "noun",
       "prompt": "květ",
       "gender": "m. neživ.",
+      "categories": ["plant"],
       "adjectives": [
         "bílý",
         "červený",
@@ -11234,6 +11595,7 @@
       "kind": "noun",
       "prompt": "květák",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": ["grilovaný", "kvašený", "smažený", "vařený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "květák" }] },
@@ -11256,6 +11618,7 @@
       "kind": "noun",
       "prompt": "květina",
       "gender": "ž.",
+      "categories": ["plant"],
       "adjectives": [
         "bílý",
         "červený",
@@ -11287,6 +11650,7 @@
       "kind": "noun",
       "prompt": "kyj",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["dlouhý", "těžký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kyj" }] },
@@ -11309,6 +11673,7 @@
       "kind": "noun",
       "prompt": "kytara",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["elektrický", "mahagonový", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kytara" }] },
@@ -11331,6 +11696,7 @@
       "kind": "noun",
       "prompt": "láhev",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "další",
         "drahý",
@@ -11398,6 +11764,7 @@
       "kind": "noun",
       "prompt": "laminát",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["laciný", "levný", "nalepený", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "laminát" }] },
@@ -11420,6 +11787,7 @@
       "kind": "noun",
       "prompt": "laser",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["červený", "nebezpečný", "nový", "silný", "zelený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "laser" }] },
@@ -11442,6 +11810,7 @@
       "kind": "noun",
       "prompt": "lavice",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "dlouhý",
         "kostelní",
@@ -11472,6 +11841,7 @@
       "kind": "noun",
       "prompt": "lečo",
       "gender": "s.",
+      "categories": ["food"],
       "adjectives": ["domácí", "horký", "chutný", "teplý", "výborný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lečo" }] },
@@ -11494,6 +11864,7 @@
       "kind": "noun",
       "prompt": "legenda",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": [
         "benátský",
         "český",
@@ -11528,6 +11899,7 @@
       "kind": "noun",
       "prompt": "legitimace",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "čtenářský",
         "nový",
@@ -11557,6 +11929,7 @@
       "kind": "noun",
       "prompt": "legrace",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["ohromný", "pořádný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "legrace" }] },
@@ -11579,6 +11952,7 @@
       "kind": "noun",
       "prompt": "lékař",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "budoucí",
         "dobrý",
@@ -11620,6 +11994,7 @@
       "kind": "noun",
       "prompt": "lektor",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "anglický",
         "český",
@@ -11654,6 +12029,7 @@
       "kind": "noun",
       "prompt": "lektorát",
       "gender": "m. neživ.",
+      "categories": ["group", "site"],
       "adjectives": ["anglický", "český", "nový", "univerzitní", "zahraniční"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lektorát" }] },
@@ -11679,6 +12055,7 @@
       "kind": "noun",
       "prompt": "les",
       "gender": "m. neživ.",
+      "categories": ["area"],
       "adjectives": [
         "borový",
         "březový",
@@ -11712,6 +12089,7 @@
       "kind": "noun",
       "prompt": "letadlo",
       "gender": "s.",
+      "categories": ["vehicle"],
       "adjectives": [
         "elektrický",
         "malý",
@@ -11747,6 +12125,7 @@
       "kind": "noun",
       "prompt": "letiště",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": [
         "hlavní",
         "malý",
@@ -11777,6 +12156,7 @@
       "kind": "noun",
       "prompt": "léto",
       "gender": "s.",
+      "categories": ["time"],
       "adjectives": [
         "celý",
         "dlouhý",
@@ -11821,6 +12201,7 @@
       "kind": "noun",
       "prompt": "liána",
       "gender": "ž.",
+      "categories": ["plant"],
       "adjectives": ["dlouhý", "uschlý", "zelený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "liána" }] },
@@ -11843,6 +12224,7 @@
       "kind": "noun",
       "prompt": "lichokopytník",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["divoký", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lichokopytník" }] },
@@ -11865,6 +12247,7 @@
       "kind": "noun",
       "prompt": "likvidace",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["rychlý", "úplný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "likvidace" }] },
@@ -11887,6 +12270,7 @@
       "kind": "noun",
       "prompt": "linie",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["dlouhý", "hlavní", "mužský", "nový", "štíhlý", "ženský"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "linie" }] },
@@ -11909,6 +12293,7 @@
       "kind": "noun",
       "prompt": "lístek",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "další",
         "malý",
@@ -11941,6 +12326,7 @@
       "kind": "noun",
       "prompt": "listí",
       "gender": "s.",
+      "categories": ["substance"],
       "adjectives": [
         "březový",
         "čerstvý",
@@ -11964,6 +12350,7 @@
       "kind": "noun",
       "prompt": "literatura",
       "gender": "ž.",
+      "categories": ["field", "work"],
       "adjectives": [
         "anglický",
         "český",
@@ -12007,6 +12394,7 @@
       "kind": "noun",
       "prompt": "litr",
       "gender": "m. neživ.",
+      "categories": ["measure"],
       "adjectives": ["celý", "další", "poslední"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "litr" }] },
@@ -12032,6 +12420,7 @@
       "kind": "noun",
       "prompt": "loď",
       "gender": "ž.",
+      "categories": ["vehicle"],
       "adjectives": [
         "benátský",
         "letadlový",
@@ -12080,6 +12469,7 @@
       "kind": "noun",
       "prompt": "lokál",
       "gender": "m. neživ.",
+      "categories": ["building", "term"],
       "adjectives": [
         "český",
         "oblíbený",
@@ -12112,6 +12502,7 @@
       "kind": "noun",
       "prompt": "lokomotiva",
       "gender": "ž.",
+      "categories": ["vehicle"],
       "adjectives": [
         "elektrický",
         "nový",
@@ -12142,6 +12533,7 @@
       "kind": "noun",
       "prompt": "lotr",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "prohnaný", "starý", "zlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lotr" }] },
@@ -12164,6 +12556,7 @@
       "kind": "noun",
       "prompt": "louka",
       "gender": "ž.",
+      "categories": ["site"],
       "adjectives": [
         "krásný",
         "lesní",
@@ -12197,6 +12590,7 @@
       "kind": "noun",
       "prompt": "loutka",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["krásný", "malý", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "loutka" }] },
@@ -12219,6 +12613,7 @@
       "kind": "noun",
       "prompt": "loutna",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["krásný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "loutna" }] },
@@ -12241,6 +12636,7 @@
       "kind": "noun",
       "prompt": "lůj",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["vepřový", "ztuhlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lůj" }] },
@@ -12263,6 +12659,7 @@
       "kind": "noun",
       "prompt": "lustr",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "drahý",
         "elegantní",
@@ -12295,6 +12692,7 @@
       "kind": "noun",
       "prompt": "lýko",
       "gender": "s.",
+      "categories": ["substance"],
       "adjectives": ["měkký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lýko" }] },
@@ -12317,6 +12715,7 @@
       "kind": "noun",
       "prompt": "lysina",
       "gender": "ž.",
+      "categories": ["body-part"],
       "adjectives": ["malý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lysina" }] },
@@ -12339,6 +12738,7 @@
       "kind": "noun",
       "prompt": "lyžař",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "mladý",
         "nervózní",
@@ -12374,6 +12774,7 @@
       "kind": "noun",
       "prompt": "lžíce",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["malý", "ohnutý", "stříbrný", "špinavý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lžíce" }] },
@@ -12408,6 +12809,7 @@
       "kind": "noun",
       "prompt": "Maďar",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "mladý",
@@ -12438,6 +12840,7 @@
       "kind": "noun",
       "prompt": "mafie",
       "gender": "ž.",
+      "categories": ["group"],
       "adjectives": ["celý", "italský", "krutý", "nebezpečný", "ruský"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mafie" }] },
@@ -12460,6 +12863,7 @@
       "kind": "noun",
       "prompt": "magie",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": ["bílý", "černý", "dávný", "pravý", "starověký", "tajemný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "magie" }] },
@@ -12482,6 +12886,7 @@
       "kind": "noun",
       "prompt": "magistr",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["ambiciózní", "budoucí", "mladý", "nový"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "magistr" }] },
@@ -12504,6 +12909,7 @@
       "kind": "noun",
       "prompt": "mák",
       "gender": "m. neživ.",
+      "categories": ["plant", "food"],
       "adjectives": ["čerstvý", "červený", "modrý", "vlčí"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mák" }] },
@@ -12526,6 +12932,7 @@
       "kind": "noun",
       "prompt": "malina",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "červený",
@@ -12556,6 +12963,7 @@
       "kind": "noun",
       "prompt": "máma",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "budoucí",
         "hodný",
@@ -12592,6 +13000,7 @@
       "kind": "noun",
       "prompt": "mandl",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["elektrický", "starý", "těžký", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mandl" }] },
@@ -12614,6 +13023,7 @@
       "kind": "noun",
       "prompt": "maniak",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["fotbalový", "mladý", "nebezpečný", "úplný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "maniak" }] },
@@ -12636,6 +13046,7 @@
       "kind": "noun",
       "prompt": "manipulace",
       "gender": "ž.",
+      "categories": ["trouble"],
       "adjectives": ["další", "nebezpečný", "ohavný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "manipulace" }] },
@@ -12658,6 +13069,7 @@
       "kind": "noun",
       "prompt": "mapa",
       "gender": "ž.",
+      "categories": ["thing", "work"],
       "adjectives": [
         "malý",
         "nový",
@@ -12689,6 +13101,7 @@
       "kind": "noun",
       "prompt": "maskulinum",
       "gender": "s.",
+      "categories": ["term"],
       "adjectives": [
         "český",
         "nepravidelný",
@@ -12719,6 +13132,7 @@
       "kind": "noun",
       "prompt": "máslo",
       "gender": "s.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "česnekový",
@@ -12753,6 +13167,7 @@
       "kind": "noun",
       "prompt": "maso",
       "gender": "s.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "drahý",
@@ -12797,6 +13212,7 @@
       "kind": "noun",
       "prompt": "měď",
       "gender": "ž.",
+      "categories": ["substance"],
       "adjectives": ["drahý", "měkký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "měď" }] },
@@ -12819,6 +13235,7 @@
       "kind": "noun",
       "prompt": "medvěd",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": [
         "bílý",
         "černý",
@@ -12852,6 +13269,7 @@
       "kind": "noun",
       "prompt": "medvídek",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["hladový", "hnědý", "maličký", "malý", "mlsný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "medvídek" }] },
@@ -12874,6 +13292,7 @@
       "kind": "noun",
       "prompt": "mechanismus",
       "gender": "m. neživ.",
+      "categories": ["thing", "idea"],
       "adjectives": [
         "hlavní",
         "kvantový",
@@ -12904,6 +13323,7 @@
       "kind": "noun",
       "prompt": "meloun",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "chutný",
@@ -12937,6 +13357,7 @@
       "kind": "noun",
       "prompt": "menza",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "laciný",
         "levný",
@@ -12967,6 +13388,7 @@
       "kind": "noun",
       "prompt": "měsíc",
       "gender": "m. neživ.",
+      "categories": ["time", "phenomenon"],
       "adjectives": [
         "celý",
         "další",
@@ -12999,6 +13421,7 @@
       "kind": "noun",
       "prompt": "městečko",
       "gender": "s.",
+      "categories": ["area"],
       "adjectives": [
         "jihočeský",
         "krásný",
@@ -13029,6 +13452,7 @@
       "kind": "noun",
       "prompt": "město",
       "gender": "s.",
+      "categories": ["area"],
       "adjectives": [
         "celý",
         "hlavní",
@@ -13072,6 +13496,7 @@
       "kind": "noun",
       "prompt": "metro",
       "gender": "s.",
+      "categories": ["vehicle"],
       "adjectives": [
         "moderní",
         "nový",
@@ -13102,6 +13527,7 @@
       "kind": "noun",
       "prompt": "milénium",
       "gender": "s.",
+      "categories": ["time"],
       "adjectives": ["další", "minulý", "nový", "příští"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "milénium" }] },
@@ -13124,6 +13550,7 @@
       "kind": "noun",
       "prompt": "miliarda",
       "gender": "ž.",
+      "categories": ["measure"],
       "adjectives": ["celý", "další", "poslední"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "miliarda" }] },
@@ -13146,6 +13573,7 @@
       "kind": "noun",
       "prompt": "milion",
       "gender": "m. neživ.",
+      "categories": ["measure"],
       "adjectives": ["celý", "další", "poslední"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "milion" }] },
@@ -13168,6 +13596,7 @@
       "kind": "noun",
       "prompt": "ministr",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "ambiciózní",
         "budoucí",
@@ -13200,6 +13629,7 @@
       "kind": "noun",
       "prompt": "minisukně",
       "gender": "ž.",
+      "categories": ["clothing"],
       "adjectives": ["černý", "červený", "kožený", "krátký", "nový"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "minisukně" }] },
@@ -13222,6 +13652,7 @@
       "kind": "noun",
       "prompt": "místnost",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "celý",
         "malý",
@@ -13257,6 +13688,7 @@
       "kind": "noun",
       "prompt": "místo",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": [
         "další",
         "hlavní",
@@ -13293,6 +13725,7 @@
       "kind": "noun",
       "prompt": "místodržitel",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["krutý", "nový", "slavný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "místodržitel" }] },
@@ -13327,6 +13760,7 @@
       "kind": "noun",
       "prompt": "místopředseda",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["ambiciózní", "budoucí", "mladý", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "místopředseda" }] },
@@ -13349,6 +13783,7 @@
       "kind": "noun",
       "prompt": "mistr",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "mladý",
         "moudrý",
@@ -13385,6 +13820,7 @@
       "kind": "noun",
       "prompt": "mistrovství",
       "gender": "s.",
+      "categories": ["event"],
       "adjectives": ["další", "fotbalový", "poslední", "příští"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mistrovství" }] },
@@ -13407,6 +13843,7 @@
       "kind": "noun",
       "prompt": "míza",
       "gender": "ž.",
+      "categories": ["substance"],
       "adjectives": ["březový", "čerstvý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "míza" }] },
@@ -13429,6 +13866,7 @@
       "kind": "noun",
       "prompt": "mládě",
       "gender": "s.",
+      "categories": ["animal"],
       "adjectives": [
         "hladový",
         "holý",
@@ -13460,6 +13898,7 @@
       "kind": "noun",
       "prompt": "mládenec",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["hezký", "plachý", "starý", "veselý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mládenec" }] },
@@ -13488,6 +13927,7 @@
       "kind": "noun",
       "prompt": "mládež",
       "gender": "ž.",
+      "categories": ["group"],
       "adjectives": [
         "český",
         "moderní",
@@ -13516,6 +13956,7 @@
       "kind": "noun",
       "prompt": "mládí",
       "gender": "s.",
+      "categories": [],
       "adjectives": ["celý", "dávný", "divoký", "krásný", "ztracený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mládí" }] },
@@ -13531,6 +13972,7 @@
       "kind": "noun",
       "prompt": "mléko",
       "gender": "s.",
+      "categories": ["drink"],
       "adjectives": [
         "čerstvý",
         "horký",
@@ -13570,6 +14012,7 @@
       "kind": "noun",
       "prompt": "mlha",
       "gender": "ž.",
+      "categories": ["phenomenon"],
       "adjectives": ["bílý", "ranní", "studený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mlha" }] },
@@ -13592,6 +14035,7 @@
       "kind": "noun",
       "prompt": "mobil",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "drahý",
         "laciný",
@@ -13622,6 +14066,7 @@
       "kind": "noun",
       "prompt": "móda",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": [
         "exkluzivní",
         "francouzský",
@@ -13655,6 +14100,7 @@
       "kind": "noun",
       "prompt": "monitor",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["malý", "nový", "pokažený", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "monitor" }] },
@@ -13677,6 +14123,7 @@
       "kind": "noun",
       "prompt": "morous",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mlčenlivý", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "morous" }] },
@@ -13729,6 +14176,7 @@
       "kind": "noun",
       "prompt": "moře",
       "gender": "s.",
+      "categories": ["water"],
       "adjectives": [
         "černý",
         "divoký",
@@ -13762,6 +14210,7 @@
       "kind": "noun",
       "prompt": "motýl",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["bílý", "krásný", "malý", "modrý", "velký", "žlutý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "motýl" }] },
@@ -13784,6 +14233,7 @@
       "kind": "noun",
       "prompt": "mouka",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": ["bílý", "hrubý", "levný", "ztuchlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mouka" }] },
@@ -13806,6 +14256,7 @@
       "kind": "noun",
       "prompt": "mráček",
       "gender": "m. neživ.",
+      "categories": ["phenomenon"],
       "adjectives": ["bílý", "maličký", "malý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mráček" }] },
@@ -13831,6 +14282,7 @@
       "kind": "noun",
       "prompt": "mravenec",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["černý", "červený", "maličký", "malý", "pracovitý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mravenec" }] },
@@ -13859,6 +14311,7 @@
       "kind": "noun",
       "prompt": "mravenečník",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["hladový", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mravenečník" }] },
@@ -13881,6 +14334,7 @@
       "kind": "noun",
       "prompt": "mrazík",
       "gender": "m. neživ.",
+      "categories": ["phenomenon"],
       "adjectives": ["malý", "ranní", "zimní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mrazík" }] },
@@ -13903,6 +14357,7 @@
       "kind": "noun",
       "prompt": "mrkev",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": ["čerstvý", "malý", "vařený", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mrkev" }] },
@@ -13925,6 +14380,7 @@
       "kind": "noun",
       "prompt": "mše",
       "gender": "ž.",
+      "categories": ["event"],
       "adjectives": ["dlouhý", "ranní", "svatý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mše" }] },
@@ -13947,6 +14403,7 @@
       "kind": "noun",
       "prompt": "mucholapka",
       "gender": "ž.",
+      "categories": ["plant", "thing"],
       "adjectives": ["nový", "plný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mucholapka" }] },
@@ -13969,6 +14426,7 @@
       "kind": "noun",
       "prompt": "muž",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "elegantní",
@@ -14024,6 +14482,7 @@
       "kind": "noun",
       "prompt": "mýdlo",
       "gender": "s.",
+      "categories": ["thing"],
       "adjectives": ["levný", "nový", "tuhý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mýdlo" }] },
@@ -14049,6 +14508,7 @@
       "kind": "noun",
       "prompt": "mysl",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["chorý", "nemocný", "zdravý", "živý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mysl" }] },
@@ -14071,6 +14531,7 @@
       "kind": "noun",
       "prompt": "myš",
       "gender": "ž.",
+      "categories": ["animal"],
       "adjectives": ["bílý", "hladový", "maličký", "malý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "myš" }] },
@@ -14093,6 +14554,7 @@
       "kind": "noun",
       "prompt": "naděje",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["malý", "pohasínající", "poslední", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "naděje" }] },
@@ -14115,6 +14577,7 @@
       "kind": "noun",
       "prompt": "nádraží",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": ["hlavní", "malý", "nový", "starý", "velký", "zbořený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nádraží" }] },
@@ -14137,6 +14600,7 @@
       "kind": "noun",
       "prompt": "nafta",
       "gender": "ž.",
+      "categories": ["substance"],
       "adjectives": ["drahý", "levný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nafta" }] },
@@ -14159,6 +14623,7 @@
       "kind": "noun",
       "prompt": "náhoda",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["nepravděpodobný", "nešťastný", "zvláštní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "náhoda" }] },
@@ -14181,6 +14646,7 @@
       "kind": "noun",
       "prompt": "náměstí",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": ["hlavní", "krásný", "malý", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "náměstí" }] },
@@ -14203,6 +14669,7 @@
       "kind": "noun",
       "prompt": "nápis",
       "gender": "m. neživ.",
+      "categories": ["work"],
       "adjectives": ["malý", "nalepený", "nový", "starý", "tajemný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nápis" }] },
@@ -14228,6 +14695,7 @@
       "kind": "noun",
       "prompt": "náplň",
       "gender": "ž.",
+      "categories": ["thing", "food"],
       "adjectives": ["nový", "ořechový", "ovocný", "rybízový"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "náplň" }] },
@@ -14250,6 +14718,7 @@
       "kind": "noun",
       "prompt": "narozeniny",
       "gender": "ž.",
+      "categories": ["event"],
       "adjectives": ["další", "krásný", "poslední", "příští"],
       "cells": [
         { "id": "nom-pl", "acceptedForms": [{ "value": "narozeniny" }] },
@@ -14265,6 +14734,7 @@
       "kind": "noun",
       "prompt": "nářez",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": ["pořádný", "studený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nářez" }] },
@@ -14287,6 +14757,7 @@
       "kind": "noun",
       "prompt": "nástroj",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["nový", "ostrý", "starý", "univerzální"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nástroj" }] },
@@ -14309,6 +14780,7 @@
       "kind": "noun",
       "prompt": "nástupiště",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": ["další", "hlavní", "plný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nástupiště" }] },
@@ -14331,6 +14803,7 @@
       "kind": "noun",
       "prompt": "náušnice",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["malý", "nový", "stříbrný", "ztracený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "náušnice" }] },
@@ -14353,6 +14826,7 @@
       "kind": "noun",
       "prompt": "návštěva",
       "gender": "ž.",
+      "categories": ["event"],
       "adjectives": [
         "další",
         "dlouhý",
@@ -14385,6 +14859,7 @@
       "kind": "noun",
       "prompt": "nebe",
       "gender": "s.",
+      "categories": ["phenomenon"],
       "adjectives": ["celý", "černý", "krásný", "letní", "modrý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nebe" }] },
@@ -14407,6 +14882,7 @@
       "kind": "noun",
       "prompt": "nebezpečí",
       "gender": "s.",
+      "categories": ["trouble"],
       "adjectives": ["další", "hlavní", "nový", "ohromný", "vážný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nebezpečí" }] },
@@ -14429,6 +14905,7 @@
       "kind": "noun",
       "prompt": "nedorozumění",
       "gender": "s.",
+      "categories": [],
       "adjectives": ["další", "hloupý", "malý", "politováníhodný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nedorozumění" }] },
@@ -14451,6 +14928,7 @@
       "kind": "noun",
       "prompt": "nemocnice",
       "gender": "ž.",
+      "categories": ["group", "building"],
       "adjectives": [
         "malý",
         "moderní",
@@ -14482,6 +14960,7 @@
       "kind": "noun",
       "prompt": "nepořádek",
       "gender": "m. neživ.",
+      "categories": ["trouble"],
       "adjectives": ["ohavný", "ohromný", "úplný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nepořádek" }] },
@@ -14504,6 +14983,7 @@
       "kind": "noun",
       "prompt": "nerv",
       "gender": "m. neživ.",
+      "categories": ["body-part"],
       "adjectives": ["hlavní", "silný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nerv" }] },
@@ -14526,6 +15006,7 @@
       "kind": "noun",
       "prompt": "nesmysl",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": ["další", "hloupý", "hotový", "úplný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nesmysl" }] },
@@ -14548,6 +15029,7 @@
       "kind": "noun",
       "prompt": "nestvůra",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "divoký",
         "hladový",
@@ -14579,6 +15061,7 @@
       "kind": "noun",
       "prompt": "neteř",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "hodný",
         "chytrý",
@@ -14651,6 +15134,7 @@
       "kind": "noun",
       "prompt": "neutrum",
       "gender": "s.",
+      "categories": ["term"],
       "adjectives": ["český", "německý", "polský", "ruský"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "neutrum" }] },
@@ -14673,6 +15157,7 @@
       "kind": "noun",
       "prompt": "nihilismus",
       "gender": "m. neživ.",
+      "categories": ["field", "idea"],
       "adjectives": ["moderní", "ruský"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nihilismus" }] },
@@ -14695,6 +15180,7 @@
       "kind": "noun",
       "prompt": "nikotin",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["nebezpečný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nikotin" }] },
@@ -14717,6 +15203,7 @@
       "kind": "noun",
       "prompt": "nit",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["bílý", "černý", "červený", "dlouhý", "stříbrný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nit" }] },
@@ -14751,6 +15238,7 @@
       "kind": "noun",
       "prompt": "noc",
       "gender": "ž.",
+      "categories": ["time"],
       "adjectives": [
         "celý",
         "další",
@@ -14787,6 +15275,7 @@
       "kind": "noun",
       "prompt": "nominativ",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": ["český", "německý", "polský", "ruský", "správný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "nominativ" }] },
@@ -14815,6 +15304,7 @@
       "kind": "noun",
       "prompt": "nos",
       "gender": "m. neživ.",
+      "categories": ["body-part"],
       "adjectives": [
         "červený",
         "dlouhý",
@@ -14847,6 +15337,7 @@
       "kind": "noun",
       "prompt": "noviny",
       "gender": "ž.",
+      "categories": ["thing", "work"],
       "adjectives": [
         "český",
         "oblíbený",
@@ -14869,6 +15360,7 @@
       "kind": "noun",
       "prompt": "nůž",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": [
         "malý",
         "nebezpečný",
@@ -14900,6 +15392,7 @@
       "kind": "noun",
       "prompt": "občan",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "aktivní",
         "český",
@@ -14938,6 +15431,7 @@
       "kind": "noun",
       "prompt": "období",
       "gender": "s.",
+      "categories": ["time"],
       "adjectives": [
         "celý",
         "další",
@@ -14974,6 +15468,7 @@
       "kind": "noun",
       "prompt": "oběd",
       "gender": "m. neživ.",
+      "categories": ["event", "food"],
       "adjectives": [
         "dobrý",
         "domácí",
@@ -15008,6 +15503,7 @@
       "kind": "noun",
       "prompt": "oběť",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": [
         "další",
         "hrdinský",
@@ -15044,6 +15540,7 @@
       "kind": "noun",
       "prompt": "obhajoba",
       "gender": "ž.",
+      "categories": ["event"],
       "adjectives": ["další", "hrdinský", "poslední", "silný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "obhajoba" }] },
@@ -15066,6 +15563,7 @@
       "kind": "noun",
       "prompt": "obchod",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "drahý",
         "exkluzivní",
@@ -15103,6 +15601,7 @@
       "kind": "noun",
       "prompt": "objekt",
       "gender": "m. neživ.",
+      "categories": ["thing", "building", "term"],
       "adjectives": [
         "hlavní",
         "malý",
@@ -15134,6 +15633,7 @@
       "kind": "noun",
       "prompt": "obor",
       "gender": "m. neživ.",
+      "categories": ["field"],
       "adjectives": [
         "hlavní",
         "humanitní",
@@ -15163,6 +15663,7 @@
       "kind": "noun",
       "prompt": "obr",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "hloupý",
         "hodný",
@@ -15193,6 +15694,7 @@
       "kind": "noun",
       "prompt": "obrat",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": [
         "ohromný",
         "rychlý",
@@ -15222,6 +15724,7 @@
       "kind": "noun",
       "prompt": "obraz",
       "gender": "m. neživ.",
+      "categories": ["thing", "work"],
       "adjectives": [
         "drahý",
         "krásný",
@@ -15258,6 +15761,7 @@
       "kind": "noun",
       "prompt": "obrázek",
       "gender": "m. neživ.",
+      "categories": ["thing", "work"],
       "adjectives": [
         "hezký",
         "krásný",
@@ -15288,6 +15792,7 @@
       "kind": "noun",
       "prompt": "obývák",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": ["malý", "nový", "starý", "teplý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "obývák" }] },
@@ -15313,6 +15818,7 @@
       "kind": "noun",
       "prompt": "obyvatel",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["další", "mladý", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "obyvatel" }] },
@@ -15350,6 +15856,7 @@
       "kind": "noun",
       "prompt": "óda",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": ["dlouhý", "krásný", "napsaný", "slavný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "óda" }] },
@@ -15372,6 +15879,7 @@
       "kind": "noun",
       "prompt": "oděv",
       "gender": "m. neživ.",
+      "categories": ["clothing"],
       "adjectives": [
         "drahý",
         "elegantní",
@@ -15408,6 +15916,7 @@
       "kind": "noun",
       "prompt": "odjezd",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": ["další", "poslední", "ranní", "rychlý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "odjezd" }] },
@@ -15433,6 +15942,7 @@
       "kind": "noun",
       "prompt": "odpadek",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["další", "malý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "odpadek" }] },
@@ -15455,6 +15965,7 @@
       "kind": "noun",
       "prompt": "odpoledne",
       "gender": "s.",
+      "categories": ["time"],
       "adjectives": [
         "celý",
         "horký",
@@ -15487,6 +15998,7 @@
       "kind": "noun",
       "prompt": "odpověď",
       "gender": "ž.",
+      "categories": ["work", "idea"],
       "adjectives": [
         "další",
         "dlouhý",
@@ -15524,6 +16036,7 @@
       "kind": "noun",
       "prompt": "oháňka",
       "gender": "ž.",
+      "categories": ["body-part"],
       "adjectives": ["černý", "dlouhý", "hnědý", "krátký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "oháňka" }] },
@@ -15546,6 +16059,7 @@
       "kind": "noun",
       "prompt": "ohař",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["hnědý", "mladý", "rychlý", "starý", "věrný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ohař" }] },
@@ -15574,6 +16088,7 @@
       "kind": "noun",
       "prompt": "oheň",
       "gender": "m. neživ.",
+      "categories": ["trouble", "phenomenon"],
       "adjectives": [
         "hřejivý",
         "malý",
@@ -15604,6 +16119,7 @@
       "kind": "noun",
       "prompt": "ohlávka",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["kožený", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ohlávka" }] },
@@ -15626,6 +16142,7 @@
       "kind": "noun",
       "prompt": "ohrada",
       "gender": "ž.",
+      "categories": ["area"],
       "adjectives": ["nízký", "nový", "starý", "vysoký", "zbořený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ohrada" }] },
@@ -15648,6 +16165,7 @@
       "kind": "noun",
       "prompt": "ohřívadlo",
       "gender": "s.",
+      "categories": ["thing"],
       "adjectives": ["elektrický", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ohřívadlo" }] },
@@ -15670,6 +16188,7 @@
       "kind": "noun",
       "prompt": "okno",
       "gender": "s.",
+      "categories": ["thing"],
       "adjectives": ["malý", "nový", "starý", "špinavý", "velký", "zadní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "okno" }] },
@@ -15695,6 +16214,7 @@
       "kind": "noun",
       "prompt": "oměj",
       "gender": "m. neživ.",
+      "categories": ["plant"],
       "adjectives": ["modrý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "oměj" }] },
@@ -15717,6 +16237,7 @@
       "kind": "noun",
       "prompt": "omyl",
       "gender": "m. neživ.",
+      "categories": [],
       "adjectives": ["další", "hloupý", "politováníhodný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "omyl" }] },
@@ -15739,6 +16260,7 @@
       "kind": "noun",
       "prompt": "opera",
       "gender": "ž.",
+      "categories": ["building", "work"],
       "adjectives": [
         "český",
         "italský",
@@ -15768,6 +16290,7 @@
       "kind": "noun",
       "prompt": "opozitum",
       "gender": "s.",
+      "categories": ["term"],
       "adjectives": ["pravý", "úplný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "opozitum" }] },
@@ -15790,6 +16313,7 @@
       "kind": "noun",
       "prompt": "organismus",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["celý", "chorý", "mladý", "zdravý", "živý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "organismus" }] },
@@ -15812,6 +16336,7 @@
       "kind": "noun",
       "prompt": "organizace",
       "gender": "ž.",
+      "categories": ["group"],
       "adjectives": [
         "aktivní",
         "celý",
@@ -15844,6 +16369,7 @@
       "kind": "noun",
       "prompt": "ořech",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": ["čerstvý", "lískový", "spadlý", "tvrdý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ořech" }] },
@@ -15866,6 +16392,7 @@
       "kind": "noun",
       "prompt": "osel",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["hloupý", "mladý", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "osel" }] },
@@ -15894,6 +16421,7 @@
       "kind": "noun",
       "prompt": "osika",
       "gender": "ž.",
+      "categories": ["plant"],
       "adjectives": ["mladý", "starý", "vysoký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "osika" }] },
@@ -15916,6 +16444,7 @@
       "kind": "noun",
       "prompt": "oslava",
       "gender": "ž.",
+      "categories": ["event"],
       "adjectives": [
         "další",
         "krásný",
@@ -15947,6 +16476,7 @@
       "kind": "noun",
       "prompt": "osobnost",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": ["silný", "slavný", "zajímavý", "známý", "zvláštní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "osobnost" }] },
@@ -15969,6 +16499,7 @@
       "kind": "noun",
       "prompt": "ostrov",
       "gender": "m. neživ.",
+      "categories": ["site"],
       "adjectives": [
         "chorvatský",
         "krásný",
@@ -15998,6 +16529,7 @@
       "kind": "noun",
       "prompt": "otázka",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": [
         "další",
         "důležitý",
@@ -16032,6 +16564,7 @@
       "kind": "noun",
       "prompt": "otěž",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["dlouhý", "kožený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "otěž" }] },
@@ -16054,6 +16587,7 @@
       "kind": "noun",
       "prompt": "otoman",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["kožený", "pohodlný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "otoman" }] },
@@ -16079,6 +16613,7 @@
       "kind": "noun",
       "prompt": "ovce",
       "gender": "ž.",
+      "categories": ["animal"],
       "adjectives": ["bílý", "černý", "hloupý", "mladý", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ovce" }] },
@@ -16104,6 +16639,7 @@
       "kind": "noun",
       "prompt": "ovoce",
       "gender": "s.",
+      "categories": ["food"],
       "adjectives": ["čerstvý", "chutný", "kyselý", "levný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ovoce" }] },
@@ -16126,6 +16662,7 @@
       "kind": "noun",
       "prompt": "pád",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": [
         "další",
         "nebezpečný",
@@ -16158,6 +16695,7 @@
       "kind": "noun",
       "prompt": "pahorek",
       "gender": "m. neživ.",
+      "categories": ["site"],
       "adjectives": ["holý", "lesnatý", "malý", "zelený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pahorek" }] },
@@ -16180,6 +16718,7 @@
       "kind": "noun",
       "prompt": "památka",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["krásný", "slavný", "starověký", "starý", "unikátní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "památka" }] },
@@ -16202,6 +16741,7 @@
       "kind": "noun",
       "prompt": "pán",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "bohatý",
         "elegantní",
@@ -16237,6 +16777,7 @@
       "kind": "noun",
       "prompt": "panenka",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["krásný", "malý", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "panenka" }] },
@@ -16259,6 +16800,7 @@
       "kind": "noun",
       "prompt": "paní",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": ["elegantní", "hodný", "milý", "mladý", "starý", "vážený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "paní" }] },
@@ -16281,6 +16823,7 @@
       "kind": "noun",
       "prompt": "panika",
       "gender": "ž.",
+      "categories": ["trouble"],
       "adjectives": ["nevysvětlitelný", "ohromný", "úplný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "panika" }] },
@@ -16303,6 +16846,7 @@
       "kind": "noun",
       "prompt": "panna",
       "gender": "ž.",
+      "categories": ["person"],
       "adjectives": ["krásný", "mladý", "starý", "svatý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "panna" }] },
@@ -16325,6 +16869,7 @@
       "kind": "noun",
       "prompt": "panoptikum",
       "gender": "s.",
+      "categories": ["building"],
       "adjectives": ["starý", "tajemný", "zvláštní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "panoptikum" }] },
@@ -16347,6 +16892,7 @@
       "kind": "noun",
       "prompt": "paranoik",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "nervózní", "starý", "úplný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "paranoik" }] },
@@ -16369,6 +16915,7 @@
       "kind": "noun",
       "prompt": "párek",
       "gender": "m. neživ.",
+      "categories": ["food"],
       "adjectives": [
         "horký",
         "chutný",
@@ -16400,6 +16947,7 @@
       "kind": "noun",
       "prompt": "park",
       "gender": "m. neživ.",
+      "categories": ["area"],
       "adjectives": [
         "anglický",
         "krásný",
@@ -16431,6 +16979,7 @@
       "kind": "noun",
       "prompt": "parkoviště",
       "gender": "s.",
+      "categories": ["site"],
       "adjectives": ["hlavní", "malý", "nový", "plný", "podzemní", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "parkoviště" }] },
@@ -16453,6 +17002,7 @@
       "kind": "noun",
       "prompt": "past",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["nebezpečný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "past" }] },
@@ -16481,6 +17031,7 @@
       "kind": "noun",
       "prompt": "pasta",
       "gender": "ž.",
+      "categories": ["food", "substance"],
       "adjectives": [
         "česnekový",
         "domácí",
@@ -16510,6 +17061,7 @@
       "kind": "noun",
       "prompt": "pátek",
       "gender": "m. neživ.",
+      "categories": ["time"],
       "adjectives": ["celý", "další", "minulý", "poslední", "příští"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pátek" }] },
@@ -16532,6 +17084,7 @@
       "kind": "noun",
       "prompt": "páv",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": ["bílý", "krásný", "modrý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "páv" }] },
@@ -16554,6 +17107,7 @@
       "kind": "noun",
       "prompt": "péče",
       "gender": "ž.",
+      "categories": [],
       "adjectives": [
         "dobrý",
         "domácí",
@@ -16583,6 +17137,7 @@
       "kind": "noun",
       "prompt": "pejsek",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": [
         "černý",
         "hladový",
@@ -16620,6 +17175,7 @@
       "kind": "noun",
       "prompt": "pěna",
       "gender": "ž.",
+      "categories": ["substance"],
       "adjectives": ["bílý", "měkký", "tuhý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pěna" }] },
@@ -16642,6 +17198,7 @@
       "kind": "noun",
       "prompt": "penicilin",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["silný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "penicilin" }] },
@@ -16664,6 +17221,7 @@
       "kind": "noun",
       "prompt": "peníze",
       "gender": "m. neživ.",
+      "categories": ["measure"],
       "adjectives": [
         "další",
         "malý",
@@ -16686,6 +17244,7 @@
       "kind": "noun",
       "prompt": "pero",
       "gender": "s.",
+      "categories": ["thing"],
       "adjectives": ["bílý", "drahý", "nový", "ohlodaný", "starý", "ztracený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pero" }] },
@@ -16708,6 +17267,7 @@
       "kind": "noun",
       "prompt": "peří",
       "gender": "s.",
+      "categories": ["substance"],
       "adjectives": ["bílý", "černý", "měkký", "prachový"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "peří" }] },
@@ -16723,6 +17283,7 @@
       "kind": "noun",
       "prompt": "peřinka",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["hřejivý", "malý", "měkký", "prachový", "teplý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "peřinka" }] },
@@ -16745,6 +17306,7 @@
       "kind": "noun",
       "prompt": "pes",
       "gender": "m. živ.",
+      "categories": ["animal"],
       "adjectives": [
         "bílý",
         "bitý",
@@ -16788,6 +17350,7 @@
       "kind": "noun",
       "prompt": "pesticid",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["levný", "nebezpečný", "nový", "selektivní", "silný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pesticid" }] },
@@ -16810,6 +17373,7 @@
       "kind": "noun",
       "prompt": "pirát",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "divoký",
         "krutý",
@@ -16840,6 +17404,7 @@
       "kind": "noun",
       "prompt": "písek",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["bílý", "horký", "hrubý", "měkký", "teplý", "žlutý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "písek" }] },
@@ -16862,6 +17427,7 @@
       "kind": "noun",
       "prompt": "píseň",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": [
         "český",
         "dlouhý",
@@ -16902,6 +17468,7 @@
       "kind": "noun",
       "prompt": "pískovec",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["červený", "hrubý", "měkký", "tvrdý", "žlutý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pískovec" }] },
@@ -16924,6 +17491,7 @@
       "kind": "noun",
       "prompt": "písnička",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": [
         "krásný",
         "krátký",
@@ -16956,6 +17524,7 @@
       "kind": "noun",
       "prompt": "pivo",
       "gender": "s.",
+      "categories": ["drink"],
       "adjectives": [
         "čerstvý",
         "český",
@@ -16996,6 +17565,7 @@
       "kind": "noun",
       "prompt": "planeta",
       "gender": "ž.",
+      "categories": ["site"],
       "adjectives": [
         "celý",
         "malý",
@@ -17027,6 +17597,7 @@
       "kind": "noun",
       "prompt": "plášť",
       "gender": "m. neživ.",
+      "categories": ["clothing"],
       "adjectives": [
         "bílý",
         "černý",
@@ -17058,6 +17629,7 @@
       "kind": "noun",
       "prompt": "plurál",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": ["český", "nepravidelný", "polský", "pravidelný", "ruský"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "plurál" }] },
@@ -17083,6 +17655,7 @@
       "kind": "noun",
       "prompt": "podchod",
       "gender": "m. neživ.",
+      "categories": ["area"],
       "adjectives": [
         "dlouhý",
         "nádražní",
@@ -17112,6 +17685,7 @@
       "kind": "noun",
       "prompt": "podíl",
       "gender": "m. neživ.",
+      "categories": ["measure"],
       "adjectives": [
         "hlavní",
         "malý",
@@ -17145,6 +17719,7 @@
       "kind": "noun",
       "prompt": "podlaha",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "nový",
         "pokrytý",
@@ -17175,6 +17750,7 @@
       "kind": "noun",
       "prompt": "poetismus",
       "gender": "m. neživ.",
+      "categories": ["field"],
       "adjectives": ["český"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poetismus" }] },
@@ -17197,6 +17773,7 @@
       "kind": "noun",
       "prompt": "pohádka",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": [
         "český",
         "dávný",
@@ -17232,6 +17809,7 @@
       "kind": "noun",
       "prompt": "pohanka",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": ["chutný", "teplý", "vařený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohanka" }] },
@@ -17254,6 +17832,7 @@
       "kind": "noun",
       "prompt": "pohled",
       "gender": "m. neživ.",
+      "categories": ["idea"],
       "adjectives": [
         "další",
         "estetický",
@@ -17292,6 +17871,7 @@
       "kind": "noun",
       "prompt": "pohlednice",
       "gender": "ž.",
+      "categories": ["thing", "work"],
       "adjectives": ["krásný", "napsaný", "nový", "pěkný", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohlednice" }] },
@@ -17314,6 +17894,7 @@
       "kind": "noun",
       "prompt": "pohoří",
       "gender": "s.",
+      "categories": ["area"],
       "adjectives": ["celý", "krásný", "lesnatý", "vysoký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohoří" }] },
@@ -17336,6 +17917,7 @@
       "kind": "noun",
       "prompt": "pohotovost",
       "gender": "ž.",
+      "categories": ["group", "site"],
       "adjectives": ["nový"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohotovost" }] },
@@ -17358,6 +17940,7 @@
       "kind": "noun",
       "prompt": "pohovka",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["kožený", "měkký", "nový", "pohodlný", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohovka" }] },
@@ -17380,6 +17963,7 @@
       "kind": "noun",
       "prompt": "pohrabáč",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["horký", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohrabáč" }] },
@@ -17402,6 +17986,7 @@
       "kind": "noun",
       "prompt": "pohroma",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["další", "hotový", "ohromný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohroma" }] },
@@ -17424,6 +18009,7 @@
       "kind": "noun",
       "prompt": "pochod",
       "gender": "m. neživ.",
+      "categories": ["event"],
       "adjectives": ["dlouhý", "ranní", "rychlý", "slavný", "těžký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pochod" }] },
@@ -17446,6 +18032,7 @@
       "kind": "noun",
       "prompt": "pochvala",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": ["další", "osobní", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pochvala" }] },
@@ -17468,6 +18055,7 @@
       "kind": "noun",
       "prompt": "pochyba",
       "gender": "ž.",
+      "categories": ["trouble"],
       "adjectives": ["další", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pochyba" }] },
@@ -17490,6 +18078,7 @@
       "kind": "noun",
       "prompt": "pojem",
       "gender": "m. neživ.",
+      "categories": ["term"],
       "adjectives": [
         "další",
         "gramatický",
@@ -17520,6 +18109,7 @@
       "kind": "noun",
       "prompt": "pokoj",
       "gender": "m. neživ.",
+      "categories": ["building"],
       "adjectives": [
         "malý",
         "připravený",
@@ -17554,6 +18144,7 @@
       "kind": "noun",
       "prompt": "pól",
       "gender": "m. neživ.",
+      "categories": ["site"],
       "adjectives": ["severní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pól" }] },
@@ -17576,6 +18167,7 @@
       "kind": "noun",
       "prompt": "Polák",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "pracovitý", "slavný", "starý", "sympatický"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "Polák" }] },
@@ -17598,6 +18190,7 @@
       "kind": "noun",
       "prompt": "poledne",
       "gender": "s.",
+      "categories": ["time"],
       "adjectives": ["horký", "letní", "tichý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poledne" }] },
@@ -17620,6 +18213,7 @@
       "kind": "noun",
       "prompt": "polévka",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": [
         "česnekový",
         "gulášový",
@@ -17654,6 +18248,7 @@
       "kind": "noun",
       "prompt": "police",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": ["mahagonový", "nový", "plný", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "police" }] },
@@ -17676,6 +18271,7 @@
       "kind": "noun",
       "prompt": "policie",
       "gender": "ž.",
+      "categories": ["group", "site"],
       "adjectives": ["český", "německý", "polský", "ruský"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "policie" }] },
@@ -17698,6 +18294,7 @@
       "kind": "noun",
       "prompt": "politik",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "aktivní",
         "ambiciózní",
@@ -17739,6 +18336,7 @@
       "kind": "noun",
       "prompt": "poloautomat",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["nebezpečný", "nový"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poloautomat" }] },
@@ -17761,6 +18359,7 @@
       "kind": "noun",
       "prompt": "polonistika",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": ["český", "moderní", "zahraniční"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "polonistika" }] },
@@ -17783,6 +18382,7 @@
       "kind": "noun",
       "prompt": "polština",
       "gender": "ž.",
+      "categories": ["language"],
       "adjectives": ["dobrý", "moderní", "správný", "špatný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "polština" }] },
@@ -17805,6 +18405,7 @@
       "kind": "noun",
       "prompt": "pomník",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["slavný", "starý", "velký", "zbořený"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pomník" }] },
@@ -17827,6 +18428,7 @@
       "kind": "noun",
       "prompt": "pomoc",
       "gender": "ž.",
+      "categories": [],
       "adjectives": ["boží", "další", "odborný", "osobní", "rychlý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pomoc" }] },
@@ -17855,6 +18457,7 @@
       "kind": "noun",
       "prompt": "pondělí",
       "gender": "s.",
+      "categories": ["time"],
       "adjectives": ["celý", "další", "minulý", "poslední", "příští"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pondělí" }] },
@@ -17877,6 +18480,7 @@
       "kind": "noun",
       "prompt": "pořadí",
       "gender": "s.",
+      "categories": ["idea"],
       "adjectives": ["nový", "správný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pořadí" }] },
@@ -17899,6 +18503,7 @@
       "kind": "noun",
       "prompt": "posluchač",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "aktivní",
         "mladý",
@@ -17942,6 +18547,7 @@
       "kind": "noun",
       "prompt": "posluchárna",
       "gender": "ž.",
+      "categories": ["building"],
       "adjectives": [
         "hlavní",
         "malý",
@@ -17973,6 +18579,7 @@
       "kind": "noun",
       "prompt": "postel",
       "gender": "ž.",
+      "categories": ["thing"],
       "adjectives": [
         "mahagonový",
         "malý",
@@ -18009,6 +18616,7 @@
       "kind": "noun",
       "prompt": "postmodernismus",
       "gender": "m. neživ.",
+      "categories": ["field"],
       "adjectives": ["český"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "postmodernismus" }] },
@@ -18031,6 +18639,7 @@
       "kind": "noun",
       "prompt": "postup",
       "gender": "m. neživ.",
+      "categories": ["idea"],
       "adjectives": ["další", "nekomplikovaný", "nový", "rychlý", "správný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "postup" }] },
@@ -18053,6 +18662,7 @@
       "kind": "noun",
       "prompt": "pošta",
       "gender": "ž.",
+      "categories": ["group", "site"],
       "adjectives": ["hlavní", "malý", "nádražní", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pošta" }] },
@@ -18075,6 +18685,7 @@
       "kind": "noun",
       "prompt": "poštmistr",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "nový", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poštmistr" }] },
@@ -18097,6 +18708,7 @@
       "kind": "noun",
       "prompt": "potíž",
       "gender": "ž.",
+      "categories": ["trouble"],
       "adjectives": ["další", "malý", "osobní", "vážný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "potíž" }] },
@@ -18119,6 +18731,7 @@
       "kind": "noun",
       "prompt": "potok",
       "gender": "m. neživ.",
+      "categories": ["water"],
       "adjectives": ["lesní", "malý", "mělký", "studený", "tichý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "potok" }] },
@@ -18144,6 +18757,7 @@
       "kind": "noun",
       "prompt": "potravina",
       "gender": "ž.",
+      "categories": ["food"],
       "adjectives": [
         "čerstvý",
         "levný",
@@ -18173,6 +18787,7 @@
       "kind": "noun",
       "prompt": "poupě",
       "gender": "s.",
+      "categories": ["plant"],
       "adjectives": ["krásný", "malý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poupě" }] },
@@ -18195,6 +18810,7 @@
       "kind": "noun",
       "prompt": "poušť",
       "gender": "ž.",
+      "categories": ["area", "site"],
       "adjectives": ["horký", "ohromný", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poušť" }] },
@@ -18217,6 +18833,7 @@
       "kind": "noun",
       "prompt": "pouť",
       "gender": "ž.",
+      "categories": ["event"],
       "adjectives": ["dlouhý", "svatý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pouť" }] },
@@ -18251,6 +18868,7 @@
       "kind": "noun",
       "prompt": "povídka",
       "gender": "ž.",
+      "categories": ["work"],
       "adjectives": ["dlouhý", "krátký", "napsaný", "zajímavý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "povídka" }] },
@@ -18273,6 +18891,7 @@
       "kind": "noun",
       "prompt": "póvl",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["bílý", "starý", "špinavý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "póvl" }] },
@@ -18295,6 +18914,7 @@
       "kind": "noun",
       "prompt": "pozice",
       "gender": "ž.",
+      "categories": ["idea"],
       "adjectives": [
         "hlavní",
         "neutrální",
@@ -18328,6 +18948,7 @@
       "kind": "noun",
       "prompt": "poznámka",
       "gender": "ž.",
+      "categories": ["work", "idea"],
       "adjectives": [
         "další",
         "ironický",
@@ -18359,6 +18980,7 @@
       "kind": "noun",
       "prompt": "práce",
       "gender": "ž.",
+      "categories": ["event", "work"],
       "adjectives": [
         "celý",
         "další",
@@ -18402,6 +19024,7 @@
       "kind": "noun",
       "prompt": "prádelník",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["hnědý", "mahagonový", "nový", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "prádelník" }] },
@@ -18424,6 +19047,7 @@
       "kind": "noun",
       "prompt": "prádlo",
       "gender": "s.",
+      "categories": ["clothing"],
       "adjectives": [
         "bílý",
         "čerstvý",
@@ -18456,6 +19080,7 @@
       "kind": "noun",
       "prompt": "práh",
       "gender": "m. neživ.",
+      "categories": ["thing"],
       "adjectives": ["nízký", "starý", "vysoký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "práh" }] },
@@ -18478,6 +19103,7 @@
       "kind": "noun",
       "prompt": "prach",
       "gender": "m. neživ.",
+      "categories": ["substance"],
       "adjectives": ["bílý", "starý"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "prach" }] },
@@ -18500,6 +19126,7 @@
       "kind": "noun",
       "prompt": "prám",
       "gender": "m. neživ.",
+      "categories": ["vehicle"],
       "adjectives": ["dlouhý", "plný", "starý", "velký"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "prám" }] },
@@ -18522,6 +19149,7 @@
       "kind": "noun",
       "prompt": "prase",
       "gender": "s.",
+      "categories": ["animal"],
       "adjectives": [
         "divoký",
         "domácí",
@@ -18552,6 +19180,7 @@
       "kind": "noun",
       "prompt": "pravda",
       "gender": "ž.",
+      "categories": [],
       "adjectives": [
         "celý",
         "holý",
@@ -18582,6 +19211,7 @@
       "kind": "noun",
       "prompt": "pravice",
       "gender": "ž.",
+      "categories": ["body-part", "group"],
       "adjectives": ["český", "konzervativní", "nový"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pravice" }] },
@@ -18604,6 +19234,7 @@
       "kind": "noun",
       "prompt": "pravidlo",
       "gender": "s.",
+      "categories": ["idea"],
       "adjectives": [
         "další",
         "důležitý",
@@ -18640,6 +19271,7 @@
       "kind": "noun",
       "prompt": "právo",
       "gender": "s.",
+      "categories": ["field", "idea"],
       "adjectives": [
         "nový",
         "obchodní",
@@ -18669,6 +19301,7 @@
       "kind": "noun",
       "prompt": "praxe",
       "gender": "ž.",
+      "categories": [],
       "adjectives": [
         "dlouhý",
         "dobrý",
@@ -18698,6 +19331,7 @@
       "kind": "noun",
       "prompt": "prázdniny",
       "gender": "ž.",
+      "categories": ["time"],
       "adjectives": [
         "celý",
         "dlouhý",
@@ -18724,6 +19358,7 @@
       "kind": "noun",
       "prompt": "prepozice",
       "gender": "ž.",
+      "categories": ["term"],
       "adjectives": ["anglický", "český", "německý", "polský", "ruský"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "prepozice" }] },
@@ -18749,6 +19384,7 @@
       "kind": "noun",
       "prompt": "prezentace",
       "gender": "ž.",
+      "categories": ["event", "work"],
       "adjectives": [
         "další",
         "dlouhý",
@@ -18781,6 +19417,7 @@
       "kind": "noun",
       "prompt": "privilegium",
       "gender": "s.",
+      "categories": ["idea"],
       "adjectives": ["nový", "osobní", "starý", "velký", "zvláštní"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "privilegium" }] },
@@ -18803,6 +19440,7 @@
       "kind": "noun",
       "prompt": "problém",
       "gender": "m. neživ.",
+      "categories": ["trouble"],
       "adjectives": [
         "další",
         "důležitý",
@@ -18845,6 +19483,7 @@
       "kind": "noun",
       "prompt": "problematika",
       "gender": "ž.",
+      "categories": ["field"],
       "adjectives": [
         "celý",
         "jazykovědný",
@@ -18874,6 +19513,7 @@
       "kind": "noun",
       "prompt": "profesionál",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": ["mladý", "pravý", "skvělý", "slavný", "výborný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "profesionál" }] },
@@ -18896,6 +19536,7 @@
       "kind": "noun",
       "prompt": "profesor",
       "gender": "m. živ.",
+      "categories": ["person"],
       "adjectives": [
         "hodný",
         "konzervativní",
@@ -18932,6 +19573,7 @@
       "kind": "noun",
       "prompt": "zdraví",
       "gender": "s.",
+      "categories": [],
       "adjectives": ["dobrý", "špatný", "výborný"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "zdraví" }] },

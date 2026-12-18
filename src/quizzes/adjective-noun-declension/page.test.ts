@@ -16,6 +16,7 @@ const dítě: PairedNounItem = {
   prompt: 'dítě',
   gender: 's.',
   pluralGender: 'ž.',
+  categories: ['person'],
   adjectives: ['malý'],
   cells: [{ id: 'nom-pl', acceptedForms: [{ value: 'děti' }] }],
 }

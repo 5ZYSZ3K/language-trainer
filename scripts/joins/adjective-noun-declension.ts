@@ -11,19 +11,19 @@ export interface AdjectiveNounJoinInputs extends SentenceJoinInputs {
 }
 
 /**
- * The dataset of adjectives with nouns, joined from the pairing, the noun and verb datasets and the governing verbs (see
- * joinSentenceQuiz): the nouns in pairing order, each with its adjectives and every case, then the verbs in module order
- * (see `PairedNounItem`, `GoverningVerbItem`). Besides what every sentence quiz's join refuses, nothing is made, and
- * every problem is listed, if an adjective list is empty or repeats one, an adjective does not decline in some cell of
- * its noun, or a plural gender is not one the generator knows.
+ * The dataset of adjectives with nouns, joined from the noun list, the noun and verb datasets and the governing verbs
+ * (see joinSentenceQuiz): the nouns in noun list order, each with its adjectives and every case, then the verbs in
+ * module order (see `PairedNounItem`, `GoverningVerbItem`). Besides what every sentence quiz's join refuses, nothing is
+ * made, and every problem is listed, if a noun's adjectives are empty or repeat one, an adjective does not decline in
+ * some cell of its noun, or a plural gender is not one the generator knows.
  */
 export function joinAdjectivesWithNouns({ generator, ...inputs }: AdjectiveNounJoinInputs): JoinResult<AdjectiveNounItem> {
   return joinSentenceQuiz(inputs, adjectiveNouns(generator), adjectiveNounContract, VERBS_AS_THEY_ARE)
 }
 
-/** The nouns of adjectives with nouns: each with the pairing's adjectives, which must all decline in each of its cells. */
+/** The nouns of adjectives with nouns: each with the adjectives of its noun list entry, which must all decline in each of its cells. */
 const adjectiveNouns = (generator: AdjectiveDeclensionGenerator): SentenceNounRules<PairedNounItem, string[]> => ({
-  entry: 'a noun, its gender and its adjectives',
+  entry: 'a noun, its gender, its categories and its adjectives',
   genders: generator.genders,
   own: (entry, noun, problems) => adjectivesOf(noun, entry.adjectives, problems),
   make: ({ cells, ...noun }, adjectives) => ({ ...noun, adjectives, cells }),
@@ -37,7 +37,7 @@ const adjectiveNouns = (generator: AdjectiveDeclensionGenerator): SentenceNounRu
   },
 })
 
-/** The pairing's adjectives of a noun; undefined, with a problem, for an empty list or one that is not all text. A repeat is a problem too. */
+/** The adjectives of a noun's entry; undefined, with a problem, for an empty list or one that is not all text. A repeat is a problem too. */
 function adjectivesOf(noun: string, adjectives: unknown, problems: string[]): string[] | undefined {
   if (!Array.isArray(adjectives) || adjectives.length === 0) {
     problems.push(`${noun} has no adjectives`)
@@ -68,7 +68,7 @@ function declensionProblem(generator: AdjectiveDeclensionGenerator, noun: Paired
 }
 
 /**
- * `npm run join:cs:adjectives`: the Czech adjectives with nouns, from `lists/cs/adjective-noun-declension.json`,
+ * `npm run join:cs:adjectives`: the Czech adjectives with nouns, from `lists/cs/sentence-nouns.json`,
  * `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the Czech governing verbs.
  */
 export const czechAdjectivesWithNouns: Join = czechSentenceJoin({

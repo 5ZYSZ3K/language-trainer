@@ -14,7 +14,7 @@ const withoutVocative = ({ adjectives: _adjectives, cells, ...noun }: PairedNoun
 export const advokát = withoutVocative(adjectives.advokát)
 /** Plural only. */
 export const dveře = withoutVocative(adjectives.dveře)
-/** Singular only. */
+/** Singular only, and a noun with no category. */
 export const zdraví = withoutVocative(adjectives.zdraví)
 
 /** Neuter, but its plural is feminine: to dítě, ty děti. */
@@ -23,6 +23,7 @@ export const dítě: SentenceNounItem = {
   prompt: 'dítě',
   gender: 's.',
   pluralGender: 'ž.',
+  categories: ['person'],
   cells: [
     { id: 'nom-sg', acceptedForms: [{ value: 'dítě' }] },
     { id: 'dat-sg', acceptedForms: [{ value: 'dítěti' }] },

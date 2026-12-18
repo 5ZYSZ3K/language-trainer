@@ -1,3 +1,4 @@
+import type { Category } from './categories'
 import type { GoverningCase, Person } from './items'
 
 /**
@@ -19,4 +20,9 @@ export interface GoverningVerb {
   readonly preposition?: string
   /** The variant a sentence shows for a person, where the verb dataset's first variant is the wrong one. */
   readonly show?: Readonly<Partial<Record<Person, string>>>
+  /**
+   * The categories it fits, each once: a sentence has it only with a noun that has one of them (see verbFitsNoun).
+   * Without the key it fits every noun, a noun with no category too; the key is never an empty list.
+   */
+  readonly categories?: readonly Category[]
 }

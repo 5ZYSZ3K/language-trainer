@@ -8,6 +8,7 @@ const noun = {
   prompt: 'dítě',
   gender: 's.',
   pluralGender: 'ž.',
+  categories: ['person'],
   adjectives: ['malý', 'hladový'],
   cells: [
     { id: 'nom-sg', acceptedForms: [{ value: 'dítě' }] },
@@ -18,6 +19,8 @@ const noun = {
 const forms = { '1sg': 'mluvím', '2sg': 'mluvíš', '3sg': 'mluví', '1pl': 'mluvíme', '2pl': 'mluvíte', '3pl': 'mluví' }
 const verb = { kind: 'verb', verb: 'mluvit', preposition: 'o', case: 'loc', forms }
 const check = (value: unknown) => adjectiveNounContract.validateItem(value)
+const KNOWN =
+  'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
 
 describe('the persons and cases of a governing verb', () => {
   it('are the verb dataset cell ids, and every case but the vocative', () => {
@@ -53,6 +56,27 @@ describe('adjectiveNounContract', () => {
     expect(check({ ...noun, prompt: ' ' })).toEqual(['missing prompt'])
     expect(check({ ...noun, gender: undefined })).toEqual(['gender must be text'])
     expect(check({ ...noun, pluralGender: 3 })).toEqual(['pluralGender must be text'])
+  })
+
+  it('accepts a noun with several categories or with no category, and a verb with the categories it fits', () => {
+    expect(check({ ...noun, categories: ['group', 'building'] })).toEqual([])
+    expect(check({ ...noun, categories: [] })).toEqual([])
+    expect(check({ ...verb, categories: ['person', 'animal'] })).toEqual([])
+  })
+
+  it('refuses a noun whose categories are missing, not a list, hold an id that is not a category, or hold one twice', () => {
+    const { categories: _categories, ...withoutCategories } = noun
+    expect(check(withoutCategories)).toEqual(['categories must be a list of category ids'])
+    expect(check({ ...noun, categories: 'person' })).toEqual(['categories must be a list of category ids'])
+    expect(check({ ...noun, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN})`])
+    expect(check({ ...noun, categories: ['person', 'animal', 'person'] })).toEqual(['the category "person" is there twice'])
+  })
+
+  it('refuses a verb whose categories are empty, not a list, hold an id that is not a category, or hold one twice', () => {
+    expect(check({ ...verb, categories: [] })).toEqual(['categories must not be empty (leave it out instead)'])
+    expect(check({ ...verb, categories: 'person' })).toEqual(['categories must be a list of category ids'])
+    expect(check({ ...verb, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN})`])
+    expect(check({ ...verb, categories: ['person', 'person'] })).toEqual(['the category "person" is there twice'])
   })
 
   it('refuses a noun without adjectives, with an adjective that is not text, or with one twice', () => {

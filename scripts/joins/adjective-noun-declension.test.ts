@@ -46,9 +46,9 @@ const governingVerbs: GoverningVerb[] = [
 ]
 
 const inputs = (change: Partial<AdjectiveNounJoinInputs> = {}): AdjectiveNounJoinInputs => ({
-  pairing: [
-    { noun: 'advokát', gender: 'm. živ.', adjectives: ['dobrý', 'chytrý'] },
-    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', adjectives: ['malý'] },
+  nounList: [
+    { noun: 'advokát', gender: 'm. živ.', categories: ['person'], adjectives: ['dobrý', 'chytrý'] },
+    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'], adjectives: ['malý'] },
   ],
   nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, noha, vedoucí] },
   verbs: { name: 'cs/prirucka/verb-present-tense', items: verbs },
@@ -57,10 +57,12 @@ const inputs = (change: Partial<AdjectiveNounJoinInputs> = {}): AdjectiveNounJoi
   ...change,
 })
 const problemsOf = (change: Partial<AdjectiveNounJoinInputs>) => joinAdjectivesWithNouns(inputs(change)).problems
-const pairingWith = (...entries: unknown[]) => ({ pairing: entries })
+const nounListWith = (...entries: unknown[]) => ({ nounList: entries })
+const KNOWN =
+  'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
 
 describe('joinAdjectivesWithNouns', () => {
-  it('makes the nouns in pairing order, then the governing verbs in module order', () => {
+  it('makes the nouns in noun list order, then the governing verbs in module order', () => {
     const { items, problems } = joinAdjectivesWithNouns(inputs())
     expect(problems).toEqual([])
     expect(items.map((item) => (item.kind === 'noun' ? item.prompt : item.verb))).toEqual([
@@ -68,17 +70,42 @@ describe('joinAdjectivesWithNouns', () => {
     ])
   })
 
-  it('gives a noun its gender from the noun dataset, its plural gender only when the pairing gives one, and its adjectives', () => {
+  it('gives a noun its gender from the noun dataset, its plural gender only when the noun list gives one, its categories and its adjectives', () => {
     const [advokátItem, dítěItem] = joinAdjectivesWithNouns(inputs()).items
-    expect(advokátItem).toEqual({ kind: 'noun', prompt: 'advokát', gender: 'm. živ.', adjectives: ['dobrý', 'chytrý'], cells: expect.any(Array) })
+    expect(advokátItem).toEqual({
+      kind: 'noun',
+      prompt: 'advokát',
+      gender: 'm. živ.',
+      categories: ['person'],
+      adjectives: ['dobrý', 'chytrý'],
+      cells: expect.any(Array),
+    })
     expect(dítěItem).toEqual({
       kind: 'noun',
       prompt: 'dítě',
       gender: 's.',
       pluralGender: 'ž.',
+      categories: ['person'],
       adjectives: ['malý'],
       cells: [cell('nom-sg', 'dítě'), cell('nom-pl', 'děti')],
     })
+    expect(Object.keys(dítěItem!)).toEqual(['kind', 'prompt', 'gender', 'pluralGender', 'categories', 'adjectives', 'cells'])
+  })
+
+  it('gives a noun its categories as the noun list has them, in its order, and none for a noun with no category', () => {
+    const { items, problems } = joinAdjectivesWithNouns(
+      inputs(
+        nounListWith(
+          { noun: 'advokát', gender: 'm. živ.', categories: ['work', 'person'], adjectives: ['dobrý'] },
+          { noun: 'dítě', gender: 's.', categories: [], adjectives: ['malý'] },
+        ),
+      ),
+    )
+    expect(problems).toEqual([])
+    expect(items.slice(0, 2)).toMatchObject([
+      { prompt: 'advokát', categories: ['work', 'person'] },
+      { prompt: 'dítě', categories: [] },
+    ])
   })
 
   it('keeps every cell of a noun, but drops its non-final variants and every remark', () => {
@@ -88,7 +115,8 @@ describe('joinAdjectivesWithNouns', () => {
     })
     // A dual outside the instrumental plural is kept, as a plain variant.
     const remarked = { ...noha, cells: [cell('nom-sg', 'noha'), cell('gen-pl', 'noh', { value: 'nohou', remarks: ['dual'] })] }
-    const [nohaItem] = joinAdjectivesWithNouns(inputs({ ...pairingWith({ noun: 'noha', gender: 'ž.', adjectives: ['dlouhý'] }), nouns: { name: 'n', items: [remarked] } })).items
+    const onlyNoha = nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'], adjectives: ['dlouhý'] })
+    const [nohaItem] = joinAdjectivesWithNouns(inputs({ ...onlyNoha, nouns: { name: 'n', items: [remarked] } })).items
     expect(nohaItem).toMatchObject({ cells: [cell('nom-sg', 'noha'), cell('gen-pl', 'noh', 'nohou')] })
   })
 
@@ -110,14 +138,30 @@ describe('joinAdjectivesWithNouns', () => {
     })
   })
 
+  it('gives a verb the categories of its governing verb, and none where the governing verb has none', () => {
+    const withCategories = governingVerbs.map((entry): GoverningVerb => (entry.verb === 'pomáhat' ? { ...entry, categories: ['person', 'animal'] } : entry))
+    const { items, problems } = joinAdjectivesWithNouns(inputs({ governingVerbs: withCategories }))
+    expect(problems).toEqual([])
+    const pomáhat = items.find((item) => item.kind === 'verb' && item.verb === 'pomáhat')
+    expect(pomáhat).toEqual({
+      kind: 'verb',
+      verb: 'pomáhat',
+      case: 'dat',
+      categories: ['person', 'animal'],
+      forms: { '1sg': 'pomáhám', '2sg': 'pomáháš', '3sg': 'pomáhá', '1pl': 'pomáháme', '2pl': 'pomáháte', '3pl': 'pomáhají' },
+    })
+    expect(Object.keys(pomáhat!)).toEqual(['kind', 'verb', 'case', 'categories', 'forms'])
+    expect(items.filter((item) => item.kind === 'verb' && 'categories' in item)).toEqual([pomáhat])
+  })
+
   describe('writes nothing, and lists every problem, when', () => {
-    it('a pairing noun is not a noun of the noun dataset, has no gender there, or a different one', () => {
+    it('a noun of the noun list is not a noun of the noun dataset, has no gender there, or a different one', () => {
       const { items, problems } = joinAdjectivesWithNouns(
         inputs(
-          pairingWith(
-            { noun: 'pes', gender: 'm. živ.', adjectives: ['dobrý'] },
-            { noun: 'vedoucí', gender: 'm. živ.', adjectives: ['dobrý'] },
-            { noun: 'dítě', gender: 'ž.', adjectives: ['malý'] },
+          nounListWith(
+            { noun: 'pes', gender: 'm. živ.', categories: ['animal'], adjectives: ['dobrý'] },
+            { noun: 'vedoucí', gender: 'm. živ.', categories: ['person'], adjectives: ['dobrý'] },
+            { noun: 'dítě', gender: 'ž.', categories: ['person'], adjectives: ['malý'] },
           ),
         ),
       )
@@ -125,16 +169,16 @@ describe('joinAdjectivesWithNouns', () => {
       expect(problems).toEqual([
         'noun "pes" is not a noun of cs/prirucka/noun-declension',
         'noun "vedoucí" has no gender in cs/prirucka/noun-declension',
-        'noun "dítě" is "ž." in the pairing but "s." in cs/prirucka/noun-declension',
+        'noun "dítě" is "ž." in the noun list but "s." in cs/prirucka/noun-declension',
       ])
     })
 
     it("a noun's adjective list is empty or repeats an adjective", () => {
       expect(
         problemsOf(
-          pairingWith(
-            { noun: 'advokát', gender: 'm. živ.', adjectives: [] },
-            { noun: 'dítě', gender: 's.', adjectives: ['malý', 'hladový', 'malý'] },
+          nounListWith(
+            { noun: 'advokát', gender: 'm. živ.', categories: ['person'], adjectives: [] },
+            { noun: 'dítě', gender: 's.', categories: ['person'], adjectives: ['malý', 'hladový', 'malý'] },
           ),
         ),
       ).toEqual(['noun "advokát" has no adjectives', 'noun "dítě" has the adjective "malý" twice'])
@@ -142,7 +186,7 @@ describe('joinAdjectivesWithNouns', () => {
 
     it("declining one of a noun's adjectives throws, in any cell the noun has", () => {
       // rychle is an adverb; otcův declines (a possessive), and so does every regular adjective.
-      expect(problemsOf(pairingWith({ noun: 'advokát', gender: 'm. živ.', adjectives: ['dobrý', 'rychle', 'otcův'] }))).toEqual([
+      expect(problemsOf(nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['person'], adjectives: ['dobrý', 'rychle', 'otcův'] }))).toEqual([
         'noun "advokát": the adjective "rychle" cannot be declined in nom-sg: Not an adjective',
       ])
       const pickyGenerator = { ...czech, decline: (adjective: string, form: { caseId: string }) => (form.caseId === 'ins' ? [] : czech.decline(adjective, form as never)) }
@@ -153,11 +197,11 @@ describe('joinAdjectivesWithNouns', () => {
     })
 
     it('one noun has several of these problems: each is listed, a repeated adjective and one that throws alike', () => {
-      expect(problemsOf(pairingWith({ noun: 'advokát', gender: 'm. živ.', adjectives: ['dobrý', 'rychle', 'dobrý'] }))).toEqual([
+      expect(problemsOf(nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['person'], adjectives: ['dobrý', 'rychle', 'dobrý'] }))).toEqual([
         'noun "advokát" has the adjective "dobrý" twice',
         'noun "advokát": the adjective "rychle" cannot be declined in nom-sg: Not an adjective',
       ])
-      expect(problemsOf(pairingWith({ noun: 'noha', gender: 'ž.', adjectives: ['rychle', 'rychle'] }))).toEqual([
+      expect(problemsOf(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'], adjectives: ['rychle', 'rychle'] }))).toEqual([
         'noun "noha" has the adjective "rychle" twice',
         'noun "noha" has a dual variant in ins-pl (nohama), which this quiz does not handle yet',
         'noun "noha": the adjective "rychle" cannot be declined in nom-sg: Not an adjective',
@@ -165,13 +209,28 @@ describe('joinAdjectivesWithNouns', () => {
     })
 
     it('a plural gender is not one of the genders the generator declines by', () => {
-      expect(problemsOf(pairingWith({ noun: 'dítě', gender: 's.', 'plural-gender': 'f.', adjectives: ['malý'] }))).toEqual([
+      expect(problemsOf(nounListWith({ noun: 'dítě', gender: 's.', 'plural-gender': 'f.', categories: ['person'], adjectives: ['malý'] }))).toEqual([
         'noun "dítě" has the plural gender "f.", which is not one of m. živ., m. neživ., ž., s.',
       ])
     })
 
+    it("a noun's categories are missing, not a list, hold an id that is not a category, or hold one twice", () => {
+      const { items, problems } = joinAdjectivesWithNouns(
+        inputs(nounListWith({ noun: 'advokát', gender: 'm. živ.', adjectives: ['dobrý'] }, { noun: 'dítě', gender: 's.', categories: 'person', adjectives: ['malý'] })),
+      )
+      expect(items).toEqual([])
+      expect(problems).toEqual([
+        'noun "advokát" has no categories (an empty list is a noun with no category)',
+        'noun "dítě": categories must be a list of category ids',
+      ])
+      expect(problemsOf(nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['person', 'human', 'person'], adjectives: ['dobrý'] }))).toEqual([
+        `noun "advokát": "human" is not a category (${KNOWN})`,
+        'noun "advokát": the category "person" is there twice',
+      ])
+    })
+
     it("a noun's ins-pl has a variant with the dual remark, which this quiz does not handle yet", () => {
-      expect(problemsOf(pairingWith({ noun: 'noha', gender: 'ž.', adjectives: ['dlouhý'] }))).toEqual([
+      expect(problemsOf(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'], adjectives: ['dlouhý'] }))).toEqual([
         'noun "noha" has a dual variant in ins-pl (nohama), which this quiz does not handle yet',
       ])
     })
@@ -188,6 +247,22 @@ describe('joinAdjectivesWithNouns', () => {
       ])
     })
 
+    it("a governing verb's categories are empty, hold an id that is not a category, or hold one twice", () => {
+      const wrong = [
+        { verb: 'být', subject: 'to', case: 'nom', show: { '3sg': 'je' }, categories: [] },
+        { verb: 'bát se', case: 'gen', categories: ['person', 'human'] },
+        { verb: 'pomáhat', case: 'dat', categories: ['person', 'animal', 'person'] },
+        ...governingVerbs.filter((entry) => !['být', 'bát se', 'pomáhat'].includes(entry.verb)),
+      ] as unknown as GoverningVerb[]
+      const { items, problems } = joinAdjectivesWithNouns(inputs({ governingVerbs: wrong }))
+      expect(items).toEqual([])
+      expect(problems).toEqual([
+        'governing verb "být": categories must not be empty (leave it out instead)',
+        `governing verb "bát se": "human" is not a category (${KNOWN})`,
+        'governing verb "pomáhat": the category "person" is there twice',
+      ])
+    })
+
     it('a case other than the vocative has no governing verb', () => {
       const onlyThree = governingVerbs.filter((entry) => ['nom', 'dat', 'loc'].includes(entry.case))
       expect(problemsOf({ governingVerbs: onlyThree })).toEqual([
@@ -197,15 +272,20 @@ describe('joinAdjectivesWithNouns', () => {
       ])
     })
 
-    it('the pairing is not a list of nouns, or names a noun twice', () => {
-      expect(problemsOf({ pairing: { noun: 'dítě' } })).toEqual(['the pairing must be a list of nouns'])
-      expect(problemsOf(pairingWith('dítě', { gender: 's.', adjectives: ['malý'] }))).toEqual([
-        'pairing entry 1 must be an object with a noun, its gender and its adjectives',
-        'pairing entry 2 has no noun',
+    it('the noun list is not a list of nouns, or names a noun twice', () => {
+      expect(problemsOf({ nounList: { noun: 'dítě' } })).toEqual(['the noun list must be a list of nouns'])
+      expect(problemsOf(nounListWith('dítě', { gender: 's.', adjectives: ['malý'] }))).toEqual([
+        'noun list entry 1 must be an object with a noun, its gender, its categories and its adjectives',
+        'noun list entry 2 has no noun',
       ])
-      expect(problemsOf(pairingWith({ noun: 'dítě', gender: 's.', adjectives: ['malý'] }, { noun: 'dítě', gender: 's.', adjectives: ['velký'] }))).toEqual([
-        'noun "dítě" is in the pairing twice',
-      ])
+      expect(
+        problemsOf(
+          nounListWith(
+            { noun: 'dítě', gender: 's.', categories: ['person'], adjectives: ['malý'] },
+            { noun: 'dítě', gender: 's.', categories: ['person'], adjectives: ['velký'] },
+          ),
+        ),
+      ).toEqual(['noun "dítě" is in the noun list twice'])
     })
 
     it('an input dataset item breaks its own contract, which check-data reports in full', () => {

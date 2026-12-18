@@ -26,12 +26,14 @@ export type AdjectiveNounItem = PairedNounItem | GoverningVerbItem
 /**
  * What the quiz needs of an item: a noun (`kind: 'noun'`) or a governing verb (`kind: 'verb'`).
  *
- * A noun has a non-empty `prompt` and `gender`, an optional non-empty `pluralGender`, a non-empty list of `adjectives`
- * (each a non-empty text, none twice) and `cells`: at least one, with ids among the noun quiz's cell ids, in their order
- * and without repeats, each with at least one variant and no remarks (this quiz shows none).
+ * A noun has a non-empty `prompt` and `gender`, an optional non-empty `pluralGender`, `categories` (a list of ids of
+ * `CATEGORIES`, none twice, empty for a noun with no category), a non-empty list of `adjectives` (each a non-empty text,
+ * none twice) and `cells`: at least one, with ids among the noun quiz's cell ids, in their order and without repeats,
+ * each with at least one variant and no remarks (this quiz shows none).
  *
- * A verb has a non-empty `verb`, an optional non-empty `subject` and `preposition`, a `case` among `GOVERNING_CASES`
- * and `forms`, a non-empty text for each of `PERSONS`. Other properties are ignored.
+ * A verb has a non-empty `verb`, an optional non-empty `subject` and `preposition`, a `case` among `GOVERNING_CASES`,
+ * optional `categories` (then a non-empty list of ids of `CATEGORIES`, none twice) and `forms`, a non-empty text for
+ * each of `PERSONS`. Other properties are ignored.
  */
 export const adjectiveNounContract: Contract<AdjectiveNounItem> = {
   validateItem: (value) => sentenceItemProblems(value, nounProblems),

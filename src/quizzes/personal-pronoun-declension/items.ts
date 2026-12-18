@@ -37,12 +37,14 @@ export type PersonalPronounItem = SentenceNounItem | PronounVerbItem
  * What the quiz needs of an item: a noun (`kind: 'noun'`) or a governing verb (`kind: 'verb'`).
  *
  * A noun is as in demonstratives with nouns: a non-empty `prompt` and `gender`, an optional non-empty `pluralGender`,
- * and `cells`: at least one, with ids among the noun quiz's cell ids but the vocative ones, in their order and without
- * repeats, each with at least one variant and no remarks (no noun remark is shown).
+ * `categories` (a list of ids of `CATEGORIES`, none twice, empty for a noun with no category), and `cells`: at least
+ * one, with ids among the noun quiz's cell ids but the vocative ones, in their order and without repeats, each with at
+ * least one variant and no remarks (no noun remark is shown).
  *
  * A verb is as in the other sentence quizzes: a non-empty `verb`, an optional non-empty `subject` and `preposition`, a
- * `case` among `GOVERNING_CASES` and `forms`, a non-empty text for each person. A reflexive verb, one whose last word is
- * `se` or `si`, also has that word as its `reflexive`, and no other verb has one. Other properties are ignored.
+ * `case` among `GOVERNING_CASES`, optional `categories` (then a non-empty list of ids of `CATEGORIES`, none twice) and
+ * `forms`, a non-empty text for each person. A reflexive verb, one whose last word is `se` or `si`, also has that word
+ * as its `reflexive`, and no other verb has one. Other properties are ignored.
  */
 export const personalPronounContract: Contract<PersonalPronounItem> = {
   validateItem: (value) =>

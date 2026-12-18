@@ -6,6 +6,7 @@ const noun = {
   prompt: 'dítě',
   gender: 's.',
   pluralGender: 'ž.',
+  categories: ['person'],
   cells: [
     { id: 'nom-sg', acceptedForms: [{ value: 'dítě' }] },
     { id: 'dat-sg', acceptedForms: [{ value: 'dítěti' }] },
@@ -15,6 +16,8 @@ const noun = {
 const forms = { '1sg': 'mluvím', '2sg': 'mluvíš', '3sg': 'mluví', '1pl': 'mluvíme', '2pl': 'mluvíte', '3pl': 'mluví' }
 const verb = { kind: 'verb', verb: 'mluvit', preposition: 'o', case: 'loc', forms }
 const check = (value: unknown) => demonstrativeNounContract.validateItem(value)
+const KNOWN =
+  'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
 
 describe('demonstrativeNounContract', () => {
   it('accepts a noun with its gender and cells, and a governing verb with its forms, with or without the optional parts', () => {
@@ -38,6 +41,25 @@ describe('demonstrativeNounContract', () => {
     expect(check({ ...noun, pluralGender: 3 })).toEqual(['pluralGender must be text'])
   })
 
+  it('accepts a noun with several categories, and one with no category', () => {
+    expect(check({ ...noun, categories: ['group', 'building'] })).toEqual([])
+    expect(check({ ...noun, categories: [] })).toEqual([])
+  })
+
+  it('refuses a noun without its categories, or with categories that are not a list', () => {
+    const { categories: _categories, ...withoutCategories } = noun
+    expect(check(withoutCategories)).toEqual(['categories must be a list of category ids'])
+    expect(check({ ...noun, categories: 'person' })).toEqual(['categories must be a list of category ids'])
+  })
+
+  it('refuses a noun with an id that is not a category, naming it and the categories, or with a category twice', () => {
+    expect(check({ ...noun, categories: ['person', 'human', 7] })).toEqual([
+      `"human" is not a category (${KNOWN})`,
+      `7 is not a category (${KNOWN})`,
+    ])
+    expect(check({ ...noun, categories: ['person', 'animal', 'person', 'person'] })).toEqual(['the category "person" is there twice'])
+  })
+
   it('refuses a vocative cell, which this quiz never asks', () => {
     const vocative = { id: 'voc-sg', acceptedForms: [{ value: 'dítě' }] }
     expect(check({ ...noun, cells: [noun.cells[0], vocative] })).toEqual([
@@ -52,6 +74,17 @@ describe('demonstrativeNounContract', () => {
     expect(check({ ...noun, cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'dítěti', remarks: ['non-final'] }] }] })).toEqual([
       'cell dat-sg has a variant with remarks, which this quiz type does not show',
     ])
+  })
+
+  it('accepts a verb with the categories it fits', () => {
+    expect(check({ ...verb, categories: ['person', 'animal'] })).toEqual([])
+  })
+
+  it('refuses a verb whose categories are empty, not a list, hold an id that is not a category, or hold one twice', () => {
+    expect(check({ ...verb, categories: [] })).toEqual(['categories must not be empty (leave it out instead)'])
+    expect(check({ ...verb, categories: 'person' })).toEqual(['categories must be a list of category ids'])
+    expect(check({ ...verb, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN})`])
+    expect(check({ ...verb, categories: ['person', 'person'] })).toEqual(['the category "person" is there twice'])
   })
 
   it('refuses a verb as adjectives with nouns does: no verb, or the vocative', () => {

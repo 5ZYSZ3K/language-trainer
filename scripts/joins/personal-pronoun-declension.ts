@@ -19,9 +19,9 @@ export interface PersonalPronounJoinInputs extends SentenceJoinInputs {
 }
 
 /**
- * The dataset of personal pronouns, joined from the pairing (its nouns only: the adjectives are not read), the noun and
- * verb datasets and the governing verbs (see joinSentenceQuiz): the nouns in pairing order, each without its vocative
- * cells, which this quiz never asks, as demonstratives with nouns makes them; then the verbs in module order, each with
+ * The dataset of personal pronouns, joined from the noun list (its adjectives are not read), the noun and verb datasets
+ * and the governing verbs (see joinSentenceQuiz): the nouns in noun list order, each without its vocative cells, which
+ * this quiz never asks, as demonstratives with nouns makes them; then the verbs in module order, each with
  * a reflexive verb's particle kept apart from its forms. Besides what every sentence quiz's join refuses, nothing is
  * made, and every problem is listed, if the table gives no form for a cell a noun has in some position, a plural gender
  * is not one the table knows, or a reflexive verb's form does not end with its particle.
@@ -59,9 +59,8 @@ const REFLEXIVE_APART: SentenceVerbRules<PronounVerbItem> = {
 }
 
 /**
- * `npm run join:cs:personal-pronouns`: the Czech personal pronouns, from the nouns of
- * `lists/cs/adjective-noun-declension.json`, `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the
- * Czech governing verbs.
+ * `npm run join:cs:personal-pronouns`: the Czech personal pronouns, from `lists/cs/sentence-nouns.json`,
+ * `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the Czech governing verbs.
  */
 export const czechPersonalPronouns: Join = czechSentenceJoin({
   quizType: 'personal-pronoun-declension',

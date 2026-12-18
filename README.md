@@ -49,12 +49,12 @@ owner runs by hand.
    they are the only copy, so commit them after a scrape.
 2. **Join.** `npm run join:cs:adjectives` makes the joined dataset of adjectives with nouns,
    `data/cs/language-trainer/adjective-noun-declension.json`, from committed inputs alone: the noun dataset, the verb
-   dataset, the pairing [`lists/cs/adjective-noun-declension.json`](lists/cs/adjective-noun-declension.json) and the
-   governing verbs. `npm run join:cs:demonstratives` makes the one of demonstratives with nouns,
+   dataset, the noun list [`lists/cs/sentence-nouns.json`](lists/cs/sentence-nouns.json) and the governing verbs.
+   `npm run join:cs:demonstratives` makes the one of demonstratives with nouns,
    `data/cs/language-trainer/demonstrative-noun-declension.json`, `npm run join:cs:personal-pronouns` the one of
    personal pronouns, `data/cs/language-trainer/personal-pronoun-declension.json`, and `npm run join:cs:possessives`
    the one of possessives with nouns, `data/cs/language-trainer/possessive-noun-declension.json`, from the same inputs,
-   the pairing's adjectives aside. Run all four after a noun or verb scrape, or after editing the pairing or the
+   the noun list's adjectives aside. Run all four after a noun or verb scrape, or after editing the noun list or the
    governing verbs, and commit the result. They fetch nothing.
 3. **Build.** `npm run build` type-checks, runs `scripts/check-data.ts` (it fails the build on an invalid
    dataset, when no dataset holds any item, or when a joined dataset is out of step with its inputs), then Vite
@@ -86,7 +86,7 @@ To put a new version on the site:
 ```sh
 npm run scrape:cs:verbs               # only if a list changed or words are missing
 npm run scrape:cs:nouns               # (one per list)
-npm run join:cs:adjectives            # after any scrape, or an edit of the pairing or the governing verbs
+npm run join:cs:adjectives            # after any scrape, or an edit of the noun list or the governing verbs
 npm run join:cs:demonstratives        # (one per joined dataset)
 npm run join:cs:personal-pronouns
 npm run join:cs:possessives
@@ -107,9 +107,10 @@ words. Only the scraper and the joins read lists; the page picks words from the 
 (`lists/cs/vocabulary/` is raw material, not read by anything.)
 
 The nouns of the sentence quizzes (adjectives with nouns, demonstratives with nouns, personal pronouns and possessives
-with nouns), and the adjectives each may be paired with, are in
-[`lists/cs/adjective-noun-declension.json`](lists/cs/adjective-noun-declension.json) (see *Data*); every noun there
-must be an item of the noun dataset, so add it to the noun list and scrape it first. Then run
+with nouns) are in the noun list, [`lists/cs/sentence-nouns.json`](lists/cs/sentence-nouns.json) (see *Data*), each
+with its gender, its `categories` and the adjectives it may be paired with. A new noun needs its `categories`: the ids
+of the table in *Data* that say what it names, or an empty list if it fits none (the key is always there). Every noun
+there must be an item of the noun dataset, so add it to `lists/cs/noun-declension.txt` and scrape it first. Then run
 `npm run join:cs:adjectives`, `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns` and
 `npm run join:cs:possessives`.
 
@@ -182,15 +183,56 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
   headings `vid aspekt:`, `způsob tryb:` and `rod rodzaj:` are items like the words after them; words that are the same
   in both languages stay; and the forms are accepted as the handout writes them, in no other word order (`čas
   přítomný`, not `přítomný čas`).
+- **Categories** (`CATEGORIES` in `src/quizzes/adjective-noun-declension/categories.ts`): what kind of thing a noun of
+  a sentence quiz names (see the glossary). A category is an id only: the page never shows it, it has no UI text, and
+  it is not per learned language. [`docs/sentence-categories.md`](docs/sentence-categories.md) describes each one and
+  says how to choose a noun's.
+
+  | Category | Holds | Examples |
+  |---|---|---|
+  | `person` | people and human-like beings | `advokát`, `babička`, `čert` |
+  | `animal` | animals | `pes`, `motýl`, `mládě` |
+  | `group` | people acting as one: organisations, institutions | `policie`, `mafie`, `banka` |
+  | `plant` | plants and fungi | `bříza`, `květina`, `hřib` |
+  | `body-part` | parts of a body | `nos`, `krk`, `chvost` |
+  | `thing` | objects one can hold or move | `nůž`, `kufr`, `okno` |
+  | `vehicle` | what one travels in or on | `auto`, `loď`, `kolo` |
+  | `clothing` | what one wears | `čepice`, `kožich`, `plášť` |
+  | `food` | things eaten | `chléb`, `guláš`, `jablko` |
+  | `drink` | things drunk | `čaj`, `pivo`, `mléko` |
+  | `substance` | materials and masses | `dřevo`, `písek`, `nafta` |
+  | `building` | buildings and rooms one is in (`v`, `do`) | `dům`, `kino`, `kuchyně` |
+  | `area` | areas one is in (`v`, `do`) | `les`, `město`, `Evropa` |
+  | `site` | places one is on (`na`), built or not | `pošta`, `nádraží`, `náměstí`, `ostrov` |
+  | `water` | bodies of water | `moře`, `jezero`, `potok` |
+  | `event` | occasions one takes part in and comes back from | `koncert`, `oslava`, `mše` |
+  | `time` | days, seasons, periods | `pondělí`, `léto`, `hodina` |
+  | `work` | something written, said, drawn, composed or filmed | `kniha`, `film`, `otázka` |
+  | `language` | languages | `čeština`, `polština` |
+  | `field` | fields of study, arts, sports and movements | `biologie`, `hudba`, `hokej` |
+  | `term` | grammar terms | `dativ`, `koncovka`, `hláska` |
+  | `idea` | what is laid down or held and can be agreed with: rules, goals, views | `pravidlo`, `cíl`, `pohled` |
+  | `trouble` | bad things one fights and can beat: problems, ills, dangers | `problém`, `hlad`, `dluh` |
+  | `measure` | units, money, numbers | `litr`, `koruna`, `milion` |
+  | `phenomenon` | what is seen in the sky or the weather, and fire | `mlha`, `duha`, `oheň` |
+
+  A noun has any number of them, usually one or two, and may have none: its `categories` is then an empty list. The
+  same module holds the **fit rule** (`verbFitsNoun`, `adjectiveFitsNoun`), pure and tested. **A governing verb fits a
+  noun** when it has no `categories`, or when its `categories` and the noun's share at least one. **An adjective fits a
+  noun** when it names the noun, or when its `categories` and the noun's share at least one. So a noun with no category
+  is fitted only by a governing verb without `categories` and by an adjective that names it. There is no hierarchy, no
+  exclusion list and no weighting. The list, the table above and each noun's categories are the owner's (#30).
 - **Adjectives with nouns** (`data/cs/language-trainer/adjective-noun-declension.json`, `manual: true` because no
   adapter makes it): a **joined dataset**, made by `npm run join:cs:adjectives` (`scripts/joins/`) and committed like
   every other dataset. Its inputs, all committed:
-  - **The pairing**, [`lists/cs/adjective-noun-declension.json`](lists/cs/adjective-noun-declension.json), the list
-    that alone decides which nouns the dataset holds: `[{ "noun": "dítě", "gender": "s.", "plural-gender": "ž.",
-    "adjectives": ["boží", "hladový", …] }, …]`, with the adjectives each noun may be paired with. `plural-gender` is
-    there only where the plural agrees in another gender than the noun (`dítě`, `dóže`).
-  - **`cs/prirucka/noun-declension`**: each paired noun's cells and gender; **`cs/prirucka/verb-present-tense`**: the
-    forms of the governing verbs.
+  - **The noun list**, [`lists/cs/sentence-nouns.json`](lists/cs/sentence-nouns.json), the list that alone decides
+    which nouns the dataset holds: `[{ "noun": "dítě", "gender": "s.", "plural-gender": "ž.", "categories": ["person"],
+    "adjectives": ["boží", "hladový", …] }, …]`, with each noun's categories and the adjectives it may be paired with.
+    `plural-gender` is there only where the plural agrees in another gender than the noun (`dítě`, `dóže`).
+    `categories` is always there: a list of category ids, each once, and an empty list for a noun with no category
+    (`zdraví`).
+  - **`cs/prirucka/noun-declension`**: the cells and gender of each noun of the noun list;
+    **`cs/prirucka/verb-present-tense`**: the forms of the governing verbs.
   - **The governing verbs**, `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` (one module per learned
     language): each a verb of the verb dataset, the case it is always followed by (`nom`, `gen`, `dat`, `acc`, `loc` or
     `ins`) and at most one preposition: a non-syllabic preposition (`v`, `s`, `k`, `z`) or a syllabic preposition
@@ -209,63 +251,75 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
     `zvítězit nad` and `ležet pod` (instrumental), judged the same way. `před`, `nad` and `pod` also take the accusative
     of direction (`před dům`), so they are there only with verbs that can't express direction: not `jít před`,
     `jít pod`, `utíkat před`, `sednout si pod`, `skočit pod`, `letět nad` or `pracovat pod` (`pod vedením`,
-    `pod cenu`), which take both cases. Only the joins and `check-data` read it; the page gets the verbs from the
-    dataset.
+    `pod cenu`), which take both cases. An entry may also name the categories it fits (`categories`, a non-empty list
+    of category ids, each once); an entry without `categories` fits every noun, a noun with no category too. No Czech
+    entry names any yet: giving the verbs their categories is the owner's (#32). Only the joins and `check-data` read
+    it; the page gets the verbs from the dataset.
 
-  Its items are the nouns, in pairing order, then the verbs, in module order: `{ "kind": "noun", "prompt": "dítě",
-  "gender": "s.", "pluralGender": "ž.", "adjectives": ["boží", …], "cells": [ { "id": "nom-sg", "acceptedForms": [{
-  "value": "dítě" }] }, … ] }` and `{ "kind": "verb", "verb": "mluvit", "preposition": "o", "case": "loc", "forms": {
-  "1sg": "mluvím", "2sg": "mluvíš", "3sg": "mluví", "1pl": "mluvíme", "2pl": "mluvíte", "3pl": "mluví" } }`; a verb with
-  a subject has it too (`"subject": "to"`), a non-syllabic preposition is kept in its non-syllabic form (`"preposition":
-  "s"`) and a syllabic preposition in its form without e (`"preposition": "před"`). A noun's gender is the noun
-  dataset's, `pluralGender` is the pairing's `plural-gender` (only when it is given), and its `cells` are its noun
-  dataset cells, every case included, without the variants marked `non-final` (the noun ends the phrase, so *advokát*'s
-  `dat-sg` is just `advokátovi`) and without any remark (this quiz shows none). A verb's `forms` hold one form per
-  person: the verb dataset's first variant, unless the entry names another. The contract checks both shapes, and keeps a
-  noun's key (`noun:<prompt>`) apart from a verb's (`verb:<verb>`, plus `+<preposition>`). The adjective forms are not
-  data: the language's adjective declension generator decides them
+  Its items are the nouns, in noun list order, then the verbs, in module order: `{ "kind": "noun", "prompt": "dítě",
+  "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "adjectives": ["boží", …], "cells": [ { "id":
+  "nom-sg", "acceptedForms": [{ "value": "dítě" }] }, … ] }` and `{ "kind": "verb", "verb": "mluvit", "preposition":
+  "o", "case": "loc", "forms": { "1sg": "mluvím", "2sg": "mluvíš", "3sg": "mluví", "1pl": "mluvíme", "2pl": "mluvíte",
+  "3pl": "mluví" } }`; a verb with a subject has it too (`"subject": "to"`), a non-syllabic preposition is kept in its
+  non-syllabic form (`"preposition": "s"`) and a syllabic preposition in its form without e (`"preposition": "před"`).
+  A noun's gender is the noun dataset's, `pluralGender` is the noun list's `plural-gender` (only when it is given), its
+  `categories` are the noun list's, in its order (an empty list for a noun with no category), and its `cells` are its
+  noun dataset cells, every case included, without the variants marked `non-final` (the noun ends the phrase, so
+  *advokát*'s `dat-sg` is just `advokátovi`) and without any remark (this quiz shows none). A verb's `forms` hold one
+  form per person: the verb dataset's first variant, unless the entry names another. A verb has `categories`, between
+  its `case` and its `forms`, only when its governing verb names some: `{ "kind": "verb", "verb": "pomáhat", "case":
+  "dat", "categories": ["person", "animal"], "forms": { … } }`. The contract checks both shapes (a noun's `categories`
+  must be a list of category ids, none twice; a verb's, where it has them, the same and not empty), and keeps a noun's
+  key (`noun:<prompt>`) apart from a verb's (`verb:<verb>`, plus `+<preposition>`). The adjective forms are not data:
+  the language's adjective declension generator decides them
   (`src/quizzes/adjective-noun-declension/declension-of-adjectives_with_nouns.ts`, the owner's, for Czech).
 
   The join writes the file laid out by Prettier and replaced in one step, as the scraper does. It writes nothing,
-  lists every problem and exits 1 if a pairing noun is not a noun of the noun dataset, has no gender there or another
-  gender there; a noun's adjective list is empty or repeats an adjective; declining one of a noun's adjectives throws
-  (or gives no form) in any cell the noun has; a `plural-gender` is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`; a
-  noun's `ins-pl` has a variant with the `dual` remark (the dual is not designed for this quiz yet); a governing verb is
-  not a verb of the verb dataset, or names a variant the verb does not have; or a case other than the vocative has no
-  governing verb. It also refuses a pairing that is not a list of nouns or names a noun twice, an input dataset item
-  that breaks its own contract, and anything it makes that breaks this quiz's contract.
+  lists every problem and exits 1 if a noun of the noun list is not a noun of the noun dataset, has no gender there or
+  another gender there; a noun's `categories` is missing, is not a list, holds an id that is not a category (the problem
+  names the id and the categories there are) or holds one twice (an empty list stops nothing: it is a noun with no
+  category); a noun's adjective list is empty or repeats an adjective; declining one of a noun's adjectives throws (or
+  gives no form) in any cell the noun has; a `plural-gender` is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`; a noun's
+  `ins-pl` has a variant with the `dual` remark (the dual is not designed for this quiz yet); a governing verb is not a
+  verb of the verb dataset, or names a variant the verb does not have; a governing verb's `categories` is empty, holds
+  an id that is not a category or holds one twice; or a case other than the vocative has no governing verb. It also
+  refuses a noun list that is not a list of nouns or names a noun twice, an input dataset item that breaks its own
+  contract, and anything it makes that breaks this quiz's contract.
 - **Demonstratives with nouns** (`data/cs/language-trainer/demonstrative-noun-declension.json`, `manual: true`): a
   joined dataset too, made by `npm run join:cs:demonstratives` from the inputs of adjectives with nouns, which the
-  sentence quizzes share: the pairing's nouns, genders and plural genders (its adjectives are not read),
+  sentence quizzes share: the noun list's nouns, genders, plural genders and categories (its adjectives are not read),
   `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the same governing verbs module, unchanged.
 
-  Its items are the nouns, in pairing order, then the verbs, in module order. A noun is `{ "kind": "noun", "prompt":
-  "dítě", "gender": "s.", "pluralGender": "ž.", "cells": [ … ] }`: the noun of adjectives with nouns without
-  `adjectives`, and without its vocative cells (`voc-sg`, `voc-pl`), because this quiz never asks them; its `non-final`
-  variants and every remark are dropped, as there. A verb is exactly the verb item of adjectives with nouns. The
-  contract checks both shapes (a noun with a vocative cell is refused) and keeps a noun's key apart from a verb's, as
-  there. The pronoun's forms are not data: the language's demonstrative pronoun table decides them
+  Its items are the nouns, in noun list order, then the verbs, in module order. A noun is `{ "kind": "noun", "prompt":
+  "dítě", "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "cells": [ … ] }`: the noun of adjectives with
+  nouns without `adjectives`, and without its vocative cells (`voc-sg`, `voc-pl`), because this quiz never asks them;
+  its `non-final` variants and every remark are dropped, as there. A verb is exactly the verb item of adjectives with
+  nouns. The contract checks both shapes (a noun with a vocative cell is refused) and keeps a noun's key apart from a
+  verb's, as there. The pronoun's forms are not data: the language's demonstrative pronoun table decides them
   (`src/quizzes/demonstrative-noun-declension/pointing-pronouns.ts`, the owner's, used as it is, for Czech).
 
   The join writes the file as the other join does. It writes nothing, lists every problem and exits 1 on the refusals
-  of adjectives with nouns that are not about adjectives: a pairing noun that is not a noun of the noun dataset, has no
-  gender there or another gender there; a `plural-gender` that is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`; a
-  noun's `ins-pl` with a variant with the `dual` remark; a governing verb that is not a verb of the verb dataset, or
-  names a variant the verb does not have; a case other than the vocative with no governing verb; a pairing that is not
-  a list of nouns or names a noun twice; an input dataset item that breaks its own contract; and anything it makes that
-  breaks this quiz's contract. It also refuses a noun one of whose cells the table gives no form for.
+  of adjectives with nouns that are not about adjectives: a noun of the noun list that is not a noun of the noun
+  dataset, has no gender there or another gender there; a noun's `categories` that is missing, is not a list, holds an
+  id that is not a category or holds one twice; a `plural-gender` that is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`;
+  a noun's `ins-pl` with a variant with the `dual` remark; a governing verb that is not a verb of the verb dataset, or
+  names a variant the verb does not have; a governing verb's `categories` that is empty, holds an id that is not a
+  category or holds one twice; a case other than the vocative with no governing verb; a noun list that is not a list of
+  nouns or names a noun twice; an input dataset item that breaks its own contract; and anything it makes that breaks
+  this quiz's contract. It also refuses a noun one of whose cells the table gives no form for.
 - **Personal pronouns** (`data/cs/language-trainer/personal-pronoun-declension.json`, `manual: true`): a joined dataset
   too, made by `npm run join:cs:personal-pronouns` from the same inputs as demonstratives with nouns.
 
-  Its items are the nouns, in pairing order, then the verbs, in module order. A noun is exactly the noun of
-  demonstratives with nouns: no `adjectives`, no vocative cells, no `non-final` variants and no remarks. A verb is the
-  verb item of adjectives with nouns, except that a reflexive verb, one whose prompt's last word is `se` or `si`, keeps
-  that particle apart from its forms, so that a sentence can put it second (`Advokáta se bojím.`): `{ "kind": "verb",
-  "verb": "bát se", "reflexive": "se", "case": "gen", "forms": { "1sg": "bojím", "2sg": "bojíš", … } }`. The join cuts
-  the particle off the end of every form. The contract checks both shapes (a noun with a vocative cell is refused, and
-  so is a `reflexive` that is not the last word of a reflexive verb, or a reflexive verb without one) and keeps a noun's
-  key apart from a verb's, as there. The pronoun's forms are not data: the language's personal pronoun table decides
-  them (`src/quizzes/personal-pronoun-declension/base-pronouns.ts`, the owner's, used as it is, for Czech).
+  Its items are the nouns, in noun list order, then the verbs, in module order. A noun is exactly the noun of
+  demonstratives with nouns: its `categories`, no `adjectives`, no vocative cells, no `non-final` variants and no
+  remarks. A verb is the verb item of adjectives with nouns, except that a reflexive verb, one whose prompt's last word
+  is `se` or `si`, keeps that particle apart from its forms, so that a sentence can put it second
+  (`Advokáta se bojím.`): `{ "kind": "verb", "verb": "bát se", "reflexive": "se", "case": "gen", "forms": { "1sg":
+  "bojím", "2sg": "bojíš", … } }`. The join cuts the particle off the end of every form. The contract checks both shapes
+  (a noun with a vocative cell is refused, and so is a `reflexive` that is not the last word of a reflexive verb, or a
+  reflexive verb without one) and keeps a noun's key apart from a verb's, as there. The pronoun's forms are not data:
+  the language's personal pronoun table decides them (`src/quizzes/personal-pronoun-declension/base-pronouns.ts`, the
+  owner's, used as it is, for Czech).
 
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
   demonstratives with nouns, with the personal pronoun's table in the demonstrative pronoun's: a noun one of whose cells
@@ -274,12 +328,12 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
 - **Possessives with nouns** (`data/cs/language-trainer/possessive-noun-declension.json`, `manual: true`): a joined
   dataset too, made by `npm run join:cs:possessives` from the same inputs as demonstratives with nouns.
 
-  Its items are exactly those of demonstratives with nouns: the nouns, in pairing order, without `adjectives`, vocative
-  cells, `non-final` variants or remarks, then the verbs, in module order, each the verb item of adjectives with nouns.
-  The contract checks both shapes as there (a noun with a vocative cell, or with a remark, is refused) and keeps a
-  noun's key apart from a verb's. The pronoun's forms and their remarks (`mí`, *less common*) are not data: the
-  language's possessive pronoun table decides them (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`, the
-  owner's, used as it is, for Czech).
+  Its items are exactly those of demonstratives with nouns: the nouns, in noun list order, with their `categories` and
+  without `adjectives`, vocative cells, `non-final` variants or remarks, then the verbs, in module order, each the verb
+  item of adjectives with nouns. The contract checks both shapes as there (a noun with a vocative cell, or with a
+  remark, is refused) and keeps a noun's key apart from a verb's. The pronoun's forms and their remarks (`mí`, *less
+  common*) are not data: the language's possessive pronoun table decides them
+  (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`, the owner's, used as it is, for Czech).
 
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
   demonstratives with nouns, with the possessive pronoun table in the demonstrative pronoun's: a noun one of whose cells
@@ -509,8 +563,9 @@ The tests run the same logic against a temporary git repository; they never touc
 ```
 index.html, vite.config.ts, tsconfig.json   the page's HTML, the Vite / Vitest and the TypeScript configuration
 lists/<language>/<quiz type>.txt      scraper input (comma-separated entries)
-lists/<language>/<quiz type>.json     a join's input: the pairing of nouns with adjectives, which the joins of every
-                                      sentence quiz read; only the scraper and the joins read lists
+lists/<language>/sentence-nouns.json  a join's input: the noun list, the nouns of the sentence quizzes with their
+                                      categories and their adjectives, which the joins of every sentence quiz read;
+                                      only the scraper and the joins read lists
 data/<language>/<source>/<quiz type>.json   the committed datasets
 source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.json
                                       each dataset's committed side files: source material, never shipped
@@ -532,7 +587,9 @@ src/
                governing verbs of each learned language (governing-verbs.<id>.ts, read only by the joins), what fills
                its first blank (draw.ts, page.ts) and its mount (mount.ts). It also holds what every sentence quiz
                shares, each part taking the cases the quiz offers, its texts and its meters: the items and their
-               contract checks (sentence-items.ts), the keys that every Czech adapter looks a form up by in the
+               contract checks (sentence-items.ts), the categories of the nouns, with the fit rule, which says whether
+               a governing verb or an adjective fits a noun, and the checks of a list of categories (categories.ts),
+               the keys that every Czech adapter looks a form up by in the
                owner's files (grammar-keys.cs.ts), the preposition rule of each learned language, which picks the
                form of a non-syllabic or syllabic preposition for each sentence (prepositions.ts; Czech's is
                prepositions.cs.ts, with its table of SYN2020 counts in prepositions.cs.corpus.ts),
@@ -635,6 +692,11 @@ typed lists; nothing is discovered dynamically.
   makes the nouns of a quiz without the vocative, from the lookups of its word in a form, one per pronoun or position,
   and refuses a noun with a cell where one gives no form) and `SentenceVerbRules` (`VERBS_AS_THEY_ARE` takes the
   governing verb items as they are); a Czech one's `Join` is made by `czechSentenceJoin`.
+- **A category** (see the glossary). Add its id to `CATEGORIES`
+  (`src/quizzes/adjective-noun-declension/categories.ts`) and its row to the table in *Data*: a test compares the two.
+  Nothing else changes: the contracts and the joins then accept the id in a noun's `categories` and a governing verb's,
+  and it has no UI text. Describe it in `docs/sentence-categories.md`, give it to the nouns it holds in the noun list,
+  and run the four joins.
 - **A source.** (It shows up in the selector as soon as a second source provides something for the language.)
   Add `src/sources/<id>.ts` (name, url, trust, license, attribution, `provides`) and register it
   in `src/sources/index.ts`. Add `scraper/sources/<id>/` with a request policy and one adapter per provided

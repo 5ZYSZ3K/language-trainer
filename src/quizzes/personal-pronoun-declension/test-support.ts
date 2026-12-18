@@ -46,13 +46,31 @@ export const vrátitSeOd = verb('vrátit se', 'gen', ['vrátím', 'vrátíš', '
 export const státPřed = verb('stát', 'ins', ['stojím', 'stojíš', 'stojí', 'stojíme', 'stojíte', 'stojí'], { preposition: 'před' })
 
 /** Inanimate masculine, with its dative singular only: `ke klíči`. */
-export const klíč: SentenceNounItem = { kind: 'noun', prompt: 'klíč', gender: 'm. neživ.', cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'klíči' }] }] }
+export const klíč: SentenceNounItem = {
+  kind: 'noun',
+  prompt: 'klíč',
+  gender: 'm. neživ.',
+  categories: ['thing'],
+  cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'klíči' }] }],
+}
 
 /** Inanimate masculine, with its genitive singular only: `ode dne`, the form with e alone. */
-export const den: SentenceNounItem = { kind: 'noun', prompt: 'den', gender: 'm. neživ.', cells: [{ id: 'gen-sg', acceptedForms: [{ value: 'dne' }] }] }
+export const den: SentenceNounItem = {
+  kind: 'noun',
+  prompt: 'den',
+  gender: 'm. neživ.',
+  categories: ['time'],
+  cells: [{ id: 'gen-sg', acceptedForms: [{ value: 'dne' }] }],
+}
 
 /** Feminine, with its locative singular only: `v(e) hmotě`, both forms (8 | 26 in SYN2020). */
-export const hmota: SentenceNounItem = { kind: 'noun', prompt: 'hmota', gender: 'ž.', cells: [{ id: 'loc-sg', acceptedForms: [{ value: 'hmotě' }] }] }
+export const hmota: SentenceNounItem = {
+  kind: 'noun',
+  prompt: 'hmota',
+  gender: 'ž.',
+  categories: ['substance'],
+  cells: [{ id: 'loc-sg', acceptedForms: [{ value: 'hmotě' }] }],
+}
 
 /** A governing verb of every case, as the Czech module has them. */
 export const verbs: PronounVerbItem[] = [být, bátSe, bydletU, pomáhat, věřit, děkovat, bojovatProti, vidět, dívatSeNa, mluvitO, hýbat]

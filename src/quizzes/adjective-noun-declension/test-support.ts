@@ -1,6 +1,7 @@
 import type { GoverningCase, GoverningVerbItem, PairedNounItem } from './items'
 
-// Small items of adjectives with nouns, as the join makes them, for the tests of the draw and the page.
+// Small items of adjectives with nouns, as the join makes them, for the tests of the draw and the page. The nouns have
+// the categories the noun list gives them.
 
 const cells = (forms: Record<string, string | string[]>) =>
   Object.entries(forms).map(([id, values]) => ({ id, acceptedForms: [values].flat().map((value) => ({ value })) }))
@@ -9,6 +10,7 @@ export const advokát: PairedNounItem = {
   kind: 'noun',
   prompt: 'advokát',
   gender: 'm. živ.',
+  categories: ['person'],
   adjectives: ['dobrý', 'chytrý'],
   cells: cells({
     'nom-sg': 'advokát',
@@ -33,15 +35,17 @@ export const dveře: PairedNounItem = {
   kind: 'noun',
   prompt: 'dveře',
   gender: 'ž.',
+  categories: ['thing'],
   adjectives: ['dřevěný'],
   cells: cells({ 'nom-pl': 'dveře', 'gen-pl': 'dveří', 'dat-pl': 'dveřím', 'acc-pl': 'dveře', 'voc-pl': 'dveře', 'loc-pl': 'dveřích', 'ins-pl': 'dveřmi' }),
 }
 
-/** Singular only. */
+/** Singular only, and a noun with no category. */
 export const zdraví: PairedNounItem = {
   kind: 'noun',
   prompt: 'zdraví',
   gender: 's.',
+  categories: [],
   adjectives: ['dobrý'],
   cells: cells({ 'nom-sg': 'zdraví', 'gen-sg': 'zdraví', 'dat-sg': 'zdraví', 'acc-sg': 'zdraví', 'voc-sg': 'zdraví', 'loc-sg': 'zdraví', 'ins-sg': 'zdravím' }),
 }

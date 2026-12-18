@@ -2,6 +2,7 @@ import type { Cell, Item } from '../../src/core/cell'
 import type { Contract } from '../../src/core/contract'
 import { isRecord } from '../../src/core/is-record'
 import { datasetPath, poolKey, type Pool } from '../../src/datasets/pool'
+import { categoriesProblems, fitCategoriesProblems, type Category } from '../../src/quizzes/adjective-noun-declension/categories'
 import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/governing-verbs'
 import { czechGoverningVerbs } from '../../src/quizzes/adjective-noun-declension/governing-verbs.cs'
 import {
@@ -18,8 +19,8 @@ import { nounCellId, nounDeclensionContract, partsOf, type NounItem, type NounRe
 import { verbPresentTenseContract } from '../../src/quizzes/verb-present-tense'
 import { parseInput, type Join, type JoinResult } from './join'
 
-// What the joins of the sentence quizzes share: they read the same pairing, noun and verb datasets and governing verbs,
-// and make the same governing verb items; each makes its nouns its own way (see SentenceNounRules).
+// What the joins of the sentence quizzes share: they read the same noun list, noun and verb datasets and governing
+// verbs, and make the same governing verb items; each makes its nouns its own way (see SentenceNounRules).
 
 /** A dataset the join reads: its name (the pool key), for the messages, and its items, as parsed. */
 export interface InputDataset {
@@ -29,22 +30,22 @@ export interface InputDataset {
 
 /** What every sentence quiz's join reads. */
 export interface SentenceJoinInputs {
-  /** The pairing list, as parsed: `[{ "noun", "gender", "plural-gender"?, ... }, ...]`. */
-  readonly pairing: unknown
-  /** The noun dataset: each paired noun's cells and gender. */
+  /** The noun list, as parsed: `[{ "noun", "gender", "plural-gender"?, "categories", ... }, ...]`. */
+  readonly nounList: unknown
+  /** The noun dataset: the cells and gender of each noun of the noun list. */
   readonly nouns: InputDataset
   /** The verb dataset: the forms of the governing verbs. */
   readonly verbs: InputDataset
   readonly governingVerbs: readonly GoverningVerb[]
 }
 
-/** How one sentence quiz makes its nouns from the pairing, beyond what they all share. */
+/** How one sentence quiz makes its nouns from the noun list, beyond what they all share. */
 export interface SentenceNounRules<Noun extends SentenceNounItem, Own> {
-  /** What a pairing entry must be, as the problem words it: `an object with ${entry}`. */
+  /** What a noun list entry must be, as the problem words it: `an object with ${entry}`. */
   readonly entry: string
   /** The genders a `plural-gender` may be: those the quiz's generator or table declines by. */
   readonly genders: readonly string[]
-  /** The quiz's own parts of a pairing entry (a noun's adjectives), adding every problem with them; undefined if they cannot be used. */
+  /** The quiz's own parts of a noun list entry (a noun's adjectives), adding every problem with them; undefined if they cannot be used. */
   own(entry: Record<string, unknown>, noun: string, problems: string[]): Own | undefined
   /** The quiz's item for a noun, from what every sentence quiz has of it and its own parts. */
   make(noun: SentenceNounItem, own: Own): Noun
@@ -73,16 +74,16 @@ export type WordLookups = (form: AgreementForm<GoverningCase>) => readonly WordL
 
 /**
  * The nouns of a sentence quiz whose first blank's word has no vocative (demonstratives with nouns, personal pronouns,
- * possessives with nouns): read from the pairing's nouns alone, not their adjectives, and each without its vocative
+ * possessives with nouns): read from the noun list's nouns alone, not their adjectives, and each without its vocative
  * cells, which the quiz never asks. A noun is refused at the first of its cells where `lookups`, given the form the word
  * takes there, throws or gives a lookup with no form but blanks; `word` names the word in the message (`the
  * demonstrative pronoun`).
  */
 export function nounsWithoutVocative(genders: readonly string[], word: string, lookups: WordLookups): SentenceNounRules<SentenceNounItem, true> {
   return {
-    entry: 'a noun and its gender',
+    entry: 'a noun, its gender and its categories',
     genders,
-    // Nothing of a pairing entry is read but the noun and its genders, which every sentence quiz reads.
+    // Nothing of a noun list entry is read but the noun, its genders and its categories, which every sentence quiz reads.
     own: () => true,
     make: ({ cells, ...noun }) => ({ ...noun, cells: cells.filter((cell) => isGoverningCase(partsOf(cell.id)?.caseId)) }),
     problems(item, noun) {
@@ -120,14 +121,17 @@ const DUAL = 'dual' satisfies NounRemarkCode
 const INS_PL = nounCellId('ins', 'pl')
 
 /**
- * The dataset of a sentence quiz, joined from the pairing, the noun and verb datasets and the governing verbs: the nouns
- * in pairing order (each made by `rules`, from its noun dataset cells without the variants marked `non-final` and
- * without any remark), then the verbs in module order (each made by `verbRules` from its GoverningVerbItem). A verb's
- * forms are the first variant of each person, unless the entry names another. Nothing is made, and every problem is
- * listed, if a pairing noun is not in the noun dataset or its gender differs there, a plural gender is not one of
- * `rules.genders`, a noun's `ins-pl` has a dual variant, the quiz's own checks fail (`rules.own`, `rules.problems`,
- * `verbRules.make`), a governing verb is not in the verb dataset or names a variant it lacks, a case other than the
- * vocative has no governing verb, or an item made breaks `contract`.
+ * The dataset of a sentence quiz, joined from the noun list, the noun and verb datasets and the governing verbs: the
+ * nouns in noun list order (each made by `rules`, from its noun dataset cells without the variants marked `non-final`
+ * and without any remark, with the noun list's categories), then the verbs in module order (each made by `verbRules`
+ * from its GoverningVerbItem). A verb's forms are the first variant of each person, unless the entry names another.
+ * Nothing is made, and every problem is listed, if a noun of the noun list is not in the noun dataset or its gender
+ * differs there, a plural gender is not one of `rules.genders`, a noun's `categories` are missing or not a list of
+ * categories, each once (an empty list is a noun with no category), a noun's `ins-pl` has a dual variant, the quiz's own
+ * checks fail (`rules.own`, `rules.problems`, `verbRules.make`), a governing verb is not in the verb dataset or names a
+ * variant it lacks, a governing verb's `categories` are empty or not a list of categories, each once, a case other than
+ * the vocative has no governing verb, or an item made breaks `contract`. A verb item has `categories` only when its
+ * governing verb does.
  */
 export function joinSentenceQuiz<Noun extends SentenceNounItem, Own, Verb extends GoverningVerbItem>(
   inputs: SentenceJoinInputs,
@@ -167,28 +171,28 @@ function byPrompt<T extends Item>(dataset: InputDataset, validate: (value: unkno
   return { valid, invalid }
 }
 
-function joinNouns<Noun extends SentenceNounItem, Own>({ pairing, nouns }: SentenceJoinInputs, rules: SentenceNounRules<Noun, Own>, problems: string[]): Noun[] {
-  if (!Array.isArray(pairing)) {
-    problems.push('the pairing must be a list of nouns')
+function joinNouns<Noun extends SentenceNounItem, Own>({ nounList, nouns }: SentenceJoinInputs, rules: SentenceNounRules<Noun, Own>, problems: string[]): Noun[] {
+  if (!Array.isArray(nounList)) {
+    problems.push('the noun list must be a list of nouns')
     return []
   }
   const { valid, invalid } = byPrompt<NounItem>(nouns, (value) => nounDeclensionContract.validateItem(value))
   const seen = new Set<string>()
   const joined: Noun[] = []
 
-  for (const [i, entry] of pairing.entries()) {
+  for (const [i, entry] of nounList.entries()) {
     if (!isRecord(entry)) {
-      problems.push(`pairing entry ${i + 1} must be an object with ${rules.entry}`)
+      problems.push(`noun list entry ${i + 1} must be an object with ${rules.entry}`)
       continue
     }
     const prompt = entry.noun
     if (typeof prompt !== 'string' || prompt.trim() === '') {
-      problems.push(`pairing entry ${i + 1} has no noun`)
+      problems.push(`noun list entry ${i + 1} has no noun`)
       continue
     }
     const noun = `noun ${JSON.stringify(prompt)}`
     if (seen.has(prompt)) {
-      problems.push(`${noun} is in the pairing twice`)
+      problems.push(`${noun} is in the noun list twice`)
       continue
     }
     seen.add(prompt)
@@ -201,7 +205,7 @@ function joinNouns<Noun extends SentenceNounItem, Own>({ pairing, nouns }: Sente
     } else if (item.gender === undefined) {
       problems.push(`${noun} has no gender in ${nouns.name}`)
     } else if (entry.gender !== item.gender) {
-      problems.push(`${noun} is ${JSON.stringify(entry.gender)} in the pairing but ${JSON.stringify(item.gender)} in ${nouns.name}`)
+      problems.push(`${noun} is ${JSON.stringify(entry.gender)} in the noun list but ${JSON.stringify(item.gender)} in ${nouns.name}`)
     }
 
     const pluralGender = entry['plural-gender']
@@ -210,6 +214,7 @@ function joinNouns<Noun extends SentenceNounItem, Own>({ pairing, nouns }: Sente
       problems.push(`${noun} has the plural gender ${JSON.stringify(pluralGender)}, which is not one of ${rules.genders.join(', ')}`)
     }
 
+    const categories = categoriesOf(entry, noun, problems)
     const own = rules.own(entry, noun, problems)
 
     // Without the noun there are no cells to look at.
@@ -220,7 +225,8 @@ function joinNouns<Noun extends SentenceNounItem, Own>({ pairing, nouns }: Sente
     }
 
     // The first blank's word is declined only by a gender the two agree on and a plural gender the quiz knows: by any
-    // other, every cell would fail for the gender, not for the word.
+    // other, every cell would fail for the gender, not for the word. It is declined whatever the categories are: a noun
+    // whose categories cannot be used is made without any, to list its other problems, and is not joined.
     if (item.gender === undefined || entry.gender !== item.gender || !knownPluralGender || own === undefined) continue
     const made = rules.make(
       {
@@ -228,6 +234,7 @@ function joinNouns<Noun extends SentenceNounItem, Own>({ pairing, nouns }: Sente
         prompt,
         gender: item.gender,
         ...(typeof pluralGender === 'string' ? { pluralGender } : {}),
+        categories: categories ?? [],
         cells: item.cells.map(finalCell),
       },
       own,
@@ -236,6 +243,20 @@ function joinNouns<Noun extends SentenceNounItem, Own>({ pairing, nouns }: Sente
     if (problems.length === before) joined.push(made)
   }
   return joined
+}
+
+/**
+ * The categories of a noun list entry, as they are: in the entry's order, none for a noun with no category. Undefined,
+ * with every problem, if the entry has no `categories` or they are not a list of categories, each once.
+ */
+function categoriesOf(entry: Record<string, unknown>, noun: string, problems: string[]): Category[] | undefined {
+  if (entry.categories === undefined) {
+    problems.push(`${noun} has no categories (an empty list is a noun with no category)`)
+    return undefined
+  }
+  const found = categoriesProblems(entry.categories)
+  problems.push(...found.map((problem) => `${noun}: ${problem}`))
+  return found.length > 0 ? undefined : (entry.categories as Category[])
 }
 
 /** A noun dataset cell as a sentence quiz asks it: the noun ends the phrase, so no `non-final` variant, and no remark is shown. */
@@ -248,9 +269,12 @@ function joinVerbs<Verb extends GoverningVerbItem>({ verbs, governingVerbs }: Se
 
   return governingVerbs.flatMap((entry): Verb[] => {
     const what = `governing verb ${JSON.stringify(verbName(entry))}`
+    // Listed after the verb's other problems, whatever they are: the categories do not need the verb's forms.
+    const categoryProblems = entry.categories === undefined ? [] : fitCategoriesProblems(entry.categories).map((problem) => `${what}: ${problem}`)
     const item = valid.get(entry.verb)
     if (!item) {
       problems.push(invalid.has(entry.verb) ? `${what} is not a valid item of ${verbs.name} (npm run check-data says why)` : `${what} is not a verb of ${verbs.name}`)
+      problems.push(...categoryProblems)
       return []
     }
     const before = problems.length
@@ -264,6 +288,7 @@ function joinVerbs<Verb extends GoverningVerbItem>({ verbs, governingVerbs }: Se
         return [person, shown ?? variants[0]!]
       }),
     ) as Record<Person, string>
+    problems.push(...categoryProblems)
     if (problems.length > before) return []
     const made: GoverningVerbItem = {
       kind: 'verb',
@@ -271,6 +296,7 @@ function joinVerbs<Verb extends GoverningVerbItem>({ verbs, governingVerbs }: Se
       ...(entry.subject === undefined ? {} : { subject: entry.subject }),
       ...(entry.preposition === undefined ? {} : { preposition: entry.preposition }),
       case: entry.case,
+      ...(entry.categories === undefined ? {} : { categories: [...entry.categories] }),
       forms,
     }
     return [rules.make(made, what, problems)]
@@ -281,8 +307,8 @@ function joinVerbs<Verb extends GoverningVerbItem>({ verbs, governingVerbs }: Se
 export const CZECH_NOUNS: Pool = { language: 'cs', source: 'prirucka', quizType: 'noun-declension' }
 /** The Czech verb dataset, which every Czech sentence quiz takes its governing verbs' forms from. */
 export const CZECH_VERBS: Pool = { language: 'cs', source: 'prirucka', quizType: 'verb-present-tense' }
-/** The Czech pairing, below lists/: the nouns of every Czech sentence quiz, with the adjectives each may be paired with. */
-export const CZECH_PAIRING = 'cs/adjective-noun-declension.json'
+/** The Czech noun list, below lists/: the nouns of every Czech sentence quiz, each with its genders, its categories and its adjectives. */
+export const CZECH_NOUN_LIST = 'cs/sentence-nouns.json'
 
 /** What makes the join of a Czech sentence quiz: its dataset and npm script, and how it joins its inputs. */
 export interface CzechSentenceJoin<Declension> {
@@ -299,7 +325,7 @@ export interface CzechSentenceJoin<Declension> {
 }
 
 /**
- * The join of a Czech sentence quiz: from `lists/cs/adjective-noun-declension.json`, `cs/prirucka/noun-declension`,
+ * The join of a Czech sentence quiz: from `lists/cs/sentence-nouns.json`, `cs/prirucka/noun-declension`,
  * `cs/prirucka/verb-present-tense`, the Czech governing verbs and the Czech one of `declensions`. Nothing is made, and
  * every problem is listed, if an input cannot be read or there is no Czech one.
  */
@@ -308,7 +334,7 @@ export function czechSentenceJoin<Declension>({ quizType, command, declensions, 
     pool: { language: 'cs', source: 'language-trainer', quizType },
     command,
     datasets: [CZECH_NOUNS, CZECH_VERBS],
-    lists: [CZECH_PAIRING],
+    lists: [CZECH_NOUN_LIST],
     make({ data, lists }) {
       const problems: string[] = []
       const inputs = czechSentenceInputs(data, lists, problems)
@@ -320,16 +346,16 @@ export function czechSentenceJoin<Declension>({ quizType, command, declensions, 
   }
 }
 
-/** The pairing, the noun dataset and the verb dataset of a Czech sentence quiz, as read; undefined, with every problem, if one cannot be read. */
+/** The noun list, the noun dataset and the verb dataset of a Czech sentence quiz, as read; undefined, with every problem, if one cannot be read. */
 function czechSentenceInputs(
   data: Readonly<Record<string, string>>,
   lists: Readonly<Record<string, string>>,
   problems: string[],
 ): Omit<SentenceJoinInputs, 'governingVerbs'> | undefined {
-  const pairing = parseInput(`lists/${CZECH_PAIRING}`, lists[CZECH_PAIRING], problems)
+  const nounList = parseInput(`lists/${CZECH_NOUN_LIST}`, lists[CZECH_NOUN_LIST], problems)
   const nouns = datasetOf(CZECH_NOUNS, data, problems)
   const verbs = datasetOf(CZECH_VERBS, data, problems)
-  return problems.length > 0 || !nouns || !verbs ? undefined : { pairing, nouns, verbs }
+  return problems.length > 0 || !nouns || !verbs ? undefined : { nounList, nouns, verbs }
 }
 
 /** The items of a dataset the join reads, or undefined, with the reason, if its file cannot be read. */

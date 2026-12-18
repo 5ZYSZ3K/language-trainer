@@ -67,9 +67,10 @@ _Avoid_: merge, generate
 
 **Item**:
 One thing a quiz can ask about: a word with its cells (verbs, nouns), a number range (numerals), a noun of a sentence
-quiz, with the adjectives it may be paired with in adjectives with nouns, or a Polish word or phrase with the one cell
-of its translations (translation from Polish). The dataset of a sentence quiz also holds its governing verbs as items,
-each with the forms its sentences show; they frame a round but are never asked about.
+quiz with its categories, and in adjectives with nouns the adjectives it may be paired with, or a Polish word or phrase
+with the one cell of its translations (translation from Polish). The dataset of a sentence quiz also holds its governing
+verbs as items, each with the forms its sentences show and the categories it fits, if it says any; they frame a round
+but are never asked about.
 _Avoid_: entry, card, question, word (numerals items are not words)
 
 **Prompt**:
@@ -220,7 +221,8 @@ version.
 
 **Sentence quiz**:
 A quiz type whose round is a sentence built around a governing verb: adjectives with nouns, demonstratives with nouns,
-personal pronouns and possessives with nouns. They take their nouns from one list, and share the governing verbs.
+personal pronouns and possessives with nouns. They take their nouns from one list, the noun list, and share the
+governing verbs.
 
 **Sentence**:
 What a round of a sentence quiz shows: a governing verb's form, after its subject and with its preposition if it has
@@ -238,8 +240,15 @@ start*, with no preposition (`Jemu pomáhám.`, never `Mu pomáhám.`). A reflex
 
 **Governing verb**:
 A verb, with at most one preposition, that is always followed by one case: `pomáhat` by the dative, `mluvit o` by the
-locative. A verb that can be followed by more than one case is not a governing verb. The sentence quizzes share them.
+locative. A verb that can be followed by more than one case is not a governing verb. The sentence quizzes share them. A
+governing verb may say which categories it fits; one that says none fits every noun.
 _Avoid_: valency verb
+
+**Category**:
+What kind of thing a noun names, as far as a sentence cares (a person, a building, an event). A noun has any number of
+them, usually one or two, and may have none. A governing verb or an adjective *fits* a noun when it takes one of the
+noun's categories; an adjective also fits a noun it names.
+_Avoid_: tag, class, type, kind (that is an item's)
 
 **Plural gender**:
 The gender a noun's plural agrees in, where it differs from the noun's own: `dítě` is neuter, `děti` are feminine.
@@ -274,9 +283,9 @@ _Avoid_: owner (that is the repository's maintainer)
 
 **List**:
 The input that alone decides which words a dataset holds, for one language: the words a scrape fetches, by prompt, or
-the nouns with the adjectives they may be paired with, which the join of every sentence quiz takes (adjectives with nouns
-also takes the adjectives; the others take only the nouns). A word removed from it is removed from the data at the next
-scrape or join.
+the noun list, the nouns of the sentence quizzes, each with its categories and the adjectives it may be paired with,
+which the join of every sentence quiz takes (only adjectives with nouns takes the adjectives). A word removed from it is
+removed from the data at the next scrape or join.
 _Avoid_: vocabulary, word bank
 
 **Vocabulary**:
