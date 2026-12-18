@@ -78,10 +78,16 @@ export function adjectivePartsProblems(value: Record<string, unknown>): string[]
   return problems
 }
 
-/** Every problem with the `nouns` an adjective names. As with its `categories`, naming none is said by leaving the key out. */
+/**
+ * Every problem with the `nouns` an adjective names. As with its `categories`, naming none is said by leaving the key
+ * out, and one problem does not hide another: a list that holds something that is not text still says which of its
+ * nouns are there twice.
+ */
 function namedNounsProblems(nouns: unknown): string[] {
-  if (!Array.isArray(nouns) || !nouns.every(isText)) return ['nouns must be a list of text']
+  if (!Array.isArray(nouns)) return ['nouns must be a list of text']
   if (nouns.length === 0) return ['nouns must not be empty (leave it out instead)']
-  const repeated = [...new Set(nouns.filter((noun, i) => nouns.indexOf(noun) !== i))]
-  return repeated.map((noun) => `the noun ${JSON.stringify(noun)} is there twice`)
+  const values: readonly unknown[] = nouns
+  const named = values.filter(isText)
+  const repeated = [...new Set(named.filter((noun, i) => named.indexOf(noun) !== i))]
+  return [...(named.length < values.length ? ['nouns must be a list of text'] : []), ...repeated.map((noun) => `the noun ${JSON.stringify(noun)} is there twice`)]
 }

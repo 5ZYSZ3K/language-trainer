@@ -261,6 +261,15 @@ describe('joinAdjectivesWithNouns', () => {
       ])
     })
 
+    it("an adjective's nouns are not all text and hold a noun twice: both are listed, as for its categories", () => {
+      expect(problemsOf(adjectiveListWith({ adjective: 'dobrý', categories: ['person', 7, 'person'], nouns: ['advokát', 7, 'advokát'] }, malý))).toEqual([
+        `adjective "dobrý": 7 is not a category (${KNOWN})`,
+        'adjective "dobrý": the category "person" is there twice',
+        'adjective "dobrý": nouns must be a list of text',
+        'adjective "dobrý": the noun "advokát" is there twice',
+      ])
+    })
+
     it('an adjective has a category id that is not a category, or names a noun that is not in the noun list', () => {
       expect(problemsOf(adjectiveListWith({ adjective: 'hodný', categories: ['person', 'human'] }, { adjective: 'dobrý', nouns: ['pes', 'advokát', 'noha'] }))).toEqual([
         `adjective "hodný": "human" is not a category (${KNOWN})`,

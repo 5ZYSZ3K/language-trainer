@@ -77,6 +77,13 @@ describe('adjectiveNounContract', () => {
     expect(check({ ...adjective, nouns: ['pes', 'zdraví', 'pes'] })).toEqual(['the noun "pes" is there twice'])
   })
 
+  it('lists both problems of nouns that are not all text and hold a noun twice, as it does for categories', () => {
+    expect(check({ ...adjective, nouns: ['pes', 7, 'pes'] })).toEqual(['nouns must be a list of text', 'the noun "pes" is there twice'])
+    expect(check({ ...adjective, categories: ['person', 7, 'person'] })).toEqual([`7 is not a category (${KNOWN})`, 'the category "person" is there twice'])
+    // What is not text is no noun, so it is not a noun that is there twice.
+    expect(check({ ...adjective, nouns: ['pes', 7, 7, ''] })).toEqual(['nouns must be a list of text'])
+  })
+
   it('lists every problem of an adjective, its categories before its nouns', () => {
     expect(check({ kind: 'adjective', adjective: '', categories: ['human'], nouns: ['pes', 'pes'] })).toEqual([
       'missing adjective',
