@@ -68,7 +68,7 @@ describe('drawPronounSentence', () => {
     expect(new Set(positions)).toEqual(new Set(['after-verb', 'start']))
   })
 
-  it('draws a verb of the case that fits the position: a preposition after one, none after the verb, neither one nor a subject at the start', () => {
+  it('draws a verb of the case that allows the position: a preposition after one, none after the verb, neither one nor a subject at the start', () => {
     const drawn = draws(casesTicked('nom', 'gen', 'dat', 'acc'), 1200)
     for (const draw of drawn) expect(draw.verb.item.case).toBe(draw.caseId)
     const verbsAt = (position: string) => new Set(drawn.filter((draw) => draw.position === position).map((draw) => draw.verb.item))

@@ -15,7 +15,7 @@ const TWELVE = ['nom-sg', 'gen-sg', 'dat-sg', 'acc-sg', 'loc-sg', 'ins-sg', 'nom
 /**
  * A page over `items` with `saved` settings. `random` is 0 unless given, so every draw takes the first choice there is:
  * the first noun (other than the one before), the first case with a ticked form, singular if it is ticked and the noun
- * has it, the first position (after the verb, then after a preposition), the first verb that fits it, the preposition
+ * has it, the first position (after the verb, then after a preposition), the first verb that allows it, the preposition
  * first, the 1st person. A `random` of 0.99 takes the last choice of each instead, and never the preposition first.
  */
 function pageOf(items: readonly PersonalPronounItem[], saved?: unknown, random = () => 0) {

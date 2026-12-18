@@ -2,7 +2,7 @@ import { verbFitsNoun } from '../../src/quizzes/adjective-noun-declension/catego
 import { GOVERNING_CASES, PERSONS, type Person } from '../../src/quizzes/adjective-noun-declension/sentence-items'
 import {
   acceptedPronouns,
-  fits,
+  allows,
   PERSONAL_PRONOUN_TABLES,
   personalPronounContract,
   POSITIONS,
@@ -49,7 +49,7 @@ export function joinPersonalPronouns({ table, ...inputs }: PersonalPronounJoinIn
 /** A position, as a problem, a warning and the report name it after a cell or a case: `ins after the verb`. */
 export const POSITION_NAMES: Readonly<Record<Position, string>> = { 'after-verb': 'after the verb', 'after-preposition': 'after a preposition', start: 'at the start' }
 
-/** What a gap of a position reads of a governing verb, an item or an entry of the governing verbs: also what says which positions it allows (see fits). */
+/** What a gap of a position reads of a governing verb, an item or an entry of the governing verbs: also what says which positions it allows (see allows). */
 export interface PositionGapVerb extends GapVerb {
   readonly preposition?: string
   readonly subject?: string
@@ -65,18 +65,18 @@ export interface PositionGap extends VerbGap {
 
 /**
  * The gaps of personal pronouns beyond those of every sentence quiz (see verbGaps), in the order of the governing cases
- * and then of the positions: for each case and each position that some governing verb of the case allows (see fits),
+ * and then of the positions: for each case and each position that some governing verb of the case allows (see allows),
  * the nouns that have a form in the case and a governing verb of the case that fits them (see verbFitsNoun), but none
  * that allows the position. A noun that no verb of the case fits is in the case's gap, and in none of these.
  */
 export function positionGaps(nouns: readonly GapNoun[], verbs: readonly PositionGapVerb[]): PositionGap[] {
   return GOVERNING_CASES.flatMap((caseId) => {
     const ofCase = verbs.filter((verb) => verb.case === caseId)
-    const allowed = POSITIONS.filter((position) => ofCase.some((verb) => fits(verb, position)))
+    const allowed = POSITIONS.filter((position) => ofCase.some((verb) => allows(verb, position)))
     return allowed.flatMap((position): PositionGap[] => {
       const unplaced = nouns.filter((noun) => {
         const fitting = hasFormIn(noun, caseId) ? ofCase.filter((verb) => verbFitsNoun(verb, noun)) : []
-        return fitting.length > 0 && !fitting.some((verb) => fits(verb, position))
+        return fitting.length > 0 && !fitting.some((verb) => allows(verb, position))
       })
       return unplaced.length === 0 ? [] : [{ case: caseId, position, nouns: unplaced.map((noun) => noun.prompt) }]
     })

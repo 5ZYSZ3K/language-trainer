@@ -63,8 +63,8 @@ const sharesCategory = (categories: readonly Category[] | undefined, noun: NounT
 
 /**
  * Whether a governing verb fits a noun: it has no `categories`, or its `categories` and the noun's share at least one.
- * So only a verb without `categories` fits a noun with no category. (Not `fits` of personal pronouns' positions.ts,
- * which is about a verb and a position.)
+ * So only a verb without `categories` fits a noun with no category. (Which positions a verb allows is another rule:
+ * `allows`, in personal pronouns' positions.ts.)
  */
 export function verbFitsNoun(verb: VerbToFit, noun: NounToFit): boolean {
   return verb.categories === undefined || sharesCategory(verb.categories, noun)
