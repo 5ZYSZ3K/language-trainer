@@ -819,20 +819,23 @@ still need to be reviewed.
 ### Adjectives with nouns
 
 - Each round draws, each uniformly: a noun (never the same one twice in a row, unless there is only one), one of its
-  adjectives, a case, a number, a governing verb followed by that case, and a person and number for the verb. The case
-  is one where the filter ticks a form the noun has and some governing verb is followed by it (the vocative needs
-  none); the number is one the filter ticks in that case and the noun has (`dveře` is always plural, `zdraví` always
-  singular). So with the genitive singular and plural and the instrumental singular ticked, half the sentences are in
-  the instrumental. A noun is drawn only if it has such a case. In the nominative the sentence is `To je ___ ___.` or
-  `To jsou ___ ___.`: `být` after `to` is in the third person and its number follows the noun's (`To je dobrý
-  advokát`, `To jsou dobří advokáti`), so nothing about the verb is drawn. The vocative has no verb.
+  adjectives, a case, a number, a governing verb of that case that fits the noun, and a person and number for the verb.
+  A case is left to ask for a noun when the filter ticks a form the noun has in it and, unless it is the vocative, some
+  governing verb of that case **fits the noun** (the fit rule, see *Data*); the number is one the filter ticks in that
+  case and the noun has (`dveře` is always plural, `zdraví` always singular). So with the genitive singular and plural
+  and the instrumental singular ticked, half the sentences are in the instrumental. A noun is drawn only if it has a
+  case left to ask: a noun with no fitting verb in the instrumental is simply never asked in the instrumental, and if
+  the filter ticks only such forms, it is not drawn. In the nominative the sentence is `To je ___ ___.` or `To jsou ___
+  ___.`: `být` after `to` is in the third person and its number follows the noun's (`To je dobrý advokát`, `To jsou
+  dobří advokáti`), so nothing about the verb is drawn. The vocative has no verb.
 - Above the sentence: the adjective and the noun in their base forms, then the case and number in the UI language, e.g.
   `dobrý · advokát — 3. dative, singular`, with the cases named and numbered as in the noun quiz. The gender is not
   shown: knowing it is part of the drill. The sentence is the verb form, after its subject and with its preposition,
   capitalised (`To je`, `Mluvím o`), then a field for the adjective and one for the noun, then a full stop: `Pomáháme
   ___ ___.`, `Mluvím o ___ ___.`, `Dívám se na ___ ___.`, and in the vocative `___ ___!`. There is no personal pronoun.
-  On a narrow screen the sentence wraps and the fields keep their order. Sentences can be absurd (`Pomáhám zajímavé
-  aktivitě`): it is a grammar drill, and the data cannot tell an animate feminine noun from an inanimate one.
+  On a narrow screen the sentence wraps and the fields keep their order. A sentence is as sensible as the categories
+  given to its verb and adjective, and a verb with none fits every noun (`Pomáhám zajímavé aktivitě`): it is a grammar
+  drill.
 - **A non-syllabic or syllabic preposition** (`v`, `s`, `k`, `z`; `před`, `nad`, `pod`, `bez`, `od`, `přes`) is written
   in the form the word right after it needs, in the sentence as it should read: here the adjective, in its first
   accepted form. So the preposition before the fields takes the form the round's adjective form needs: `Mluvím se ___
@@ -962,9 +965,9 @@ still need to be reviewed.
   Closing it (Done, Esc, a click outside) applies the choice and, if anything changed, starts a new sentence. The
   choice is remembered per pool in `localStorage` under `settings`, saved as the noun quiz saves its own, and checked
   when it is read back (anything else, such as an older build's filter of cases, ticks every form). When the filter
-  leaves no noun a form to ask (nothing ticked, or only forms no noun has, such as the plural of nouns that have none),
-  the round shows *The current filters leave nothing to ask for.* instead of the sentence: "Next sentence" is
-  highlighted, "Check all" is disabled, and nothing is scored.
+  leaves no noun a form to ask (nothing ticked, or only forms no noun has, such as the plural of nouns that have none,
+  or only forms in cases where no governing verb fits the noun), the round shows *The current filters leave nothing to
+  ask for.* instead of the sentence: "Next sentence" is highlighted, "Check all" is disabled, and nothing is scored.
 - Scores, per pool: adjective forms correct / checked, noun forms correct / checked, sentences fully correct /
   completed. A skipped sentence counts only the fields it checked, and is not completed.
 - The source is the site's own rules (the adjective forms are its generator's), so the unverified warning is shown, as
@@ -1001,16 +1004,18 @@ still need to be reviewed.
 ### Personal pronouns
 
 - Each sentence replaces a noun with its personal pronoun of the third person. Each round draws, each uniformly: a noun
-  (never the same one twice in a row, unless there is only one), a case the filter ticks and the noun has, never the
+  (never the same one twice in a row, unless there is only one), a case left to ask for the noun, as in adjectives with
+  nouns (the filter ticks a form the noun has in it and some governing verb of that case fits the noun), never the
   vocative, a number the filter ticks in that case and the noun has, the noun's **position** (see the glossary) among
-  those the case's governing verbs allow, a governing verb of that case that fits the position, after a preposition
-  whether the preposition starts the sentence (½ each), and a person and number for the verb, as in adjectives with
-  nouns (the third person after a subject, and in the nominative the noun's number). A position is allowed when one of
-  the case's verbs has no preposition (*after the verb*), has one (*after a preposition*), or has neither a preposition
-  nor a subject (*at the start*). So the nominative is always after the verb (`To je on.`), the locative always after a
-  preposition, and the genitive, the dative, the accusative and the instrumental take all three (`S ním mluvím.`). The
-  position is drawn before the verb, which keeps sentences after a preposition common. A verb with a subject never has
-  its preposition first, since the subject comes first (no verb has both today).
+  those that some governing verb of the case **that fits the noun** allows, a verb among the fitting verbs that allow
+  it, after a preposition whether the preposition starts the sentence (½ each), and a person and number for the verb,
+  as in adjectives with nouns (the third person after a subject, and in the nominative the noun's number). A verb
+  allows a position when it has no preposition (*after the verb*), has one (*after a preposition*), or has neither a
+  preposition nor a subject (*at the start*). So the nominative is always after the verb (`To je on.`), the locative
+  always after a preposition, and the genitive, the dative, the accusative and the instrumental take all three (`S ním
+  mluvím.`), each only for a noun that a verb allowing it fits. The position is drawn before the verb, which keeps
+  sentences after a preposition common. A verb with a subject never has its preposition first, since the subject comes
+  first (no verb has both today).
 - Above the sentence: the noun and the case and number in the UI language, e.g. `advokát — 3. dative, singular`. The
   gender is not shown (knowing it is part of the drill); the number is, because the noun's form does not always tell it
   (`Ptám se paní` can be `jí` or `jich`). Then the sentence with the noun, in the first variant of its cell (`pánovi`,
@@ -1019,7 +1024,8 @@ still need to be reviewed.
   advokáta.`, `Dívám se na advokáta.`. When the noun or its preposition starts the sentence, they are the preposition,
   the noun, the reflexive particle, which is always second, the verb form: `Advokáta se bojím.`, `Na advokáta se
   dívám.`, `O advokátovi mluvím.`. The first word is capitalised and a full stop ends the sentence. The page does not
-  name the position: the sentence shows it, and there is no filter of positions. Sentences can be absurd.
+  name the position: the sentence shows it, and there is no filter of positions. A sentence is as sensible as the
+  categories given to its verb, and a verb with none fits every noun.
 - Each of the two sentences writes a non-syllabic or syllabic preposition in its own form, by the preposition rule, as
   in adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from
   the pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel,

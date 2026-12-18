@@ -1,4 +1,4 @@
-import { drawForm, drawNoun, drawPerson, pick } from '../adjective-noun-declension/sentence-draw'
+import { drawForm, drawNoun, drawPerson, pick, verbsFor } from '../adjective-noun-declension/sentence-draw'
 import { GOVERNING_CASES, type GoverningCase, type Person, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import type { GrammaticalNumber } from '../noun-declension/cells'
 import type { CellFilter } from '../noun-declension/filter'
@@ -20,11 +20,11 @@ export interface PronounDraw {
 /**
  * A new round, each part drawn uniformly in turn: a noun (never `previous` again, unless it is the only one), a case
  * (never the vocative, which the personal pronoun does not have) and a number, as the other sentence quizzes draw them
- * (see drawNoun, drawForm); then a position among those the case's governing verbs allow, a governing verb of the case
- * that fits it (see fits), after a preposition whether the preposition starts the sentence (½ each), and a person and
- * number for the verb (see drawPerson). Drawing the position before the verb keeps the sentences after a preposition
- * common, though few verbs have one. A verb with a subject never has its preposition first (`To je …`). Undefined when
- * nothing is left to draw.
+ * (see drawNoun, drawForm); then a position among those that some governing verb of the case that fits the noun allows
+ * (see verbsFor, and fits for a verb and a position), a verb among the fitting ones that allow it, after a preposition
+ * whether the preposition starts the sentence (½ each), and a person and number for the verb (see drawPerson). Drawing
+ * the position before the verb keeps the sentences after a preposition common, though few verbs have one. A verb with a
+ * subject never has its preposition first (`To je …`). Undefined when nothing is left to draw.
  */
 export function drawPronounSentence(
   nouns: readonly SentenceNounItem[],
@@ -37,13 +37,13 @@ export function drawPronounSentence(
   if (!noun) return undefined
   const { caseId, number } = drawForm(GOVERNING_CASES, noun, verbs, filter, random)
 
-  const ofCase = verbs.filter((verb) => verb.case === caseId)
+  const fitting = verbsFor(verbs, noun, caseId)
   const position = pick(
-    POSITIONS.filter((candidate) => ofCase.some((verb) => fits(verb, candidate))),
+    POSITIONS.filter((candidate) => fitting.some((verb) => fits(verb, candidate))),
     random,
   )
   const item = pick(
-    ofCase.filter((verb) => fits(verb, position)),
+    fitting.filter((verb) => fits(verb, position)),
     random,
   )
   const prepositionFirst = position === 'after-preposition' && item.subject === undefined && random() < 0.5

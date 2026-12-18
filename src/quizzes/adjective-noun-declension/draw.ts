@@ -19,8 +19,8 @@ export const splitItems = (items: readonly AdjectiveNounItem[]): { nouns: Paired
 
 /**
  * A new round, each part drawn uniformly in turn: a noun (never `previous` again, unless it is the only one), a case, a
- * number, one of the noun's adjectives, a governing verb followed by that case and a person and number for the verb (see
- * drawSentenceOf, the draw every sentence quiz shares). Undefined when nothing is left to draw.
+ * number, one of the noun's adjectives, a governing verb of that case that fits the noun and a person and number for the
+ * verb (see drawSentenceOf, the draw every sentence quiz shares). Undefined when nothing is left to draw.
  */
 export const drawSentence = (
   nouns: readonly PairedNounItem[],
