@@ -32,6 +32,7 @@ export const CATEGORIES = [
 ] as const
 export type Category = (typeof CATEGORIES)[number]
 
+/** Whether `value` is the id of a category: one of `CATEGORIES`. */
 export const isCategory = (value: unknown): value is Category => (CATEGORIES as readonly unknown[]).includes(value)
 
 // The fit rule. There is no hierarchy, no exclusion list and no weighting: two lists of categories either share one or

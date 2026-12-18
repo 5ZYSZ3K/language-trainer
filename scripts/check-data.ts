@@ -233,6 +233,7 @@ function articleIdProblems(entry: Record<string, unknown>, articles: Record<stri
   return problems
 }
 
+/** What checkJoins finds: what stops the build, and what the joins only warn about. */
 export interface JoinsCheck {
   /** One line per problem, each starting with the joined dataset it is about; empty means the joined datasets are fine. */
   readonly problems: string[]
@@ -289,6 +290,7 @@ export async function readDataFiles(dir: string): Promise<Record<string, string>
   return files
 }
 
+/** What runCheckData runs on: the repository, the registries and joins to check it by, and where its lines go. */
 export interface CheckDataOptions {
   /** The repository root. */
   readonly root: string

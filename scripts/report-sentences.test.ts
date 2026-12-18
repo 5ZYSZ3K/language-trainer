@@ -192,7 +192,7 @@ describe('runReport', () => {
     adjectiveList: 'cs/sentence-adjectives.json',
     nouns: { language: 'cs', source: 'prirucka', quizType: 'noun-declension' },
     governingVerbs,
-    join: 'npm run join:cs:adjectives',
+    joinCommand: 'npm run join:cs:adjectives',
   }
 
   const item = (prompt: string, ...cells: string[]) => ({ prompt, cells: cells.map((id) => ({ id, acceptedForms: [{ value: `${prompt} (${id})` }] })) })

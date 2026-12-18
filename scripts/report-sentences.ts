@@ -168,9 +168,10 @@ export interface SentenceReport {
   readonly nouns: Pool
   readonly governingVerbs: readonly GoverningVerb[]
   /** The npm script that joins adjectives with nouns: it says why an entry of a list cannot be read, and is to run after `--prune`. */
-  readonly join: string
+  readonly joinCommand: string
 }
 
+/** What runReport runs on: the repository, the script's arguments, the reports there are, and where its lines go. */
 export interface ReportOptions {
   /** The repository root. */
   readonly root: string
@@ -219,7 +220,7 @@ function readInputs(
       const made = isRecord(entry) && name !== undefined && !seen.has(name) ? read(entry, name) : undefined
       if (name !== undefined) seen.add(name)
       if (made !== undefined) return [made]
-      problems.push(`${name === undefined ? `${what} list entry ${i + 1}` : `${what} ${JSON.stringify(name)}`} cannot be read (${report.join} says why)`)
+      problems.push(`${name === undefined ? `${what} list entry ${i + 1}` : `${what} ${JSON.stringify(name)}`} cannot be read (${report.joinCommand} says why)`)
       return []
     })
   }
@@ -289,7 +290,7 @@ export async function runReport({ root, args, reports, log }: ReportOptions): Pr
   await rename(joinPath(root, TMP_FILE), file)
   log(`Pruned ${where}: removed ${removed.reduce((sum, { nouns }) => sum + nouns.length, 0)} noun(s) from ${removed.length} adjective(s).`)
   for (const { adjective, nouns } of removed) log(`  - ${adjective}: ${nouns.length}`)
-  log(`Run: ${report.join}`)
+  log(`Run: ${report.joinCommand}`)
   return 0
 }
 
@@ -300,7 +301,7 @@ export const SENTENCE_REPORTS: Readonly<Record<string, SentenceReport>> = {
     adjectiveList: CZECH_ADJECTIVE_LIST,
     nouns: CZECH_NOUNS,
     governingVerbs: czechGoverningVerbs,
-    join: czechAdjectivesWithNouns.command,
+    joinCommand: czechAdjectivesWithNouns.command,
   },
 }
 

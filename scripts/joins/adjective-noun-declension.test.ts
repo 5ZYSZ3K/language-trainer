@@ -71,7 +71,7 @@ const inputs = (change: Partial<AdjectiveNounJoinInputs> = {}): AdjectiveNounJoi
   verbs: { name: 'cs/prirucka/verb-present-tense', items: verbs },
   governingVerbs,
   generator: czech,
-  prune: 'npm run report:cs:sentences -- --prune',
+  pruneCommand: 'npm run report:cs:sentences -- --prune',
   ...change,
 })
 const problemsOf = (change: Partial<AdjectiveNounJoinInputs>) => joinAdjectivesWithNouns(inputs(change)).problems

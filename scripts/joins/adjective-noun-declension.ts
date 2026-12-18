@@ -24,7 +24,7 @@ export interface AdjectiveNounJoinInputs extends SentenceJoinInputs {
    * The command that removes from the adjective list the nouns an adjective names that its categories already fit (the
    * report's `--prune`), which the warning about them names.
    */
-  readonly prune: string
+  readonly pruneCommand: string
 }
 
 /**
@@ -33,18 +33,18 @@ export interface AdjectiveNounJoinInputs extends SentenceJoinInputs {
  * adjective list order, each with the categories it fits and the nouns it names as its entry has them, then the verbs in
  * module order (see `SentenceNounItem`, `AdjectiveItem`, `GoverningVerbItem`). Besides what every sentence quiz's join
  * refuses, nothing is made, and every problem is listed, if a plural gender is not one the generator knows, the
- * adjective list or one of its adjectives cannot be used (see adjectives), or no adjective fits a noun.
+ * adjective list or one of its adjectives cannot be used (see adjectiveRules), or no adjective fits a noun.
  *
  * Besides what every sentence quiz's join warns about, it warns about an adjective that fits no noun, and about one
  * that names nouns its categories already fit (see adjectiveWarnings).
  */
-export function joinAdjectivesWithNouns({ generator, adjectiveList, prune, ...inputs }: AdjectiveNounJoinInputs): JoinResult<AdjectiveNounItem> {
+export function joinAdjectivesWithNouns({ generator, adjectiveList, pruneCommand, ...inputs }: AdjectiveNounJoinInputs): JoinResult<AdjectiveNounItem> {
   // A noun is every sentence quiz's, with all its cells: what an adjective makes of it is checked with the adjectives.
   const nouns: SentenceNounRules<SentenceNounItem> = { genders: generator.genders, make: (noun) => noun, problems: () => [] }
-  const joined = joinSentenceQuiz(inputs, nouns, adjectiveNounContract, VERBS_AS_THEY_ARE, adjectives(adjectiveList, inputs.nounList, generator))
+  const joined = joinSentenceQuiz(inputs, nouns, adjectiveNounContract, VERBS_AS_THEY_ARE, adjectiveRules(adjectiveList, inputs.nounList, generator))
   if (joined.problems.length > 0) return joined
   const made = splitItems(joined.items)
-  return { ...joined, warnings: [...joined.warnings, ...adjectiveWarnings(made.nouns, made.adjectives, prune)] }
+  return { ...joined, warnings: [...joined.warnings, ...adjectiveWarnings(made.nouns, made.adjectives, pruneCommand)] }
 }
 
 const adjectiveName = (adjective: string): string => `adjective ${JSON.stringify(adjective)}`
@@ -64,11 +64,11 @@ export function namedNounsAlreadyFitted(adjective: AdjectiveToFit, nouns: readon
 /**
  * What the join warns about its adjectives, one line each: first, in adjective list order, every adjective that fits no
  * noun (it names none, since a noun it names is in the noun list, so no noun has one of its categories); then, in the
- * same order, every adjective that names nouns its categories already fit, with how many they are and `prune`, the
- * command that removes them (see namedNounsAlreadyFitted). Neither is a mistake: the first is never drawn, and the
+ * same order, every adjective that names nouns its categories already fit, with how many they are and `pruneCommand`,
+ * the command that removes them (see namedNounsAlreadyFitted). Neither is a mistake: the first is never drawn, and the
  * names of the second change nothing.
  */
-function adjectiveWarnings(nouns: readonly SentenceNounItem[], adjectives: readonly AdjectiveItem[], prune: string): string[] {
+function adjectiveWarnings(nouns: readonly SentenceNounItem[], adjectives: readonly AdjectiveItem[], pruneCommand: string): string[] {
   const unused = adjectives.filter((adjective) => !nouns.some((noun) => adjectiveFitsNoun(adjective, noun)))
   return [
     ...unused.map(
@@ -76,7 +76,7 @@ function adjectiveWarnings(nouns: readonly SentenceNounItem[], adjectives: reado
     ),
     ...adjectives.flatMap((adjective) => {
       const fitted = namedNounsAlreadyFitted(adjective, nouns).length
-      return fitted === 0 ? [] : [`${adjectiveName(adjective.adjective)} names ${fitted} ${fitted === 1 ? 'noun' : 'nouns'} that its categories already fit. Run: ${prune}`]
+      return fitted === 0 ? [] : [`${adjectiveName(adjective.adjective)} names ${fitted} ${fitted === 1 ? 'noun' : 'nouns'} that its categories already fit. Run: ${pruneCommand}`]
     }),
   ]
 }
@@ -92,7 +92,7 @@ function adjectiveWarnings(nouns: readonly SentenceNounItem[], adjectives: reado
  * Every problem of an adjective is listed: one whose `categories` or `nouns` have a problem is still checked against the
  * nouns, by what can be read of them (see readable).
  */
-function adjectives(adjectiveList: unknown, nounList: unknown, generator: AdjectiveDeclensionGenerator): SentenceWordRules<SentenceNounItem, AdjectiveItem> {
+function adjectiveRules(adjectiveList: unknown, nounList: unknown, generator: AdjectiveDeclensionGenerator): SentenceWordRules<SentenceNounItem, AdjectiveItem> {
   return {
     name: (item) => adjectiveName(item.adjective),
     make(nouns, problems) {
@@ -207,5 +207,5 @@ export const czechAdjectivesWithNouns: Join = czechSentenceJoin({
   lists: [CZECH_ADJECTIVE_LIST],
   declensions: ADJECTIVE_DECLENSION_GENERATORS,
   declensionName: 'adjective declension generator',
-  join: (inputs, generator, lists) => joinAdjectivesWithNouns({ ...inputs, adjectiveList: lists[CZECH_ADJECTIVE_LIST], generator, prune: CZECH_PRUNE }),
+  join: (inputs, generator, lists) => joinAdjectivesWithNouns({ ...inputs, adjectiveList: lists[CZECH_ADJECTIVE_LIST], generator, pruneCommand: CZECH_PRUNE }),
 })
