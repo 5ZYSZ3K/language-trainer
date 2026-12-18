@@ -1,5 +1,4 @@
 import { adjectiveFitsNoun, isCategory, type AdjectiveToFit, type Category, type NamedNounToFit } from '../../src/quizzes/adjective-noun-declension/categories'
-import { splitItems } from '../../src/quizzes/adjective-noun-declension/draw'
 import { ADJECTIVE_DECLENSION_GENERATORS, type AdjectiveDeclensionGenerator } from '../../src/quizzes/adjective-noun-declension/generators'
 import {
   adjectiveNounContract,
@@ -41,10 +40,7 @@ export interface AdjectiveNounJoinInputs extends SentenceJoinInputs {
 export function joinAdjectivesWithNouns({ generator, adjectiveList, pruneCommand, ...inputs }: AdjectiveNounJoinInputs): JoinResult<AdjectiveNounItem> {
   // A noun is every sentence quiz's, with all its cells: what an adjective makes of it is checked with the adjectives.
   const nouns: SentenceNounRules<SentenceNounItem> = { genders: generator.genders, make: (noun) => noun, problems: () => [] }
-  const joined = joinSentenceQuiz(inputs, nouns, adjectiveNounContract, VERBS_AS_THEY_ARE, adjectiveRules(adjectiveList, inputs.nounList, generator))
-  if (joined.problems.length > 0) return joined
-  const made = splitItems(joined.items)
-  return { ...joined, warnings: [...joined.warnings, ...adjectiveWarnings(made.nouns, made.adjectives, pruneCommand)] }
+  return joinSentenceQuiz(inputs, nouns, adjectiveNounContract, VERBS_AS_THEY_ARE, adjectiveRules(adjectiveList, inputs.nounList, generator, pruneCommand))
 }
 
 const adjectiveName = (adjective: string): string => `adjective ${JSON.stringify(adjective)}`
@@ -91,10 +87,18 @@ function adjectiveWarnings(nouns: readonly SentenceNounItem[], adjectives: reado
  *
  * Every problem of an adjective is listed: one whose `categories` or `nouns` have a problem is still checked against the
  * nouns, by what can be read of them (see readable).
+ *
+ * With the dataset made, the join warns about its adjectives (see adjectiveWarnings, which names `pruneCommand`).
  */
-function adjectiveRules(adjectiveList: unknown, nounList: unknown, generator: AdjectiveDeclensionGenerator): SentenceWordRules<SentenceNounItem, AdjectiveItem> {
+function adjectiveRules(
+  adjectiveList: unknown,
+  nounList: unknown,
+  generator: AdjectiveDeclensionGenerator,
+  pruneCommand: string,
+): SentenceWordRules<SentenceNounItem, AdjectiveItem> {
   return {
     name: (item) => adjectiveName(item.adjective),
+    warnings: (nouns, adjectives) => adjectiveWarnings(nouns, adjectives, pruneCommand),
     make(nouns, problems) {
       if (!Array.isArray(adjectiveList)) {
         problems.push('the adjective list must be a list of adjectives')

@@ -5,7 +5,7 @@ import { readFilter, saveFilter, type CellFilter } from '../noun-declension/filt
 import type { QuizHost, QuizSettings } from '../quiz-type'
 import { FilterDraft, restrictedTo } from './filter'
 import { PREPOSITION_RULES, prepositionFormBefore, type PrepositionRule } from './prepositions'
-import { drawSentenceOf, named, splitItems, type SentenceDraw, type SentenceRules } from './sentence-draw'
+import { drawSentenceOf, named, type SentenceDraw, type SentenceRules } from './sentence-draw'
 import { nounCell, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
 
 /** Which form of the first blank's word is wanted: a case and a number, agreeing with a noun of `gender`. */
@@ -110,14 +110,18 @@ export interface SentenceRoundDeps<C extends CaseId> extends SentencePageHost {
   readonly meters: SentenceMeters
 }
 
-/** What the page of a sentence quiz of two fields is handed (see TwoFieldSentencePage). */
+/**
+ * What the page of a sentence quiz of two fields is handed (see TwoFieldSentencePage): the dataset's nouns and its
+ * governing verbs, each in dataset order, as the quiz's own page parts its items, once (see splitItems).
+ */
 export interface TwoFieldSentencePageDeps<
   Noun extends SentenceNounItem,
   Kind extends string,
   C extends CaseId,
   Remark extends string = never,
 > extends SentencePageHost {
-  readonly items: readonly (Noun | GoverningVerbItem)[]
+  readonly nouns: readonly Noun[]
+  readonly verbs: readonly GoverningVerbItem[]
   readonly rules: TwoFieldSentenceRules<Noun, Kind, C, Remark>
   readonly meters: SentenceMeters
 }
@@ -292,14 +296,8 @@ export class TwoFieldSentencePage<
   C extends CaseId,
   Remark extends string = never,
 > extends SentenceRoundPage<TwoFieldRound<Noun, Kind, C, Remark>, C> {
-  private readonly nouns: Noun[]
-  private readonly verbs: GoverningVerbItem[]
-
   constructor(private readonly deps: TwoFieldSentencePageDeps<Noun, Kind, C, Remark>) {
     super({ ...deps, cases: deps.rules.cases })
-    const { nouns, verbs } = splitItems(deps.items)
-    this.nouns = nouns
-    this.verbs = verbs
   }
 
   /** What fills the first blank (`adjective`, `pronoun`). */
@@ -333,7 +331,7 @@ export class TwoFieldSentencePage<
     previous: TwoFieldRound<Noun, Kind, C, Remark> | undefined,
     random: () => number,
   ): TwoFieldRound<Noun, Kind, C, Remark> | undefined {
-    const draw = drawSentenceOf(this.deps.rules, this.nouns, this.verbs, filter, previous?.noun, random)
+    const draw = drawSentenceOf(this.deps.rules, this.deps.nouns, this.deps.verbs, filter, previous?.noun, random)
     if (!draw) return undefined
     const { noun, caseId, number } = draw
     const wordVariants = this.deps.rules.acceptedForms(draw[this.kind], agreementOf(noun, caseId, number))

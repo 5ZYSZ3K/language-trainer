@@ -26,6 +26,6 @@ export type DemonstrativeNounItem = SentenceNounItem | GoverningVerbItem
  */
 export const demonstrativeNounContract: Contract<DemonstrativeNounItem> = {
   validateItem: (value) =>
-    sentenceItemProblems(value, (noun) => [...nounPartsProblems(noun), ...nounCellsProblems(noun.cells, GOVERNING_CASE_CELL_IDS)]),
+    sentenceItemProblems(value, { noun: (noun) => [...nounPartsProblems(noun), ...nounCellsProblems(noun.cells, GOVERNING_CASE_CELL_IDS)] }),
   keyOf: sentenceItemKey,
 }

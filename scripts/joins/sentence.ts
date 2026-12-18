@@ -56,6 +56,11 @@ export interface SentenceNounRules<Noun extends SentenceNounItem> {
 export interface SentenceVerbRules<Verb extends GoverningVerbItem> {
   /** The quiz's item for a governing verb, adding every problem with it to `problems` (`verb` names it in the messages). */
   make(item: GoverningVerbItem, verb: string, problems: string[]): Verb
+  /**
+   * What the quiz warns about its verbs, beyond the gaps of the cases, which every sentence quiz warns about: the gaps of
+   * the positions of personal pronouns. It is given the nouns and the verbs of the dataset, once the join has made it.
+   */
+  warnings?(nouns: readonly SentenceNounItem[], verbs: readonly Verb[]): string[]
 }
 
 /**
@@ -70,6 +75,8 @@ export interface SentenceWordRules<Noun extends SentenceNounItem, Word> {
   make(nouns: readonly Noun[], problems: string[]): Word[]
   /** What names an item where it breaks the contract: `adjective "hodný"`. */
   name(item: Word): string
+  /** What the quiz warns about its words. It is given the nouns and the words of the dataset, once the join has made it. */
+  warnings?(nouns: readonly Noun[], words: readonly Word[]): string[]
 }
 
 /**
@@ -144,7 +151,8 @@ const INS_PL = nounCellId('ins', 'pl')
  * when its governing verb does.
  *
  * With the dataset made, it warns, one line per governing case, about the nouns that are never asked in the case: they
- * have a form in it, but no governing verb of the case fits them (see verbGaps). That is a gap, not a mistake.
+ * have a form in it, but no governing verb of the case fits them (see verbGaps). That is a gap, not a mistake. Then come
+ * the quiz's own warnings, about its words (`wordRules.warnings`) and about its verbs (`verbRules.warnings`).
  */
 export function joinSentenceQuiz<Noun extends SentenceNounItem, Verb extends GoverningVerbItem, Word = never>(
   inputs: SentenceJoinInputs,
@@ -170,7 +178,8 @@ export function joinSentenceQuiz<Noun extends SentenceNounItem, Verb extends Gov
   if (wordRules) check(words, (word) => wordRules.name(word))
   check(verbs, (verb) => `governing verb ${JSON.stringify(verbName(verb))}`)
   if (problems.length > 0) return { items: [], problems, warnings: [] }
-  return { items: [...nouns, ...words, ...verbs], problems, warnings: verbGaps(nouns, verbs).map(verbGapWarning) }
+  const warnings = [...verbGaps(nouns, verbs).map(verbGapWarning), ...(wordRules?.warnings?.(nouns, words) ?? []), ...(verbRules.warnings?.(nouns, verbs) ?? [])]
+  return { items: [...nouns, ...words, ...verbs], problems, warnings }
 }
 
 const verbName = ({ verb, preposition }: { verb: string; preposition?: string }) => (preposition === undefined ? verb : `${verb} ${preposition}`)

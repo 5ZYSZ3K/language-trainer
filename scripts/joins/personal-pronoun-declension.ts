@@ -37,13 +37,7 @@ export function joinPersonalPronouns({ table, ...inputs }: PersonalPronounJoinIn
   const nouns = nounsWithoutVocative(table.genders, 'the personal pronoun', (form) =>
     POSITIONS.map((position) => ({ values: acceptedPronouns(table, form, position).map(({ value }) => value), where: POSITION_NAMES[position] })),
   )
-  const joined = joinSentenceQuiz(inputs, nouns, personalPronounContract, REFLEXIVE_APART)
-  if (joined.problems.length > 0) return joined
-  const gaps = positionGaps(
-    joined.items.filter((item) => item.kind === 'noun'),
-    joined.items.filter((item) => item.kind === 'verb'),
-  )
-  return { ...joined, warnings: [...joined.warnings, ...gaps.map(positionGapWarning)] }
+  return joinSentenceQuiz(inputs, nouns, personalPronounContract, PRONOUN_VERB_RULES)
 }
 
 /** A position, as a problem, a warning and the report name it after a cell or a case: `ins after the verb`. */
@@ -89,9 +83,10 @@ const positionGapWarning = (gap: PositionGap): string =>
 
 /**
  * The governing verbs of personal pronouns: a reflexive verb, one whose prompt's last word is `se` or `si`, has that word
- * as its `reflexive`, cut off the end of every form (`bojím se` → `bojím`), so that a sentence can put it second.
+ * as its `reflexive`, cut off the end of every form (`bojím se` → `bojím`), so that a sentence can put it second. The
+ * join warns about the gaps of the positions they leave (see positionGaps).
  */
-const REFLEXIVE_APART: SentenceVerbRules<PronounVerbItem> = {
+const PRONOUN_VERB_RULES: SentenceVerbRules<PronounVerbItem> = {
   make(item, verb, problems) {
     const particle = reflexiveOf(item.verb)
     if (particle === undefined) return item
@@ -107,6 +102,7 @@ const REFLEXIVE_APART: SentenceVerbRules<PronounVerbItem> = {
     const { kind, verb: prompt, ...rest } = item
     return { kind, verb: prompt, reflexive: particle, ...rest, forms }
   },
+  warnings: (nouns, verbs) => positionGaps(nouns, verbs).map(positionGapWarning),
 }
 
 /**

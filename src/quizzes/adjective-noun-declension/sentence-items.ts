@@ -63,15 +63,31 @@ export const nounCell = (noun: SentenceNounItem, caseId: CaseId, number: Grammat
 
 export const isText = (value: unknown): value is string => typeof value === 'string' && value.trim() !== ''
 
+/** The check of the items of one kind: every problem with `value`, an item of that kind. */
+export type ItemCheck = (value: Record<string, unknown>) => string[]
+
 /**
- * What every sentence quiz's contract asks of an item: a noun (`kind: 'noun'`), whose problems `nounProblems` gives, or a
- * governing verb (`kind: 'verb'`, see governingVerbProblems).
+ * The checks of a sentence quiz's items, by kind, but the governing verb's, which every sentence quiz has (see
+ * governingVerbProblems): a noun's and, where the dataset holds the words of the first blank, theirs (`adjective`).
  */
-export function sentenceItemProblems(value: unknown, nounProblems: (value: Record<string, unknown>) => string[]): string[] {
+export interface SentenceItemChecks {
+  readonly noun: ItemCheck
+  readonly [kind: string]: ItemCheck
+}
+
+/**
+ * What every sentence quiz's contract asks of an item: it is an object of one of the quiz's kinds, and the check of its
+ * kind finds no problem with it. The kinds are those of `checks`, in their order, then the governing verb (`kind:
+ * 'verb'`), and a problem with the kind names them so: `kind must be noun or verb`, `kind must be noun, adjective or
+ * verb`.
+ */
+export function sentenceItemProblems(value: unknown, checks: SentenceItemChecks): string[] {
   if (!isRecord(value)) return ['item must be an object']
-  if (value.kind === 'noun') return nounProblems(value)
-  if (value.kind === 'verb') return governingVerbProblems(value)
-  return [`kind must be noun or verb, found ${JSON.stringify(value.kind)}`]
+  const byKind: Readonly<Record<string, ItemCheck>> = { ...checks, verb: governingVerbProblems }
+  const { kind } = value
+  if (typeof kind === 'string' && Object.hasOwn(byKind, kind)) return byKind[kind]!(value)
+  const kinds = Object.keys(byKind)
+  return [`kind must be ${kinds.slice(0, -1).join(', ')} or ${kinds.at(-1)}, found ${JSON.stringify(kind)}`]
 }
 
 /** What makes two items of a sentence quiz the same: a noun's prompt (`noun:<prompt>`), a verb with its preposition. */

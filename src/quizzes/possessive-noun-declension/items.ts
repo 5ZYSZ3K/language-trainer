@@ -27,6 +27,6 @@ export type PossessiveNounItem = SentenceNounItem | GoverningVerbItem
  */
 export const possessiveNounContract: Contract<PossessiveNounItem> = {
   validateItem: (value) =>
-    sentenceItemProblems(value, (noun) => [...nounPartsProblems(noun), ...nounCellsProblems(noun.cells, GOVERNING_CASE_CELL_IDS)]),
+    sentenceItemProblems(value, { noun: (noun) => [...nounPartsProblems(noun), ...nounCellsProblems(noun.cells, GOVERNING_CASE_CELL_IDS)] }),
   keyOf: sentenceItemKey,
 }

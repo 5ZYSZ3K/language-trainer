@@ -33,6 +33,6 @@ export const adjectiveRules = (
 export class SentencePage extends TwoFieldSentencePage<SentenceNounItem, 'adjective', CaseId> {
   constructor({ generator, items, ...deps }: SentencePageDeps) {
     const { nouns, adjectives, verbs } = splitItems(items)
-    super({ ...deps, items: [...nouns, ...verbs], rules: adjectiveRules(generator, adjectives), meters: { fields: FIELD_METERS, sentence: SENTENCE_METER } })
+    super({ ...deps, nouns, verbs, rules: adjectiveRules(generator, adjectives), meters: { fields: FIELD_METERS, sentence: SENTENCE_METER } })
   }
 }

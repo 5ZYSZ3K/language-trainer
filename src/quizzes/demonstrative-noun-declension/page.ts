@@ -1,3 +1,4 @@
+import { splitItems } from '../adjective-noun-declension/sentence-draw'
 import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import { TwoFieldSentencePage, type SentencePageHost, type TwoFieldSentenceRules } from '../adjective-noun-declension/sentence-page'
 import type { DemonstrativeNounItem } from './items'
@@ -30,7 +31,7 @@ export const demonstrativeRules = (table: DemonstrativeTable): TwoFieldSentenceR
  * case but the vocative.
  */
 export class DemonstrativePage extends TwoFieldSentencePage<SentenceNounItem, 'pronoun', GoverningCase> {
-  constructor({ table, ...deps }: DemonstrativePageDeps) {
-    super({ ...deps, rules: demonstrativeRules(table), meters: { fields: FIELD_METERS, sentence: SENTENCE_METER } })
+  constructor({ table, items, ...deps }: DemonstrativePageDeps) {
+    super({ ...deps, ...splitItems(items), rules: demonstrativeRules(table), meters: { fields: FIELD_METERS, sentence: SENTENCE_METER } })
   }
 }

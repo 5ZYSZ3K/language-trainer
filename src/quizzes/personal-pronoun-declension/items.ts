@@ -48,7 +48,7 @@ export type PersonalPronounItem = SentenceNounItem | PronounVerbItem
  */
 export const personalPronounContract: Contract<PersonalPronounItem> = {
   validateItem: (value) =>
-    sentenceItemProblems(value, (noun) => [...nounPartsProblems(noun), ...nounCellsProblems(noun.cells, GOVERNING_CASE_CELL_IDS)]).concat(
+    sentenceItemProblems(value, { noun: (noun) => [...nounPartsProblems(noun), ...nounCellsProblems(noun.cells, GOVERNING_CASE_CELL_IDS)] }).concat(
       reflexiveProblems(value),
     ),
   keyOf: sentenceItemKey,

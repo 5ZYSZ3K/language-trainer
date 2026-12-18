@@ -1,8 +1,7 @@
 import type { Contract } from '../../core/contract'
-import { isRecord } from '../../core/is-record'
 import { nounDeclensionCellIds } from '../noun-declension/cells'
 import { fitCategoriesProblems, type Category } from './categories'
-import { governingVerbProblems, isText, nounCellsProblems, nounPartsProblems, sentenceItemKey, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
+import { isText, nounCellsProblems, nounPartsProblems, sentenceItemKey, sentenceItemProblems, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
 
 export {
   GOVERNING_CASES,
@@ -53,13 +52,11 @@ export type AdjectiveNounItem = SentenceNounItem | AdjectiveItem | GoverningVerb
  * adjective fits each noun, is the join's to check.
  */
 export const adjectiveNounContract: Contract<AdjectiveNounItem> = {
-  validateItem(value) {
-    if (!isRecord(value)) return ['item must be an object']
-    if (value.kind === 'noun') return [...nounPartsProblems(value), ...nounCellsProblems(value.cells, nounDeclensionCellIds)]
-    if (value.kind === 'adjective') return adjectivePartsProblems(value)
-    if (value.kind === 'verb') return governingVerbProblems(value)
-    return [`kind must be noun, adjective or verb, found ${JSON.stringify(value.kind)}`]
-  },
+  validateItem: (value) =>
+    sentenceItemProblems(value, {
+      noun: (noun) => [...nounPartsProblems(noun), ...nounCellsProblems(noun.cells, nounDeclensionCellIds)],
+      adjective: adjectivePartsProblems,
+    }),
   // A noun's and a verb's as in every sentence quiz; an adjective's is its base form.
   keyOf: (item) => (item.kind === 'adjective' ? `adjective:${item.adjective}` : sentenceItemKey(item)),
 }

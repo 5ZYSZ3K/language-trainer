@@ -817,7 +817,9 @@ typed lists; nothing is discovered dynamically.
   governing verb items as they are); a Czech one's `Join` is made by `czechSentenceJoin`. A quiz whose dataset also
   holds the words of its first blank, as adjectives with nouns holds its adjectives, gives the join its
   `SentenceWordRules` too, which make those items, between the nouns and the verbs, from a list of its own (the `lists`
-  of `czechSentenceJoin`), and its contract and its page take the third kind of item.
+  of `czechSentenceJoin`), and its contract and its page take the third kind of item. What a quiz warns about beyond
+  the gaps of the cases is the `warnings` of those rules: of its `SentenceVerbRules` (the gaps of the positions of
+  personal pronouns) or of its `SentenceWordRules` (the adjectives that fit no noun or name one for nothing).
 - **A category** (see the glossary). Add its id to `CATEGORIES`
   (`src/quizzes/adjective-noun-declension/categories.ts`) and its row to the table in *Data*: a test compares the two.
   Nothing else changes: the contracts and the joins then accept the id in a noun's `categories`, a governing verb's
