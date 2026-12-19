@@ -218,6 +218,8 @@ describe('choose', () => {
     // The source has nothing for the language: the default source of the language, and the quiz kept where that source has it.
     expect(choose(r, { language: 'de', source: 'ghost', quizType: 'nouns' })?.quiz.pool).toEqual({ language: 'de', source: 'main', quizType: 'verbs' })
     expect(choose(r, { language: 'de', source: 'extra', quizType: 'nouns' })?.quiz.pool).toEqual({ language: 'de', source: 'extra', quizType: 'nouns' })
+    // The source and the quiz type are both gone, as after a quiz type is removed with its only source: the default pool.
+    expect(choose(r, { language: 'cs', source: 'ghost', quizType: 'ghost' })?.quiz.pool).toEqual(defaultPool(r))
     // The language is gone: the first one.
     expect(choose(r, { language: 'xx', source: 'extra', quizType: 'nouns' })?.quiz.pool).toEqual({ language: 'cs', source: 'extra', quizType: 'nouns' })
   })
