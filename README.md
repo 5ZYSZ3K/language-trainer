@@ -215,7 +215,7 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   | `plant` | plants and fungi | `bříza`, `květina`, `hřib` |
   | `body-part` | parts of a body | `nos`, `krk`, `chvost` |
   | `thing` | objects one can hold or move | `nůž`, `kufr`, `okno` |
-  | `vehicle` | what one travels in or on | `auto`, `loď`, `kolo` |
+  | `vehicle` | what one travels in or on | `auto`, `loď`, `metro` |
   | `clothing` | what one wears | `čepice`, `kožich`, `plášť` |
   | `food` | things eaten | `chléb`, `guláš`, `jablko` |
   | `drink` | things drunk | `čaj`, `pivo`, `mléko` |
@@ -234,13 +234,15 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   | `trouble` | bad things one fights and can beat: problems, ills, dangers | `problém`, `hlad`, `dluh` |
   | `measure` | units, money, numbers | `litr`, `koruna`, `milion` |
   | `phenomenon` | what is seen in the sky or the weather, and fire | `mlha`, `duha`, `oheň` |
+  | `sound` | what is heard: sounds, voices, music and works performed to be heard | `hlas`, `hudba`, `píseň` |
 
   A noun has any number of them, usually one or two, and may have none: its `categories` is then an empty list. The
   same module holds the **fit rule** (`verbFitsNoun`, `adjectiveFitsNoun`), pure and tested. **A governing verb fits a
   noun** when it has no `categories`, or when its `categories` and the noun's share at least one. **An adjective fits a
   noun** when it names the noun, or when its `categories` and the noun's share at least one. So a noun with no category
   is fitted only by a governing verb without `categories` and by an adjective that names it. There is no hierarchy, no
-  exclusion list and no weighting. The list, the table above and each noun's categories are the owner's (#30).
+  exclusion list and no weighting. The list, the table above and each noun's categories are the owner's (#30; `sound`
+  came with the governing verbs' categories, #32).
 - **Adjectives with nouns** (`data/cs/language-trainer/adjective-noun-declension.json`, `manual: true` because no
   adapter makes it): a **joined dataset**, made by `npm run join:cs:adjectives` (`scripts/joins/`) and committed like
   every other dataset. Its inputs, all committed:
@@ -257,31 +259,37 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
     Only this join and the report read it. Today every adjective names its nouns and none has `categories`: the list
     was converted from the adjectives that each noun of the noun list used to carry, so a noun is fitted by exactly the
     adjectives that were picked for it by hand. It is in Czech alphabetical order, and each adjective names its nouns
-    in noun list order. Giving the adjectives their categories is the owner's (#32).
+    in noun list order. Giving the adjectives their categories is the owner's (#35).
   - **`cs/prirucka/noun-declension`**: the cells and gender of each noun of the noun list;
     **`cs/prirucka/verb-present-tense`**: the forms of the governing verbs.
   - **The governing verbs**, `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` (one module per learned
     language): each a verb of the verb dataset, the case it is always followed by (`nom`, `gen`, `dat`, `acc`, `loc` or
     `ins`) and at most one preposition: a non-syllabic preposition (`v`, `s`, `k`, `z`) or a syllabic preposition
     (`před`, `nad`, `pod`, `bez`, `od`, `přes`; see the glossary), whose form the page picks for each sentence (see
-    *Page behaviour in short*), or one that never changes its form. A verb is there only if, with its preposition, it
-    takes that case and no other (not `mávat`, which also takes the dative in `mávat někomu`). An entry may put a
-    subject before the verb, which is then always in the third person (`být` has `to`, because `Jsem dobrým advokátem`
-    takes the instrumental but `To je` only the nominative), and may name the variant to show for a person where the
-    verb dataset's first one is the wrong one (`být` shows `je`, not `jest`). Each verb, or verb with its preposition,
-    is there once. The dative has `bojovat proti` and `plakat kvůli` among them (`proti` and `kvůli` take only the
-    dative and never change their form), so that personal pronouns can ask it after a preposition. With a non-syllabic
-    preposition there are `jít z` and `vrátit se z` (genitive), `jít k` and `přijít k` (dative), `bydlet v` and
-    `pracovat v` (locative), and `mluvit s` and `souhlasit s` (instrumental), each judged by the owner to take that case
-    and no other; so personal pronouns ask the instrumental after a preposition too (`s ním`, `s ní`, `s nimi`). With a
-    syllabic preposition there are `žít bez` and `vrátit se od` (genitive), `jít přes` (accusative), and `stát před`,
+    *Page behaviour in short*), or one that never changes its form. A verb is there only if, with its preposition, its
+    object is always in that case (not `mávat`, which also takes the dative in `mávat někomu`); a noun that could be
+    read as the verb's subject does not count (`Pomáhá babička`). An entry may put a subject before the verb, which is
+    then always in the third person (`být` has `to`, because `Jsem dobrým advokátem` takes the instrumental but `To je`
+    only the nominative), and may name the variant to show for a person where the verb dataset's first one is the wrong
+    one (`být` shows `je`, not `jest`). Each verb, or verb with its preposition, is there once. The dative has
+    `bojovat proti` and `plakat kvůli` among them (`proti` and `kvůli` take only the dative and never change their
+    form), so that personal pronouns can ask it after a preposition. With a non-syllabic preposition there are `jít z`
+    and `vrátit se z` (genitive), `jít k` and `přijít k` (dative), `bydlet v` and `pracovat v` (locative), and
+    `mluvit s`, `souhlasit s` and `počítat s` (instrumental), each judged by the owner to take that case and no other;
+    so personal pronouns ask the instrumental after a preposition too (`s ním`, `s ní`, `s nimi`). With a syllabic
+    preposition there are `žít bez` and `vrátit se od` (genitive), `jít přes` (accusative), and `stát před`,
     `zvítězit nad` and `ležet pod` (instrumental), judged the same way. `před`, `nad` and `pod` also take the accusative
     of direction (`před dům`), so they are there only with verbs that can't express direction: not `jít před`,
-    `jít pod`, `utíkat před`, `sednout si pod`, `skočit pod`, `letět nad` or `pracovat pod` (`pod vedením`,
-    `pod cenu`), which take both cases. An entry may also name the categories it fits (`categories`, a non-empty list
-    of category ids, each once); an entry without `categories` fits every noun, a noun with no category too. No Czech
-    entry names any yet: giving the verbs their categories is the owner's (#32). Only the joins, `check-data` and the
-    report read it; the page gets the verbs from the dataset.
+    `jít pod`, `utíkat před`, `sednout si pod`, `skočit pod`, `letět nad` or `pracovat pod` (`pod vedením`, `pod cenu`),
+    which take both cases. An entry may also name the categories it fits (`categories`, a non-empty list of category
+    ids, each once); an entry without `categories` fits every noun, a noun with no category too. The Czech module has 55
+    verbs, and their categories are the owner's (#32): 35 name some (`pomáhat` fits `person`, `animal` and `group`,
+    `jíst` fits `food`), and 20 fit every noun (`mít`, `mluvit o`). A pair that is only poetic or unusual is kept
+    (`Bydlím v divadle`, `Miluji paniku`); only a whole category that would be absurd is left out. `time` never goes to
+    `bydlet v` or `pracovat v`: with a day, `v` takes the accusative (`pracuji v pondělí`). In every case, some verb
+    without `categories` allows each position of personal pronouns that the case has (in the instrumental, `zabývat se`
+    and `počítat s`), so no noun is left out of a case or a position: there is no gap (below). Only the joins,
+    `check-data` and the report read it; the page gets the verbs from the dataset.
 
   Its items are the nouns, in noun list order, then the adjectives, in adjective list order, then the verbs, in module
   order: `{ "kind": "noun", "prompt": "dítě", "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "cells":
@@ -298,9 +306,9 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   the entry has them, and the page draws a round's adjective among the adjective items that fit the round's noun. A
   verb's `forms` hold one form per person: the verb dataset's first variant, unless the entry names another. A verb
   has `categories`, between its `case` and its `forms`, only when its governing verb names some: `{ "kind": "verb",
-  "verb": "pomáhat", "case": "dat", "categories": ["person", "animal"], "forms": { … } }`. The contract checks the
-  three shapes (a noun's `categories` must be a list of category ids, none twice; a verb's, where it has them, the same
-  and not empty; an adjective must have `categories`, `nouns` or both, its `categories` as a verb's, its `nouns` a
+  "verb": "pomáhat", "case": "dat", "categories": ["person", "animal", "group"], "forms": { … } }`. The contract checks
+  the three shapes (a noun's `categories` must be a list of category ids, none twice; a verb's, where it has them, the
+  same and not empty; an adjective must have `categories`, `nouns` or both, its `categories` as a verb's, its `nouns` a
   list of text that is not empty and holds none twice), and keeps a noun's key (`noun:<prompt>`), an adjective's
   (`adjective:<base form>`) and a verb's (`verb:<verb>`, plus `+<preposition>`) apart. A contract sees one item at a
   time, so what takes both lists is the join's to check: that an adjective's nouns are nouns of the noun list, and that
@@ -336,8 +344,8 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   (`<n> warning(s):`, then one line each): one line per case, with the count and the first five nouns, in noun list
   order, as `181 nouns are never asked in ins: no governing verb fits them (čepice, kalhotky, kožich, minisukně,
   oděv and 176 more)`. A warning does not name the dataset, because the four joins give the same ones about verbs. A
-  join that writes nothing gives no warning. While no governing verb names categories, every verb fits every noun, so
-  there is no gap and no warning.
+  join that writes nothing gives no warning. Today there is no gap and no warning: every case has a governing verb
+  without `categories`, which fits every noun.
 
   After the gaps, and in the same way, the join warns about two things about its adjectives that are no mistake either,
   one line each: first every adjective that **fits no noun**, so that no round ever draws it (`adjective "mořský" fits
@@ -412,13 +420,13 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   build.
 - **The report** (`npm run report:cs:sentences`, `scripts/report-sentences.ts`): what the noun list, the adjective
   list, the noun dataset and the governing verbs give the four sentence quizzes, printed for the owner, who chooses
-  the categories of the adjectives and of the governing verbs from it (#32). It reads those four and not the verb
+  the categories of the adjectives (#35) and of the governing verbs (#32) from it. It reads those four and not the verb
   dataset, so it also reports on a governing verb that is not scraped yet. It writes nothing. Its three parts, each
   under a heading:
   - **For each adjective**, in adjective list order, how many nouns it names and how they spread over the categories,
     each against how many nouns of the noun list the category has: `hodný (31 named): person 28 of 100, animal 3 of
     40`. The categories it names most nouns of come first, the others in the order of the table above. A noun with two
-    categories counts in both, and the nouns with no category come last (`no category 3 of 41`). An adjective that has
+    categories counts in both, and the nouns with no category come last (`no category 3 of 38`). An adjective that has
     `categories` also says which, and which of the nouns it names they do not cover: `hodný, fits person (31 named):
     person 28 of 100, animal 3 of 40; its categories do not cover kočka, kůň, pes`, or `its categories cover them
     all`. One that names no noun reads `lidský, fits person (none named)`.
@@ -822,9 +830,12 @@ typed lists; nothing is discovered dynamically.
   personal pronouns) or of its `SentenceWordRules` (the adjectives that fit no noun or name one for nothing).
 - **A category** (see the glossary). Add its id to `CATEGORIES`
   (`src/quizzes/adjective-noun-declension/categories.ts`) and its row to the table in *Data*: a test compares the two.
-  Nothing else changes: the contracts and the joins then accept the id in a noun's `categories`, a governing verb's
-  and an adjective's, and it has no UI text. Describe it in `docs/sentence-categories.md`, give it to the nouns it
-  holds in the noun list, and run the four joins.
+  No other code and no test changes: the contracts and the joins then accept the id in a noun's `categories`, a
+  governing verb's and an adjective's, the tests read the categories from `CATEGORIES`, and it has no UI text. Describe
+  it in `docs/sentence-categories.md` (its row, its section, its test if it has one, and the count of categories), give
+  it to the nouns it holds in the noun list and to the governing verbs (`governing-verbs.<id>.ts`) or the adjectives
+  (the adjective list) that fit it, since a category that none of them names changes no sentence, and run the four
+  joins.
 - **A source.** (It shows up in the selector as soon as a second source provides something for the language.)
   Add `src/sources/<id>.ts` (name, url, trust, license, attribution, `provides`) and register it
   in `src/sources/index.ts`. Add `scraper/sources/<id>/` with a request policy and one adapter per provided
@@ -970,7 +981,7 @@ still need to be reviewed.
   capitalised (`To je`, `Mluvím o`), then a field for the adjective and one for the noun, then a full stop: `Pomáháme
   ___ ___.`, `Mluvím o ___ ___.`, `Dívám se na ___ ___.`, and in the vocative `___ ___!`. There is no personal pronoun.
   On a narrow screen the sentence wraps and the fields keep their order. A sentence is as sensible as the categories
-  given to its verb and adjective, and a verb with none fits every noun (`Pomáhám zajímavé aktivitě`): it is a grammar
+  given to its verb and adjective, and a verb with none fits every noun (`Bojím se zajímavé aktivity`): it is a grammar
   drill.
 - **A non-syllabic or syllabic preposition** (`v`, `s`, `k`, `z`; `před`, `nad`, `pod`, `bez`, `od`, `přes`) is written
   in the form the word right after it needs, in the sentence as it should read: here the adjective, in its first
@@ -978,10 +989,10 @@ still need to be reviewed.
   ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`, `Bydlím ve ___ ___.` for `starý`, `Bydlím v(e) ___ ___.` for
   `druhý` in the singular. The adjective's base form is already shown above the sentence, so this gives nothing away.
   The page never shows a form it isn't sure is right; where both forms are right, it writes the preposition as it is
-  (its non-syllabic form, or its form without e), then `(e)`, with no spaces: `v(e) tvém`, `k(e) tvému`, `od(e) dveří`.
-  When the preposition starts the sentence (personal pronouns), only its first letter is capitalised: `K dceři jdu.`,
-  `K(e) hvězdám jdu.`, `Od(e) dveří se vrátím.`. The learner never types the preposition, and the page does not explain
-  the parentheses.
+  (its non-syllabic form, or its form without e), then `(e)`, with no spaces: `v(e) tvém`, `k(e) tvému`,
+  `před(e) dveřmi`. When the preposition starts the sentence (personal pronouns), only its first letter is capitalised:
+  `K dceři jdu.`, `K(e) hvězdám jdu.`, `Před(e) dveřmi stojím.`. The learner never types the preposition, and the page
+  does not explain the parentheses.
 
   **A non-syllabic preposition** (#27). Its form comes from SYN2020, as a syllabic preposition's does (below, with what
   a *hit* is and the two thresholds): from a table of rows first, and from letter steps before any other word.
@@ -1064,7 +1075,7 @@ still need to be reviewed.
   The word is read whatever its case. No adjective has a syllabic preposition's row, so here the preposition always
   takes its form without e: `Žiji bez ___ ___.`, `Stojím před ___ ___.` (SYN2020 agrees: `od svého` 3,799 | 0,
   `před svým` 1,375 | 0, `bez starého` 12 | 0). With today's data the form with e appears only in personal pronouns,
-  in the sentence with the noun (`dveře`, `den`, `jméno`).
+  in the sentence with the noun (`dveře`, `jméno`).
 
   The sources are the IJP's [Vokalizace předložek](https://prirucka.ujc.cas.cz/?id=770), section "Předložky slabičné"
   ("Ve valné většině se slabičné předložky nevokalizují", and vocalisation "není jev ustálený"); the IJP's dictionary
@@ -1166,15 +1177,14 @@ still need to be reviewed.
   in adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from
   the pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel,
   and none has a row in the ten prepositions' table, so the one with the field always takes the non-syllabic form or the
-  form without e: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above `K ___ jdu.`, `Bydlím ve dveřích.`
-  above `Bydlím v ___.` (`nich`), `Vrátím se ode dne.` above `Vrátím se od ___.` (`něho`), `Stojím před(e) dveřmi.`
-  above `Stojím před ___.` (`nimi`). With today's data the sentence with the noun is the only place a form with e
-  appears: before `dveře` (`Vrátím se od(e) dveří.`, `Stojím před(e) dveřmi.`, `Zvítězím nad(e) dveřmi.`, `Ležím pod(e)
-  dveřmi.`, but `Žiji bez dveří.` and `Jdu přes dveře.`), `den` (`Vrátím se ode dne.`, `Stojím před(e) dnem.`, `Zvítězím
-  nade dnem.`, `Ležím pode dnem.`) and `jméno` (`Žiji bez(e) jména.`, `Žiji beze jmen.`); every other noun takes the
-  form without e. When the preposition starts the sentence, only its first letter is capitalised: `Ve škole bydlím.`,
-  `K dceři jdu.`, `Ke klíči jdu.`, `V(e) hmotě bydlím.`, `K(e) hvězdám jdu.`, `Od(e) dveří se vrátím.`, `Před(e)
-  dveřmi stojím.`.
+  form without e: `Jdu ke klíči.` above `Jdu k ___.` (`němu`), `Ke klíči jdu.` above `K ___ jdu.`, `Bydlím ve městě.`
+  above `Bydlím v ___.` (`něm`), `Žiji bez(e) jména.` above `Žiji bez ___.` (`něho`), `Stojím před(e) dveřmi.` above
+  `Stojím před ___.` (`nimi`). With today's data the sentence with the noun is the only place a form with e appears:
+  before `dveře` (`Stojím před(e) dveřmi.`, `Ležím pod(e) dveřmi.`, but `Žiji bez dveří.`) and `jméno` (`Žiji bez(e)
+  jména.`, `Žiji beze jmen.`); every other noun takes the form without e. `den` would take it after `od`, `před`, `nad`
+  and `pod` (`ode dne`), but no verb with one of them fits a `time`. When the preposition starts the sentence, only its
+  first letter is capitalised: `Ve městě bydlím.`, `K dceři jdu.`, `Ke klíči jdu.`, `V(e) hvozdě bydlím.`, `K(e)
+  hvězdám jdu.`, `Pod(e) dveřmi ležím.`, `Před(e) dveřmi stojím.`.
 - The pronoun's accepted forms come from the language's personal pronoun table, for the round's case and number and the
   noun's gender, or its plural gender in the plural (`To jsou ony`, for `děti`), and depend on the position: after the
   verb, the forms without a preposition (`Pomáhám jemu / mu.`); after a preposition, only the forms after one (`Mluvím o

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import type { Variant } from '../../src/core/cell'
 import type { Category } from '../../src/quizzes/adjective-noun-declension/categories'
 import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/governing-verbs'
+import { KNOWN_CATEGORIES } from '../../src/quizzes/adjective-noun-declension/test-support'
 import { DEMONSTRATIVE_TABLES } from '../../src/quizzes/demonstrative-noun-declension'
 import { checkJoins, readDataFiles } from '../check-data'
 import { czechDemonstrativesWithNouns, joinDemonstrativesWithNouns, type DemonstrativeNounJoinInputs } from './demonstrative-noun-declension'
@@ -70,8 +71,6 @@ const fitting = (categories: Readonly<Record<string, Category[]>>): GoverningVer
 const problemsOf = (change: Partial<DemonstrativeNounJoinInputs>) => joinDemonstrativesWithNouns(inputs(change)).problems
 const warningsOf = (change: Partial<DemonstrativeNounJoinInputs>) => joinDemonstrativesWithNouns(inputs(change)).warnings
 const nounListWith = (...entries: unknown[]) => ({ nounList: entries })
-const KNOWN =
-  'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
 
 describe('joinDemonstrativesWithNouns', () => {
   it('makes the nouns in noun list order, then the governing verbs in module order', () => {
@@ -190,7 +189,7 @@ describe('joinDemonstrativesWithNouns', () => {
         'noun "dítě": categories must be a list of category ids',
       ])
       expect(problemsOf(nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['person', 'human', 'person'] }))).toEqual([
-        `noun "advokát": "human" is not a category (${KNOWN})`,
+        `noun "advokát": "human" is not a category (${KNOWN_CATEGORIES})`,
         'noun "advokát": the category "person" is there twice',
       ])
     })
@@ -220,7 +219,7 @@ describe('joinDemonstrativesWithNouns', () => {
       expect(items).toEqual([])
       expect(problems).toEqual([
         'governing verb "být": categories must not be empty (leave it out instead)',
-        `governing verb "bát se": "human" is not a category (${KNOWN})`,
+        `governing verb "bát se": "human" is not a category (${KNOWN_CATEGORIES})`,
         'governing verb "pomáhat": the category "person" is there twice',
       ])
       // Listed next to the verb's other problems, also for a verb whose forms cannot be looked up.

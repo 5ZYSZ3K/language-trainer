@@ -50,7 +50,7 @@ export interface ReportAdjective extends AdjectiveToFit {
  * over the categories, each with how many of the category's nouns it names: `hodný (31 named): person 28 of 100, animal
  * 3 of 40`. The categories it names most nouns of come first, the others in the order of the categories, and those it
  * names none of are left out. A noun with several categories counts in each; the nouns with no category come last, as
- * `no category 2 of 41`.
+ * `no category 2 of 38`.
  *
  * An adjective that has `categories` says which it fits, and which of the nouns it names they do not cover, in the order
  * it names them (the others are those `--prune` removes, see namedNounsAlreadyFitted): `hodný, fits person (31 named):

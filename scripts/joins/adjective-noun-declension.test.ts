@@ -5,6 +5,7 @@ import type { Variant } from '../../src/core/cell'
 import type { Category } from '../../src/quizzes/adjective-noun-declension/categories'
 import { ADJECTIVE_DECLENSION_GENERATORS, type AdjectiveDeclensionGenerator } from '../../src/quizzes/adjective-noun-declension/generators'
 import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/governing-verbs'
+import { KNOWN_CATEGORIES } from '../../src/quizzes/adjective-noun-declension/test-support'
 import { checkJoins, readDataFiles } from '../check-data'
 import { czechAdjectivesWithNouns, joinAdjectivesWithNouns, namedNounsAlreadyFitted, type AdjectiveNounJoinInputs } from './adjective-noun-declension'
 import { JOINS } from './index'
@@ -77,8 +78,6 @@ const inputs = (change: Partial<AdjectiveNounJoinInputs> = {}): AdjectiveNounJoi
 const problemsOf = (change: Partial<AdjectiveNounJoinInputs>) => joinAdjectivesWithNouns(inputs(change)).problems
 const nounListWith = (...entries: unknown[]) => ({ nounList: entries })
 const adjectiveListWith = (...entries: unknown[]) => ({ adjectiveList: entries })
-const KNOWN =
-  'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
 
 describe('joinAdjectivesWithNouns', () => {
   it('makes the nouns in noun list order, then the adjectives in adjective list order, then the governing verbs in module order', () => {
@@ -263,7 +262,7 @@ describe('joinAdjectivesWithNouns', () => {
 
     it("an adjective's nouns are not all text and hold a noun twice: both are listed, as for its categories", () => {
       expect(problemsOf(adjectiveListWith({ adjective: 'dobrý', categories: ['person', 7, 'person'], nouns: ['advokát', 7, 'advokát'] }, malý))).toEqual([
-        `adjective "dobrý": 7 is not a category (${KNOWN})`,
+        `adjective "dobrý": 7 is not a category (${KNOWN_CATEGORIES})`,
         'adjective "dobrý": the category "person" is there twice',
         'adjective "dobrý": nouns must be a list of text',
         'adjective "dobrý": the noun "advokát" is there twice',
@@ -272,7 +271,7 @@ describe('joinAdjectivesWithNouns', () => {
 
     it('an adjective has a category id that is not a category, or names a noun that is not in the noun list', () => {
       expect(problemsOf(adjectiveListWith({ adjective: 'hodný', categories: ['person', 'human'] }, { adjective: 'dobrý', nouns: ['pes', 'advokát', 'noha'] }))).toEqual([
-        `adjective "hodný": "human" is not a category (${KNOWN})`,
+        `adjective "hodný": "human" is not a category (${KNOWN_CATEGORIES})`,
         'adjective "dobrý" names the noun "pes", which is not in the noun list',
         'adjective "dobrý" names the noun "noha", which is not in the noun list',
       ])
@@ -305,7 +304,7 @@ describe('joinAdjectivesWithNouns', () => {
 
     it('one adjective has several of these problems: each is listed, by what can be read of the adjective', () => {
       expect(problemsOf(adjectiveListWith({ adjective: 'rychle', categories: ['human', 'person'], nouns: ['advokát', 'pes', 'advokát'] }))).toEqual([
-        `adjective "rychle": "human" is not a category (${KNOWN})`,
+        `adjective "rychle": "human" is not a category (${KNOWN_CATEGORIES})`,
         'adjective "rychle": the noun "advokát" is there twice',
         'adjective "rychle" names the noun "pes", which is not in the noun list',
         'adjective "rychle" cannot be declined in nom-sg of the noun "advokát": Not an adjective',
@@ -333,7 +332,7 @@ describe('joinAdjectivesWithNouns', () => {
       ])
       const twice = nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['person', 'human', 'person'] })
       expect(problemsOf({ ...twice, ...adjectiveListWith(dobrý) })).toEqual([
-        `noun "advokát": "human" is not a category (${KNOWN})`,
+        `noun "advokát": "human" is not a category (${KNOWN_CATEGORIES})`,
         'noun "advokát": the category "person" is there twice',
       ])
     })
@@ -367,7 +366,7 @@ describe('joinAdjectivesWithNouns', () => {
       expect(items).toEqual([])
       expect(problems).toEqual([
         'governing verb "být": categories must not be empty (leave it out instead)',
-        `governing verb "bát se": "human" is not a category (${KNOWN})`,
+        `governing verb "bát se": "human" is not a category (${KNOWN_CATEGORIES})`,
         'governing verb "pomáhat": the category "person" is there twice',
       ])
     })

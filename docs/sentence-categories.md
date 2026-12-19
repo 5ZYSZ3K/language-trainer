@@ -7,10 +7,10 @@ category.
 So a category on a noun is a promise. Every governing verb and every adjective that names the category will be drawn
 with that noun: `pomáhat` with every `person`, `bydlet v` with every `building`, `hodný` with every `animal`.
 
-Status: this is the list of #30, 25 categories. The joins and the sentence quizzes read a noun's categories (#31), but
-no governing verb and no adjective names a category yet, so every sentence is still drawn as before: giving them their
-categories is #32. `npm run report:cs:sentences` prints what the lists hold, to choose them from (see the README,
-_Data_).
+Status: this is the list of #30, with `sound` added by #32: 26 categories. The joins and the sentence quizzes read a
+noun's categories (#31), and the governing verbs name theirs (#32). No adjective names a category yet, so an adjective
+still fits only the nouns it names: giving the adjectives their categories is #35. `npm run report:cs:sentences` prints
+what the lists hold, to choose them from (see the README, _Data_).
 
 ## The list
 
@@ -22,7 +22,7 @@ _Data_).
 | `plant`      | plants and fungi                                                      | `bříza`, `květina`, `hřib`              |
 | `body-part`  | parts of a body                                                       | `nos`, `krk`, `chvost`                  |
 | `thing`      | objects one can hold or move                                          | `nůž`, `kufr`, `okno`                   |
-| `vehicle`    | what one travels in or on                                             | `auto`, `loď`, `kolo`                   |
+| `vehicle`    | what one travels in or on                                             | `auto`, `loď`, `metro`                  |
 | `clothing`   | what one wears                                                        | `čepice`, `kožich`, `plášť`             |
 | `food`       | things eaten                                                          | `chléb`, `guláš`, `jablko`              |
 | `drink`      | things drunk                                                          | `čaj`, `pivo`, `mléko`                  |
@@ -41,6 +41,7 @@ _Data_).
 | `trouble`    | bad things one fights and can beat: problems, ills, dangers           | `problém`, `hlad`, `dluh`               |
 | `measure`    | units, money, numbers                                                 | `litr`, `koruna`, `milion`              |
 | `phenomenon` | what is seen in the sky or the weather, and fire                      | `mlha`, `duha`, `oheň`                  |
+| `sound`      | what is heard: sounds, voices, music and works performed to be heard  | `hlas`, `hudba`, `píseň`                |
 
 ## Rules for every category
 
@@ -48,10 +49,10 @@ _Data_).
   `banka` is `group` and `building`, `kniha` is `thing` and `work`, `kuře` is `animal` and `food`, `jazyk` is
   `body-part` and `language`.
 - **A noun may have none.** A noun that fits no category has an empty list. See _A noun with no category_ below.
-- **The list is flat.** No category contains another: a `vehicle` is not also a `thing` unless it says so (`kolo`
-  does).
-- **Where a category has a test, both sentences must read well.** `trouble`, `idea` and `event` are each defined by
-  two sentences. `havárie` is bad, but it is not `trouble`: `Zvítězím nad havárií` fails.
+- **The list is flat.** No category contains another: a `work` is not also a `thing` unless it says so (`kniha` does,
+  `film` does not).
+- **Where a category has a test, both sentences must read well.** `trouble`, `idea`, `event` and `sound` are each
+  defined by two sentences. `havárie` is bad, but it is not `trouble`: `Zvítězím nad havárií` fails.
 - **Places go by their preposition**, not by what they are made of. See `building`, `area` and `site` below.
 - **When unsure, tag less.** A missing category only costs some sentences. A wrong one makes absurd ones, and nothing
   can exempt one noun from a verb that names its category.
@@ -83,7 +84,8 @@ _Data_).
   content is also a `work` (`kniha`, `mapa`, `obraz`, `dopis`, `noviny`). `knihovna` is `thing` and `building`, the
   bookcase and the library.
 - **`vehicle`**: what one travels in or on, and a machine that drives (`auto`, `loď`, `metro`, `bagr`,
-  `lokomotiva`).
+  `lokomotiva`). It is what `jet` takes in the instrumental (`Jedu autem`), so `kolo` is a `thing` alone: `Jedu kolem`
+  reads as "I drive past", and a bike is `jet na kole`.
 - **`clothing`**: what one wears, one piece or all of it (`čepice`, `kožich`, `oděv`, `prádlo`).
 - **`food`**: what is eaten: a dish, an ingredient, a fruit or a vegetable (`guláš`, `mouka`, `jablko`). `oběd` is
   `event` and `food`, `konzerva` and `náplň` are `thing` and `food`, `pasta` is `food` and `substance`.
@@ -95,7 +97,7 @@ _Data_).
 ### Places
 
 - **`building`**: a building or a room one is **in**: `Bydlím v …`, `Jdu do …` (`dům`, `obchod`, `hospoda`, `kuchyně`,
-  `pokoj`). A building that Czech puts with `na` is a `site` instead. `opera` is `building` and `work`.
+  `pokoj`). A building that Czech puts with `na` is a `site` instead. `opera` is `building`, `work` and `sound`.
 - **`area`**: a stretch of land or a bounded space one is **in**: a town, a region, a forest, a corner (`město`,
   `les`, `Evropa`, `jeskyně`, `kout`).
 - **`site`**: a place one is **on**: `Pracuji na …`. A square, a station, a hill, an island, a pitch (`náměstí`,
@@ -121,8 +123,9 @@ _Data_).
 
 - **`work`**: something written, said, drawn, composed or filmed: it has an author and it can be read, heard or
   watched (`báseň`, `film`, `píseň`, `otázka`, `odpověď`, `heslo`). The copy one holds in the hand is a `thing` too
-  (`kniha`, `mapa`, `pohlednice`, `dopis`, `časopis`, `noviny`, `fotografie`). The position a text takes is an `idea`
-  too (`kritika`, `odpověď`, `poznámka`, `harmonogram`).
+  (`kniha`, `mapa`, `pohlednice`, `dopis`, `časopis`, `noviny`, `fotografie`). A work performed to be heard is a
+  `sound` too (`píseň`, `báseň`, `pohádka`, `opera`). The position a text takes is an `idea` too (`kritika`,
+  `odpověď`, `poznámka`, `harmonogram`).
 - **`language`**: a language (`čeština`, `angličtina`), and `jazyk` itself.
 - **`field`**: a field of study, a school subject or an art (`biologie`, `dějepis`, `hudba`), a sport as a discipline
   (`fotbal`, `hokej`, `golf`, each also an `event`), a movement or a doctrine (`poetismus`, `postmodernismus`), and
@@ -139,7 +142,7 @@ _Data_).
   `mechanismus` is `thing` and `idea`. No adjective fits an `idea` as a whole: `základní`, `hlavní` and `správný` each
   fit about half of them.
 
-### Trouble, amounts and the sky
+### Trouble, amounts, the sky and sounds
 
 - **`trouble`**: a bad thing one has or faces and can fight and beat: a problem, an illness, a bad state, a danger, a
   nuisance (`problém`, `hlad`, `kašel`, `panika`, `nebezpečí`, `hluk`, `hazard`). It fits if `Bojuji proti …` and
@@ -149,28 +152,33 @@ _Data_).
 - **`measure`**: a unit, an amount, money or a number (`litr`, `hektar`, `milion`, `číslo`, `peníze`, `hlt`), and
   money owed or owned (`hypotéka`, `podíl`). `koruna` is `thing` and `measure`, the crown and the coin.
 - **`phenomenon`**: what is seen in the sky or the weather, and fire (`mlha`, `duha`, `nebe`, `hvězda`, `mrazík`,
-  `oheň`). It fits if `Dívám se na …` reads well outdoors. What is heard or felt is not a phenomenon: `hluk` and
-  `chlad` are `trouble`, and `hlas`, `halas` and `chichot` have no category.
+  `oheň`). It fits if `Dívám se na …` reads well outdoors. What is heard is a `sound` (`hlas`, `hluk`), and what is
+  felt is not a phenomenon either: `chlad` is `trouble`.
+- **`sound`**: what is heard: a sound, a voice, music, and a work performed to be heard (`hlas`, `halas`, `chichot`,
+  `hluk`, `hudba`, `píseň`, `báseň`, `pohádka`, `koncert`). It fits if `Slyším …` and `Poslouchám …` both read well,
+  and the noun names what is heard, not who or what makes it: `hlas`, not `babička`; `hudba`, not `housle`. A work that
+  is read or watched rather than heard is a `work` alone (`kniha`, `film`). `hluk` is `trouble` and `sound`, `hudba`
+  `field` and `sound`, `koncert` `event` and `sound`; `hlas`, `halas` and `chichot` are `sound` alone.
 
 ## A noun with no category
 
-A noun that fits none of the 25 has `"categories": []`. That is a decision, not a gap: the key is still required, and
+A noun that fits none of the 26 has `"categories": []`. That is a decision, not a gap: the key is still required, and
 a missing key is a mistake.
 
 Such a noun is fitted only by a governing verb without categories (one that goes with anything, like `mluvit o` or
 `myslet na`) and by an adjective that names it.
 
 There used to be a category for these, `abstract`. It held 71 nouns that shared no verb and no adjective, so it
-promised nothing, and it was removed. The draft has 41 nouns with no category:
+promised nothing, and it was removed. The list has 38 nouns with no category:
 
 - **qualities and faculties:** `čich`, `fantazie`, `humor`, `hygiena`, `chuť`, `imunita`, `kvalita`, `péče`, `praxe`,
   `zdraví`
 - **states and feelings:** `klid`, `legrace`, `mládí`, `mysl`, `naděje`, `choutka`, `hypnóza`
 - **mistakes and mishaps:** `chyba`, `omyl`, `nedorozumění`, `nesmysl`, `havárie`, `pohroma`
 - **acts:** `chůze`, `odjezd`, `likvidace`, `pomoc`, `komunikace`, `obrat`
-- **sounds:** `halas`, `hlas`, `chichot`
 - **the rest:** `civilizace`, `část`, `děj`, `div`, `individualita`, `konec`, `linie`, `náhoda`, `pravda`
 
 None of these kinds is a category, because no governing verb and no adjective would name it as a whole. Abstract nouns
 take their adjectives as fixed collocations (`vlčí hlad`, `holá pravda`, `svatý klid`), so only a verb can tell them
-apart. A new category is worth adding only when a verb or an adjective will name all of it.
+apart. A new category is worth adding only when a verb or an adjective will name all of it: the sounds (`hlas`,
+`halas`, `chichot`) were such a kind until `poslouchat` named them all, and are `sound` now (#32).
