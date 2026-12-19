@@ -20,18 +20,13 @@ _Avoid_: language (on its own), locale
 
 **Quiz type**:
 One kind of quiz: present-tense verb conjugation, noun declension, numerals, adjectives with nouns, demonstratives with
-nouns, personal pronouns, possessives with nouns or translation from Polish. It owns its contract, its interaction, its
-meters and its texts. Its id is permanent: a quiz type that is removed leaves its id unused for good.
+nouns, personal pronouns or possessives with nouns. It owns its contract, its interaction, its meters and its texts. Its
+id is permanent: a quiz type that is removed, such as `translation-from-polish`, leaves its id unused for good.
 _Avoid_: exercise, mode, game
 
-**Translation from Polish**:
-A temporary quiz type: it shows a Polish word or phrase and asks for its translation into the learned language, whatever
-the UI language. Polish is neither a learned language nor a UI language; it is only the language of these prompts.
-_Avoid_: vocabulary (that is raw word material), Polish quiz
-
 **Source**:
-Where data comes from: the Internetová jazyková příručka, a Czech course's handouts, or the site's own rules. Every
-source has a trust level.
+Where data comes from: the Internetová jazyková příručka, or the site's own rules. Every source has a trust level. Its
+id is permanent: a source that is removed, such as `handouts`, leaves its id unused for good.
 _Avoid_: provider, dictionary
 
 **Trusted / unverified**:
@@ -48,8 +43,7 @@ All the items of one quiz type, for one language, from one source.
 _Avoid_: word list, data file
 
 **Manual dataset**:
-A dataset that no adapter makes: one written by hand (the numerals ranges, the words of translation from Polish), or a
-joined dataset.
+A dataset that no adapter makes: one written by hand (the numerals ranges), or a joined dataset.
 
 **Joined dataset**:
 A manual dataset that a join makes from other datasets and hand-written input, rather than one scraped or written by
@@ -66,17 +60,16 @@ _Avoid_: merge, generate
 ### A round
 
 **Item**:
-One thing a quiz can ask about: a word with its cells (verbs, nouns), a number range (numerals), a noun of a sentence
-quiz with its categories, or a Polish word or phrase with the one cell of its translations (translation from Polish).
-The dataset of adjectives with nouns also holds its adjectives as items, each with the categories it fits, the nouns it
-names, or both: a round on a noun takes an adjective that fits it. The dataset of a sentence quiz also holds its
-governing verbs as items, each with the forms its sentences show and the categories it fits, if it says any; they frame
-a round but are never asked about.
+One thing a quiz can ask about: a word with its cells (verbs, nouns), a number range (numerals), or a noun of a
+sentence quiz with its categories. The dataset of adjectives with nouns also holds its adjectives as items, each with
+the categories it fits, the nouns it names, or both: a round on a noun takes an adjective that fits it. The dataset of a
+sentence quiz also holds its governing verbs as items, each with the forms its sentences show and the categories it
+fits, if it says any; they frame a round but are never asked about.
 _Avoid_: entry, card, question, word (numerals items are not words)
 
 **Prompt**:
-What an item shows and is known by: a verb's infinitive with its reflexive particle (`bát se`), a noun's dictionary
-form (`dveře`), or the Polish word or phrase to translate (`samogłoska`). No two items of a dataset share one.
+What an item shows and is known by: a verb's infinitive with its reflexive particle (`bát se`), or a noun's dictionary
+form (`dveře`). No two items of a dataset share one.
 _Avoid_: headword, lemma
 
 **Cell**:
