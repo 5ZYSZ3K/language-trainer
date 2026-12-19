@@ -240,9 +240,10 @@ start*, with no preposition (`Jemu pomáhám.`, never `Mu pomáhám.`). A reflex
 (`Jeho se bojím.`).
 
 **Governing verb**:
-A verb, with at most one preposition, that is always followed by one case: `pomáhat` by the dative, `mluvit o` by the
-locative. A verb that can be followed by more than one case is not a governing verb. The sentence quizzes share them. A
-governing verb may say which categories it fits; one that says none fits every noun.
+A verb, with at most one preposition, whose object is always in one case: `pomáhat` takes the dative, `mluvit o` the
+locative. A verb whose object can be in more than one case is not a governing verb. A noun that could be read as the
+verb's subject does not count (`Pomáhá babička`). The sentence quizzes share them. A governing verb may say which
+categories it fits; one that says none fits every noun.
 _Avoid_: valency verb
 
 **Category**:
