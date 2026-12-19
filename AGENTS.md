@@ -1,3 +1,8 @@
+## Before any work
+
+Read `docs/agents/domain.md` first, whatever the task and whether or not a skill is running. It points to the
+glossary and the README sections to read, and lists the decisions every change here has to respect.
+
 ## Agent skills
 
 ### Issue tracker

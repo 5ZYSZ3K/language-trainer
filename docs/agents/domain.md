@@ -1,6 +1,6 @@
 # Domain docs
 
-How the engineering skills should use this repo's domain documentation. The repo is single-context: one glossary
+How agents should use this repo's domain documentation, in every task. The repo is single-context: one glossary
 and one set of decisions at the root.
 
 ## Before exploring, read these
