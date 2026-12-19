@@ -1,0 +1,1343 @@
+{
+  "language": "cs",
+  "source": "prirucka",
+  "quizType": "verb-present-tense",
+  "items": [
+    {
+      "prompt": "číst si",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "číst<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">čti</td><td class=\"centrovane\">čtěte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">četl</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">čten</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">čta<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">čtouce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">čtouc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">čtení</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>číst si v duchu; umět číst z mapy; umět číst noty</em>",
+          "footnotes": []
+        },
+        {
+          "label": "poznámky k heslu",
+          "html": "V příčestí činném jsou ve všech tvarech zakončených samohláskou dublety: <em>četla</em> i <em>čtla</em>, <em>četli</em> i <em>čtli</em> apod.",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "bavit se",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ba-vit<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">bav<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;560&quot;); return false\">2</a></sup></td><td class=\"centrovane\">bavte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">bavil</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">baven</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">bavě<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">bavíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">bavíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">bavení</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "tvořit",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "tvo-řit<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">tvoř<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;560&quot;); return false\">2</a></sup></td><td class=\"centrovane\">tvořte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">tvořil</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">tvořen</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">tvoře<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">tvoříce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">tvoříc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">tvoření</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "hnát",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "hnát<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "jiné je",
+          "html": "<a href=\"https://prirucka.ujc.cas.cz/?id=hn%C3%A1t&amp;ref=hn%C3%A1t_1\">hnát</a>, m. neživ.",
+          "footnotes": []
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">žeň</td><td class=\"centrovane\">žeňte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">hnal</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">hnán</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">žena<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">ženouce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">ženouc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">hnání, hnaní</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>hnát někoho do práce; voda žene mlýnské kolo; <br>hnát se za penězi</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "mít se",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "mít<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">měj</td><td class=\"centrovane\">mějte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">měl</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\"></td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">maje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">majíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">majíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\"></td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>mít peníze a moc; za ženu měl dobrou kuchařku; policie už ho měla; mít dítě v náručí; mít kachní žaludek; stále má co dělat; mám za to, že nepřijde; jak se máte?</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "uvádět",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "uvá-dět<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">uváděj<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;560&quot;); return false\">4</a></sup></td><td class=\"centrovane\">uvádějte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">uváděl</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">uváděn</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">uváděje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref5&quot;, &quot;590&quot;); return false\">5</a></sup></td><td class=\"centrovane\" rowspan=\"2\">uvádějíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">uvádějíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">uvádění</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "3pl": ["540"] }
+    },
+    {
+      "prompt": "brát si",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "brát<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">ber</td><td class=\"centrovane\">berte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">bral</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">brán</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">bera<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">berouce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">berouc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">braní</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "snídat",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "sní-dat<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">snídej</td><td class=\"centrovane\">snídejte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">snídal</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">snídán</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">snídaje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">snídajíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">snídajíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">snídání</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "zúčastnit se",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "zú-čast-nit se<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">zúčastni se<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;560&quot;); return false\">4</a></sup></td><td class=\"centrovane\">zúčastněte se</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">zúčastnil se</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">zúčastněn</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">zúčastniv se<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">zúčastnivše se</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">zúčastnivši se</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">zúčastnění (se)<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;580&quot;); return false\">2</a></sup></td>",
+          "footnotes": ["580"]
+        },
+        {
+          "label": "příklady",
+          "html": "<em>Diskuse se zúčastnil i Milan Jelínek. Likvidace ohně se zúčastnilo deset hasičských jednotek.</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "půjčit si",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "půj-čit<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">půjč<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;560&quot;); return false\">3</a></sup></td><td class=\"centrovane\">půjčte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">půjčil</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">půjčen</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">půjčiv<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">půjčivše</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">půjčivši</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">půjčení</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "půjčit",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "půj-čit<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">půjč<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;560&quot;); return false\">3</a></sup></td><td class=\"centrovane\">půjčte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">půjčil</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">půjčen</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">půjčiv<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">půjčivše</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">půjčivši</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">půjčení</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "pocházet",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "po-chá-zet<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">pocházej<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;560&quot;); return false\">3</a></sup></td><td class=\"centrovane\">pocházejte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">pocházel</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\"></td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">pocházeje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;590&quot;); return false\">4</a></sup></td><td class=\"centrovane\" rowspan=\"2\">pocházejíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">pocházejíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">pocházení</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>pochází z 11. století; pochází z Brna; pochází z chudých poměrů; pocházel od okna ke dveřím</em>",
+          "footnotes": []
+        },
+        {
+          "label": "poznámky k heslu",
+          "html": "ve významu ‚pohybovat se‘ je zastaralé",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "3pl": ["540"] }
+    },
+    {
+      "prompt": "vracet se",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "vra-cet<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">vracej<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;560&quot;); return false\">3</a></sup></td><td class=\"centrovane\">vracejte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">vracel</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">vracen</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">vraceje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;590&quot;); return false\">4</a></sup></td><td class=\"centrovane\" rowspan=\"2\">vracejíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">vracejíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">vracení</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>Není možné vracet všechno tam, kde to dříve bylo.<br>Kino, do kterého se budete rádi vracet.<br>Nemá důvod vracet se zpátky.<br></em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "3pl": ["540"] }
+    },
+    {
+      "prompt": "zabývat se",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "za-bý-vat se<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">zabývej se</td><td class=\"centrovane\">zabývejte se</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">zabýval se</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\"></td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">zabývaje se<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref5&quot;, &quot;590&quot;); return false\">5</a></sup></td><td class=\"centrovane\" rowspan=\"2\">zabývajíce se</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">zabývajíc se</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">zabývání (se)<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;580&quot;); return false\">3</a></sup></td>",
+          "footnotes": ["580"]
+        }
+      ],
+      "cellFootnotes": { "3pl": ["500"] }
+    },
+    {
+      "prompt": "odevzdat",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ode-vzdat<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">odevzdej</td><td class=\"centrovane\">odevzdejte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">odevzdal</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">odevzdán</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">odevzdav<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">odevzdavše</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">odevzdavši</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">odevzdání</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "odjíždět",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "od-jíž-dět<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">odjížděj<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;560&quot;); return false\">4</a></sup></td><td class=\"centrovane\">odjíždějte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">odjížděl</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\"></td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">odjížděje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref5&quot;, &quot;590&quot;); return false\">5</a></sup></td><td class=\"centrovane\" rowspan=\"2\">odjíždějíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">odjíždějíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">odjíždění</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "3pl": ["540"] }
+    },
+    {
+      "prompt": "říct si",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "říct<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "lze i",
+          "html": "říci<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;510&quot;); return false\">2</a></sup>",
+          "footnotes": ["510"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">řekni</td><td class=\"centrovane\">řekněte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">řekl<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;520&quot;); return false\">3</a></sup></td>",
+          "footnotes": ["520"]
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">řečen<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;520&quot;); return false\">3</a></sup></td>",
+          "footnotes": ["520"]
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">řka<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;590&quot;); return false\">4</a></sup></td><td class=\"centrovane\" rowspan=\"2\">řkouce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">řkouc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\"></td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "rozdělit",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "roz-dě-lit<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">rozděl<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;560&quot;); return false\">4</a></sup></td><td class=\"centrovane\">rozdělte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">rozdělil</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">rozdělen</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">rozděliv<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">rozdělivše</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">rozdělivši</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">rozdělení</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "vyjadřovat",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "vy-ja-d-řo-vat<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">vyjadřuj</td><td class=\"centrovane\">vyjadřujte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">vyjadřoval</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">vyjadřován</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">vyjadřuje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;590&quot;); return false\">4</a></sup></td><td class=\"centrovane\" rowspan=\"2\">vyjadřujíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">vyjadřujíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">vyjadřování</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>vyjadřovat radost; dobře se vyjadřovat v cizím jazyce</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "1sg": ["500"], "3pl": ["500"] }
+    },
+    {
+      "prompt": "seznámit",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "se-zná-mit<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">seznam<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;560&quot;); return false\">4</a></sup></td><td class=\"centrovane\">seznamte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">seznámil</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">seznámen</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">seznámiv<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">seznámivše</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">seznámivši</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">seznámení</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "čistit si",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "či-s-tit<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">čisť, čisti<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;560&quot;); return false\">2</a></sup></td><td class=\"centrovane\">čistěte, čisťte</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">čistil</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">čistěn, čištěn</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">čistě<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">čistíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">čistíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">čištění, čistění</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>čistit boty; čistit si zuby; čistit skvrny na sukni</em>",
+          "footnotes": []
+        },
+        { "label": "frazeologie", "html": "čistit kliky", "footnotes": [] },
+        {
+          "label": "poznámky k heslu",
+          "html": "frekventovanější jsou podoby <em>čištěn</em>, <em>čištění</em> než <em>čistěn</em>, <em>čistění</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "vybrat",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "vy-brat<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">vyber</td><td class=\"centrovane\">vyberte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">vybral</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">vybrán</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">vybrav<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">vybravše</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">vybravši</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">vybrání</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>vybrat jméno pro dítě; <br>vybrat peníze z bankomatu; <br>vyberte si z naší nabídky</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "dělat si",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "dě-lat<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">dělej</td><td class=\"centrovane\">dělejte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">dělal</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">dělán</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">dělaje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">dělajíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">dělajíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">dělání</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "dělat se",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "dě-lat<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">dělej</td><td class=\"centrovane\">dělejte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">dělal</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">dělán</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">dělaje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">dělajíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">dělajíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">dělání</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "přečíst si",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "pře-číst<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">přečti</td><td class=\"centrovane\">přečtěte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">přečetl</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">přečten</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">přečet<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">přečetše</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">přečetši</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">přečtení</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>Přečetl knihu jedním dechem. Oba jsme si při kávě rádi přečtli noviny.</em>",
+          "footnotes": []
+        },
+        {
+          "label": "poznámky k heslu",
+          "html": "Příčestí činné má podle PČP v ženském rodě tvary <em>přečetla</em> i <em>přečtla</em> (ten je jen řídce užívaný); varianty platí pro všechny tvary zakončené samohláskou.",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "přečíst",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "pře-číst<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">přečti</td><td class=\"centrovane\">přečtěte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">přečetl</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">přečten</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">přečet<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">přečetše</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">přečetši</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">přečtení</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>Přečetl knihu jedním dechem. Oba jsme si při kávě rádi přečtli noviny.</em>",
+          "footnotes": []
+        },
+        {
+          "label": "poznámky k heslu",
+          "html": "Příčestí činné má podle PČP v ženském rodě tvary <em>přečetla</em> i <em>přečtla</em> (ten je jen řídce užívaný); varianty platí pro všechny tvary zakončené samohláskou.",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "slunit se",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "slu-nit se<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">sluň se<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;560&quot;); return false\">3</a></sup></td><td class=\"centrovane\">sluňte se</td>",
+          "footnotes": ["560"]
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">slunil se</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\"></td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">sluně se<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;590&quot;); return false\">4</a></sup></td><td class=\"centrovane\" rowspan=\"2\">sluníce se</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">sluníc se</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">slunění (se)<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;580&quot;); return false\">2</a></sup></td>",
+          "footnotes": ["580"]
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "raftovat",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "raf-to-vat<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">raftuj</td><td class=\"centrovane\">raftujte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">raftoval</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\"></td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">raftuje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">raftujíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">raftujíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">raftování</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "1sg": ["500"], "3pl": ["500"] }
+    },
+    {
+      "prompt": "odpovědět",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "od-po-vě-dět<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">odpověz</td><td class=\"centrovane\">odpovězte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">odpověděl</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">odpověděn</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník minulý, m.",
+          "html": "<td class=\"centrovane\">odpověděv<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">odpověděvše</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník minulý, ž. + s.",
+          "html": "<td class=\"centrovane\">odpověděvši</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">odpovědění</td>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": {}
+    },
+    {
+      "prompt": "kupovat si",
+      "lines": [
+        {
+          "label": "dělení",
+          "html": "ku-po-vat<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
+          "footnotes": ["135"]
+        },
+        {
+          "label": "rozkazovací způsob",
+          "html": "<td class=\"centrovane\">kupuj</td><td class=\"centrovane\">kupujte</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí činné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">kupoval</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příčestí trpné",
+          "html": "<td class=\"centrovane\" colspan=\"2\">kupován</td>",
+          "footnotes": []
+        },
+        {
+          "label": "přechodník přítomný, m.",
+          "html": "<td class=\"centrovane\">kupuje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref3&quot;, &quot;590&quot;); return false\">3</a></sup></td><td class=\"centrovane\" rowspan=\"2\">kupujíce</td>",
+          "footnotes": ["590"]
+        },
+        {
+          "label": "přechodník přítomný, ž. + s.",
+          "html": "<td class=\"centrovane\">kupujíc</td>",
+          "footnotes": []
+        },
+        {
+          "label": "verbální substantivum",
+          "html": "<td class=\"centrovane\" colspan=\"2\">kupování</td>",
+          "footnotes": []
+        },
+        {
+          "label": "příklady",
+          "html": "<em>kupují si u nás svačinu</em>",
+          "footnotes": []
+        }
+      ],
+      "cellFootnotes": { "1sg": ["500"], "3pl": ["500"] }
+    }
+  ],
+  "footnotes": {
+    "135": "<h1>Dělení slov na konci řádku</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Základní pravidla dělení slov</a></li>\n<li><a href=\"#nadpis_2\">Konkrétní způsoby dělení</a>\n<ol>\n<li><a href=\"#nadpis_3\">Předpony</a></li>\n<li><a href=\"#nadpis_4\">Dvě a&nbsp;více samohláskových písmen vedle sebe</a></li>\n<li><a href=\"#nadpis_5\">Skupina souhláska + <em>l</em> v&nbsp;jiné než slabikotvorné pozici</a></li>\n<li><a href=\"#nadpis_6\">Skupina souhláska + <em>r</em> v&nbsp;jiné než slabikotvorné pozici nebo <em>ř</em></a></li>\n<li><a href=\"#nadpis_7\">Skupina <em>s/š</em> + souhláska</a></li>\n<li><a href=\"#nadpis_8\">Skupina samohláska/souhláska + <em>str/štr/stř</em></a></li>\n<li><a href=\"#nadpis_9\">Skupina samohláska-souhláska-souhláska-samohláska</a></li>\n<li><a href=\"#nadpis_10\">Skupiny tří souhlásek v&nbsp;blízkosti přípony nebo předpony</a></li>\n<li><a href=\"#nadpis_11\">Zakončení na <em>‑ční</em></a></li>\n<li><a href=\"#nadpis_12\">Zdvojené souhláskové písmeno</a></li>\n<li><a href=\"#nadpis_13\">Dělení podle slabik ve výslovnosti</a></li>\n</ol>\n</li>\n</ol>\n</div><p>Slova dělíme v&nbsp;psaném textu z&nbsp;ryze praktických důvodů. Je přitom důležité si uvědomit, že dělení slov v&nbsp;písmu na konci řádku není vždy totožné s&nbsp;členěním slov na slabiky v&nbsp;mluvené řeči (viz <a href=\"https://prirucka.ujc.cas.cz/?id=915#ref_id_2019_15_1\">Slabika</a>) nebo například s&nbsp;morfematickým členěním slov (viz <a href=\"https://prirucka.ujc.cas.cz/?id=778\">Morfematika</a>). Vzhledem k&nbsp;tomu, že se pokyny pro dělení slov v&nbsp;různých příručkách liší, rozhodli jsme se zde pro co nejjednodušší, a&nbsp;hlavně pokud možno pravidelný způsob dělení. To&nbsp;má za následek, že se často s&nbsp;řešením v&nbsp;jiných příručkách rozcházíme (obvykle tak, že připouštíme méně možností dělení). V&nbsp;souvislosti s&nbsp;tím upozorňujeme, že si naše řešení neklade za cíl být autoritativní a&nbsp;že jiný způsob dělení není nutně chybný. Jinými slovy: ačkoliv doporučujeme řídit se při dělení slov níže uvedenými pravidly, nevylučujeme případné jiné možnosti.</p>\n<p>Možná místa, kde lze slovo dělit, tradičně označujeme spojovníkem. Napíšeme‑li například <em>ko‑s‑me-ti-ka</em>, znamená to, že můžeme slovo dělit po písmenech <em>ko‑, kos‑, kosme‑</em> a&nbsp;<em>kosmeti‑</em>.</p>\n<p>Dělení slova na konci řádku se naznačí spojovníkem, např.&nbsp;<em>kra‑</em>|<em>bice</em>. Pokud řádek končí spojovníkem vyžadovaným pravidly pravopisu (viz např.&nbsp;spojovník ve slovech <em>ping-pong, technicko-ekonomický</em>) a&nbsp;část slova za spojovníkem pokračuje na následujícím řádku, zopakuje se spojovník rovněž na začátku tohoto řádku, např.&nbsp;<em>ping‑</em>|<em>‑pong.</em> Podrobněji o&nbsp;spojovníku viz <a href=\"https://prirucka.ujc.cas.cz/?id=164\">Spojovník</a>.</p>\n<h2 id=\"nadpis_1\"><a id=\"ref_id_14_1\"></a>Základní pravidla dělení slov</h2>\n<ol type=\"a\">\n<li>V&nbsp;češtině dělíme pouze slova víceslabičná. Jednoslabičná slova, a&nbsp;to i&nbsp;ta, která se zapisují více písmeny (<em>pštros, vstříc</em>), nedělíme.</li>\n<li>Nedělíme zkratky (<em>MUDr., FAMU, USA, např., apod., genpor.</em> atd.).</li>\n<li>Nedělíme dvouslabičná slova, jejichž první slabiku tvoří jednoduchá samohláska (<em>oběd, Ivan, éter, Ústí</em>). Podobně neoddělujeme počáteční samohlásku ani u&nbsp;víceslabičných slov, např.<em> Af-ri-ka, as‑t‑ro-naut, ús‑tec‑ký, ame-ric‑ký, elek‑t‑ro</em> (viz <a href=\"#ref_id_14_2_1a\">bod&nbsp;2.1a</a>).</li>\n<li>Slova, jejichž první písmeno je připojeno pomocí spojovníku, nedělíme v&nbsp;místě spojovníku (tj. <em>e‑mail</em> nedělíme vůbec, <em>e‑mailový</em> dělíme pouze za slabikami <em>mai</em> a&nbsp;<em>lo</em>:<em> e</em><em><strong>‑</strong></em><em>mai</em><em>‑</em><em>lo‑vý,</em> <em>x</em><em>‑</em><em>násobný</em> pouze za slabikami <em>ná</em> a&nbsp;<em>sob</em>: <em>x<strong>‑</strong>ná‑sob‑ný, H‑vazba</em> pouze za slabikou <em>vaz</em>:<em> H<strong>‑</strong>vaz-ba</em>).</li>\n<li>Pozor je třeba dávat na souhlásky&nbsp;<em>l</em> a&nbsp;<em>r</em>. Pokud jsou v&nbsp;slabikotvorném postavení, pracujeme s&nbsp;nimi při dělení stejně, jako by šlo o&nbsp;samohlásky (např.&nbsp;dělíme <em>me-tr</em> stejně jako <em>me-ta</em>, <em>osr‑dí</em> stejně jako <em>osu‑dí</em>). V&nbsp;případě, že souhlásky&nbsp;<em>l</em> a&nbsp;<em>r</em> nejsou ve slabikotvorném postavení, pracujeme s&nbsp;nimi jako se (specifickými) souhláskami (viz&nbsp;<a href=\"#ref_id_14_2_3\">bod&nbsp;2.3</a>&nbsp;a&nbsp;<a href=\"#ref_id_14_2_4\">bod&nbsp;2.4</a>).</li>\n<li>Slova se primárně dělí podle slabičných hranic. Například slovo <em>mladý</em> má dvě slabiky (<em>mla</em> a&nbsp;<em>dý</em>), dělíme je tedy jedině <em>mla‑dý</em> (upozorňujeme, že slabika je zvuková jednotka, nikoliv grafická&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ například jméno <em>Jacques</em> [žak] představuje pouze jednu slabiku a&nbsp;nedělí se). U&nbsp;řady slov (např.&nbsp;u&nbsp;těch, kde za sebou následuje několik souhlásek) však nejsme schopni slabičnou hranici s&nbsp;jistotou identifikovat.</li>\n<li>Sekundárně je důležitá rovněž slovotvorná stavba slova (viz <a href=\"https://prirucka.ujc.cas.cz/?id=778\">Morfematika</a>).</li>\n</ol>\n<p>Způsob dělení, který zde představujeme, zohledňuje v&nbsp;tomto směru především předpony (např.&nbsp;<em>na‑, po‑, roz‑, do‑</em>) a&nbsp;hranici mezi dvěma částmi složenin (např.&nbsp;<em>prosto|pášný, velko|statek, mnoho|násobný, troj|stěžník</em>). Přípony jsou zohledňovány minimálně&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ především z&nbsp;toho důvodu, že schopnost jejich bezchybného rozpoznání nelze obecně předpokládat.</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_14_2\"></a>Konkrétní způsoby dělení</h2>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_14_2_1\"></a>Předpony</h3>\n<ol type=\"a\">\n<li><a id=\"ref_id_14_2_1a\"></a>Pokud má slovo slabičnou, ale jednopísmennou předponu, neoddělujeme ji, např.&nbsp;<em>úspěch, uspět, obra-na, ochrán‑ce</em>. Pokud po této předponě následuje souhlásková skupina <em>čt</em>, můžeme slovo dělit po <em>č</em>: <em>úč‑to-vat</em>.</li>\n<li>Pokud má slovo slabičnou vícepísmennou předponu, provádíme dělení za ní (rovněž u&nbsp;latinských a&nbsp;řeckých předpon), a&nbsp;to i&nbsp;v&nbsp;případech, kdy jí předchází jednopísmenná předpona. Například slovo <em>podraz</em> dělíme pouze <em>pod-raz</em>, nikoli *<em>po-draz</em> (což by bylo z&nbsp;hlediska slabičného přijatelné). Další příklady: <em>vy-hrá‑vat, po‑čkat, do‑čkat, se‑čkat, vy‑ční‑vat, ve-dle, po-dle, du-pli-ko-vat, kom-pli-ko-vat, kom-pli-ka-ce, </em><em>ex-pli-ka-ce, </em><em>kon-gre-ga-ce, kon-sti-tu-ce, in-spek-tor, in-spek-ce, de-kla-ma-ce, re-kla-ma-ce, re-kvi-zi-ta, roz-tr-hat, pod-trh-nout, od-po‑vě‑dět, zod-po‑vě‑dět, po-chy-bit, zpo-chyb-nit, upo-za-dit</em>.</li>\n<li>Pokud má slovo dvě předpony, přičemž první je slabičná a&nbsp;druhá neslabičná, dělíme vždy po první předponě a&nbsp;druhou předponu přiřazujeme k&nbsp;druhé slabice, např.&nbsp;<em>po-změ‑ňo‑vat, po-zdr‑žet, po-zvra-cet, na-zpa‑měť, vy-zvě‑dač, vy-zbro-jo-vat</em>.</li>\n<li>Pokud má slovo dvě předpony, přičemž první je slabičná&nbsp;a&nbsp;druhá je tvořena samohláskou, dělíme pouze po první předponě, např.&nbsp;<em>po-uka-zo-vat, po-upra-vit, ne-uspět, na‑úč‑to-vat</em>.</li>\n<li>Pokud má slovo dvě&nbsp;jednopísmenné předpony, dělíme po druhé předponě: <em>zú‑rod-nit, zú‑ro‑čit, zú‑pl-na, us-my‑s‑let, zo-hyz-dit</em>. Následuje‑li po druhé předponě skupina <em>čt</em>, můžeme slovo dělit i&nbsp;po <em>č</em>: <em>zú‑č‑to-vat</em>.</li>\n<li>Pokud jde etymologicky o&nbsp;předponu, která však pro dnešní mluvčí není zřetelná, je možné připustit i&nbsp;takové dělení, jako by se o&nbsp;předponu nejednalo, např.&nbsp;<em>pro‑d‑chnout, na‑d‑chnout, na‑d‑šený, di‑p‑lom, pro‑b‑lém, de‑s‑pekt, re‑s‑pekt</em>.</li>\n</ol>\n<h3 id=\"nadpis_4\">Dvě a&nbsp;více samohláskových písmen vedle sebe</h3>\n<ol type=\"a\">\n<li>Stojí‑li na začátku slova nebo části složeniny nebo po předponě písmena označující dvojhlásku, dělíme za nimi, např. <em>au-to-mo-bil, bez-eu-ro‑vý, nej-au-to-ri-ta-tiv‑něj‑ší</em>.</li>\n<li>Nacházejí‑li se vedle sebe dvě samohlásková písmena (případně více), která jsou rozdělena morfematickým švem (a&nbsp;nejde přitom o&nbsp;šev příponový ani koncovkový), pak dělíme na švu. Například slovo <em>reakce</em> má předponu <em>re‑</em>, po které následuje <em>‑akce</em>, proto dělíme pouze <em>re-ak-ce</em>, nikoli *<em>rea-kce</em>. Další příklady: <em>pra-vo‑úh‑lý, re-edi-ce, pa-le-on-to-lo-gie, re-ab-sorp-ce, re-ago-vat, ra-dio-apa‑rát, spo-lu-au-tor, dvou-oca‑sý, dvou-eu-ro‑vý, aqua-ae-ro-bik, vy-au-to-vat</em>.</li>\n<li>Nacházejí‑li se vedle sebe dvě samohlásková písmena (případně více), která nejsou rozdělena morfematickým švem nebo jsou rozdělena příponovým či koncovkovým švem, nerozdělujeme je, např. <em>lou-ka, bě‑houn, sau-na, re‑s‑tau-ra-ce, pseu-do-nym, p</em><em>neu-ma-ti-ka, neon, fluid‑ní, in-du‑s‑t‑ria‑li-za-ce, ra‑dium, gé‑nius, ak-tuál‑ní, reá‑lie, olym-piá‑da, ev-ro-pei‑s‑mus, ra‑gúo‑vý, rag-byo‑vý, re‑léo‑vý, kal-ció‑za, pe-ruán‑ský, per-pe-tuum, he‑b‑rai‑s‑tic‑ký, maoi‑s‑mus, fó‑liov‑ník</em>.</li>\n</ol>\n<h3 id=\"nadpis_5\"><a id=\"ref_id_14_2_3\"></a>Skupina souhláska + <em>l</em> v&nbsp;jiné než slabikotvorné pozici</h3>\n<ol type=\"a\">\n<li>Pokud před <em>l</em> v&nbsp;neslabikotvorné pozici stojí&nbsp;<em>s/š/d</em> a&nbsp;před nimi není morfematický šev (předponový nebo mezi dvěma složkami složeniny), můžeme dělit jak před&nbsp;<em>l</em>, tak před <em>s/š/d</em>. V&nbsp;praxi doporučujeme spíše dělit před&nbsp;<em>l</em>&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠⁠ lépe např.&nbsp;<em>svis‑lý</em> než <em>svi-slý</em>. Další příklady: <em>po-vi‑d‑la, my‑š‑len-ka, my‑s‑let, mo‑d‑li-teb-na, pra‑d‑le-na, ko-va‑d‑li-na, vi‑d‑le, je‑d‑le, kap‑s‑le</em> (v&nbsp;případě, že předchází šev, dělíme na švu: <em>po-slat, vy-dla-bat, troj-sla-bič‑ný</em>).</li>\n<li>Pokud před <em>l</em> stojí jiná souhláska než <em>s/š/d</em>, dělíme vždy před&nbsp;<em>l</em>, např.&nbsp;<em>ber-la, kuk-la, ram‑li-ce, re-pub‑li-ka, jeh‑li‑čí, ryng-le, pent-le, žong‑lér, bib‑lio‑té‑ka, bub‑li-na, deb‑li‑s‑ta, pub‑li-ka-ce, kob‑li-ha, ang‑li‑s‑ti-ka, cyk‑li‑s‑ti-ka, cyk-lus, emb‑lém, bet‑lém, cih-la, truh-la</em>.</li>\n</ol>\n<h3 id=\"nadpis_6\"><a id=\"ref_id_14_2_4\"></a>Skupina souhláska + <em>r</em> v&nbsp;jiné než slabikotvorné pozici nebo <em>ř</em></h3>\n<ol type=\"a\">\n<li>Předchází‑li <em>r/ř</em> jakákoli souhláska a&nbsp;té předchází samohláska, kterou začíná slovo, dělíme jedině před <em>r/ř</em>, např.&nbsp;<em>Od-ra, at-rium, ad-re-sa, ot-rok, ob‑ří</em>.</li>\n<li>Předchází‑li <em>r/ř</em> jakákoli souhláska a&nbsp;té nepředchází samohláska, kterou začíná slovo, dělíme buď před <em>r/ř</em>, nebo před předchozí souhláskou, např.&nbsp;<em>ze‑b‑ra, na-mo‑d‑řit, stří‑b‑řen-ka, cu‑k‑ro‑ví, cu‑k‑ro‑vý, ima‑t‑ri-ku-la-ce, ka-te‑d‑rá‑la, ko‑p‑re-ti-na, ma‑k‑re-la, mi‑g‑ra-ce, emi‑g‑ra-ce, imi‑g‑ra-ce, mi‑g‑ré‑na, pa‑p‑ri-ka, vi‑t‑rí‑na, ru‑b‑ri-ka, re-pa‑t‑ria-ce, ne‑k‑ró‑za, mi‑k‑rob</em>.</li>\n<li>Předchází‑li <em>r/ř</em> jakákoli souhláska, které předchází morfematický šev (předponový nebo mezi dvěma složkami složeniny), dělíme na švu, např.&nbsp;<em>po-krá‑tit, te-le-gra-fo-vat, troj-hran‑ný, vy‑křik-nout</em>.</li>\n<li>Případy, kdy <em>r/ř</em> předchází více souhlásek, viz&nbsp;<a href=\"#ref_id_14_2_6\">bod 2.6</a> a&nbsp;<a href=\"#ref_id_14_2_8\">bod&nbsp;2.8</a>.</li>\n</ol>\n<h3 id=\"nadpis_7\"><a id=\"ref_id_14_2_5\"></a>Skupina <em>s/š</em> + souhláska</h3>\n<ol type=\"a\">\n<li>Není‑li přítomen morfematický šev (předponový nebo mezi dvěma složkami složeniny), pak je možné dělit spojení <em>samohláska‑s/š‑souhláska-samohláska</em> nebo <em>souhláska‑s/š‑souhláska-samohláska</em> buď po <em>s/š</em>, nebo před <em>s/š</em>, např.&nbsp;<em>ta‑š‑ka, lá‑s‑ka, má‑s‑lo, ou‑š‑ko, zkou‑š‑ka, whi‑s‑ky, če‑š‑ti-na, ma-te-ria‑li‑s‑ta, hle-di‑s‑ko, lo‑ži‑s‑ko, Če‑s‑ko, ra-kou‑s‑ký, me-cha-ni‑s‑mus, ho‑s‑po-da, ob-ho‑s‑po-da‑řo‑vat, ko-re‑s‑pon-den-ce, ko‑s‑me-ti-ka, ko‑s‑mos, vi‑s‑kó‑za, vla‑s‑ti-zra-da, vla‑š‑tov-ka, mu‑š‑ke-ta, mu‑š‑kát, pře‑s‑ný, pol‑š‑tář, pr‑s‑kat</em>.</li>\n<li>Případy, kdy je&nbsp;<em>s</em>&nbsp;součástí skupiny tří a&nbsp;více souhlásek za sebou v&nbsp;blízkosti předpony či přípony (např.&nbsp;<em>pastva, vrstva, Karlovarsko, mužstvo</em>), viz <a href=\"#ref_id_14_2_8\">bod&nbsp;2.8</a>.</li>\n</ol>\n<h3 id=\"nadpis_8\"><a id=\"ref_id_14_2_6\"></a>Skupina samohláska/souhláska + <em>str/štr/stř</em></h3>\n<ol type=\"a\">\n<li>Pokud není koncové&nbsp;<em>r</em> ve slabikotvorné pozici, můžeme dělit před <em>s/š</em>, před&nbsp;<em>t</em> i&nbsp;před <em>r/ř</em>, např.&nbsp;<em>re-gi‑s‑t‑ro-vat, rej‑s‑t‑řík, fi‑š‑t‑rón, men‑s‑t‑rua-ce, no‑s‑t‑ri-fi-ko-vat, se‑s‑t‑ra</em>.</li>\n<li>Pokud je koncové&nbsp;<em>r</em> ve slabikotvorné pozici, dělíme před nebo po&nbsp;<em>s</em>, např.&nbsp;<em>re-gi‑s‑tr, vel-mi‑s‑tr</em>.</li>\n</ol>\n<h3 id=\"nadpis_9\"><a id=\"ref_id_14_2_7\"></a>Skupina samohláska-souhláska-souhláska-samohláska</h3>\n<ol type=\"a\">\n<li>Není‑li přítomen morfematický šev (předponový nebo šev mezi dvěma složkami složeniny) a&nbsp;nejde‑li o&nbsp;výše uvedené případy, pak dělíme pouze mezi dvěma souhláskami, např.&nbsp;<em>dok-tor, lé‑čeb-na, far‑mář, pa-ra-dig-ma, prac-ka, děl‑nic‑ký, je-de‑nác‑tý, šle-hač‑ka, teč‑ka, ma-nu-fak-tu-ra, re-dak-ce, klep-to-man, fron-ta, cel-ta, šach-ta, an-tik-va, re-cen-ze, fi-nan-co-vat, lep-tat, čer-pat, na‑jíž‑dět, lek-nout, ko-nej‑šit, vá‑noč‑ka, va‑jíč‑ko, bom-bar-do-vat, čer-ven-ka, deh-to-vat, dis-cip‑lí‑na, fa-ryn-gi-ti-da, la-ryn-gi-ti-da, ha-zar-do-vat, kom-pen-zo-vat, tak-ti-ka, per-so‑nál, sar-din-ka, záz‑vor-ka, man-do‑lí‑na, rek-ti-fi-ka-ce, ser-pen-ti-na, lak‑tó‑za, fruk‑tó‑za, sy-nek-do-cha, tram-po‑lí‑na, trum-pe-ta, stor-no, pach-to-vat, chod-ba, jiz-ba, vá‑len-da, plaz-ma, tře‑š‑ňov-ka</em>.</li>\n<li>Je‑li přítomen morfematický šev (předponový nebo mezi dvěma složkami složeniny), dělíme na švu, např.&nbsp;<em>po-dvoj‑ný, troj-zu-bec</em>.</li>\n</ol>\n<h3 id=\"nadpis_10\"><a id=\"ref_id_14_2_8\"></a>Skupiny tří souhlásek v&nbsp;blízkosti přípony nebo předpony</h3>\n<ol type=\"a\">\n<li>V&nbsp;případě skupiny tří (případně i&nbsp;více) souhlásek v&nbsp;blízkosti přípony nebo předpony respektujeme morfematický šev, např.&nbsp;<em>ob-struk-ce, de-struk-ce, šťast‑ný, vlast-nit, účast-nit, vlast‑ník, ctnost‑ný, past-va, ja-kost‑ní, mlask-nout, prsk-nout, hráč‑ský, je-de‑náct-ka, ptac-tvo, děl‑nic-tvo, za-hrad-nic-tví, ab-sorp-ce, muž‑stvo, muž‑ství, bo-hat-ství, vrst-va, fi-na‑list-ka, pro-pust-ka, re-dun-dant‑ní, zmáčk‑nout, folk-lor, port-mon-ka, prázd‑ný, je-višt‑ní, hand‑líř, hr-din-skost, lid-skost, arab‑šti-na, ma‑ďar‑šti-na, rom‑šti-na, Ark-ti-da, Ja-pon-sko, Kar-lo-var-sko</em>.</li>\n<li>Pokud morfematický šev není zřetelný, je možné dělit více způsoby, např.&nbsp;<em>cen‑t‑rum, cen‑t‑ra‑li-zo-vat, kon‑t‑ra, elek‑t‑ři‑na, fil‑t‑ro-vat,</em> <em>fil‑t‑rát, kon-cen‑t‑ra-ce, cen‑t‑ro-vat, Pan‑k‑rác, spek‑t‑rum, ji‑s‑k‑ři‑vost, man‑d‑ra-go-ra, mean‑d‑ro-vat, an‑t‑ro-po-log, pa‑lin‑d‑rom, mop‑s‑lík, pam‑f‑let, Mo‑s‑k‑va, mi‑k‑ro-elek‑t‑ro-nic‑ký</em>.</li>\n</ol>\n<h3 id=\"nadpis_11\"><a id=\"ref_id_14_2_9\"></a>Zakončení na <em>‑ční</em></h3>\n<ol type=\"a\">\n<li>Pokud zakončení <em>‑ční</em> předchází samohláska, dělíme stejně jako výše uvedenou skupinu <em>samohláska-souhláska-souhláska-samohláska</em>, např.&nbsp;<em>agi-tač‑ní, pro-pa-gač‑ní</em>.</li>\n<li>Pokud předchází souhláska, dělíme před&nbsp;<em>č</em>, např.&nbsp;<em>ak‑ční, re-dak‑ční, erup‑ční, re-ne-san‑ční</em>.</li>\n</ol>\n<h3 id=\"nadpis_12\">Zdvojené souhláskové písmeno</h3>\n<ol type=\"a\">\n<li>Pokud zdvojené souhláskové písmeno nestojí na morfematickém švu a&nbsp;zároveň jsou v&nbsp;jeho okolí samohlásky, můžeme dělit buď před zdvojeným souhláskovým písmenem, nebo uvnitř něj, např. <em>Ba‑r‑ran-dov, base-ba‑l‑lo‑vý, ra‑l‑lye, re‑g‑gae</em>.</li>\n<li>Pokud se zdvojené souhláskové písmeno nachází na švu (včetně příponového), dělíme na švu, např.&nbsp;<em>ka-men‑ný, roz-zlo-bit</em>.</li>\n<li>Pokud po zdvojeném souhláskovém písmenu následuje souhláska, dělíme po zdvojeném souhláskovém písmenu, např.&nbsp;<em>Pyrr-hos, Priess-nitz, grizz-ly</em>.</li>\n</ol>\n<h3 id=\"nadpis_13\"><a id=\"ref_id_14_2_11\"></a>Dělení podle slabik ve výslovnosti</h3>\n<p class=\"poznamka\">Slova, která se vyslovují jinak, než píšou, dělíme primárně podle slabik ve výslovnosti. Například slovo <em>pétanque</em> má ve výslovnosti dvě slabiky [pe-tank], dělíme proto jedině <em>pé‑tanque</em>. Další příklady:&nbsp;<em>Fi-scher</em><span style=\"font-size: 0.95em;\"> </span><span style=\"font-size: 0.95em;\">[fi‑šer],</span><span style=\"font-size: 0.95em;\"> </span><em style=\"font-size: 0.95em;\">Bridge-town </em><span style=\"font-size: 0.95em;\">[brič‑taun], </span><em style=\"font-size: 0.95em;\">bridge-town-ský </em><span style=\"font-size: 0.95em;\">[brič‑taun-skí], </span><em style=\"font-size: 0.95em;\">me-ga-byte</em><span style=\"font-size: 0.95em;\"> [me-ga-bajt], </span><em style=\"font-size: 0.95em;\">ver-saille-ský</em><span style=\"font-size: 0.95em;\"> [ver-saj-skí], </span><em style=\"font-size: 0.95em;\">mc-do-nal-di-za-ce</em><span style=\"font-size: 0.95em;\"> [mek-do-nal-dy-za-ce], </span><em style=\"font-size: 0.95em;\">bit-coin</em><span style=\"font-size: 0.95em;\"> [bit-kojn], ale </span><em style=\"font-size: 0.95em;\">bit-coi-no‑vý</em><span style=\"font-size: 0.95em;\"> [bit-koj-no‑ví]. Sekundárně však platí i&nbsp;výše uvedené zásady. Například slovo </span><em style=\"font-size: 0.95em;\">Henriette</em><span style=\"font-size: 0.95em;\"> [án‑ri-jet], které má ve výslovnosti tři slabiky, dělíme pouze </span><em style=\"font-size: 0.95em;\">Hen-riette</em><span style=\"font-size: 0.95em;\">, protože dvě samohlásky vedle sebe (jinde než na švu) neoddělujeme.</span></p>",
+    "500": "<h1>Slovesa vzorů „mazat“, „brát“, „krýt“, „kupovat“ (<em>mažu – maži, ořu – orám, kryjí – kryjou</em>)</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Slovesa vzorů „mazat“ a&nbsp;„brát“</a>\n<ol>\n<li><a href=\"#nadpis_2\">Tvary rozkazovacího způsobu sloves vzorů „mazat“ a&nbsp;„brát“ (<em>zahrab</em>&nbsp;–⁠⁠⁠⁠ <em>zahrabej</em>)</a></li>\n</ol></li>\n<li><a href=\"#nadpis_3\">Slovesa vzoru „krýt“</a></li>\n<li><a href=\"#nadpis_4\">Slovesa vzoru „kupovat“</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_123_1\"></a>Slovesa vzorů „mazat“ a&nbsp;„brát“</h2>\n<p>Ke&nbsp;vzoru „mazat“ náleží nepočetná skupina sloves, která se od ostatních sloves 1.&nbsp;slovesné třídy liší ve tvarech 1.&nbsp;os. j.&nbsp;č. a&nbsp;3.&nbsp;os. mn.&nbsp;č. U&nbsp;sloves zakončených v&nbsp;kmeni na <em>‑š, ‑ž, ‑č</em> se někdy užívají ve velké části případů&nbsp;zastarávající, příp. poněkud knižní koncovky <em>‑i</em>&nbsp;a&nbsp;<em>‑í</em>: <em>Také já pláči a&nbsp;směji se. Táži se sám sebe, je‑li to možné. Je&nbsp;oděná tak, jak káží mravy. Právě píši druhý díl článku o&nbsp;urbanizaci vesnice. Dokáži pochopit vznášené argumenty. Industrializované země káží o&nbsp;ctnostech svobodného obchodu. Uváži svého koně a&nbsp;pak ho vyhřebelcuji.</em> V&nbsp;současné češtině jsou neutrální koncovky <em>‑u</em>&nbsp;a&nbsp;<em>‑ou</em>: <em>Potichu pláču a&nbsp;polykám slzy. Dvacet pět let kážou, že soudný den je přede dveřmi. Přejatá slova ve své práci píšu v&nbsp;cizojazyčné podobě. Kvetoucí rostliny dokážou navodit pohodu. Češu třešně vestoje. V&nbsp;lepším případě lidé psa uvážou u&nbsp;plotu útulku.</em></p>\n<p>Tvary sloves vzorů „mazat“ a&nbsp;„brát“, které jsou tvořené od kmene minulého, jsou podobné tvarům 5.&nbsp;slovesné třídy (srov.&nbsp;<em>mazat&nbsp;–⁠⁠⁠⁠ dělat, mazal&nbsp;–⁠⁠⁠⁠ dělal</em>), a&nbsp;připodobnění obou typů proto často proniká i&nbsp;do tvarů přítomných (<em>kouše/kousá, oře/orá, sype/sypá</em> apod.): <em>Pes, který štěká, nekouše. Každá liška kousá, dokud může. Lid, jenž oře, má také vlastnit půdu. Odešel tam, kde rolník orá pole a&nbsp;drtí hroudy. Do&nbsp;malé porcelánové konvičky se nasype čaj. Sem tam stát bezdomovcům nasypá ze společného měšce, aby se mohli najíst a&nbsp;měli kde přespat.</em></p>\n<h3 id=\"nadpis_2\"><a id=\"ref_id_123_1_1\"></a>Tvary rozkazovacího způsobu sloves vzorů „mazat“ a&nbsp;„brát“ (<em>zahrab</em>&nbsp;–⁠⁠⁠⁠ <em>zahrabej</em>)</h3>\n<p>Pronikání tvarů 5.&nbsp;slovesné třídy ke slovesům vzorů „brát“ a&nbsp;„mazat“ (viz výše) není rovnoměrné, u&nbsp;některých sloves se drží spíše tradiční tvary podle vzorů „brát“ a&nbsp;„mazat“: <em>hrabat, lámat, šlapat, plakat</em>&nbsp;aj. U&nbsp;takových sloves je to zpravidla právě jen tvar rozkazovacího způsobu, v&nbsp;němž se mohou uplatnit i&nbsp;tvary podle vzoru „dělá“: <em>rozplač se</em> i&nbsp;<em>rozplakej se, nelam</em> i&nbsp;<em>nelámej, nešlap</em> i&nbsp;<em>nešlapej, zahrab</em> i&nbsp;<em>zahrabej</em>&nbsp;apod.</p>\n<h2 id=\"nadpis_3\"><a id=\"ref_id_123_2\"></a>Slovesa vzoru „krýt“</h2>\n<p>Základem skupiny sloves časovaných podle vzoru „krýt“ jsou starobylá stylově neutrální slovesa, jako např.&nbsp;<em>pít, mýt</em> a&nbsp;<em>obout</em>. Se&nbsp;slovesy typu „mazat“ mají společný výskyt dvojích koncovek v&nbsp;1.&nbsp;os. j.&nbsp;č. a&nbsp;3.&nbsp;os. mn.&nbsp;č., jen jejich stylové zabarvení je odlišné. U&nbsp;vzoru „krýt“ jsou koncovky <em>‑i</em>&nbsp;a&nbsp;<em>‑í</em> neutrální, koncovky <em>‑u</em>&nbsp;a&nbsp;<em>‑ou</em> považujeme za hovorové: <em>Denně se myji mořskou houbou. Dozvěděl se, že myju v&nbsp;restauraci nádobí</em>.</p>\n<p>U&nbsp;sloves řazených k&nbsp;typu „krýt“ také pozorujeme opačný proces než u&nbsp;sloves typu „mazat“, tj.&nbsp;odklon od tvarů 5.&nbsp;slovesné třídy. Se&nbsp;silně knižními tvary jako <em>vlá, hrá</em> apod. se dnes již běžně nesetkáváme, nahradily je tvary <em>vlaje, hraje</em> apod.: <em>Praporec Boží vlá spuštěný do půli stožáru. Viděl, jak za ní vlaje hříva černých vlasů. Vítr hrá v&nbsp;zelených klasech. Zdálo se mi, že hraje opravdu krásně.</em> Totéž platí i&nbsp;pro tvary rozkazovacího způsobu: <em>Hrej v&nbsp;kostky stále znovu. Pojď sem a&nbsp;hezky si hraj.</em></p>\n<p>I&nbsp;slovesa typu „krýt“ vykazují podobnost se slovesy 5.&nbsp;třídy. V&nbsp;ojedinělých případech existují vedle sebe oba typy tvarů: <em>kout&nbsp;–⁠⁠⁠⁠ kuje</em> vedle <em>kovat&nbsp;–⁠⁠⁠⁠ ková.</em></p>\n<h2 id=\"nadpis_4\"><a id=\"ref_id_123_3\"></a>Slovesa vzoru „kupovat“</h2>\n<p>Slovesa typu „kupovat“ představují velmi živý typ, náleží k&nbsp;němu mnoho původních domácích sloves (např.&nbsp;<em>děkovat</em>) a&nbsp;zařazují se sem i&nbsp;slovesa nově přejímaná (např.&nbsp;<em>skenovat</em>). Je&nbsp;to typ velmi pravidelně tvořený, prakticky bez tvarových odchylek. Stejně jako u&nbsp;předchozího typu lze i&nbsp;u&nbsp;typu „kupovat“ v&nbsp;1.&nbsp;os. j.&nbsp;č. a&nbsp;3.&nbsp;os. mn.&nbsp;č. užít dva stylově rozlišené soubory koncovek: neutrální <em>‑i</em>&nbsp;a&nbsp;<em>‑í</em> vedle hovorových <em>‑u</em>&nbsp;a&nbsp;<em>‑ou</em>. Oproti typu „krýt“ je pozice neutrálních koncovek <em>‑i</em>&nbsp;a&nbsp;<em>‑í</em> poněkud posílena tím, že umožňují lépe naznačit stavbu tvaru slova. Opakují‑li se totiž podobné hlásky ve třech slabikách následujících bezprostředně po sobě: <em>ku-pu-ju</em>, je koncovka méně patrná.</p>",
+    "510": "<h1>Slovesa vzoru „péci“ (infinitiv <em>-ci – -ct</em>)</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Infinitiv</a></li>\n<li><a href=\"#nadpis_2\">První osoba jednotného čísla a&nbsp;třetí osoba množného čísla</a></li>\n<li><a href=\"#nadpis_3\">Poznámky k&nbsp;některým slovesům</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_124_1\"></a>Infinitiv</h2>\n<p>K&nbsp;typu „péci/péct“ náleží sedm sloves, tj<em>.&nbsp;péci/péct, síci/síct, téci/téct, tlouci/tlouct, vléci/vléct, moci/moct</em>, kniž. <em>stříci se</em>, a&nbsp;jejich předponové odvozeniny, např.&nbsp;<em>pomoci/pomoct, obléci/obléct</em>. (Některé předponové odvozeniny mají vedle tvarů podle vzoru „péci“ též tvary podle vzoru „tisknout“, viz&nbsp;<a href=\"#ref_id_124_3\">bod&nbsp;3</a>.)</p>\n<p>S&nbsp;tvary infinitivu na <em>‑ci</em> se setkáváme v&nbsp;dříve vydaných slovnících, ve starší literatuře nebo ve vyšším stylu. Infinitiv zakončený na <em>‑ct</em> je novější, vznikl analogicky podle infinitivů ostatních sloves (<em>péct</em> jako např.&nbsp;<em>nést</em>), nabyl postupně ve spisovném jazyce platnosti neutrální a&nbsp;tvar na <em>‑ci</em> je jím vytlačován do vrstvy prostředků knižních. U&nbsp;slovesa <em>moct/moci</em> je ještě stále častější variantou infinitivu podoba na <em>‑ci</em>.</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_124_2\"></a>První osoba jednotného čísla a&nbsp;třetí osoba množného čísla</h2>\n<p>V&nbsp;1.&nbsp;os. j.&nbsp;č. a&nbsp;3.&nbsp;os. mn.&nbsp;č. způsobu oznamovacího času přítomného uvádějí starší slovníky a&nbsp;mluvnice u&nbsp;těchto sloves dvojí tvary, např.&nbsp;<em>peču/peku, pečou/pekou; teču/teku, tečou/tekou; tluču/tluku, tlučou/tlukou; vleku/vleču, vlekou/vlečou</em>. Za&nbsp;základní jsou dnes považovány podoby s&nbsp;<em>‑č‑</em>, které vznikly vyrovnáním základu při časování (např.&nbsp;<em>já peču, oni pečou</em> podle <em>ty pečeš, on peče, my pečeme, vy pečete</em>). Varianty s&nbsp;<em>‑k‑</em> jsou dnes hodnoceny jako velmi knižní&nbsp;či zastaralé.</p>\n<p>Sloveso <em>moci/moct</em> má vedle starších tvarů <em>mohu, mohou</em> též analogické tvary <em>můžu, můžou</em>, které jsou v&nbsp;SSČ označeny jako hovorové. Jde tedy o&nbsp;tvary, jež se vyskytují především v&nbsp;mluvených spisovných projevech, v&nbsp;psaných stále převažují tvary původní, tzn.&nbsp;<em>mohu, mohou.</em> Pouze tvary původní uchovává knižní sloveso <em>stříci se</em>, tj.&nbsp;<em>střehu se, střežeš se,&nbsp;…, střehou se</em> (toto sloveso celkově zastarává, živý je jen tvar imperativu <em>střez se</em>).</p>\n<h2 id=\"nadpis_3\"><a id=\"ref_id_124_3\"></a>Poznámky k&nbsp;některým slovesům</h2>\n<h5><em>říci/říct</em></h5>\n<p>Uvedené sloveso se s&nbsp;výjimkou původního infinitivu (<em>říci</em>) a&nbsp;přechodníku přítomného (<em>řka, řkouc, řkouce</em>) časuje podle vzoru „tisknout“ (<em>řeknu, řekneš, řekne,</em>&nbsp;…), a&nbsp;proto se k&nbsp;němu i&nbsp;řadí.</p>\n<h5><em>vléct/vléci</em></h5>\n<p>Jako rovnocenné vedle sebe fungují tvary u&nbsp;početné skupiny předponových sloves odvozených souběžně od základového <em>vléct/vléci</em> (1.&nbsp;slovesná třída, vzor „péct“) a&nbsp;<em>vléknout</em> (2.&nbsp;slovesná třída, vzor „tisknout“), např.&nbsp;<em>navleču/navléknu</em> (hovor. <em>navlíknu</em>), <em>obleču/obléknu</em> (hovor. <em>oblíknu</em>).</p>",
+    "520": "<h1>Slovesa vzoru „tisknout“ (příčestí činné a trpné)</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Obecné poučení</a>\n<ol>\n<li><a href=\"#nadpis_2\">Příklady sloves, která jsou řazena ke vzoru „tisknout“</a>\n<ol>\n<li><a href=\"#nadpis_3\">Slovesa dokonavá s&nbsp;okamžitým významem</a></li>\n<li><a href=\"#nadpis_4\">Slovesa počínavá</a></li>\n<li><a href=\"#nadpis_5\">Slovesa jiného významu</a></li>\n</ol></li>\n</ol></li>\n<li><a href=\"#nadpis_6\">Příčestí činné</a></li>\n<li><a href=\"#nadpis_7\">Příčestí trpné</a>\n<ol>\n<li><a href=\"#nadpis_8\">Příčestí trpné na <em>‑en</em></a>\n<ol>\n<li><a href=\"#nadpis_9\">Příklady sloves se základem končícím na <em>‑h, ‑k</em></a></li>\n<li><a href=\"#nadpis_10\">Příklady sloves se základem končícím jinak než na <em>‑h, ‑k</em></a></li>\n</ol></li>\n</ol></li>\n<li><a href=\"#nadpis_11\">Podstatná jména slovesná</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_125_1\"></a>Obecné poučení</h2>\n<p>Ke&nbsp;vzoru „tisknout“ patří slovesa 2.&nbsp;třídy, která mají před <em>‑nout</em> souhlásku (např.&nbsp;<em>táh‑nout, sed-nout</em>). Právě rozdíl mezi podobou kmene infinitivního (<em>tisk-nou‑t</em>) s&nbsp;kmenotvornou příponou ‑<em>nou</em>‑ a&nbsp;tvarem kmene minulého (<em>tisk‑l</em>) bez kmenotvorné přípony vede ke sbližování s&nbsp;typem „minout“ (příč. činné <em>minul</em>) a&nbsp;ke vzniku dublet s&nbsp;kmenotvornou příponou <em>‑nu‑</em> (např.&nbsp;<em>klepl/klepnul, dupl/dupnul</em>). Toto sbližování však neprobíhá u&nbsp;všech sloves typu „tisknout“ a&nbsp;u&nbsp;všech slovesných tvarů stejně.</p>\n<p>Ke&nbsp;vzoru „tisknout“ nepatří slovesa se slovním základem zakončeným na slabikotvorné <em>r, l</em> a&nbsp;dále se základem redukovaným na jedinou kořenovou souhlásku, např.&nbsp;<em>hrnout, trnout; hnout, lnout, mnout</em> i&nbsp;předponové odvozeniny všech těchto sloves, též&nbsp;<em>usnout/zesnout</em>. Tato slovesa se řadí ke vzoru „minout“.</p>\n<h3 id=\"nadpis_2\"><a id=\"ref_id_125_1_1\"></a>Příklady sloves, která jsou řazena ke vzoru „tisknout“</h3>\n<p>Vzor „tisknout“ reprezentuje poměrně velký počet sloves. K&nbsp;tomuto vzoru jsou řazena zejména slovesa dokonavá s&nbsp;okamžitým významem (viz&nbsp;<a href=\"#ref_id_125_1_1_1\">bod&nbsp;1.1.1</a>), slovesa počínavá (viz&nbsp;<a href=\"#ref_id_125_1_1_2\">bod&nbsp;1.1.2</a>) a&nbsp;dále i&nbsp;slovesa jiného významu (viz&nbsp;<a href=\"#ref_id_125_1_1_3\">bod&nbsp;1.1.3</a>).</p>\n<h4 id=\"nadpis_3\"><a id=\"ref_id_125_1_1_1\"></a>Slovesa dokonavá s&nbsp;okamžitým významem</h4>\n<p>Slovesa dokonavá s&nbsp;okamžitým významem představují vidové protějšky k&nbsp;nedokonavým slovesům na <em>‑at</em> (popř. na <em>‑ovat</em>), např.&nbsp;<em>bodat</em> → <em>bodnout</em>, podobně <em>couvnout, stoupnout, šlápnout, lehnout, kleknout, mihnout se, sednout, odhadnout, vydechnout</em>; mnohá mají citoslovečný základ, např.&nbsp;<em>bouchnout, cinknout, cvrnknout, dupnout, chňapnout, klepnout, mrknout,</em> <em>plácnout</em>; ve slovnících často bývají označena jako hovorová, např.&nbsp;<em>čutnout, kouknout, risknout, stopnout, šťouchnout</em>, nebo expresivní, např.&nbsp;<em>blebtnout, frnknout, hrknout, špitnout</em>.</p>\n<h4 id=\"nadpis_4\"><a id=\"ref_id_125_1_1_2\"></a>Slovesa počínavá</h4>\n<p>Slovesa počínavá jsou taková slovesa, která vyjadřují změnu stavu/vlastnosti (většinou bývají utvořena od přídavných jmen), např.&nbsp;bledý → <em>blednout</em>, podobně <em>bohatnout, hořknout, houstnout, hubnout, chladnout, rudnout, řídnout, stárnout, vlhnout</em>; některá počínavá slovesa mají slovotvornou motivaci již poněkud zastřenou, např.&nbsp;<em>moknout, schnout, stydnout, chřadnout, jihnout, vadnout, žasnout</em>.</p>\n<h4 id=\"nadpis_5\"><a id=\"ref_id_125_1_1_3\"></a>Slovesa jiného významu</h4>\n<p>Do&nbsp;této skupiny patří např.&nbsp;<em>drhnout, lesknout se, mrznout, prahnout, táhnout, tíhnout, vládnout</em>.</p>\n<h2 id=\"nadpis_6\"><a id=\"ref_id_125_2\"></a>Příčestí činné</h2>\n<p>Tvar příčestí činného končí u&nbsp;sloves vzoru „tisknout“ na souhláskovou skupinu (srov.&nbsp;<em>tiskl, vládl, bohatl</em>). Vedle této podoby se u&nbsp;mnohých sloves zejména v&nbsp;j.&nbsp;č. muž. rodu objevuje i&nbsp;ve spisovném jazyce podoba s&nbsp;<em>‑nu‑</em> (srov.&nbsp;<em>vyhoupl/vyhoupnul</em>); ta se totiž snadněji vyslovuje. Tvary j.&nbsp;č. rodu ženského a&nbsp;středního a&nbsp;tvary mn.&nbsp;č. (ve kterých po <em>‑l</em> následuje samohláska) bývají zpravidla ve spisovném jazyce bez přípony <em>‑nu‑</em> (srov.&nbsp;<em>vyhoupla, vyhouplo, vyhoupli/y/a</em>).</p>\n<p>Často jsou varianty s&nbsp;<em>‑nu‑</em> chápány jako příznakové a&nbsp;stylově nižší (hovorové), srov.&nbsp;podle SSČ <em>couvl</em>&nbsp;–⁠⁠⁠⁠ hovor. <em>couvnul</em>, <em>křikl</em>&nbsp;–⁠⁠⁠⁠ hovor. <em>křiknul</em>, <em>mrzl&nbsp;–⁠⁠⁠⁠</em> hovor. <em>mrznul</em>, <em>polkl</em>&nbsp;–⁠⁠⁠⁠ hovor. <em>polknul</em>, <em>škrtl</em>&nbsp;–⁠⁠⁠⁠ hovor. <em>škrtnul</em>.</p>\n<p>U&nbsp;sloves citoslovečného původu jsou tvary s&nbsp;příponou <em>‑nu‑</em> rovnocenné s&nbsp;tvary původními (tedy bez stylového rozlišení), srov.&nbsp;<em>bouchl/bouchnul, cinkl/cinknul, dupl/dupnul, klapl/klapnul, klepl/klepnul, plácl/plácnul, práskl/prásknul, rafl/rafnul</em>.</p>\n<p>Jen podoba s&nbsp;<em>‑nu‑</em> se vyskytuje z&nbsp;výslovnostních důvodů v&nbsp;jednotném čísle muž. rodu u&nbsp;sloves s&nbsp;neslabičným základem <em>sch-nout, tk-nout se</em>, srov.&nbsp;<em>schnul, tknul se</em> (ale <em>schla, schlo, schli</em> atd.). U&nbsp;předponových sloves jsou obvyklé dublety, srov.&nbsp;<em>uschl/uschnul, vyschl/vyschnul, vytkl/vytknul</em>.</p>\n<p>Tvary s&nbsp;<em>‑nu‑</em> se preferují (z&nbsp;výslovnostních důvodů) též u&nbsp;sloves, která mají ve slovním základu slabikotvorné <em>r, l</em>, srov.&nbsp;<em>blbnul/blbl, smlsnul/smlsl, zhltnul/zhltl, zvrtnul/zvrtl</em>, též <em>vrhnul/vrhl</em> ve významu ‚zvracel‘, jinak jen <em>vrhl</em>.</p>\n<h2 id=\"nadpis_7\"><a id=\"ref_id_125_3\"></a>Příčestí trpné</h2>\n<p>Většina sloves má dnes v&nbsp;příčestí trpném novotvary analogické s&nbsp;typem „minout“; jsou tvořeny (po kmenotvorné příponě <em>‑nu‑</em>) příponou <em>‑t</em> (<em>bodnut, zamítnut, odříznut</em> atd.), kdežto tvary původní (s&nbsp;kmenem zakončeným souhláskou) jsou tvořeny příponou <em>‑en</em> (<em>tažen, zavržen</em>).</p>\n<p>Před příponou <em>‑en</em> se podoba základu mění: a)&nbsp;dochází k&nbsp;alternaci <em>‑á‑ &gt; ‑a‑</em>, <em>‑é‑ &gt; ‑e‑</em> (<em>vytáhnout</em> → <em>vytažen, obléknout</em> → <em>oblečen</em>, lze i&nbsp;<em>obléknut</em>), b)&nbsp;je‑li základ zakončen na souhlásky <em>‑h, ‑ch, ‑k</em>&nbsp;nebo na skupinu <em>‑sk</em>, střídají je souhlásky <em>ž, š, č, šť</em> (např.&nbsp;<em>napřáh‑nout</em> → <em>napřažen, nadch-nout</em> → <em>nadšen, vyřk‑nout</em> → <em>vyřčen</em>, lze i&nbsp;<em>vyřknut, tisk-nout</em> → <em>tištěn</em>, lze i&nbsp;<em>tisknut</em>).</p>\n<p>Některá slovesa mají obě podoby příčestí trpného; rozdílnosti obou variant bývá často využito k&nbsp;významovému rozlišení, např.&nbsp;<em>tištěn</em> (o&nbsp;knize), ale <em>tisknut</em> (o&nbsp;rukou), <em>obsažen</em> (v&nbsp;čem), ale <em>obsáhnut</em> (zrakem), <em>vyvržen</em> (ze společnosti), ale <em>vyvrhnut</em> (vykuchán nebo vydáven).</p>\n<p>Příčestí trpné se zpravidla netvoří od sloves počínavých a&nbsp;od řady sloves okamžitých, zejména citoslovečných, expresivních a&nbsp;hovorových bezpředmětových (např.&nbsp;<em>blednout, blýsknout, chřadnout, kouknout, frnknout</em>).</p>\n<h3 id=\"nadpis_8\"><a id=\"ref_id_125_3_1\"></a>Příčestí trpné na <em>‑en</em></h3>\n<p>Původní tvar příčestí trpného s&nbsp;příponou <em>‑en</em> si zachovala zvláště slovesa se základem na souhlásky <em>‑h, ‑k</em>&nbsp;a&nbsp;dále několik sloves zakončených jinak (viz níže).</p>\n<h4 id=\"nadpis_9\"><a id=\"ref_id_125_3_1_1\"></a>Příklady sloves se základem končícím na <em>‑h, ‑k</em></h4>\n<h5>1. Slovesa se základem na <em>‑h</em></h5>\n<p>U&nbsp;sloves se základem zakončeným na <em>‑h</em> dochází v&nbsp;příčestí trpném ke změně <em>h</em> &gt; <em>ž</em>. Do&nbsp;této skupiny patří např.&nbsp;<em>přáhnout, stihnout, střihnout,</em> <em>táhnout, trhnout, vrhnout</em> (jiné je <em>vrhnout</em> ‚zvracet‘), <em>zdvihnout</em> a&nbsp;všechny jejich předponové odvozeniny, příčestí trpné je pak např.&nbsp;<em>napřažen, zastižen, ustřižen, zatažen, roztržen, svržen, zdvižen, pozdvižen</em>. Dále sem patří předponová slovesa <em>oblehnout, dosáhnout, přesáhnout, zasáhnout</em> s&nbsp;příčestím trpným <em>obležen, dosažen, přesažen, zasažen</em>.</p>\n<h5>2. Slovesa se základem na <em>‑k</em></h5>\n<p>U&nbsp;sloves se základem zakončeným na <em>‑k</em>&nbsp;dochází v&nbsp;příčestí trpném ke změně <em>k</em>&nbsp;&gt; <em>č</em> a&nbsp;<em>sk</em> &gt; <em>šť</em>. Jsou to:</p>\n<ol type=\"a\">\n<li>především předponové odvozeniny od slovesa <em>vléknout</em>, jako <em>obléknout, svléknout, navléknout</em>&nbsp;aj. (za podpory souběžných sloves 1.&nbsp;třídy <em>vléct/vléci, obléct/obléci</em> atd., poněvadž ta tvoří tvar příčestí trpného stejně), tj.&nbsp;<em>vlečen, oblečen, svlečen, navlečen</em> vedle možných tvarů <em>obléknut, svléknut, navléknut</em>;</li>\n<li>slovesa <em>‑mknout, ‑ř(e)knout, ‑tisknout, ‑tknout</em>; u&nbsp;těch se původní tvar na <em>‑en</em> s&nbsp;průvodní alternací uplatňuje jako dubletní, přičemž jednotlivé varianty bývají často spjaty s&nbsp;určitým významem (<em>cítil se dotčen</em> × <em>jídlo bylo nedotknuto/nedotčeno</em>, ale jen <em>netknuto; cíl byl vytčen</em> × <em>chyba byla vytknuta; viník byl zatčen</em> × <em>kolík byl zatknut; kniha byla vytištěna</em> × <em>ruka byla stisknuta</em>), několik sloves má však variantní pár tvarů bez této diferenciace, popř. jen tvar s&nbsp;<em>‑nu‑</em> (<em>odemčen/odemknut, zamčen/zamknut</em>, ale jen <em>obemknut, přimknut, semknut, vymknut; nařčen/nařknut, přiřčen/přiřknut, vyřčen/vyřknut</em>, ale jen <em>uřknut</em>).</li>\n</ol>\n<h4 id=\"nadpis_10\"><a id=\"ref_id_125_3_1_2\"></a>Příklady sloves se základem končícím jinak než na <em>‑h, ‑k</em></h4>\n<p>Do&nbsp;této skupiny patří slovesa <em>ukradnout, naleznout, vynaleznout</em> (poslední dvě dnes téměř neužívána), s&nbsp;nimiž splynula (až na tvar infinitivu) slovesa 1.&nbsp;třídy, tj.&nbsp;<em>ukrást, nalézt, vynalézt</em>, která tvořila příčestí trpné shodně (tedy <em>ukraden, nalezen, vynalezen</em>); dále slovesa <em>dopadnout, napadnout, přepadnout</em> (tedy <em>dopaden, napaden, přepaden</em>), <em>spadnout</em> (jen v&nbsp;ustáleném spojení <em>má spadeno na někoho</em>).</p>\n<h2 id=\"nadpis_11\"><a id=\"ref_id_125_4\"></a>Podstatná jména slovesná</h2>\n<p>U&nbsp;podstatných jmen slovesných se projevuje výrazná tendence k&nbsp;užívání tvarů s&nbsp;příponou <em>‑nu‑</em>. Touto příponou se tvoří podstatná jména slovesná od sloves, která zpravidla nemají příčestí trpné (např.&nbsp;<em>blednutí, blýsknutí, chřadnutí, křupnutí, procitnutí, sednutí, sládnutí, stárnutí, uváznutí, užasnutí</em>).</p>\n<p>Také k&nbsp;některým slovesům, která si dosud zachovala původní tvar příčestí trpného na <em>‑en</em> (ať už sám, nebo jako tvarovou variantu, srov.&nbsp;<a href=\"#ref_id_125_3_1_1\">bod&nbsp;3.1.1</a>), pronikly novotvary s&nbsp;<em>‑nu‑</em> větší měrou než v&nbsp;příčestí trpném (někde s&nbsp;významovým rozlišením), např.&nbsp;<em>zasáhnutí/zasažení; podtržení (slova) × podtrhnutí (židle); nařčení/nařknutí, přiřčení/přiřknutí, vyřčení/vyřknutí</em>, jen <em>přeřeknutí</em> a&nbsp;<em>uřknutí; oblečení</em> ‚oděv‘ <em>× obléknutí, převlečení</em> ‚přestrojení‘ <em>× převléknutí; napadení/napadnutí, přepadení/přepadnutí, dopadení</em> ‚přistižení‘ <em>× dopadnutí</em> ‚padnutí‘, ale jen <em>spadnutí, vypadnutí, rozpadnutí, odpadnutí</em>.</p>\n<p>Tvar podstatného jména slovesného s&nbsp;příponou <em>‑en‑</em> se dosud drží u&nbsp;podob <em>nalezení, vynalezení, ukradení</em> (k&nbsp;tomu srov.&nbsp;<a href=\"#ref_id_125_3_1_2\">bod&nbsp;3.1.2</a>).</p>",
+    "540": "<h1>Slovesa vzoru „sázet“</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Třetí osoba množného čísla (<em>oni sází –⁠⁠⁠ sázejí</em>)</a></li>\n<li><a href=\"#nadpis_2\">Kolísání sloves mezi vzory „prosit“ a&nbsp;„sázet“</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\">Třetí osoba množného čísla (<em>oni sází –⁠⁠⁠ sázejí</em>)</h2>\n<p>Slovesa 4. slovesné třídy vzoru „sází“ mají ve&nbsp;3.&nbsp;os. mn.&nbsp;č. vedle původního tvaru <em>sázejí</em> i&nbsp;tvar <em>sází</em>, kodifikovaný PČP z&nbsp;r. 1993. Změna je odrazem sklonu jazyka k&nbsp;vyrovnávání tvarů –⁠⁠⁠ koncovku <em>‑í</em> ve&nbsp;3.&nbsp;os. mn.&nbsp;č. mají totiž oba další vzory této třídy „<em>prosit“</em> i&nbsp;„<em>trpět“</em> (<em>oni prosí, trpí</em>).</p>\n<p>Koncovky <em>‑ejí</em> a&nbsp;<em>‑í</em> jsou stylově rovnocenné: <em>otálejí/otálí, chybějí/chybí, kácejí/kácí, rozumějí/rozumí, odnášejí/odnáší, splácejí/splácí, kymácejí/kymácí, ztrácejí/ztrácí</em>.</p>\n<p>Kvůli jednoznačnému porozumění je v&nbsp;některých případech vhodnější užít širší tvar s&nbsp;koncovkou <em>‑ejí</em>, např. <em>kolo pohání řemeny –⁠⁠⁠ kolo pohánějí řemeny</em>.</p>\n<h2 id=\"nadpis_2\">Kolísání sloves mezi vzory „prosit“ a&nbsp;„sázet“</h2>\n<p>Ve&nbsp;4.&nbsp;slovesné třídě najdeme několik sloves, která kolísají mezi vzory „prosit“ a&nbsp;„sázet“. Patří k&nbsp;nim frekventovaná slovesa <em>bydlit&nbsp;–⁠⁠⁠ bydlet, musit&nbsp;–⁠⁠⁠ muset, myslit&nbsp;–⁠⁠⁠ myslet</em>, z&nbsp;méně užívaných pak např. <em>kvílit&nbsp;–⁠⁠⁠ kvílet, šílit&nbsp;–⁠⁠⁠ šílet</em> a&nbsp;<em>hanit&nbsp;–⁠⁠⁠ hanět</em>.</p>\n<p>O&nbsp;těchto slovesech se v&nbsp;mluvnicích dočteme, že si zachovala dvě ucelené řady tvarů (jednu podle „prosit“, druhou podle „sázet“). V&nbsp;souladu s&nbsp;platnou kodifikací jsou ve 3.&nbsp;os. mn.&nbsp;č. rovnocenné tvary <em>bydlí/bydlejí, musí/musejí, myslí/myslejí, kvílí/kvílejí, šílí/šílejí, haní/hanějí</em>; v&nbsp;příčestí činném je <em>bydlil/bydlel, musil/musel, myslil/myslel, kvílil/kvílel, šílil/šílel, hanil/haněl</em>.</p>\n<p>Frekvenční analýza jednotlivých tvarů však ukazuje, že se tyto původně samostatné řady prolínají a&nbsp;mají tendenci vytvářet řadu jednu (časovanou podle „kompromisního“ vzoru „trpět“, v&nbsp;němž se spojuje paradigma vzoru „prosit“ a&nbsp;„sázet“). Toto kolísání není u&nbsp;všech slov stejné.</p>",
+    "560": "<h1>Rozkazovací způsob 4. slovesné třídy (<em>leč – léči</em>)</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Užívání tvarů rozkazovacího způsobu</a></li>\n<li><a href=\"#nadpis_2\">Tvary druhé osoby jednotného čísla</a>\n<ol>\n<li><a href=\"#nadpis_3\">Vzor „prosit“</a>\n<ol>\n<li><a href=\"#nadpis_4\">Tvary bez koncovky</a></li>\n<li><a href=\"#nadpis_5\">Tvary s&nbsp;koncovkou <em>‑i</em></a></li>\n<li><a href=\"#nadpis_6\">Variantní tvary: bez koncovky / s&nbsp;koncovkou <em>‑i</em></a></li>\n<li><a href=\"#nadpis_7\">Kolísání mezi vzory „prosit“ a&nbsp;„sázet“</a></li>\n</ol></li>\n<li><a href=\"#nadpis_8\">Vzor „trpět“</a></li>\n<li><a href=\"#nadpis_9\">Vzor „sázet“</a></li>\n<li><a href=\"#nadpis_10\">Poznámky k&nbsp;jednotlivým slovesům</a></li>\n</ol></li>\n<li><a href=\"#nadpis_11\">Tvary množného čísla</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_128_1\"></a>Užívání tvarů rozkazovacího způsobu</h2>\n<p>U&nbsp;některých sloves se tvary rozkazovacího způsobu neužívají, popř. se užívají velmi zřídka či ve vysoce stylizovaných kontextech. Je&nbsp;to dáno významem slovesa. Jen stěží lze totiž např.&nbsp;rozkázat cizopasníkovi <em>cizopas</em>, ohni <em>popal</em>, gumičce <em>zpuchřej/zpuchři</em>, jablku <em>moučnať/moučnatěj</em> či starci <em>prošedivěj</em>.</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_128_2\"></a>Tvary druhé osoby jednotného čísla</h2>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_128_2_1\"></a>Vzor „prosit“</h3>\n<h4 id=\"nadpis_4\"><a id=\"ref_id_128_2_1_1\"></a>Tvary bez koncovky</h4>\n<p>Tvary bez koncovky jsou nejčastější: <em>pros, uč</em> apod., koncová souhláska v&nbsp;základu se obvykle nemění: <em>posviť, zkus, hlas, vraz</em>. V&nbsp;současné češtině i&nbsp;sem pronikají měkčené souhlásky (od trpného příčestí). Třebaže je starší příručky neuvádějí, některé z&nbsp;nich jsou přijímány jako noremní, např.<em> nejprve se ohlaš, nevraž do Petra.</em></p>\n<h4 id=\"nadpis_5\"><a id=\"ref_id_128_2_1_2\"></a>Tvary s&nbsp;koncovkou <em>‑i</em></h4>\n<p>Tvary s&nbsp;<em>‑i</em>&nbsp;jsou obvyklé:</p>\n<ol type=\"a\">\n<li>u&nbsp;sloves zakončených v&nbsp;kmeni na souhláskovou skupinu: <em>nekřivdi, pohřbi, mírni se, jezdi, nezpozdi se</em>; často jde o&nbsp;předponová slovesa utvořená od přídavných jmen: <em>zaostři, zvětši</em>,</li>\n<li>u&nbsp;sloves, jejichž tvary by byly redukovány na souhláskovou skupinu: <em>cti otce svého i&nbsp;matku svou</em>.</li>\n</ol>\n<h4 id=\"nadpis_6\"><a id=\"ref_id_128_2_1_3\"></a>Variantní tvary: bez koncovky / s&nbsp;koncovkou <em>‑i</em></h4>\n<p>U&nbsp;následujících typů sloves může být tvar rozkazovacího způsobu jednak zakončen na <em>‑i</em>, jednak může zůstat bez koncovky. Významově jsou obě varianty rovnocenné, zakončení na <em>‑i</em>&nbsp;bývá frekventovanější.</p>\n<p><strong>Typ&nbsp;1</strong>: slovesa se základem zakončeným na <em>‑sť, ‑šť, ‑tř</em>: <em>oprosti/oprosť, roztříšti/roztřišť, opatři/opatř</em>. V&nbsp;menší míře se dubleta vyskytuje u&nbsp;sloves na <em>‑zď, ‑dč, ‑č</em>: <em>brzď/brzdi, přesvědč/přesvědči, leč/léči</em>.</p>\n<p><strong>Typ&nbsp;2</strong>: koncové souhlásce základu slovesa předchází dvojhláska <em>‑ou‑</em>: <em>neloudi/neluď, netouži/netuž</em>.</p>\n<h4 id=\"nadpis_7\"><a id=\"ref_id_128_2_1_4\"></a>Kolísání mezi vzory „prosit“ a&nbsp;„sázet“</h4>\n<p>Ojediněle se vyskytují tvary rozkazovacího způsobu kolísající mezi vzory „prosit“ a&nbsp;„sázet“: <em>stavěj/stav</em>. V&nbsp;jiném případě mohou vedle sebe existovat i&nbsp;významově odlišené dvojice sloves: <em>znehybni</em> (‚učiň nehybným‘; od slovesa <em>znehybnit</em>) × <em>znehybněj</em> (‚přestaň se hýbat‘; od slovesa <em>znehybnět</em>).</p>\n<h3 id=\"nadpis_8\"><a id=\"ref_id_128_2_2\"></a>Vzor „trpět“</h3>\n<p>Vzor „trpět“ je charakteristický bezkoncovkovým zakončením tvarů rozkazovacího způsobu u&nbsp;většiny sloves tohoto typu: <em>(po)drž, (za)křič</em>, ale <em>zadrnči</em>.</p>\n<h3 id=\"nadpis_9\"><a id=\"ref_id_128_2_3\"></a>Vzor „sázet“</h3>\n<p>Vzor „sázet“ má zakončení tvarů rozkazovacího způsobu na <em>‑ej</em>: <em>střílej, házej</em>. Slovesa tohoto typu, zejména ta, která jsou utvořena od přídavných jmen, jeví tendenci po vyrovnání tvarů s&nbsp;ostatními vzory 4.&nbsp;slovesné třídy, mohou mít tedy kolísající tvary rozkazovacího způsobu: <em>nezdivoč/nezdivočej</em>.</p>\n<p>Nepočetná skupina sloves se připodobňuje vzoru „trpí“, např.&nbsp;<em>bolet, duřet, hovět, náležet, souviset, šumět, večeřet, záviset, zmizet</em> nebo expresivně užité <em>čumět, cepenět</em> (o&nbsp;člověku) apod. Tvarů rozkazovacího způsobu se však u&nbsp;nich z&nbsp;významových důvodů užívá zřídka, proto jde o&nbsp;tvary spíše hypotetické (s&nbsp;výjimkou tvarů <em>zmiz, navečeř se</em>, expresivního <em>(ne)čum</em>, předponového <em>pohov si</em>&nbsp;aj.).</p>\n<h3 id=\"nadpis_10\"><a id=\"ref_id_128_2_4\"></a>Poznámky k&nbsp;jednotlivým slovesům</h3>\n<h5><em>slyšet</em></h5>\n<p>Sloveso <em>slyšet</em> má dva stylisticky i&nbsp;významově odlišené tvary rozkazovacího způsobu&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ bezpředponový tvar <em>slyš</em> a&nbsp;předponový tvar <em>poslyš</em>. První tvar je knižní, druhý se používá v&nbsp;neformální komunikaci, kde neslouží plně pro vyjádření rozkazu, nýbrž má funkci kontaktového prostředku: <em>Poslyš, Karle, co bys říkal tomu, kdyby…</em>, nebo naopak v&nbsp;knižním vyjadřování: <em>Pojďte a&nbsp;poslyšte pověsti dávných časů.</em> Pro vyjádření rozkazu s&nbsp;významem ‚vnímej sluchem‘ se používá tvar slovesa <em>poslouchat</em>: <em>poslouchej</em>.</p>\n<h5><em>běžet, letět, plavat, jít</em></h5>\n<p>Také slovesa <em>běžet, </em><em>letět, plavat, jít</em>&nbsp;mohou mít vedle&nbsp;bezpředponových tvarů (<em>běž, leť, plav, jdi</em>) tvary s&nbsp;předponou <em>po‑ </em>(<em>poběž, poleť, poplav, pojď</em>). Přidáním předpony se jejich význam mění.</p>\n<h5><em>vidět</em></h5>\n<p>Sloveso <em>vidět</em> má nepravidelně tvořené tvary rozkazovacího způsobu: <em>viz, vizme, vizte</em>. Protože jde o&nbsp;slovesný tvar, a&nbsp;nikoli o&nbsp;zkratku, nepíšeme za <em>viz</em> v&nbsp;odkazech tečku, např.&nbsp;<em>viz kapitola/kapitolu&nbsp;6, viz následující strana/stranu</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=160\">Tečka</a>, <a href=\"https://prirucka.ujc.cas.cz/?id=780\">Zkratky čistě grafické (<em>p., mil., mld., s. r. o., tzn., fa</em>)</a>).</p>\n<h2 id=\"nadpis_11\"><a id=\"ref_id_128_3\"></a>Tvary množného čísla</h2>\n<p>Má‑li tvar rozkazovacího způsobu 2.&nbsp;os. j.&nbsp;č. variantní zakončení (bez koncovky / s&nbsp;koncovkou <em>‑i</em>), bývají k&nbsp;nim též variantní tvary rozkazovacího způsobu 1.&nbsp;a&nbsp;2.&nbsp;os. mn.&nbsp;č., např.&nbsp;<em>masť/masti&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ masťme/mastěme, masťte/mastěte</em> (zakončení může být <em>‑me/‑e(ě)me, ‑te/‑e(ě)te</em>). Neplatí to však absolutně. Například u&nbsp;sloves, u&nbsp;nichž dochází k&nbsp;hláskovým změnám v&nbsp;kmeni (<em>rdus&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ rdousi, bluď&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ bloudi</em> apod.), se obvykle dává přednost tvarům mn.&nbsp;č. tvořeným od bezkoncovkového tvaru j.&nbsp;č.: <em>rdusme, rduste; bluďme, bluďte</em>. Tvary <em>rdousete, blouděte</em> jsou možné, ale užívají se méně.</p>",
+    "580": "<h1>Zvratná a nezvratná slovesa</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Nezvratná slovesa (<em>napsal jsi / napsals, napsal bys</em>)</a></li>\n<li><a href=\"#nadpis_2\">Zvratná slovesa</a>\n<ol>\n<li><a href=\"#nadpis_3\"><em>Se, si</em></a></li>\n<li><a href=\"#nadpis_4\"><em>Ses, sis, by sis, by ses</em></a></li>\n</ol>\n</li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_130_1\"></a>Nezvratná slovesa (<em>napsal jsi / napsals, napsal bys</em>)</h2>\n<p>Tvary minulého času se u&nbsp;nezvratných sloves tvoří příčestím plnovýznamového slovesa a&nbsp;tvary slovesa <em>být</em>. Ve&nbsp;2.&nbsp;os. j.&nbsp;č. lze příslušný tvar slovesa <em>být</em> (<em>jsi</em>) nahradit pouhým <em>‑s</em>&nbsp;připojovaným k&nbsp;prvnímu přízvučnému slovu ve větě, nejčastěji jím bývá právě příčestí: <em>Udělal jsi / Udělals, co jsem ti řekl? Byla jsi / Bylas včera doma? Ty&nbsp;jsi / Tys tomu dal! Viděl jsem, že jsi / žes přišel. Podívej, co jsi / cos natropil.</em> Podoby se <em>jsi</em> se považují za základní, neutrální způsob vyjádření. Podoby se <em>‑s</em>&nbsp;jsou hodnoceny jako hovorové.</p>\n<p>Ve&nbsp;tvarech podmiňovacího způsobu se <em>‑s</em>&nbsp;přidává ke kondicionálovému tvaru slovesa <em>být</em>: <em>udělal bys to, napsal bys to</em>; tvary typu *<em>udělal by jsi to, *přišli by jsme, *naučili by jste se</em> atp. jsou nespisovné (viz též&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=575\">Podmiňovací způsob (<em>byste, abyste, kdybyste, jakoby</em> a <em>jako by</em>)</a>).</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_130_2\"></a>Zvratná slovesa</h2>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_130_2_1\"></a><em>Se, si</em></h3>\n<p>Výrazy <em>se, si</em> (bez ohledu na to, zda je nazýváme osobními zvratnými zájmeny, či volnými morfémy) se pojí se slovesy. Mohou být součástí sloves pouze zvratných (tzv.&nbsp;reflexiv tantum): <em>smát se, narodit se, divit se, umínit si, stěžovat si</em> apod., můžeme jejich prostřednictvím měnit nezvratná slovesa ve zvratná: <em>umyl</em> (někoho/něco) × <em>umyl se, koupil</em> (někomu něco) × <em>koupil si</em> (něco), <em>pozdravili</em> (někoho) × <em>pozdravili se, nenáviděli</em> (někoho) × <em>nenáviděli se, držela matku za ruku</em> × <em>držela se matky za ruku</em>. Pomocí <em>se</em> tvoříme také tzv.&nbsp;zvratné pasivum: <em>dům se opravuje, dárky se rozdaly dětem</em>&nbsp;apod.</p>\n<p>U&nbsp;slovesného podstatného jména (<em>‑ní/‑tí</em>: <em>dělání, lhaní, snažení, mytí</em> atp.) je přítomnost <em>se/si</em> v&nbsp;češtině možná, ale není nutná, a&nbsp;to ani tehdy, je‑li podstatné jméno odvozeno od slovesa pouze zvratného, např.&nbsp;<em>vemlouvat se, adaptovat se, zapojit se</em> × <em>takové vemlouvání (se) publiku se mi nelíbilo, lidé mají různou úroveň adaptování (se) na podmínky, má problém se zapojením (se) do kolektivu</em> apod. V&nbsp;některých ustálených případech zvratné <em>se</em> vynecháváme tradičně: <em>zasmát se, usmát se, setkávat se, koupat se</em> × <em>povědět něco pro zasmání, děkovat přívětivým pousmáním, příjemné setkávání lidí, koupání je tu zakázáno</em>. V&nbsp;jiných ustálených případech je naopak tradičně ponecháváme: <em>neodůvodněné nedostavení se ke zkoušce</em>.</p>\n<p><em>Se/si</em> je třeba ponechat u&nbsp;slovesných podstatných jmen tehdy, jestliže chceme explicitně vyjádřit, zda původce děje je identický s&nbsp;předmětem, který je dějem zasažen. Vypuštění by mohlo pozměnit význam věty, např. <em>snaha stavět budoucnost na neustálém učení se pracovního kolektivu</em> × <em>učení pracovního kolektivu</em> (<em>učit se</em> × <em>učit</em>) — <em>právo akcionářů na seznámení se s&nbsp;rozhodujícími dokumenty</em> × <em>seznámení s&nbsp;rozhodujícími dokumenty</em> (<em>seznámit se</em> × <em>seznámit</em>) — <em>politika spočívá v&nbsp;domlouvání</em> × <em>v&nbsp;domlouvání se</em> (<em>domlouvat</em> × <em>domlouvat se</em>) — <em>náhlé a&nbsp;ničím nezapříčiněné objevení se něčeho se může přihodit v&nbsp;rámci vědeckých zákonů</em> × <em>objevení něčeho</em> (<em>objevit se</em> × <em>objevit</em>) — <em>odtržení dítěte od rodičů × odtržení se dítěte od rodičů</em>.</p>\n<p>V&nbsp;jedné větě se mohou vyskytnout dvě slovesa s&nbsp;výrazy <em>se, si</em>. Pravidla pro vypouštění či ponechávání jednoho z&nbsp;nich v&nbsp;mluvnicích nenajdeme. Obvykle sice tam, kde se ve větě setkají dvě reflexiva <em>se</em>, jedno z&nbsp;nich vynecháváme, pokud tím nedojde k&nbsp;narušení větného významu, není to však nutné, např.&nbsp;<em>přinutili se smát (se), všichni se snaží vrátit (se)</em>. Pokud by došlo vynecháním jednoho <em>se</em> ke změně významu, je třeba obě zvratná zájmena ponechat: <em>snažím se nezlobit se</em> (nebýt rozčilený) × <em>snažím se nezlobit</em> (např.&nbsp;nezlobit rodiče).</p>\n<p>Setká‑li se ve větě zvratné <em>se</em> a&nbsp;<em>si</em>, pak ani jedno reflexivum vynechat nelze, např.&nbsp;<em>dovolujeme si obrátit se na Vás s&nbsp;dotazem, snažil se uspořádat si všechny věci</em>. V&nbsp;některých případech by dokonce vynechání jednoho ze zvratných zájmen mohlo pozměnit význam: <em>snažil jsem se při řešení úkolu pomoci otázkami</em> (pomoci někomu jinému) × <em>snažil jsem se při řešení úkolu pomoci si otázkami</em> (pomoci sám sobě). Srov.&nbsp;rozdíly mezi slovesy: <em>uvědomit&nbsp;–⁠⁠⁠ uvědomit si, vzdát&nbsp;–⁠⁠⁠ vzdát se, učit&nbsp;–⁠⁠⁠ učit se, zařadit&nbsp;–⁠⁠⁠ zařadit se, odpoutat&nbsp;–⁠⁠⁠ odpoutat se, přihlásit&nbsp;–⁠⁠⁠ přihlásit se, angažovat&nbsp;–⁠⁠⁠ angažovat se</em> (totéž platí pro dvojice slovesných podstatných jmen z&nbsp;těchto sloves utvořených).</p>\n<h3 id=\"nadpis_4\"><a id=\"ref_id_130_2_2\"></a><a id=\"opravidlo_4\"></a><em>Ses, sis, by sis, by ses</em></h3>\n<p>Ve&nbsp;tvarech pomocného slovesa <em>být</em> v&nbsp;minulém čase se tvar 2.&nbsp;os. j.&nbsp;č. <em>jsi</em> nahrazuje pouhým <em>‑s</em>, které se spojuje s&nbsp;osobním zvratným zájmenem: <em>vrátil ses, přál sis to, ty ses na to nekoukal</em> (tvary <em>vrátil jsi se, přál jsi si to, ty jsi se na to nekoukal</em> jsou sice zejména v&nbsp;mluveném jazyce časté, ale dosud nekodifikované). Rovněž v&nbsp;podmiňovacím způsobu užíváme stažené <em>ses, sis</em>: <em>ty by ses nekoupal, aby sis nečetl, kdyby ses podíval</em> (nikoli <em>*by jsi se, *kdyby jsi se, *aby jsi se</em>).</p>\n<p>O&nbsp;ostatních podobách v&nbsp;podmiňovacím způsobu (<em>bych, bychom, byste, kdybych, kdybychom, kdybyste, abych, abychom, abyste</em>) viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=575\">Podmiňovací způsob (<em>byste, abyste, kdybyste, jakoby</em> a <em>jako by</em>)</a>.</p>",
+    "590": "<h1>Přechodníky</h1>\n\t<div class=\"obsah_stranky\">\n<ol>\n<li><a href=\"#nadpis_1\">Užití přechodníků</a></li>\n<li><a href=\"#nadpis_2\">Přechodník přítomný (od sloves nedokonavých)</a>\n<ol>\n<li><a href=\"#nadpis_3\">Přechodník přítomný (od sloves dokonavých)</a></li>\n</ol></li>\n<li><a href=\"#nadpis_4\">Přechodník minulý (od sloves dokonavých)</a>\n<ol>\n<li><a href=\"#nadpis_5\">Přechodník minulý od sloves vzoru „tisknout“</a></li>\n<li><a href=\"#nadpis_6\">Přechodník minulý od sloves vzoru „začít“ („tnout“)</a></li>\n<li><a href=\"#nadpis_7\">Přechodník minulý u&nbsp;sloves utvořených předponami od sloves <em>jít</em> a&nbsp;<em>jet</em></a></li>\n<li><a href=\"#nadpis_8\">Přechodník minulý (od sloves nedokonavých)</a></li>\n</ol></li>\n<li><a href=\"#nadpis_9\">Tvoření přechodníků od sloves obouvidových</a></li>\n<li><a href=\"#nadpis_10\">Přechodníky trpné</a></li>\n<li><a href=\"#nadpis_11\">Ustrnulé formy přechodníků</a></li>\n</ol>\n</div><h2 id=\"nadpis_1\"><a id=\"ref_id_131_1\"></a>Užití přechodníků</h2>\n<p>Přechodníky slouží ke kondenzaci (zhuštění) obsahu věty. Dnes mají charakter knižní až archaický. Využívá se jich především v&nbsp;psaných projevech ve vyšším stylu odborném a&nbsp;uměleckém (tam i&nbsp;jako prostředek humoru k&nbsp;dosažení úsměvné ironie).</p>\n<p>Přechodníky lze užít jenom tehdy, jestliže podmět hlavního děje/stavu a&nbsp;podmět děje/stavu průvodního jsou totožné, např.&nbsp;<em>dívka odcházela, příjemně se na chlapce usmívajíc</em> (=&nbsp;dívka odcházela&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ dívka se přitom usmívala), <em>usednuvši do lenošky, počala psát dopis</em> (=&nbsp;ona usedla&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ ona počala psát).</p>\n<p>Chybné užití přechodníku: <em>*Hledě z&nbsp;okna vlaku, uletěl mi klobouk</em> (=&nbsp;já jsem hleděl&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ klobouk uletěl). Chybu odstraníme tak, že buď změníme podmět ve druhé větě&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>Hledě z&nbsp;okna vlaku, přišel jsem o&nbsp;klobouk</em>, nebo se vzdáme přechodníkové vazby&nbsp;–⁠⁠⁠⁠⁠⁠⁠⁠ <em>Když jsem hleděl z&nbsp;okna vlaku, uletěl mi klobouk</em>.</p>\n<p>O&nbsp;psaní čárky v&nbsp;rozvitých přechodníkových konstrukcích viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=151\">Psaní čárky ve větě jednoduché</a>.</p>\n<h2 id=\"nadpis_2\"><a id=\"ref_id_131_2\"></a>Přechodník přítomný (od sloves nedokonavých)</h2>\n<p>Přechodník přítomný slouží k&nbsp;vyjádření současnosti dvou dějů, např.&nbsp;<em>kouříc psala (Eva) dopis; kouříc píše dopis</em> (=&nbsp;kouří a&nbsp;přitom píše dopis). Tvoří se od kmene přítomného (popř. u&nbsp;sloves typu „sázet“ též od rozšířeného kmene přítomného), tj.&nbsp;od části slovesa ve 3.&nbsp;os. mn.&nbsp;č. přítomného času po odtržení koncovky, např.&nbsp;<em>nes-ou, pros‑í, sázej‑í</em>. K&nbsp;tomuto kmeni se připojují dva soubory přípon:</p>\n<ol type=\"a\">\n<li>\n<p><em>‑a</em>&nbsp;(pro mužský rod čísla jednotného),</p>\n<p><em>‑ouc</em> (pro ženský a&nbsp;střední rod čísla jednotného),</p>\n<p><em>‑ouce</em> (pro všechny rody čísla množného),</p>\n</li>\n<li>\n<p><em>‑ě/e</em> (pro mužský rod čísla jednotného),</p>\n<p><em>‑íc</em> (pro ženský a&nbsp;střední rod čísla jednotného),</p>\n<p><em>‑íce</em> (pro všechny rody čísla množného).</p>\n</li>\n</ol>\n<p>Soubor přípon uvedených v&nbsp;a) se připojuje ke kmeni sloves, která ve 3.&nbsp;os. mn.&nbsp;č. končí na <em>‑ou</em>, např. <em>oni nesou</em> → <em>nesa, nesouc, nesouce; oni berou</em> → <em>bera, berouc, berouce; oni jdou</em> → <em>jda, jdouc, jdouce; oni tisknou</em> → <em>tiskna, tisknouc, tisknouce</em>.</p>\n<p>Soubor přípon uvedených v&nbsp;b) se připojuje ke kmeni sloves, která ve 3.&nbsp;os. mn.&nbsp;č. končí na <em>‑í</em>, popř. <em>‑í/‑ou, ‑í/‑ejí</em>, např. <em>oni mažou</em> → <em>maže, mažíc, mažíce; oni píší/píšou</em> → <em>píše, píšíc, píšíce; oni kryjí/kryjou</em> → <em>kryje, kryjíc, kryjíce; oni kupují/kupujou</em> → <em>kupuje, kupujíc, kupujíce; oni trpí</em> → <em>trpě, trpíc, trpíce; oni</em> <em>prosí</em> → <em>prose, prosíc, prosíce; oni sázejí/sází</em> → <em>sázeje, sázejíc, sázejíce;</em> <em>oni volají</em> → <em>volaje, volajíc, volajíce</em>.</p>\n<p>U&nbsp;sloves typu „třít“ (<em>dřít, přít se, vřít</em>) vedle původních tvarů <em>tra, trouc, trouce</em> (tj.&nbsp;se slovním základem zakončeným na <em>‑r</em> podle zast. <em>oni tr-ou</em>) lze připustit i&nbsp;analogické tvary <em>tře, tříc, tříce</em> (tj.&nbsp;se slovním základem zakončeným na <em>‑ř</em> podle <em>oni tř‑ou</em>).</p>\n<p>U&nbsp;sloves typu „péct“ (<em>téct, tlouct, vléct</em> aj.) lze vedle původních tvarů <em>peka, pekouc, pekouce</em> (tj. se slovním základem zakončeným na<em> ‑k</em>&nbsp;podle zast. <em>oni pek-ou</em>) připustit i&nbsp;analogické tvary <em>peče, pečíc, pečíce</em> (tj. se slovním základem zakončeným na <em>‑č</em> podle <em>oni peč‑ou</em>).</p>\n<p>Slovesa s&nbsp;dvojí podobou kmene v&nbsp;3.&nbsp;os. mn.&nbsp;č., např.&nbsp;<em>miz‑í/mizej‑í, kvíl‑í/kvílej‑í</em>, mají zpravidla tuto dvojí podobu kmene i&nbsp;v&nbsp;přechodníku, tj.&nbsp;<em>mize/mizeje, kvíle/kvíleje</em> atd. U&nbsp;sloves jako <em>kopat</em> (<em>kope/kopá, kopou/kopají</em>), <em>kousat</em> (<em>kouše/kousá, koušou/kousají</em>) má však přechodník většinou jen tvary s&nbsp;<em>‑aj‑</em>, tj.&nbsp;<em>kopaje, kousaje</em>&nbsp;atd.</p>\n<h3 id=\"nadpis_3\"><a id=\"ref_id_131_2_1\"></a>Přechodník přítomný (od sloves dokonavých)</h3>\n<p>Pro vyjádření předčasnosti v&nbsp;budoucnosti slouží formy utvořené pomocí přípon přechodníku přítomného, ale od dokonavých sloves, např.&nbsp;<em>Přinesa domů čerstvý chléb, budu se moci spokojeně navečeřet. </em>Tyto formy jsou dnes zastaralé.</p>\n<h2 id=\"nadpis_4\"><a id=\"ref_id_131_3\"></a>Přechodník minulý (od sloves dokonavých)</h2>\n<p>Přechodník minulý slouží k&nbsp;vyjádření předčasnosti jednoho děje před druhým (obvykle v&nbsp;minulosti), např.&nbsp;<em>Sebravše odvahu, začali studovat český jazyk</em> (=&nbsp;nejdříve sebrali odvahu a&nbsp;potom teprve začali studovat český jazyk). Tvoří se od podoby kmene minulého, tj.&nbsp;od části slovesa ve tvaru příčestí činného po odtržení přípony <em>‑l</em> (<em>‑la, ‑lo, ‑li, ‑ly, ‑la</em>), např.&nbsp;<em>přines‑l, sebra‑l</em>. K&nbsp;tomuto kmeni se připojují dva soubory přípon:</p>\n<ol type=\"a\">\n<li>\n<p><em>‑0</em> (pro mužský rod čísla jednotného),</p>\n<p><em>‑ši</em> (pro ženský a&nbsp;střední rod čísla jednotného),</p>\n<p><em>‑še</em> (pro všechny rody čísla množného),</p>\n</li>\n<li>\n<p><em>‑v</em>&nbsp;(pro mužský rod čísla jednotného),</p>\n<p><em>‑vši</em> (pro ženský a&nbsp;střední rod čísla jednotného),</p>\n<p><em>‑vše</em> (pro všechny rody čísla množného).</p>\n</li>\n</ol>\n<p>Soubor přípon uvedených v&nbsp;a) se připojuje ke kmeni končícímu na souhlásku, např.&nbsp;<em>přines</em>+<em>0, přines+ši, přines+še</em>.</p>\n<p>Soubor přípon uvedených v&nbsp;b) se připojuje ke kmeni končícímu na samohlásku, např.&nbsp;<em>uděla+v, uděla+vši, uděla+vše</em>.</p>\n<h3 id=\"nadpis_5\"><a id=\"ref_id_131_3_1\"></a>Přechodník minulý od sloves vzoru „tisknout“</h3>\n<p>U&nbsp;sloves 2.&nbsp;slovesné třídy vzoru „tisknout“ se přechodník minulý dnes již vždy tvoří od kmene minulého rozšířeného o&nbsp;příponu <em>‑nu‑</em> (a&nbsp;to i&nbsp;v&nbsp;těch případech, ve kterých je příčestí činné bez <em>‑nu‑</em>), srov.&nbsp;např.&nbsp;<em>dosáhl</em> → <em>dosáh+nu+v/vši/vše, nastydl</em> → <em>nastydnuv, povšiml si</em> → <em>povšimnuv si, upadl</em> → <em>upadnuv, zvládl</em> → <em>zvládnuv, zdvihl</em> → <em>zdvihnuv</em>. Původní podoby (např.&nbsp;<em>upad, upadši, upadše, zdvih, zdvihši, zdvihše</em>), které se vyskytovaly i&nbsp;ve starší umělecké literatuře jen zřídka, zcela zastaraly.</p>\n<h3 id=\"nadpis_6\"><a id=\"ref_id_131_3_2\"></a>Přechodník minulý od sloves vzoru „začít“ („tnout“)</h3>\n<p>Slovesa 2.&nbsp;slovesné třídy vzoru „začít“ („tnout“), která mají dvojí podobu kmene minulého, mají také dvojí podobu přechodníku minulého, např.&nbsp;<em>najal/najmul</em> → <em>naja+v/vši/vše / najmu+v/vši/vše, objal/obejmul</em> → <em>objav/obejmuv, vyňal/vyjmul</em> → <em>vyňav/vyjmuv, ujal se / ujmul se</em> → <em>ujav se / ujmuv se</em> (ale jen <em>ujmul</em> ‚při pletení a&nbsp;šití‘ → <em>ujmuv</em>), <em>sňal/sejmul</em> → <em>sňav/sejmuv, přeťal/přetnul</em> → <em>přeťav/přetnuv, rozťal/rozetnul</em> → <em>rozťav/rozetnuv, zaťal/zatnul</em> → <em>zaťav/zatnuv, sťal/setnul</em> → <em>sťav/setnuv, dopjal/dopnul</em> → <em>dopjav/dopnuv, napjal/napnul</em> → <em>napjav/napnuv, odepjal/odepnul</em> → <em>odepjav/odepnuv, přepjal/přepnul</em> → <em>přepjav/přepnuv, vypjal/vypnul</em> → <em>vypjav/vypnuv</em>.</p>\n<p>Slovesa <em>začít, vzít, převzít, uzmout, odejmout</em> mají pouze jednu podobu příčestí činného, a&nbsp;proto mají také jednu podobu přechodníku minulého, např.&nbsp;<em>začal</em> → <em>začav, vzal</em> → <em>vzav, převzal</em> → <em>převzav, uzmul</em> → <em>uzmuv, odňal</em> → <em>odňav</em> (viz&nbsp;<a href=\"https://prirucka.ujc.cas.cz/?id=530\">Slovesa vzoru „začít“ (příčestí činné a&nbsp;trpné)</a>).</p>\n<h3 id=\"nadpis_7\"><a id=\"ref_id_131_3_3\"></a>Přechodník minulý u&nbsp;sloves utvořených předponami od sloves <em>jít</em> a&nbsp;<em>jet</em></h3>\n<p>Přechodník minulý od dokonavých sloves utvořených od slovesa <em>jít</em> (např.&nbsp;<em>odejít, přijít, vyjít</em>) má tvar končící na <em>‑šed, ‑šedši, ‑šedše</em> (např.&nbsp;<em>odešed,</em> <em>odešedši, odešedše</em>). Přechodník minulý od dokonavých sloves utvořených od slovesa <em>jet</em> (např.&nbsp;<em>přijet, odjet</em>) má tvar končící na <em>‑jev, ‑jevši, ‑jevše</em> (např.&nbsp;<em>přijev, přijevši, přijevše</em>).</p>\n<h3 id=\"nadpis_8\"><a id=\"ref_id_131_3_4\"></a>Přechodník minulý (od sloves nedokonavých)</h3>\n<p>Minulý přechodník od sloves nedokonavých byl vždy pouze ojedinělý, z&nbsp;toho důvodu se s&nbsp;ním běžně nesetkáváme a&nbsp;mluvnice jej zmiňují jen okrajově (některé vůbec). Dnes se dochoval pouze u&nbsp;slovesa <em>být</em> (<em>byv, byvši, byvše</em>).</p>\n<h2 id=\"nadpis_9\"><a id=\"ref_id_131_4\"></a>Tvoření přechodníků od sloves obouvidových</h2>\n<p>Od&nbsp;sloves obouvidových můžeme tvořit přechodník přítomný i&nbsp;přechodník minulý. Slovesa obouvidová jsou podle kontextu buď dokonavá, nebo nedokonavá. K&nbsp;obouvidovým slovesům patří jen nečetná slovesa domácí (např.&nbsp;<em>jmenovat, obětovat</em>), ale zato četná slovesa přejatá na <em>‑ovat</em> (např.&nbsp;<em>absolvovat, habilitovat, prezentovat, separovat, verbalizovat</em>).</p>\n<h2 id=\"nadpis_10\"><a id=\"ref_id_131_5\"></a>Přechodníky trpné</h2>\n<p>Přechodník trpný je slovesný tvar složený z&nbsp;trpného příčestí příslušného slovesa (pouze přechodného) a&nbsp;z&nbsp;přechodníkového tvaru slovesa <em>být</em>: <em>jsa zván; jsouc zvána, zváno; jsouce zváni, zvány, zvána</em> (trpný přechodník přítomný); <em>byv pozván; byvši pozvána, pozváno; byvše pozváni, pozvány, pozvána</em> (trpný přechodník minulý). Z&nbsp;formálního ani významového hlediska nic nebrání tomu, aby se oba druhy přechodníkových tvarů slovesa <em>být</em> spojovaly s&nbsp;trpnými příčestími sloves dokonavých i&nbsp;nedokonavých (např.&nbsp;<em>jsa pozván, byv zván</em>).</p>\n<h2 id=\"nadpis_11\"><a id=\"ref_id_131_6\"></a>Ustrnulé formy přechodníků</h2>\n<p>Od&nbsp;některých sloves se užívají některé z&nbsp;forem přechodníku jako ustrnulé. Tyto přechodníky pak přecházejí k&nbsp;jiným slovním druhům, a&nbsp;to nejčastěji k&nbsp;příslovcím, předložkám a&nbsp;částicím, např.&nbsp;<em>chtě nechtě / chtíc nechtíc, kleče, konče/končíc, leže, nedbaje (na) / nedbajíc (na), nehledě</em> <em>(k, na) / nehledíc (k, na), nemluvě&nbsp;(o) / nemluvíc&nbsp;(o), nevyjímaje/nevyjímajíc, počínaje/počínajíc, počítaje (v&nbsp;to) / počítajíc (v&nbsp;to), sedě, soudě/soudíc, stoje, tak říkajíc, vstávaje lehaje / vstávajíc lehajíc, vyjma/vyjímaje/vyjímajíc, zahrnujíc (v&nbsp;to)</em>.</p>"
+  }
+}

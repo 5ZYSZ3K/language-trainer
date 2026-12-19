@@ -5993,6 +5993,366 @@
         { "id": "2pl", "acceptedForms": [{ "value": "žerete" }] },
         { "id": "3pl", "acceptedForms": [{ "value": "žerou" }] }
       ]
+    },
+    {
+      "prompt": "číst si",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "čtu si" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "čteš si" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "čte si" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "čteme si" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "čtete si" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "čtou si" }] }
+      ]
+    },
+    {
+      "prompt": "bavit se",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "bavím se" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "bavíš se" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "baví se" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "bavíme se" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "bavíte se" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "baví se" }] }
+      ]
+    },
+    {
+      "prompt": "tvořit",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "tvořím" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "tvoříš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "tvoří" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "tvoříme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "tvoříte" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "tvoří" }] }
+      ]
+    },
+    {
+      "prompt": "hnát",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "ženu" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "ženeš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "žene" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "ženeme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "ženete" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "ženou" }] }
+      ]
+    },
+    {
+      "prompt": "mít se",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "mám se" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "máš se" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "má se" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "máme se" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "máte se" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "mají se" }] }
+      ]
+    },
+    {
+      "prompt": "uvádět",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "uvádím" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "uvádíš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "uvádí" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "uvádíme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "uvádíte" }] },
+        {
+          "id": "3pl",
+          "acceptedForms": [{ "value": "uvádějí" }, { "value": "uvádí" }]
+        }
+      ]
+    },
+    {
+      "prompt": "brát si",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "beru si" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "bereš si" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "bere si" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "bereme si" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "berete si" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "berou si" }] }
+      ]
+    },
+    {
+      "prompt": "snídat",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "snídám" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "snídáš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "snídá" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "snídáme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "snídáte" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "snídají" }] }
+      ]
+    },
+    {
+      "prompt": "zúčastnit se",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "zúčastním se" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "zúčastníš se" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "zúčastní se" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "zúčastníme se" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "zúčastníte se" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "zúčastní se" }] }
+      ]
+    },
+    {
+      "prompt": "půjčit si",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "půjčím si" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "půjčíš si" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "půjčí si" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "půjčíme si" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "půjčíte si" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "půjčí si" }] }
+      ]
+    },
+    {
+      "prompt": "půjčit",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "půjčím" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "půjčíš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "půjčí" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "půjčíme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "půjčíte" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "půjčí" }] }
+      ]
+    },
+    {
+      "prompt": "pocházet",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "pocházím" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "pocházíš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "pochází" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "pocházíme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "pocházíte" }] },
+        {
+          "id": "3pl",
+          "acceptedForms": [{ "value": "pocházejí" }, { "value": "pochází" }]
+        }
+      ]
+    },
+    {
+      "prompt": "vracet se",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "vracím se" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "vracíš se" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "vrací se" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "vracíme se" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "vracíte se" }] },
+        {
+          "id": "3pl",
+          "acceptedForms": [{ "value": "vracejí se" }, { "value": "vrací se" }]
+        }
+      ]
+    },
+    {
+      "prompt": "zabývat se",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "zabývám se" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "zabýváš se" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "zabývá se" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "zabýváme se" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "zabýváte se" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "zabývají se" }] }
+      ]
+    },
+    {
+      "prompt": "odevzdat",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "odevzdám" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "odevzdáš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "odevzdá" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "odevzdáme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "odevzdáte" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "odevzdají" }] }
+      ]
+    },
+    {
+      "prompt": "odjíždět",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "odjíždím" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "odjíždíš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "odjíždí" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "odjíždíme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "odjíždíte" }] },
+        {
+          "id": "3pl",
+          "acceptedForms": [{ "value": "odjíždějí" }, { "value": "odjíždí" }]
+        }
+      ]
+    },
+    {
+      "prompt": "říct si",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "řeknu si" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "řekneš si" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "řekne si" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "řekneme si" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "řeknete si" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "řeknou si" }] }
+      ]
+    },
+    {
+      "prompt": "rozdělit",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "rozdělím" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "rozdělíš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "rozdělí" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "rozdělíme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "rozdělíte" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "rozdělí" }] }
+      ]
+    },
+    {
+      "prompt": "vyjadřovat",
+      "cells": [
+        {
+          "id": "1sg",
+          "acceptedForms": [{ "value": "vyjadřuji" }, { "value": "vyjadřuju" }]
+        },
+        { "id": "2sg", "acceptedForms": [{ "value": "vyjadřuješ" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "vyjadřuje" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "vyjadřujeme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "vyjadřujete" }] },
+        {
+          "id": "3pl",
+          "acceptedForms": [{ "value": "vyjadřují" }, { "value": "vyjadřujou" }]
+        }
+      ]
+    },
+    {
+      "prompt": "seznámit",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "seznámím" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "seznámíš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "seznámí" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "seznámíme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "seznámíte" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "seznámí" }] }
+      ]
+    },
+    {
+      "prompt": "čistit si",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "čistím si" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "čistíš si" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "čistí si" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "čistíme si" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "čistíte si" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "čistí si" }] }
+      ]
+    },
+    {
+      "prompt": "vybrat",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "vyberu" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "vybereš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "vybere" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "vybereme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "vyberete" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "vyberou" }] }
+      ]
+    },
+    {
+      "prompt": "dělat si",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "dělám si" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "děláš si" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "dělá si" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "děláme si" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "děláte si" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "dělají si" }] }
+      ]
+    },
+    {
+      "prompt": "dělat se",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "dělám se" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "děláš se" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "dělá se" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "děláme se" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "děláte se" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "dělají se" }] }
+      ]
+    },
+    {
+      "prompt": "přečíst si",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "přečtu si" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "přečteš si" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "přečte si" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "přečteme si" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "přečtete si" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "přečtou si" }] }
+      ]
+    },
+    {
+      "prompt": "přečíst",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "přečtu" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "přečteš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "přečte" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "přečteme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "přečtete" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "přečtou" }] }
+      ]
+    },
+    {
+      "prompt": "slunit se",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "sluním se" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "sluníš se" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "sluní se" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "sluníme se" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "sluníte se" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "sluní se" }] }
+      ]
+    },
+    {
+      "prompt": "raftovat",
+      "cells": [
+        {
+          "id": "1sg",
+          "acceptedForms": [{ "value": "raftuji" }, { "value": "raftuju" }]
+        },
+        { "id": "2sg", "acceptedForms": [{ "value": "raftuješ" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "raftuje" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "raftujeme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "raftujete" }] },
+        {
+          "id": "3pl",
+          "acceptedForms": [{ "value": "raftují" }, { "value": "raftujou" }]
+        }
+      ]
+    },
+    {
+      "prompt": "odpovědět",
+      "cells": [
+        { "id": "1sg", "acceptedForms": [{ "value": "odpovím" }] },
+        { "id": "2sg", "acceptedForms": [{ "value": "odpovíš" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "odpoví" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "odpovíme" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "odpovíte" }] },
+        { "id": "3pl", "acceptedForms": [{ "value": "odpovědí" }] }
+      ]
+    },
+    {
+      "prompt": "kupovat si",
+      "cells": [
+        {
+          "id": "1sg",
+          "acceptedForms": [{ "value": "kupuji si" }, { "value": "kupuju si" }]
+        },
+        { "id": "2sg", "acceptedForms": [{ "value": "kupuješ si" }] },
+        { "id": "3sg", "acceptedForms": [{ "value": "kupuje si" }] },
+        { "id": "1pl", "acceptedForms": [{ "value": "kupujeme si" }] },
+        { "id": "2pl", "acceptedForms": [{ "value": "kupujete si" }] },
+        {
+          "id": "3pl",
+          "acceptedForms": [{ "value": "kupují si" }, { "value": "kupujou si" }]
+        }
+      ]
     }
   ]
 }
