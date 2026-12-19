@@ -2,6 +2,7 @@ import type { Cell } from '../../core/cell'
 import { isRecord } from '../../core/is-record'
 import { checkVariants } from '../../core/variants'
 import { nounCellId, nounDeclensionCellIds, partsOf, type CaseId, type GrammaticalNumber } from '../noun-declension/cells'
+import { categoriesProblems, fitCategoriesProblems, type Category } from './categories'
 
 // What the items of every sentence quiz share: a noun with its gender and cells, and the governing verbs, which frame a
 // round and are never asked about; and the checks of their contracts.
@@ -25,7 +26,8 @@ export const GOVERNING_CASE_CELL_IDS: readonly string[] = nounDeclensionCellIds.
 
 /**
  * A noun of a sentence quiz: what a round asks about. Its cells are those of the noun dataset that the quiz asks,
- * without the variants a noun has only before another noun and without any remark.
+ * without the variants a noun has only before another noun and without any remark. Its categories say which governing
+ * verbs and adjectives fit it (see categories.ts).
  */
 export interface SentenceNounItem {
   kind: 'noun'
@@ -35,6 +37,8 @@ export interface SentenceNounItem {
   gender: string
   /** The gender its plural agrees in, where it differs from `gender` (`dítě` is neuter, `děti` feminine). */
   pluralGender?: string
+  /** What kind of thing it names, in the noun list's order and each once: none for a noun with no category. The page never shows them. */
+  categories: Category[]
   cells: Cell[]
 }
 
@@ -48,6 +52,8 @@ export interface GoverningVerbItem {
   /** At most one, as the governing verbs keep it: the page picks its form for each sentence (see PrepositionRule). */
   preposition?: string
   case: GoverningCase
+  /** The categories it fits, each once, where its governing verb names any: without them it fits every noun (see verbFitsNoun). */
+  categories?: Category[]
   forms: Record<Person, string>
 }
 
@@ -57,28 +63,47 @@ export const nounCell = (noun: SentenceNounItem, caseId: CaseId, number: Grammat
 
 export const isText = (value: unknown): value is string => typeof value === 'string' && value.trim() !== ''
 
+/** The check of the items of one kind: every problem with `value`, an item of that kind. */
+export type ItemCheck = (value: Record<string, unknown>) => string[]
+
 /**
- * What every sentence quiz's contract asks of an item: a noun (`kind: 'noun'`), whose problems `nounProblems` gives, or a
- * governing verb (`kind: 'verb'`, see governingVerbProblems).
+ * The checks of a sentence quiz's items, by kind, but the governing verb's, which every sentence quiz has (see
+ * governingVerbProblems): a noun's and, where the dataset holds the words of the first blank, theirs (`adjective`).
  */
-export function sentenceItemProblems(value: unknown, nounProblems: (value: Record<string, unknown>) => string[]): string[] {
+export interface SentenceItemChecks {
+  readonly noun: ItemCheck
+  readonly [kind: string]: ItemCheck
+}
+
+/**
+ * What every sentence quiz's contract asks of an item: it is an object of one of the quiz's kinds, and the check of its
+ * kind finds no problem with it. The kinds are those of `checks`, in their order, then the governing verb (`kind:
+ * 'verb'`), and a problem with the kind names them so: `kind must be noun or verb`, `kind must be noun, adjective or
+ * verb`.
+ */
+export function sentenceItemProblems(value: unknown, checks: SentenceItemChecks): string[] {
   if (!isRecord(value)) return ['item must be an object']
-  if (value.kind === 'noun') return nounProblems(value)
-  if (value.kind === 'verb') return governingVerbProblems(value)
-  return [`kind must be noun or verb, found ${JSON.stringify(value.kind)}`]
+  const byKind: Readonly<Record<string, ItemCheck>> = { ...checks, verb: governingVerbProblems }
+  const { kind } = value
+  if (typeof kind === 'string' && Object.hasOwn(byKind, kind)) return byKind[kind]!(value)
+  const kinds = Object.keys(byKind)
+  return [`kind must be ${kinds.slice(0, -1).join(', ')} or ${kinds.at(-1)}, found ${JSON.stringify(kind)}`]
 }
 
 /** What makes two items of a sentence quiz the same: a noun's prompt (`noun:<prompt>`), a verb with its preposition. */
 export const sentenceItemKey = (item: SentenceNounItem | GoverningVerbItem): string =>
   item.kind === 'noun' ? `noun:${item.prompt}` : `verb:${item.verb}${item.preposition === undefined ? '' : `+${item.preposition}`}`
 
-/** A noun's own parts: a non-empty `prompt` and `gender`, and an optional non-empty `pluralGender`. */
+/**
+ * A noun's own parts: a non-empty `prompt` and `gender`, an optional non-empty `pluralGender`, and `categories`, a list
+ * of categories (see categoriesProblems).
+ */
 export function nounPartsProblems(value: Record<string, unknown>): string[] {
   const problems: string[] = []
   if (!isText(value.prompt)) problems.push('missing prompt')
   if (!isText(value.gender)) problems.push('gender must be text')
   if (value.pluralGender !== undefined && !isText(value.pluralGender)) problems.push('pluralGender must be text')
-  return problems
+  return [...problems, ...categoriesProblems(value.categories)]
 }
 
 /**
@@ -111,7 +136,8 @@ export function nounCellsProblems(cells: unknown, cellIds: readonly string[]): s
 
 /**
  * A governing verb: a non-empty `verb`, an optional non-empty `subject` and `preposition`, a `case` among
- * `GOVERNING_CASES` and `forms`, a non-empty text for each of `PERSONS`. Other properties are ignored.
+ * `GOVERNING_CASES`, optional `categories`, a non-empty list of categories (see fitCategoriesProblems), and `forms`, a
+ * non-empty text for each of `PERSONS`. Other properties are ignored.
  */
 export function governingVerbProblems(value: Record<string, unknown>): string[] {
   const problems: string[] = []
@@ -121,6 +147,7 @@ export function governingVerbProblems(value: Record<string, unknown>): string[] 
   if (!isGoverningCase(value.case)) {
     problems.push(`case must be one of ${GOVERNING_CASES.join(', ')}, found ${JSON.stringify(value.case)}`)
   }
+  if (value.categories !== undefined) problems.push(...fitCategoriesProblems(value.categories))
   const forms = value.forms
   if (!isRecord(forms)) return [...problems, `forms must be an object with a form per person (${PERSONS.join(', ')})`]
   for (const person of PERSONS) if (!isText(forms[person])) problems.push(`forms has no text for ${person}`)

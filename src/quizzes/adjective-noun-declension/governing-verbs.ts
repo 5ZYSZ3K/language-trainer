@@ -1,9 +1,10 @@
+import type { Category } from './categories'
 import type { GoverningCase, Person } from './items'
 
 /**
  * One governing verb of a learned language: a verb, with at most one preposition, that is always followed by one case.
- * Only the join and the build read these (each learned language has its own module, `governing-verbs.<id>.ts`); the page
- * gets the verbs from the dataset.
+ * Only the joins, the build and the report of the sentence quizzes read these (each learned language has its own module,
+ * `governing-verbs.<id>.ts`); the page gets the verbs from the dataset.
  */
 export interface GoverningVerb {
   /** A prompt of the verb dataset. */
@@ -19,4 +20,9 @@ export interface GoverningVerb {
   readonly preposition?: string
   /** The variant a sentence shows for a person, where the verb dataset's first variant is the wrong one. */
   readonly show?: Readonly<Partial<Record<Person, string>>>
+  /**
+   * The categories it fits, each once: a sentence has it only with a noun that has one of them (see verbFitsNoun).
+   * Without the key it fits every noun, a noun with no category too; the key is never an empty list.
+   */
+  readonly categories?: readonly Category[]
 }

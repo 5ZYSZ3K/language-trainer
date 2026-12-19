@@ -1,4 +1,4 @@
-import { pick } from '../adjective-noun-declension/sentence-draw'
+import { pick, splitItems } from '../adjective-noun-declension/sentence-draw'
 import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import { TwoFieldSentencePage, type SentencePageHost, type TwoFieldSentenceRules } from '../adjective-noun-declension/sentence-page'
 import type { PossessiveNounItem } from './items'
@@ -32,7 +32,7 @@ export const possessiveRules = (table: PossessiveTable): TwoFieldSentenceRules<S
  * case but the vocative. A wrong pronoun field's answer line has a chip after each form with remarks (`mí`, less common).
  */
 export class PossessivePage extends TwoFieldSentencePage<SentenceNounItem, 'pronoun', GoverningCase, PossessiveRemark> {
-  constructor({ table, ...deps }: PossessivePageDeps) {
-    super({ ...deps, rules: possessiveRules(table), meters: { fields: FIELD_METERS, sentence: SENTENCE_METER } })
+  constructor({ table, items, ...deps }: PossessivePageDeps) {
+    super({ ...deps, ...splitItems(items), rules: possessiveRules(table), meters: { fields: FIELD_METERS, sentence: SENTENCE_METER } })
   }
 }

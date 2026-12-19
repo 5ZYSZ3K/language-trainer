@@ -5,3 +5,4 @@ dist/
 .scrape.lock
 .scrape-data.tmp
 .join-data.tmp
+.prune-list.tmp

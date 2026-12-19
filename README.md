@@ -49,17 +49,21 @@ owner runs by hand.
    they are the only copy, so commit them after a scrape.
 2. **Join.** `npm run join:cs:adjectives` makes the joined dataset of adjectives with nouns,
    `data/cs/language-trainer/adjective-noun-declension.json`, from committed inputs alone: the noun dataset, the verb
-   dataset, the pairing [`lists/cs/adjective-noun-declension.json`](lists/cs/adjective-noun-declension.json) and the
-   governing verbs. `npm run join:cs:demonstratives` makes the one of demonstratives with nouns,
+   dataset, the noun list [`lists/cs/sentence-nouns.json`](lists/cs/sentence-nouns.json), the adjective list
+   [`lists/cs/sentence-adjectives.json`](lists/cs/sentence-adjectives.json) and the governing verbs.
+   `npm run join:cs:demonstratives` makes the one of demonstratives with nouns,
    `data/cs/language-trainer/demonstrative-noun-declension.json`, `npm run join:cs:personal-pronouns` the one of
    personal pronouns, `data/cs/language-trainer/personal-pronoun-declension.json`, and `npm run join:cs:possessives`
    the one of possessives with nouns, `data/cs/language-trainer/possessive-noun-declension.json`, from the same inputs,
-   the pairing's adjectives aside. Run all four after a noun or verb scrape, or after editing the pairing or the
-   governing verbs, and commit the result. They fetch nothing.
+   the adjective list aside. Run all four after a noun or verb scrape, or after editing the noun list or the
+   governing verbs, and the first after editing the adjective list; commit the result. They fetch nothing.
+   `npm run report:cs:sentences` is not a step: it prints what the two lists and the governing verbs give those four
+   quizzes, for choosing the categories of an adjective or a governing verb (see *Data*), and writes nothing unless it
+   is asked to prune the adjective list.
 3. **Build.** `npm run build` type-checks, runs `scripts/check-data.ts` (it fails the build on an invalid
-   dataset, when no dataset holds any item, or when a joined dataset is out of step with its inputs), then Vite
-   builds the page into `dist/`. Each dataset is bundled into the page as its own JavaScript chunk; the page fetches
-   no data file and never calls the source site.
+   dataset, when no dataset holds any item, or when a joined dataset is out of step with its inputs; what a join only
+   warns about is printed and fails nothing), then Vite builds the page into `dist/`. Each dataset is bundled into the
+   page as its own JavaScript chunk; the page fetches no data file and never calls the source site.
 4. **Publish.** `npm run publish-pages` commits `dist/` to the local `gh-pages` branch; you push that branch
    yourself.
 
@@ -79,6 +83,8 @@ npm run join:cs:adjectives   # make the adjectives with nouns again from their i
 npm run join:cs:demonstratives   # the same for the demonstratives with nouns
 npm run join:cs:personal-pronouns   # the same for the personal pronouns
 npm run join:cs:possessives   # the same for the possessives with nouns
+npm run report:cs:sentences   # what the noun list, the adjective list and the governing verbs give (see "Data" below)
+npm run report:cs:sentences -- --prune   # drop from the adjective list the nouns an adjective's categories already fit
 ```
 
 To put a new version on the site:
@@ -86,8 +92,8 @@ To put a new version on the site:
 ```sh
 npm run scrape:cs:verbs               # only if a list changed or words are missing
 npm run scrape:cs:nouns               # (one per list)
-npm run join:cs:adjectives            # after any scrape, or an edit of the pairing or the governing verbs
-npm run join:cs:demonstratives        # (one per joined dataset)
+npm run join:cs:adjectives            # after any scrape, or an edit of the noun list, the adjective list or the
+npm run join:cs:demonstratives        # governing verbs (one per joined dataset)
 npm run join:cs:personal-pronouns
 npm run join:cs:possessives
 git add data source-material && git commit   # the scraped and joined data lives in the repo
@@ -103,15 +109,29 @@ reflexives are written like `bát se`, `dát si`; whitespace is collapsed and em
 ignored). Add nouns to [`lists/cs/noun-declension.txt`](lists/cs/noun-declension.txt) the same way, as plain
 dictionary forms (`pán`, `dveře`). Those files are the single source of truth for the scraper: a word that is
 removed from one is also removed from the data when the next scrape starts. The next scrape only fetches the new
-words. Only the scraper and the joins read lists; the page picks words from the dataset alone.
+words. Only the scraper, the joins and the report (`npm run report:cs:sentences`) read lists; the page picks words
+from the dataset alone.
 (`lists/cs/vocabulary/` is raw material, not read by anything.)
 
 The nouns of the sentence quizzes (adjectives with nouns, demonstratives with nouns, personal pronouns and possessives
-with nouns), and the adjectives each may be paired with, are in
-[`lists/cs/adjective-noun-declension.json`](lists/cs/adjective-noun-declension.json) (see *Data*); every noun there
-must be an item of the noun dataset, so add it to the noun list and scrape it first. Then run
-`npm run join:cs:adjectives`, `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns` and
-`npm run join:cs:possessives`.
+with nouns) are in the noun list, [`lists/cs/sentence-nouns.json`](lists/cs/sentence-nouns.json) (see *Data*), each
+with its gender and its `categories`. A new noun needs its `categories`: the ids of the table in *Data* that say what
+it names, or an empty list if it fits none (the key is always there). Every noun there must be an item of the noun
+dataset, so add it to `lists/cs/noun-declension.txt` and scrape it first. Then run `npm run join:cs:adjectives`,
+`npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns` and `npm run join:cs:possessives`.
+
+The adjectives of adjectives with nouns are in the adjective list,
+[`lists/cs/sentence-adjectives.json`](lists/cs/sentence-adjectives.json) (see *Data*), each with the `categories` it
+fits, the `nouns` it names, or both. A new noun needs an adjective that fits it, or `npm run join:cs:adjectives` stops:
+an adjective whose `categories` hold one of the noun's fits it already; otherwise add the noun to the `nouns` of the
+adjectives that go with it. A new adjective is one more entry there, with at least one of the two keys. Then run
+`npm run join:cs:adjectives`.
+
+To choose the `categories` of an adjective or of a governing verb, run `npm run report:cs:sentences` first (see
+*Data*): it prints, for each adjective, how the nouns it names spread over the categories, then every gap in full, then
+the nouns that the fewest adjectives fit. Once an adjective has `categories`, it no longer needs to name the nouns they
+fit: the join warns about those, and `npm run report:cs:sentences -- --prune` removes them from the adjective list.
+Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
 
 ## Data
 
@@ -182,15 +202,64 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
   headings `vid aspekt:`, `způsob tryb:` and `rod rodzaj:` are items like the words after them; words that are the same
   in both languages stay; and the forms are accepted as the handout writes them, in no other word order (`čas
   přítomný`, not `přítomný čas`).
+- **Categories** (`CATEGORIES` in `src/quizzes/adjective-noun-declension/categories.ts`): what kind of thing a noun of
+  a sentence quiz names (see the glossary). A category is an id only: the page never shows it, it has no UI text, and
+  it is not per learned language. [`docs/sentence-categories.md`](docs/sentence-categories.md) describes each one and
+  says how to choose a noun's.
+
+  | Category | Holds | Examples |
+  |---|---|---|
+  | `person` | people and human-like beings | `advokát`, `babička`, `čert` |
+  | `animal` | animals | `pes`, `motýl`, `mládě` |
+  | `group` | people acting as one: organisations, institutions | `policie`, `mafie`, `banka` |
+  | `plant` | plants and fungi | `bříza`, `květina`, `hřib` |
+  | `body-part` | parts of a body | `nos`, `krk`, `chvost` |
+  | `thing` | objects one can hold or move | `nůž`, `kufr`, `okno` |
+  | `vehicle` | what one travels in or on | `auto`, `loď`, `kolo` |
+  | `clothing` | what one wears | `čepice`, `kožich`, `plášť` |
+  | `food` | things eaten | `chléb`, `guláš`, `jablko` |
+  | `drink` | things drunk | `čaj`, `pivo`, `mléko` |
+  | `substance` | materials and masses | `dřevo`, `písek`, `nafta` |
+  | `building` | buildings and rooms one is in (`v`, `do`) | `dům`, `kino`, `kuchyně` |
+  | `area` | areas one is in (`v`, `do`) | `les`, `město`, `Evropa` |
+  | `site` | places one is on (`na`), built or not | `pošta`, `nádraží`, `náměstí`, `ostrov` |
+  | `water` | bodies of water | `moře`, `jezero`, `potok` |
+  | `event` | occasions one takes part in and comes back from | `koncert`, `oslava`, `mše` |
+  | `time` | days, seasons, periods | `pondělí`, `léto`, `hodina` |
+  | `work` | something written, said, drawn, composed or filmed | `kniha`, `film`, `otázka` |
+  | `language` | languages | `čeština`, `polština` |
+  | `field` | fields of study, arts, sports and movements | `biologie`, `hudba`, `hokej` |
+  | `term` | grammar terms | `dativ`, `koncovka`, `hláska` |
+  | `idea` | what is laid down or held and can be agreed with: rules, goals, views | `pravidlo`, `cíl`, `pohled` |
+  | `trouble` | bad things one fights and can beat: problems, ills, dangers | `problém`, `hlad`, `dluh` |
+  | `measure` | units, money, numbers | `litr`, `koruna`, `milion` |
+  | `phenomenon` | what is seen in the sky or the weather, and fire | `mlha`, `duha`, `oheň` |
+
+  A noun has any number of them, usually one or two, and may have none: its `categories` is then an empty list. The
+  same module holds the **fit rule** (`verbFitsNoun`, `adjectiveFitsNoun`), pure and tested. **A governing verb fits a
+  noun** when it has no `categories`, or when its `categories` and the noun's share at least one. **An adjective fits a
+  noun** when it names the noun, or when its `categories` and the noun's share at least one. So a noun with no category
+  is fitted only by a governing verb without `categories` and by an adjective that names it. There is no hierarchy, no
+  exclusion list and no weighting. The list, the table above and each noun's categories are the owner's (#30).
 - **Adjectives with nouns** (`data/cs/language-trainer/adjective-noun-declension.json`, `manual: true` because no
   adapter makes it): a **joined dataset**, made by `npm run join:cs:adjectives` (`scripts/joins/`) and committed like
   every other dataset. Its inputs, all committed:
-  - **The pairing**, [`lists/cs/adjective-noun-declension.json`](lists/cs/adjective-noun-declension.json), the list
-    that alone decides which nouns the dataset holds: `[{ "noun": "dítě", "gender": "s.", "plural-gender": "ž.",
-    "adjectives": ["boží", "hladový", …] }, …]`, with the adjectives each noun may be paired with. `plural-gender` is
-    there only where the plural agrees in another gender than the noun (`dítě`, `dóže`).
-  - **`cs/prirucka/noun-declension`**: each paired noun's cells and gender; **`cs/prirucka/verb-present-tense`**: the
-    forms of the governing verbs.
+  - **The noun list**, [`lists/cs/sentence-nouns.json`](lists/cs/sentence-nouns.json), the list that alone decides
+    which nouns the dataset holds: `[{ "noun": "dítě", "gender": "s.", "plural-gender": "ž.", "categories": ["person"]
+    }, …]`, with each noun's categories. `plural-gender` is there only where the plural agrees in another gender than
+    the noun (`dítě`, `dóže`). `categories` is always there: a list of category ids, each once, and an empty list for a
+    noun with no category (`zdraví`). The joins of all four sentence quizzes read it, and so does the report (below).
+  - **The adjective list**, [`lists/cs/sentence-adjectives.json`](lists/cs/sentence-adjectives.json), the list that
+    alone decides which adjectives the dataset holds: `[{ "adjective": "hodný", "categories": ["person", "animal"],
+    "nouns": ["pes"] }, …]`. An adjective has `categories` (the ids of the categories it fits, each once), `nouns` (the
+    nouns of the noun list it names, each once) or both, and never neither; a key with nothing to hold is left out,
+    not left empty. It fits the nouns it names and the nouns one of whose categories it fits (the fit rule, above).
+    Only this join and the report read it. Today every adjective names its nouns and none has `categories`: the list
+    was converted from the adjectives that each noun of the noun list used to carry, so a noun is fitted by exactly the
+    adjectives that were picked for it by hand. It is in Czech alphabetical order, and each adjective names its nouns
+    in noun list order. Giving the adjectives their categories is the owner's (#32).
+  - **`cs/prirucka/noun-declension`**: the cells and gender of each noun of the noun list;
+    **`cs/prirucka/verb-present-tense`**: the forms of the governing verbs.
   - **The governing verbs**, `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` (one module per learned
     language): each a verb of the verb dataset, the case it is always followed by (`nom`, `gen`, `dat`, `acc`, `loc` or
     `ins`) and at most one preposition: a non-syllabic preposition (`v`, `s`, `k`, `z`) or a syllabic preposition
@@ -209,82 +278,173 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
     `zvítězit nad` and `ležet pod` (instrumental), judged the same way. `před`, `nad` and `pod` also take the accusative
     of direction (`před dům`), so they are there only with verbs that can't express direction: not `jít před`,
     `jít pod`, `utíkat před`, `sednout si pod`, `skočit pod`, `letět nad` or `pracovat pod` (`pod vedením`,
-    `pod cenu`), which take both cases. Only the joins and `check-data` read it; the page gets the verbs from the
-    dataset.
+    `pod cenu`), which take both cases. An entry may also name the categories it fits (`categories`, a non-empty list
+    of category ids, each once); an entry without `categories` fits every noun, a noun with no category too. No Czech
+    entry names any yet: giving the verbs their categories is the owner's (#32). Only the joins, `check-data` and the
+    report read it; the page gets the verbs from the dataset.
 
-  Its items are the nouns, in pairing order, then the verbs, in module order: `{ "kind": "noun", "prompt": "dítě",
-  "gender": "s.", "pluralGender": "ž.", "adjectives": ["boží", …], "cells": [ { "id": "nom-sg", "acceptedForms": [{
-  "value": "dítě" }] }, … ] }` and `{ "kind": "verb", "verb": "mluvit", "preposition": "o", "case": "loc", "forms": {
-  "1sg": "mluvím", "2sg": "mluvíš", "3sg": "mluví", "1pl": "mluvíme", "2pl": "mluvíte", "3pl": "mluví" } }`; a verb with
-  a subject has it too (`"subject": "to"`), a non-syllabic preposition is kept in its non-syllabic form (`"preposition":
-  "s"`) and a syllabic preposition in its form without e (`"preposition": "před"`). A noun's gender is the noun
-  dataset's, `pluralGender` is the pairing's `plural-gender` (only when it is given), and its `cells` are its noun
-  dataset cells, every case included, without the variants marked `non-final` (the noun ends the phrase, so *advokát*'s
-  `dat-sg` is just `advokátovi`) and without any remark (this quiz shows none). A verb's `forms` hold one form per
-  person: the verb dataset's first variant, unless the entry names another. The contract checks both shapes, and keeps a
-  noun's key (`noun:<prompt>`) apart from a verb's (`verb:<verb>`, plus `+<preposition>`). The adjective forms are not
-  data: the language's adjective declension generator decides them
-  (`src/quizzes/adjective-noun-declension/declension-of-adjectives_with_nouns.ts`, the owner's, for Czech).
+  Its items are the nouns, in noun list order, then the adjectives, in adjective list order, then the verbs, in module
+  order: `{ "kind": "noun", "prompt": "dítě", "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "cells":
+  [ { "id": "nom-sg", "acceptedForms": [{ "value": "dítě" }] }, … ] }`, `{ "kind": "adjective", "adjective": "hodný",
+  "categories": ["person", "animal"], "nouns": ["pes"] }` and `{ "kind": "verb", "verb": "mluvit", "preposition":
+  "o", "case": "loc", "forms": { "1sg": "mluvím", "2sg": "mluvíš", "3sg": "mluví", "1pl": "mluvíme", "2pl": "mluvíte",
+  "3pl": "mluví" } }`; a verb with a subject has it too (`"subject": "to"`), a non-syllabic preposition is kept in its
+  non-syllabic form (`"preposition": "s"`) and a syllabic preposition in its form without e (`"preposition": "před"`).
+  A noun's gender is the noun dataset's, `pluralGender` is the noun list's `plural-gender` (only when it is given), its
+  `categories` are the noun list's, in its order (an empty list for a noun with no category), and its `cells` are its
+  noun dataset cells, every case included, without the variants marked `non-final` (the noun ends the phrase, so
+  *advokát*'s `dat-sg` is just `advokátovi`) and without any remark (this quiz shows none). A noun has no adjectives of
+  its own: an adjective is an item, with whichever of `categories` and `nouns` its entry of the adjective list has, as
+  the entry has them, and the page draws a round's adjective among the adjective items that fit the round's noun. A
+  verb's `forms` hold one form per person: the verb dataset's first variant, unless the entry names another. A verb
+  has `categories`, between its `case` and its `forms`, only when its governing verb names some: `{ "kind": "verb",
+  "verb": "pomáhat", "case": "dat", "categories": ["person", "animal"], "forms": { … } }`. The contract checks the
+  three shapes (a noun's `categories` must be a list of category ids, none twice; a verb's, where it has them, the same
+  and not empty; an adjective must have `categories`, `nouns` or both, its `categories` as a verb's, its `nouns` a
+  list of text that is not empty and holds none twice), and keeps a noun's key (`noun:<prompt>`), an adjective's
+  (`adjective:<base form>`) and a verb's (`verb:<verb>`, plus `+<preposition>`) apart. A contract sees one item at a
+  time, so what takes both lists is the join's to check: that an adjective's nouns are nouns of the noun list, and that
+  some adjective fits every noun. The adjective forms are not data: the language's adjective declension generator
+  decides them (`src/quizzes/adjective-noun-declension/declension-of-adjectives_with_nouns.ts`, the owner's, for Czech).
 
   The join writes the file laid out by Prettier and replaced in one step, as the scraper does. It writes nothing,
-  lists every problem and exits 1 if a pairing noun is not a noun of the noun dataset, has no gender there or another
-  gender there; a noun's adjective list is empty or repeats an adjective; declining one of a noun's adjectives throws
-  (or gives no form) in any cell the noun has; a `plural-gender` is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`; a
-  noun's `ins-pl` has a variant with the `dual` remark (the dual is not designed for this quiz yet); a governing verb is
-  not a verb of the verb dataset, or names a variant the verb does not have; or a case other than the vocative has no
-  governing verb. It also refuses a pairing that is not a list of nouns or names a noun twice, an input dataset item
-  that breaks its own contract, and anything it makes that breaks this quiz's contract.
-- **Demonstratives with nouns** (`data/cs/language-trainer/demonstrative-noun-declension.json`, `manual: true`): a
-  joined dataset too, made by `npm run join:cs:demonstratives` from the inputs of adjectives with nouns, which the
-  sentence quizzes share: the pairing's nouns, genders and plural genders (its adjectives are not read),
-  `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the same governing verbs module, unchanged.
+  lists every problem and exits 1 if a noun of the noun list is not a noun of the noun dataset, has no gender there or
+  another gender there; a noun's `categories` is missing, is not a list, holds an id that is not a category (the problem
+  names the id and the categories there are) or holds one twice (an empty list stops nothing: it is a noun with no
+  category); a `plural-gender` is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`; a noun's
+  `ins-pl` has a variant with the `dual` remark (the dual is not designed for this quiz yet); a governing verb is not a
+  verb of the verb dataset, or names a variant the verb does not have; a governing verb's `categories` is empty, holds
+  an id that is not a category or holds one twice; or a case other than the vocative has no governing verb. It also
+  refuses a noun list that is not a list of nouns or names a noun twice, an input dataset item that breaks its own
+  contract, and anything it makes that breaks this quiz's contract.
 
-  Its items are the nouns, in pairing order, then the verbs, in module order. A noun is `{ "kind": "noun", "prompt":
-  "dítě", "gender": "s.", "pluralGender": "ž.", "cells": [ … ] }`: the noun of adjectives with nouns without
-  `adjectives`, and without its vocative cells (`voc-sg`, `voc-pl`), because this quiz never asks them; its `non-final`
-  variants and every remark are dropped, as there. A verb is exactly the verb item of adjectives with nouns. The
-  contract checks both shapes (a noun with a vocative cell is refused) and keeps a noun's key apart from a verb's, as
-  there. The pronoun's forms are not data: the language's demonstrative pronoun table decides them
+  About the adjectives, it stops the same way if the adjective list is not a list, an entry is not an object or has no
+  `adjective`, or an adjective is there twice; an adjective has neither `categories` nor `nouns`; a `categories` or a
+  `nouns` is empty, is not a list of text or holds a value twice; a category id is not a category; an adjective names a
+  noun that is not in the noun list; an adjective cannot be declined (the generator throws, or gives no form) in some
+  form of a noun it fits; or no adjective fits a noun (`noun "dítě" has no adjective that fits it`). An adjective is
+  declined once in each distinct form of the nouns it fits, a case, a number, a gender and a plural gender, not once
+  per noun, and one that fails is listed once, with the first such form and the first noun that has it (`adjective
+  "rychle" cannot be declined in nom-sg of the noun "advokát": Not an adjective`). Every problem of an adjective is
+  listed: one whose `categories` or `nouns` have a problem is still checked against the nouns, by what can be read of
+  them.
+
+  The join **only warns** about a **gap**: for each case a governing verb can be followed by, the nouns that have a
+  form in that case but no governing verb of the case that fits them, so that no sentence ever asks them in it. A gap
+  is not a mistake: the owner decided that a verb must never be made to fit a noun just to fill one. So the file is
+  written all the same, the exit code stays 0, and after its `Joined …` line the join lists what it warns about
+  (`<n> warning(s):`, then one line each): one line per case, with the count and the first five nouns, in noun list
+  order, as `181 nouns are never asked in ins: no governing verb fits them (čepice, kalhotky, kožich, minisukně,
+  oděv and 176 more)`. A warning does not name the dataset, because the four joins give the same ones about verbs. A
+  join that writes nothing gives no warning. While no governing verb names categories, every verb fits every noun, so
+  there is no gap and no warning.
+
+  After the gaps, and in the same way, the join warns about two things about its adjectives that are no mistake either,
+  one line each: first every adjective that **fits no noun**, so that no round ever draws it (`adjective "mořský" fits
+  no noun: it names none, and no noun has a category it fits (water)`), then every adjective that **names nouns its
+  `categories` already fit**, with how many they are and the command that removes them (`adjective "hodný" names 28
+  nouns that its categories already fit. Run: npm run report:cs:sentences -- --prune`; see *The report*, below). Each
+  kind is in adjective list order. While no adjective has `categories`, there is neither: every adjective names at
+  least one noun, and fits its nouns by naming them alone.
+- **Demonstratives with nouns** (`data/cs/language-trainer/demonstrative-noun-declension.json`, `manual: true`): a
+  joined dataset too, made by `npm run join:cs:demonstratives` from the inputs of adjectives with nouns that the
+  sentence quizzes share: the noun list, `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the same
+  governing verbs module, unchanged. It does not read the adjective list.
+
+  Its items are the nouns, in noun list order, then the verbs, in module order. A noun is `{ "kind": "noun", "prompt":
+  "dítě", "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "cells": [ … ] }`: the noun of adjectives with
+  nouns without its vocative cells (`voc-sg`, `voc-pl`), because this quiz never asks them;
+  its `non-final` variants and every remark are dropped, as there. A verb is exactly the verb item of adjectives with
+  nouns. The contract checks both shapes (a noun with a vocative cell is refused) and keeps a noun's key apart from a
+  verb's, as there. The pronoun's forms are not data: the language's demonstrative pronoun table decides them
   (`src/quizzes/demonstrative-noun-declension/pointing-pronouns.ts`, the owner's, used as it is, for Czech).
 
   The join writes the file as the other join does. It writes nothing, lists every problem and exits 1 on the refusals
-  of adjectives with nouns that are not about adjectives: a pairing noun that is not a noun of the noun dataset, has no
-  gender there or another gender there; a `plural-gender` that is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`; a
-  noun's `ins-pl` with a variant with the `dual` remark; a governing verb that is not a verb of the verb dataset, or
-  names a variant the verb does not have; a case other than the vocative with no governing verb; a pairing that is not
-  a list of nouns or names a noun twice; an input dataset item that breaks its own contract; and anything it makes that
-  breaks this quiz's contract. It also refuses a noun one of whose cells the table gives no form for.
+  of adjectives with nouns that are not about adjectives: a noun of the noun list that is not a noun of the noun
+  dataset, has no gender there or another gender there; a noun's `categories` that is missing, is not a list, holds an
+  id that is not a category or holds one twice; a `plural-gender` that is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`;
+  a noun's `ins-pl` with a variant with the `dual` remark; a governing verb that is not a verb of the verb dataset, or
+  names a variant the verb does not have; a governing verb's `categories` that is empty, holds an id that is not a
+  category or holds one twice; a case other than the vocative with no governing verb; a noun list that is not a list of
+  nouns or names a noun twice; an input dataset item that breaks its own contract; and anything it makes that breaks
+  this quiz's contract. It also refuses a noun one of whose cells the table gives no form for. It only warns about the
+  gaps adjectives with nouns warns about, in the same words.
 - **Personal pronouns** (`data/cs/language-trainer/personal-pronoun-declension.json`, `manual: true`): a joined dataset
   too, made by `npm run join:cs:personal-pronouns` from the same inputs as demonstratives with nouns.
 
-  Its items are the nouns, in pairing order, then the verbs, in module order. A noun is exactly the noun of
-  demonstratives with nouns: no `adjectives`, no vocative cells, no `non-final` variants and no remarks. A verb is the
-  verb item of adjectives with nouns, except that a reflexive verb, one whose prompt's last word is `se` or `si`, keeps
-  that particle apart from its forms, so that a sentence can put it second (`Advokáta se bojím.`): `{ "kind": "verb",
-  "verb": "bát se", "reflexive": "se", "case": "gen", "forms": { "1sg": "bojím", "2sg": "bojíš", … } }`. The join cuts
-  the particle off the end of every form. The contract checks both shapes (a noun with a vocative cell is refused, and
-  so is a `reflexive` that is not the last word of a reflexive verb, or a reflexive verb without one) and keeps a noun's
-  key apart from a verb's, as there. The pronoun's forms are not data: the language's personal pronoun table decides
-  them (`src/quizzes/personal-pronoun-declension/base-pronouns.ts`, the owner's, used as it is, for Czech).
+  Its items are the nouns, in noun list order, then the verbs, in module order. A noun is exactly the noun of
+  demonstratives with nouns: its `categories`, no vocative cells, no `non-final` variants and no
+  remarks. A verb is the verb item of adjectives with nouns, except that a reflexive verb, one whose prompt's last word
+  is `se` or `si`, keeps that particle apart from its forms, so that a sentence can put it second
+  (`Advokáta se bojím.`): `{ "kind": "verb", "verb": "bát se", "reflexive": "se", "case": "gen", "forms": { "1sg":
+  "bojím", "2sg": "bojíš", … } }`. The join cuts the particle off the end of every form. The contract checks both shapes
+  (a noun with a vocative cell is refused, and so is a `reflexive` that is not the last word of a reflexive verb, or a
+  reflexive verb without one) and keeps a noun's key apart from a verb's, as there. The pronoun's forms are not data:
+  the language's personal pronoun table decides them (`src/quizzes/personal-pronoun-declension/base-pronouns.ts`, the
+  owner's, used as it is, for Czech).
 
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
   demonstratives with nouns, with the personal pronoun's table in the demonstrative pronoun's: a noun one of whose cells
   the table gives no form for, in any position (at the start, the unstressed forms do not count). It also refuses a
   reflexive verb whose form, for any person, does not end with its particle.
+
+  Besides the gaps every sentence quiz's join warns about, this one warns about the gaps of a position: for each case
+  and each position that some governing verb of the case allows, the nouns that have a form in the case and a governing
+  verb of the case that fits them, but none that allows the position. One line per case and position, after the lines
+  of the cases and worded the same way: `181 nouns are never asked in ins after the verb: no governing verb that fits
+  them allows the position (čepice, kalhotky, kožich, minisukně, oděv and 176 more)`. A noun that no verb of the case
+  fits is in the case's gap only.
 - **Possessives with nouns** (`data/cs/language-trainer/possessive-noun-declension.json`, `manual: true`): a joined
   dataset too, made by `npm run join:cs:possessives` from the same inputs as demonstratives with nouns.
 
-  Its items are exactly those of demonstratives with nouns: the nouns, in pairing order, without `adjectives`, vocative
-  cells, `non-final` variants or remarks, then the verbs, in module order, each the verb item of adjectives with nouns.
-  The contract checks both shapes as there (a noun with a vocative cell, or with a remark, is refused) and keeps a
-  noun's key apart from a verb's. The pronoun's forms and their remarks (`mí`, *less common*) are not data: the
-  language's possessive pronoun table decides them (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`, the
-  owner's, used as it is, for Czech).
+  Its items are exactly those of demonstratives with nouns: the nouns, in noun list order, with their `categories` and
+  without vocative cells, `non-final` variants or remarks, then the verbs, in module order, each the verb
+  item of adjectives with nouns. The contract checks both shapes as there (a noun with a vocative cell, or with a
+  remark, is refused) and keeps a noun's key apart from a verb's. The pronoun's forms and their remarks (`mí`, *less
+  common*) are not data: the language's possessive pronoun table decides them
+  (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`, the owner's, used as it is, for Czech).
 
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
   demonstratives with nouns, with the possessive pronoun table in the demonstrative pronoun's: a noun one of whose cells
   the table gives no form for, for any of its three pronouns (`svůj` in the nominative too, though no sentence asks
-  it). The four joins share their code (`scripts/joins/sentence.ts`), and `check-data` runs all four on every build.
+  it). It only warns about the gaps adjectives with nouns warns about. The four joins share their code
+  (`scripts/joins/sentence.ts`, and `scripts/joins/gaps.ts` for the gaps), and `check-data` runs all four on every
+  build.
+- **The report** (`npm run report:cs:sentences`, `scripts/report-sentences.ts`): what the noun list, the adjective
+  list, the noun dataset and the governing verbs give the four sentence quizzes, printed for the owner, who chooses
+  the categories of the adjectives and of the governing verbs from it (#32). It reads those four and not the verb
+  dataset, so it also reports on a governing verb that is not scraped yet. It writes nothing. Its three parts, each
+  under a heading:
+  - **For each adjective**, in adjective list order, how many nouns it names and how they spread over the categories,
+    each against how many nouns of the noun list the category has: `hodný (31 named): person 28 of 100, animal 3 of
+    40`. The categories it names most nouns of come first, the others in the order of the table above. A noun with two
+    categories counts in both, and the nouns with no category come last (`no category 3 of 41`). An adjective that has
+    `categories` also says which, and which of the nouns it names they do not cover: `hodný, fits person (31 named):
+    person 28 of 100, animal 3 of 40; its categories do not cover kočka, kůň, pes`, or `its categories cover them
+    all`. One that names no noun reads `lidský, fits person (none named)`.
+  - **Every gap in full**, where a join's warning names five nouns: one line per case with a gap (`in ins (181):
+    čepice, kalhotky, …`), then, for personal pronouns, one per case and position with one (`personal pronouns, in ins
+    after the verb (12): …`). `none` while there is no gap.
+  - **The nouns that the fewest adjectives fit**, fewest first and then in noun list order, each with how many fit it
+    and which: `kvasnice: 1 (čerstvý)`. It names the 20 nouns with the fewest, and every noun with as few as the last
+    of them, then counts the rest: `and 597 more nouns, with 3 or more each`.
+
+  With `--prune` (`npm run report:cs:sentences -- --prune`) it prints no report and **rewrites the adjective list**
+  instead: it removes from each adjective's `nouns` the nouns that its `categories` already fit, and the `nouns` key
+  when none is left. That changes no round: those nouns are fitted all the same. The list is laid out by Prettier and
+  replaced in one step, like a joined dataset; nothing else in it changes (an entry keeps its other keys, each in its
+  place), and when there is nothing to remove, as while no adjective has `categories`, the file is not written at all.
+  It says what it removed, `Pruned lists/cs/sentence-adjectives.json: removed 19 noun(s) from 2 adjective(s).`, then
+  each adjective with its number, then `Run: npm run join:cs:adjectives`, because the dataset holds each adjective's
+  nouns too and is now out of step.
+
+  The report prints and writes nothing, lists every problem and exits 1 if a file it reads is missing or is not valid
+  JSON, a list is not a list, the noun dataset has no item list, or it cannot read an entry of a list (`adjective
+  "hodný" cannot be read (npm run join:cs:adjectives says why)`): a noun without a name, with the name of an earlier
+  one, whose `categories` are not a list of categories or that is not a noun of the noun dataset, and an adjective
+  without a name, with the name of an earlier one, whose `categories` or `nouns` are not what an adjective may have, or
+  that names a noun that is not in the noun list. The join of adjectives with nouns refuses every such entry too, and
+  says what is wrong with it.
 - **Layout:** valid JSON formatted with [Prettier](https://prettier.io/) (the repository's Prettier config, if
   there is one, otherwise Prettier's defaults). The scraper formats the file as it saves it, so saving it from
   an editor that formats on save changes nothing.
@@ -306,7 +466,10 @@ must be an item of the noun dataset, so add it to the noun list and scrape it fi
   what the join would write now (or is missing), it fails with `data/cs/language-trainer/adjective-noun-declension.json
   is out of step with its inputs. Run: npm run join:cs:adjectives`. So a re-scrape or an edit of an input can never
   reach the site with a stale joined dataset. It prints `Data OK: <n> items in <n> dataset file(s), <n>
-  source-material file(s).`
+  source-material file(s).` What a join only warns about (a gap, or one of the two things about an adjective, above)
+  is no problem: after that line, or after the problems of a check that fails, it lists each distinct warning once
+  (`<n> warning(s):`, then one line each), since the four joins give the same ones about verbs, and a warning never
+  changes the exit code. With nothing else wrong it still says `Data OK` and exits 0.
 - **Delivery.** The only implemented delivery is `bundled` (above). A `github` delivery is typed in
   `src/sources/source.ts` but has no loader: `loadDataset` rejects it with a clear error, and no source uses it.
 
@@ -509,8 +672,12 @@ The tests run the same logic against a temporary git repository; they never touc
 ```
 index.html, vite.config.ts, tsconfig.json   the page's HTML, the Vite / Vitest and the TypeScript configuration
 lists/<language>/<quiz type>.txt      scraper input (comma-separated entries)
-lists/<language>/<quiz type>.json     a join's input: the pairing of nouns with adjectives, which the joins of every
-                                      sentence quiz read; only the scraper and the joins read lists
+lists/<language>/sentence-nouns.json  a join's input: the noun list, the nouns of the sentence quizzes with their
+                                      categories, which the joins of every sentence quiz read
+lists/<language>/sentence-adjectives.json   a join's input: the adjective list, the adjectives of adjectives with
+                                      nouns with the categories they fit and the nouns they name, which only its join
+                                      reads, and the report's `--prune` rewrites; only the scraper, the joins and the
+                                      report read lists
 data/<language>/<source>/<quiz type>.json   the committed datasets
 source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.json
                                       each dataset's committed side files: source material, never shipped
@@ -526,13 +693,18 @@ src/
                explanation dialog show (pure, tested) and the explanation dialog, and its contract's carry-over hook
                (pure, tested);
                numerals holds its ranges and picking, the version list rules and the numeral generator of each
-               learned language (cs.ts), all pure and tested; adjective-noun-declension holds its contract (items.ts),
+               learned language (cs.ts), all pure and tested; adjective-noun-declension holds its contract (items.ts:
+               a noun, an adjective or a governing verb),
                the owner's Czech adjective declension generator (declension-of-adjectives_with_nouns.ts, used as it
                is), its adapter to the quiz's ids (cs.ts) and the generators by language (generators.ts), the
-               governing verbs of each learned language (governing-verbs.<id>.ts, read only by the joins), what fills
-               its first blank (draw.ts, page.ts) and its mount (mount.ts). It also holds what every sentence quiz
+               governing verbs of each learned language (governing-verbs.<id>.ts, read only by the joins and the
+               report), what fills
+               its first blank, an adjective of the dataset that fits the round's noun (draw.ts, page.ts), and its
+               mount (mount.ts). It also holds what every sentence quiz
                shares, each part taking the cases the quiz offers, its texts and its meters: the items and their
-               contract checks (sentence-items.ts), the keys that every Czech adapter looks a form up by in the
+               contract checks (sentence-items.ts), the categories of the nouns, with the fit rule, which says whether
+               a governing verb or an adjective fits a noun, and the checks of a list of categories (categories.ts),
+               the keys that every Czech adapter looks a form up by in the
                owner's files (grammar-keys.cs.ts), the preposition rule of each learned language, which picks the
                form of a non-syllabic or syllabic preposition for each sentence (prepositions.ts; Czech's is
                prepositions.cs.ts, with its table of SYN2020 counts in prepositions.cs.corpus.ts),
@@ -591,10 +763,18 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                each joined dataset is in step; publish-pages.ts: commits dist/ to the local gh-pages branch (tested
                against a temporary repo); registry.test.ts: checks the registries and the scraper's adapters against
                each other; join.ts: the command that writes a joined dataset (`npm run join:cs:adjectives`,
-               `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns`, `npm run join:cs:possessives`)
-  joins/       the joined datasets (index.ts: `JOINS`), what a join is and reads (join.ts), what the joins of the
-               sentence quizzes share (sentence.ts), and each join: adjective-noun-declension.ts, the Czech adjectives
-               with nouns, demonstrative-noun-declension.ts, the Czech demonstratives with nouns,
+               `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns`, `npm run join:cs:possessives`);
+               report-sentences.ts: the report of the sentence quizzes (`npm run report:cs:sentences`), its three
+               parts and what `--prune` makes of the adjective list (pure, tested), and the command, which with
+               `--prune` rewrites that list (tested against a temporary repo)
+  joins/       the joined datasets (index.ts: `JOINS`), what a join is, reads and gives (join.ts), what the joins of
+               the sentence quizzes share (sentence.ts), how they and the report walk the entries of the noun list
+               and the adjective list (list-entries.ts), the gaps they only warn about (gaps.ts: every noun of each
+               gap), and each join: adjective-noun-declension.ts, the Czech adjectives
+               with nouns, which also reads the adjective list, makes the adjective items and warns about an
+               adjective that fits no noun or names nouns its categories already fit (which nouns those are, the
+               report's `--prune` takes from it),
+               demonstrative-noun-declension.ts, the Czech demonstratives with nouns,
                personal-pronoun-declension.ts, the Czech personal pronouns, and possessive-noun-declension.ts, the
                Czech possessives with nouns (pure, tested)
 ```
@@ -634,7 +814,17 @@ typed lists; nothing is discovered dynamically.
   `joinSentenceQuiz` (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithoutVocative`
   makes the nouns of a quiz without the vocative, from the lookups of its word in a form, one per pronoun or position,
   and refuses a noun with a cell where one gives no form) and `SentenceVerbRules` (`VERBS_AS_THEY_ARE` takes the
-  governing verb items as they are); a Czech one's `Join` is made by `czechSentenceJoin`.
+  governing verb items as they are); a Czech one's `Join` is made by `czechSentenceJoin`. A quiz whose dataset also
+  holds the words of its first blank, as adjectives with nouns holds its adjectives, gives the join its
+  `SentenceWordRules` too, which make those items, between the nouns and the verbs, from a list of its own (the `lists`
+  of `czechSentenceJoin`), and its contract and its page take the third kind of item. What a quiz warns about beyond
+  the gaps of the cases is the `warnings` of those rules: of its `SentenceVerbRules` (the gaps of the positions of
+  personal pronouns) or of its `SentenceWordRules` (the adjectives that fit no noun or name one for nothing).
+- **A category** (see the glossary). Add its id to `CATEGORIES`
+  (`src/quizzes/adjective-noun-declension/categories.ts`) and its row to the table in *Data*: a test compares the two.
+  Nothing else changes: the contracts and the joins then accept the id in a noun's `categories`, a governing verb's
+  and an adjective's, and it has no UI text. Describe it in `docs/sentence-categories.md`, give it to the nouns it
+  holds in the noun list, and run the four joins.
 - **A source.** (It shows up in the selector as soon as a second source provides something for the language.)
   Add `src/sources/<id>.ts` (name, url, trust, license, attribution, `provides`) and register it
   in `src/sources/index.ts`. Add `scraper/sources/<id>/` with a request policy and one adapter per provided
@@ -652,12 +842,16 @@ typed lists; nothing is discovered dynamically.
   needed. The build validates it like any other.
 - **A joined dataset.** Add the `provides` entry with `manual: true` (no adapter makes it), write its join in
   `scripts/joins/` (a `Join`: the pool it makes, the npm script that writes it, the datasets and lists it reads, and a
-  `make` that turns those inputs into items or lists every problem, without throwing), add it to `JOINS` in
-  `scripts/joins/index.ts` and its npm script (`tsx scripts/join.ts <language>/<source>/<quiz type>`) to
+  `make` that turns those inputs into items or lists every problem, without throwing; it also gives its `warnings`,
+  what the owner should know that is not a mistake and stops nothing, an empty list if there is none), add it to
+  `JOINS` in `scripts/joins/index.ts` and its npm script (`tsx scripts/join.ts <language>/<source>/<quiz type>`) to
   `package.json`. Run the script and commit the file. `check-data` then runs it on every build, so the file cannot fall
   out of step with its inputs. A joined dataset for another learned language is one more `Join` the same way; for
-  adjectives with nouns it also needs that language's governing verbs (`governing-verbs.<id>.ts`) and its adjective
-  declension generator in `ADJECTIVE_DECLENSION_GENERATORS`, for demonstratives with nouns the same governing verbs
+  adjectives with nouns it also needs that language's governing verbs (`governing-verbs.<id>.ts`), its adjective list
+  (`lists/<id>/sentence-adjectives.json`), its adjective
+  declension generator in `ADJECTIVE_DECLENSION_GENERATORS` and, for the report and its `--prune`, which the join's
+  warning names, an entry in `SENTENCE_REPORTS` (`scripts/report-sentences.ts`) with its npm script
+  (`tsx scripts/report-sentences.ts <id>`), for demonstratives with nouns the same governing verbs
   and its demonstrative pronoun table in `DEMONSTRATIVE_TABLES`, for personal pronouns the same governing verbs and its
   personal pronoun table in `PERSONAL_PRONOUN_TABLES`, and for possessives with nouns the same governing verbs and its
   possessive pronoun table in `POSSESSIVE_TABLES`, with the pronouns whose possessor is the sentence's subject, which
@@ -756,21 +950,28 @@ still need to be reviewed.
 
 ### Adjectives with nouns
 
-- Each round draws, each uniformly: a noun (never the same one twice in a row, unless there is only one), one of its
-  adjectives, a case, a number, a governing verb followed by that case, and a person and number for the verb. The case
-  is one where the filter ticks a form the noun has and some governing verb is followed by it (the vocative needs
-  none); the number is one the filter ticks in that case and the noun has (`dveře` is always plural, `zdraví` always
-  singular). So with the genitive singular and plural and the instrumental singular ticked, half the sentences are in
-  the instrumental. A noun is drawn only if it has such a case. In the nominative the sentence is `To je ___ ___.` or
-  `To jsou ___ ___.`: `být` after `to` is in the third person and its number follows the noun's (`To je dobrý
-  advokát`, `To jsou dobří advokáti`), so nothing about the verb is drawn. The vocative has no verb.
+- Each round draws, each uniformly and in this order: a noun (never the same one twice in a row, unless there is only
+  one), a case, a number, an adjective that fits the noun, a governing verb of that case that fits the noun, and a
+  person and number for the verb.
+  A case is left to ask for a noun when the filter ticks a form the noun has in it and, unless it is the vocative, some
+  governing verb of that case **fits the noun** (the fit rule, see *Data*); the number is one the filter ticks in that
+  case and the noun has (`dveře` is always plural, `zdraví` always singular). So with the genitive singular and plural
+  and the instrumental singular ticked, half the sentences are in the instrumental. A noun is drawn only if it has a
+  case left to ask: a noun with no fitting verb in the instrumental is simply never asked in the instrumental, and if
+  the filter ticks only such forms, it is not drawn. In the nominative the sentence is `To je ___ ___.` or `To jsou ___
+  ___.`: `být` after `to` is in the third person and its number follows the noun's (`To je dobrý advokát`, `To jsou
+  dobří advokáti`), so nothing about the verb is drawn. The vocative has no verb.
+- **A noun's adjectives** are the adjectives that fit it: the round's adjective is drawn among them. The page gets them
+  from the dataset's adjective items: those that name the noun, and those that fit one of its categories (the fit rule,
+  in *Data*), each as likely as another; one that does both counts once. The join guarantees every noun has one.
 - Above the sentence: the adjective and the noun in their base forms, then the case and number in the UI language, e.g.
   `dobrý · advokát — 3. dative, singular`, with the cases named and numbered as in the noun quiz. The gender is not
   shown: knowing it is part of the drill. The sentence is the verb form, after its subject and with its preposition,
   capitalised (`To je`, `Mluvím o`), then a field for the adjective and one for the noun, then a full stop: `Pomáháme
   ___ ___.`, `Mluvím o ___ ___.`, `Dívám se na ___ ___.`, and in the vocative `___ ___!`. There is no personal pronoun.
-  On a narrow screen the sentence wraps and the fields keep their order. Sentences can be absurd (`Pomáhám zajímavé
-  aktivitě`): it is a grammar drill, and the data cannot tell an animate feminine noun from an inanimate one.
+  On a narrow screen the sentence wraps and the fields keep their order. A sentence is as sensible as the categories
+  given to its verb and adjective, and a verb with none fits every noun (`Pomáhám zajímavé aktivitě`): it is a grammar
+  drill.
 - **A non-syllabic or syllabic preposition** (`v`, `s`, `k`, `z`; `před`, `nad`, `pod`, `bez`, `od`, `přes`) is written
   in the form the word right after it needs, in the sentence as it should read: here the adjective, in its first
   accepted form. So the preposition before the fields takes the form the round's adjective form needs: `Mluvím se ___
@@ -900,9 +1101,9 @@ still need to be reviewed.
   Closing it (Done, Esc, a click outside) applies the choice and, if anything changed, starts a new sentence. The
   choice is remembered per pool in `localStorage` under `settings`, saved as the noun quiz saves its own, and checked
   when it is read back (anything else, such as an older build's filter of cases, ticks every form). When the filter
-  leaves no noun a form to ask (nothing ticked, or only forms no noun has, such as the plural of nouns that have none),
-  the round shows *The current filters leave nothing to ask for.* instead of the sentence: "Next sentence" is
-  highlighted, "Check all" is disabled, and nothing is scored.
+  leaves no noun a form to ask (nothing ticked, or only forms no noun has, such as the plural of nouns that have none,
+  or only forms in cases where no governing verb fits the noun), the round shows *The current filters leave nothing to
+  ask for.* instead of the sentence: "Next sentence" is highlighted, "Check all" is disabled, and nothing is scored.
 - Scores, per pool: adjective forms correct / checked, noun forms correct / checked, sentences fully correct /
   completed. A skipped sentence counts only the fields it checked, and is not completed.
 - The source is the site's own rules (the adjective forms are its generator's), so the unverified warning is shown, as
@@ -939,16 +1140,18 @@ still need to be reviewed.
 ### Personal pronouns
 
 - Each sentence replaces a noun with its personal pronoun of the third person. Each round draws, each uniformly: a noun
-  (never the same one twice in a row, unless there is only one), a case the filter ticks and the noun has, never the
+  (never the same one twice in a row, unless there is only one), a case left to ask for the noun, as in adjectives with
+  nouns (the filter ticks a form the noun has in it and some governing verb of that case fits the noun), never the
   vocative, a number the filter ticks in that case and the noun has, the noun's **position** (see the glossary) among
-  those the case's governing verbs allow, a governing verb of that case that fits the position, after a preposition
-  whether the preposition starts the sentence (½ each), and a person and number for the verb, as in adjectives with
-  nouns (the third person after a subject, and in the nominative the noun's number). A position is allowed when one of
-  the case's verbs has no preposition (*after the verb*), has one (*after a preposition*), or has neither a preposition
-  nor a subject (*at the start*). So the nominative is always after the verb (`To je on.`), the locative always after a
-  preposition, and the genitive, the dative, the accusative and the instrumental take all three (`S ním mluvím.`). The
-  position is drawn before the verb, which keeps sentences after a preposition common. A verb with a subject never has
-  its preposition first, since the subject comes first (no verb has both today).
+  those that some governing verb of the case **that fits the noun** allows, a verb among the fitting verbs that allow
+  it, after a preposition whether the preposition starts the sentence (½ each), and a person and number for the verb,
+  as in adjectives with nouns (the third person after a subject, and in the nominative the noun's number). A verb
+  allows a position when it has no preposition (*after the verb*), has one (*after a preposition*), or has neither a
+  preposition nor a subject (*at the start*). So the nominative is always after the verb (`To je on.`), the locative
+  always after a preposition, and the genitive, the dative, the accusative and the instrumental take all three (`S ním
+  mluvím.`), each only for a noun that a verb allowing it fits. The position is drawn before the verb, which keeps
+  sentences after a preposition common. A verb with a subject never has its preposition first, since the subject comes
+  first (no verb has both today).
 - Above the sentence: the noun and the case and number in the UI language, e.g. `advokát — 3. dative, singular`. The
   gender is not shown (knowing it is part of the drill); the number is, because the noun's form does not always tell it
   (`Ptám se paní` can be `jí` or `jich`). Then the sentence with the noun, in the first variant of its cell (`pánovi`,
@@ -957,7 +1160,8 @@ still need to be reviewed.
   advokáta.`, `Dívám se na advokáta.`. When the noun or its preposition starts the sentence, they are the preposition,
   the noun, the reflexive particle, which is always second, the verb form: `Advokáta se bojím.`, `Na advokáta se
   dívám.`, `O advokátovi mluvím.`. The first word is capitalised and a full stop ends the sentence. The page does not
-  name the position: the sentence shows it, and there is no filter of positions. Sentences can be absurd.
+  name the position: the sentence shows it, and there is no filter of positions. A sentence is as sensible as the
+  categories given to its verb, and a verb with none fits every noun.
 - Each of the two sentences writes a non-syllabic or syllabic preposition in its own form, by the preposition rule, as
   in adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from
   the pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel,

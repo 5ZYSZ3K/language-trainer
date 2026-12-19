@@ -8,7 +8,7 @@ const noun = {
   prompt: 'dítě',
   gender: 's.',
   pluralGender: 'ž.',
-  adjectives: ['malý', 'hladový'],
+  categories: ['person'],
   cells: [
     { id: 'nom-sg', acceptedForms: [{ value: 'dítě' }] },
     { id: 'dat-sg', acceptedForms: [{ value: 'dítěti' }] },
@@ -17,7 +17,10 @@ const noun = {
 }
 const forms = { '1sg': 'mluvím', '2sg': 'mluvíš', '3sg': 'mluví', '1pl': 'mluvíme', '2pl': 'mluvíte', '3pl': 'mluví' }
 const verb = { kind: 'verb', verb: 'mluvit', preposition: 'o', case: 'loc', forms }
+const adjective = { kind: 'adjective', adjective: 'hodný', categories: ['person', 'animal'], nouns: ['pes', 'zdraví'] }
 const check = (value: unknown) => adjectiveNounContract.validateItem(value)
+const KNOWN =
+  'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
 
 describe('the persons and cases of a governing verb', () => {
   it('are the verb dataset cell ids, and every case but the vocative', () => {
@@ -33,7 +36,7 @@ describe('the persons and cases of a governing verb', () => {
 })
 
 describe('adjectiveNounContract', () => {
-  it('accepts a noun with its adjectives and cells, and a verb with its forms, with or without the optional parts', () => {
+  it('accepts a noun with its cells, and a verb with its forms, with or without the optional parts', () => {
     expect(check(noun)).toEqual([])
     expect(check(verb)).toEqual([])
     const { pluralGender: _pluralGender, ...plainNoun } = noun
@@ -43,10 +46,50 @@ describe('adjectiveNounContract', () => {
     expect(check({ ...verb, subject: 'to' })).toEqual([])
   })
 
-  it('refuses anything that is neither a noun nor a verb', () => {
+  it('accepts an adjective with the categories it fits, the nouns it names, or both', () => {
+    expect(check(adjective)).toEqual([])
+    expect(check({ kind: 'adjective', adjective: 'hodný', categories: ['person'] })).toEqual([])
+    expect(check({ kind: 'adjective', adjective: 'hodný', nouns: ['pes'] })).toEqual([])
+  })
+
+  it('refuses anything that is not a noun, an adjective or a verb', () => {
     expect(check(null)).toEqual(['item must be an object'])
-    expect(check({ ...noun, kind: 'adjective' })).toEqual(['kind must be noun or verb, found "adjective"'])
-    expect(check({ ...verb, kind: undefined })).toEqual(['kind must be noun or verb, found undefined'])
+    expect(check({ ...noun, kind: 'pronoun' })).toEqual(['kind must be noun, adjective or verb, found "pronoun"'])
+    expect(check({ ...verb, kind: undefined })).toEqual(['kind must be noun, adjective or verb, found undefined'])
+  })
+
+  it('refuses an adjective without its base form, or with neither categories nor nouns', () => {
+    expect(check({ ...adjective, adjective: ' ' })).toEqual(['missing adjective'])
+    expect(check({ kind: 'adjective', adjective: 'hodný' })).toEqual(['must have categories, nouns or both'])
+  })
+
+  it('refuses an adjective whose categories are empty, not a list, hold an id that is not a category, or hold one twice', () => {
+    expect(check({ ...adjective, categories: [] })).toEqual(['categories must not be empty (leave it out instead)'])
+    expect(check({ ...adjective, categories: 'person' })).toEqual(['categories must be a list of category ids'])
+    expect(check({ ...adjective, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN})`])
+    expect(check({ ...adjective, categories: ['person', 'person'] })).toEqual(['the category "person" is there twice'])
+  })
+
+  it('refuses an adjective whose nouns are empty, not a list of text, or hold a noun twice', () => {
+    expect(check({ ...adjective, nouns: [] })).toEqual(['nouns must not be empty (leave it out instead)'])
+    expect(check({ ...adjective, nouns: 'pes' })).toEqual(['nouns must be a list of text'])
+    expect(check({ ...adjective, nouns: ['pes', ''] })).toEqual(['nouns must be a list of text'])
+    expect(check({ ...adjective, nouns: ['pes', 'zdraví', 'pes'] })).toEqual(['the noun "pes" is there twice'])
+  })
+
+  it('lists both problems of nouns that are not all text and hold a noun twice, as it does for categories', () => {
+    expect(check({ ...adjective, nouns: ['pes', 7, 'pes'] })).toEqual(['nouns must be a list of text', 'the noun "pes" is there twice'])
+    expect(check({ ...adjective, categories: ['person', 7, 'person'] })).toEqual([`7 is not a category (${KNOWN})`, 'the category "person" is there twice'])
+    // What is not text is no noun, so it is not a noun that is there twice.
+    expect(check({ ...adjective, nouns: ['pes', 7, 7, ''] })).toEqual(['nouns must be a list of text'])
+  })
+
+  it('lists every problem of an adjective, its categories before its nouns', () => {
+    expect(check({ kind: 'adjective', adjective: '', categories: ['human'], nouns: ['pes', 'pes'] })).toEqual([
+      'missing adjective',
+      `"human" is not a category (${KNOWN})`,
+      'the noun "pes" is there twice',
+    ])
   })
 
   it('refuses a noun without a prompt or a gender, or with a plural gender that is not text', () => {
@@ -55,10 +98,25 @@ describe('adjectiveNounContract', () => {
     expect(check({ ...noun, pluralGender: 3 })).toEqual(['pluralGender must be text'])
   })
 
-  it('refuses a noun without adjectives, with an adjective that is not text, or with one twice', () => {
-    expect(check({ ...noun, adjectives: [] })).toEqual(['adjectives must be a non-empty list of text'])
-    expect(check({ ...noun, adjectives: ['malý', ''] })).toEqual(['adjectives must be a non-empty list of text'])
-    expect(check({ ...noun, adjectives: ['malý', 'hladový', 'malý'] })).toEqual(['the adjective "malý" is there twice'])
+  it('accepts a noun with several categories or with no category, and a verb with the categories it fits', () => {
+    expect(check({ ...noun, categories: ['group', 'building'] })).toEqual([])
+    expect(check({ ...noun, categories: [] })).toEqual([])
+    expect(check({ ...verb, categories: ['person', 'animal'] })).toEqual([])
+  })
+
+  it('refuses a noun whose categories are missing, not a list, hold an id that is not a category, or hold one twice', () => {
+    const { categories: _categories, ...withoutCategories } = noun
+    expect(check(withoutCategories)).toEqual(['categories must be a list of category ids'])
+    expect(check({ ...noun, categories: 'person' })).toEqual(['categories must be a list of category ids'])
+    expect(check({ ...noun, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN})`])
+    expect(check({ ...noun, categories: ['person', 'animal', 'person'] })).toEqual(['the category "person" is there twice'])
+  })
+
+  it('refuses a verb whose categories are empty, not a list, hold an id that is not a category, or hold one twice', () => {
+    expect(check({ ...verb, categories: [] })).toEqual(['categories must not be empty (leave it out instead)'])
+    expect(check({ ...verb, categories: 'person' })).toEqual(['categories must be a list of category ids'])
+    expect(check({ ...verb, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN})`])
+    expect(check({ ...verb, categories: ['person', 'person'] })).toEqual(['the category "person" is there twice'])
   })
 
   it('refuses a noun whose cells are not noun cells in order, are missing a form, or have remarks', () => {
@@ -87,15 +145,17 @@ describe('adjectiveNounContract', () => {
     expect(check({ ...verb, forms: [] })).toEqual(['forms must be an object with a form per person (1sg, 2sg, 3sg, 1pl, 2pl, 3pl)'])
   })
 
-  it('keeps a noun, a verb and a verb with a preposition apart by key', () => {
+  it('keeps a noun, an adjective, a verb and a verb with a preposition apart by key', () => {
     const keyOf = adjectiveNounContract.keyOf
+    expect(keyOf({ kind: 'adjective', adjective: 'hodný', nouns: ['pes'] })).toBe('adjective:hodný')
     const keys = [
       keyOf({ ...noun, kind: 'noun', prompt: 'jít' } as never),
+      keyOf({ kind: 'adjective', adjective: 'jít', nouns: ['pes'] }),
       keyOf({ ...verb, kind: 'verb', verb: 'jít', preposition: undefined } as never),
       keyOf({ ...verb, kind: 'verb', verb: 'jít', preposition: 'do' } as never),
       keyOf({ ...verb, kind: 'verb', verb: 'jít', preposition: 'za' } as never),
     ]
-    expect(new Set(keys).size).toBe(4)
+    expect(new Set(keys).size).toBe(5)
     expect(keyOf({ ...verb, kind: 'verb', verb: 'jít', preposition: 'do' } as never)).toBe(keyOf({ ...verb, kind: 'verb', verb: 'jít', preposition: 'do', case: 'dat' } as never))
   })
 })

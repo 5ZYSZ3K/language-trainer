@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { CaseId } from '../noun-declension/cells'
 import { allCells, cellsOfCase, type CellFilter } from '../noun-declension/filter'
 import { drawPronounSentence, type PronounDraw } from './draw'
+import type { PronounVerbItem } from './items'
 import { advokát, bátSe, bojovatProti, být, bydletU, děkovat, dítě, dívatSeNa, dveře, hýbat, mluvitO, pomáhat, seeded, verbs, věřit, vidět, zdraví } from './test-support'
 
 const nouns = [advokát, dveře, zdraví, dítě]
@@ -10,11 +11,11 @@ const nouns = [advokát, dveře, zdraví, dítě]
 const casesTicked = (...caseIds: CaseId[]): CellFilter => new Set(caseIds.flatMap(cellsOfCase))
 
 /** `count` rounds in a row, each drawn after the one before, as the page does. */
-function draws(filter: CellFilter, count = 600, from = nouns, seed = 1): PronounDraw[] {
+function draws(filter: CellFilter, count = 600, from = nouns, seed = 1, governing: readonly PronounVerbItem[] = verbs): PronounDraw[] {
   const random = seeded(seed)
   const drawn: PronounDraw[] = []
   for (let i = 0; i < count; i++) {
-    const draw = drawPronounSentence(from, verbs, filter, drawn.at(-1)?.noun, random)
+    const draw = drawPronounSentence(from, governing, filter, drawn.at(-1)?.noun, random)
     if (!draw) break
     drawn.push(draw)
   }
@@ -67,7 +68,7 @@ describe('drawPronounSentence', () => {
     expect(new Set(positions)).toEqual(new Set(['after-verb', 'start']))
   })
 
-  it('draws a verb of the case that fits the position: a preposition after one, none after the verb, neither one nor a subject at the start', () => {
+  it('draws a verb of the case that allows the position: a preposition after one, none after the verb, neither one nor a subject at the start', () => {
     const drawn = draws(casesTicked('nom', 'gen', 'dat', 'acc'), 1200)
     for (const draw of drawn) expect(draw.verb.item.case).toBe(draw.caseId)
     const verbsAt = (position: string) => new Set(drawn.filter((draw) => draw.position === position).map((draw) => draw.verb.item))
@@ -75,6 +76,27 @@ describe('drawPronounSentence', () => {
     expect(verbsAt('after-verb')).toEqual(new Set([být, bátSe, pomáhat, věřit, děkovat, vidět]))
     expect(verbsAt('start')).toEqual(new Set([bátSe, pomáhat, věřit, děkovat, vidět]))
     expect(verbsAt('start').has(hýbat)).toBe(false)
+  })
+
+  it('draws a position only if a verb that fits the noun allows it: none after a preposition for a thing, when the only verb with one fits people', () => {
+    const protiLidem: PronounVerbItem = { ...bojovatProti, categories: ['person'] }
+    const fitted = verbs.map((verb) => (verb === bojovatProti ? protiLidem : verb))
+    const drawn = draws(casesTicked('dat'), 600, [advokát, dveře], 1, fitted)
+    expect(positionsOf(drawn.filter((draw) => draw.noun === advokát))).toEqual(new Set(['after-verb', 'after-preposition', 'start']))
+    expect(positionsOf(drawn.filter((draw) => draw.noun === dveře))).toEqual(new Set(['after-verb', 'start']))
+  })
+
+  it('draws the verb among those that fit the noun and allow the position: a verb that fits only things is never drawn for a person', () => {
+    const pomáhatVěcem: PronounVerbItem = { ...pomáhat, categories: ['thing'] }
+    const fitted = verbs.map((verb) => (verb === pomáhat ? pomáhatVěcem : verb))
+    const drawn = draws(casesTicked('dat'), 600, [advokát, dveře], 1, fitted)
+    const verbsOf = (noun: unknown, position: string) =>
+      new Set(drawn.filter((draw) => draw.noun === noun && draw.position === position).map((draw) => draw.verb.item))
+    for (const position of ['after-verb', 'start']) {
+      expect(verbsOf(advokát, position), position).toEqual(new Set([věřit, děkovat]))
+      expect(verbsOf(dveře, position), position).toEqual(new Set([pomáhatVěcem, věřit, děkovat]))
+    }
+    expect(verbsOf(advokát, 'after-preposition')).toEqual(new Set([bojovatProti]))
   })
 
   it('draws the position uniformly before the verb: a third of dative sentences are after a preposition, though one verb in four has one', () => {
@@ -107,6 +129,21 @@ describe('drawPronounSentence', () => {
     const drawn = draws(allCells())
     expect(drawn.filter((draw, i) => i > 0 && draw.noun === drawn[i - 1]!.noun)).toEqual([])
     expect(draws(allCells(), 3, [dveře]).map((draw) => draw.noun)).toEqual([dveře, dveře, dveře])
+  })
+
+  it('never asks a noun in a case none of whose verbs fits it, and leaves it out when the filter ticks no other case', () => {
+    // The instrumental's only verb fits only people; dveře are a thing, zdraví has no category.
+    const hýbatLidmi: PronounVerbItem = { ...hýbat, categories: ['person'] }
+    const fitted = verbs.map((verb) => (verb === hýbat ? hýbatLidmi : verb))
+    const casesOf = (drawn: readonly PronounDraw[], noun: unknown) => new Set(drawn.filter((draw) => draw.noun === noun).map((draw) => draw.caseId))
+
+    const drawn = draws(casesTicked('acc', 'ins'), 600, [advokát, dveře], 1, fitted)
+    expect(casesOf(drawn, advokát)).toEqual(new Set(['acc', 'ins']))
+    expect(casesOf(drawn, dveře)).toEqual(new Set(['acc']))
+
+    const instrumental = draws(casesTicked('ins'), 600, [advokát, dveře, zdraví], 1, fitted)
+    expect(new Set(instrumental.map((draw) => draw.noun))).toEqual(new Set([advokát]))
+    expect(drawPronounSentence([dveře, zdraví], fitted, casesTicked('ins'), undefined, seeded(1))).toBeUndefined()
   })
 
   it('draws nothing when the filter has nothing ticked, or there is no noun', () => {

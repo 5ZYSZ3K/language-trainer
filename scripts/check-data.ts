@@ -4,6 +4,9 @@
  * Validates the committed datasets in data/ against the registries, so that a broken or empty site is never
  * built, and therefore never published; then the side files in source-material/ against their datasets; then each
  * joined dataset against what its join (scripts/joins) makes of its inputs now. Lists every problem, then exits 1.
+ * What a join only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that fits no noun or names nouns its
+ * categories already fit) is listed too, each distinct warning once, and is no problem: with nothing else wrong, it says
+ * `Data OK` and exits 0.
  */
 import { realpathSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
@@ -16,7 +19,7 @@ import { QUIZ_TYPES, type QuizType } from '../src/quizzes'
 import { findById } from '../src/registry'
 import { SOURCES, type Source } from '../src/sources'
 import { JOINS } from './joins'
-import { joinedText, readFilesBelow, type Join, type JoinInputs } from './joins/join'
+import { joinedText, readFilesBelow, warningLines, type Join, type JoinInputs } from './joins/join'
 
 export interface DataRegistries {
   readonly sources: readonly Source[]
@@ -230,18 +233,29 @@ function articleIdProblems(entry: Record<string, unknown>, articles: Record<stri
   return problems
 }
 
+/** What checkJoins finds: what stops the build, and what the joins only warn about. */
+export interface JoinsCheck {
+  /** One line per problem, each starting with the joined dataset it is about; empty means the joined datasets are fine. */
+  readonly problems: string[]
+  /** What the joins only warn about, as they word it, each distinct warning once (several joins may give the same one). */
+  readonly warnings: string[]
+}
+
 /**
  * Runs each join in memory on `inputs` (`data` is every file below data/, the committed joined datasets among them, and
  * `lists` the lists the joins read) and reports, for each joined dataset, every problem its join finds in its inputs,
  * or, if there is none, that the committed file is out of step when it differs from what the join would write now
  * (also when it is missing). So a re-scrape or an edit of an input can never reach the site with a stale joined dataset.
+ * What a join only warns about is no problem: it is given apart, each distinct warning once.
  * `root`, if given, is where the repository's Prettier config is looked up.
  */
-export async function checkJoins(joins: readonly Join[], inputs: JoinInputs, root?: string): Promise<string[]> {
+export async function checkJoins(joins: readonly Join[], inputs: JoinInputs, root?: string): Promise<JoinsCheck> {
   const problems: string[] = []
+  const warnings = new Set<string>()
   for (const join of joins) {
     const path = datasetPath(join.pool)
     const result = join.make(inputs)
+    for (const warning of result.warnings) warnings.add(warning)
     if (result.problems.length > 0) {
       for (const problem of result.problems) problems.push(`data/${path} cannot be joined: ${problem}`)
       continue
@@ -249,7 +263,7 @@ export async function checkJoins(joins: readonly Join[], inputs: JoinInputs, roo
     const text = await joinedText(join, result.items, root === undefined ? undefined : resolve(root, 'data', path))
     if (inputs.data[path] !== text) problems.push(`data/${path} is out of step with its inputs. Run: ${join.command}`)
   }
-  return problems
+  return { problems, warnings: [...warnings] }
 }
 
 /**
@@ -276,22 +290,48 @@ export async function readDataFiles(dir: string): Promise<Record<string, string>
   return files
 }
 
-const isEntryPoint = process.argv[1] !== undefined && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
-if (isEntryPoint) {
-  const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-  const registries = { sources: SOURCES, quizTypes: QUIZ_TYPES }
+/** What runCheckData runs on: the repository, the registries and joins to check it by, and where its lines go. */
+export interface CheckDataOptions {
+  /** The repository root. */
+  readonly root: string
+  readonly registries: DataRegistries
+  readonly joins: readonly Join[]
+  /** Prints a line that is no error: `Data OK`, and what the joins only warn about. */
+  readonly log: (line: string) => void
+  /** Prints a line of a check that fails: its problems. */
+  readonly error: (line: string) => void
+}
+
+/**
+ * Runs the three checks (see checkData, checkSourceMaterial, checkJoins) over the repository at `root`. Gives the exit
+ * code: 0 with `Data OK` and its counts, or 1 with every problem listed. What the joins only warn about is listed after
+ * that, each distinct warning once, and never changes the exit code.
+ */
+export async function runCheckData({ root, registries, joins, log, error }: CheckDataOptions): Promise<number> {
   const files = await readDataFiles(join(root, 'data'))
   const sideFiles = await readDataFiles(join(root, 'source-material'))
-  const lists = await readFilesBelow(join(root, 'lists'), JOINS.flatMap((entry) => entry.lists))
+  const lists = await readFilesBelow(join(root, 'lists'), joins.flatMap((entry) => entry.lists))
   const data = checkData(registries, files)
   const material = checkSourceMaterial(registries, files, sideFiles)
-  const joined = await checkJoins(JOINS, { data: files, lists }, root)
-  const problems = [...data.problems, ...material.problems, ...joined]
+  const joined = await checkJoins(joins, { data: files, lists }, root)
+  const problems = [...data.problems, ...material.problems, ...joined.problems]
   if (problems.length > 0) {
-    console.error(`Data check failed, ${problems.length} problem(s):`)
-    for (const problem of problems) console.error(`  - ${problem}`)
-    process.exitCode = 1
+    error(`Data check failed, ${problems.length} problem(s):`)
+    for (const problem of problems) error(`  - ${problem}`)
   } else {
-    console.log(`Data OK: ${data.items} items in ${Object.keys(files).length} dataset file(s), ${material.files} source-material file(s).`)
+    log(`Data OK: ${data.items} items in ${Object.keys(files).length} dataset file(s), ${material.files} source-material file(s).`)
   }
+  for (const line of warningLines(joined.warnings)) log(line)
+  return problems.length > 0 ? 1 : 0
+}
+
+const isEntryPoint = process.argv[1] !== undefined && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
+if (isEntryPoint) {
+  process.exitCode = await runCheckData({
+    root: resolve(dirname(fileURLToPath(import.meta.url)), '..'),
+    registries: { sources: SOURCES, quizTypes: QUIZ_TYPES },
+    joins: JOINS,
+    log: (line) => console.log(line),
+    error: (line) => console.error(line),
+  })
 }

@@ -39,27 +39,44 @@ export async function readItems<Item>(file: string, target: DataTarget): Promise
   return ((await readEnvelopeFile(file, target))?.items ?? []) as Item[]
 }
 
-/**
- * The data file as text: valid JSON laid out by Prettier, the formatter the editor runs on save, so that
- * saving the file by hand never changes it. The envelope comes first, then the items, then the file's other fields
- * in their order. The JSON is handed over compact so the layout never depends on what the file looked like before
- * (Prettier keeps an object expanded if its source was).
- */
-export function serialise<File extends Dataset<unknown>>(data: File, options?: Options): Promise<string> {
+/** The data file's fields in the order they are written: the envelope first, then the items, then its other fields in their order. */
+function inFileOrder<File extends Dataset<unknown>>(data: File): Record<string, unknown> {
   const { items, ...fields } = data
   const envelope = Object.fromEntries(POOL_FIELDS.map((field) => [field, data[field]]))
   const others = Object.entries(fields).filter(([field]) => !(POOL_FIELDS as readonly string[]).includes(field))
-  return format(JSON.stringify({ ...envelope, items, ...Object.fromEntries(others) }), { ...options, parser: 'json' })
+  return { ...envelope, items, ...Object.fromEntries(others) }
 }
 
 /**
- * Replaces `file` with the serialised data in one step (write `tmpFile`, then rename it over `file`), so a
- * crash or a full disk never leaves a half-written data file. The data is formatted with the Prettier config
- * that applies to `file`, if the repository has one. Any error propagates: a failed save is fatal.
- * Both paths must be on the same filesystem.
+ * `value` as the text of a JSON file: valid JSON laid out by Prettier, the formatter the editor runs on save, so that
+ * saving the file by hand never changes it. The JSON is handed over compact so the layout never depends on what the
+ * file looked like before (Prettier keeps an object expanded if its source was).
  */
-export async function writeData<File extends Dataset<unknown>>(file: string, tmpFile: string, data: File): Promise<void> {
+function jsonText(value: unknown, options?: Options): Promise<string> {
+  return format(JSON.stringify(value), { ...options, parser: 'json' })
+}
+
+/**
+ * The data file as text (see jsonText). The envelope comes first, then the items, then the file's other fields in
+ * their order.
+ */
+export function serialise<File extends Dataset<unknown>>(data: File, options?: Options): Promise<string> {
+  return jsonText(inFileOrder(data), options)
+}
+
+/**
+ * Replaces `file` with `value` as JSON in one step (write `tmpFile`, then rename it over `file`), so a crash or a full
+ * disk never leaves a half-written file. The text is laid out with the Prettier config that applies to `file`, if the
+ * repository has one (see jsonText). Any error propagates: a failed save is fatal. Both paths must be on the same
+ * filesystem. For a file without the envelope of a data file: a list that a script rewrites.
+ */
+export async function writeJson(file: string, tmpFile: string, value: unknown): Promise<void> {
   await mkdir(dirname(file), { recursive: true })
-  await writeFile(tmpFile, await serialise(data, (await resolveConfig(file)) ?? undefined))
+  await writeFile(tmpFile, await jsonText(value, (await resolveConfig(file)) ?? undefined))
   await rename(tmpFile, file)
+}
+
+/** Replaces `file` with the serialised data (see serialise) in one step, as writeJson does. */
+export async function writeData<File extends Dataset<unknown>>(file: string, tmpFile: string, data: File): Promise<void> {
+  await writeJson(file, tmpFile, inFileOrder(data))
 }

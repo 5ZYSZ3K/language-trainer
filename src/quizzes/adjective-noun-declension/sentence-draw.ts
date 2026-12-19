@@ -1,6 +1,7 @@
 import { pickNext } from '../../core/pick'
 import { nounCellId, nounNumbers, type CaseId, type GrammaticalNumber } from '../noun-declension/cells'
 import type { CellFilter } from '../noun-declension/filter'
+import { verbFitsNoun } from './categories'
 import { isGoverningCase, PERSONS, type GoverningVerbItem, type Person, type SentenceNounItem } from './sentence-items'
 
 /**
@@ -13,8 +14,8 @@ export interface SentenceRules<Noun extends SentenceNounItem, Kind extends strin
   /** The cases the quiz offers, in case order: a round asks only for these, and the filter shows only their rows. */
   readonly cases: readonly C[]
   /**
-   * The base form of the first blank's word in a round on `noun` in `caseId`: one of its adjectives, or always `ten`,
-   * whatever the case.
+   * The base form of the first blank's word in a round on `noun` in `caseId`: an adjective that fits it, or always
+   * `ten`, whatever the case.
    */
   baseForm(noun: Noun, caseId: C, random: () => number): string
 }
@@ -55,15 +56,23 @@ const numbersIn = (noun: SentenceNounItem, caseId: CaseId, filter: CellFilter): 
   })
 
 /**
- * The cases a round on `noun` may ask for, among `cases` and in their order: those with a number left to ask (see
- * numbersIn) and some governing verb followed by them (the vocative needs none).
+ * The governing verbs a round on `noun` in `caseId` may have, in dataset order: those followed by the case that fit the
+ * noun (see verbFitsNoun). None in the vocative, whose sentence has no verb.
+ */
+export const verbsFor = <Verb extends GoverningVerbItem>(verbs: readonly Verb[], noun: SentenceNounItem, caseId: CaseId): Verb[] =>
+  verbs.filter((verb) => verb.case === caseId && verbFitsNoun(verb, noun))
+
+/**
+ * The cases left to ask for `noun`, among `cases` and in their order: those with a number left to ask (see numbersIn)
+ * and some governing verb followed by them that fits the noun (see verbsFor; the vocative needs none).
  */
 const casesOf = <C extends CaseId>(cases: readonly C[], noun: SentenceNounItem, verbs: readonly GoverningVerbItem[], filter: CellFilter): C[] =>
-  cases.filter((caseId) => numbersIn(noun, caseId, filter).length > 0 && (!isGoverningCase(caseId) || verbs.some((verb) => verb.case === caseId)))
+  cases.filter((caseId) => numbersIn(noun, caseId, filter).length > 0 && (!isGoverningCase(caseId) || verbsFor(verbs, noun, caseId).length > 0))
 
 /**
  * The noun of a new round, drawn uniformly (never `previous` again, unless it is the only one) among those with a case
- * left to ask among `cases` (see drawForm). Undefined when no noun has one.
+ * left to ask among `cases` (see drawForm). So a noun that no governing verb of a case fits is never asked in that case,
+ * and is not drawn when the filter ticks only such cases. Undefined when no noun has a case left.
  */
 export function drawNoun<Noun extends SentenceNounItem>(
   cases: readonly CaseId[],
@@ -79,8 +88,8 @@ export function drawNoun<Noun extends SentenceNounItem>(
 
 /**
  * The case and the number of a round on `noun`, a noun drawNoun gave, each drawn uniformly in turn: a case among `cases`
- * where the filter ticks a form the noun has and some governing verb is followed by it (the vocative needs none), then a
- * number the filter ticks in that case and the noun has.
+ * left to ask for the noun, one where the filter ticks a form the noun has and some governing verb of the case fits the
+ * noun (the vocative needs none), then a number the filter ticks in that case and the noun has.
  */
 export function drawForm<C extends CaseId>(
   cases: readonly C[],
@@ -107,8 +116,9 @@ export function drawPerson(verb: GoverningVerbItem, caseId: CaseId, number: Gram
 
 /**
  * A new round, each part drawn uniformly in turn: a noun (see drawNoun), a case and a number (see drawForm), the first
- * blank's word for the noun in that case (`rules.baseForm`), a governing verb followed by the case, and a person and
- * number for the verb (see drawPerson). The vocative has no verb. Undefined when nothing is left to draw.
+ * blank's word for the noun in that case (`rules.baseForm`), a governing verb of the case that fits the noun (see
+ * verbsFor), and a person and number for the verb (see drawPerson). The vocative has no verb. Undefined when nothing is
+ * left to draw.
  */
 export function drawSentenceOf<Noun extends SentenceNounItem, Kind extends string, C extends CaseId>(
   rules: SentenceRules<Noun, Kind, C>,
@@ -124,9 +134,6 @@ export function drawSentenceOf<Noun extends SentenceNounItem, Kind extends strin
   const word = named(rules.kind, rules.baseForm(noun, caseId, random))
   if (!isGoverningCase(caseId)) return { noun, ...word, caseId, number }
 
-  const item = pick(
-    verbs.filter((verb) => verb.case === caseId),
-    random,
-  )
+  const item = pick(verbsFor(verbs, noun, caseId), random)
   return { noun, ...word, caseId, number, verb: { item, person: drawPerson(item, caseId, number, random) } }
 }

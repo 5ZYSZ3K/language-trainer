@@ -8,9 +8,9 @@ export interface PossessiveNounJoinInputs extends SentenceJoinInputs {
 }
 
 /**
- * The dataset of possessives with nouns, joined from the pairing (its nouns only: the adjectives are not read), the noun
- * and verb datasets and the governing verbs (see joinSentenceQuiz): exactly the items of demonstratives with nouns, the
- * nouns in pairing order, each without its vocative cells, which this quiz never asks, then the verbs in module order.
+ * The dataset of possessives with nouns, joined from the noun list, the noun and verb datasets and the governing verbs
+ * (see joinSentenceQuiz): exactly the items of demonstratives with nouns, the nouns in
+ * noun list order, each without its vocative cells, which this quiz never asks, then the verbs in module order.
  * Besides what every sentence quiz's join refuses, nothing is made, and every problem is listed, if the table gives no
  * form of one of its pronouns for a cell a noun has, or a plural gender is not one the table knows.
  */
@@ -24,9 +24,8 @@ export function joinPossessivesWithNouns({ table, ...inputs }: PossessiveNounJoi
 }
 
 /**
- * `npm run join:cs:possessives`: the Czech possessives with nouns, from the nouns of
- * `lists/cs/adjective-noun-declension.json`, `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the
- * Czech governing verbs.
+ * `npm run join:cs:possessives`: the Czech possessives with nouns, from `lists/cs/sentence-nouns.json`,
+ * `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the Czech governing verbs.
  */
 export const czechPossessivesWithNouns: Join = czechSentenceJoin({
   quizType: 'possessive-noun-declension',

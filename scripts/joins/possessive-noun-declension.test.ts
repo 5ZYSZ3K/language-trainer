@@ -53,9 +53,9 @@ const governingVerbs: GoverningVerb[] = [
 ]
 
 const inputs = (change: Partial<PossessiveNounJoinInputs> = {}): PossessiveNounJoinInputs => ({
-  pairing: [
-    { noun: 'advokát', gender: 'm. živ.', adjectives: ['dobrý', 'chytrý'] },
-    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', adjectives: ['malý'] },
+  nounList: [
+    { noun: 'advokát', gender: 'm. živ.', categories: ['person'] },
+    { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'] },
   ],
   nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, noha, vedoucí] },
   verbs: { name: 'cs/prirucka/verb-present-tense', items: verbs },
@@ -64,10 +64,12 @@ const inputs = (change: Partial<PossessiveNounJoinInputs> = {}): PossessiveNounJ
   ...change,
 })
 const problemsOf = (change: Partial<PossessiveNounJoinInputs>) => joinPossessivesWithNouns(inputs(change)).problems
-const pairingWith = (...entries: unknown[]) => ({ pairing: entries })
+const nounListWith = (...entries: unknown[]) => ({ nounList: entries })
+const KNOWN =
+  'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
 
 describe('joinPossessivesWithNouns', () => {
-  it('makes the nouns in pairing order, then the governing verbs in module order', () => {
+  it('makes the nouns in noun list order, then the governing verbs in module order', () => {
     const { items, problems } = joinPossessivesWithNouns(inputs())
     expect(problems).toEqual([])
     expect(items.map((item) => (item.kind === 'noun' ? item.prompt : item.verb))).toEqual([
@@ -75,10 +77,28 @@ describe('joinPossessivesWithNouns', () => {
     ])
   })
 
-  it('makes the nouns of demonstratives with nouns: a gender, a plural gender only when the pairing gives one, no adjectives', () => {
+  it('makes the nouns of demonstratives with nouns: a gender, a plural gender only when the noun list gives one, the categories and the cells', () => {
     const [advokátItem, dítěItem] = joinPossessivesWithNouns(inputs()).items
-    expect(Object.keys(advokátItem!)).toEqual(['kind', 'prompt', 'gender', 'cells'])
-    expect(dítěItem).toEqual({ kind: 'noun', prompt: 'dítě', gender: 's.', pluralGender: 'ž.', cells: [cell('nom-sg', 'dítě'), cell('nom-pl', 'děti')] })
+    expect(Object.keys(advokátItem!)).toEqual(['kind', 'prompt', 'gender', 'categories', 'cells'])
+    expect(dítěItem).toEqual({
+      kind: 'noun',
+      prompt: 'dítě',
+      gender: 's.',
+      pluralGender: 'ž.',
+      categories: ['person'],
+      cells: [cell('nom-sg', 'dítě'), cell('nom-pl', 'děti')],
+    })
+  })
+
+  it('gives a noun its categories as the noun list has them, in its order, and none for a noun with no category', () => {
+    const { items, problems } = joinPossessivesWithNouns(
+      inputs(nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['work', 'person'] }, { noun: 'dítě', gender: 's.', categories: [] })),
+    )
+    expect(problems).toEqual([])
+    expect(items.slice(0, 2)).toMatchObject([
+      { prompt: 'advokát', categories: ['work', 'person'] },
+      { prompt: 'dítě', categories: [] },
+    ])
   })
 
   it('drops the vocative cells, which this quiz never asks, and the non-final variants and every remark', () => {
@@ -100,27 +120,64 @@ describe('joinPossessivesWithNouns', () => {
     expect(items.find((item) => item.kind === 'verb' && item.verb === 'mluvit')).toMatchObject({ preposition: 'o', case: 'loc' })
   })
 
+  it('gives a verb the categories of its governing verb, and none where the governing verb has none', () => {
+    const withCategories = governingVerbs.map((entry): GoverningVerb => (entry.verb === 'pomáhat' ? { ...entry, categories: ['person', 'animal'] } : entry))
+    const { items, problems } = joinPossessivesWithNouns(inputs({ governingVerbs: withCategories }))
+    expect(problems).toEqual([])
+    const pomáhat = items.find((item) => item.kind === 'verb' && item.verb === 'pomáhat')
+    expect(pomáhat).toEqual({
+      kind: 'verb',
+      verb: 'pomáhat',
+      case: 'dat',
+      categories: ['person', 'animal'],
+      forms: { '1sg': 'pomáhám', '2sg': 'pomáháš', '3sg': 'pomáhá', '1pl': 'pomáháme', '2pl': 'pomáháte', '3pl': 'pomáhají' },
+    })
+    expect(Object.keys(pomáhat!)).toEqual(['kind', 'verb', 'case', 'categories', 'forms'])
+    expect(items.filter((item) => item.kind === 'verb' && 'categories' in item)).toEqual([pomáhat])
+  })
+
   describe('writes nothing, and lists every problem, when', () => {
-    it('a pairing noun is not a noun of the noun dataset, has no gender there, or a different one', () => {
+    it('a noun of the noun list is not a noun of the noun dataset, has no gender there, or a different one', () => {
       const { items, problems } = joinPossessivesWithNouns(
-        inputs(pairingWith({ noun: 'pes', gender: 'm. živ.' }, { noun: 'vedoucí', gender: 'm. živ.' }, { noun: 'dítě', gender: 'ž.' })),
+        inputs(
+          nounListWith(
+            { noun: 'pes', gender: 'm. živ.', categories: ['animal'] },
+            { noun: 'vedoucí', gender: 'm. živ.', categories: ['person'] },
+            { noun: 'dítě', gender: 'ž.', categories: ['person'] },
+          ),
+        ),
       )
       expect(items).toEqual([])
       expect(problems).toEqual([
         'noun "pes" is not a noun of cs/prirucka/noun-declension',
         'noun "vedoucí" has no gender in cs/prirucka/noun-declension',
-        'noun "dítě" is "ž." in the pairing but "s." in cs/prirucka/noun-declension',
+        'noun "dítě" is "ž." in the noun list but "s." in cs/prirucka/noun-declension',
       ])
     })
 
     it('a plural gender is not one of m. živ., m. neživ., ž., s.', () => {
-      expect(problemsOf(pairingWith({ noun: 'dítě', gender: 's.', 'plural-gender': 'f.' }))).toEqual([
+      expect(problemsOf(nounListWith({ noun: 'dítě', gender: 's.', 'plural-gender': 'f.', categories: ['person'] }))).toEqual([
         'noun "dítě" has the plural gender "f.", which is not one of m. živ., m. neživ., ž., s.',
       ])
     })
 
+    it("a noun's categories are missing, not a list, hold an id that is not a category, or hold one twice", () => {
+      const { items, problems } = joinPossessivesWithNouns(
+        inputs(nounListWith({ noun: 'advokát', gender: 'm. živ.' }, { noun: 'dítě', gender: 's.', categories: 'person' })),
+      )
+      expect(items).toEqual([])
+      expect(problems).toEqual([
+        'noun "advokát" has no categories (an empty list is a noun with no category)',
+        'noun "dítě": categories must be a list of category ids',
+      ])
+      expect(problemsOf(nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['person', 'human', 'person'] }))).toEqual([
+        `noun "advokát": "human" is not a category (${KNOWN})`,
+        'noun "advokát": the category "person" is there twice',
+      ])
+    })
+
     it("a noun's ins-pl has a variant with the dual remark, which this quiz does not handle yet", () => {
-      expect(problemsOf(pairingWith({ noun: 'noha', gender: 'ž.' }))).toEqual([
+      expect(problemsOf(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] }))).toEqual([
         'noun "noha" has a dual variant in ins-pl (nohama), which this quiz does not handle yet',
       ])
     })
@@ -130,6 +187,22 @@ describe('joinPossessivesWithNouns', () => {
       expect(problemsOf({ governingVerbs: wrong })).toEqual([
         'governing verb "být" shows "jsi" for 3sg, which is not a variant of its 3sg (jest, je)',
         'governing verb "pomoct" is not a verb of cs/prirucka/verb-present-tense',
+      ])
+    })
+
+    it("a governing verb's categories are empty, hold an id that is not a category, or hold one twice", () => {
+      const wrong = [
+        { verb: 'být', subject: 'to', case: 'nom', show: { '3sg': 'je' }, categories: [] },
+        { verb: 'bát se', case: 'gen', categories: ['person', 'human'] },
+        { verb: 'pomáhat', case: 'dat', categories: ['person', 'animal', 'person'] },
+        ...governingVerbs.filter((entry) => !['být', 'bát se', 'pomáhat'].includes(entry.verb)),
+      ] as unknown as GoverningVerb[]
+      const { items, problems } = joinPossessivesWithNouns(inputs({ governingVerbs: wrong }))
+      expect(items).toEqual([])
+      expect(problems).toEqual([
+        'governing verb "být": categories must not be empty (leave it out instead)',
+        `governing verb "bát se": "human" is not a category (${KNOWN})`,
+        'governing verb "pomáhat": the category "person" is there twice',
       ])
     })
 
@@ -155,20 +228,21 @@ describe('joinPossessivesWithNouns', () => {
       }
       const blankDative: PossessiveTable = { ...czech, forms: (pronoun, form) => (form.caseId === 'dat' ? [{ value: ' ' }] : czech.forms(pronoun, form)) }
       expect(problemsOf({ table: blankDative })).toEqual(['noun "advokát": the possessive pronoun has no form in dat-sg for můj'])
-      // A gender the table does not know: the noun dataset and the pairing agree on it, but it declines nothing.
+      // A gender the table does not know: the noun dataset and the noun list agree on it, but it declines nothing.
       const oddAdvokát = { ...advokát, gender: 'm.' }
-      expect(problemsOf({ ...pairingWith({ noun: 'advokát', gender: 'm.' }), nouns: { name: 'n', items: [oddAdvokát] } })).toEqual([
+      expect(problemsOf({ ...nounListWith({ noun: 'advokát', gender: 'm.', categories: ['person'] }), nouns: { name: 'n', items: [oddAdvokát] } })).toEqual([
         'noun "advokát": the possessive pronoun has no form in nom-sg: unknown gender "m."',
       ])
     })
 
-    it('the pairing is not a list of nouns, or names a noun twice', () => {
-      expect(problemsOf({ pairing: { noun: 'dítě' } })).toEqual(['the pairing must be a list of nouns'])
-      expect(problemsOf(pairingWith('dítě', { gender: 's.' }))).toEqual([
-        'pairing entry 1 must be an object with a noun and its gender',
-        'pairing entry 2 has no noun',
+    it('the noun list is not a list of nouns, or names a noun twice', () => {
+      expect(problemsOf({ nounList: { noun: 'dítě' } })).toEqual(['the noun list must be a list of nouns'])
+      expect(problemsOf(nounListWith('dítě', { gender: 's.' }))).toEqual([
+        'noun list entry 1 must be an object with a noun, its gender and its categories',
+        'noun list entry 2 has no noun',
       ])
-      expect(problemsOf(pairingWith({ noun: 'dítě', gender: 's.' }, { noun: 'dítě', gender: 's.' }))).toEqual(['noun "dítě" is in the pairing twice'])
+      const dítěEntry = { noun: 'dítě', gender: 's.', categories: ['person'] }
+      expect(problemsOf(nounListWith(dítěEntry, { ...dítěEntry }))).toEqual(['noun "dítě" is in the noun list twice'])
     })
 
     it('an input dataset item breaks its own contract, which check-data reports in full', () => {
@@ -182,6 +256,21 @@ describe('joinPossessivesWithNouns', () => {
       expect(problemsOf({ governingVerbs: vocativeVerb })).toEqual([
         'governing verb "pomáhat k": case must be one of nom, gen, dat, acc, loc, ins, found "voc"',
       ])
+    })
+  })
+
+  describe('only warns, and makes the dataset all the same, about', () => {
+    it('the nouns that have a form in a case but no governing verb of that case that fits them, as every sentence quiz does', () => {
+      // advokát, a person, has a dative; dítě, a person too, has none, so it lacks nothing there.
+      const onlyAnimals = governingVerbs.map((entry): GoverningVerb => (entry.verb === 'pomáhat' ? { ...entry, categories: ['animal'] } : entry))
+      const { items, problems, warnings } = joinPossessivesWithNouns(inputs({ governingVerbs: onlyAnimals }))
+      expect(problems).toEqual([])
+      expect(items).toHaveLength(8)
+      expect(warnings).toEqual(['1 noun is never asked in dat: no governing verb fits it (advokát)'])
+    })
+
+    it('nothing while every governing verb fits every noun, as none has categories', () => {
+      expect(joinPossessivesWithNouns(inputs()).warnings).toEqual([])
     })
   })
 })
@@ -199,15 +288,15 @@ describe('check-data, on the committed Czech possessives with nouns', () => {
     expect(JOINS).toContain(czechPossessivesWithNouns)
     const { data, lists } = await committed()
     expect(data[FILE]).toBeDefined()
-    expect(await checkJoins([czechPossessivesWithNouns], { data, lists }, root)).toEqual([])
+    expect((await checkJoins([czechPossessivesWithNouns], { data, lists }, root)).problems).toEqual([])
   })
 
-  it('fails once the file is stale: a noun was taken off the pairing since it was joined, or the file is gone', async () => {
+  it('fails once the file is stale: a noun was taken off the noun list since it was joined, or the file is gone', async () => {
     const { data, lists } = await committed()
-    const pairing = JSON.parse(lists['cs/adjective-noun-declension.json']!) as unknown[]
-    const shorter = { 'cs/adjective-noun-declension.json': JSON.stringify(pairing.slice(1)) }
-    expect(await checkJoins([czechPossessivesWithNouns], { data, lists: shorter }, root)).toEqual([STALE])
+    const nounList = JSON.parse(lists['cs/sentence-nouns.json']!) as unknown[]
+    const shorter = { 'cs/sentence-nouns.json': JSON.stringify(nounList.slice(1)) }
+    expect((await checkJoins([czechPossessivesWithNouns], { data, lists: shorter }, root)).problems).toEqual([STALE])
     const { [FILE]: _gone, ...withoutIt } = data
-    expect(await checkJoins([czechPossessivesWithNouns], { data: withoutIt, lists }, root)).toEqual([STALE])
+    expect((await checkJoins([czechPossessivesWithNouns], { data: withoutIt, lists }, root)).problems).toEqual([STALE])
   })
 })

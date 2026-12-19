@@ -7,7 +7,10 @@ category.
 So a category on a noun is a promise. Every governing verb and every adjective that names the category will be drawn
 with that noun: `pomáhat` with every `person`, `bydlet v` with every `building`, `hodný` with every `animal`.
 
-Status: this is the list of #30, 25 categories. Nothing reads a noun's categories until #31 lands.
+Status: this is the list of #30, 25 categories. The joins and the sentence quizzes read a noun's categories (#31), but
+no governing verb and no adjective names a category yet, so every sentence is still drawn as before: giving them their
+categories is #32. `npm run report:cs:sentences` prints what the lists hold, to choose them from (see the README,
+_Data_).
 
 ## The list
 

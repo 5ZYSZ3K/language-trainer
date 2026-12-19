@@ -1,7 +1,7 @@
 import type { CaseId } from '../noun-declension/cells'
-import { ADJECTIVE_DRAW } from './draw'
+import { adjectiveDraw, splitItems } from './draw'
 import type { AdjectiveDeclensionGenerator } from './generators'
-import type { AdjectiveNounItem, PairedNounItem } from './items'
+import type { AdjectiveItem, AdjectiveNounItem, SentenceNounItem } from './items'
 import { TwoFieldSentencePage, type SentencePageHost, type TwoFieldSentenceRules } from './sentence-page'
 
 /** The meter of each field, in field order (the adjective, then the noun), and the meter of whole sentences. */
@@ -13,18 +13,26 @@ export interface SentencePageDeps extends SentencePageHost {
   readonly generator: AdjectiveDeclensionGenerator
 }
 
-/** The rules of adjectives with nouns: one of the noun's adjectives, declined by the generator, in any of the seven cases. */
-export const adjectiveRules = (generator: AdjectiveDeclensionGenerator): TwoFieldSentenceRules<PairedNounItem, 'adjective', CaseId> => ({
-  ...ADJECTIVE_DRAW,
+/**
+ * The rules of adjectives with nouns: one of `adjectives`, the dataset's, that fits the noun (see adjectiveDraw),
+ * declined by the generator, in any of the seven cases.
+ */
+export const adjectiveRules = (
+  generator: AdjectiveDeclensionGenerator,
+  adjectives: readonly AdjectiveItem[],
+): TwoFieldSentenceRules<SentenceNounItem, 'adjective', CaseId> => ({
+  ...adjectiveDraw(adjectives),
   acceptedForms: (adjective, form) => generator.decline(adjective, form).map((value) => ({ value })),
 })
 
 /**
  * The page of adjectives with nouns without its DOM: the page of a sentence quiz of two fields (see TwoFieldSentencePage)
- * with an adjective in the first blank, its forms from the language's adjective declension generator.
+ * with an adjective in the first blank, one of the dataset's adjective items that fits the round's noun, its forms from
+ * the language's adjective declension generator.
  */
-export class SentencePage extends TwoFieldSentencePage<PairedNounItem, 'adjective', CaseId> {
-  constructor({ generator, ...deps }: SentencePageDeps) {
-    super({ ...deps, rules: adjectiveRules(generator), meters: { fields: FIELD_METERS, sentence: SENTENCE_METER } })
+export class SentencePage extends TwoFieldSentencePage<SentenceNounItem, 'adjective', CaseId> {
+  constructor({ generator, items, ...deps }: SentencePageDeps) {
+    const { nouns, adjectives, verbs } = splitItems(items)
+    super({ ...deps, nouns, verbs, rules: adjectiveRules(generator, adjectives), meters: { fields: FIELD_METERS, sentence: SENTENCE_METER } })
   }
 }

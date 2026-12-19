@@ -49,7 +49,8 @@ describe('a sentence quiz of two fields whose first blank’s word has variants 
   /** `Mluvím s___ ___.` on advokát, in the instrumental singular: random is 0, so the draw takes the first choice. */
   function pageOf() {
     const page = new TwoFieldSentencePage({
-      items: [advokát, mluvitS],
+      nouns: [advokát],
+      verbs: [mluvitS],
       rules,
       meters: { fields: ['words', 'nouns'] },
       prepositionRule: PREPOSITION_RULES.cs!,

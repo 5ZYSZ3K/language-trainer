@@ -20,6 +20,11 @@ import type { GoverningVerb } from './governing-verbs'
  * both cases. Not `žít mezi` either: `mezi` needs more than one thing, and the draw also asks for the singular. `být`
  * alone also takes the instrumental (`Jsem dobrým advokátem`), so the nominative's sentence is `To je ___ ___.` /
  * `To jsou ___ ___.`: after `to`, only the nominative fits.
+ *
+ * An entry may name the categories it fits (`categories`, of `CATEGORIES` in categories.ts): a sentence then has it only
+ * with a noun that has one of them. An entry without `categories` fits every noun, a noun with no category too, so a
+ * missing `categories` is not a gap to fill: it says the verb goes with anything. That is every entry until the owner
+ * gives the verbs their categories (#32). The key is never an empty list: the joins refuse one.
  */
 export const czechGoverningVerbs: readonly GoverningVerb[] = [
   { verb: 'být', subject: 'to', case: 'nom', show: { '3sg': 'je' } },
