@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { KNOWN_CATEGORIES } from '../adjective-noun-declension/test-support'
 import { possessiveNounContract } from './items'
 
 const noun = {
@@ -16,8 +17,6 @@ const noun = {
 const forms = { '1sg': 'mluvím', '2sg': 'mluvíš', '3sg': 'mluví', '1pl': 'mluvíme', '2pl': 'mluvíte', '3pl': 'mluví' }
 const verb = { kind: 'verb', verb: 'mluvit', preposition: 'o', case: 'loc', forms }
 const check = (value: unknown) => possessiveNounContract.validateItem(value)
-const KNOWN =
-  'the categories are person, animal, group, plant, body-part, thing, vehicle, clothing, food, drink, substance, building, area, site, water, event, time, work, language, field, term, idea, trouble, measure, phenomenon'
 
 describe('possessiveNounContract', () => {
   it('accepts a noun with its gender and cells, and a governing verb with its forms, with or without the optional parts', () => {
@@ -58,14 +57,14 @@ describe('possessiveNounContract', () => {
     const { categories: _categories, ...withoutCategories } = noun
     expect(check(withoutCategories)).toEqual(['categories must be a list of category ids'])
     expect(check({ ...noun, categories: 'person' })).toEqual(['categories must be a list of category ids'])
-    expect(check({ ...noun, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN})`])
+    expect(check({ ...noun, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN_CATEGORIES})`])
     expect(check({ ...noun, categories: ['person', 'animal', 'person'] })).toEqual(['the category "person" is there twice'])
   })
 
   it('refuses a verb whose categories are empty, not a list, hold an id that is not a category, or hold one twice', () => {
     expect(check({ ...verb, categories: [] })).toEqual(['categories must not be empty (leave it out instead)'])
     expect(check({ ...verb, categories: 'person' })).toEqual(['categories must be a list of category ids'])
-    expect(check({ ...verb, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN})`])
+    expect(check({ ...verb, categories: ['person', 'human'] })).toEqual([`"human" is not a category (${KNOWN_CATEGORIES})`])
     expect(check({ ...verb, categories: ['person', 'person'] })).toEqual(['the category "person" is there twice'])
   })
 

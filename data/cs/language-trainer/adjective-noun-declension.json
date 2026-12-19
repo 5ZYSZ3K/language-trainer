@@ -565,7 +565,7 @@
       "kind": "noun",
       "prompt": "báseň",
       "gender": "ž.",
-      "categories": ["work"],
+      "categories": ["work", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "báseň" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "básně" }] },
@@ -3622,7 +3622,7 @@
       "kind": "noun",
       "prompt": "halas",
       "gender": "m. neživ.",
-      "categories": [],
+      "categories": ["sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "halas" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "halasu" }] },
@@ -4029,7 +4029,7 @@
       "kind": "noun",
       "prompt": "hit",
       "gender": "m. neživ.",
-      "categories": ["work"],
+      "categories": ["work", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hit" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hitu" }] },
@@ -4073,7 +4073,7 @@
       "kind": "noun",
       "prompt": "hlas",
       "gender": "m. neživ.",
-      "categories": [],
+      "categories": ["sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hlas" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hlasu" }] },
@@ -4192,7 +4192,7 @@
       "kind": "noun",
       "prompt": "hluk",
       "gender": "m. neživ.",
-      "categories": ["trouble"],
+      "categories": ["trouble", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hluk" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hluku" }] },
@@ -5019,7 +5019,7 @@
       "kind": "noun",
       "prompt": "hudba",
       "gender": "ž.",
-      "categories": ["field"],
+      "categories": ["field", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hudba" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hudby" }] },
@@ -5423,7 +5423,7 @@
       "kind": "noun",
       "prompt": "chichot",
       "gender": "m. neživ.",
-      "categories": [],
+      "categories": ["sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chichot" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "chichotu" }] },
@@ -7115,7 +7115,7 @@
       "kind": "noun",
       "prompt": "kolo",
       "gender": "s.",
-      "categories": ["vehicle", "thing"],
+      "categories": ["thing"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kolo" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kola" }] },
@@ -7203,7 +7203,7 @@
       "kind": "noun",
       "prompt": "koncert",
       "gender": "m. neživ.",
-      "categories": ["event"],
+      "categories": ["event", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "koncert" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "koncertu" }] },
@@ -11852,7 +11852,7 @@
       "kind": "noun",
       "prompt": "óda",
       "gender": "ž.",
-      "categories": ["work"],
+      "categories": ["work", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "óda" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "ódy" }] },
@@ -12197,7 +12197,7 @@
       "kind": "noun",
       "prompt": "opera",
       "gender": "ž.",
-      "categories": ["building", "work"],
+      "categories": ["building", "work", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "opera" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "opery" }] },
@@ -13184,7 +13184,7 @@
       "kind": "noun",
       "prompt": "píseň",
       "gender": "ž.",
-      "categories": ["work"],
+      "categories": ["work", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "píseň" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "písně" }] },
@@ -13228,7 +13228,7 @@
       "kind": "noun",
       "prompt": "písnička",
       "gender": "ž.",
-      "categories": ["work"],
+      "categories": ["work", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "písnička" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "písničky" }] },
@@ -13435,7 +13435,7 @@
       "kind": "noun",
       "prompt": "pohádka",
       "gender": "ž.",
-      "categories": ["work"],
+      "categories": ["work", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohádka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "pohádky" }] },
@@ -20850,6 +20850,7 @@
       "kind": "verb",
       "verb": "ptát se",
       "case": "gen",
+      "categories": ["person", "group"],
       "forms": {
         "1sg": "ptám se",
         "2sg": "ptáš se",
@@ -20876,6 +20877,7 @@
       "kind": "verb",
       "verb": "účastnit se",
       "case": "gen",
+      "categories": ["event"],
       "forms": {
         "1sg": "účastním se",
         "2sg": "účastníš se",
@@ -20890,6 +20892,7 @@
       "verb": "jít",
       "preposition": "do",
       "case": "gen",
+      "categories": ["building", "area"],
       "forms": {
         "1sg": "jdu",
         "2sg": "jdeš",
@@ -20904,6 +20907,7 @@
       "verb": "bydlet",
       "preposition": "u",
       "case": "gen",
+      "categories": ["person", "building", "area", "site", "water"],
       "forms": {
         "1sg": "bydlím",
         "2sg": "bydlíš",
@@ -20918,6 +20922,7 @@
       "verb": "jít",
       "preposition": "z",
       "case": "gen",
+      "categories": ["building", "area", "site", "event"],
       "forms": {
         "1sg": "jdu",
         "2sg": "jdeš",
@@ -20932,6 +20937,7 @@
       "verb": "vrátit se",
       "preposition": "z",
       "case": "gen",
+      "categories": ["building", "area", "site", "event"],
       "forms": {
         "1sg": "vrátím se",
         "2sg": "vrátíš se",
@@ -20960,6 +20966,7 @@
       "verb": "vrátit se",
       "preposition": "od",
       "case": "gen",
+      "categories": ["person", "water"],
       "forms": {
         "1sg": "vrátím se",
         "2sg": "vrátíš se",
@@ -20973,6 +20980,7 @@
       "kind": "verb",
       "verb": "pomáhat",
       "case": "dat",
+      "categories": ["person", "animal", "group"],
       "forms": {
         "1sg": "pomáhám",
         "2sg": "pomáháš",
@@ -20986,6 +20994,7 @@
       "kind": "verb",
       "verb": "věřit",
       "case": "dat",
+      "categories": ["person", "group"],
       "forms": {
         "1sg": "věřím",
         "2sg": "věříš",
@@ -20999,6 +21008,7 @@
       "kind": "verb",
       "verb": "děkovat",
       "case": "dat",
+      "categories": ["person", "group"],
       "forms": {
         "1sg": "děkuji",
         "2sg": "děkuješ",
@@ -21012,6 +21022,15 @@
       "kind": "verb",
       "verb": "rozumět",
       "case": "dat",
+      "categories": [
+        "person",
+        "animal",
+        "language",
+        "field",
+        "term",
+        "work",
+        "idea"
+      ],
       "forms": {
         "1sg": "rozumím",
         "2sg": "rozumíš",
@@ -21025,6 +21044,7 @@
       "kind": "verb",
       "verb": "telefonovat",
       "case": "dat",
+      "categories": ["person", "group"],
       "forms": {
         "1sg": "telefonuji",
         "2sg": "telefonuješ",
@@ -21049,9 +21069,23 @@
     },
     {
       "kind": "verb",
+      "verb": "divit se",
+      "case": "dat",
+      "forms": {
+        "1sg": "divím se",
+        "2sg": "divíš se",
+        "3sg": "diví se",
+        "1pl": "divíme se",
+        "2pl": "divíte se",
+        "3pl": "diví se"
+      }
+    },
+    {
+      "kind": "verb",
       "verb": "bojovat",
       "preposition": "proti",
       "case": "dat",
+      "categories": ["person", "animal", "group", "trouble"],
       "forms": {
         "1sg": "bojuji",
         "2sg": "bojuješ",
@@ -21080,6 +21114,17 @@
       "verb": "jít",
       "preposition": "k",
       "case": "dat",
+      "categories": [
+        "person",
+        "animal",
+        "plant",
+        "thing",
+        "vehicle",
+        "building",
+        "area",
+        "site",
+        "water"
+      ],
       "forms": {
         "1sg": "jdu",
         "2sg": "jdeš",
@@ -21094,6 +21139,17 @@
       "verb": "přijít",
       "preposition": "k",
       "case": "dat",
+      "categories": [
+        "person",
+        "animal",
+        "plant",
+        "thing",
+        "vehicle",
+        "building",
+        "area",
+        "site",
+        "water"
+      ],
       "forms": {
         "1sg": "přijdu",
         "2sg": "přijdeš",
@@ -21107,6 +21163,26 @@
       "kind": "verb",
       "verb": "vidět",
       "case": "acc",
+      "categories": [
+        "person",
+        "animal",
+        "group",
+        "plant",
+        "body-part",
+        "thing",
+        "vehicle",
+        "clothing",
+        "food",
+        "drink",
+        "substance",
+        "building",
+        "area",
+        "site",
+        "water",
+        "event",
+        "work",
+        "phenomenon"
+      ],
       "forms": {
         "1sg": "vidím",
         "2sg": "vidíš",
@@ -21185,6 +21261,7 @@
       "kind": "verb",
       "verb": "navštěvovat",
       "case": "acc",
+      "categories": ["person", "group", "building", "area", "site"],
       "forms": {
         "1sg": "navštěvuji",
         "2sg": "navštěvuješ",
@@ -21196,9 +21273,85 @@
     },
     {
       "kind": "verb",
+      "verb": "jíst",
+      "case": "acc",
+      "categories": ["food"],
+      "forms": {
+        "1sg": "jím",
+        "2sg": "jíš",
+        "3sg": "jí",
+        "1pl": "jíme",
+        "2pl": "jíte",
+        "3pl": "jedí"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "pít",
+      "case": "acc",
+      "categories": ["drink"],
+      "forms": {
+        "1sg": "piji",
+        "2sg": "piješ",
+        "3sg": "pije",
+        "1pl": "pijeme",
+        "2pl": "pijete",
+        "3pl": "pijí"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "studovat",
+      "case": "acc",
+      "categories": ["field", "language"],
+      "forms": {
+        "1sg": "studuji",
+        "2sg": "studuješ",
+        "3sg": "studuje",
+        "1pl": "studujeme",
+        "2pl": "studujete",
+        "3pl": "studují"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "poslouchat",
+      "case": "acc",
+      "categories": ["person", "animal", "group", "sound"],
+      "forms": {
+        "1sg": "poslouchám",
+        "2sg": "posloucháš",
+        "3sg": "poslouchá",
+        "1pl": "posloucháme",
+        "2pl": "posloucháte",
+        "3pl": "poslouchají"
+      }
+    },
+    {
+      "kind": "verb",
       "verb": "dívat se",
       "preposition": "na",
       "case": "acc",
+      "categories": [
+        "person",
+        "animal",
+        "group",
+        "plant",
+        "body-part",
+        "thing",
+        "vehicle",
+        "clothing",
+        "food",
+        "drink",
+        "substance",
+        "building",
+        "area",
+        "site",
+        "water",
+        "event",
+        "work",
+        "phenomenon"
+      ],
       "forms": {
         "1sg": "dívám se",
         "2sg": "díváš se",
@@ -21241,6 +21394,7 @@
       "verb": "jít",
       "preposition": "přes",
       "case": "acc",
+      "categories": ["area", "site", "water"],
       "forms": {
         "1sg": "jdu",
         "2sg": "jdeš",
@@ -21311,6 +21465,7 @@
       "verb": "pracovat",
       "preposition": "na",
       "case": "loc",
+      "categories": ["site", "work"],
       "forms": {
         "1sg": "pracuji",
         "2sg": "pracuješ",
@@ -21325,6 +21480,7 @@
       "verb": "trvat",
       "preposition": "na",
       "case": "loc",
+      "categories": ["idea", "event", "work", "time", "measure"],
       "forms": {
         "1sg": "trvám",
         "2sg": "trváš",
@@ -21339,6 +21495,7 @@
       "verb": "bydlet",
       "preposition": "v",
       "case": "loc",
+      "categories": ["building", "area"],
       "forms": {
         "1sg": "bydlím",
         "2sg": "bydlíš",
@@ -21353,6 +21510,7 @@
       "verb": "pracovat",
       "preposition": "v",
       "case": "loc",
+      "categories": ["building", "area"],
       "forms": {
         "1sg": "pracuji",
         "2sg": "pracuješ",
@@ -21366,6 +21524,7 @@
       "kind": "verb",
       "verb": "hýbat",
       "case": "ins",
+      "categories": ["thing", "body-part", "vehicle"],
       "forms": {
         "1sg": "hýbám",
         "2sg": "hýbáš",
@@ -21379,6 +21538,7 @@
       "kind": "verb",
       "verb": "pohybovat",
       "case": "ins",
+      "categories": ["thing", "body-part", "vehicle"],
       "forms": {
         "1sg": "pohybuji",
         "2sg": "pohybuješ",
@@ -21390,9 +21550,37 @@
     },
     {
       "kind": "verb",
+      "verb": "zabývat se",
+      "case": "ins",
+      "forms": {
+        "1sg": "zabývám se",
+        "2sg": "zabýváš se",
+        "3sg": "zabývá se",
+        "1pl": "zabýváme se",
+        "2pl": "zabýváte se",
+        "3pl": "zabývají se"
+      }
+    },
+    {
+      "kind": "verb",
+      "verb": "jet",
+      "case": "ins",
+      "categories": ["vehicle"],
+      "forms": {
+        "1sg": "jedu",
+        "2sg": "jedeš",
+        "3sg": "jede",
+        "1pl": "jedeme",
+        "2pl": "jedete",
+        "3pl": "jedou"
+      }
+    },
+    {
+      "kind": "verb",
       "verb": "mluvit",
       "preposition": "s",
       "case": "ins",
+      "categories": ["person", "group"],
       "forms": {
         "1sg": "mluvím",
         "2sg": "mluvíš",
@@ -21407,6 +21595,7 @@
       "verb": "souhlasit",
       "preposition": "s",
       "case": "ins",
+      "categories": ["person", "group", "idea"],
       "forms": {
         "1sg": "souhlasím",
         "2sg": "souhlasíš",
@@ -21418,9 +21607,34 @@
     },
     {
       "kind": "verb",
+      "verb": "počítat",
+      "preposition": "s",
+      "case": "ins",
+      "forms": {
+        "1sg": "počítám",
+        "2sg": "počítáš",
+        "3sg": "počítá",
+        "1pl": "počítáme",
+        "2pl": "počítáte",
+        "3pl": "počítají"
+      }
+    },
+    {
+      "kind": "verb",
       "verb": "stát",
       "preposition": "před",
       "case": "ins",
+      "categories": [
+        "person",
+        "animal",
+        "plant",
+        "thing",
+        "vehicle",
+        "building",
+        "area",
+        "site",
+        "water"
+      ],
       "forms": {
         "1sg": "stojím",
         "2sg": "stojíš",
@@ -21435,6 +21649,7 @@
       "verb": "zvítězit",
       "preposition": "nad",
       "case": "ins",
+      "categories": ["person", "animal", "group", "trouble"],
       "forms": {
         "1sg": "zvítězím",
         "2sg": "zvítězíš",
@@ -21449,6 +21664,7 @@
       "verb": "ležet",
       "preposition": "pod",
       "case": "ins",
+      "categories": ["thing", "vehicle", "plant"],
       "forms": {
         "1sg": "ležím",
         "2sg": "ležíš",

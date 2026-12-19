@@ -1,7 +1,15 @@
+import { CATEGORIES } from './categories'
 import type { AdjectiveItem, GoverningCase, GoverningVerbItem, SentenceNounItem } from './items'
 
 // Small items of adjectives with nouns, as the join makes them, for the tests of the draw and the page. The nouns have
 // the categories the noun list gives them, and each adjective names the nouns it fits, as the adjective list does.
+
+/**
+ * How a problem with a `categories` key names the categories there are, after a value that is not one (`"human" is not
+ * a category (the categories are person, animal, …)`), for the tests of every contract and join that checks the key.
+ * It is read from `CATEGORIES`, so that adding a category changes no test.
+ */
+export const KNOWN_CATEGORIES = `the categories are ${CATEGORIES.join(', ')}`
 
 const cells = (forms: Record<string, string | string[]>) =>
   Object.entries(forms).map(([id, values]) => ({ id, acceptedForms: [values].flat().map((value) => ({ value })) }))

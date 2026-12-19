@@ -29,6 +29,7 @@ export const CATEGORIES = [
   'trouble',
   'measure',
   'phenomenon',
+  'sound',
 ] as const
 export type Category = (typeof CATEGORIES)[number]
 
