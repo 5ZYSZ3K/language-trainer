@@ -29,7 +29,7 @@
       "kind": "noun",
       "prompt": "advokát",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "advokát" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "advokáta" }] },
@@ -73,7 +73,7 @@
       "kind": "noun",
       "prompt": "aktovka",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "aktovka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "aktovky" }] },
@@ -117,7 +117,7 @@
       "kind": "noun",
       "prompt": "akvárium",
       "gender": "s.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "akvárium" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "akvária" }] },
@@ -380,7 +380,7 @@
       "kind": "noun",
       "prompt": "automobilista",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "automobilista" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "automobilisty" }] },
@@ -424,7 +424,7 @@
       "kind": "noun",
       "prompt": "autor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "autor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "autora" }] },
@@ -493,7 +493,7 @@
       "kind": "noun",
       "prompt": "bakalář",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bakalář" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "bakaláře" }] },
@@ -565,7 +565,7 @@
       "kind": "noun",
       "prompt": "báseň",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "báseň" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "básně" }] },
@@ -587,7 +587,7 @@
       "kind": "noun",
       "prompt": "batoh",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "batoh" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "batohu" }] },
@@ -656,7 +656,7 @@
       "kind": "noun",
       "prompt": "biolog",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "biolog" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "biologa" }] },
@@ -772,7 +772,7 @@
       "kind": "noun",
       "prompt": "bohemista",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bohemista" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "bohemisty" }] },
@@ -816,7 +816,7 @@
       "kind": "noun",
       "prompt": "borovice",
       "gender": "ž.",
-      "categories": ["plant"],
+      "categories": ["plant", "tree"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "borovice" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "borovice" }] },
@@ -1051,7 +1051,7 @@
       "kind": "noun",
       "prompt": "bříza",
       "gender": "ž.",
-      "categories": ["plant"],
+      "categories": ["plant", "tree"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bříza" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "břízy" }] },
@@ -1142,7 +1142,7 @@
       "kind": "noun",
       "prompt": "ceremoniář",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ceremoniář" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "ceremoniáře" }] },
@@ -1787,7 +1787,7 @@
       "kind": "noun",
       "prompt": "čtvrtek",
       "gender": "m. neživ.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "čtvrtek" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "čtvrtka" }] },
@@ -2003,7 +2003,7 @@
       "kind": "noun",
       "prompt": "děkan",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "děkan" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "děkana" }] },
@@ -2031,7 +2031,7 @@
       "kind": "noun",
       "prompt": "den",
       "gender": "m. neživ.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "den" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "dne" }] },
@@ -2166,7 +2166,7 @@
       "kind": "noun",
       "prompt": "díže",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "díže" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "díže" }] },
@@ -2232,7 +2232,7 @@
       "kind": "noun",
       "prompt": "docent",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "docent" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "docenta" }] },
@@ -2254,7 +2254,7 @@
       "kind": "noun",
       "prompt": "doktor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "doktor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "doktora" }] },
@@ -2276,7 +2276,7 @@
       "kind": "noun",
       "prompt": "doktorka",
       "gender": "ž.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "doktorka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "doktorky" }] },
@@ -2320,7 +2320,7 @@
       "kind": "noun",
       "prompt": "dominikán",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "dominikán" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "dominikána" }] },
@@ -2412,7 +2412,7 @@
       "prompt": "dóže",
       "gender": "m. živ.",
       "pluralGender": "s.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "dóže" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "dóžete" }] },
@@ -2506,7 +2506,7 @@
       "kind": "noun",
       "prompt": "dřez",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "dřez" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "dřezu" }] },
@@ -2703,7 +2703,7 @@
       "kind": "noun",
       "prompt": "ekonom",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ekonom" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "ekonoma" }] },
@@ -2938,7 +2938,7 @@
       "kind": "noun",
       "prompt": "film",
       "gender": "m. neživ.",
-      "categories": ["work"],
+      "categories": ["work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "film" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "filmu" }] },
@@ -3104,7 +3104,7 @@
       "kind": "noun",
       "prompt": "fotografie",
       "gender": "ž.",
-      "categories": ["thing", "work"],
+      "categories": ["thing", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "fotografie" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "fotografie" }] },
@@ -3148,7 +3148,7 @@
       "kind": "noun",
       "prompt": "fyzik",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "fyzik" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "fyzika" }] },
@@ -3220,7 +3220,7 @@
       "kind": "noun",
       "prompt": "generálmajor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "generálmajor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "generálmajora" }] },
@@ -3424,7 +3424,7 @@
       "kind": "noun",
       "prompt": "guláš",
       "gender": "m. neživ.",
-      "categories": ["food"],
+      "categories": ["food", "dish"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "guláš" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "guláše" }] },
@@ -3556,7 +3556,7 @@
       "kind": "noun",
       "prompt": "hajný",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hajný" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hajného" }] },
@@ -3904,7 +3904,7 @@
       "kind": "noun",
       "prompt": "herec",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "herec" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "herce" }] },
@@ -3932,7 +3932,7 @@
       "kind": "noun",
       "prompt": "herečka",
       "gender": "ž.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "herečka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "herečky" }] },
@@ -4029,7 +4029,7 @@
       "kind": "noun",
       "prompt": "hit",
       "gender": "m. neživ.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hit" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hitu" }] },
@@ -4317,7 +4317,7 @@
       "kind": "noun",
       "prompt": "holič",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "holič" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "holiče" }] },
@@ -4389,7 +4389,7 @@
       "kind": "noun",
       "prompt": "horník",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "horník" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "horníka" }] },
@@ -4411,7 +4411,7 @@
       "kind": "noun",
       "prompt": "horolezec",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "horolezec" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "horolezce" }] },
@@ -4467,7 +4467,7 @@
       "kind": "noun",
       "prompt": "host",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "host" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hosta" }] },
@@ -4538,7 +4538,7 @@
       "kind": "noun",
       "prompt": "houslista",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "houslista" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "houslisty" }] },
@@ -4560,7 +4560,7 @@
       "kind": "noun",
       "prompt": "hra",
       "gender": "ž.",
-      "categories": ["event", "work"],
+      "categories": ["event", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hra" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hry" }] },
@@ -4597,7 +4597,7 @@
       "kind": "noun",
       "prompt": "hráč",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hráč" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hráče" }] },
@@ -4703,7 +4703,7 @@
       "kind": "noun",
       "prompt": "hrnec",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hrnec" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hrnce" }] },
@@ -5041,7 +5041,7 @@
       "kind": "noun",
       "prompt": "hudebník",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hudebník" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hudebníka" }] },
@@ -5395,7 +5395,7 @@
       "kind": "noun",
       "prompt": "chemik",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chemik" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "chemika" }] },
@@ -6059,7 +6059,7 @@
       "kind": "noun",
       "prompt": "jedle",
       "gender": "ž.",
-      "categories": ["plant"],
+      "categories": ["plant", "tree"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "jedle" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "jedle" }] },
@@ -6197,7 +6197,7 @@
       "kind": "noun",
       "prompt": "jídlo",
       "gender": "s.",
-      "categories": ["food"],
+      "categories": ["food", "dish"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "jídlo" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "jídla" }] },
@@ -6222,7 +6222,7 @@
       "kind": "noun",
       "prompt": "jitro",
       "gender": "s.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "jitro" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "jitra" }] },
@@ -6450,7 +6450,7 @@
       "kind": "noun",
       "prompt": "kanystr",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kanystr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kanystru" }] },
@@ -6870,7 +6870,7 @@
       "kind": "noun",
       "prompt": "kniha",
       "gender": "ž.",
-      "categories": ["thing", "work"],
+      "categories": ["thing", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kniha" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "knihy" }] },
@@ -7046,7 +7046,7 @@
       "kind": "noun",
       "prompt": "kolega",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kolega" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kolegy" }] },
@@ -7068,7 +7068,7 @@
       "kind": "noun",
       "prompt": "kolegyně",
       "gender": "ž.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kolegyně" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kolegyně" }] },
@@ -7137,7 +7137,7 @@
       "kind": "noun",
       "prompt": "kominík",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kominík" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kominíka" }] },
@@ -7272,7 +7272,7 @@
       "kind": "noun",
       "prompt": "konev",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "konev" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "konve" }] },
@@ -7510,7 +7510,7 @@
       "kind": "noun",
       "prompt": "kořenka",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kořenka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kořenky" }] },
@@ -7585,7 +7585,7 @@
       "kind": "noun",
       "prompt": "koš",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "koš" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "koše" }] },
@@ -7607,7 +7607,7 @@
       "kind": "noun",
       "prompt": "košík",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "košík" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "košíku" }] },
@@ -7814,7 +7814,7 @@
       "kind": "noun",
       "prompt": "krabička",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "krabička" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "krabičky" }] },
@@ -8159,7 +8159,7 @@
       "kind": "noun",
       "prompt": "kufr",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kufr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kufru" }] },
@@ -8184,7 +8184,7 @@
       "kind": "noun",
       "prompt": "kufřík",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kufřík" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kufříku" }] },
@@ -8475,7 +8475,7 @@
       "kind": "noun",
       "prompt": "láhev",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "láhev" }] },
         {
@@ -8599,7 +8599,7 @@
       "kind": "noun",
       "prompt": "lečo",
       "gender": "s.",
-      "categories": ["food"],
+      "categories": ["food", "dish"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lečo" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "leča" }] },
@@ -8621,7 +8621,7 @@
       "kind": "noun",
       "prompt": "legenda",
       "gender": "ž.",
-      "categories": ["work"],
+      "categories": ["work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "legenda" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "legendy" }] },
@@ -8687,7 +8687,7 @@
       "kind": "noun",
       "prompt": "lékař",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lékař" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "lékaře" }] },
@@ -8715,7 +8715,7 @@
       "kind": "noun",
       "prompt": "lektor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lektor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "lektora" }] },
@@ -8993,7 +8993,7 @@
       "kind": "noun",
       "prompt": "literatura",
       "gender": "ž.",
-      "categories": ["field", "work"],
+      "categories": ["work", "artwork", "field"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "literatura" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "literatury" }] },
@@ -9306,7 +9306,7 @@
       "kind": "noun",
       "prompt": "lyžař",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lyžař" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "lyžaře" }] },
@@ -9434,7 +9434,7 @@
       "kind": "noun",
       "prompt": "magistr",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "magistr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "magistra" }] },
@@ -9971,7 +9971,7 @@
       "kind": "noun",
       "prompt": "ministr",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ministr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "ministra" }] },
@@ -10059,7 +10059,7 @@
       "kind": "noun",
       "prompt": "místodržitel",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "místodržitel" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "místodržitele" }] },
@@ -10093,7 +10093,7 @@
       "kind": "noun",
       "prompt": "místopředseda",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "místopředseda" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "místopředsedy" }] },
@@ -10115,7 +10115,7 @@
       "kind": "noun",
       "prompt": "mistr",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mistr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "mistra" }] },
@@ -11396,7 +11396,7 @@
       "kind": "noun",
       "prompt": "noc",
       "gender": "ž.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "noc" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "noci" }] },
@@ -11558,7 +11558,7 @@
       "kind": "noun",
       "prompt": "oběd",
       "gender": "m. neživ.",
-      "categories": ["event", "food"],
+      "categories": ["food", "dish", "event"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "oběd" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "oběda" }] },
@@ -11743,7 +11743,7 @@
       "kind": "noun",
       "prompt": "obraz",
       "gender": "m. neživ.",
-      "categories": ["thing", "work"],
+      "categories": ["thing", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "obraz" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "obrazu" }] },
@@ -11768,7 +11768,7 @@
       "kind": "noun",
       "prompt": "obrázek",
       "gender": "m. neživ.",
-      "categories": ["thing", "work"],
+      "categories": ["thing", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "obrázek" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "obrázku" }] },
@@ -11852,7 +11852,7 @@
       "kind": "noun",
       "prompt": "óda",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "óda" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "ódy" }] },
@@ -11943,7 +11943,7 @@
       "kind": "noun",
       "prompt": "odpoledne",
       "gender": "s.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "odpoledne" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "odpoledne" }] },
@@ -12197,7 +12197,7 @@
       "kind": "noun",
       "prompt": "opera",
       "gender": "ž.",
-      "categories": ["building", "work", "sound"],
+      "categories": ["building", "work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "opera" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "opery" }] },
@@ -12335,7 +12335,7 @@
       "kind": "noun",
       "prompt": "osika",
       "gender": "ž.",
-      "categories": ["plant"],
+      "categories": ["plant", "tree"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "osika" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "osiky" }] },
@@ -12884,7 +12884,7 @@
       "kind": "noun",
       "prompt": "pátek",
       "gender": "m. neživ.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pátek" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "pátku" }] },
@@ -13140,7 +13140,7 @@
       "kind": "noun",
       "prompt": "pirát",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pirát" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "piráta" }] },
@@ -13184,7 +13184,7 @@
       "kind": "noun",
       "prompt": "píseň",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "píseň" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "písně" }] },
@@ -13228,7 +13228,7 @@
       "kind": "noun",
       "prompt": "písnička",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "písnička" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "písničky" }] },
@@ -13435,7 +13435,7 @@
       "kind": "noun",
       "prompt": "pohádka",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohádka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "pohádky" }] },
@@ -13787,7 +13787,7 @@
       "kind": "noun",
       "prompt": "poledne",
       "gender": "s.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poledne" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "poledne" }] },
@@ -13809,7 +13809,7 @@
       "kind": "noun",
       "prompt": "polévka",
       "gender": "ž.",
-      "categories": ["food"],
+      "categories": ["food", "dish"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "polévka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "polévky" }] },
@@ -13875,7 +13875,7 @@
       "kind": "noun",
       "prompt": "politik",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "politik" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "politika" }] },
@@ -14019,7 +14019,7 @@
       "kind": "noun",
       "prompt": "pondělí",
       "gender": "s.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pondělí" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "pondělí" }] },
@@ -14063,7 +14063,7 @@
       "kind": "noun",
       "prompt": "posluchač",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "posluchač" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "posluchače" }] },
@@ -14207,7 +14207,7 @@
       "kind": "noun",
       "prompt": "poštmistr",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poštmistr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "poštmistra" }] },
@@ -14376,7 +14376,7 @@
       "kind": "noun",
       "prompt": "povídka",
       "gender": "ž.",
-      "categories": ["work"],
+      "categories": ["work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "povídka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "povídky" }] },
@@ -14865,7 +14865,7 @@
       "kind": "noun",
       "prompt": "profesionál",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "profesionál" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "profesionála" }] },
@@ -14887,7 +14887,7 @@
       "kind": "noun",
       "prompt": "profesor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "profesor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "profesora" }] },
@@ -14942,17 +14942,24 @@
         "food",
         "drink",
         "work",
-        "field",
-        "term"
+        "field"
       ],
-      "nouns": ["humor", "jazyk", "park"]
+      "nouns": [
+        "adjektivum",
+        "citoslovce",
+        "humor",
+        "jazyk",
+        "park",
+        "prepozice"
+      ]
     },
     { "kind": "adjective", "adjective": "baseballový", "nouns": ["čepice"] },
     { "kind": "adjective", "adjective": "belgický", "categories": ["food"] },
     {
       "kind": "adjective",
       "adjective": "benátský",
-      "nouns": ["dóže", "legenda", "loď"]
+      "categories": ["person", "building", "artwork"],
+      "nouns": ["loď"]
     },
     {
       "kind": "adjective",
@@ -15127,7 +15134,8 @@
     {
       "kind": "adjective",
       "adjective": "česnekový",
-      "nouns": ["chips", "chléb", "máslo", "pasta", "polévka"]
+      "categories": ["dish"],
+      "nouns": ["chips", "chléb", "máslo", "pasta"]
     },
     { "kind": "adjective", "adjective": "čínský", "categories": ["food"] },
     {
@@ -15352,7 +15360,7 @@
     {
       "kind": "adjective",
       "adjective": "dramatický",
-      "categories": ["event"],
+      "categories": ["event", "artwork"],
       "nouns": ["děj"]
     },
     { "kind": "adjective", "adjective": "drcený", "nouns": ["česnek"] },
@@ -15368,16 +15376,8 @@
     {
       "kind": "adjective",
       "adjective": "elegantní",
-      "categories": ["person", "clothing"],
-      "nouns": [
-        "aktovka",
-        "auto",
-        "automobil",
-        "bar",
-        "hotel",
-        "chůze",
-        "lustr"
-      ]
+      "categories": ["person", "container", "clothing"],
+      "nouns": ["auto", "automobil", "bar", "hotel", "chůze", "lustr"]
     },
     {
       "kind": "adjective",
@@ -15526,20 +15526,16 @@
     {
       "kind": "adjective",
       "adjective": "hlavní",
-      "categories": ["building", "site"],
+      "categories": ["role", "building", "site"],
       "nouns": [
         "aktivita",
-        "autor",
         "běh",
         "centrum",
-        "ceremoniář",
         "cíl",
         "část",
         "děj",
         "dveře",
-        "ekonom",
         "harmonogram",
-        "hráč",
         "hrdina",
         "indikátor",
         "jídlo",
@@ -15561,17 +15557,8 @@
     {
       "kind": "adjective",
       "adjective": "hloupý",
-      "categories": ["person", "animal"],
-      "nouns": [
-        "film",
-        "hádanka",
-        "chichot",
-        "chyba",
-        "nedorozumění",
-        "nesmysl",
-        "omyl",
-        "otázka"
-      ]
+      "categories": ["person", "animal", "work"],
+      "nouns": ["chichot", "chyba", "nedorozumění", "nesmysl", "omyl"]
     },
     {
       "kind": "adjective",
@@ -15595,10 +15582,10 @@
     {
       "kind": "adjective",
       "adjective": "holý",
+      "categories": ["tree"],
       "nouns": [
         "břeh",
         "břicho",
-        "bříza",
         "drát",
         "hora",
         "hřbet",
@@ -15611,27 +15598,19 @@
     {
       "kind": "adjective",
       "adjective": "horký",
-      "categories": ["drink"],
+      "categories": ["dish", "drink", "day"],
       "nouns": [
         "čelo",
         "čokoláda",
-        "den",
-        "guláš",
         "hit",
         "hrnec",
-        "jídlo",
         "kámen",
         "klobása",
         "koláč",
-        "lečo",
         "léto",
-        "noc",
-        "odpoledne",
         "párek",
         "písek",
         "pohrabáč",
-        "poledne",
-        "polévka",
         "poušť"
       ]
     },
@@ -15650,24 +15629,19 @@
     {
       "kind": "adjective",
       "adjective": "hotový",
+      "categories": ["dish"],
       "nouns": [
         "blbec",
         "div",
         "harmonogram",
         "idiot",
-        "jídlo",
         "kapitola",
         "nesmysl",
-        "oběd",
         "pohroma",
         "práce"
       ]
     },
-    {
-      "kind": "adjective",
-      "adjective": "houbový",
-      "nouns": ["guláš", "polévka"]
-    },
+    { "kind": "adjective", "adjective": "houbový", "categories": ["dish"] },
     { "kind": "adjective", "adjective": "houpací", "nouns": ["křeslo"] },
     {
       "kind": "adjective",
@@ -15677,12 +15651,13 @@
     {
       "kind": "adjective",
       "adjective": "hranatý",
-      "nouns": ["aktovka", "akvárium", "krabička", "láhev"]
+      "categories": ["container"]
     },
     {
       "kind": "adjective",
       "adjective": "hrdinský",
-      "nouns": ["báseň", "legenda", "oběť", "obhajoba", "píseň"]
+      "categories": ["artwork"],
+      "nouns": ["oběť", "obhajoba"]
     },
     {
       "kind": "adjective",
@@ -15692,7 +15667,8 @@
     {
       "kind": "adjective",
       "adjective": "hřejivý",
-      "nouns": ["čaj", "dopis", "grog", "kožich", "oheň", "peřinka", "pohled"]
+      "categories": ["clothing", "drink"],
+      "nouns": ["dopis", "oheň", "peřinka", "pohled"]
     },
     { "kind": "adjective", "adjective": "hříběcí", "nouns": ["kůže"] },
     {
@@ -15700,7 +15676,12 @@
       "adjective": "humanitní",
       "nouns": ["fakulta", "obor"]
     },
-    { "kind": "adjective", "adjective": "hutný", "nouns": ["guláš", "hmota"] },
+    {
+      "kind": "adjective",
+      "adjective": "hutný",
+      "categories": ["dish"],
+      "nouns": ["hmota"]
+    },
     { "kind": "adjective", "adjective": "chemický", "nouns": ["děj"] },
     { "kind": "adjective", "adjective": "chlupatý", "nouns": ["čert"] },
     {
@@ -15786,11 +15767,13 @@
     {
       "kind": "adjective",
       "adjective": "jihočeský",
+      "categories": ["person", "building", "artwork"],
       "nouns": ["hrad", "kraj", "městečko", "město"]
     },
     {
       "kind": "adjective",
       "adjective": "jihomoravský",
+      "categories": ["person", "building", "artwork"],
       "nouns": ["kraj", "město"]
     },
     {
@@ -15898,7 +15881,8 @@
     {
       "kind": "adjective",
       "adjective": "kuřecí",
-      "nouns": ["guláš", "klobása", "maso", "párek", "polévka"]
+      "categories": ["dish"],
+      "nouns": ["klobása", "maso", "párek"]
     },
     {
       "kind": "adjective",
@@ -15926,7 +15910,8 @@
     {
       "kind": "adjective",
       "adjective": "kyselý",
-      "nouns": ["chuť", "jablko", "jahoda", "mléko", "ovoce"]
+      "categories": ["drink"],
+      "nouns": ["chuť", "jablko", "jahoda", "ovoce"]
     },
     {
       "kind": "adjective",
@@ -15961,7 +15946,8 @@
     {
       "kind": "adjective",
       "adjective": "latinskoamerický",
-      "nouns": ["autor", "film", "hudba", "literatura"]
+      "categories": ["person", "artwork"],
+      "nouns": ["hudba"]
     },
     {
       "kind": "adjective",
@@ -15971,14 +15957,13 @@
     {
       "kind": "adjective",
       "adjective": "lesní",
+      "categories": ["plant"],
       "nouns": [
         "běh",
-        "borovice",
         "brouk",
         "cesta",
         "doupě",
         "ekologie",
-        "fialka",
         "hájovna",
         "chata",
         "jahoda",
@@ -15997,18 +15982,15 @@
     {
       "kind": "adjective",
       "adjective": "letní",
-      "categories": ["clothing"],
+      "categories": ["clothing", "day", "artwork"],
       "nouns": [
         "aktivita",
         "bar",
         "čas",
-        "den",
         "divadlo",
         "dovolená",
         "duha",
-        "hit",
         "chata",
-        "jitro",
         "kino",
         "koncert",
         "koupaliště",
@@ -16016,11 +15998,8 @@
         "měsíc",
         "móda",
         "nebe",
-        "noc",
         "období",
-        "odpoledne",
         "oslava",
-        "poledne",
         "prázdniny"
       ]
     },
@@ -16202,8 +16181,8 @@
     {
       "kind": "adjective",
       "adjective": "mladý",
-      "categories": ["person", "animal"],
-      "nouns": ["borovice", "bříza", "česnek", "jedle", "organismus", "osika"]
+      "categories": ["person", "animal", "plant"],
+      "nouns": ["česnek", "organismus"]
     },
     { "kind": "adjective", "adjective": "mlčenlivý", "categories": ["person"] },
     { "kind": "adjective", "adjective": "mlčící", "categories": ["person"] },
@@ -16218,7 +16197,8 @@
     {
       "kind": "adjective",
       "adjective": "mlžný",
-      "nouns": ["den", "hora", "jitro", "louka", "noc", "odpoledne"]
+      "categories": ["day"],
+      "nouns": ["hora", "louka"]
     },
     { "kind": "adjective", "adjective": "množný", "nouns": ["číslo"] },
     { "kind": "adjective", "adjective": "modální", "nouns": ["částice"] },
@@ -16230,18 +16210,17 @@
         "vehicle",
         "clothing",
         "building",
+        "work",
         "language",
         "field"
       ],
       "nouns": [
         "autor",
-        "báseň",
         "centrum",
         "civilizace",
         "čas",
         "doba",
         "Evropa",
-        "film",
         "konstrukce",
         "letiště",
         "město"
@@ -16272,16 +16251,8 @@
     {
       "kind": "adjective",
       "adjective": "moravský",
-      "nouns": [
-        "autonomie",
-        "hrad",
-        "hudba",
-        "kraj",
-        "městečko",
-        "město",
-        "píseň",
-        "písnička"
-      ]
+      "categories": ["person", "building", "artwork"],
+      "nouns": ["autonomie", "hrad", "hudba", "kraj", "městečko", "město"]
     },
     { "kind": "adjective", "adjective": "moudrý", "categories": ["person"] },
     { "kind": "adjective", "adjective": "možný", "nouns": ["cíl"] },
@@ -16315,9 +16286,32 @@
       "adjective": "nalepený",
       "nouns": ["fólie", "laminát", "lístek", "nápis", "obrázek", "poznámka"]
     },
-    { "kind": "adjective", "adjective": "námořnický", "nouns": ["čepice"] },
+    {
+      "kind": "adjective",
+      "adjective": "námořnický",
+      "categories": ["clothing"]
+    },
     { "kind": "adjective", "adjective": "napínavý", "nouns": ["děj"] },
-    { "kind": "adjective", "adjective": "napsaný", "categories": ["work"] },
+    {
+      "kind": "adjective",
+      "adjective": "napsaný",
+      "nouns": [
+        "báseň",
+        "dopis",
+        "e-mail",
+        "harmonogram",
+        "heslo",
+        "kapitola",
+        "kniha",
+        "óda",
+        "odpověď",
+        "píseň",
+        "pohlednice",
+        "povídka",
+        "poznámka",
+        "práce"
+      ]
+    },
     { "kind": "adjective", "adjective": "národní", "nouns": ["dějepis"] },
     { "kind": "adjective", "adjective": "narozeninový", "nouns": ["dárek"] },
     { "kind": "adjective", "adjective": "násobný", "nouns": ["číslovka"] },
@@ -16369,14 +16363,8 @@
     {
       "kind": "adjective",
       "adjective": "nekomplikovaný",
-      "nouns": [
-        "gramatika",
-        "hádanka",
-        "konstrukce",
-        "mechanismus",
-        "postup",
-        "pravidlo"
-      ]
+      "categories": ["work"],
+      "nouns": ["gramatika", "konstrukce", "mechanismus", "postup", "pravidlo"]
     },
     {
       "kind": "adjective",
@@ -16388,10 +16376,22 @@
         "food",
         "drink",
         "work",
-        "field",
-        "term"
+        "field"
       ],
-      "nouns": ["jazyk"]
+      "nouns": [
+        "adjektivum",
+        "akuzativ",
+        "citoslovce",
+        "dativ",
+        "femininum",
+        "genitiv",
+        "infinitiv",
+        "jazyk",
+        "konjugace",
+        "neutrum",
+        "nominativ",
+        "prepozice"
+      ]
     },
     {
       "kind": "adjective",
@@ -16402,8 +16402,7 @@
     {
       "kind": "adjective",
       "adjective": "nenapsaný",
-      "categories": ["work"],
-      "nouns": ["pravidlo"]
+      "nouns": ["báseň", "dopis", "e-mail", "kapitola", "kniha", "pravidlo"]
     },
     { "kind": "adjective", "adjective": "neomylný", "nouns": ["čich"] },
     {
@@ -16440,8 +16439,8 @@
     {
       "kind": "adjective",
       "adjective": "nešťastný",
-      "categories": ["person"],
-      "nouns": ["den", "konec", "náhoda"]
+      "categories": ["person", "time"],
+      "nouns": ["konec", "náhoda"]
     },
     { "kind": "adjective", "adjective": "neurčitý", "nouns": ["číslovka"] },
     {
@@ -16655,9 +16654,9 @@
     {
       "kind": "adjective",
       "adjective": "ohnutý",
+      "categories": ["tree"],
       "nouns": [
         "aluminium",
-        "borovice",
         "brk",
         "brko",
         "drát",
@@ -16772,10 +16771,10 @@
     {
       "kind": "adjective",
       "adjective": "ostrý",
+      "categories": ["dish"],
       "nouns": [
         "brk",
         "brko",
-        "guláš",
         "hrot",
         "jazyk",
         "kámen",
@@ -16802,7 +16801,8 @@
     {
       "kind": "adjective",
       "adjective": "ovocný",
-      "nouns": ["čaj", "jogurt", "koláč", "náplň", "pivo"]
+      "categories": ["drink"],
+      "nouns": ["jogurt", "koláč", "náplň"]
     },
     { "kind": "adjective", "adjective": "oznamovací", "nouns": ["forma"] },
     { "kind": "adjective", "adjective": "pečený", "nouns": ["česnek"] },
@@ -16834,16 +16834,8 @@
     {
       "kind": "adjective",
       "adjective": "perský",
-      "nouns": [
-        "báseň",
-        "civilizace",
-        "jazyk",
-        "koberec",
-        "kocour",
-        "kočička",
-        "kočka",
-        "literatura"
-      ]
+      "categories": ["person", "artwork"],
+      "nouns": ["civilizace", "jazyk", "koberec", "kocour", "kočička", "kočka"]
     },
     {
       "kind": "adjective",
@@ -16865,30 +16857,21 @@
       "adjective": "plastický",
       "nouns": ["hmota", "chirurgie"]
     },
-    { "kind": "adjective", "adjective": "plavý", "nouns": ["dívka", "hříbě"] },
+    {
+      "kind": "adjective",
+      "adjective": "plavý",
+      "categories": ["person"],
+      "nouns": ["hříbě"]
+    },
     { "kind": "adjective", "adjective": "pletený", "categories": ["clothing"] },
     {
       "kind": "adjective",
       "adjective": "plný",
-      "categories": ["vehicle", "building"],
+      "categories": ["container", "vehicle", "building"],
       "nouns": [
-        "aktovka",
-        "akvárium",
-        "batoh",
         "břicho",
-        "díže",
-        "dřez",
         "hadice",
-        "hrnec",
-        "kanystr",
-        "konev",
-        "kořenka",
-        "koš",
-        "košík",
         "koupaliště",
-        "krabička",
-        "kufr",
-        "láhev",
         "mucholapka",
         "nástupiště",
         "parkoviště",
@@ -16931,13 +16914,11 @@
     {
       "kind": "adjective",
       "adjective": "pokažený",
-      "categories": ["vehicle"],
+      "categories": ["vehicle", "dish", "day"],
       "nouns": [
-        "den",
         "dovolená",
         "hodiny",
         "hydrant",
-        "jídlo",
         "kolo",
         "konzerva",
         "maso",
@@ -17072,7 +17053,8 @@
     {
       "kind": "adjective",
       "adjective": "průhledný",
-      "nouns": ["akvárium", "dveře", "fólie"]
+      "categories": ["container"],
+      "nouns": ["dveře", "fólie"]
     },
     {
       "kind": "adjective",
@@ -17121,7 +17103,8 @@
     {
       "kind": "adjective",
       "adjective": "připravený",
-      "nouns": ["jídlo", "oběd", "odpověď", "pokoj", "postel", "prezentace"]
+      "categories": ["food"],
+      "nouns": ["odpověď", "pokoj", "postel", "prezentace"]
     },
     { "kind": "adjective", "adjective": "přirozený", "nouns": ["číslo"] },
     {
@@ -17157,9 +17140,9 @@
     {
       "kind": "adjective",
       "adjective": "regionální",
+      "categories": ["role"],
       "nouns": [
         "autonomie",
-        "autor",
         "banka",
         "centrum",
         "divadlo",
@@ -17169,8 +17152,7 @@
         "literatura",
         "nemocnice",
         "noviny",
-        "organizace",
-        "politik"
+        "organizace"
       ]
     },
     { "kind": "adjective", "adjective": "rodný", "nouns": ["číslo"] },
@@ -17178,9 +17160,15 @@
     {
       "kind": "adjective",
       "adjective": "romantický",
-      "nouns": ["báseň", "fantazie", "film", "píseň"]
+      "categories": ["artwork"],
+      "nouns": ["fantazie"]
     },
-    { "kind": "adjective", "adjective": "rozechvělý", "nouns": ["hlas"] },
+    {
+      "kind": "adjective",
+      "adjective": "rozechvělý",
+      "categories": ["person"],
+      "nouns": ["hlas"]
+    },
     { "kind": "adjective", "adjective": "rozkazovací", "nouns": ["forma"] },
     { "kind": "adjective", "adjective": "rozpuštěný", "nouns": ["čokoláda"] },
     {
@@ -17212,7 +17200,7 @@
     {
       "kind": "adjective",
       "adjective": "rychlý",
-      "categories": ["vehicle"],
+      "categories": ["vehicle", "dish"],
       "nouns": [
         "asimilace",
         "běh",
@@ -17230,7 +17218,6 @@
         "konec",
         "likvidace",
         "lyžař",
-        "oběd",
         "obrat",
         "odjezd",
         "odpověď",
@@ -17256,19 +17243,8 @@
     {
       "kind": "adjective",
       "adjective": "římský",
-      "nouns": [
-        "autor",
-        "cesta",
-        "civilizace",
-        "divadlo",
-        "doba",
-        "historie",
-        "chrám",
-        "kostel",
-        "legenda",
-        "literatura",
-        "právo"
-      ]
+      "categories": ["person", "building", "artwork"],
+      "nouns": ["cesta", "civilizace", "doba", "historie", "právo"]
     },
     { "kind": "adjective", "adjective": "sanitární", "nouns": ["den"] },
     {
@@ -17285,7 +17261,8 @@
     {
       "kind": "adjective",
       "adjective": "severoamerický",
-      "nouns": ["hokej", "kontinent", "literatura"]
+      "categories": ["artwork"],
+      "nouns": ["hokej", "kontinent"]
     },
     {
       "kind": "adjective",
@@ -17414,20 +17391,13 @@
     {
       "kind": "adjective",
       "adjective": "smutný",
-      "categories": ["person"],
+      "categories": ["person", "time", "artwork"],
       "nouns": [
-        "báseň",
-        "den",
         "dopis",
-        "film",
         "historie",
         "hlas",
         "hudba",
-        "chvíle",
         "konec",
-        "píseň",
-        "písnička",
-        "pohádka",
         "pohled",
         "pravda"
       ]
@@ -17441,15 +17411,13 @@
     {
       "kind": "adjective",
       "adjective": "spadlý",
+      "categories": ["tree"],
       "nouns": [
-        "borovice",
-        "bříza",
         "drát",
         "hruška",
         "hvězda",
         "jablíčko",
         "jablko",
-        "jedle",
         "kámen",
         "květ",
         "letadlo",
@@ -17479,7 +17447,8 @@
     {
       "kind": "adjective",
       "adjective": "sportovní",
-      "nouns": ["časopis", "čepice"]
+      "categories": ["clothing"],
+      "nouns": ["časopis"]
     },
     {
       "kind": "adjective",
@@ -17552,15 +17521,8 @@
     {
       "kind": "adjective",
       "adjective": "strohý",
-      "nouns": [
-        "dopis",
-        "e-mail",
-        "estetika",
-        "kritika",
-        "místnost",
-        "odpověď",
-        "poznámka"
-      ]
+      "categories": ["work"],
+      "nouns": ["estetika", "místnost"]
     },
     {
       "kind": "adjective",
@@ -17600,14 +17562,11 @@
     {
       "kind": "adjective",
       "adjective": "studený",
-      "categories": ["drink", "building", "water"],
+      "categories": ["dish", "drink", "building", "water", "day"],
       "nouns": [
-        "den",
         "hlas",
         "jaro",
         "jeskyně",
-        "jídlo",
-        "jitro",
         "jogurt",
         "kámen",
         "klobása",
@@ -17619,18 +17578,21 @@
         "meloun",
         "mlha",
         "nářez",
-        "noc",
         "nos",
         "párek",
         "podlaha",
         "pohled",
-        "polévka",
         "postel"
       ]
     },
     { "kind": "adjective", "adjective": "sudý", "nouns": ["číslo"] },
     { "kind": "adjective", "adjective": "sušený", "nouns": ["česnek"] },
-    { "kind": "adjective", "adjective": "svatební", "nouns": ["dárek"] },
+    {
+      "kind": "adjective",
+      "adjective": "svatební",
+      "categories": ["clothing"],
+      "nouns": ["dárek"]
+    },
     {
       "kind": "adjective",
       "adjective": "svatý",
@@ -17657,7 +17619,12 @@
       "adjective": "sympatický",
       "categories": ["person"]
     },
-    { "kind": "adjective", "adjective": "široký", "nouns": ["čelo"] },
+    {
+      "kind": "adjective",
+      "adjective": "široký",
+      "categories": ["vehicle", "water"],
+      "nouns": ["čelo"]
+    },
     { "kind": "adjective", "adjective": "školní", "nouns": ["dějepis"] },
     {
       "kind": "adjective",
@@ -17703,8 +17670,8 @@
     {
       "kind": "adjective",
       "adjective": "štíhlý",
-      "categories": ["person"],
-      "nouns": ["borovice", "bříza", "chrt", "jedle", "krk", "linie"]
+      "categories": ["person", "tree"],
+      "nouns": ["chrt", "krk", "linie"]
     },
     { "kind": "adjective", "adjective": "švýcarský", "categories": ["food"] },
     {
@@ -17730,56 +17697,44 @@
     {
       "kind": "adjective",
       "adjective": "telecí",
-      "nouns": ["guláš", "kůže", "maso", "párek"]
+      "categories": ["dish"],
+      "nouns": ["kůže", "maso", "párek"]
     },
     { "kind": "adjective", "adjective": "telefonní", "nouns": ["číslo"] },
     {
       "kind": "adjective",
       "adjective": "teplý",
-      "categories": ["clothing", "drink", "building", "water"],
+      "categories": ["clothing", "dish", "drink", "building", "water", "day"],
       "nouns": [
-        "den",
-        "guláš",
         "hlas",
         "chléb",
         "jaro",
-        "jídlo",
         "kámen",
         "koláč",
-        "lečo",
         "léto",
-        "noc",
-        "oběd",
-        "odpoledne",
         "párek",
         "peřinka",
         "písek",
         "podlaha",
         "pohanka",
-        "polévka",
         "postel"
       ]
     },
     {
       "kind": "adjective",
       "adjective": "těžký",
-      "categories": ["thing", "vehicle"],
+      "categories": ["thing", "vehicle", "time"],
       "nouns": [
         "běh",
         "biologie",
         "cesta",
         "cvičení",
-        "čas",
         "dějepis",
-        "den",
-        "doba",
         "gramatika",
         "hádanka",
         "havárie",
         "chůze",
-        "chvíle",
         "jazyk",
-        "období",
         "otázka",
         "pochod",
         "práce",
@@ -17789,18 +17744,8 @@
     {
       "kind": "adjective",
       "adjective": "tichý",
-      "categories": ["person", "building", "area", "water"],
-      "nouns": [
-        "hlas",
-        "hudba",
-        "chichot",
-        "jitro",
-        "konec",
-        "místo",
-        "noc",
-        "odpoledne",
-        "poledne"
-      ]
+      "categories": ["person", "building", "area", "water", "time"],
+      "nouns": ["hlas", "hudba", "chichot", "konec", "místo"]
     },
     { "kind": "adjective", "adjective": "titánský", "nouns": ["obr"] },
     {
@@ -17874,7 +17819,8 @@
     {
       "kind": "adjective",
       "adjective": "úchvatný",
-      "nouns": ["div", "duha", "jeskyně"]
+      "categories": ["area", "water", "phenomenon"],
+      "nouns": ["div"]
     },
     {
       "kind": "adjective",
@@ -17942,13 +17888,13 @@
     {
       "kind": "adjective",
       "adjective": "vařený",
+      "categories": ["dish"],
       "nouns": [
         "brambor",
         "cibule",
         "hrách",
         "hruška",
         "husa",
-        "jídlo",
         "kachna",
         "káva",
         "klobása",
@@ -17967,16 +17913,8 @@
     {
       "kind": "adjective",
       "adjective": "vážný",
-      "categories": ["person"],
-      "nouns": [
-        "film",
-        "havárie",
-        "hlas",
-        "chyba",
-        "nebezpečí",
-        "potíž",
-        "problém"
-      ]
+      "categories": ["person", "artwork"],
+      "nouns": ["havárie", "hlas", "chyba", "nebezpečí", "potíž", "problém"]
     },
     { "kind": "adjective", "adjective": "vědecký", "nouns": ["časopis"] },
     {
@@ -17987,7 +17925,19 @@
     {
       "kind": "adjective",
       "adjective": "velikánský",
-      "nouns": ["akvárium", "bagr", "batoh", "brouk", "břicho", "obr"]
+      "categories": [
+        "animal",
+        "plant",
+        "thing",
+        "vehicle",
+        "building",
+        "area",
+        "site",
+        "water",
+        "trouble",
+        "phenomenon"
+      ],
+      "nouns": ["břicho", "obr"]
     },
     {
       "kind": "adjective",
@@ -18005,6 +17955,7 @@
         "site",
         "water",
         "event",
+        "work",
         "trouble",
         "phenomenon"
       ],
@@ -18016,7 +17967,6 @@
         "domácnost",
         "fantazie",
         "halas",
-        "hit",
         "hlt",
         "chuť",
         "chyba",
@@ -18028,7 +17978,6 @@
         "meloun",
         "mrkev",
         "naděje",
-        "nápis",
         "nedorozumění",
         "nesmysl",
         "omyl",
@@ -18036,7 +17985,6 @@
         "peníze",
         "podíl",
         "pohroma",
-        "pochvala",
         "pomoc",
         "privilegium"
       ]
@@ -18044,7 +17992,8 @@
     {
       "kind": "adjective",
       "adjective": "vepřový",
-      "nouns": ["guláš", "klobása", "kůže", "lůj", "maso", "párek"]
+      "categories": ["dish"],
+      "nouns": ["klobása", "kůže", "lůj", "maso", "párek"]
     },
     {
       "kind": "adjective",
@@ -18054,18 +18003,8 @@
     {
       "kind": "adjective",
       "adjective": "veselý",
-      "categories": ["person"],
-      "nouns": [
-        "báseň",
-        "den",
-        "halas",
-        "hlas",
-        "hudba",
-        "oslava",
-        "píseň",
-        "písnička",
-        "pohádka"
-      ]
+      "categories": ["person", "time", "artwork", "sound"],
+      "nouns": ["oslava"]
     },
     {
       "kind": "adjective",
@@ -18103,9 +18042,15 @@
     {
       "kind": "adjective",
       "adjective": "volný",
-      "nouns": ["čas", "den", "chvíle", "místo", "pád"]
+      "categories": ["day"],
+      "nouns": ["čas", "chvíle", "místo", "pád"]
     },
-    { "kind": "adjective", "adjective": "vrásčitý", "nouns": ["čelo"] },
+    {
+      "kind": "adjective",
+      "adjective": "vrásčitý",
+      "categories": ["person"],
+      "nouns": ["čelo"]
+    },
     { "kind": "adjective", "adjective": "vtělený", "nouns": ["ďábel"] },
     {
       "kind": "adjective",
@@ -18139,11 +18084,9 @@
     {
       "kind": "adjective",
       "adjective": "vysoký",
-      "categories": ["person"],
+      "categories": ["person", "tree"],
       "nouns": [
-        "borovice",
         "břeh",
-        "bříza",
         "cíl",
         "čelo",
         "dluh",
@@ -18151,10 +18094,8 @@
         "hora",
         "hřad",
         "hypotéka",
-        "jedle",
         "kvalita",
         "ohrada",
-        "osika",
         "podíl",
         "pohoří",
         "práh"
@@ -18197,53 +18138,43 @@
     {
       "kind": "adjective",
       "adjective": "zahraniční",
+      "categories": ["role", "vehicle", "artwork"],
       "nouns": [
-        "auto",
-        "autobus",
-        "automobil",
-        "automobilista",
-        "autor",
         "banka",
-        "biolog",
-        "bohemista",
         "bohemistika",
         "cesta",
         "časopis",
         "dluh",
-        "docent",
-        "doktor",
-        "doktorka",
         "dovolená",
-        "ekonom",
         "germanistika",
         "habilitace",
-        "host",
-        "kolega",
-        "kolegyně",
         "konference",
-        "lékař",
-        "lektor",
         "lektorát",
-        "literatura",
         "návštěva",
         "obchod",
         "organizace",
-        "politik",
-        "polonistika",
-        "posluchač",
-        "profesor"
+        "polonistika"
       ]
     },
     {
       "kind": "adjective",
       "adjective": "zahřátý",
-      "nouns": ["auto", "kámen", "mléko", "pokoj", "polévka", "postel"]
+      "categories": ["dish"],
+      "nouns": ["auto", "kámen", "mléko", "pokoj", "postel"]
     },
     {
       "kind": "adjective",
       "adjective": "zajímavý",
-      "categories": ["person", "event", "work", "field", "term", "idea"],
-      "nouns": ["antikvariát", "děj", "den", "individualita", "problém"]
+      "categories": [
+        "person",
+        "event",
+        "time",
+        "work",
+        "field",
+        "term",
+        "idea"
+      ],
+      "nouns": ["antikvariát", "děj", "individualita", "problém"]
     },
     {
       "kind": "adjective",
@@ -18313,19 +18244,17 @@
     {
       "kind": "adjective",
       "adjective": "zdravý",
-      "categories": ["person", "animal"],
-      "nouns": ["jídlo", "jogurt", "mysl", "organismus", "potravina"]
+      "categories": ["person", "animal", "food"],
+      "nouns": ["mysl", "organismus"]
     },
     {
       "kind": "adjective",
       "adjective": "zelený",
-      "categories": ["thing", "vehicle", "clothing"],
+      "categories": ["tree", "thing", "vehicle", "clothing"],
       "nouns": [
-        "borovice",
         "brambor",
         "brouk",
         "břeh",
-        "bříza",
         "čaj",
         "čtvrtek",
         "dřevo",
@@ -18336,7 +18265,6 @@
         "jablíčko",
         "jablko",
         "jahoda",
-        "jedle",
         "křovina",
         "les",
         "liána",
@@ -18350,21 +18278,17 @@
     {
       "kind": "adjective",
       "adjective": "zimní",
-      "categories": ["clothing"],
+      "categories": ["clothing", "day"],
       "nouns": [
         "aktivita",
         "běh",
         "čas",
-        "den",
         "dovolená",
         "chlad",
-        "jitro",
         "měsíc",
         "móda",
         "mrazík",
-        "noc",
         "období",
-        "odpoledne",
         "prázdniny"
       ]
     },
@@ -18378,17 +18302,8 @@
     {
       "kind": "adjective",
       "adjective": "známý",
-      "categories": ["person", "work"],
-      "nouns": [
-        "antikvariát",
-        "banka",
-        "bar",
-        "divadlo",
-        "gymnázium",
-        "jméno",
-        "kavárna",
-        "klub"
-      ]
+      "categories": ["person", "building", "work"],
+      "nouns": ["gymnázium", "jméno"]
     },
     {
       "kind": "adjective",
@@ -18404,21 +18319,34 @@
     {
       "kind": "adjective",
       "adjective": "ztracený",
-      "categories": ["animal", "thing"],
+      "categories": ["animal"],
       "nouns": [
+        "aktovka",
+        "batoh",
         "civilizace",
         "cizinec",
         "dítě",
         "dívka",
+        "dopis",
         "e-mail",
+        "fotografie",
         "haléř",
         "heslo",
         "horolezec",
+        "klíč",
+        "kniha",
+        "kufr",
+        "legitimace",
+        "lístek",
         "loď",
+        "mapa",
         "město",
         "mládí",
+        "mobil",
+        "náušnice",
         "ostrov",
-        "peníze"
+        "peníze",
+        "pero"
       ]
     },
     {
@@ -18429,21 +18357,8 @@
     {
       "kind": "adjective",
       "adjective": "ztuchlý",
-      "nouns": [
-        "hospoda",
-        "chips",
-        "chléb",
-        "chlév",
-        "jídlo",
-        "koberec",
-        "máslo",
-        "maso",
-        "místnost",
-        "mouka",
-        "pokoj",
-        "potravina",
-        "prádlo"
-      ]
+      "categories": ["food"],
+      "nouns": ["hospoda", "chlév", "koberec", "místnost", "pokoj", "prádlo"]
     },
     {
       "kind": "adjective",

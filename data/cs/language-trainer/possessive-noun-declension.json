@@ -27,7 +27,7 @@
       "kind": "noun",
       "prompt": "advokát",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "advokát" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "advokáta" }] },
@@ -67,7 +67,7 @@
       "kind": "noun",
       "prompt": "aktovka",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "aktovka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "aktovky" }] },
@@ -107,7 +107,7 @@
       "kind": "noun",
       "prompt": "akvárium",
       "gender": "s.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "akvárium" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "akvária" }] },
@@ -345,7 +345,7 @@
       "kind": "noun",
       "prompt": "automobilista",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "automobilista" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "automobilisty" }] },
@@ -385,7 +385,7 @@
       "kind": "noun",
       "prompt": "autor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "autor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "autora" }] },
@@ -445,7 +445,7 @@
       "kind": "noun",
       "prompt": "bakalář",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bakalář" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "bakaláře" }] },
@@ -511,7 +511,7 @@
       "kind": "noun",
       "prompt": "báseň",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "báseň" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "básně" }] },
@@ -531,7 +531,7 @@
       "kind": "noun",
       "prompt": "batoh",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "batoh" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "batohu" }] },
@@ -594,7 +594,7 @@
       "kind": "noun",
       "prompt": "biolog",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "biolog" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "biologa" }] },
@@ -700,7 +700,7 @@
       "kind": "noun",
       "prompt": "bohemista",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bohemista" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "bohemisty" }] },
@@ -740,7 +740,7 @@
       "kind": "noun",
       "prompt": "borovice",
       "gender": "ž.",
-      "categories": ["plant"],
+      "categories": ["plant", "tree"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "borovice" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "borovice" }] },
@@ -954,7 +954,7 @@
       "kind": "noun",
       "prompt": "bříza",
       "gender": "ž.",
-      "categories": ["plant"],
+      "categories": ["plant", "tree"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bříza" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "břízy" }] },
@@ -1037,7 +1037,7 @@
       "kind": "noun",
       "prompt": "ceremoniář",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ceremoniář" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "ceremoniáře" }] },
@@ -1619,7 +1619,7 @@
       "kind": "noun",
       "prompt": "čtvrtek",
       "gender": "m. neživ.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "čtvrtek" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "čtvrtka" }] },
@@ -1811,7 +1811,7 @@
       "kind": "noun",
       "prompt": "děkan",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "děkan" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "děkana" }] },
@@ -1834,7 +1834,7 @@
       "kind": "noun",
       "prompt": "den",
       "gender": "m. neživ.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "den" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "dne" }] },
@@ -1953,7 +1953,7 @@
       "kind": "noun",
       "prompt": "díže",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "díže" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "díže" }] },
@@ -2013,7 +2013,7 @@
       "kind": "noun",
       "prompt": "docent",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "docent" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "docenta" }] },
@@ -2033,7 +2033,7 @@
       "kind": "noun",
       "prompt": "doktor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "doktor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "doktora" }] },
@@ -2053,7 +2053,7 @@
       "kind": "noun",
       "prompt": "doktorka",
       "gender": "ž.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "doktorka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "doktorky" }] },
@@ -2093,7 +2093,7 @@
       "kind": "noun",
       "prompt": "dominikán",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "dominikán" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "dominikána" }] },
@@ -2177,7 +2177,7 @@
       "prompt": "dóže",
       "gender": "m. živ.",
       "pluralGender": "s.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "dóže" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "dóžete" }] },
@@ -2263,7 +2263,7 @@
       "kind": "noun",
       "prompt": "dřez",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "dřez" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "dřezu" }] },
@@ -2443,7 +2443,7 @@
       "kind": "noun",
       "prompt": "ekonom",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ekonom" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "ekonoma" }] },
@@ -2657,7 +2657,7 @@
       "kind": "noun",
       "prompt": "film",
       "gender": "m. neživ.",
-      "categories": ["work"],
+      "categories": ["work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "film" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "filmu" }] },
@@ -2803,7 +2803,7 @@
       "kind": "noun",
       "prompt": "fotografie",
       "gender": "ž.",
-      "categories": ["thing", "work"],
+      "categories": ["thing", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "fotografie" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "fotografie" }] },
@@ -2843,7 +2843,7 @@
       "kind": "noun",
       "prompt": "fyzik",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "fyzik" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "fyzika" }] },
@@ -2906,7 +2906,7 @@
       "kind": "noun",
       "prompt": "generálmajor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "generálmajor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "generálmajora" }] },
@@ -3092,7 +3092,7 @@
       "kind": "noun",
       "prompt": "guláš",
       "gender": "m. neživ.",
-      "categories": ["food"],
+      "categories": ["food", "dish"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "guláš" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "guláše" }] },
@@ -3212,7 +3212,7 @@
       "kind": "noun",
       "prompt": "hajný",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hajný" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hajného" }] },
@@ -3529,7 +3529,7 @@
       "kind": "noun",
       "prompt": "herec",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "herec" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "herce" }] },
@@ -3555,7 +3555,7 @@
       "kind": "noun",
       "prompt": "herečka",
       "gender": "ž.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "herečka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "herečky" }] },
@@ -3641,7 +3641,7 @@
       "kind": "noun",
       "prompt": "hit",
       "gender": "m. neživ.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hit" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hitu" }] },
@@ -3904,7 +3904,7 @@
       "kind": "noun",
       "prompt": "holič",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "holič" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "holiče" }] },
@@ -3970,7 +3970,7 @@
       "kind": "noun",
       "prompt": "horník",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "horník" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "horníka" }] },
@@ -3990,7 +3990,7 @@
       "kind": "noun",
       "prompt": "horolezec",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "horolezec" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "horolezce" }] },
@@ -4042,7 +4042,7 @@
       "kind": "noun",
       "prompt": "host",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "host" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hosta" }] },
@@ -4105,7 +4105,7 @@
       "kind": "noun",
       "prompt": "houslista",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "houslista" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "houslisty" }] },
@@ -4125,7 +4125,7 @@
       "kind": "noun",
       "prompt": "hra",
       "gender": "ž.",
-      "categories": ["event", "work"],
+      "categories": ["event", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hra" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hry" }] },
@@ -4159,7 +4159,7 @@
       "kind": "noun",
       "prompt": "hráč",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hráč" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hráče" }] },
@@ -4254,7 +4254,7 @@
       "kind": "noun",
       "prompt": "hrnec",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hrnec" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hrnce" }] },
@@ -4561,7 +4561,7 @@
       "kind": "noun",
       "prompt": "hudebník",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hudebník" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hudebníka" }] },
@@ -4879,7 +4879,7 @@
       "kind": "noun",
       "prompt": "chemik",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chemik" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "chemika" }] },
@@ -5480,7 +5480,7 @@
       "kind": "noun",
       "prompt": "jedle",
       "gender": "ž.",
-      "categories": ["plant"],
+      "categories": ["plant", "tree"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "jedle" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "jedle" }] },
@@ -5606,7 +5606,7 @@
       "kind": "noun",
       "prompt": "jídlo",
       "gender": "s.",
-      "categories": ["food"],
+      "categories": ["food", "dish"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "jídlo" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "jídla" }] },
@@ -5629,7 +5629,7 @@
       "kind": "noun",
       "prompt": "jitro",
       "gender": "s.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "jitro" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "jitra" }] },
@@ -5838,7 +5838,7 @@
       "kind": "noun",
       "prompt": "kanystr",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kanystr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kanystru" }] },
@@ -6216,7 +6216,7 @@
       "kind": "noun",
       "prompt": "kniha",
       "gender": "ž.",
-      "categories": ["thing", "work"],
+      "categories": ["thing", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kniha" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "knihy" }] },
@@ -6376,7 +6376,7 @@
       "kind": "noun",
       "prompt": "kolega",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kolega" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kolegy" }] },
@@ -6396,7 +6396,7 @@
       "kind": "noun",
       "prompt": "kolegyně",
       "gender": "ž.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kolegyně" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kolegyně" }] },
@@ -6459,7 +6459,7 @@
       "kind": "noun",
       "prompt": "kominík",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kominík" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kominíka" }] },
@@ -6582,7 +6582,7 @@
       "kind": "noun",
       "prompt": "konev",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "konev" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "konve" }] },
@@ -6800,7 +6800,7 @@
       "kind": "noun",
       "prompt": "kořenka",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kořenka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kořenky" }] },
@@ -6869,7 +6869,7 @@
       "kind": "noun",
       "prompt": "koš",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "koš" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "koše" }] },
@@ -6889,7 +6889,7 @@
       "kind": "noun",
       "prompt": "košík",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "košík" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "košíku" }] },
@@ -7078,7 +7078,7 @@
       "kind": "noun",
       "prompt": "krabička",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "krabička" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "krabičky" }] },
@@ -7393,7 +7393,7 @@
       "kind": "noun",
       "prompt": "kufr",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kufr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kufru" }] },
@@ -7413,7 +7413,7 @@
       "kind": "noun",
       "prompt": "kufřík",
       "gender": "m. neživ.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kufřík" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kufříku" }] },
@@ -7676,7 +7676,7 @@
       "kind": "noun",
       "prompt": "láhev",
       "gender": "ž.",
-      "categories": ["thing"],
+      "categories": ["thing", "container"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "láhev" }] },
         {
@@ -7786,7 +7786,7 @@
       "kind": "noun",
       "prompt": "lečo",
       "gender": "s.",
-      "categories": ["food"],
+      "categories": ["food", "dish"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lečo" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "leča" }] },
@@ -7806,7 +7806,7 @@
       "kind": "noun",
       "prompt": "legenda",
       "gender": "ž.",
-      "categories": ["work"],
+      "categories": ["work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "legenda" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "legendy" }] },
@@ -7866,7 +7866,7 @@
       "kind": "noun",
       "prompt": "lékař",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lékař" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "lékaře" }] },
@@ -7892,7 +7892,7 @@
       "kind": "noun",
       "prompt": "lektor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lektor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "lektora" }] },
@@ -8147,7 +8147,7 @@
       "kind": "noun",
       "prompt": "literatura",
       "gender": "ž.",
-      "categories": ["field", "work"],
+      "categories": ["work", "artwork", "field"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "literatura" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "literatury" }] },
@@ -8425,7 +8425,7 @@
       "kind": "noun",
       "prompt": "lyžař",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lyžař" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "lyžaře" }] },
@@ -8543,7 +8543,7 @@
       "kind": "noun",
       "prompt": "magistr",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "magistr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "magistra" }] },
@@ -9032,7 +9032,7 @@
       "kind": "noun",
       "prompt": "ministr",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "ministr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "ministra" }] },
@@ -9112,7 +9112,7 @@
       "kind": "noun",
       "prompt": "místodržitel",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "místodržitel" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "místodržitele" }] },
@@ -9144,7 +9144,7 @@
       "kind": "noun",
       "prompt": "místopředseda",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "místopředseda" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "místopředsedy" }] },
@@ -9164,7 +9164,7 @@
       "kind": "noun",
       "prompt": "mistr",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mistr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "mistra" }] },
@@ -10320,7 +10320,7 @@
       "kind": "noun",
       "prompt": "noc",
       "gender": "ž.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "noc" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "noci" }] },
@@ -10466,7 +10466,7 @@
       "kind": "noun",
       "prompt": "oběd",
       "gender": "m. neživ.",
-      "categories": ["event", "food"],
+      "categories": ["food", "dish", "event"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "oběd" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "oběda" }] },
@@ -10635,7 +10635,7 @@
       "kind": "noun",
       "prompt": "obraz",
       "gender": "m. neživ.",
-      "categories": ["thing", "work"],
+      "categories": ["thing", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "obraz" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "obrazu" }] },
@@ -10658,7 +10658,7 @@
       "kind": "noun",
       "prompt": "obrázek",
       "gender": "m. neživ.",
-      "categories": ["thing", "work"],
+      "categories": ["thing", "work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "obrázek" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "obrázku" }] },
@@ -10736,7 +10736,7 @@
       "kind": "noun",
       "prompt": "óda",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "óda" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "ódy" }] },
@@ -10819,7 +10819,7 @@
       "kind": "noun",
       "prompt": "odpoledne",
       "gender": "s.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "odpoledne" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "odpoledne" }] },
@@ -11051,7 +11051,7 @@
       "kind": "noun",
       "prompt": "opera",
       "gender": "ž.",
-      "categories": ["building", "work", "sound"],
+      "categories": ["building", "work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "opera" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "opery" }] },
@@ -11174,7 +11174,7 @@
       "kind": "noun",
       "prompt": "osika",
       "gender": "ž.",
-      "categories": ["plant"],
+      "categories": ["plant", "tree"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "osika" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "osiky" }] },
@@ -11672,7 +11672,7 @@
       "kind": "noun",
       "prompt": "pátek",
       "gender": "m. neživ.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pátek" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "pátku" }] },
@@ -11903,7 +11903,7 @@
       "kind": "noun",
       "prompt": "pirát",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pirát" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "piráta" }] },
@@ -11943,7 +11943,7 @@
       "kind": "noun",
       "prompt": "píseň",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "píseň" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "písně" }] },
@@ -11983,7 +11983,7 @@
       "kind": "noun",
       "prompt": "písnička",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "písnička" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "písničky" }] },
@@ -12172,7 +12172,7 @@
       "kind": "noun",
       "prompt": "pohádka",
       "gender": "ž.",
-      "categories": ["work", "sound"],
+      "categories": ["work", "artwork", "sound"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pohádka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "pohádky" }] },
@@ -12492,7 +12492,7 @@
       "kind": "noun",
       "prompt": "poledne",
       "gender": "s.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poledne" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "poledne" }] },
@@ -12512,7 +12512,7 @@
       "kind": "noun",
       "prompt": "polévka",
       "gender": "ž.",
-      "categories": ["food"],
+      "categories": ["food", "dish"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "polévka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "polévky" }] },
@@ -12572,7 +12572,7 @@
       "kind": "noun",
       "prompt": "politik",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "politik" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "politika" }] },
@@ -12701,7 +12701,7 @@
       "kind": "noun",
       "prompt": "pondělí",
       "gender": "s.",
-      "categories": ["time"],
+      "categories": ["time", "day"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pondělí" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "pondělí" }] },
@@ -12741,7 +12741,7 @@
       "kind": "noun",
       "prompt": "posluchač",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "posluchač" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "posluchače" }] },
@@ -12873,7 +12873,7 @@
       "kind": "noun",
       "prompt": "poštmistr",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "poštmistr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "poštmistra" }] },
@@ -13025,7 +13025,7 @@
       "kind": "noun",
       "prompt": "povídka",
       "gender": "ž.",
-      "categories": ["work"],
+      "categories": ["work", "artwork"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "povídka" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "povídky" }] },
@@ -13471,7 +13471,7 @@
       "kind": "noun",
       "prompt": "profesionál",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "profesionál" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "profesionála" }] },
@@ -13491,7 +13491,7 @@
       "kind": "noun",
       "prompt": "profesor",
       "gender": "m. živ.",
-      "categories": ["person"],
+      "categories": ["person", "role"],
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "profesor" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "profesora" }] },
