@@ -242,10 +242,10 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
     "nouns": ["pes"] }, …]`. An adjective has `categories` (the ids of the categories it fits, each once), `nouns` (the
     nouns of the noun list it names, each once) or both, and never neither; a key with nothing to hold is left out,
     not left empty. It fits the nouns it names and the nouns one of whose categories it fits (the fit rule, above).
-    Only this join and the report read it. Today every adjective names its nouns and none has `categories`: the list
-    was converted from the adjectives that each noun of the noun list used to carry, so a noun is fitted by exactly the
-    adjectives that were picked for it by hand. It is in Czech alphabetical order, and each adjective names its nouns
-    in noun list order. Giving the adjectives their categories is the owner's (#35).
+    Only this join and the report read it. It was converted from the adjectives that each noun of the noun list used
+    to carry, so at first every adjective named the nouns picked for it by hand and none had `categories`. Giving the
+    adjectives their categories is #35: 204 of the 426 have some so far. It is in Czech alphabetical order, and each
+    adjective names its nouns in noun list order.
   - **`cs/prirucka/noun-declension`**: the cells and gender of each noun of the noun list;
     **`cs/prirucka/verb-present-tense`**: the forms of the governing verbs.
   - **The governing verbs**, `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` (one module per learned
@@ -338,8 +338,7 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   no noun: it names none, and no noun has a category it fits (water)`), then every adjective that **names nouns its
   `categories` already fit**, with how many they are and the command that removes them (`adjective "hodný" names 28
   nouns that its categories already fit. Run: npm run report:cs:sentences -- --prune`; see *The report*, below). Each
-  kind is in adjective list order. While no adjective has `categories`, there is neither: every adjective names at
-  least one noun, and fits its nouns by naming them alone.
+  kind is in adjective list order.
 - **Demonstratives with nouns** (`data/cs/language-trainer/demonstrative-noun-declension.json`, `manual: true`): a
   joined dataset too, made by `npm run join:cs:demonstratives` from the inputs of adjectives with nouns that the
   sentence quizzes share: the noun list, `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the same
@@ -427,7 +426,7 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   instead: it removes from each adjective's `nouns` the nouns that its `categories` already fit, and the `nouns` key
   when none is left. That changes no round: those nouns are fitted all the same. The list is laid out by Prettier and
   replaced in one step, like a joined dataset; nothing else in it changes (an entry keeps its other keys, each in its
-  place), and when there is nothing to remove, as while no adjective has `categories`, the file is not written at all.
+  place), and when there is nothing to remove, the file is not written at all.
   It says what it removed, `Pruned lists/cs/sentence-adjectives.json: removed 19 noun(s) from 2 adjective(s).`, then
   each adjective with its number, then `Run: npm run join:cs:adjectives`, because the dataset holds each adjective's
   nouns too and is now out of step.

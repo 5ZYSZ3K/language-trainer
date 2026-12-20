@@ -8,8 +8,8 @@ So a category on a noun is a promise. Every governing verb and every adjective t
 with that noun: `pomáhat` with every `person`, `bydlet v` with every `building`, `hodný` with every `animal`.
 
 Status: this is the list of #30, with `sound` added by #32: 26 categories. The joins and the sentence quizzes read a
-noun's categories (#31), and the governing verbs name theirs (#32). No adjective names a category yet, so an adjective
-still fits only the nouns it names: giving the adjectives their categories is #35. `npm run report:cs:sentences` prints
+noun's categories (#31), and the governing verbs name theirs (#32). The adjectives are getting theirs in #35: 204 of
+the 426 name some so far, and the others still fit only the nouns they name. `npm run report:cs:sentences` prints
 what the lists hold, to choose them from (see the README, _Data_).
 
 ## The list
@@ -139,8 +139,9 @@ what the lists hold, to choose them from (see the README, _Data_).
   right, a doctrine (`pravidlo`, `cíl`, `postup`, `pohled`, `právo`, `komunismus`). It fits if `Souhlasím s …` and
   `Rozumím …` both read well. A word one understands but does not agree with is a `term` (`pojem`), a movement in the
   arts is a `field` (`poetismus`), and a good state or a quality has no category (`zdraví`, `klid`, `pravda`).
-  `mechanismus` is `thing` and `idea`. No adjective fits an `idea` as a whole: `základní`, `hlavní` and `správný` each
-  fit about half of them.
+  `mechanismus` is `thing` and `idea`. No adjective of meaning fits an `idea` as a whole (`základní`, `hlavní` and
+  `správný` each fit about half of them); the adjectives of order and of judgment do (`další`, `poslední`, `dobrý`,
+  `zajímavý`).
 
 ### Trouble, amounts, the sky and sounds
 
