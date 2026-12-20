@@ -7,8 +7,9 @@ glossary and the README sections to read, and lists the decisions every change h
 
 ### Issue tracker
 
-GitHub Issues on the public repo 5ZYSZ3K/language-trainer, via `gh`. There are no PRs: work lands as Conventional
-Commits on `main`, checked locally because there is no CI. See `docs/agents/issue-tracker.md`.
+GitHub Issues on the public repo 5ZYSZ3K/language-trainer, via `gh`. Each issue is worked on its own branch,
+`spec/<number>-<slug>`, as Conventional Commits, checked locally because there is no CI, and merged into `main` by pull
+request. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
