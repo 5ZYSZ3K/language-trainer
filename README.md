@@ -196,14 +196,18 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   | Category | Holds | Examples |
   |---|---|---|
   | `person` | people and human-like beings | `advokát`, `babička`, `čert` |
+  | `role` | people named by a job, an office or the part they play | `lékař`, `ministr`, `host` |
   | `animal` | animals | `pes`, `motýl`, `mládě` |
   | `group` | people acting as one: organisations, institutions | `policie`, `mafie`, `banka` |
   | `plant` | plants and fungi | `bříza`, `květina`, `hřib` |
+  | `tree` | trees | `bříza`, `borovice`, `jedle` |
   | `body-part` | parts of a body | `nos`, `krk`, `chvost` |
   | `thing` | objects one can hold or move | `nůž`, `kufr`, `okno` |
+  | `container` | things made to hold or carry other things | `láhev`, `hrnec`, `kufr` |
   | `vehicle` | what one travels in or on | `auto`, `loď`, `metro` |
   | `clothing` | what one wears | `čepice`, `kožich`, `plášť` |
   | `food` | things eaten | `chléb`, `guláš`, `jablko` |
+  | `dish` | dishes and meals as they come to the table | `polévka`, `guláš`, `oběd` |
   | `drink` | things drunk | `čaj`, `pivo`, `mléko` |
   | `substance` | materials and masses | `dřevo`, `písek`, `nafta` |
   | `building` | buildings and rooms one is in (`v`, `do`) | `dům`, `kino`, `kuchyně` |
@@ -212,7 +216,9 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   | `water` | bodies of water | `moře`, `jezero`, `potok` |
   | `event` | occasions one takes part in and comes back from | `koncert`, `oslava`, `mše` |
   | `time` | days, seasons, periods | `pondělí`, `léto`, `hodina` |
+  | `day` | days and parts of a day | `pondělí`, `den`, `odpoledne` |
   | `work` | something written, said, drawn, composed or filmed | `kniha`, `film`, `otázka` |
+  | `artwork` | works made to be read, watched or listened to for themselves | `kniha`, `film`, `píseň` |
   | `language` | languages | `čeština`, `polština` |
   | `field` | fields of study, arts, sports and movements | `biologie`, `hudba`, `hokej` |
   | `term` | grammar terms | `dativ`, `koncovka`, `hláska` |
@@ -227,8 +233,10 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   noun** when it has no `categories`, or when its `categories` and the noun's share at least one. **An adjective fits a
   noun** when it names the noun, or when its `categories` and the noun's share at least one. So a noun with no category
   is fitted only by a governing verb without `categories` and by an adjective that names it. There is no hierarchy, no
-  exclusion list and no weighting. The list, the table above and each noun's categories are the owner's (#30; `sound`
-  came with the governing verbs' categories, #32).
+  exclusion list and no weighting: no category implies another, and a noun lists every category it has (`jedle` is
+  `plant` and `tree`). The list, the table above and each noun's categories are the owner's (#30; `sound` came with
+  the governing verbs' categories, #32, and `role`, `tree`, `container`, `dish`, `day` and `artwork` with the
+  adjectives', #35).
 - **Adjectives with nouns** (`data/cs/language-trainer/adjective-noun-declension.json`, `manual: true` because no
   adapter makes it): a **joined dataset**, made by `npm run join:cs:adjectives` (`scripts/joins/`) and committed like
   every other dataset. Its inputs, all committed:
@@ -242,10 +250,11 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
     "nouns": ["pes"] }, …]`. An adjective has `categories` (the ids of the categories it fits, each once), `nouns` (the
     nouns of the noun list it names, each once) or both, and never neither; a key with nothing to hold is left out,
     not left empty. It fits the nouns it names and the nouns one of whose categories it fits (the fit rule, above).
-    Only this join and the report read it. Today every adjective names its nouns and none has `categories`: the list
-    was converted from the adjectives that each noun of the noun list used to carry, so a noun is fitted by exactly the
-    adjectives that were picked for it by hand. It is in Czech alphabetical order, and each adjective names its nouns
-    in noun list order. Giving the adjectives their categories is the owner's (#35).
+    Only this join and the report read it. It was converted from the adjectives that each noun of the noun list used
+    to carry, so at first every adjective named the nouns picked for it by hand and none had `categories`. The
+    adjectives got their categories in #35: 248 of the 426 have some. The others name their nouns alone, on purpose:
+    fixed collocations (`přídavný` names `jméno`), nouns with no category, and adjectives that no whole category fits.
+    It is in Czech alphabetical order, and each adjective names its nouns in noun list order.
   - **`cs/prirucka/noun-declension`**: the cells and gender of each noun of the noun list;
     **`cs/prirucka/verb-present-tense`**: the forms of the governing verbs.
   - **The governing verbs**, `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` (one module per learned
@@ -338,8 +347,7 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   no noun: it names none, and no noun has a category it fits (water)`), then every adjective that **names nouns its
   `categories` already fit**, with how many they are and the command that removes them (`adjective "hodný" names 28
   nouns that its categories already fit. Run: npm run report:cs:sentences -- --prune`; see *The report*, below). Each
-  kind is in adjective list order. While no adjective has `categories`, there is neither: every adjective names at
-  least one noun, and fits its nouns by naming them alone.
+  kind is in adjective list order.
 - **Demonstratives with nouns** (`data/cs/language-trainer/demonstrative-noun-declension.json`, `manual: true`): a
   joined dataset too, made by `npm run join:cs:demonstratives` from the inputs of adjectives with nouns that the
   sentence quizzes share: the noun list, `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the same
@@ -427,7 +435,7 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   instead: it removes from each adjective's `nouns` the nouns that its `categories` already fit, and the `nouns` key
   when none is left. That changes no round: those nouns are fitted all the same. The list is laid out by Prettier and
   replaced in one step, like a joined dataset; nothing else in it changes (an entry keeps its other keys, each in its
-  place), and when there is nothing to remove, as while no adjective has `categories`, the file is not written at all.
+  place), and when there is nothing to remove, the file is not written at all.
   It says what it removed, `Pruned lists/cs/sentence-adjectives.json: removed 19 noun(s) from 2 adjective(s).`, then
   each adjective with its number, then `Run: npm run join:cs:adjectives`, because the dataset holds each adjective's
   nouns too and is now out of step.

@@ -7,7 +7,8 @@ Issues and specs for this repo live as GitHub issues on
 - **The repo is public.** Anything written in an issue or comment is public. Don't paste local paths, tokens or
   anything else private.
 - **There is one maintainer, the owner.** Every issue's reporter is either the owner or a member of the public.
-- **There are no pull requests.** Work lands as commits on `main` (see *How work lands*).
+- **Each issue gets a branch.** Work lands through a pull request from `spec/<number>-<slug>` into `main` (see _How
+  work lands_).
 
 ## Conventions
 
@@ -28,7 +29,7 @@ Issues and specs for this repo live as GitHub issues on
 - Name a word by its prompt, in code formatting: `bát se`, `dveře`, `Čech`. Name a pool by its key:
   `cs/prirucka/noun-declension`.
 - For a **page bug**, give the quiz type, the UI language, whether the screen was wide or narrow (the layouts
-  differ), what was typed, and what the page did. `README.md`'s *Page behaviour in short* is the expected behaviour.
+  differ), what was typed, and what the page did. `README.md`'s _Page behaviour in short_ is the expected behaviour.
   Quote the line that is broken.
 - For a **word that fails to scrape**, give the progress line (`FAILED <word> (n/total): <reason>`), the run's
   summary and exit code, and the entry's URL on prirucka.ujc.cas.cz.
@@ -37,9 +38,10 @@ Issues and specs for this repo live as GitHub issues on
 
 ## How work lands
 
-- Each change is one commit on `main`, with a Conventional Commit subject, like the history: `feat:`, `fix:`,
-  `refactor:`, and `chore:` for word batches (one list change plus its scraped data). Put `Closes #<n>` in the
-  body; the issue closes when the commit reaches GitHub.
+- Each issue is worked on its own branch, `spec/<number>-<slug>` (`spec/32-governing-verb-categories`), and the owner
+  merges it into `main` by pull request. Each change on it is one commit with a Conventional Commit subject, like the
+  history: `feat:`, `fix:`, `refactor:`, and `chore:` for word batches (one list change plus its scraped data). Put
+  `Closes #<n>` in the body; the issue closes when the pull request is merged.
 - An agent commits and pushes only when the owner asks. The owner publishes.
 - There is no CI, so the checks run locally. Before saying an issue is done, run `npm test`, then
   `npm run build`: it type-checks, runs `check-data` and builds, but it doesn't run the tests. If behaviour changed,
