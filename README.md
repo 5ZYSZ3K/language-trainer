@@ -95,8 +95,8 @@ npm run join:cs:adjectives            # after any scrape, or an edit of the noun
 npm run join:cs:demonstratives        # governing verbs (one per joined dataset)
 npm run join:cs:personal-pronouns
 npm run join:cs:possessives
+npm run build                         # before committing: it checks the data
 git add data source-material && git commit   # the scraped and joined data lives in the repo
-npm run build
 npm run publish-pages                 # commits dist/ to the local gh-pages branch
 git push origin gh-pages
 ```
@@ -535,7 +535,10 @@ The two scripts in `package.json` (Czech verbs, Czech nouns) are the second form
   `warn   manžel (1/9): cell loc-pl no longer has the variant "manželách", so its remarks (dual) were dropped`. If
   what is carried over breaks the contract (an explanation left with no remark to open it), the word fails and
   keeps its previous item, so nothing written by hand is lost; the log then says only why it failed, not which
-  remarks would have been dropped. Verbs have no hook: nothing in a verb item is written by hand.
+  remarks would have been dropped. Verbs have no hook: nothing in a verb item is written by hand. The hook can only
+  keep what is in the dataset the scrape starts from, so run a forced scrape on an up-to-date `main`, and run
+  `npm run build` before committing what it wrote: a joined dataset that is out of step with its inputs is often
+  the first sign that something written by hand was lost.
 - **Exit codes.** `0` everything requested is in the data; `1` some items failed or were not attempted, or a
   fatal error such as a failed save; `2` bad usage, an unknown target, or another scrape is running; `130` /
   `143` interrupted.
@@ -624,22 +627,13 @@ among it).
   minutes, so: **never run two scrapes at once, and do not keep re-running a scrape that is failing**. The
   scraper itself stops after 5 fetch failures in a row for the same reason.
 
-> **Not yet verified at full scale.** The parser and the scrape logic are tested against saved real pages, and
-> a good part of the list has been fetched live, but a complete clean run over the whole list has not been
-> checked end to end. Check the log, the failure summary and the produced JSON before relying on the data.
->
-> The noun adapter has been run live on only a handful of words (*stát*, *kuře*, *zdraví*, *hrad*, *Čech*, plus
-> saved pages of *pán*, *dveře*, *pusa*), all of which worked. `data/cs/prirucka/noun-declension.json` therefore
-> holds just those eight nouns until you run `npm run scrape:cs:nouns` over the whole list.
-
 #### Words known to fail
 
 `nechtít se` (a verb) cannot be scraped: the site only has *chtít*, and the impersonal *nechce se mi* is a
 different construction, so it would be rejected and appear in the failure summary on every run. It is not on the
 verb list; leave it off unless an overrides mechanism is added. Nouns with more than one noun entry on the site
 (`vedoucí`, and probably some homonyms such as *zámek*) fail on every run until there is a way to name the entry.
-`lists/cs/noun-declension.txt` was seeded with every noun of the vocabulary list and has not yet been scraped in
-full: the first complete run will show which ones fail. Any other word that fails is listed by the run itself.
+Any other word that fails is listed by the run itself.
 
 ## Deployment
 
