@@ -56,7 +56,19 @@
   {
     "adjective": "bohatý",
     "categories": ["person"],
-    "nouns": ["banka", "domácnost", "Evropa", "fantazie", "kořist"]
+    "nouns": [
+      "banka",
+      "domácnost",
+      "Evropa",
+      "fantazie",
+      "jih",
+      "kořist",
+      "sever",
+      "severovýchod",
+      "severozápad",
+      "sortiment",
+      "západ"
+    ]
   },
   { "adjective": "borový", "nouns": ["dřevo", "chvojí", "les"] },
   { "adjective": "boží", "nouns": ["dítě", "dům", "chrám", "pomoc"] },
@@ -84,9 +96,24 @@
       "measure",
       "phenomenon"
     ],
-    "nouns": ["civilizace", "mládí", "pravda"]
+    "nouns": [
+      "civilizace",
+      "jih",
+      "mládí",
+      "pravda",
+      "rozsah",
+      "řada",
+      "sever",
+      "severovýchod",
+      "severozápad",
+      "svět",
+      "tíha",
+      "západ",
+      "zeměkoule",
+      "život"
+    ]
   },
-  { "adjective": "církevní", "nouns": ["dějepis"] },
+  { "adjective": "církevní", "nouns": ["dějepis", "sňatek"] },
   {
     "adjective": "citlivý",
     "categories": ["person", "body-part"],
@@ -106,6 +133,7 @@
       "čert",
       "ďábel",
       "dáma",
+      "díra",
       "hlína",
       "chléb",
       "chvost",
@@ -139,7 +167,8 @@
       "malina",
       "mravenec",
       "nos",
-      "pískovec"
+      "pískovec",
+      "trojúhelník"
     ]
   },
   {
@@ -154,7 +183,17 @@
       "field",
       "term"
     ],
-    "nouns": ["hrad", "jazyk", "koruna", "kuchyně"]
+    "nouns": [
+      "hrad",
+      "jazyk",
+      "koruna",
+      "kuchyně",
+      "název",
+      "průmysl",
+      "původ",
+      "vykání",
+      "výslovnost"
+    ]
   },
   {
     "adjective": "česnekový",
@@ -196,12 +235,22 @@
       "havárie",
       "choutka",
       "chyba",
+      "kontrola",
       "nedorozumění",
       "nesmysl",
       "odjezd",
       "omyl",
       "pohroma",
-      "pomoc"
+      "pomoc",
+      "prohra",
+      "specializace",
+      "tah",
+      "varianta",
+      "výjimka",
+      "vyšetření",
+      "zajímavost",
+      "zápočet",
+      "změna"
     ]
   },
   { "adjective": "dámský", "categories": ["clothing"], "nouns": ["časopis"] },
@@ -221,7 +270,11 @@
   },
   { "adjective": "deklinační", "nouns": ["cvičení", "koncovka"] },
   { "adjective": "desetinný", "nouns": ["číslo"] },
-  { "adjective": "dětský", "categories": ["clothing"], "nouns": ["časopis"] },
+  {
+    "adjective": "dětský",
+    "categories": ["clothing"],
+    "nouns": ["časopis", "mat"]
+  },
   { "adjective": "dílový", "nouns": ["číslovka"] },
   { "adjective": "diplomový", "nouns": ["práce"] },
   { "adjective": "disertační", "nouns": ["práce"] },
@@ -239,7 +292,9 @@
       "mládí",
       "moře",
       "nestvůra",
-      "pirát"
+      "pirát",
+      "řádění",
+      "západ"
     ]
   },
   {
@@ -253,6 +308,7 @@
       "citoslovce",
       "drát",
       "forma",
+      "fronta",
       "hadice",
       "historie",
       "hláska",
@@ -271,13 +327,19 @@
       "lavice",
       "liána",
       "linie",
+      "nepřítomnost",
       "nit",
       "nos",
       "oháňka",
       "otěž",
       "plášť",
       "podchod",
-      "praxe"
+      "praxe",
+      "přelet",
+      "příprava",
+      "řada",
+      "studium",
+      "život"
     ]
   },
   {
@@ -300,13 +362,24 @@
     ],
     "nouns": [
       "čich",
+      "dikce",
       "forma",
       "hygiena",
       "chuť",
       "kvalita",
+      "nálada",
       "péče",
       "praxe",
-      "zdraví"
+      "spojení",
+      "stav",
+      "tah",
+      "úroveň",
+      "volba",
+      "východisko",
+      "výsledek",
+      "začátek",
+      "zdraví",
+      "známka"
     ]
   },
   { "adjective": "dokonavý", "nouns": ["infinitiv"] },
@@ -325,7 +398,10 @@
       "králík",
       "péče",
       "práce",
-      "prase"
+      "prase",
+      "příprava",
+      "smetí",
+      "vaření"
     ]
   },
   {
@@ -346,19 +422,22 @@
       "drogerie",
       "dům",
       "golf",
+      "hobby",
       "hotel",
       "hypotéka",
+      "internet",
       "kavárna",
-      "obchod"
+      "obchod",
+      "ubytování"
     ]
   },
   {
     "adjective": "dramatický",
     "categories": ["event", "artwork"],
-    "nouns": ["děj"]
+    "nouns": ["děj", "zakončení"]
   },
   { "adjective": "drcený", "nouns": ["česnek"] },
-  { "adjective": "drobný", "nouns": ["částice"] },
+  { "adjective": "drobný", "nouns": ["částice", "vada"] },
   { "adjective": "druhový", "nouns": ["číslovka"] },
   { "adjective": "druhý", "nouns": ["část"] },
   {
@@ -369,7 +448,7 @@
   {
     "adjective": "elegantní",
     "categories": ["person", "container", "clothing"],
-    "nouns": ["auto", "automobil", "bar", "hotel", "chůze", "lustr"]
+    "nouns": ["auto", "automobil", "bar", "hotel", "chůze", "lustr", "střih"]
   },
   {
     "adjective": "elektrický",
@@ -481,9 +560,9 @@
   {
     "adjective": "historický",
     "categories": ["vehicle", "building", "event", "work"],
-    "nouns": ["část"]
+    "nouns": ["část", "kontext"]
   },
-  { "adjective": "hladký", "nouns": ["čelo"] },
+  { "adjective": "hladký", "nouns": ["čelo", "přistání", "řez"] },
   {
     "adjective": "hladový",
     "categories": ["person", "animal"],
@@ -516,13 +595,14 @@
       "pojem",
       "pozice",
       "pravidlo",
-      "problém"
+      "problém",
+      "vstup"
     ]
   },
   {
     "adjective": "hloupý",
     "categories": ["person", "animal", "work"],
-    "nouns": ["chichot", "chyba", "nedorozumění", "nesmysl", "omyl"]
+    "nouns": ["chichot", "chyba", "nedorozumění", "nesmysl", "omyl", "výmysl"]
   },
   {
     "adjective": "hnědý",
@@ -572,7 +652,11 @@
     ]
   },
   { "adjective": "horní", "nouns": ["část"] },
-  { "adjective": "hořký", "categories": ["drink"], "nouns": ["čokoláda"] },
+  {
+    "adjective": "hořký",
+    "categories": ["drink"],
+    "nouns": ["čokoláda", "slza"]
+  },
   { "adjective": "hospitalizovaný", "categories": ["person"] },
   {
     "adjective": "hotový",
@@ -609,7 +693,7 @@
   { "adjective": "hříběcí", "nouns": ["kůže"] },
   { "adjective": "humanitní", "nouns": ["fakulta", "obor"] },
   { "adjective": "hutný", "categories": ["dish"], "nouns": ["hmota"] },
-  { "adjective": "chemický", "nouns": ["děj"] },
+  { "adjective": "chemický", "nouns": ["děj", "průmysl"] },
   { "adjective": "chlupatý", "nouns": ["čert"] },
   {
     "adjective": "chorvatský",
@@ -630,9 +714,17 @@
     "categories": ["person"],
     "nouns": ["mysl", "organismus"]
   },
-  { "adjective": "chudý", "categories": ["person"] },
+  {
+    "adjective": "chudý",
+    "categories": ["person"],
+    "nouns": ["jih", "sever", "severovýchod", "severozápad"]
+  },
   { "adjective": "chutný", "categories": ["food", "drink"] },
-  { "adjective": "chytrý", "categories": ["person", "animal"] },
+  {
+    "adjective": "chytrý",
+    "categories": ["person", "animal"],
+    "nouns": ["tah"]
+  },
   { "adjective": "ilustrovaný", "nouns": ["časopis"] },
   { "adjective": "inteligentní", "categories": ["person"] },
   {
@@ -658,9 +750,13 @@
     "nouns": ["konference", "literatura", "obor", "pojem", "problematika"]
   },
   { "adjective": "jedlý", "nouns": ["hřib", "hříbek"] },
-  { "adjective": "jednoduchý", "categories": ["work"], "nouns": ["děj"] },
-  { "adjective": "jednotný", "nouns": ["číslo", "Evropa"] },
-  { "adjective": "jemný", "nouns": ["částice", "čich", "čokoláda"] },
+  {
+    "adjective": "jednoduchý",
+    "categories": ["work"],
+    "nouns": ["děj", "formulace", "střih"]
+  },
+  { "adjective": "jednotný", "nouns": ["číslo", "Evropa", "ráz"] },
+  { "adjective": "jemný", "nouns": ["cit", "částice", "čich", "čokoláda"] },
   {
     "adjective": "jihočeský",
     "categories": ["person", "building", "artwork"],
@@ -671,7 +767,11 @@
     "categories": ["person", "building", "artwork"],
     "nouns": ["kraj", "město"]
   },
-  { "adjective": "jižní", "categories": ["area", "water"], "nouns": ["část"] },
+  {
+    "adjective": "jižní",
+    "categories": ["area", "water"],
+    "nouns": ["část", "směr"]
+  },
   { "adjective": "kladný", "nouns": ["číslo"] },
   {
     "adjective": "koloniální",
@@ -722,7 +822,7 @@
       "language",
       "phenomenon"
     ],
-    "nouns": ["hlas", "hudba", "jméno", "mládí", "pohled"]
+    "nouns": ["hlas", "hudba", "jméno", "mládí", "pohled", "vyhlídka"]
   },
   {
     "adjective": "krátký",
@@ -750,7 +850,7 @@
   {
     "adjective": "krutý",
     "categories": ["person"],
-    "nouns": ["kritika", "mafie", "pravda"]
+    "nouns": ["kritika", "mafie", "pravda", "smrt", "trest", "vražda"]
   },
   { "adjective": "kulhavý", "categories": ["person"] },
   {
@@ -854,7 +954,9 @@
       "nebe",
       "období",
       "oslava",
-      "prázdniny"
+      "pastva",
+      "prázdniny",
+      "říje"
     ]
   },
   {
@@ -876,10 +978,12 @@
       "hospoda",
       "hotel",
       "hypotéka",
+      "internet",
       "jídelna",
       "kavárna",
       "menza",
-      "obchod"
+      "obchod",
+      "ubytování"
     ]
   },
   { "adjective": "lidovědemokratický", "nouns": ["doba"] },
@@ -904,7 +1008,7 @@
   {
     "adjective": "maličký",
     "categories": ["person", "animal", "plant", "thing", "vehicle", "building"],
-    "nouns": ["jablíčko", "městečko", "mráček"]
+    "nouns": ["jablíčko", "městečko", "mráček", "otvůrek"]
   },
   {
     "adjective": "malý",
@@ -923,11 +1027,13 @@
       "trouble"
     ],
     "nouns": [
+      "balení",
       "brambor",
       "cibule",
       "část",
       "částice",
       "číslo",
+      "díra",
       "div",
       "domácnost",
       "hlt",
@@ -935,6 +1041,7 @@
       "jablíčko",
       "jablko",
       "jahoda",
+      "kousek",
       "malina",
       "mráček",
       "mrazík",
@@ -943,8 +1050,12 @@
       "nápis",
       "nedorozumění",
       "organizace",
+      "otvůrek",
       "peníze",
-      "podíl"
+      "podíl",
+      "rozdíl",
+      "trojúhelník",
+      "útěcha"
     ]
   },
   { "adjective": "mazaný", "categories": ["person"] },
@@ -981,11 +1092,12 @@
       "písek",
       "pískovec",
       "pohovka",
-      "postel"
+      "postel",
+      "přistání"
     ]
   },
   { "adjective": "mělký", "categories": ["water"], "nouns": ["dřez"] },
-  { "adjective": "měsíční", "nouns": ["časopis"] },
+  { "adjective": "měsíční", "nouns": ["cyklus", "časopis"] },
   {
     "adjective": "milý",
     "categories": ["person"],
@@ -1030,10 +1142,15 @@
       "Evropa",
       "konstrukce",
       "letiště",
-      "město"
+      "město",
+      "svět"
     ]
   },
-  { "adjective": "módní", "categories": ["clothing"], "nouns": ["časopis"] },
+  {
+    "adjective": "módní",
+    "categories": ["clothing"],
+    "nouns": ["časopis", "střih"]
+  },
   {
     "adjective": "modrý",
     "categories": ["thing", "vehicle", "clothing", "water"],
@@ -1055,7 +1172,7 @@
     "nouns": ["autonomie", "hrad", "hudba", "kraj", "městečko", "město"]
   },
   { "adjective": "moudrý", "categories": ["person"] },
-  { "adjective": "možný", "nouns": ["cíl"] },
+  { "adjective": "možný", "nouns": ["cíl", "varianta", "východisko"] },
   {
     "adjective": "mužský",
     "categories": ["clothing"],
@@ -1075,7 +1192,7 @@
       "pošta"
     ]
   },
-  { "adjective": "náhodný", "nouns": ["číslo"] },
+  { "adjective": "náhodný", "nouns": ["číslo", "kontrola", "zahození"] },
   { "adjective": "nahý", "categories": ["person"] },
   { "adjective": "naivní", "categories": ["person"] },
   { "adjective": "nakládaný", "nouns": ["česnek"] },
@@ -1084,7 +1201,7 @@
     "nouns": ["fólie", "laminát", "lístek", "nápis", "obrázek", "poznámka"]
   },
   { "adjective": "námořnický", "categories": ["clothing"] },
-  { "adjective": "napínavý", "nouns": ["děj"] },
+  { "adjective": "napínavý", "nouns": ["čtení", "děj"] },
   {
     "adjective": "napsaný",
     "nouns": [
@@ -1104,7 +1221,7 @@
       "práce"
     ]
   },
-  { "adjective": "národní", "nouns": ["dějepis"] },
+  { "adjective": "národní", "nouns": ["dějepis", "pýcha"] },
   { "adjective": "narozeninový", "nouns": ["dárek"] },
   { "adjective": "násobný", "nouns": ["číslovka"] },
   {
@@ -1114,6 +1231,7 @@
       "aktivita",
       "automobilista",
       "bělidlo",
+      "blízkost",
       "brouk",
       "břeh",
       "býk",
@@ -1125,6 +1243,7 @@
       "hora",
       "hra",
       "hypnóza",
+      "kombinace",
       "křižovatka",
       "laser",
       "mafie",
@@ -1141,10 +1260,26 @@
       "pes",
       "pesticid",
       "pirát",
-      "poloautomat"
+      "poloautomat",
+      "situace"
     ]
   },
-  { "adjective": "nečekaný", "categories": ["trouble"], "nouns": ["dárek"] },
+  {
+    "adjective": "nečekaný",
+    "categories": ["trouble"],
+    "nouns": [
+      "dárek",
+      "nepřítomnost",
+      "prohra",
+      "příjezd",
+      "situace",
+      "smrt",
+      "ticho",
+      "úspěch",
+      "výsledek",
+      "změna"
+    ]
+  },
   { "adjective": "nedokonavý", "nouns": ["infinitiv"] },
   {
     "adjective": "nekomplikovaný",
@@ -1207,7 +1342,7 @@
   {
     "adjective": "nešťastný",
     "categories": ["person", "time"],
-    "nouns": ["konec", "náhoda"]
+    "nouns": ["konec", "náhoda", "sňatek"]
   },
   { "adjective": "neurčitý", "nouns": ["číslovka"] },
   {
@@ -1218,7 +1353,7 @@
   {
     "adjective": "nevysvětlitelný",
     "categories": ["trouble"],
-    "nouns": ["div", "hádanka"]
+    "nouns": ["div", "hádanka", "vražda", "záhada"]
   },
   { "adjective": "neznělý", "nouns": ["hláska", "konsonant"] },
   { "adjective": "neživotný", "nouns": ["maskulinum"] },
@@ -1234,11 +1369,14 @@
       "kvalita",
       "ohrada",
       "podíl",
-      "práh"
+      "práh",
+      "přelet",
+      "sytost",
+      "úroveň"
     ]
   },
   { "adjective": "noblesní", "categories": ["person"] },
-  { "adjective": "novinářský", "nouns": ["čich"] },
+  { "adjective": "novinářský", "nouns": ["čich", "výmysl"] },
   {
     "adjective": "nový",
     "categories": [
@@ -1267,6 +1405,7 @@
       "doba",
       "forma",
       "halogen",
+      "hobby",
       "hypotéka",
       "jméno",
       "komunikace",
@@ -1277,6 +1416,7 @@
       "město",
       "milénium",
       "móda",
+      "název",
       "nebezpečí",
       "obor",
       "ohrada",
@@ -1285,7 +1425,10 @@
       "pojem",
       "praxe",
       "problém",
-      "problematika"
+      "problematika",
+      "svět",
+      "typ",
+      "začátek"
     ]
   },
   {
@@ -1317,7 +1460,8 @@
       "organizace",
       "právo",
       "prezentace",
-      "problém"
+      "problém",
+      "úspěch"
     ]
   },
   {
@@ -1340,7 +1484,7 @@
       "field",
       "sound"
     ],
-    "nouns": ["citoslovce", "jméno", "květina"]
+    "nouns": ["citoslovce", "hobby", "jméno", "květina"]
   },
   {
     "adjective": "obyčejný",
@@ -1360,7 +1504,8 @@
       "event",
       "time",
       "work"
-    ]
+    ],
+    "nouns": ["typ"]
   },
   {
     "adjective": "odborný",
@@ -1378,7 +1523,8 @@
       "pomoc",
       "práce",
       "praxe",
-      "problematika"
+      "problematika",
+      "specializace"
     ]
   },
   {
@@ -1436,7 +1582,9 @@
       "oběť",
       "obr",
       "obrat",
-      "pohroma"
+      "pohroma",
+      "škoda",
+      "záplava"
     ]
   },
   { "adjective": "ochotný", "categories": ["person"] },
@@ -1483,7 +1631,10 @@
       "poznámka",
       "právo",
       "privilegium",
-      "problém"
+      "problém",
+      "účet",
+      "zájem",
+      "zodpovědnost"
     ]
   },
   {
@@ -1499,7 +1650,8 @@
       "kritika",
       "křen",
       "nástroj",
-      "nůž"
+      "nůž",
+      "řez"
     ]
   },
   {
@@ -1569,7 +1721,7 @@
   { "adjective": "podmiňovací", "nouns": ["forma"] },
   {
     "adjective": "podstatný",
-    "nouns": ["část", "chyba", "jméno", "otázka", "podíl", "problém"]
+    "nouns": ["část", "chyba", "jméno", "otázka", "podíl", "problém", "rozdíl"]
   },
   {
     "adjective": "podzemní",
@@ -1580,7 +1732,17 @@
   {
     "adjective": "pohodlný",
     "categories": ["vehicle", "clothing"],
-    "nouns": ["batoh", "byt", "cesta", "křeslo", "otoman", "pohovka", "postel"]
+    "nouns": [
+      "batoh",
+      "byt",
+      "cesta",
+      "křeslo",
+      "otoman",
+      "pohovka",
+      "postel",
+      "spaní",
+      "ubytování"
+    ]
   },
   {
     "adjective": "pokažený",
@@ -1641,7 +1803,18 @@
       "measure",
       "sound"
     ],
-    "nouns": ["část", "havárie", "chyba", "móda", "naděje", "odjezd", "pivo"]
+    "nouns": [
+      "část",
+      "havárie",
+      "chyba",
+      "kousek",
+      "móda",
+      "naděje",
+      "odjezd",
+      "pivo",
+      "přání",
+      "zápočet"
+    ]
   },
   {
     "adjective": "pracovitý",
@@ -1658,20 +1831,24 @@
       "akuzativ",
       "běh",
       "cvičení",
+      "cyklus",
       "femininum",
       "forma",
       "koncovka",
       "konjugace",
+      "kontrola",
       "maskulinum",
       "péče",
       "plurál",
-      "praxe"
+      "praxe",
+      "příprava",
+      "vyšetření"
     ]
   },
   {
     "adjective": "pravý",
     "categories": ["person"],
-    "nouns": ["břeh", "magie", "opozitum"]
+    "nouns": ["břeh", "magie", "opozitum", "smysl"]
   },
   { "adjective": "prchlivý", "categories": ["person"], "nouns": ["býk"] },
   { "adjective": "probíhající", "categories": ["event"], "nouns": ["děj"] },
@@ -1703,7 +1880,7 @@
       "measure",
       "sound"
     ],
-    "nouns": ["část"]
+    "nouns": ["část", "láska", "řada"]
   },
   { "adjective": "přátelský", "categories": ["person"] },
   { "adjective": "přednášející", "nouns": ["docent", "profesor"] },
@@ -1712,7 +1889,7 @@
   {
     "adjective": "příjemný",
     "categories": ["person", "event", "time"],
-    "nouns": ["hlas", "chuť", "klid"]
+    "nouns": ["hlas", "chuť", "klid", "ticho"]
   },
   { "adjective": "příkladný", "categories": ["person"] },
   {
@@ -1720,7 +1897,7 @@
     "categories": ["food"],
     "nouns": ["odpověď", "pokoj", "postel", "prezentace"]
   },
-  { "adjective": "přirozený", "nouns": ["číslo"] },
+  { "adjective": "přirozený", "nouns": ["číslo", "pořádek"] },
   {
     "adjective": "příští",
     "categories": ["event", "time"],
@@ -1745,7 +1922,8 @@
       "mše",
       "noviny",
       "odjezd",
-      "pochod"
+      "pochod",
+      "ticho"
     ]
   },
   { "adjective": "reflexivní", "nouns": ["forma"] },
@@ -1771,7 +1949,7 @@
   {
     "adjective": "romantický",
     "categories": ["artwork"],
-    "nouns": ["fantazie"]
+    "nouns": ["fantazie", "ráz"]
   },
   { "adjective": "rozechvělý", "categories": ["person"], "nouns": ["hlas"] },
   { "adjective": "rozkazovací", "nouns": ["forma"] },
@@ -1793,7 +1971,7 @@
       "field",
       "term"
     ],
-    "nouns": ["jazyk"]
+    "nouns": ["azbuka", "jazyk"]
   },
   { "adjective": "rybízový", "nouns": ["jogurt", "koláč", "náplň"] },
   {
@@ -1810,12 +1988,14 @@
       "hráč",
       "chrt",
       "chůze",
+      "internet",
       "klokan",
       "kolo",
       "komunikace",
       "konec",
       "likvidace",
       "lyžař",
+      "mat",
       "obrat",
       "odjezd",
       "odpověď",
@@ -1824,7 +2004,8 @@
       "pohled",
       "pochod",
       "pomoc",
-      "postup"
+      "postup",
+      "spojení"
     ]
   },
   { "adjective": "řádný", "nouns": ["dovolená", "občan"] },
@@ -1840,7 +2021,7 @@
   {
     "adjective": "severní",
     "categories": ["area", "water"],
-    "nouns": ["břeh", "část", "hvězda", "pól"]
+    "nouns": ["břeh", "část", "hvězda", "pól", "směr"]
   },
   {
     "adjective": "severoamerický",
@@ -1891,7 +2072,17 @@
       "work",
       "trouble"
     ],
-    "nouns": ["děj"]
+    "nouns": [
+      "cit",
+      "děj",
+      "potřeba",
+      "původ",
+      "radost",
+      "smysl",
+      "štěstí",
+      "touha",
+      "význam"
+    ]
   },
   {
     "adjective": "skvělý",
@@ -1934,8 +2125,19 @@
     "nouns": ["kolej", "mapa"]
   },
   { "adjective": "slovesný", "nouns": ["děj"] },
-  { "adjective": "slovní", "nouns": ["hádanka", "hříčka", "obrat"] },
-  { "adjective": "složitý", "categories": ["work"], "nouns": ["děj"] },
+  { "adjective": "slovní", "nouns": ["hádanka", "hříčka", "obrat", "zásoba"] },
+  {
+    "adjective": "složitý",
+    "categories": ["work"],
+    "nouns": [
+      "děj",
+      "dilema",
+      "situace",
+      "staročeština",
+      "staroslověnština",
+      "šifra"
+    ]
+  },
   { "adjective": "slzavý", "nouns": ["pohled"] },
   {
     "adjective": "smažený",
@@ -1954,10 +2156,20 @@
   {
     "adjective": "smutný",
     "categories": ["person", "time", "artwork"],
-    "nouns": ["dopis", "historie", "hlas", "hudba", "konec", "pohled", "pravda"]
+    "nouns": [
+      "dopis",
+      "historie",
+      "hlas",
+      "hudba",
+      "konec",
+      "pohled",
+      "pravda",
+      "příhoda",
+      "samota"
+    ]
   },
   { "adjective": "souborový", "nouns": ["číslovka"] },
-  { "adjective": "současný", "categories": ["language"] },
+  { "adjective": "současný", "categories": ["language"], "nouns": ["stav"] },
   {
     "adjective": "spadlý",
     "categories": ["tree"],
@@ -1975,7 +2187,11 @@
       "ořech"
     ]
   },
-  { "adjective": "spisovný", "categories": ["language"] },
+  {
+    "adjective": "spisovný",
+    "categories": ["language"],
+    "nouns": ["výslovnost"]
+  },
   {
     "adjective": "společenský",
     "nouns": [
@@ -1983,9 +2199,12 @@
       "asimilace",
       "hra",
       "klub",
+      "kontext",
       "místnost",
       "oděv",
-      "pozice"
+      "postavení",
+      "pozice",
+      "stigma"
     ]
   },
   {
@@ -1996,7 +2215,19 @@
   {
     "adjective": "správný",
     "categories": ["language", "term"],
-    "nouns": ["čas", "heslo", "klíč", "místo", "odpověď", "pořadí", "postup"]
+    "nouns": [
+      "čas",
+      "formulace",
+      "heslo",
+      "klíč",
+      "místo",
+      "odpověď",
+      "pořadí",
+      "postup",
+      "směr",
+      "volba",
+      "výslovnost"
+    ]
   },
   {
     "adjective": "starověký",
@@ -2063,7 +2294,7 @@
     "categories": ["work"],
     "nouns": ["estetika", "místnost"]
   },
-  { "adjective": "střední", "nouns": ["část", "Evropa"] },
+  { "adjective": "střední", "nouns": ["část", "Evropa", "vzdělání"] },
   {
     "adjective": "stříbrný",
     "categories": ["thing", "vehicle", "clothing"],
@@ -2139,14 +2370,14 @@
     ]
   },
   { "adjective": "světový", "nouns": ["dějepis"] },
-  { "adjective": "symbolický", "nouns": ["dárek"] },
+  { "adjective": "symbolický", "nouns": ["dárek", "význam"] },
   { "adjective": "sympatický", "categories": ["person"] },
   {
     "adjective": "široký",
     "categories": ["vehicle", "water"],
-    "nouns": ["čelo"]
+    "nouns": ["čelo", "rozsah", "sortiment"]
   },
-  { "adjective": "školní", "nouns": ["dějepis"] },
+  { "adjective": "školní", "nouns": ["dějepis", "úraz", "známka"] },
   {
     "adjective": "špatný",
     "categories": [
@@ -2165,7 +2396,20 @@
       "language",
       "idea"
     ],
-    "nouns": ["čich", "forma", "hygiena", "kvalita", "zdraví"]
+    "nouns": [
+      "čich",
+      "dikce",
+      "forma",
+      "hygiena",
+      "kvalita",
+      "nálada",
+      "stav",
+      "volba",
+      "výsledek",
+      "začátek",
+      "zdraví",
+      "známka"
+    ]
   },
   {
     "adjective": "špinavý",
@@ -2180,7 +2424,11 @@
       "prase"
     ]
   },
-  { "adjective": "šťastný", "categories": ["person"], "nouns": ["číslo"] },
+  {
+    "adjective": "šťastný",
+    "categories": ["person"],
+    "nouns": ["číslo", "dětství", "láska", "sňatek", "zakončení", "život"]
+  },
   {
     "adjective": "štíhlý",
     "categories": ["person", "tree"],
@@ -2200,7 +2448,8 @@
       "magie",
       "místo",
       "ostrov",
-      "planeta"
+      "planeta",
+      "šifra"
     ]
   },
   { "adjective": "tasmánský", "nouns": ["ďábel"] },
@@ -2211,7 +2460,7 @@
     "categories": ["dish"],
     "nouns": ["kůže", "maso", "párek"]
   },
-  { "adjective": "telefonní", "nouns": ["číslo"] },
+  { "adjective": "telefonní", "nouns": ["číslo", "spojení", "účet"] },
   {
     "adjective": "teplý",
     "categories": ["clothing", "dish", "drink", "building", "water", "day"],
@@ -2239,6 +2488,8 @@
       "cesta",
       "cvičení",
       "dějepis",
+      "dětství",
+      "dilema",
       "gramatika",
       "hádanka",
       "havárie",
@@ -2247,20 +2498,24 @@
       "otázka",
       "pochod",
       "práce",
-      "problém"
+      "problém",
+      "prohra",
+      "průmysl",
+      "trest",
+      "úraz"
     ]
   },
   {
     "adjective": "tichý",
     "categories": ["person", "building", "area", "water", "time"],
-    "nouns": ["hlas", "hudba", "chichot", "konec", "místo"]
+    "nouns": ["hlas", "hudba", "chichot", "konec", "místo", "radost", "samota"]
   },
   { "adjective": "titánský", "nouns": ["obr"] },
   { "adjective": "tíživý", "nouns": ["břemeno", "dluh", "hypotéka"] },
   {
     "adjective": "tmavý",
     "categories": ["animal", "thing", "vehicle", "clothing", "building"],
-    "nouns": ["čokoláda"]
+    "nouns": ["čokoláda", "zeleň"]
   },
   { "adjective": "tramvajový", "nouns": ["kolej", "lístek"] },
   {
@@ -2309,14 +2564,15 @@
       "pohled",
       "postel",
       "práce",
-      "pravda"
+      "pravda",
+      "přistání"
     ]
   },
   { "adjective": "týdenní", "nouns": ["časopis"] },
   {
     "adjective": "úchvatný",
     "categories": ["area", "water", "phenomenon"],
-    "nouns": ["div"]
+    "nouns": ["div", "vyhlídka"]
   },
   { "adjective": "unikátní", "nouns": ["individualita", "památka"] },
   {
@@ -2342,7 +2598,9 @@
       "menza",
       "nemocnice",
       "posluchárna",
-      "profesor"
+      "profesor",
+      "studium",
+      "titul"
     ]
   },
   {
@@ -2372,7 +2630,7 @@
     "categories": ["plant"],
     "nouns": ["cibule", "dřevo", "hrách", "chléb", "chvojí", "listí", "louka"]
   },
-  { "adjective": "vánoční", "nouns": ["dárek"] },
+  { "adjective": "vánoční", "nouns": ["dárek", "nálada", "přání"] },
   {
     "adjective": "vařený",
     "categories": ["dish"],
@@ -2400,7 +2658,16 @@
   {
     "adjective": "vážný",
     "categories": ["person", "artwork"],
-    "nouns": ["havárie", "hlas", "chyba", "nebezpečí", "potíž", "problém"]
+    "nouns": [
+      "havárie",
+      "hlas",
+      "chyba",
+      "nebezpečí",
+      "potíž",
+      "problém",
+      "úraz",
+      "vada"
+    ]
   },
   { "adjective": "vědecký", "nouns": ["časopis"] },
   {
@@ -2443,10 +2710,13 @@
       "phenomenon"
     ],
     "nouns": [
+      "balení",
       "brambor",
       "cibule",
       "část",
+      "čest",
       "číslo",
+      "díra",
       "domácnost",
       "fantazie",
       "halas",
@@ -2456,6 +2726,7 @@
       "jablko",
       "jahoda",
       "klid",
+      "láska",
       "legrace",
       "malina",
       "meloun",
@@ -2469,7 +2740,28 @@
       "podíl",
       "pohroma",
       "pomoc",
-      "privilegium"
+      "privilegium",
+      "prostor",
+      "pýcha",
+      "radost",
+      "rozdíl",
+      "rozsah",
+      "slza",
+      "stigma",
+      "škoda",
+      "štěstí",
+      "tíha",
+      "touha",
+      "trojúhelník",
+      "úspěch",
+      "útěcha",
+      "význam",
+      "záhada",
+      "zájem",
+      "záplava",
+      "zásoba",
+      "změna",
+      "zodpovědnost"
     ]
   },
   {
@@ -2481,7 +2773,7 @@
   {
     "adjective": "veselý",
     "categories": ["person", "time", "artwork", "sound"],
-    "nouns": ["oslava"]
+    "nouns": ["oslava", "příhoda"]
   },
   {
     "adjective": "vlastní",
@@ -2506,11 +2798,15 @@
   },
   { "adjective": "vlčí", "nouns": ["doupě", "hlad", "kožich", "mák", "mládě"] },
   { "adjective": "vlněný", "categories": ["clothing"] },
-  { "adjective": "vojenský", "categories": ["vehicle", "clothing"] },
+  {
+    "adjective": "vojenský",
+    "categories": ["vehicle", "clothing"],
+    "nouns": ["čest", "útvar"]
+  },
   {
     "adjective": "volný",
     "categories": ["day"],
-    "nouns": ["čas", "chvíle", "místo", "pád"]
+    "nouns": ["čas", "chvíle", "místo", "pád", "prostor", "vstup"]
   },
   { "adjective": "vrásčitý", "categories": ["person"], "nouns": ["čelo"] },
   { "adjective": "vtělený", "nouns": ["ďábel"] },
@@ -2522,7 +2818,7 @@
   {
     "adjective": "východní",
     "categories": ["area", "water"],
-    "nouns": ["část"]
+    "nouns": ["část", "fronta", "směr"]
   },
   {
     "adjective": "vynikající",
@@ -2533,7 +2829,14 @@
   { "adjective": "výroční", "nouns": ["den", "konference", "oslava"] },
   {
     "adjective": "vysokoškolský",
-    "nouns": ["bohemistika", "kolej", "profesor"]
+    "nouns": [
+      "bohemistika",
+      "kolej",
+      "profesor",
+      "studium",
+      "titul",
+      "vzdělání"
+    ]
   },
   {
     "adjective": "vysoký",
@@ -2551,7 +2854,11 @@
       "ohrada",
       "podíl",
       "pohoří",
-      "práh"
+      "postavení",
+      "práh",
+      "sytost",
+      "účet",
+      "úroveň"
     ]
   },
   {
@@ -2564,7 +2871,7 @@
   {
     "adjective": "zábavný",
     "categories": ["event", "work"],
-    "nouns": ["biologie", "dějepis", "dovolená"]
+    "nouns": ["biologie", "čtení", "dějepis", "dovolená"]
   },
   {
     "adjective": "zadní",
@@ -2601,7 +2908,8 @@
       "návštěva",
       "obchod",
       "organizace",
-      "polonistika"
+      "polonistika",
+      "původ"
     ]
   },
   {
@@ -2612,7 +2920,16 @@
   {
     "adjective": "zajímavý",
     "categories": ["person", "event", "time", "work", "field", "term", "idea"],
-    "nouns": ["antikvariát", "děj", "individualita", "problém"]
+    "nouns": [
+      "antikvariát",
+      "děj",
+      "individualita",
+      "kombinace",
+      "problém",
+      "příhoda",
+      "staročeština",
+      "staroslověnština"
+    ]
   },
   {
     "adjective": "základní",
@@ -2631,15 +2948,18 @@
       "mechanismus",
       "pojem",
       "potravina",
+      "potřeba",
       "pravidlo",
-      "právo"
+      "právo",
+      "sortiment",
+      "vzdělání"
     ]
   },
   { "adjective": "zamračený", "categories": ["person"], "nouns": ["čelo"] },
   {
     "adjective": "západní",
     "categories": ["area", "water"],
-    "nouns": ["část"]
+    "nouns": ["část", "fronta", "směr"]
   },
   { "adjective": "záporný", "nouns": ["částice", "číslo"] },
   {
@@ -2669,7 +2989,7 @@
   {
     "adjective": "zdravý",
     "categories": ["person", "animal", "food"],
-    "nouns": ["mysl", "organismus"]
+    "nouns": ["mysl", "organismus", "rozum", "spaní", "vaření"]
   },
   {
     "adjective": "zelený",
@@ -2798,13 +3118,20 @@
       "sound"
     ],
     "nouns": [
+      "dikce",
       "humor",
       "hypnóza",
       "choutka",
       "chuť",
       "individualita",
       "náhoda",
-      "obrat"
+      "název",
+      "obrat",
+      "ráz",
+      "typ",
+      "útvar",
+      "výjimka",
+      "zajímavost"
     ]
   },
   { "adjective": "zvlčilý", "nouns": ["kluk", "mládež", "pes"] },
