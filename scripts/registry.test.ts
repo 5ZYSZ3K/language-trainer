@@ -140,6 +140,7 @@ describe('data delivery', () => {
     }
   })
 
+  // It loads every committed dataset, which takes seconds while the other test files run.
   it('bundles a dataset file for every provided pool, which the loader finds', async () => {
     for (const source of SOURCES) {
       for (const { language, quizType } of source.provides) {
@@ -149,5 +150,5 @@ describe('data delivery', () => {
         expect(data.items.length, poolKey(pool)).toBeGreaterThan(0)
       }
     }
-  })
+  }, 30_000)
 })

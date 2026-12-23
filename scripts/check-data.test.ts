@@ -397,6 +397,7 @@ describe('runCheckData', () => {
 describe('runCheckData, on the committed data', () => {
   // No governing verb names categories yet, so every verb fits every noun and there is no gap. Once the owner gives the
   // verbs their categories (#32), a gap may be meant: then this test lists the warnings that are.
+  // It reads and checks every committed dataset, which takes seconds, and more while the other test files run.
   it('has nothing to warn about: it says Data OK and nothing else', async () => {
     const lines: string[] = []
     const code = await runCheckData({
@@ -408,7 +409,7 @@ describe('runCheckData, on the committed data', () => {
     })
     expect(lines).toEqual([expect.stringMatching(/^out Data OK: \d+ items in \d+ dataset file\(s\), \d+ source-material file\(s\)\.$/)])
     expect(code).toBe(0)
-  })
+  }, 30_000)
 })
 
 describe('readDataFiles', () => {
