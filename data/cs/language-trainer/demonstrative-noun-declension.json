@@ -684,9 +684,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bobr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "bobra" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "bobrovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "bobrovi" }, { "value": "bobru" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "bobra" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "bobrovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "bobrovi" }, { "value": "bobru" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "bobrem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "bobři" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "bobrů" }] },
@@ -856,9 +862,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "brouk" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "brouka" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "broukovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "broukovi" }, { "value": "brouku" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "brouka" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "broukovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "broukovi" }, { "value": "brouku" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "broukem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "brouci" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "brouků" }] },
@@ -978,9 +990,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "býk" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "býka" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "býkovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "býkovi" }, { "value": "býku" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "býka" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "býkovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "býkovi" }, { "value": "býku" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "býkem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "býci" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "býků" }] },
@@ -4278,9 +4296,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hroch" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hrocha" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "hrochovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "hrochovi" }, { "value": "hrochu" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "hrocha" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "hrochovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "hrochovi" }, { "value": "hrochu" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "hrochem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "hroši" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "hrochů" }] },
@@ -4780,9 +4804,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "hýl" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "hýla" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "hýlovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "hýlovi" }, { "value": "hýlu" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "hýla" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "hýlovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "hýlovi" }, { "value": "hýlu" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "hýlem" }] },
         {
           "id": "nom-pl",
@@ -5072,9 +5102,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "chrt" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "chrta" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "chrtovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "chrtovi" }, { "value": "chrtu" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "chrta" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "chrtovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "chrtovi" }, { "value": "chrtu" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "chrtem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "chrti" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "chrtů" }] },
@@ -5570,9 +5606,21 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "jezevčík" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "jezevčíka" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "jezevčíkovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [
+            { "value": "jezevčíkovi" },
+            { "value": "jezevčíku" }
+          ]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "jezevčíka" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "jezevčíkovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [
+            { "value": "jezevčíkovi" },
+            { "value": "jezevčíku" }
+          ]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "jezevčíkem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "jezevčíci" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "jezevčíků" }] },
@@ -6097,9 +6145,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "klokan" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "klokana" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "klokanovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "klokanovi" }, { "value": "klokanu" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "klokana" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "klokanovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "klokanovi" }, { "value": "klokanu" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "klokanem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "klokani" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "klokanů" }] },
@@ -6300,9 +6354,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "kocour" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "kocoura" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "kocourovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "kocourovi" }, { "value": "kocouru" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "kocoura" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "kocourovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "kocourovi" }, { "value": "kocouru" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "kocourem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "kocouři" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "kocourů" }] },
@@ -7122,9 +7182,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "králík" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "králíka" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "králíkovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "králíkovi" }, { "value": "králíku" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "králíka" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "králíkovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "králíkovi" }, { "value": "králíku" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "králíkem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "králíci" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "králíků" }] },
@@ -7237,9 +7303,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "krtek" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "krtka" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "krtkovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "krtkovi" }, { "value": "krtku" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "krtka" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "krtkovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "krtkovi" }, { "value": "krtku" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "krtkem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "krtci" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "krtků" }] },
@@ -8054,9 +8126,21 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "lichokopytník" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "lichokopytníka" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "lichokopytníkovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [
+            { "value": "lichokopytníkovi" },
+            { "value": "lichokopytníku" }
+          ]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "lichokopytníka" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "lichokopytníkovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [
+            { "value": "lichokopytníkovi" },
+            { "value": "lichokopytníku" }
+          ]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "lichokopytníkem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "lichokopytníci" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "lichokopytníků" }] },
@@ -8790,9 +8874,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "medvěd" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "medvěda" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "medvědovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "medvědovi" }, { "value": "medvědu" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "medvěda" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "medvědovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "medvědovi" }, { "value": "medvědu" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "medvědem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "medvědi" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "medvědů" }] },
@@ -8810,9 +8900,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "medvídek" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "medvídka" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "medvídkovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "medvídkovi" }, { "value": "medvídku" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "medvídka" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "medvídkovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "medvídkovi" }, { "value": "medvídku" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "medvídkem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "medvídci" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "medvídků" }] },
@@ -9481,9 +9577,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "motýl" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "motýla" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "motýlovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "motýlovi" }, { "value": "motýlu" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "motýla" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "motýlovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "motýlovi" }, { "value": "motýlu" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "motýlem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "motýli" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "motýlů" }] },
@@ -9570,9 +9672,21 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "mravenečník" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "mravenečníka" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "mravenečníkovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [
+            { "value": "mravenečníkovi" },
+            { "value": "mravenečníku" }
+          ]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "mravenečníka" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "mravenečníkovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [
+            { "value": "mravenečníkovi" },
+            { "value": "mravenečníku" }
+          ]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "mravenečníkem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "mravenečníci" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "mravenečníků" }] },
@@ -11155,9 +11269,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "osel" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "osla" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "oslovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "oslovi" }, { "value": "oslu" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "osla" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "oslovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "oslovi" }, { "value": "oslu" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "oslem" }] },
         {
           "id": "nom-pl",
@@ -11696,9 +11816,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "páv" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "páva" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "pávovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "pávovi" }, { "value": "pávu" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "páva" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "pávovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "pávovi" }, { "value": "pávu" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "pávem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "pávi" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "pávů" }] },
@@ -11736,9 +11862,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pejsek" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "pejska" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "pejskovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "pejskovi" }, { "value": "pejsku" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "pejska" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "pejskovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "pejskovi" }, { "value": "pejsku" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "pejskem" }] },
         {
           "id": "nom-pl",
@@ -11867,9 +11999,15 @@
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "pes" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "psa" }] },
-        { "id": "dat-sg", "acceptedForms": [{ "value": "psovi" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [{ "value": "psovi" }, { "value": "psu" }]
+        },
         { "id": "acc-sg", "acceptedForms": [{ "value": "psa" }] },
-        { "id": "loc-sg", "acceptedForms": [{ "value": "psovi" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [{ "value": "psovi" }, { "value": "psu" }]
+        },
         { "id": "ins-sg", "acceptedForms": [{ "value": "psem" }] },
         { "id": "nom-pl", "acceptedForms": [{ "value": "psi" }] },
         { "id": "gen-pl", "acceptedForms": [{ "value": "psů" }] },
