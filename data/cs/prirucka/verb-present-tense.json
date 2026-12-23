@@ -6714,17 +6714,6 @@
       ]
     },
     {
-      "prompt": "chtít se",
-      "cells": [
-        { "id": "1sg", "acceptedForms": [{ "value": "chci se" }] },
-        { "id": "2sg", "acceptedForms": [{ "value": "chceš se" }] },
-        { "id": "3sg", "acceptedForms": [{ "value": "chce se" }] },
-        { "id": "1pl", "acceptedForms": [{ "value": "chceme se" }] },
-        { "id": "2pl", "acceptedForms": [{ "value": "chcete se" }] },
-        { "id": "3pl", "acceptedForms": [{ "value": "chtějí se" }] }
-      ]
-    },
-    {
       "prompt": "dát se",
       "cells": [
         { "id": "1sg", "acceptedForms": [{ "value": "dám se" }] },
@@ -6838,29 +6827,6 @@
         {
           "id": "3pl",
           "acceptedForms": [{ "value": "stavějí" }, { "value": "staví" }]
-        }
-      ]
-    },
-    {
-      "prompt": "navštěvovat se",
-      "cells": [
-        {
-          "id": "1sg",
-          "acceptedForms": [
-            { "value": "navštěvuji se" },
-            { "value": "navštěvuju se" }
-          ]
-        },
-        { "id": "2sg", "acceptedForms": [{ "value": "navštěvuješ se" }] },
-        { "id": "3sg", "acceptedForms": [{ "value": "navštěvuje se" }] },
-        { "id": "1pl", "acceptedForms": [{ "value": "navštěvujeme se" }] },
-        { "id": "2pl", "acceptedForms": [{ "value": "navštěvujete se" }] },
-        {
-          "id": "3pl",
-          "acceptedForms": [
-            { "value": "navštěvují se" },
-            { "value": "navštěvujou se" }
-          ]
         }
       ]
     },

@@ -162,7 +162,10 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   line, so the remark could never be shown); a `meaning` remark on a noun without an explanation (only the noun can say
   which meaning is which; `meaning` is the one code without a shared explanation); an explanation on a noun with no
   remark outside the given cell (nothing could open it); and an explanation without a non-empty text for every UI
-  language. Remarks and explanations are written by hand in the dataset, by the owner. Adding a code is one more code
+  language. Remarks and explanations are written by hand in the dataset, by the owner. `non-final` goes on the `-u`
+  of a `pán`-pattern noun of a person that the příručka's article 224 leads to, `člověk` aside, and never on an
+  animal's: the dictionaries use an animal's `-u` at the end of a phrase too (*jet na slonu*; #4, and
+  `docs/research/new-nouns-categories-and-remarks.md`). Adding a code is one more code
   in `NOUN_REMARK_CODES` plus its texts: a label (`remark.<code>`) and, unless the code is marked as having none, a
   shared explanation (`remark-explanation.<code>`); a missing text is a compile error.
 - **Source material.** Everything an entry says beyond the forms is kept beside its dataset, in two side files under

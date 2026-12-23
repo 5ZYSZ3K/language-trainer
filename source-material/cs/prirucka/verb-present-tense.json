@@ -23147,52 +23147,6 @@
       "cellFootnotes": {}
     },
     {
-      "prompt": "chtít se",
-      "lines": [
-        {
-          "label": "dělení",
-          "html": "chtít<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref1&quot;, &quot;135&quot;); return false\">1</a></sup>",
-          "footnotes": ["135"]
-        },
-        {
-          "label": "rozkazovací způsob",
-          "html": "<td class=\"centrovane\">chtěj</td><td class=\"centrovane\">chtějte</td>",
-          "footnotes": []
-        },
-        {
-          "label": "příčestí činné",
-          "html": "<td class=\"centrovane\" colspan=\"2\">chtěl</td>",
-          "footnotes": []
-        },
-        {
-          "label": "příčestí trpné",
-          "html": "<td class=\"centrovane\" colspan=\"2\">chtěn</td>",
-          "footnotes": []
-        },
-        {
-          "label": "přechodník přítomný, m.",
-          "html": "<td class=\"centrovane\">chtěje, chtě<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;590&quot;); return false\">2</a></sup></td><td class=\"centrovane\" rowspan=\"2\">chtějíce, chtíce</td>",
-          "footnotes": ["590"]
-        },
-        {
-          "label": "přechodník přítomný, ž. + s.",
-          "html": "<td class=\"centrovane\">chtějíc, chtíc</td>",
-          "footnotes": []
-        },
-        {
-          "label": "verbální substantivum",
-          "html": "<td class=\"centrovane\" colspan=\"2\">chtění</td>",
-          "footnotes": []
-        },
-        {
-          "label": "poznámky k heslu",
-          "html": "Pro 3. osobu čísla množného uvádějí slovníky také tvar <em>chtí</em>, který je zastaralý a téměř vůbec se neužívá.",
-          "footnotes": []
-        }
-      ],
-      "cellFootnotes": {}
-    },
-    {
       "prompt": "dát se",
       "lines": [
         {
@@ -23595,47 +23549,6 @@
         }
       ],
       "cellFootnotes": { "3pl": ["540"] }
-    },
-    {
-      "prompt": "navštěvovat se",
-      "lines": [
-        {
-          "label": "dělení",
-          "html": "na-vště-vo-vat<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref2&quot;, &quot;135&quot;); return false\">2</a></sup>",
-          "footnotes": ["135"]
-        },
-        {
-          "label": "rozkazovací způsob",
-          "html": "<td class=\"centrovane\">navštěvuj</td><td class=\"centrovane\">navštěvujte</td>",
-          "footnotes": []
-        },
-        {
-          "label": "příčestí činné",
-          "html": "<td class=\"centrovane\" colspan=\"2\">navštěvoval</td>",
-          "footnotes": []
-        },
-        {
-          "label": "příčestí trpné",
-          "html": "<td class=\"centrovane\" colspan=\"2\">navštěvován</td>",
-          "footnotes": []
-        },
-        {
-          "label": "přechodník přítomný, m.",
-          "html": "<td class=\"centrovane\">navštěvuje<sup><a href=\"javascript:\" onclick=\"bref_baleni(&quot;bref4&quot;, &quot;590&quot;); return false\">4</a></sup></td><td class=\"centrovane\" rowspan=\"2\">navštěvujíce</td>",
-          "footnotes": ["590"]
-        },
-        {
-          "label": "přechodník přítomný, ž. + s.",
-          "html": "<td class=\"centrovane\">navštěvujíc</td>",
-          "footnotes": []
-        },
-        {
-          "label": "verbální substantivum",
-          "html": "<td class=\"centrovane\" colspan=\"2\">navštěvování</td>",
-          "footnotes": []
-        }
-      ],
-      "cellFootnotes": { "1sg": ["500"], "3pl": ["500"] }
     },
     {
       "prompt": "přinést",

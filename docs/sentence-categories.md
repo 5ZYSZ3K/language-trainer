@@ -200,7 +200,7 @@ Such a noun is fitted only by a governing verb without categories (one that goes
 `myslet na`) and by an adjective that names it.
 
 There used to be a category for these, `abstract`. It held 71 nouns that shared no verb and no adjective, so it
-promised nothing, and it was removed. The list has 38 nouns with no category:
+promised nothing, and it was removed. The list has 161 nouns with no category. The 38 of #30 are of these kinds:
 
 - **qualities and faculties:** `čich`, `fantazie`, `humor`, `hygiena`, `chuť`, `imunita`, `kvalita`, `péče`, `praxe`,
   `zdraví`
@@ -208,6 +208,9 @@ promised nothing, and it was removed. The list has 38 nouns with no category:
 - **mistakes and mishaps:** `chyba`, `omyl`, `nedorozumění`, `nesmysl`, `havárie`, `pohroma`
 - **acts:** `chůze`, `odjezd`, `likvidace`, `pomoc`, `komunikace`, `obrat`
 - **the rest:** `civilizace`, `část`, `děj`, `div`, `individualita`, `konec`, `linie`, `náhoda`, `pravda`
+
+The other 123 came with the nouns of the rescrape (#4). They are listed, with the adjectives that name them, in
+`docs/research/new-nouns-categories-and-remarks.md`, *Nouns no adjective would fit*.
 
 None of these kinds is a category, because no governing verb and no adjective would name it as a whole. Abstract nouns
 take their adjectives as fixed collocations (`vlčí hlad`, `holá pravda`, `svatý klid`), so only a verb can tell them
