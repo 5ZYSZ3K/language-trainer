@@ -14489,6 +14489,46 @@
     },
     {
       "kind": "noun",
+      "prompt": "noha",
+      "gender": "ž.",
+      "categories": ["body-part"],
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "noha" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "nohy" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "noze" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "nohu" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "noho" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "noze" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "nohou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "nohy" }] },
+        {
+          "id": "gen-pl",
+          "acceptedForms": [
+            { "value": "noh" },
+            { "value": "nohou", "remarks": ["dual"] }
+          ]
+        },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "nohám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "nohy" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "nohy" }] },
+        {
+          "id": "loc-pl",
+          "acceptedForms": [
+            { "value": "nohách" },
+            { "value": "nohou", "remarks": ["dual"] }
+          ]
+        },
+        {
+          "id": "ins-pl",
+          "acceptedForms": [
+            { "value": "nohama", "remarks": ["dual"] },
+            { "value": "nohami" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "noun",
       "prompt": "nominativ",
       "gender": "m. neživ.",
       "categories": ["term"],
@@ -14603,6 +14643,34 @@
         { "id": "voc-pl", "acceptedForms": [{ "value": "noviny" }] },
         { "id": "loc-pl", "acceptedForms": [{ "value": "novinách" }] },
         { "id": "ins-pl", "acceptedForms": [{ "value": "novinami" }] }
+      ]
+    },
+    {
+      "kind": "noun",
+      "prompt": "nožička",
+      "gender": "ž.",
+      "categories": ["body-part"],
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "nožička" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "nožičky" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "nožičce" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "nožičku" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "nožičko" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "nožičce" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "nožičkou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "nožičky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "nožiček" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "nožičkám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "nožičky" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "nožičky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "nožičkách" }] },
+        {
+          "id": "ins-pl",
+          "acceptedForms": [
+            { "value": "nožičkama", "remarks": ["dual"] },
+            { "value": "nožičkami" }
+          ]
+        }
       ]
     },
     {
@@ -21164,6 +21232,40 @@
         { "id": "voc-pl", "acceptedForms": [{ "value": "ručníky" }] },
         { "id": "loc-pl", "acceptedForms": [{ "value": "ručnících" }] },
         { "id": "ins-pl", "acceptedForms": [{ "value": "ručníky" }] }
+      ]
+    },
+    {
+      "kind": "noun",
+      "prompt": "ruka",
+      "gender": "ž.",
+      "categories": ["body-part"],
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "ruka" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "ruky" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "ruce" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "ruku" }] },
+        { "id": "voc-sg", "acceptedForms": [{ "value": "ruko" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "ruce" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "rukou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "ruce" }] },
+        {
+          "id": "gen-pl",
+          "acceptedForms": [{ "value": "rukou", "remarks": ["dual"] }]
+        },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "rukám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "ruce" }] },
+        { "id": "voc-pl", "acceptedForms": [{ "value": "ruce" }] },
+        {
+          "id": "loc-pl",
+          "acceptedForms": [
+            { "value": "rukou", "remarks": ["dual"] },
+            { "value": "rukách" }
+          ]
+        },
+        {
+          "id": "ins-pl",
+          "acceptedForms": [{ "value": "rukama", "remarks": ["dual"] }]
+        }
       ]
     },
     {
