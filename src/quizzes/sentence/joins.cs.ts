@@ -1,8 +1,8 @@
 import type { Item } from '../../core/cell'
 import type { JoinInputs } from '../../datasets/join'
 import { poolKey, type Pool } from '../../datasets/pool'
-import { czechGoverningVerbs } from '../adjective-noun-declension/governing-verbs.cs'
 import type { NounItem } from '../noun-declension'
+import { czechGoverningVerbs } from './governing-verbs.cs'
 import { joinSentenceItems, type AdjectiveListEntry, type InputDataset, type NounListEntry, type SentenceInputs, type SentenceJoin } from './join'
 
 /** The Czech noun dataset, which every Czech sentence quiz takes its nouns' cells from. */

@@ -701,8 +701,8 @@ site and no příručka page was fetched.
 - `data/cs/language-trainer/*.json`, the four joined datasets: 1302 nouns each, and 55 governing verb items with 48
   distinct verbs.
 - `scripts/joins/sentence.ts`: `non-final` dropped, every remark dropped, the `dual` refusal.
-  `src/quizzes/adjective-noun-declension/sentence-items.ts`: the shared noun contract, which refuses any remark.
-  `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts`: the locative verbs `mluvit o`, `vědět o`, `slyšet o`,
+  `src/quizzes/sentence/sentence-items.ts`: the shared noun contract, which refuses any remark.
+  `src/quizzes/sentence/governing-verbs.cs.ts`: the locative verbs `mluvit o`, `vědět o`, `slyšet o`,
   `číst o`, `pracovat na`, `trvat na`, `bydlet v`, `pracovat v`.
 - `src/quizzes/noun-declension/remarks.ts`: `NOUN_REMARK_CODES`, `WITHOUT_SHARED_EXPLANATION`. Also its `texts.en.ts`
   and `texts.cs.ts`.
@@ -1122,7 +1122,7 @@ proposal next to it is this note's, not a decision. The issue is not `ready-for-
 >   and drops every other remark. A noun's explanation stays out (**Undecided**, decision 5).
 > - A cell left with no variant after dropping stops the join with a message naming the noun and cell. None does with
 >   the note's list.
-> - The shared noun contract in `src/quizzes/adjective-noun-declension/sentence-items.ts` allows the kept codes and
+> - The shared noun contract in `src/quizzes/sentence/sentence-items.ts` allows the kept codes and
 >   refuses the rest.
 > - The personal pronoun join, or its page, picks the sentence's variant by decision 7. The preposition rule reads the
 >   variant that is shown.

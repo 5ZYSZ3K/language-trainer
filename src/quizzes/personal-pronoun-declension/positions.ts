@@ -1,5 +1,5 @@
-import type { GoverningCase, GoverningVerbItem } from '../adjective-noun-declension/sentence-items'
-import type { AgreementForm } from '../adjective-noun-declension/sentence-page'
+import type { GoverningCase, GoverningVerbItem } from '../sentence/sentence-items'
+import type { AgreementForm } from '../sentence/sentence-page'
 import type { PersonalPronounTable, PronounRemark, PronounVariant } from './tables'
 
 /**

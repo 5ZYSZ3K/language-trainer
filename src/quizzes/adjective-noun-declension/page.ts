@@ -1,8 +1,8 @@
 import type { CaseId } from '../noun-declension/cells'
+import { TwoFieldSentencePage, type SentencePageHost, type TwoFieldSentenceRules } from '../sentence/sentence-page'
 import { adjectiveDraw, splitItems } from './draw'
 import type { AdjectiveDeclensionGenerator } from './generators'
 import type { AdjectiveItem, AdjectiveNounItem, SentenceNounItem } from './items'
-import { TwoFieldSentencePage, type SentencePageHost, type TwoFieldSentenceRules } from './sentence-page'
 
 /** The meter of each field, in field order (the adjective, then the noun), and the meter of whole sentences. */
 export const FIELD_METERS = ['adjectives', 'nouns'] as const

@@ -4,7 +4,7 @@ import { cs } from './texts.cs'
 import { en, type AdjectiveNounTextKey } from './texts.en'
 
 export type { AdjectiveNounTextKey }
-export { caseLabelKey, filterNumberKey, formText, numberLabelKey } from './sentence-texts'
+export { caseLabelKey, filterNumberKey, formText, numberLabelKey } from '../sentence/sentence-texts'
 
 /** The quiz's own texts, per UI language. */
 export const adjectiveNounTexts: Dictionaries<AdjectiveNounTextKey> = { en, cs }

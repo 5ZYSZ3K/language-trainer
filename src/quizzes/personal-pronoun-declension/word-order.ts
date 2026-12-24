@@ -1,8 +1,8 @@
 import type { Cell, Variant } from '../../core/cell'
-import { prepositionFormBefore, type PrepositionRule } from '../adjective-noun-declension/prepositions'
-import { DUAL, nounCell, type GoverningCase } from '../adjective-noun-declension/sentence-items'
-import { capitalised } from '../adjective-noun-declension/sentence-page'
 import type { GrammaticalNumber } from '../noun-declension/cells'
+import { prepositionFormBefore, type PrepositionRule } from '../sentence/prepositions'
+import { DUAL, nounCell, type GoverningCase } from '../sentence/sentence-items'
+import { capitalised } from '../sentence/sentence-page'
 import type { PronounDraw } from './draw'
 import { reflexiveOf, withoutParticle } from './items'
 

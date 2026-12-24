@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { CaseId } from '../noun-declension/cells'
 import { allCells, cellsOfCase, type CellFilter } from '../noun-declension/filter'
+import { advokát, být, dívatSeNa, dveře, otherVerbs, pomáhat, seeded, zdraví } from '../sentence/test-support-items'
 import { adjectivesFitting, drawSentence, splitItems, type Draw } from './draw'
 import type { AdjectiveItem } from './items'
-import { adjectiveFor, advokát, být, chytrý, dívatSeNa, dobrý, dřevěný, dveře, otherVerbs, pomáhat, seeded, zdraví } from './test-support'
+import { adjectiveFor, chytrý, dobrý, dřevěný } from './test-support'
 
 const all = allCells()
 const items = [advokát, dveře, zdraví, dobrý, dřevěný, chytrý, být, pomáhat, dívatSeNa, ...otherVerbs]

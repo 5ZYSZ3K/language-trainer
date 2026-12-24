@@ -1,5 +1,5 @@
-import { CZECH_GENDERS, czechKeysOf } from '../adjective-noun-declension/grammar-keys.cs'
-import { variantOf, type TableVariant } from '../adjective-noun-declension/sentence-page'
+import { CZECH_GENDERS, czechKeysOf } from '../sentence/grammar-keys.cs'
+import { variantOf, type TableVariant } from '../sentence/sentence-page'
 import { pronoun } from './base-pronouns'
 import type { PersonalPronounTable, PronounRemark } from './tables'
 

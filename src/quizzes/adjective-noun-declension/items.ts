@@ -1,6 +1,6 @@
 import type { Contract } from '../../core/contract'
-import { fitCategoriesProblems, type Category } from './categories'
-import { isText, nounProblems, sentenceItemKey, sentenceItemProblems, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
+import { fitCategoriesProblems, type Category } from '../sentence/categories'
+import { isText, nounProblems, sentenceItemKey, sentenceItemProblems, type GoverningVerbItem, type SentenceNounItem } from '../sentence/sentence-items'
 
 export {
   GOVERNING_CASES,
@@ -10,7 +10,7 @@ export {
   type GoverningVerbItem,
   type Person,
   type SentenceNounItem,
-} from './sentence-items'
+} from '../sentence/sentence-items'
 
 /**
  * An adjective: what fills the first blank of a round on a noun it fits (see adjectiveFitsNoun). It says which nouns it

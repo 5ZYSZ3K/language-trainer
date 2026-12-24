@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { ADJECTIVE_DECLENSION_GENERATORS } from '../adjective-noun-declension/generators'
+import { SentencePage } from '../adjective-noun-declension/page'
+import { t } from '../adjective-noun-declension/texts'
 import type { CaseId } from '../noun-declension/cells'
-import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
-import type { SentenceNounItem } from './items'
-import { SentencePage } from './page'
 import { PREPOSITION_RULES } from './prepositions'
+import type { SentenceNounItem } from './sentence-items'
 import { answerPartNodes, formExplainButton, twoFieldView } from './sentence-mount'
 import type { AnswerPart, ExplainPart } from './sentence-page'
-import { t } from './texts'
 
 const labels = (html: string) => [...html.matchAll(/data-i18n-label="([^"]*)"/g)].map((match) => match[1])
 

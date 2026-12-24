@@ -1,5 +1,5 @@
-import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
-import type { AgreementForm, SentenceVariant } from '../adjective-noun-declension/sentence-page'
+import type { GoverningCase } from '../sentence/sentence-items'
+import type { AgreementForm, SentenceVariant } from '../sentence/sentence-page'
 import { czechPossessives } from './cs'
 
 /**

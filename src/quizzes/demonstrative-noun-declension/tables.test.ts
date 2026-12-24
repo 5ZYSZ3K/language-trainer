@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { GOVERNING_CASES } from '../adjective-noun-declension/sentence-items'
 import { nounNumbers } from '../noun-declension/cells'
+import { GOVERNING_CASES } from '../sentence/sentence-items'
 import { DEMONSTRATIVE_TABLES } from './tables'
 
 describe('the Czech demonstrative pronoun table, as the quiz looks it up', () => {

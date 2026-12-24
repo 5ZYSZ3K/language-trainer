@@ -1,5 +1,5 @@
 import { isRecord } from '../../src/core/is-record'
-import { isText } from '../../src/quizzes/adjective-noun-declension/sentence-items'
+import { isText } from '../../src/quizzes/sentence/sentence-items'
 
 // How the noun list and the adjective list are walked, by the checks of the joins and by the report (scripts/report-sentences.ts), so
 // that they agree on which entries there are. An entry is known by its name, the non-empty text under the key the list

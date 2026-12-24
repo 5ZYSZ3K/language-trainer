@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { Category } from '../../src/quizzes/adjective-noun-declension/categories'
 import { ADJECTIVE_DECLENSION_GENERATORS, type AdjectiveDeclensionGenerator } from '../../src/quizzes/adjective-noun-declension/generators'
-import { KNOWN_CATEGORIES } from '../../src/quizzes/adjective-noun-declension/test-support'
+import type { Category } from '../../src/quizzes/sentence/categories'
 import type { SentenceInputs } from '../../src/quizzes/sentence/join'
 import { advokátEntry, dítěEntry, kufrEntry, nohaEntry, rukaEntry, sentenceInputs } from '../../src/quizzes/sentence/test-support'
+import { KNOWN_CATEGORIES } from '../../src/quizzes/sentence/test-support-items'
 import { checkAdjectivesWithNouns, CZECH_PRUNE, namedNounsAlreadyFitted } from './adjective-noun-declension'
 
 const czech = ADJECTIVE_DECLENSION_GENERATORS.cs!

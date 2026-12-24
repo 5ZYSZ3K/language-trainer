@@ -1,5 +1,5 @@
-import type { AgreementForm } from '../adjective-noun-declension/sentence-page'
-import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
+import type { GoverningCase } from '../sentence/sentence-items'
+import type { AgreementForm } from '../sentence/sentence-page'
 import { czechDemonstratives } from './cs'
 
 /** A learned language's demonstrative pronoun (`ten`, `ta`, `to`): its one form for each case but the vocative, number and gender. */

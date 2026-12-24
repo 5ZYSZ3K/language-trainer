@@ -1,9 +1,9 @@
 import type { QuizHost, QuizInstance } from '../quiz-type'
+import { mountTwoFieldSentenceQuiz } from '../sentence/sentence-mount'
+import { sentencePageHost } from '../sentence/sentence-page'
 import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
 import type { AdjectiveNounItem } from './items'
 import { SentencePage } from './page'
-import { sentencePageHost } from './sentence-page'
-import { mountTwoFieldSentenceQuiz } from './sentence-mount'
 import { t } from './texts'
 
 /**

@@ -517,7 +517,7 @@ Nothing below was touched.
     `event`), `kořen` and `objekt`; on `kašel`, `halucinace`, `hypnóza`; on `hvězda`; on `památka`.
   - *If the list does not hold* asks for a comment before #31 starts. That comment is the owner's to write.
 - **Issue #31**: the table under *The categories*, which becomes `CATEGORIES` in
-  `src/quizzes/adjective-noun-declension/categories.ts`, the category table of the README's *Data* section and the
+  `src/quizzes/sentence/categories.ts`, the category table of the README's *Data* section and the
   **Category** entry of `GLOSSARY.md`. #31 says that another list wins if a comment on #30 says so.
 - **Issue #32**: in *A draft to start from*, the rows that name `abstract` (`bojovat proti`, `souhlasit s`,
   `zvítězit nad`), `phenomenon` (`bojovat proti`) and `event` (`navštěvovat`), the row of `rozumět`, and the figure of
@@ -594,7 +594,7 @@ All outside pages were read on 2026-12-18.
 
 - `lists/cs/adjective-noun-declension.json` (working tree): the nouns, their categories and the 4,851 pairs.
 - `docs/sentence-categories.md` (untracked): the definitions and rules the draft follows.
-- `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts`: the 47 governing verbs and their cases.
+- `src/quizzes/sentence/governing-verbs.cs.ts`: the 47 governing verbs and their cases.
 - `README.md` (*Data*, *Adjectives with nouns*, *Personal pronouns*, the scraper rules) and `GLOSSARY.md`: how a
   sentence is drawn, and the rule of 5 hits and 10% for a preposition's form (*Adjectives with nouns*).
 - Issues #30, #31 and #32 of the repo: the category table, the fit rule and the draft table of verbs.

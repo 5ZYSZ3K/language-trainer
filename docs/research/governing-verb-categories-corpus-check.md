@@ -1,7 +1,7 @@
 # Governing verbs and their categories: a corpus check of the draft for #32
 
 Research note, 2026-12-19. Issue #32 holds a draft that gives each of the 47 governing verbs of
-`src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` the noun categories it fits, and lists verbs that might be
+`src/quizzes/sentence/governing-verbs.cs.ts` the noun categories it fits, and lists verbs that might be
 added. This note checks two things in the corpus SYN2020: whether the verb and noun pairs the draft makes are in use or
 odd (task 1), and whether each verb, with its preposition, takes one case and no other, as the module's header requires
 (task 2). It changes nothing: every change below is a proposal for the owner, who judges the Czech (#32 is
@@ -854,8 +854,8 @@ All pages were read on 2026-12-19.
 **The repo**
 
 - Issue #32: the draft table of verbs and categories, and the verbs that might be added.
-- `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts`: the 47 verbs and the one-case rule in its header.
-- `src/quizzes/adjective-noun-declension/governing-verbs.ts` and `sentence-draw.ts` (`drawPerson`): what a verb entry
+- `src/quizzes/sentence/governing-verbs.cs.ts`: the 47 verbs and the one-case rule in its header.
+- `src/quizzes/sentence/governing-verbs.ts` and `sentence-draw.ts` (`drawPerson`): what a verb entry
   holds and how the person is drawn.
 - `lists/cs/sentence-nouns.json`: the 642 nouns and their categories.
 - `docs/sentence-categories.md`: the categories and the tests that define them (`site` by `Pracuji na …`, `event` by

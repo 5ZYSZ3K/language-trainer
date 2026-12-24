@@ -3,9 +3,9 @@ import { nounCaseIds, type CaseId } from '../noun-declension/cells'
 import { allCells, cellsOfCase, type CellFilter } from '../noun-declension/filter'
 import { drawSentenceOf, pick, splitItems, type SentenceDraw, type SentenceRules } from './sentence-draw'
 import { GOVERNING_CASES, type GoverningCase, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
-import { advokát, být, dívatSeNa, dveře, jítK, otherVerbs, pomáhat, seeded, zdraví } from './test-support'
+import { advokát, být, dívatSeNa, dveře, jítK, otherVerbs, pomáhat, seeded, zdraví } from './test-support-items'
 
-// The draw every sentence quiz shares is tested with adjectives with nouns (draw.test.ts); this is what any quiz's
+// The draw every sentence quiz shares is tested with adjectives with nouns (its draw.test.ts); this is what any quiz's
 // rules may make of it, and what holds whatever they are: a round's governing verb fits its noun.
 
 const { nouns, verbs } = splitItems([advokát, dveře, zdraví, být, pomáhat, dívatSeNa, ...otherVerbs])

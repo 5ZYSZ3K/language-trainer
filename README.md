@@ -202,7 +202,7 @@ adjective list. Commit the list after it.
   Each round picks a range, all equally likely, then a number in it. The four ranges are 0–100 (uniform), 101–2 000,
   2 001–1 000 000 and 1 000 001–999 999 999 999 (log). The accepted versions of a number are not data: the
   language's numeral generator writes them (`src/quizzes/numerals/cs.ts` for Czech).
-- **Categories** (`CATEGORIES` in `src/quizzes/adjective-noun-declension/categories.ts`): what kind of thing a noun of
+- **Categories** (`CATEGORIES` in `src/quizzes/sentence/categories.ts`): what kind of thing a noun of
   a sentence quiz names (see the glossary). A category is an id only: the page never shows it, it has no UI text, and
   it is not per learned language. [`docs/sentence-categories.md`](docs/sentence-categories.md) describes each one and
   says how to choose a noun's.
@@ -273,7 +273,7 @@ adjective list. Commit the list after it.
     whole category fits. It is in Czech alphabetical order, and each adjective names its nouns in noun list order.
   - **`cs/prirucka/noun-declension`**: the cells and gender of each noun of the noun list;
     **`cs/prirucka/verb-present-tense`**: the forms of the governing verbs.
-  - **The governing verbs**, `src/quizzes/adjective-noun-declension/governing-verbs.cs.ts` (one module per learned
+  - **The governing verbs**, `src/quizzes/sentence/governing-verbs.cs.ts` (one module per learned
     language): each a verb of the verb dataset, the case it is always followed by (`nom`, `gen`, `dat`, `acc`, `loc`
     or `ins`) and at most one preposition: a non-syllabic preposition (`v`, `s`, `k`, `z`) or a syllabic preposition
     (`před`, `nad`, `pod`, `bez`, `od`, `přes`; see the glossary), whose form the page picks for each sentence (see
@@ -730,52 +730,52 @@ src/
                use it too) and the filter dialog, its remark codes with what a checked cell's answer line and the
                explanation dialog show (pure, tested) and the explanation dialog with the ⓘ that opens it (the
                sentence quizzes of two fields use both too), and its contract's carry-over hook (pure, tested);
-               numerals holds its ranges and picking, the version list rules and the numeral generator of each
-               learned language (cs.ts), all pure and tested; adjective-noun-declension holds its contract (items.ts:
-               a noun, an adjective or a governing verb), the owner's Czech adjective declension generator
+               numerals holds its ranges and picking, the version list rules and the numeral generator of each learned
+               language (cs.ts), all pure and tested; adjective-noun-declension is a sentence quiz (what the sentence
+               quizzes share is in sentence, below): it holds its contract (items.ts: a noun, an adjective or a
+               governing verb), the owner's Czech adjective declension generator
                (declension-of-adjectives_with_nouns.ts, used as it is), its adapter to the quiz's ids (cs.ts) and the
-               generators by language (generators.ts), the governing verbs of each learned language
-               (governing-verbs.<id>.ts, read by the joins, check-data and the report), what fills its first blank, an
-               adjective of the dataset that fits the round's noun (draw.ts, page.ts), and its mount (mount.ts). It
-               also holds what every sentence quiz shares, each part taking the cases the quiz offers, its texts and
-               its meters: the items and their contract checks (sentence-items.ts), the categories of the nouns, with
-               the fit rule, which says whether a governing verb or an adjective fits a noun, and the checks of a list
-               of categories (categories.ts), the keys that every Czech adapter looks a form up by in the owner's
-               files (grammar-keys.cs.ts), the preposition rule of each learned language, which picks the form of a
-               non-syllabic or syllabic preposition for each sentence (prepositions.ts; Czech's is prepositions.cs.ts,
-               with its table of SYN2020 counts in prepositions.cs.corpus.ts),
-               the draw of a round and its steps, the noun, the case and number and the verb's person
-               (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over
-               the noun quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of
-               any sentence quiz whatever its round holds, TwoFieldSentencePage, the page of a quiz of two fields that
-               makes dual pairs of what fills the first blank and the noun, agreementOf and agreementsOf, the form of
-               the word that agrees with a noun (AgreementForm), with its plain forms or with its dual forms, and those
-               that agree with a noun's cell, one for its plain forms and one for its dual forms, as it has them,
+               generators by language (generators.ts), what fills its first blank, an adjective of the dataset that fits
+               the round's noun (draw.ts, page.ts), and its mount (mount.ts); demonstrative-noun-declension is a
+               sentence quiz too: its contract (items.ts), the owner's Czech demonstrative pronoun table
+               (pointing-pronouns.ts, used as it is), its adapter to the quiz's ids (cs.ts) and the tables by language
+               (tables.ts), what fills its first blank (page.ts), all pure and tested, and its mount (mount.ts);
+               personal-pronoun-declension is a sentence quiz of one field: its contract (items.ts, with the reflexive
+               particle), the owner's Czech personal pronoun table (base-pronouns.ts, used as it is), its adapter to the
+               quiz's ids (cs.ts) and the tables by language (tables.ts), the positions and the accepted forms in each
+               (positions.ts), its draw (draw.ts), the word order of its sentence (word-order.ts) and its page without
+               the DOM (page.ts), all pure and tested, and its mount with its view of the round (mount.ts);
+               possessive-noun-declension is a sentence quiz of two fields, like demonstrative-noun-declension: its
+               contract (items.ts), the owner's Czech possessive pronoun table (possessive-pronouns.ts, used as it is),
+               its adapter to the quiz's ids (cs.ts) and the tables by language (tables.ts, with the remarks a form may
+               have and the pronouns a sentence in each case may ask), what fills its first blank, the pronoun drawn
+               among those for the round's case (page.ts), all pure and tested, and its mount (mount.ts); sentence is
+               not a quiz type: it holds the join of the sentence quizzes (join.ts) and the Czech one of each
+               (joins.cs.ts), pure and tested, and what every sentence quiz shares, each part taking the cases the quiz
+               offers, its texts and its meters: the items and their contract checks (sentence-items.ts), the categories
+               of the nouns, with the fit rule, which says whether a governing verb or an adjective fits a noun, and the
+               checks of a list of categories (categories.ts), the governing verbs of each learned language
+               (governing-verbs.<id>.ts, read by the joins, check-data and the report), the keys that every Czech
+               adapter looks a form up by in the owner's files (grammar-keys.cs.ts), the preposition rule of each
+               learned language, which picks the form of a non-syllabic or syllabic preposition for each sentence
+               (prepositions.ts; Czech's is prepositions.cs.ts, with its table of SYN2020 counts in
+               prepositions.cs.corpus.ts), the draw of a round and its steps, the noun, the case and number and the
+               verb's person (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over the noun
+               quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of any
+               sentence quiz whatever its round holds, TwoFieldSentencePage, the page of a quiz of two fields that makes
+               dual pairs of what fills the first blank and the noun, agreementOf and agreementsOf, the form of the word
+               that agrees with a noun (AgreementForm), with its plain forms or with its dual forms, and those that
+               agree with a noun's cell, one for its plain forms and one for its dual forms, as it has them,
                answerLineOf, a wrong field's answer line of forms and remark chips, each form with its ⓘ if the quiz
-               gives it one (a quiz of two fields does; a right field shows the chips of the form typed), variantOf,
-               the quiz's variant of one as an owner's table writes it (TableVariant), and SentencePageHost, what
-               either takes from the shell and the learned language, its preposition rule),
-               all pure and tested, the texts every sentence quiz has, and those of a noun's remarks that a quiz of two
-               fields has too (sentence-texts.ts), and the DOM that
-               draws the page (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its
-               round, mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView, with the noun
-               quiz's explanation dialog, answerLineNodes, which draws what a checked field shows for that view and
-               for personal pronouns', and formExplainButton, the ⓘ after a form's chips; filter-dialog.ts);
-               demonstrative-noun-declension is a sentence quiz made of them: its contract (items.ts), the owner's
-               Czech demonstrative pronoun table (pointing-pronouns.ts, used as it is), its adapter to the quiz's ids
-               (cs.ts) and the tables by language (tables.ts), what fills its first blank (page.ts), all pure and
-               tested, and its mount (mount.ts); personal-pronoun-declension is a sentence quiz of one field made of
-               them too: its contract (items.ts, with the reflexive particle), the owner's Czech personal pronoun table
-               (base-pronouns.ts, used as it is), its adapter to the quiz's ids (cs.ts) and the tables by language
-               (tables.ts), the positions and the accepted forms in each (positions.ts), its draw (draw.ts), the word
-               order of its sentence (word-order.ts) and its page without the DOM (page.ts), all pure and tested, and
-               its mount with its view of the round (mount.ts); possessive-noun-declension is a sentence quiz of two
-               fields made of them, like demonstrative-noun-declension: its contract (items.ts), the owner's Czech
-               possessive pronoun table (possessive-pronouns.ts, used as it is), its adapter to the quiz's ids (cs.ts)
-               and the tables by language (tables.ts, with the remarks a form may have and the pronouns a sentence in
-               each case may ask), what fills its first blank, the pronoun drawn among those for the round's case
-               (page.ts), all pure and tested, and its mount (mount.ts); sentence is not a quiz type: it holds the
-               join of the sentence quizzes (join.ts) and the Czech one of each (joins.cs.ts), pure and tested
+               gives it one (a quiz of two fields does; a right field shows the chips of the form typed), variantOf, the
+               quiz's variant of one as an owner's table writes it (TableVariant), and SentencePageHost, what either
+               takes from the shell and the learned language, its preposition rule), all pure and tested, the texts
+               every sentence quiz has, and those of a noun's remarks that a quiz of two fields has too
+               (sentence-texts.ts), and the DOM that draws the page (sentence-mount.ts: mountSentenceRounds, the page
+               around the quiz's own view of its round, mountTwoFieldSentenceQuiz, the page with the view of two fields,
+               twoFieldView, with the noun quiz's explanation dialog, answerLineNodes, which draws what a checked field
+               shows for that view and for personal pronouns', and formExplainButton, the ⓘ after a form's chips;
+               filter-dialog.ts)
   datasets/    the pool (language, source, quiz type), the dataset file's envelope, what a join is (join.ts), the
                joins (registry in joins.ts) and the loader, which imports a dataset's file or runs its join (load.ts)
   registry.ts  findById(): how anything looks up an entry of a registry by its id
@@ -821,7 +821,9 @@ unit test scans for both), and `scraper/` and `scripts/` may import types, regis
 The page never calls a source, and no parser or HTML library is in its bundle.
 
 Tests sit next to the code (`*.test.ts`) and run with `npm test`. The `test-support.ts` files hold the little
-helpers that several tests share (a run context, saved pages of the site).
+helpers that several tests share (a run context, saved pages of the site); in `src/quizzes/sentence/` they are the
+inputs of the joins, and `test-support-items.ts` holds the items that the tests of more than one
+sentence quiz use.
 
 ## Adding things later
 
@@ -836,14 +838,14 @@ typed lists; nothing is discovered dynamically.
   `host.settings`, which the shell keeps per pool. If its items hold something written by hand, its contract gets a
   `carryOver` hook, so that a forced scrape keeps it. Its id is permanent. The selector picks it up by itself.
 - **A sentence quiz** (see the glossary) is such a quiz type built from what the sentence quizzes share, in
-  `src/quizzes/adjective-noun-declension/`. Its noun item is a `SentenceNounItem` (sentence-items.ts, with the checks
-  its contract is made of). A quiz of two fields, a word and the noun after the verb form, is a `TwoFieldSentencePage`
-  (sentence-page.ts) made of its rules (`TwoFieldSentenceRules`: what fills the first blank, with its base form for a
-  noun in a case and its variants in a case and number, each an accepted form with optional remarks, and the cases the
-  quiz offers) and its meters; its texts have every `SentenceTextKey` of its cases (sentence-texts.ts),
-  `field.<kind>`, the first field's label, `field.noun`, for each remark its variants may have, `remark.<code>`, the
-  chip that follows a form with that remark once its field is checked, and the texts of a noun's remarks,
-  `NounRemarkTextKey`: `remark.<code>` for each remark a noun keeps in a sentence quiz, `explanation.open` and
+  `src/quizzes/sentence/`, never from another sentence quiz's folder. Its noun item is a `SentenceNounItem`
+  (sentence-items.ts, with the checks its contract is made of). A quiz of two fields, a word and the noun after the verb
+  form, is a `TwoFieldSentencePage` (sentence-page.ts) made of its rules (`TwoFieldSentenceRules`: what fills the first
+  blank, with its base form for a noun in a case and its variants in a case and number, each an accepted form with
+  optional remarks, and the cases the quiz offers) and its meters; its texts have every `SentenceTextKey` of its cases
+  (sentence-texts.ts), `field.<kind>`, the first field's label, `field.noun`, for each remark its variants may have,
+  `remark.<code>`, the chip that follows a form with that remark once its field is checked, and the texts of a noun's
+  remarks, `NounRemarkTextKey`: `remark.<code>` for each remark a noun keeps in a sentence quiz, `explanation.open` and
   `explanation.close`, worded as the noun quiz's (the compiler asks for all of them); its mount builds the page with
   what it takes from the shell and the learned language (`sentencePageHost`, the preposition rule from
   `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
@@ -853,18 +855,18 @@ typed lists; nothing is discovered dynamically.
   one is a `SentenceJoin` (join.ts) in `src/quizzes/sentence/joins.cs.ts`, over `joinSentenceItems`. A quiz whose
   dataset also holds the words of its first blank, as adjectives with nouns holds its adjectives, has its join read a
   list of its own, and its contract and its page take the third kind of item. Its check (`czechSentenceCheck`,
-  `scripts/joins/sentence.ts`) gives `checkSentenceJoin` its contract, the genders its table or generator knows and
-  what only it can say: `nounProblems`, the cells its first blank's word has no form in (`pronounProblems` for a quiz
-  without the vocative, by the lookups of its word in a form, one per pronoun or position), `adjectives`, the check of
-  its adjective list, and `warnings`, what it warns about beyond the gaps of the cases (the gaps of the positions of
+  `scripts/joins/sentence.ts`) gives `checkSentenceJoin` its contract, the genders its table or generator knows and what
+  only it can say: `nounProblems`, the cells its first blank's word has no form in (`pronounProblems` for a quiz without
+  the vocative, by the lookups of its word in a form, one per pronoun or position), `adjectives`, the check of its
+  adjective list, and `warnings`, what it warns about beyond the gaps of the cases (the gaps of the positions of
   personal pronouns, the adjectives that fit no noun or name one for nothing).
-- **A category** (see the glossary). Add its id to `CATEGORIES`
-  (`src/quizzes/adjective-noun-declension/categories.ts`) and its row to the table in *Data*: a test compares the two.
-  No other code and no test changes: the contracts and `check-data` then accept the id in a noun's `categories`, a
-  governing verb's and an adjective's, the tests read the categories from `CATEGORIES`, and it has no UI text.
-  Describe it in `docs/sentence-categories.md` (its row, its section, its test if it has one, and the count of
-  categories), give it to the nouns it holds in the noun list and to the governing verbs (`governing-verbs.<id>.ts`)
-  or the adjectives (the adjective list) that fit it, since a category that none of them names changes no sentence.
+- **A category** (see the glossary). Add its id to `CATEGORIES` (`src/quizzes/sentence/categories.ts`) and its row to
+  the table in *Data*: a test compares the two. No other code and no test changes: the contracts and `check-data` then
+  accept the id in a noun's `categories`, a governing verb's and an adjective's, the tests read the categories from
+  `CATEGORIES`, and it has no UI text. Describe it in `docs/sentence-categories.md` (its row, its section, its test if
+  it has one, and the count of categories), give it to the nouns it holds in the noun list and to the governing verbs
+  (`governing-verbs.<id>.ts`) or the adjectives (the adjective list) that fit it, since a category that none of them
+  names changes no sentence.
 - **A source.** (It shows up in the selector as soon as a second source provides something for the language.)
   Add `src/sources/<id>.ts` (name, url, trust, license, attribution, `provides`) and register it
   in `src/sources/index.ts`. Add `scraper/sources/<id>/` with a request policy and one adapter per provided
@@ -1128,13 +1130,13 @@ Before the first publish, prirucka's terms of reuse still need to be reviewed.
   frequency of the two words together (`lc`), which gives both counts. Left out are the words with fewer than 5 hits
   with e, which could never pass, and `přede a`, where `přede` is the verb `příst`. The table is written once, from
   those counts and the non-syllabic prepositions' (above), in
-  `src/quizzes/adjective-noun-declension/prepositions.cs.corpus.ts`, whose header states its source; the two
+  `src/quizzes/sentence/prepositions.cs.corpus.ts`, whose header states its source; the two
   thresholds are named constants of the rule (`MIN_HITS`, `MIN_SHARE`), so changing one needs no new query for the
   syllabic prepositions, though it does for the non-syllabic ones. Nothing reads the corpus at scrape, build or run
   time.
 
   The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
-  `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the four sentence quizzes; the data keeps a
+  `src/quizzes/sentence/prepositions.cs.ts`), shared by the four sentence quizzes; the data keeps a
   non-syllabic preposition in its non-syllabic form and a syllabic preposition in its form without e.
 - The adjective's accepted forms come from the language's adjective declension generator (the round's case and number,
   the noun's gender, and its plural gender in the plural); the noun's are its cell's, whatever their remarks, but for

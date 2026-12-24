@@ -1,6 +1,6 @@
-import { verbFitsNoun, type NounToFit, type VerbToFit } from '../../src/quizzes/adjective-noun-declension/categories'
-import { GOVERNING_CASES, type GoverningCase } from '../../src/quizzes/adjective-noun-declension/sentence-items'
 import { partsOf } from '../../src/quizzes/noun-declension'
+import { verbFitsNoun, type NounToFit, type VerbToFit } from '../../src/quizzes/sentence/categories'
+import { GOVERNING_CASES, type GoverningCase } from '../../src/quizzes/sentence/sentence-items'
 
 // The gaps of the sentence quizzes (see the glossary): the nouns a quiz never asks somewhere, because no governing verb
 // fits them there. A gap is not a mistake (a verb is never made to fit a noun just to fill one), so check-data only

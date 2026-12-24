@@ -143,7 +143,7 @@ the owner, who judges the Czech.
    (`role`, `event`, `trouble`, `idea`, `field`, `sound`, `phenomenon`), its rule for places (the preposition decides)
    and its rule *when unsure, tag less*. Where the noun list already decides a like noun, the note says "like `x`".
 3. **The promise.** For every proposed category, every governing verb that names it
-   (`src/quizzes/adjective-noun-declension/governing-verbs.cs.ts`) and every adjective of
+   (`src/quizzes/sentence/governing-verbs.cs.ts`) and every adjective of
    `lists/cs/sentence-adjectives.json` that names it was read with the noun. A bad pair is graded as in
    `docs/research/noun-categories-review.md`: **wrong** Czech, **absurd**, or **unusual** (correct and imaginable). The
    owner keeps poetic and unusual pairs (`docs/research/governing-verb-categories-corpus-check.md`, *Outcome*), so only

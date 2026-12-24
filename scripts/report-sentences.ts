@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url'
 import { writeJson } from '../scraper/harness/data-file'
 import { isRecord } from '../src/core/is-record'
 import { datasetPath, type Pool } from '../src/datasets/pool'
+import { adjectivePartsProblems } from '../src/quizzes/adjective-noun-declension/items'
 import {
   adjectiveFitsNoun,
   CATEGORIES,
@@ -29,10 +30,9 @@ import {
   type AdjectiveToFit,
   type Category,
   type NamedNounToFit,
-} from '../src/quizzes/adjective-noun-declension/categories'
-import type { GoverningVerb } from '../src/quizzes/adjective-noun-declension/governing-verbs'
-import { czechGoverningVerbs } from '../src/quizzes/adjective-noun-declension/governing-verbs.cs'
-import { adjectivePartsProblems } from '../src/quizzes/adjective-noun-declension/items'
+} from '../src/quizzes/sentence/categories'
+import type { GoverningVerb } from '../src/quizzes/sentence/governing-verbs'
+import { czechGoverningVerbs } from '../src/quizzes/sentence/governing-verbs.cs'
 import { CZECH_ADJECTIVE_LIST, CZECH_NOUN_LIST, CZECH_NOUNS } from '../src/quizzes/sentence/joins.cs'
 import { namedNounsAlreadyFitted } from './joins/adjective-noun-declension'
 import { datasetItems, parseInput, readFilesBelow } from './joins/check'

@@ -1,6 +1,6 @@
-import { mountTwoFieldSentenceQuiz } from '../adjective-noun-declension/sentence-mount'
-import { sentencePageHost } from '../adjective-noun-declension/sentence-page'
 import type { QuizHost, QuizInstance } from '../quiz-type'
+import { mountTwoFieldSentenceQuiz } from '../sentence/sentence-mount'
+import { sentencePageHost } from '../sentence/sentence-page'
 import type { PossessiveNounItem } from './items'
 import { PossessivePage } from './page'
 import { POSSESSIVE_TABLES } from './tables'

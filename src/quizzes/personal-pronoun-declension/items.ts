@@ -8,7 +8,7 @@ import {
   sentenceItemProblems,
   type GoverningVerbItem,
   type SentenceNounItem,
-} from '../adjective-noun-declension/sentence-items'
+} from '../sentence/sentence-items'
 
 /** The reflexive particles: the last word of a reflexive verb's prompt (`bát se`, `všimnout si`). */
 export const REFLEXIVE_PARTICLES = ['se', 'si'] as const

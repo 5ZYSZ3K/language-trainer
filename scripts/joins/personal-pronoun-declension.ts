@@ -1,5 +1,3 @@
-import { verbFitsNoun } from '../../src/quizzes/adjective-noun-declension/categories'
-import { GOVERNING_CASES } from '../../src/quizzes/adjective-noun-declension/sentence-items'
 import {
   acceptedPronouns,
   allows,
@@ -9,8 +7,10 @@ import {
   type PersonalPronounTable,
   type Position,
 } from '../../src/quizzes/personal-pronoun-declension'
+import { verbFitsNoun } from '../../src/quizzes/sentence/categories'
 import type { SentenceInputs } from '../../src/quizzes/sentence/join'
 import { czechPersonalPronouns } from '../../src/quizzes/sentence/joins.cs'
+import { GOVERNING_CASES } from '../../src/quizzes/sentence/sentence-items'
 import type { JoinCheck, JoinCheckResult } from './check'
 import { gapWarning, hasFormIn, type GapNoun, type GapVerb, type VerbGap } from './gaps'
 import { checkSentenceJoin, czechSentenceCheck, pronounProblems } from './sentence'

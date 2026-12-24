@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Category } from '../../src/quizzes/adjective-noun-declension/categories'
-import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/governing-verbs'
+import type { Category } from '../../src/quizzes/sentence/categories'
+import type { GoverningVerb } from '../../src/quizzes/sentence/governing-verbs'
 import { verbGaps, type GapNoun } from './gaps'
 
 // The warnings a join makes of its gaps are tested with the joins; here, what a gap holds.

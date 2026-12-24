@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { dítě } from '../demonstrative-noun-declension/test-support'
 import { nounCell } from './sentence-items'
+import { dítě } from './test-support-items'
 
 describe('the noun of a sentence quiz', () => {
   it('gives its cell of a case and a number', () => {

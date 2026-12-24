@@ -1,8 +1,9 @@
 import type { Cell, Item } from '../../core/cell'
 import type { Join, JoinInputs } from '../../datasets/join'
-import type { AdjectiveToFit, Category } from '../adjective-noun-declension/categories'
-import type { GoverningVerb } from '../adjective-noun-declension/governing-verbs'
 import type { AdjectiveItem, AdjectiveNounItem } from '../adjective-noun-declension/items'
+import type { NounItem } from '../noun-declension'
+import type { AdjectiveToFit, Category } from './categories'
+import type { GoverningVerb } from './governing-verbs'
 import {
   isSentenceNounRemark,
   needsOwnExplanation,
@@ -10,8 +11,7 @@ import {
   type GoverningVerbItem,
   type Person,
   type SentenceNounItem,
-} from '../adjective-noun-declension/sentence-items'
-import type { NounItem } from '../noun-declension'
+} from './sentence-items'
 
 // The join of the sentence quizzes: they have the same nouns and governing verbs, so one join makes every one's items,
 // and adjectives with nouns gives it its adjectives too. The page runs it when a sentence quiz opens and trusts its

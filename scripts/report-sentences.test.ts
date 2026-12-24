@@ -2,8 +2,8 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { Category } from '../src/quizzes/adjective-noun-declension/categories'
-import type { GoverningVerb } from '../src/quizzes/adjective-noun-declension/governing-verbs'
+import type { Category } from '../src/quizzes/sentence/categories'
+import type { GoverningVerb } from '../src/quizzes/sentence/governing-verbs'
 import { adjectiveLines, fewestAdjectivesLines, gapLines, pruneAdjectiveList, runReport, type ReportAdjective, type SentenceReport } from './report-sentences'
 
 /** A noun as the report reads it: its categories, and a form in each of `cases` (the nominative, if none is given). */

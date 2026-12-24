@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Category } from './categories'
-import type { GoverningCase } from './items'
 import type { GoverningVerb } from './governing-verbs'
 import { czechGoverningVerbs } from './governing-verbs.cs'
+import type { GoverningCase } from './sentence-items'
 
 /** A verb as #32 lists it: the verb, then its preposition if it has one. */
 const nameOf = ({ verb, preposition }: { verb: string; preposition?: string }) => (preposition === undefined ? verb : `${verb} ${preposition}`)
