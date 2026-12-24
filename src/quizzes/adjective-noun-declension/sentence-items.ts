@@ -32,10 +32,10 @@ export const isGoverningCase = (caseId: unknown): caseId is GoverningCase => (GO
 
 /**
  * A noun of a sentence quiz: what a round asks about. Its cells are those of the noun dataset, the vocative ones too,
- * whichever cases the quiz offers, without the variants that are right in no sentence of it, those a noun has only before another noun or in a set phrase
- * with no preposition; the others keep their remarks (see isSentenceNounRemark). A word that agrees with a dual form
- * (`nohama`) has its own dual form (`malýma nohama`). Its categories say which governing verbs and adjectives fit it (see
- * categories.ts).
+ * whichever cases the quiz offers, without the variants that are right in no sentence of it, those a noun has only before
+ * another noun or in a set phrase with no preposition; the others keep their remarks (see isSentenceNounRemark). A word
+ * that agrees with a dual form (`nohama`) has its own dual form (`malýma nohama`). Its categories say which governing
+ * verbs and adjectives fit it (see categories.ts).
  */
 export interface SentenceNounItem {
   kind: 'noun'
@@ -169,8 +169,9 @@ export const needsOwnExplanation = (cells: readonly Cell[]): boolean =>
   cells.some((cell) => cell.acceptedForms.some((variant) => remarkCodesOf(variant).some((code) => !hasSharedExplanation(code))))
 
 /**
- * A noun's `cells`: at least one, with ids among the noun quiz's, in their order and without repeats, each with at least one variant, whose remarks, if it has any, are a list of those a
- * sentence quiz keeps (see isSentenceNounRemark), not empty, each once.
+ * A noun's `cells`: at least one, with ids among the noun quiz's, in their order and without repeats, each with at least
+ * one variant, whose remarks, if it has any, are a list of those a sentence quiz keeps (see isSentenceNounRemark), not
+ * empty, each once.
  */
 function nounCellsProblems(cells: unknown): string[] {
   if (!Array.isArray(cells)) return ['cells must be a list']

@@ -5,9 +5,9 @@
  * built, and therefore never published; then the side files in source-material/ against their datasets; then the inputs
  * of every joined dataset, which has no file, and the items its join makes of them (scripts/joins), since the page runs
  * the same join and checks nothing. Lists every problem, then exits 1.
- * What the check of a join only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that fits no noun or names nouns its
- * categories already fit) is listed too, each distinct warning once, and is no problem: with nothing else wrong, it says
- * `Data OK` and exits 0.
+ * What the check of a join only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that fits no noun or names
+ * nouns its categories already fit) is listed too, each distinct warning once, and is no problem: with nothing else
+ * wrong, it says `Data OK` and exits 0.
  */
 import { realpathSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
@@ -255,12 +255,12 @@ export function checkJoins(checks: readonly JoinCheck[], files: JoinFiles): Join
   const problems: string[] = []
   const warnings = new Set<string>()
   let items = 0
-  for (const { join, check } of checks) {
+  for (const { join: checked, check } of checks) {
     const found: string[] = []
-    const inputs = readJoinInputs(join, files, found)
+    const inputs = readJoinInputs(checked, files, found)
     const result = inputs && check(inputs)
     found.push(...(result?.problems ?? []))
-    problems.push(...found.map((problem) => `${poolKey(join.pool)} cannot be joined: ${problem}`))
+    problems.push(...found.map((problem) => `${poolKey(checked.pool)} cannot be joined: ${problem}`))
     if (!result || found.length > 0) continue
     for (const warning of result.warnings) warnings.add(warning)
     items += result.items.length

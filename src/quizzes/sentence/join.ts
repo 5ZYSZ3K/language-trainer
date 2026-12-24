@@ -1,4 +1,5 @@
 import type { Cell, Item } from '../../core/cell'
+import type { Join, JoinInputs } from '../../datasets/join'
 import type { AdjectiveToFit, Category } from '../adjective-noun-declension/categories'
 import type { GoverningVerb } from '../adjective-noun-declension/governing-verbs'
 import type { AdjectiveItem, AdjectiveNounItem } from '../adjective-noun-declension/items'
@@ -47,6 +48,12 @@ export interface SentenceInputs {
   /** The verb dataset: the forms of the governing verbs. */
   readonly verbs: InputDataset<Item>
   readonly governingVerbs: readonly GoverningVerb[]
+}
+
+/** The join of a sentence quiz (see joinSentenceItems), which also says what its inputs are, for what checks them. */
+export interface SentenceJoin extends Join {
+  /** What the join reads, from the datasets and lists it names and the governing verbs. The inputs are taken as they are. */
+  read(inputs: JoinInputs): SentenceInputs
 }
 
 /**

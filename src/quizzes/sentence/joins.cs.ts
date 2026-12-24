@@ -1,9 +1,9 @@
 import type { Item } from '../../core/cell'
-import type { Join, JoinInputs } from '../../datasets/join'
+import type { JoinInputs } from '../../datasets/join'
 import { poolKey, type Pool } from '../../datasets/pool'
 import { czechGoverningVerbs } from '../adjective-noun-declension/governing-verbs.cs'
 import type { NounItem } from '../noun-declension'
-import { joinSentenceItems, type AdjectiveListEntry, type InputDataset, type NounListEntry, type SentenceInputs } from './join'
+import { joinSentenceItems, type AdjectiveListEntry, type InputDataset, type NounListEntry, type SentenceInputs, type SentenceJoin } from './join'
 
 /** The Czech noun dataset, which every Czech sentence quiz takes its nouns' cells from. */
 export const CZECH_NOUNS: Pool = { language: 'cs', source: 'prirucka', quizType: 'noun-declension' }
@@ -13,12 +13,6 @@ export const CZECH_VERBS: Pool = { language: 'cs', source: 'prirucka', quizType:
 export const CZECH_NOUN_LIST = 'cs/sentence-nouns.json'
 /** The Czech adjective list, below lists/: the adjectives of the Czech adjectives with nouns, each with the categories it fits, the nouns it names or both. */
 export const CZECH_ADJECTIVE_LIST = 'cs/sentence-adjectives.json'
-
-/** The join of a sentence quiz (see joinSentenceItems), which also says what its inputs are, for what checks them. */
-export interface SentenceJoin extends Join {
-  /** What the join reads, from the datasets and lists it names and the governing verbs. The inputs are taken as they are. */
-  read(inputs: JoinInputs): SentenceInputs
-}
 
 /**
  * The join of the Czech sentence quiz `quizType`: from the Czech noun and verb datasets, the Czech noun list and governing
