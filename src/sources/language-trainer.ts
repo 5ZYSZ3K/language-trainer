@@ -14,9 +14,9 @@ export const languageTrainer: Source = {
   trust: 'unverified',
   provides: [
     { language: 'cs', quizType: 'numerals', delivery: { kind: 'bundled' }, manual: true },
-    { language: 'cs', quizType: 'adjective-noun-declension', delivery: { kind: 'bundled' }, manual: true },
-    { language: 'cs', quizType: 'demonstrative-noun-declension', delivery: { kind: 'bundled' }, manual: true },
-    { language: 'cs', quizType: 'personal-pronoun-declension', delivery: { kind: 'bundled' }, manual: true },
-    { language: 'cs', quizType: 'possessive-noun-declension', delivery: { kind: 'bundled' }, manual: true },
+    { language: 'cs', quizType: 'adjective-noun-declension', delivery: { kind: 'joined' }, manual: true },
+    { language: 'cs', quizType: 'demonstrative-noun-declension', delivery: { kind: 'joined' }, manual: true },
+    { language: 'cs', quizType: 'personal-pronoun-declension', delivery: { kind: 'joined' }, manual: true },
+    { language: 'cs', quizType: 'possessive-noun-declension', delivery: { kind: 'joined' }, manual: true },
   ],
 }

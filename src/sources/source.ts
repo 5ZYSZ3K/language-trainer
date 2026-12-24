@@ -1,9 +1,10 @@
 /**
- * How the page gets a dataset. The file in data/ is the same either way.
- * - `bundled`: Vite imports the file lazily, so each dataset becomes its own JS chunk.
+ * How the page gets a dataset.
+ * - `bundled`: Vite imports its file in data/ lazily, so each dataset becomes its own JS chunk.
+ * - `joined`: it has no file; its join (`JOINS` in src/datasets/joins.ts) makes it from bundled inputs when its quiz opens.
  * - `github`: specified and typed, not implemented (no loader exists, so no source may use it yet).
  */
-export type Delivery = { readonly kind: 'bundled' } | { readonly kind: 'github' }
+export type Delivery = { readonly kind: 'bundled' } | { readonly kind: 'joined' } | { readonly kind: 'github' }
 
 /** Where data comes from. Trust is a property of the source, not of a language or a quiz. */
 export interface Source {
@@ -23,7 +24,7 @@ export interface Source {
     /** Quiz type id. */
     readonly quizType: string
     readonly delivery: Delivery
-    /** True: no adapter exists or is needed; the dataset is written by hand, or joined from other datasets and a list. */
+    /** True: no adapter exists or is needed; the dataset is written by hand, or joined. */
     readonly manual?: boolean
   }[]
 }

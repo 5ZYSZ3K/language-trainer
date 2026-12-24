@@ -46,7 +46,7 @@ describe('possessiveNounDeclension', () => {
     expect(source!.provides.find(({ quizType }) => quizType === possessiveNounDeclension.id)).toEqual({
       language: 'cs',
       quizType: 'possessive-noun-declension',
-      delivery: { kind: 'bundled' },
+      delivery: { kind: 'joined' },
       manual: true,
     })
   })

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { Source } from '../sources'
 import type { Dataset } from './dataset'
+import type { Join } from './join'
 import { loadDataset } from './load'
 
 const pool = { language: 'cs', source: 'prirucka', quizType: 'verb-present-tense' }
@@ -45,5 +46,52 @@ describe('loadDataset', () => {
 
   it('rejects when the bundle holds no file for a provided pool, naming the file', async () => {
     await expect(loadDataset(pool, {}, [bundled])).rejects.toThrow(/data\/cs\/prirucka\/verb-present-tense\.json/)
+  })
+
+  describe('of a joined dataset', () => {
+    const words = { language: 'cs', source: 'other', quizType: 'words' }
+    const other: Source = { ...bundled, id: 'other', provides: [{ language: 'cs', quizType: 'words', delivery: { kind: 'joined' }, manual: true }] }
+    /** A made-up join: the prompts of the verb dataset that a list names, in list order. */
+    const wordsJoin: Join = {
+      pool: words,
+      datasets: [pool],
+      lists: ['cs/words.json'],
+      make({ datasets, lists }) {
+        const prompts = (datasets['cs/prirucka/verb-present-tense'] as { prompt: string }[]).map((item) => item.prompt)
+        return (lists['cs/words.json'] as string[]).map((word) => {
+          if (!prompts.includes(word)) throw new Error(`${word} is not a verb`)
+          return { word }
+        })
+      },
+    }
+    const verbs = async () => dataset
+    const load = (files: Record<string, () => Promise<unknown>>, joins: readonly Join[] = [wordsJoin]) => loadDataset(words, files, [bundled, other], joins)
+
+    it('makes it from its inputs, with the join of its pool, and loads no other file', async () => {
+      const unused = vi.fn(async () => dataset)
+      const files = {
+        '/data/cs/prirucka/verb-present-tense.json': verbs,
+        '/data/cs/prirucka/noun-cases.json': unused,
+        '/data/cs/other/words.json': unused,
+        '/lists/cs/words.json': async () => ['být'],
+        '/lists/cs/more-words.json': unused,
+      }
+      expect(await load(files)).toEqual({ ...words, items: [{ word: 'být' }] })
+      expect(unused).not.toHaveBeenCalled()
+    })
+
+    it('rejects when the join cannot make it: an input lacks something the join needs', async () => {
+      const files = { '/data/cs/prirucka/verb-present-tense.json': verbs, '/lists/cs/words.json': async () => ['být', 'mít'] }
+      await expect(load(files)).rejects.toThrow('mít is not a verb')
+    })
+
+    it('rejects when the bundle lacks one of its inputs, naming the file', async () => {
+      await expect(load({ '/lists/cs/words.json': async () => [] })).rejects.toThrow(/data\/cs\/prirucka\/verb-present-tense\.json/)
+      await expect(load({ '/data/cs/prirucka/verb-present-tense.json': verbs })).rejects.toThrow(/lists\/cs\/words\.json/)
+    })
+
+    it('rejects a pool that no join makes', async () => {
+      await expect(load({}, [])).rejects.toThrow(/cs\/other\/words/)
+    })
   })
 })

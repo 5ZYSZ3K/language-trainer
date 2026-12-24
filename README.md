@@ -517,8 +517,12 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   is no problem: after that line, or after the problems of a check that fails, it lists each distinct warning once
   (`<n> warning(s):`, then one line each), since the four joins give the same ones about verbs, and a warning never
   changes the exit code. With nothing else wrong it still says `Data OK` and exits 0.
-- **Delivery.** The only implemented delivery is `bundled` (above). A `github` delivery is typed in
-  `src/sources/source.ts` but has no loader: `loadDataset` rejects it with a clear error, and no source uses it.
+- **Delivery.** How the page gets a dataset (`provides[].delivery`, `src/sources/source.ts`). `bundled`: its file is in
+  the page's bundle. `joined`: its join (`JOINS`, `src/datasets/joins.ts`) makes it from bundled inputs, other datasets
+  and lists, when its quiz opens; the four sentence quizzes' are joined. The page trusts those inputs, which
+  `check-data` has checked. A noun of the noun list or a governing verb that its dataset lacks is never skipped: the
+  quiz does not open, and says that the data could not be loaded. A `github` delivery is typed but has no loader:
+  `loadDataset` rejects it with a clear error, and no source uses it.
 
 ## The scraper
 
@@ -779,9 +783,10 @@ src/
                possessive pronoun table (possessive-pronouns.ts, used as it is), its adapter to the quiz's ids (cs.ts)
                and the tables by language (tables.ts, with the remarks a form may have and the pronouns a sentence in
                each case may ask), what fills its first blank, the pronoun drawn among those for the round's case
-               (page.ts), all pure and tested, and its mount (mount.ts)
-  datasets/    the pool (language, source, quiz type), the dataset file's envelope and the loader of the bundled
-               datasets
+               (page.ts), all pure and tested, and its mount (mount.ts); sentence is not a quiz type: it holds the
+               join of the sentence quizzes (join.ts) and the Czech one of each (joins.cs.ts), pure and tested
+  datasets/    the pool (language, source, quiz type), the dataset file's envelope, what a join is (join.ts), the
+               joins (registry in joins.ts) and the loader, which imports a dataset's file or runs its join (load.ts)
   registry.ts  findById(): how anything looks up an entry of a registry by its id
   selection.ts what the selector offers (language, source, quiz type) and `choose`: the pool to open for a saved
                choice, falling back level by level for whatever is no longer there (pure rules)
