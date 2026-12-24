@@ -74,7 +74,7 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
   const dual = (value: string) => [
     { kind: 'form', value },
     { kind: 'remark', code: 'dual' },
-    { kind: 'explain', value },
+    { kind: 'explain', variant: { value, remarks: ['dual'] } },
   ]
 
   it('pairs těma with nohama and těmi with nohami, never a mix, whichever field is checked first', () => {
@@ -86,18 +86,18 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
       { state: 'correct', acceptedForms: ['těma', 'těmi'] },
       { state: 'wrong', acceptedForms: ['nohami'] },
     ])
-    expect(page.answerLines).toEqual([[], [{ kind: 'form', value: 'nohami' }]])
+    expect(page.answerParts).toEqual([[], [{ kind: 'form', value: 'nohami' }]])
 
     const nounFirst = pageOf([noha, mluvitS], instrumentalPlural).page
     nounFirst.enter(1, 'nohama')
     nounFirst.enter(0, 'těmi')
-    expect(nounFirst.answerLines).toEqual([dual('těma'), []])
+    expect(nounFirst.answerParts).toEqual([dual('těma'), dual('nohama').slice(1)])
   })
 
   it('shows every form of both after a wrong first field, the dual first with its chip and an ⓘ', () => {
     const { page } = pageOf([noha, mluvitS], instrumentalPlural)
     page.checkAll(['těm', 'noham'])
-    expect(page.answerLines).toEqual([
+    expect(page.answerParts).toEqual([
       [...dual('těma'), { kind: 'form', value: 'těmi' }],
       [...dual('nohama'), { kind: 'form', value: 'nohami' }],
     ])
@@ -110,6 +110,31 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
       const states = page.fields.map((field) => field.state)
       expect(states, nohy).toEqual(['correct', 'correct'])
     }
+  })
+})
+
+describe('the noun’s remarks', () => {
+  const rameno: DemonstrativeNounItem = {
+    kind: 'noun',
+    prompt: 'rameno',
+    gender: 's.',
+    categories: ['body-part'],
+    cells: [{ id: 'nom-sg', acceptedForms: [{ value: 'rameno' }, { value: 'rámě', remarks: ['bookish'] }] }],
+  }
+  const chips = [
+    { kind: 'remark', code: 'bookish' },
+    { kind: 'explain', variant: { value: 'rámě', remarks: ['bookish'] } },
+  ]
+
+  it('follow the form typed, after its ✓, and the form in a wrong field’s answer line, with an ⓘ: To je to rámě', () => {
+    const right = pageOf([rameno, být], { cells: ['nom-sg'] }).page
+    expect(right.sentence?.lead).toBe('To je')
+    right.checkAll(['to', 'rámě'])
+    expect(right.fields.map((field) => field.state)).toEqual(['correct', 'correct'])
+    expect(right.answerParts).toEqual([[], chips])
+    const wrong = pageOf([rameno, být], { cells: ['nom-sg'] }).page
+    wrong.checkAll(['to', ''])
+    expect(wrong.answerParts[1]).toEqual([{ kind: 'form', value: 'rameno' }, { kind: 'form', value: 'rámě' }, ...chips])
   })
 })
 

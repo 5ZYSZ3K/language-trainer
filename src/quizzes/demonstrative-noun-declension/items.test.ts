@@ -66,12 +66,27 @@ describe('demonstrativeNounContract', () => {
     ])
   })
 
-  it('refuses a noun whose cells are out of order, are missing a form, or have a remark other than dual', () => {
+  it('refuses a noun whose cells are out of order, are missing a form, or have a remark no sentence quiz keeps', () => {
     expect(check({ ...noun, cells: [] })).toEqual(['no cells'])
     expect(check({ ...noun, cells: [noun.cells[1], noun.cells[0]] })[0]).toMatch(/^cell ids must come in the order nom-sg, gen-sg/)
     expect(check({ ...noun, cells: [{ id: 'nom-sg', acceptedForms: [] }] })).toEqual(['no form found for nom-sg'])
     expect(check({ ...noun, cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'dítěti', remarks: ['non-final'] }] }] })).toEqual([
-      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps only dual)',
+      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps dual, meaning, bookish, colloquial, expressive, archaic, less-commonly-used, set-phrase:<preposition>)',
+    ])
+  })
+
+  it('accepts the other remarks a noun keeps in a sentence quiz, and its explanation, as adjectives with nouns does', () => {
+    const sen = {
+      ...noun,
+      explanation: { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.' },
+      cells: [
+        { id: 'nom-sg', acceptedForms: [{ value: 'sen', remarks: ['bookish'] }] },
+        { id: 'gen-sg', acceptedForms: [{ value: 'sna', remarks: ['set-phrase:z'] }, { value: 'snu' }] },
+      ],
+    }
+    expect(check(sen)).toEqual([])
+    expect(check({ ...sen, cells: sen.cells.slice(0, 1) })).toEqual([
+      'the noun has an explanation, but no variant with the remark meaning or set-phrase:<preposition>',
     ])
   })
 

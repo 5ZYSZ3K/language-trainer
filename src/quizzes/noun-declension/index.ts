@@ -1,13 +1,21 @@
 import type { Item } from '../../core/cell'
 import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
-import { checkVariants, type CheckedVariant } from '../../core/variants'
-import { UI_LANGUAGES } from '../../i18n'
+import { checkVariants } from '../../core/variants'
 import type { Meter, QuizType } from '../quiz-type'
 import { carryOverNoun } from './carry-over'
 import { nounDeclensionCellIds } from './cells'
 import { mountNounDeclension } from './mount'
-import { hasSharedExplanation, NOUN_REMARK_CODES, remarkCodesOf, type NounExplanation } from './remarks'
+import {
+  explanationProblems,
+  hasSharedExplanation,
+  NOUN_REMARK_CODES,
+  nounRemarkCodeOf,
+  remarkCodesOf,
+  remarksProblem,
+  SET_PHRASE_WITH_ITS_PREPOSITION,
+  type NounExplanation,
+} from './remarks'
 import { nounDeclensionTexts, type NounDeclensionTextKey } from './texts'
 
 export { nounCaseIds, nounCellId, nounDeclensionCellIds, nounNumbers, partsOf } from './cells'
@@ -28,12 +36,13 @@ export interface NounItem extends Item {
  * What the quiz needs of an item: a non-empty prompt (the dictionary form) and the cells that exist, each with at
  * least one variant, in the order of `nounDeclensionCellIds` without repeats. A variant is an object with a non-empty
  * text `value` (the accepted form) and optional `remarks`: a non-empty list of codes from `NOUN_REMARK_CODES`, each
- * once. The first cell is the nominative singular, or the nominative plural for a noun that has no singular at all: the
- * quiz shows it as given, by its first value alone, so none of its variants may have remarks. At least one cell must
+ * once, where `set-phrase` may be followed by its preposition (`set-phrase:z`). The first cell is the nominative
+ * singular, or the nominative plural for a noun that has no singular at all: the quiz shows it as given, by its first
+ * value alone, so a remark there shows only in the sentence quizzes, which ask the nominative. At least one cell must
  * follow it, or there would be nothing to ask. An optional `sourceUrl` and an optional `gender` must be text. An
  * optional `explanation` holds a non-empty text per UI language; a noun has one only if a variant outside the given
- * cell has a remark (nothing else could open it), and must have one if a variant has a remark without a shared
- * explanation (`meaning`). Other properties are ignored.
+ * cell has a remark (nothing else could open it in this quiz), and must have one if a variant of any cell has a remark
+ * without a shared explanation (`meaning`, `set-phrase`). Other properties are ignored.
  */
 export const nounDeclensionContract: Contract<NounItem> = {
   validateItem(value) {
@@ -65,8 +74,8 @@ export const nounDeclensionContract: Contract<NounItem> = {
     const hasExplanation = value.explanation !== undefined
     let hasRemark = false
     // Whether a cell other than the given one has variants or remarks that could not be read: then nobody knows yet if a
-    // remark opens the explanation. The given cell (the first) never counts: it never gets an answer line, so a remark
-    // there could never be shown, nor open the explanation.
+    // remark opens the explanation. The given cell (the first) never counts: it never gets an answer line here, so a
+    // remark there cannot open the explanation.
     let unread = false
     cells.forEach((cell: unknown, i) => {
       const id = isRecord(cell) && typeof cell.id === 'string' ? cell.id : `#${i + 1}`
@@ -76,17 +85,14 @@ export const nounDeclensionContract: Contract<NounItem> = {
         if (!given) unread = true
         return void problems.push(checked.problem)
       }
-      if (given) {
-        if (checked.variants.some((variant) => variant.remarks !== undefined)) {
-          problems.push(`cell ${id} is the given cell: the page shows only its first value and never an answer line there, so a remark on it could never be shown`)
-        }
+      const remarkProblems = checked.variants.flatMap(({ remarks }) => remarksProblem(id, remarks, unknownRemark) ?? [])
+      problems.push(...remarkProblems)
+      if (remarkProblems.length > 0) {
+        if (!given) unread = true
         return
       }
-      const remarkProblems = checkRemarks(id, checked.variants)
-      problems.push(...remarkProblems)
-      if (remarkProblems.length > 0) return void (unread = true)
       const codes = checked.variants.flatMap(remarkCodesOf)
-      if (codes.length > 0) hasRemark = true
+      if (!given && codes.length > 0) hasRemark = true
       if (hasExplanation) return
       for (const code of new Set(codes.filter((code) => !hasSharedExplanation(code)))) {
         problems.push(`cell ${id} has the remark ${code}, which only the noun's own explanation explains, but the noun has no explanation`)
@@ -95,7 +101,7 @@ export const nounDeclensionContract: Contract<NounItem> = {
 
     if (hasExplanation) {
       problems.push(...explanationProblems(value.explanation))
-      if (!hasRemark && !unread) problems.push('the noun has an explanation, but no variant has a remark to open it')
+      if (!hasRemark && !unread) problems.push('the noun has an explanation, but no variant outside the given cell has a remark to open it')
     }
     return problems
   },
@@ -106,34 +112,9 @@ export const nounDeclensionContract: Contract<NounItem> = {
   carryOver: carryOverNoun,
 }
 
-/**
- * A variant's `remarks`, if it has any, is a non-empty list of codes from `NOUN_REMARK_CODES`, none of them twice. Gives
- * back the problems, at most one per variant.
- */
-function checkRemarks(cellId: string, variants: readonly CheckedVariant[]): string[] {
-  const known: readonly string[] = NOUN_REMARK_CODES
-  return variants.flatMap(({ remarks }) => {
-    if (remarks === undefined) return []
-    if (!Array.isArray(remarks) || !remarks.every((code) => typeof code === 'string')) {
-      return [`cell ${cellId} has a variant whose remarks are not a list of codes`]
-    }
-    if (remarks.length === 0) return [`cell ${cellId} has a variant with an empty list of remarks`]
-    const unknown = remarks.find((code) => !known.includes(code))
-    if (unknown !== undefined) return [`cell ${cellId} has a variant with the unknown remark ${unknown} (known: ${known.join(', ')})`]
-    const repeated = remarks.find((code, i) => remarks.indexOf(code) !== i)
-    if (repeated !== undefined) return [`cell ${cellId} has a variant with the remark ${repeated} twice`]
-    return []
-  })
-}
-
-/** An explanation is an object with a non-empty text for every UI language. */
-function explanationProblems(explanation: unknown): string[] {
-  if (!isRecord(explanation)) return [`explanation must be an object with a text per UI language (${UI_LANGUAGES.join(', ')})`]
-  return UI_LANGUAGES.filter((language) => {
-    const text = explanation[language]
-    return typeof text !== 'string' || text.trim() === ''
-  }).map((language) => `explanation has no ${language} text`)
-}
+/** What is wrong with a remark that is no remark of a noun (see nounRemarkCodeOf), for remarksProblem. */
+const unknownRemark = (remark: string): string | undefined =>
+  nounRemarkCodeOf(remark) === undefined ? `the unknown remark ${remark} (known: ${[...NOUN_REMARK_CODES, SET_PHRASE_WITH_ITS_PREPOSITION].join(', ')})` : undefined
 
 const meters: readonly Meter<NounDeclensionTextKey>[] = [
   { id: 'cells', label: 'meter.cells' },

@@ -55,12 +55,27 @@ describe('personalPronounContract', () => {
     ])
   })
 
-  it('refuses a noun as demonstratives with nouns does: no prompt or gender, cells out of order or with a remark other than dual', () => {
+  it('refuses a noun as demonstratives with nouns does: no prompt or gender, cells out of order or with a remark no sentence quiz keeps', () => {
     expect(check({ ...noun, prompt: ' ' })).toEqual(['missing prompt'])
     expect(check({ ...noun, gender: undefined })).toEqual(['gender must be text'])
     expect(check({ ...noun, cells: [] })).toEqual(['no cells'])
     expect(check({ ...noun, cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'dítěti', remarks: ['non-final'] }] }] })).toEqual([
-      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps only dual)',
+      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps dual, meaning, bookish, colloquial, expressive, archaic, less-commonly-used, set-phrase:<preposition>)',
+    ])
+  })
+
+  it('accepts the other remarks a noun keeps in a sentence quiz, and its explanation, as adjectives with nouns does', () => {
+    const sen = {
+      ...noun,
+      explanation: { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.' },
+      cells: [
+        { id: 'nom-sg', acceptedForms: [{ value: 'sen', remarks: ['bookish'] }] },
+        { id: 'gen-sg', acceptedForms: [{ value: 'sna', remarks: ['set-phrase:z'] }, { value: 'snu' }] },
+      ],
+    }
+    expect(check(sen)).toEqual([])
+    expect(check({ ...sen, cells: sen.cells.slice(0, 1) })).toEqual([
+      'the noun has an explanation, but no variant with the remark meaning or set-phrase:<preposition>',
     ])
   })
 

@@ -5,7 +5,7 @@ import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
 import type { AdjectiveItem, AdjectiveNounItem, GoverningVerbItem, SentenceNounItem } from './items'
 import { SentencePage } from './page'
 import { PREPOSITION_RULES } from './prepositions'
-import { adjectiveFor, advokát, bydletV, být, dívatSeNa, dobrý, dřevěný, dveře, mluvitS, noha, otherVerbs, pomáhat, ruka, zdraví, žítBez } from './test-support'
+import { adjectiveFor, advokát, bydletV, být, dívatSeNa, dobrý, dřevěný, dveře, jítZ, mluvitS, noha, otherVerbs, pomáhat, ruka, zdraví, žítBez } from './test-support'
 
 // The page without its DOM: mount.ts draws what this model says and hands it every key press and click.
 
@@ -122,7 +122,7 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
       { state: 'correct', acceptedForms: ['malýma', 'malými'] },
       { state: 'wrong', acceptedForms: ['nohami'] },
     ])
-    expect(page.answerLines).toEqual([[], [{ kind: 'form', value: 'nohami' }]])
+    expect(page.answerParts).toEqual([[], [{ kind: 'form', value: 'nohami' }]])
     expect(records).toEqual([
       ['adjectives', true],
       ['nouns', false],
@@ -138,13 +138,16 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
       { state: 'wrong', acceptedForms: ['malýma'] },
       { state: 'correct', acceptedForms: ['nohama', 'nohami'] },
     ])
-    expect(page.answerLines).toEqual([
+    expect(page.answerParts).toEqual([
       [
         { kind: 'form', value: 'malýma' },
         { kind: 'remark', code: 'dual' },
-        { kind: 'explain', value: 'malýma' },
+        { kind: 'explain', variant: { value: 'malýma', remarks: ['dual'] } },
       ],
-      [],
+      [
+        { kind: 'remark', code: 'dual' },
+        { kind: 'explain', variant: { value: 'nohama', remarks: ['dual'] } },
+      ],
     ])
   })
 
@@ -152,17 +155,17 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
     for (const nohy of ['nohama', 'nohami']) {
       const { page, records } = nohaPage()
       page.enter(0, 'malých')
-      expect(page.answerLines[0], nohy).toEqual([
+      expect(page.answerParts[0], nohy).toEqual([
         { kind: 'form', value: 'malýma' },
         { kind: 'remark', code: 'dual' },
-        { kind: 'explain', value: 'malýma' },
+        { kind: 'explain', variant: { value: 'malýma', remarks: ['dual'] } },
         { kind: 'form', value: 'malými' },
       ])
       expect(page.fields[1], nohy).toEqual({ state: 'open', acceptedForms: ['nohama', 'nohami'] })
       page.enter(1, nohy)
       expect(page.fields[1]?.state, nohy).toBe('correct')
       // The noun was checked second: it decides nothing, and the adjective's answer line stays as it was.
-      expect(page.answerLines[0], nohy).toHaveLength(4)
+      expect(page.answerParts[0], nohy).toHaveLength(4)
       expect(records, nohy).toEqual([
         ['adjectives', false],
         ['nouns', true],
@@ -178,12 +181,15 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
       { state: 'correct', acceptedForms: ['malýma', 'malými'] },
       { state: 'wrong', acceptedForms: ['nohama'] },
     ])
-    expect(page.answerLines).toEqual([
-      [],
+    expect(page.answerParts).toEqual([
+      [
+        { kind: 'remark', code: 'dual' },
+        { kind: 'explain', variant: { value: 'malýma', remarks: ['dual'] } },
+      ],
       [
         { kind: 'form', value: 'nohama' },
         { kind: 'remark', code: 'dual' },
-        { kind: 'explain', value: 'nohama' },
+        { kind: 'explain', variant: { value: 'nohama', remarks: ['dual'] } },
       ],
     ])
     expect(records).toEqual([
@@ -211,13 +217,13 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
     page.enter(0, 'malých')
     expect(page.fields[1]).toEqual({ state: 'open', acceptedForms: ['noh', 'nohou'] })
     page.enter(1, 'nohy')
-    expect(page.answerLines).toEqual([
+    expect(page.answerParts).toEqual([
       [],
       [
         { kind: 'form', value: 'noh' },
         { kind: 'form', value: 'nohou' },
         { kind: 'remark', code: 'dual' },
-        { kind: 'explain', value: 'nohou' },
+        { kind: 'explain', variant: { value: 'nohou', remarks: ['dual'] } },
       ],
     ])
     for (const nohy of ['noh', 'nohou']) {
@@ -229,7 +235,7 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
     // Nor does the noun pair anything: malých is the adjective's only form, and has no chip.
     const wrong = pageOf([noha, malý, žítBez], { cells: ['gen-pl'] }).page
     wrong.checkAll(['malé', 'nohou'])
-    expect(wrong.answerLines[0]).toEqual([{ kind: 'form', value: 'malých' }])
+    expect(wrong.answerParts[0]).toEqual([{ kind: 'form', value: 'malých' }])
   })
 })
 
@@ -241,13 +247,137 @@ describe('a noun with only a dual form in the instrumental plural: ruka, rukama'
       { state: 'wrong', acceptedForms: ['malýma'] },
       { state: 'wrong', acceptedForms: ['rukama'] },
     ])
-    expect(page.answerLines).toEqual(
+    expect(page.answerParts).toEqual(
       ['malýma', 'rukama'].map((value) => [
         { kind: 'form', value },
         { kind: 'remark', code: 'dual' },
-        { kind: 'explain', value },
+        { kind: 'explain', variant: { value, remarks: ['dual'] } },
       ]),
     )
+  })
+})
+
+/** A noun with these cells, whose variants with remarks are `[value, ...remarks]`. */
+const nounWith = (noun: Omit<SentenceNounItem, 'kind' | 'categories' | 'cells'>, cells: Record<string, (string | string[])[]>): SentenceNounItem => ({
+  kind: 'noun',
+  ...noun,
+  categories: [],
+  cells: Object.entries(cells).map(([id, variants]) => ({
+    id,
+    acceptedForms: variants.map((variant) => {
+      const [value, ...remarks] = [variant].flat()
+      return { value: value!, ...(remarks.length > 0 && { remarks }) }
+    }),
+  })),
+})
+const chip = (code: string) => ({ kind: 'remark', code })
+const form = (value: string) => ({ kind: 'form', value })
+
+describe('the noun’s remarks', () => {
+  const člověk = nounWith({ prompt: 'člověk', gender: 'm. živ.' }, { 'nom-pl': ['lidé', ['lidi', 'colloquial']] })
+  const good = (noun: SentenceNounItem, verb: GoverningVerbItem, cell: string) => pageOf([noun, adjectiveFor('dobrý', noun), verb], { cells: [cell] }).page
+  const lidi = [chip('colloquial'), { kind: 'explain', variant: { value: 'lidi', remarks: ['colloquial'] } }]
+
+  it('follow a right form, after its ✓, with their chips and an ⓘ: To jsou dobří lidi gives colloquial', () => {
+    const page = good(člověk, být, 'nom-pl')
+    expect(page.sentence?.lead).toBe('To jsou')
+    page.checkAll(['dobří', ' Lidi'])
+    expect(page.fields.map((field) => field.state)).toEqual(['correct', 'correct'])
+    expect(page.answerParts).toEqual([[], lidi])
+  })
+
+  it('do not follow a right form that has none, whatever the cell’s other variants have: lidé', () => {
+    const page = good(člověk, být, 'nom-pl')
+    page.checkAll(['dobří', 'lidé'])
+    expect(page.answerParts).toEqual([[], []])
+  })
+
+  it('follow their form in a wrong field’s answer line: dobří lid gives lidé / lidi colloquial', () => {
+    const page = good(člověk, být, 'nom-pl')
+    page.checkAll(['dobří', 'lid'])
+    expect(page.answerParts).toEqual([[], [form('lidé'), form('lidi'), ...lidi]])
+  })
+
+  it('have a chip each and one ⓘ, with the noun’s own explanation when the dataset has it', () => {
+    const explanation = { en: 'A shop window.', cs: 'Výloha.' }
+    const výklad = nounWith({ prompt: 'výklad', gender: 'm. neživ.', explanation }, { 'loc-sg': [['výkladě', 'meaning', 'bookish'], 'výkladu'] })
+    const line = [chip('meaning'), chip('bookish'), { kind: 'explain', variant: { value: 'výkladě', remarks: ['meaning', 'bookish'] }, explanation }]
+    const wrong = good(výklad, bydletV, 'loc-sg')
+    wrong.checkAll(['dobrém', ''])
+    expect(wrong.answerParts[1]).toEqual([form('výkladě'), ...line, form('výkladu')])
+    const right = good(výklad, bydletV, 'loc-sg')
+    right.checkAll(['dobrém', 'výkladě'])
+    expect(right.answerParts[1]).toEqual(line)
+  })
+
+  it('never put the noun’s own explanation behind the adjective’s ⓘ: malýma is explained by the dual alone', () => {
+    const explained = { ...noha, explanation: { en: 'Legs.', cs: 'Nohy.' } }
+    const { page } = pageOf([explained, malý, mluvitS], { cells: ['ins-pl'] })
+    page.checkAll(['malýma', 'nohama'])
+    expect(page.answerParts).toEqual([
+      [chip('dual'), { kind: 'explain', variant: { value: 'malýma', remarks: ['dual'] } }],
+      [chip('dual'), { kind: 'explain', variant: { value: 'nohama', remarks: ['dual'] }, explanation: explained.explanation }],
+    ])
+  })
+
+  it('show in the nominative, the noun quiz’s given cell: To je dobré rámě gives bookish', () => {
+    const rameno = nounWith({ prompt: 'rameno', gender: 's.' }, { 'nom-sg': ['rameno', ['rámě', 'bookish']] })
+    const page = good(rameno, být, 'nom-sg')
+    expect(page.sentence?.lead).toBe('To je')
+    page.checkAll(['dobré', 'rámě'])
+    expect(page.answerParts[1]).toEqual([chip('bookish'), { kind: 'explain', variant: { value: 'rámě', remarks: ['bookish'] } }])
+  })
+})
+
+describe('a form of a set phrase with a preposition: sna, right only after z', () => {
+  const explanation = { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.' }
+  const sen = nounWith(
+    { prompt: 'sen', gender: 'm. neživ.', explanation },
+    { 'gen-sg': [['sna', 'set-phrase:z'], 'snu'], 'voc-sg': [['sna', 'set-phrase:z'], 'sne'] },
+  )
+  const genitive = (verb: GoverningVerbItem) => pageOf([sen, adjectiveFor('krásný', sen), verb], { cells: ['gen-sg'] }).page
+  const sna = [chip('set-phrase'), { kind: 'explain', variant: { value: 'sna', remarks: ['set-phrase'] }, explanation }]
+
+  it('is right after its preposition, and so is the cell’s other variant: z krásného sna, z krásného snu', () => {
+    const page = genitive(jítZ)
+    page.checkAll(['krásného', 'sna'])
+    expect(page.fields[1]).toEqual({ state: 'correct', acceptedForms: ['sna', 'snu'] })
+    expect(page.answerParts[1]).toEqual(sna)
+    const other = genitive(jítZ)
+    other.checkAll(['krásného', 'snu'])
+    expect(other.fields[1]?.state).toBe('correct')
+    expect(other.answerParts[1]).toEqual([])
+    const wrong = genitive(jítZ)
+    wrong.checkAll(['krásného', 'sen'])
+    expect(wrong.answerParts[1]).toEqual([form('sna'), ...sna, form('snu')])
+  })
+
+  it('is right after the preposition’s other form too: ze zlého sna, ze zlého snu', () => {
+    for (const typed of ['sna', 'snu']) {
+      const { page } = pageOf([sen, adjectiveFor('zlý', sen), jítZ], { cells: ['gen-sg'] })
+      expect(page.sentence?.lead).toBe('Jdu ze')
+      page.checkAll(['zlého', typed])
+      expect(page.fields, typed).toEqual([
+        { state: 'correct', acceptedForms: ['zlého'] },
+        { state: 'correct', acceptedForms: ['sna', 'snu'] },
+      ])
+    }
+  })
+
+  it('is refused after any other preposition and after none, and is not in the answer line', () => {
+    const bátSe: GoverningVerbItem = { ...jítZ, verb: 'bát se', preposition: undefined }
+    for (const verb of [žítBez, bátSe]) {
+      const page = genitive(verb)
+      page.checkAll(['krásného', 'sna'])
+      expect(page.fields[1], verb.verb).toEqual({ state: 'wrong', acceptedForms: ['snu'] })
+      expect(page.answerParts[1], verb.verb).toEqual([form('snu')])
+    }
+  })
+
+  it('is refused in the vocative, whose sentence has no verb', () => {
+    const { page } = pageOf([sen, adjectiveFor('krásný', sen), jítZ], { cells: ['voc-sg'] })
+    page.checkAll(['krásný', 'sna'])
+    expect(page.fields[1]).toEqual({ state: 'wrong', acceptedForms: ['sne'] })
   })
 })
 

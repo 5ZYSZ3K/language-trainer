@@ -126,6 +126,8 @@ describe('adjectiveNounContract', () => {
     expect(check({ ...noun, cells: [{ id: 'nom-sg', acceptedForms: [] }] })).toEqual(['no form found for nom-sg'])
   })
 
+  const explanation = { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.' }
+
   it('accepts a noun variant with the dual remark, in any cell', () => {
     const noha = {
       ...noun,
@@ -140,14 +142,32 @@ describe('adjectiveNounContract', () => {
     expect(check(noha)).toEqual([])
   })
 
+  it('accepts every remark that says something of a form right in some sentence, a set phrase with its preposition among them, in any cell', () => {
+    const remarked = (...remarks: string[]) => ({ ...noun, cells: [{ id: 'nom-sg', acceptedForms: [{ value: 'dítě', remarks }] }, { id: 'nom-pl', acceptedForms: [{ value: 'děti' }] }] })
+    for (const remark of ['dual', 'bookish', 'colloquial', 'expressive', 'archaic', 'less-commonly-used']) expect(check(remarked(remark)), remark).toEqual([])
+    for (const remark of ['meaning', 'set-phrase:z']) expect(check({ ...remarked(remark, 'archaic'), explanation }), remark).toEqual([])
+  })
+
+  it('accepts a noun’s own explanation, with a text in every UI language, only beside a meaning or a set phrase with its preposition', () => {
+    const phrase = { ...noun, cells: [{ id: 'gen-sg', acceptedForms: [{ value: 'sna', remarks: ['set-phrase:z'] }, { value: 'snu' }] }] }
+    expect(check({ ...phrase, explanation: { en: 'x' } })).toEqual(['explanation has no cs text'])
+    expect(check({ ...phrase, explanation: 'x' })).toEqual(['explanation must be an object with a text per UI language (en, cs)'])
+    const idle = 'the noun has an explanation, but no variant with the remark meaning or set-phrase:<preposition>'
+    expect(check({ ...noun, explanation })).toEqual([idle])
+    expect(check({ ...noun, explanation, cells: [{ id: 'ins-pl', acceptedForms: [{ value: 'nohama', remarks: ['dual'] }] }] })).toEqual([idle])
+  })
+
   it('refuses a noun variant with any other remark, with an empty list of them, with dual twice, or whose remarks are not a list of codes', () => {
     const datSg = (remarks: unknown) => ({ ...noun, cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'dítěti', remarks }] }] })
     expect(check(datSg(['non-final']))).toEqual([
-      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps only dual)',
+      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps dual, meaning, bookish, colloquial, expressive, archaic, less-commonly-used, set-phrase:<preposition>)',
     ])
-    expect(check(datSg(['dual', 'meaning']))).toEqual([
-      'cell dat-sg has a variant with the remark meaning, which this quiz type does not keep (it keeps only dual)',
-    ])
+    // A set phrase with no preposition is right in none of the sentences: the joins drop it.
+    for (const remark of ['set-phrase', 'spoken']) {
+      expect(check(datSg(['dual', remark])), remark).toEqual([
+        `cell dat-sg has a variant with the remark ${remark}, which this quiz type does not keep (it keeps dual, meaning, bookish, colloquial, expressive, archaic, less-commonly-used, set-phrase:<preposition>)`,
+      ])
+    }
     expect(check(datSg([]))).toEqual(['cell dat-sg has a variant with an empty list of remarks'])
     expect(check(datSg(['dual', 'dual']))).toEqual(['cell dat-sg has a variant with the remark dual twice'])
     expect(check(datSg('dual'))).toEqual(['cell dat-sg has a variant whose remarks are not a list of codes'])

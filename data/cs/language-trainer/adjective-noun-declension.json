@@ -1074,6 +1074,10 @@
       "prompt": "bratr",
       "gender": "m. živ.",
       "categories": ["person"],
+      "explanation": {
+        "en": "<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> and <em>bratřími</em> are older forms with a collective meaning: they name brothers as a community. They live on in set phrases and names (<em>čeští bratří</em>, the Unity of the Brethren; <em>bratří Čapkové</em>; <em>ulice Bratří Čapků</em>) and sound bookish elsewhere. Otherwise the plural is <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>.",
+        "cs": "Tvary <em>bratří</em>, <em>bratřím</em>, <em>bratřích</em> a <em>bratřími</em> jsou starší a mají význam hromadný: označovali se jimi bratři jako společenství. Žijí v ustálených spojeních a názvech (<em>čeští bratří</em> – Jednota bratrská, <em>bratří Čapkové</em>, <em>ulice Bratří Čapků</em>), jinde působí knižně. Jinak se užívají tvary <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>."
+      },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bratr" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "bratra" }] },
@@ -1084,31 +1088,52 @@
         { "id": "ins-sg", "acceptedForms": [{ "value": "bratrem" }] },
         {
           "id": "nom-pl",
-          "acceptedForms": [{ "value": "bratři" }, { "value": "bratří" }]
+          "acceptedForms": [
+            { "value": "bratři" },
+            { "value": "bratří", "remarks": ["meaning"] }
+          ]
         },
         {
           "id": "gen-pl",
-          "acceptedForms": [{ "value": "bratrů" }, { "value": "bratří" }]
+          "acceptedForms": [
+            { "value": "bratrů" },
+            { "value": "bratří", "remarks": ["meaning"] }
+          ]
         },
         {
           "id": "dat-pl",
-          "acceptedForms": [{ "value": "bratrům" }, { "value": "bratřím" }]
+          "acceptedForms": [
+            { "value": "bratrům" },
+            { "value": "bratřím", "remarks": ["meaning"] }
+          ]
         },
         {
           "id": "acc-pl",
-          "acceptedForms": [{ "value": "bratry" }, { "value": "bratří" }]
+          "acceptedForms": [
+            { "value": "bratry" },
+            { "value": "bratří", "remarks": ["meaning"] }
+          ]
         },
         {
           "id": "voc-pl",
-          "acceptedForms": [{ "value": "bratři" }, { "value": "bratří" }]
+          "acceptedForms": [
+            { "value": "bratři" },
+            { "value": "bratří", "remarks": ["meaning"] }
+          ]
         },
         {
           "id": "loc-pl",
-          "acceptedForms": [{ "value": "bratrech" }, { "value": "bratřích" }]
+          "acceptedForms": [
+            { "value": "bratrech" },
+            { "value": "bratřích", "remarks": ["meaning"] }
+          ]
         },
         {
           "id": "ins-pl",
-          "acceptedForms": [{ "value": "bratry" }, { "value": "bratřími" }]
+          "acceptedForms": [
+            { "value": "bratry" },
+            { "value": "bratřími", "remarks": ["meaning"] }
+          ]
         }
       ]
     },
@@ -2375,6 +2400,10 @@
       "prompt": "dáma",
       "gender": "ž.",
       "categories": ["person"],
+      "explanation": {
+        "en": "When <em>dáma</em> means a woman, the genitive plural is only <em>dam</em> (<em>některé z dam</em>). In its other meanings, a queen in chess or in cards, both <em>dam</em> and <em>dám</em> are used (<em>osm šachových dám</em>, <em>osm šachových dam</em>).",
+        "cs": "Znamená-li <em>dáma</em> ženu, má ve 2. pádě množného čísla jen tvar <em>dam</em> (<em>některé z dam</em>). V ostatních významech, o šachové figuře a o kartě, se užívají oba tvary, <em>dam</em> i <em>dám</em> (<em>osm šachových dám</em>, <em>osm šachových dam</em>)."
+      },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "dáma" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "dámy" }] },
@@ -2386,7 +2415,10 @@
         { "id": "nom-pl", "acceptedForms": [{ "value": "dámy" }] },
         {
           "id": "gen-pl",
-          "acceptedForms": [{ "value": "dam" }, { "value": "dám" }]
+          "acceptedForms": [
+            { "value": "dam" },
+            { "value": "dám", "remarks": ["meaning"] }
+          ]
         },
         { "id": "dat-pl", "acceptedForms": [{ "value": "dámám" }] },
         { "id": "acc-pl", "acceptedForms": [{ "value": "dámy" }] },
@@ -12165,6 +12197,10 @@
       "prompt": "manžel",
       "gender": "m. živ.",
       "categories": ["person"],
+      "explanation": {
+        "en": "In the nominative and vocative plural the two forms differ in meaning: <em>manželé</em> is used of married couples (<em>manželé Novákovi</em>), less often of married men, while <em>manželové</em> means only married men (<em>Oba její manželové zemřeli.</em>). In the other cases of the plural the forms do not differ in meaning.",
+        "cs": "V 1. a 5. pádě množného čísla se tvary liší významem: <em>manželé</em> označuje manželské páry (<em>manželé Novákovi</em>), řidčeji i ženaté muže, <em>manželové</em> jen ženaté muže (<em>Oba její manželové zemřeli.</em>). V ostatních pádech množného čísla se tvary významem neliší."
+      },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "manžel" }] },
         { "id": "gen-sg", "acceptedForms": [{ "value": "manžela" }] },
@@ -12175,7 +12211,10 @@
         { "id": "ins-sg", "acceptedForms": [{ "value": "manželem" }] },
         {
           "id": "nom-pl",
-          "acceptedForms": [{ "value": "manželé" }, { "value": "manželové" }]
+          "acceptedForms": [
+            { "value": "manželé" },
+            { "value": "manželové", "remarks": ["meaning"] }
+          ]
         },
         { "id": "gen-pl", "acceptedForms": [{ "value": "manželů" }] },
         { "id": "dat-pl", "acceptedForms": [{ "value": "manželům" }] },
@@ -12185,7 +12224,10 @@
         },
         {
           "id": "voc-pl",
-          "acceptedForms": [{ "value": "manželé" }, { "value": "manželové" }]
+          "acceptedForms": [
+            { "value": "manželé" },
+            { "value": "manželové", "remarks": ["meaning"] }
+          ]
         },
         {
           "id": "loc-pl",

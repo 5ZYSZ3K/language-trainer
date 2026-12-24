@@ -40,7 +40,7 @@ export const en = {
   'filters.clearAll': 'Clear all',
   'filters.done': 'Done',
 
-  /** The chips after an accepted form in a wrong field's answer line, one per remark. */
+  /** The chips after a checked field's form, one per remark. */
   'remark.less-commonly-used': 'less common',
   'remark.unstressed-not-sentence-initial': 'unstressed',
   'remark.ijp-animate-only': 'IJP: animate only',

@@ -1,13 +1,14 @@
-import type { Cell } from '../../core/cell'
+import type { Cell, Variant } from '../../core/cell'
 import { isCorrect } from '../../core/matching'
 import type { CellState } from '../../core/round'
 import { nounCellId, type CaseId, type GrammaticalNumber } from '../noun-declension/cells'
 import { readFilter, saveFilter, type CellFilter } from '../noun-declension/filter'
+import { hasSharedExplanation, remarkCodesOf, setPhrasePrepositionOf, type NounExplanation, type NounRemarkCode } from '../noun-declension/remarks'
 import type { QuizHost, QuizSettings } from '../quiz-type'
 import { FilterDraft, restrictedTo } from './filter'
 import { PREPOSITION_RULES, prepositionFormBefore, type PrepositionRule } from './prepositions'
 import { drawSentenceOf, named, type SentenceDraw, type SentenceRules } from './sentence-draw'
-import { DUAL, nounCell, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
+import { DUAL, nounCell, sentenceNounRemarksOf, type GoverningVerbItem, type SentenceNounItem, type SentenceNounRemark } from './sentence-items'
 
 /** Which form of the first blank's word is wanted: a case and a number, agreeing with a noun of `gender`. */
 export interface AgreementForm<C extends CaseId = CaseId> {
@@ -68,18 +69,31 @@ export const variantOf = <Remark extends string>(variant: TableVariant<Remark>):
   typeof variant === 'string' ? { value: variant } : { value: variant.value, remarks: [...variant.remarks] }
 
 /**
- * One piece of a field's answer line: an accepted form, the chip of one of its remarks, or the ⓘ after the chips of a
- * dual form, `value`, which explains the dual (in a quiz of two fields only).
+ * The ⓘ after a form's chips (in a quiz of two fields only): it explains `variant`, the form with the remarks its dialog
+ * shows, by the noun's own explanation too, if there is one to show.
  */
-export type AnswerPart<Remark extends string = never> =
-  { readonly kind: 'form'; readonly value: string } | { readonly kind: 'remark'; readonly code: Remark } | { readonly kind: 'explain'; readonly value: string }
+export interface ExplainPart {
+  readonly kind: 'explain'
+  readonly variant: { readonly value: string; readonly remarks: NounRemarkCode[] }
+  readonly explanation?: NounExplanation
+}
 
-/** The answer line of `variants`: every accepted form, in their order, each one with remarks followed by a chip per remark. */
-export const answerLineOf = <Remark extends string>(variants: readonly SentenceVariant<Remark>[]): AnswerPart<Remark>[] =>
-  variants.flatMap((variant): AnswerPart<Remark>[] => [
-    { kind: 'form', value: variant.value },
-    ...(variant.remarks ?? []).map((code): AnswerPart<Remark> => ({ kind: 'remark', code })),
-  ])
+/** One piece of what a checked field shows: an accepted form, the chip of one of its remarks, or the ⓘ after its chips. */
+export type AnswerPart<Remark extends string = never> =
+  { readonly kind: 'form'; readonly value: string } | { readonly kind: 'remark'; readonly code: Remark } | ExplainPart
+
+/** The ⓘ of a variant, if it has one: a quiz whose remarks have no explanation gives none (see answerLineOf). */
+export type ExplainOf<Remark extends string> = (variant: SentenceVariant<Remark>) => ExplainPart | undefined
+
+/** What follows a form: a chip per remark, then its ⓘ, if `explainOf` gives one. */
+function chipsOf<Remark extends string>(variant: SentenceVariant<Remark>, explainOf?: ExplainOf<Remark>): AnswerPart<Remark>[] {
+  const explain = explainOf?.(variant)
+  return [...(variant.remarks ?? []).map((code): AnswerPart<Remark> => ({ kind: 'remark', code })), ...(explain ? [explain] : [])]
+}
+
+/** The answer line of `variants`: every accepted form, in their order, each one with remarks followed by its chips (see chipsOf). */
+export const answerLineOf = <Remark extends string>(variants: readonly SentenceVariant<Remark>[], explainOf?: ExplainOf<Remark>): AnswerPart<Remark>[] =>
+  variants.flatMap((variant): AnswerPart<Remark>[] => [{ kind: 'form', value: variant.value }, ...chipsOf(variant, explainOf)])
 
 /**
  * What fills the first blank of a quiz of two fields, and which cases it offers (see SentenceRules), with the forms it
@@ -318,6 +332,22 @@ export abstract class SentenceRoundPage<Draw, C extends CaseId> {
     return at === -1 ? this.checked : this.checked.slice(0, at)
   }
 
+  /**
+   * What field `index`, which accepts `variants`, shows beside its mark: nothing while it is open; once it is right, the
+   * chips of the form typed (see chipsOf); once it is wrong, its answer line (see answerLineOf).
+   */
+  protected answerOf<Remark extends string>(
+    index: number,
+    variants: readonly SentenceVariant<Remark>[],
+    explainOf?: ExplainOf<Remark>,
+  ): readonly AnswerPart<Remark>[] {
+    const field = this.checked.find((checked) => checked.index === index)
+    if (!field) return []
+    if (!field.correct) return answerLineOf(variants, explainOf)
+    const typed = variants.find(({ value }) => isCorrect(field.input, [value]))
+    return typed ? chipsOf(typed, explainOf) : []
+  }
+
   private stateOf(index: number): CellState {
     const field = this.checked.find((checked) => checked.index === index)
     if (!field) return 'open'
@@ -347,23 +377,26 @@ export abstract class SentenceRoundPage<Draw, C extends CaseId> {
 /**
  * A dual pair (see the glossary) of a sentence quiz of two fields, what its two fields accept together: a variant of the
  * noun's cell, with a variant of the first blank's word in the form that agrees with it (see agreementOf), its dual form
- * if the noun's is one (`malýma nohama`, `malými nohami`). The noun's variant has the `dual` remark if it is a dual
- * form, and no other; the word's has its own remarks, and `dual` too if it is a dual form that is not also the plain one
- * (`malýma`, never `malých`).
+ * if the noun's is one (`malýma nohama`, `malými nohami`). The noun's variant has its remarks, as their codes; the word's
+ * has its own, and `dual` too if it is a dual form that is not also the plain one (`malýma`, never `malých`).
  */
 interface DualPair<Remark extends string> {
   readonly word: SentenceVariant<Remark | Dual>
-  readonly noun: SentenceVariant<Dual>
+  readonly noun: SentenceVariant<SentenceNounRemark>
 }
 
 /**
  * A round of a sentence quiz of two fields: as drawn (see drawSentenceOf), with its dual pairs, worked out once as it is
- * drawn: every variant of the noun's cell of the case and number, in order, each with every variant of the word that
- * agrees with it, in the rules' order.
+ * drawn: every variant of the noun's cell of the case and number that is right in the sentence (see fitsPreposition), in
+ * order, each with every variant of the word that agrees with it, in the rules' order.
  */
 type TwoFieldRound<Noun extends SentenceNounItem, Kind extends string, C extends CaseId, Remark extends string> = SentenceDraw<Noun, Kind, C> & {
   readonly dualPairs: readonly DualPair<Remark>[]
 }
+
+/** The ⓘ of a form of the first blank's word: only a dual form has one, which explains the dual. Its other remarks have no explanation. */
+const explainWord = (variant: SentenceVariant<string>): ExplainPart | undefined =>
+  isDualForm(variant) ? { kind: 'explain', variant: { value: variant.value, remarks: [DUAL] } } : undefined
 
 /** The half of a dual pair each field takes, in field order: the word's field, then the noun's. */
 const DUAL_PAIR_HALVES = ['word', 'noun'] as const
@@ -373,10 +406,20 @@ type DualPairHalf = (typeof DUAL_PAIR_HALVES)[number]
 const halfOfField = (index: number): DualPairHalf => DUAL_PAIR_HALVES[index]!
 
 /** The variants of `half` of `dualPairs`, in their order, each value once (`malých` for `noh` and for `nohou`). */
-const variantsOfHalf = <Remark extends string>(dualPairs: readonly DualPair<Remark>[], half: DualPairHalf): SentenceVariant<Remark | Dual>[] => {
+const variantsOfHalf = <Remark extends string>(dualPairs: readonly DualPair<Remark>[], half: DualPairHalf): SentenceVariant<Remark | SentenceNounRemark>[] => {
   const variants = dualPairs.map((dualPair) => dualPair[half])
   return variants.filter((variant, i) => variants.findIndex((other) => other.value === variant.value) === i)
 }
+
+/**
+ * Whether a noun's variant is right in a sentence with `preposition`, a governing verb's in its base form, or with none: a
+ * form of a set phrase only after the phrase's own (`sna` after `z`, in either form), every other one in any sentence.
+ */
+const fitsPreposition = (variant: Variant, preposition: string | undefined): boolean =>
+  (variant.remarks ?? []).every((remark) => {
+    const phrase = setPhrasePrepositionOf(remark)
+    return phrase === undefined || phrase === preposition
+  })
 
 /**
  * The page of a sentence quiz of two fields without its DOM (see SentenceRoundPage): a word in the first blank and the
@@ -412,18 +455,23 @@ export class TwoFieldSentencePage<
   }
 
   /**
-   * Each field's answer line, in field order (see answerLineOf): nothing while it is open or once it is right; once it is
-   * wrong, the variants it accepts (see acceptedFormsOf), each with its chips, and a dual form's followed by an ⓘ. None
-   * when there is nothing to ask.
+   * What each field shows beside its mark, in field order (see answerOf): nothing while it is open; once it is right, the
+   * chips of the form typed; once it is wrong, the variants it accepts (see acceptedFormsOf), each with its chips. An ⓘ
+   * follows the chips of a form with a remark that has an explanation: any of the noun's, and the word's `dual`, but none
+   * of the word's own. None when there is nothing to ask.
    */
-  get answerLines(): readonly (readonly AnswerPart<Remark | Dual>[])[] {
-    return this.fields.map((field, i) => {
-      if (field.state !== 'wrong') return []
-      return this.acceptedVariants(i, this.checkedBefore(i)).flatMap((variant): AnswerPart<Remark | Dual>[] => [
-        ...answerLineOf([variant]),
-        ...(isDualForm(variant) ? [{ kind: 'explain', value: variant.value } as const] : []),
-      ])
-    })
+  get answerParts(): readonly (readonly AnswerPart<Remark | SentenceNounRemark>[])[] {
+    return this.fields.map((_, i) =>
+      this.answerOf(i, this.acceptedVariants(i, this.checkedBefore(i)), halfOfField(i) === 'noun' ? (variant) => this.explainNoun(variant) : explainWord),
+    )
+  }
+
+  /** The ⓘ of a form of the round's noun: it has one if a remark has a shared explanation, or the noun its own. */
+  private explainNoun({ value, remarks }: SentenceVariant<string>): ExplainPart | undefined {
+    const codes = remarkCodesOf({ value, remarks })
+    const explanation = this.draw?.noun.explanation
+    if (codes.length === 0 || (explanation === undefined && !codes.some(hasSharedExplanation))) return undefined
+    return { kind: 'explain', variant: { value, remarks: codes }, ...(explanation && { explanation }) }
   }
 
   /** A new round (see drawSentenceOf), with its dual pairs (see TwoFieldRound). */
@@ -434,8 +482,8 @@ export class TwoFieldSentencePage<
   ): TwoFieldRound<Noun, Kind, C, Remark> | undefined {
     const draw = drawSentenceOf(this.deps.rules, this.deps.nouns, this.deps.verbs, filter, previous?.noun, random)
     if (!draw) return undefined
-    const { noun, caseId, number } = draw
-    const { acceptedForms: nounVariants } = nounCell(noun, caseId, number)
+    const { noun, caseId, number, verb } = draw
+    const nounVariants = nounCell(noun, caseId, number).acceptedForms.filter((variant) => fitsPreposition(variant, verb?.item.preposition))
     const wordIn = (dual: boolean) => this.deps.rules.acceptedForms(draw[this.kind], agreementOf(noun, caseId, number, dual))
     const plainVariants = wordIn(false)
     // Only where the dual changes the word does its form have the remark: malýma, but malých as for any plural.
@@ -444,10 +492,8 @@ export class TwoFieldSentencePage<
           plainVariants.some(({ value }) => value === variant.value) ? variant : { ...variant, remarks: [...(variant.remarks ?? []), DUAL] },
         )
       : []
-    const dualPairs = nounVariants.flatMap(({ value, remarks }): DualPair<Remark>[] =>
-      isDualForm({ value, remarks })
-        ? dualVariants.map((word) => ({ word, noun: { value, remarks: [DUAL] } }))
-        : plainVariants.map((word) => ({ word, noun: { value } })),
+    const dualPairs = nounVariants.flatMap((variant): DualPair<Remark>[] =>
+      (isDualForm(variant) ? dualVariants : plainVariants).map((word) => ({ word, noun: { value: variant.value, remarks: sentenceNounRemarksOf(variant) } })),
     )
     return { ...draw, dualPairs }
   }
@@ -468,7 +514,7 @@ export class TwoFieldSentencePage<
    * first of the two fields to be checked decides. If it was right, the other accepts only what makes a dual pair with
    * it (`nohami` after `malými`); if it was wrong, or nothing was checked before, every variant of the round's dual pairs.
    */
-  private acceptedVariants(index: number, before: readonly CheckedField[]): readonly SentenceVariant<Remark | Dual>[] {
+  private acceptedVariants(index: number, before: readonly CheckedField[]): readonly SentenceVariant<Remark | SentenceNounRemark>[] {
     const dualPairs = this.draw?.dualPairs ?? []
     const first = before[0]
     const right = first?.correct ? dualPairs.filter((dualPair) => isCorrect(first.input, [dualPair[halfOfField(first.index)].value])) : dualPairs

@@ -136,7 +136,7 @@ describe('joinAdjectivesWithNouns', () => {
     ])
   })
 
-  it('keeps every cell of a noun, but drops its non-final variants and every remark but dual', () => {
+  it('keeps every cell of a noun, but drops its non-final variants, and keeps a dual form’s remark', () => {
     const [advokátItem] = joinAdjectivesWithNouns(inputs()).items
     expect(advokátItem).toEqual(
       expect.objectContaining({ cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')] }),
@@ -153,23 +153,67 @@ describe('joinAdjectivesWithNouns', () => {
     expect(items[0]).toEqual(expect.objectContaining({ cells: dualCells }))
   })
 
-  it('drops a remark other than dual and a noun’s explanation, which no sentence quiz shows', () => {
-    const manžel = {
-      prompt: 'manžel',
-      gender: 'm. živ.',
-      cells: [cell('nom-sg', 'manžel'), cell('nom-pl', 'manželé', { value: 'manželové', remarks: ['meaning'] })],
-      explanation: { en: 'Manželové are husbands; manželé are also a married couple.', cs: 'Manželové jsou muži; manželé jsou i manželský pár.' },
-    }
-    const onlyManžel = { nounList: [{ noun: 'manžel', gender: 'm. živ.', categories: ['person'] }], adjectiveList: [lidský] }
-    const { items, problems } = joinAdjectivesWithNouns(inputs({ ...onlyManžel, nouns: { name: 'n', items: [manžel] } }))
+  const explanation = { en: '<em>Sna</em> only after <em>ze</em>.', cs: '<em>Sna</em> jen po <em>ze</em>.' }
+  /** The join of one noun, `sen`, with these `cells` and, unless it is undefined, an explanation. */
+  const joinSen = (cells: ReturnType<typeof cell>[], own: typeof explanation | undefined = explanation) =>
+    joinAdjectivesWithNouns(
+      inputs({
+        nounList: [{ noun: 'sen', gender: 'm. neživ.', categories: [] }],
+        adjectiveList: [{ adjective: 'krásný', nouns: ['sen'] }],
+        nouns: { name: 'n', items: [{ prompt: 'sen', gender: 'm. neživ.', ...(own && { explanation: own }), cells }] },
+      }),
+    )
+  const remarked = (value: string, ...remarks: string[]) => ({ value, remarks })
+
+  it('drops the variants of a set phrase with no preposition, and keeps every other one in its place with its remarks', () => {
+    const { items, problems } = joinSen([
+      cell('nom-sg', 'sen', remarked('b', 'bookish')),
+      cell('gen-sg', remarked('sna', 'set-phrase:z'), 'snu', remarked('m', 'meaning', 'archaic')),
+      cell('dat-sg', remarked('n', 'non-final'), remarked('c', 'colloquial'), 'snu'),
+      cell('voc-sg', remarked('e', 'expressive'), 'sne'),
+      cell('ins-sg', 'snem', remarked('p', 'set-phrase')),
+      cell('nom-pl', remarked('l', 'less-commonly-used'), 'sny'),
+      cell('ins-pl', remarked('d', 'dual', 'colloquial'), 'sny'),
+    ])
     expect(problems).toEqual([])
     expect(items[0]).toEqual({
       kind: 'noun',
-      prompt: 'manžel',
-      gender: 'm. živ.',
-      categories: ['person'],
-      cells: [cell('nom-sg', 'manžel'), cell('nom-pl', 'manželé', 'manželové')],
+      prompt: 'sen',
+      gender: 'm. neživ.',
+      categories: [],
+      explanation,
+      cells: [
+        cell('nom-sg', 'sen', remarked('b', 'bookish')),
+        cell('gen-sg', remarked('sna', 'set-phrase:z'), 'snu', remarked('m', 'meaning', 'archaic')),
+        cell('dat-sg', remarked('c', 'colloquial'), 'snu'),
+        cell('voc-sg', remarked('e', 'expressive'), 'sne'),
+        cell('ins-sg', 'snem'),
+        cell('nom-pl', remarked('l', 'less-commonly-used'), 'sny'),
+        cell('ins-pl', remarked('d', 'dual', 'colloquial'), 'sny'),
+      ],
     })
+    expect(Object.keys(items[0]!)).toEqual(['kind', 'prompt', 'gender', 'categories', 'explanation', 'cells'])
+  })
+
+  it('keeps a noun’s explanation only when the noun keeps a variant with a meaning or a set phrase with its preposition', () => {
+    const explanationWith = (remark: string) => {
+      const { items, problems } = joinSen([cell('nom-sg', 'sen'), cell('gen-sg', remarked('sna', remark), 'snu')])
+      expect(problems, remark).toEqual([])
+      return (items[0] as { explanation?: unknown }).explanation
+    }
+    for (const remark of ['meaning', 'set-phrase:z']) expect(explanationWith(remark), remark).toEqual(explanation)
+    for (const remark of ['set-phrase', 'non-final', 'dual', 'bookish']) expect(explanationWith(remark), remark).toBeUndefined()
+  })
+
+  it('refuses a noun with a cell that has no variant left, naming both', () => {
+    const left = (id: string) => `noun "sen": no variant of its ${id} is left: each is right only before another noun or in a set phrase`
+    expect(joinSen([cell('nom-sg', 'sen'), cell('ins-sg', remarked('a', 'set-phrase'), remarked('b', 'non-final'))])).toEqual({
+      items: [],
+      problems: [left('ins-sg')],
+      warnings: [],
+    })
+    // Nor is one with a preposition enough: a sentence without it would have no right form.
+    expect(joinSen([cell('nom-sg', 'sen'), cell('gen-sg', remarked('sna', 'set-phrase:z'))]).problems).toEqual([left('gen-sg')])
   })
 
   it('gives a verb its subject and its preposition when it has them, its case, and the first variant of each person unless the entry names another', () => {

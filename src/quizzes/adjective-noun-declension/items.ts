@@ -1,7 +1,7 @@
 import type { Contract } from '../../core/contract'
 import { nounDeclensionCellIds } from '../noun-declension/cells'
 import { fitCategoriesProblems, type Category } from './categories'
-import { isText, nounCellsProblems, nounPartsProblems, sentenceItemKey, sentenceItemProblems, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
+import { isText, nounProblems, sentenceItemKey, sentenceItemProblems, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
 
 export {
   GOVERNING_CASES,
@@ -39,8 +39,10 @@ export type AdjectiveNounItem = SentenceNounItem | AdjectiveItem | GoverningVerb
  * (`kind: 'verb'`).
  *
  * A noun has a non-empty `prompt` and `gender`, an optional non-empty `pluralGender`, `categories` (a list of ids of
- * `CATEGORIES`, none twice, empty for a noun with no category) and `cells`: at least one, with ids among the noun quiz's
- * cell ids, in their order and without repeats, each with at least one variant and no remarks (this quiz shows none).
+ * `CATEGORIES`, none twice, empty for a noun with no category) and `cells`: at least one, with ids among the noun
+ * quiz's cell ids, in their order and without repeats, each with at least one variant, whose remarks are those that
+ * every sentence quiz keeps (see isSentenceNounRemark). It may have an `explanation`, a non-empty text per UI language,
+ * if a variant needs it (see needsOwnExplanation).
  *
  * An adjective has a non-empty `adjective`, and `categories`, `nouns` or both (see adjectivePartsProblems).
  *
@@ -54,7 +56,7 @@ export type AdjectiveNounItem = SentenceNounItem | AdjectiveItem | GoverningVerb
 export const adjectiveNounContract: Contract<AdjectiveNounItem> = {
   validateItem: (value) =>
     sentenceItemProblems(value, {
-      noun: (noun) => [...nounPartsProblems(noun), ...nounCellsProblems(noun.cells, nounDeclensionCellIds)],
+      noun: (noun) => nounProblems(noun, nounDeclensionCellIds),
       adjective: adjectivePartsProblems,
     }),
   // A noun's and a verb's as in every sentence quiz; an adjective's is its base form.

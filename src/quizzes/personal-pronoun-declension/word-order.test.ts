@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
-import type { Person } from '../adjective-noun-declension/sentence-items'
+import type { GoverningCase, Person } from '../adjective-noun-declension/sentence-items'
 import type { PronounDraw } from './draw'
 import type { PronounVerbItem } from './items'
 import type { Position } from './positions'
-import { advokát, bátSe, být, dítě, dívatSeNa, mluvitO, pomáhat } from './test-support'
+import { advokát, bátSe, bydletV, být, dítě, dívatSeNa, hýbat, mluvitO, pomáhat } from './test-support'
 import { sentenceOf } from './word-order'
 
 /** A round on `advokát` in `caseId` and the singular, unless the draw says otherwise. */
@@ -55,6 +55,35 @@ describe('the sentence of a round, with the noun and with a field in its place',
       withNoun: 'O advokátovi mluvím.',
       lead: 'O',
       tail: 'mluvím',
+    })
+  })
+
+  describe('shows the noun in the first variant with no remark but dual', () => {
+    /** The sentence with a noun whose only cell, `cellId`, has these variants, `[value, ...remarks]`, after `verb`. */
+    const withNoun = (verb: PronounVerbItem, caseId: GoverningCase, number: 'sg' | 'pl', ...variants: string[][]) => {
+      const acceptedForms = variants.map(([value, ...remarks]) => ({ value: value!, ...(remarks.length > 0 && { remarks }) }))
+      const noun = { ...advokát, cells: [{ id: `${caseId}-${number}`, acceptedForms }] }
+      const position = verb.preposition === undefined ? 'after-verb' : 'after-preposition'
+      return sentence(draw(verb, position, { noun, number, person: caseId === 'nom' ? '3pl' : '1sg' }), 'x').withNoun
+    }
+
+    it('and so passes over the special ones before it: Řekové, Češi, projektu', () => {
+      expect(withNoun(být, 'nom', 'pl', ['Řeci', 'archaic'], ['Řekové'])).toBe('To jsou Řekové.')
+      expect(withNoun(být, 'nom', 'pl', ['Čechové', 'bookish'], ['Češi'])).toBe('To jsou Češi.')
+      expect(withNoun(mluvitO, 'loc', 'sg', ['projektě', 'less-commonly-used'], ['projektu'])).toBe('Mluvím o projektu.')
+    })
+
+    it('a dual form being as good as a plain one, but not one with another remark too: nohama', () => {
+      expect(withNoun(hýbat, 'ins', 'pl', ['nohama', 'dual'], ['nohami'])).toBe('Hýbu nohama.')
+      expect(withNoun(hýbat, 'ins', 'pl', ['nohama', 'dual', 'archaic'], ['nohami'])).toBe('Hýbu nohami.')
+    })
+
+    it('or in the first of all, if each has another remark', () => {
+      expect(withNoun(být, 'nom', 'pl', ['a', 'archaic'], ['b', 'bookish'])).toBe('To jsou a.')
+    })
+
+    it('with the preposition in the form that variant needs: ve snu, not v', () => {
+      expect(withNoun(bydletV, 'loc', 'sg', ['domě', 'archaic'], ['snu'])).toBe('Bydlím ve snu.')
     })
   })
 

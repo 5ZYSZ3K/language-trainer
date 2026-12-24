@@ -169,11 +169,20 @@ describe('the answer line', () => {
   /** Bojím se advokáta: the genitive after the verb, jeho (less common), jej, ho (unstressed). */
   const genitive = () => pageOf([advokát, bátSe], { cells: ['gen-sg'] }).page
 
-  it('is empty while the field is open, and once it is right', () => {
+  it('is empty while the field is open, and once it is right with a form without remarks', () => {
     const page = genitive()
     expect(page.answer).toEqual([])
     page.enter(0, 'jej')
     expect(page.answer).toEqual([])
+  })
+
+  it('once it is right, has the chips of the form typed, with no ⓘ: ho is unstressed, jeho less common', () => {
+    for (const [typed, code] of [['ho', 'unstressed-not-sentence-initial'], ['Jeho', 'less-commonly-used']] as const) {
+      const page = genitive()
+      page.enter(0, typed)
+      expect(page.fields[0]?.state, typed).toBe('correct')
+      expect(page.answer, typed).toEqual([{ kind: 'remark', code }])
+    }
   })
 
   it('once it is wrong, has every accepted form in the table’s order, each with remarks followed by a chip per remark', () => {

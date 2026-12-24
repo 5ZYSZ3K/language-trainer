@@ -3,8 +3,7 @@ import { isRecord } from '../../core/is-record'
 import {
   GOVERNING_CASE_CELL_IDS,
   isText,
-  nounCellsProblems,
-  nounPartsProblems,
+  nounProblems,
   sentenceItemKey,
   sentenceItemProblems,
   type GoverningVerbItem,
@@ -39,7 +38,9 @@ export type PersonalPronounItem = SentenceNounItem | PronounVerbItem
  * A noun is as in demonstratives with nouns: a non-empty `prompt` and `gender`, an optional non-empty `pluralGender`,
  * `categories` (a list of ids of `CATEGORIES`, none twice, empty for a noun with no category), and `cells`: at least
  * one, with ids among the noun quiz's cell ids but the vocative ones, in their order and without repeats, each with at
- * least one variant and no remarks (no noun remark is shown).
+ * least one variant, whose remarks are those that every sentence quiz keeps (see isSentenceNounRemark). It may have an
+ * `explanation`, a non-empty text per UI language, if a variant needs it (see needsOwnExplanation). This page shows
+ * none of them.
  *
  * A verb is as in the other sentence quizzes: a non-empty `verb`, an optional non-empty `subject` and `preposition`, a
  * `case` among `GOVERNING_CASES`, optional `categories` (then a non-empty list of ids of `CATEGORIES`, none twice) and
@@ -48,7 +49,7 @@ export type PersonalPronounItem = SentenceNounItem | PronounVerbItem
  */
 export const personalPronounContract: Contract<PersonalPronounItem> = {
   validateItem: (value) =>
-    sentenceItemProblems(value, { noun: (noun) => [...nounPartsProblems(noun), ...nounCellsProblems(noun.cells, GOVERNING_CASE_CELL_IDS)] }).concat(
+    sentenceItemProblems(value, { noun: (noun) => nounProblems(noun, GOVERNING_CASE_CELL_IDS) }).concat(
       reflexiveProblems(value),
     ),
   keyOf: sentenceItemKey,

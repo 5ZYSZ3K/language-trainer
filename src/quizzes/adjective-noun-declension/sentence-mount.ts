@@ -5,9 +5,9 @@ import type { CaseId } from '../noun-declension/cells'
 import { createExplanationDialog, explainButton, type ExplanationDialog } from '../noun-declension/explanation-dialog'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { createFilterDialog } from './filter-dialog'
-import { DUAL, type SentenceNounItem } from './sentence-items'
-import type { AnswerPart, TwoFieldSentencePage, SentenceRoundPage } from './sentence-page'
-import { fieldLabelKey, formText, remarkLabelKey, type DualTextKey, type SentenceTextKey } from './sentence-texts'
+import type { SentenceNounItem } from './sentence-items'
+import type { AnswerPart, ExplainPart, TwoFieldSentencePage, SentenceRoundPage } from './sentence-page'
+import { fieldLabelKey, formText, remarkLabelKey, type NounRemarkTextKey, type SentenceTextKey } from './sentence-texts'
 
 /** Looks up an element of the quiz's area (see finder). */
 export type Find = ReturnType<typeof finder>
@@ -18,9 +18,9 @@ export type Find = ReturnType<typeof finder>
  */
 export interface SentenceView {
   /**
-   * The round's HTML: what is shown above the sentence, and the sentence with a `.blank` per field, in field order, each
-   * an input and an `.answer` holding an `.answer-forms`, where its answer line goes (see answerLineNodes). Its texts are
-   * `data-i18n` attributes, filled in with the rest of the area.
+   * The round's HTML: what is shown above the sentence, and the sentence with a `.blank` per field, in field order,
+   * each an input and an `.answer` holding an `.answer-forms`, where its answer line goes, or the chips of a right form
+   * (see answerPartNodes). Its texts are `data-i18n` attributes, filled in with the rest of the area.
    */
   readonly html: string
   /**
@@ -46,17 +46,17 @@ export interface SentenceView {
 export type AnswerLineBold = 'each-form' | 'whole-line'
 
 /**
- * A field's answer line (see AnswerPart) as the nodes of its `.answer-forms`: the forms joined by " / ", in bold as
- * `bold` says, each one with remarks followed by a chip per remark, and a dual form's chip by its ⓘ, which `explain`
- * makes (a line with no ⓘ needs none). The forms are in the learned language, as the sentence they are in; a chip is in
- * the UI language, its text `remark.<code>` from `t`, styled as every remark's tag, never bold (see .remark). The text
- * between two elements is one text, so a line of a quiz of two fields without remarks is the one text it has always
- * been (`dobrým / dobrými`).
+ * What a checked field shows (see AnswerPart) as the nodes of its `.answer-forms`: a wrong one's answer line, the forms
+ * joined by " / ", in bold as `bold` says, each one with remarks followed by a chip per remark and, if it has one, its ⓘ,
+ * which `explain` makes (a line with no ⓘ needs none); or a right one's chips and ⓘ alone. The forms are in the learned
+ * language, as the sentence they are in; a chip is in the UI language, its text `remark.<code>` from `t`, styled as
+ * every remark's tag, never bold (see .remark). The text between two elements is one text, so a line of a quiz of two
+ * fields without remarks is the one text it has always been (`dobrým / dobrými`).
  */
-export function answerLineNodes<Remark extends string>(
+export function answerPartNodes<Remark extends string>(
   parts: readonly AnswerPart<Remark>[],
   t: (key: NoInfer<`remark.${Remark}`>) => string,
-  { bold, explain }: { readonly bold: AnswerLineBold; readonly explain?: (value: string) => Node },
+  { bold, explain }: { readonly bold: AnswerLineBold; readonly explain?: (part: ExplainPart) => Node },
 ): (Node | string)[] {
   const nodes: (Node | string)[] = []
   /** Adds `node` to the line, a text to the text the line ends with, if it does. */
@@ -70,7 +70,7 @@ export function answerLineNodes<Remark extends string>(
     if (part.kind === 'explain') {
       if (explain) {
         add(' ')
-        add(explain(part.value))
+        add(explain(part))
       }
       continue
     }
@@ -80,7 +80,8 @@ export function answerLineNodes<Remark extends string>(
       // The sentence is in the learned language, the chip in the UI language.
       chip.lang = getUiLanguage()
       chip.textContent = t(remarkLabelKey(part.code))
-      add(' ')
+      // A right field has no form before its chips.
+      if (nodes.length > 0) add(' ')
       add(chip)
       continue
     }
@@ -266,25 +267,26 @@ export interface TwoFieldMountOptions<Noun extends SentenceNounItem, Kind extend
   readonly page: TwoFieldSentencePage<Noun, Kind, C, Remark> | undefined
   /**
    * Translates what the quiz's area shows: its own texts (every sentence quiz text, `field.<kind>`, `field.noun`, a
-   * `remark.<code>` for each remark its word's variants may have, and the texts of the dual) and the shared type-in ones.
+   * `remark.<code>` for each remark its word's variants may have, and the texts of a noun's remarks) and the shared type-in ones.
    */
-  readonly t: (key: NoInfer<SentenceTextKey<C> | `field.${Kind}` | 'field.noun' | `remark.${Remark}` | DualTextKey> | UiTextKey) => string
+  readonly t: (key: NoInfer<SentenceTextKey<C> | `field.${Kind}` | 'field.noun' | `remark.${Remark}` | NounRemarkTextKey> | UiTextKey) => string
 }
 
 /**
- * The ⓘ after a dual form, `value`, in a wrong field's answer line (see explainButton), labelled by the quiz's texts: it
- * opens `dialog`, the noun quiz's explanation dialog, on the form with its dual chip, under the shared explanation of
- * the dual. A sentence quiz's noun has no explanation of its own to show.
+ * The ⓘ after a form's chips (see explainButton), labelled by the quiz's texts: it opens `dialog`, the noun quiz's
+ * explanation dialog, on the form with its chips, over the shared explanations of its remarks and then the noun's own, if
+ * the part has it.
  */
-export function dualExplainButton(value: string, t: (key: 'explanation.open') => string, dialog: ExplanationDialog): HTMLButtonElement {
-  return explainButton(t('explanation.open'), () => dialog.open({ value, remarks: [DUAL] }, undefined))
+export function formExplainButton({ variant, explanation }: ExplainPart, t: (key: 'explanation.open') => string, dialog: ExplanationDialog): HTMLButtonElement {
+  return explainButton(t('explanation.open'), () => dialog.open(variant, explanation))
 }
 
 /**
  * The round of a sentence quiz of two fields: the first blank's word and the noun in their base forms with the case and
  * number above the sentence, then the verb form, a field for the word and one for the noun, and a full stop. A wrong
- * field's answer line is every form it accepts, each with remarks followed by a chip per remark, in the UI language, and
- * a dual form's chip by an ⓘ that opens the explanation dialog. The page's kind names the first field's label,
+ * field's answer line is every form it accepts, each with remarks followed by a chip per remark, in the UI language, and,
+ * where a remark has an explanation, an ⓘ that opens the explanation dialog; a right field shows the chips and the ⓘ of the
+ * form typed. The page's kind names the first field's label,
  * `field.<kind>`; without a page no round is shown, and that field has no label.
  */
 export function twoFieldView<Noun extends SentenceNounItem, Kind extends string, C extends CaseId, Remark extends string = never>(
@@ -313,11 +315,11 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
     dialogs: '<dialog id="explanation-dialog" class="explanation"></dialog>',
     attach(find, htmlLang) {
       for (const element of [find('#word'), find('#noun'), find('#sentence')]) element.lang = htmlLang
-      const answerLineEls = [...find('#sentence').querySelectorAll<HTMLElement>('.answer-forms')]
+      const answerEls = [...find('#sentence').querySelectorAll<HTMLElement>('.answer-forms')]
       const leadEl = find('#lead')
       // Its Close button is labelled with the rest of the area, by the quiz's texts.
       const explanationDialog = createExplanationDialog(find<HTMLDialogElement>('#explanation-dialog'), htmlLang)
-      const explain = (value: string) => dualExplainButton(value, t, explanationDialog)
+      const explain = (part: ExplainPart) => formExplainButton(part, t, explanationDialog)
       return () => {
         const sentence = page!.sentence!
         find('#word').textContent = sentence[page!.kind]
@@ -326,9 +328,9 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
         leadEl.textContent = sentence.lead
         leadEl.hidden = sentence.lead === ''
         find('#end').textContent = sentence.end
-        // Only a wrong field shows its answer line. All of it is bold here, the slashes too, as it has always been in a
-        // quiz of two fields; a chip is not (see .remark), nor an ⓘ (see .explain).
-        page!.answerLines.forEach((parts, i) => answerLineEls[i]!.replaceChildren(...answerLineNodes(parts, t, { bold: 'whole-line', explain })))
+        // A wrong field's answer line, a right one's chips. All of the line is bold here, the slashes too, as it has always
+        // been in a quiz of two fields; a chip is not (see .remark), nor an ⓘ (see .explain).
+        page!.answerParts.forEach((parts, i) => answerEls[i]!.replaceChildren(...answerPartNodes(parts, t, { bold: 'whole-line', explain })))
       }
     },
   }

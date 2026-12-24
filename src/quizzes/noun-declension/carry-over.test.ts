@@ -40,6 +40,18 @@ describe('the noun-declension carry-over hook', () => {
     expect(warnings).toEqual([])
   })
 
+  it('keeps a set phrase with its preposition: set-phrase:z', () => {
+    const forms = (...genitive: Cell['acceptedForms']): Cell[] => [
+      { id: 'nom-sg', acceptedForms: [{ value: 'sen' }] },
+      { id: 'gen-sg', acceptedForms: genitive },
+    ]
+    const sen: NounItem = { prompt: 'sen', gender: 'm. neživ.', explanation, cells: forms({ value: 'sna', remarks: ['set-phrase:z'] }, { value: 'snu' }) }
+    const { item, warnings } = carryOver(sen, { prompt: 'sen', gender: 'm. neživ.', cells: forms({ value: 'sna' }, { value: 'snu' }) })
+    expect(item).toEqual(sen)
+    expect(nounDeclensionContract.validateItem(item)).toEqual([])
+    expect(warnings).toEqual([])
+  })
+
   it('keeps what the fresh item says otherwise: its forms, their order and its gender', () => {
     const fresh = scraped({ 'dat-sg': ['manželu', 'manželovi'], 'gen-sg': ['manžela'] }, 'm. živ. (new)')
     const { item } = carryOver(written, fresh)
@@ -71,7 +83,7 @@ describe('the noun-declension carry-over hook', () => {
   it('keeps the explanation even when every remark is gone, and leaves it to the contract to refuse the item', () => {
     const { item } = carryOver(written, scraped({ 'dat-sg': ['manželovi'], 'nom-pl': ['manželé'] }))
     expect(item.explanation).toEqual(explanation)
-    expect(nounDeclensionContract.validateItem(item)).toContain('the noun has an explanation, but no variant has a remark to open it')
+    expect(nounDeclensionContract.validateItem(item)).toContain('the noun has an explanation, but no variant outside the given cell has a remark to open it')
   })
 
   it('gives back the fresh item unchanged when nothing was written by hand', () => {

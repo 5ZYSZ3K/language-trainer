@@ -87,11 +87,13 @@ remarks.
 _Avoid_: version (that is a numeral's)
 
 **Remark**:
-A tag saying what is special about a noun's variant (*dual*, *before another noun*, *other meaning*), a personal
-pronoun's form (*less common*, *unstressed*, *IJP: animate only*), a possessive pronoun's form (*less common*, *dual*),
-an adjective's or a demonstrative pronoun's form (*dual*) or a numeral's version (*less common*, *inverted order*,
-*masculine*); on a version, sometimes with the part of the number it is about. A noun's remark may have a shared
-explanation, the same for every noun that has it; *dual*'s is also the one for a word that agrees with a dual form.
+A tag saying what is special about a noun's variant (*dual*, *before another noun*, *other meaning*, *set phrase*,
+*bookish*, *colloquial*, *expressive*, *archaic*, *less common*), a personal pronoun's form (*less common*,
+*unstressed*, *IJP: animate only*), a possessive pronoun's form (*less common*, *dual*), an adjective's or a
+demonstrative pronoun's form (*dual*) or a numeral's version (*less common*, *inverted order*, *masculine*); on a
+version, sometimes with the part of the number it is about. A noun's *set phrase* remark may carry the phrase's
+preposition. A noun's remark may have a shared explanation, the same for every noun that has it; *dual*'s is also the
+one for a word that agrees with a dual form.
 
 **Explanation**:
 A noun's own hand-written note on its special variants, in every UI language.
@@ -157,6 +159,12 @@ dual form takes its own dual form, and one that agrees with a plain form its pla
 `malými nohami`, `těma rukama`); in the other cases it agrees as with any plural (`malých nohou`). A personal pronoun
 has no dual form.
 _Avoid_: dual number (Czech no longer has one)
+
+**Set phrase**:
+A fixed combination of words in which a noun keeps a form it has nowhere else (`do roka`, `ze sna`, `ve snách`,
+`velkou měrou`). Outside the phrase the noun takes its plain form; after the phrase's preposition both are right
+(`ze sna`, `ze snu`).
+_Avoid_: idiom, fixed phrase
 
 **Non-syllabic preposition**:
 `v`, `s`, `k` or `z`: a preposition with no vowel. The word after it decides whether a sentence writes it in its
