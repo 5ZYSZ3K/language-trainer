@@ -1,5 +1,5 @@
-import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
-import type { SentenceTextKey } from '../adjective-noun-declension/sentence-texts'
+import type { GoverningCase } from '../sentence/sentence-items'
+import type { SentenceTextKey } from '../sentence/sentence-texts'
 import type { PronounRemark } from './tables'
 
 /**

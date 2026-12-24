@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import type { GoverningVerbItem } from '../adjective-noun-declension/sentence-items'
 import type { CaseId } from '../noun-declension/cells'
 import { cellsOfCase } from '../noun-declension/filter'
+import { PREPOSITION_RULES } from '../sentence/prepositions'
+import type { GoverningVerbItem } from '../sentence/sentence-items'
+import { advokát, bydletV, být, dítě, jítK, jítZ, mluvitS, noha, otherVerbs, pomáhat, zdraví } from '../sentence/test-support-items'
 import type { DemonstrativeNounItem } from './items'
-import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import { DemonstrativePage } from './page'
 import { DEMONSTRATIVE_TABLES } from './tables'
-import { advokát, bydletV, být, dítě, jítK, jítZ, mluvitS, noha, otherVerbs, pomáhat, zdraví } from './test-support'
 
 // The page without its DOM: the shared sentence mount draws what this model says and hands it every key press and click.
 

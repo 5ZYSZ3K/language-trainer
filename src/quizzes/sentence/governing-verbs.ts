@@ -1,5 +1,5 @@
 import type { Category } from './categories'
-import type { GoverningCase, Person } from './items'
+import type { GoverningCase, Person } from './sentence-items'
 
 /**
  * One governing verb of a learned language: a verb, with at most one preposition, that is always followed by one case.

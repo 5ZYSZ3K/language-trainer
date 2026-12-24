@@ -4,8 +4,8 @@ import { SOURCES } from '../../sources'
 import { uiTexts } from '../../ui'
 import { nounCaseIds, nounCaseLabelKey, nounNumbers } from '../noun-declension/cells'
 import { nounDeclension } from '../noun-declension/index'
+import { PREPOSITION_RULES } from '../sentence/prepositions'
 import { ADJECTIVE_DECLENSION_GENERATORS, adjectiveNounContract, adjectiveNounDeclension, caseLabelKey, formText, numberLabelKey } from './index'
-import { PREPOSITION_RULES } from './prepositions'
 
 describe('adjectiveNounDeclension', () => {
   it('has the permanent id adjective-noun-declension, which names its data file and its scores', () => {

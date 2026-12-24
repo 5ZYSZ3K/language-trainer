@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Variant } from '../../core/cell'
-import type { GoverningVerb } from '../adjective-noun-declension/governing-verbs'
+import type { GoverningVerb } from './governing-verbs'
 import { joinSentenceItems, type AdjectiveListEntry, type SentenceInputs } from './join'
 import { advokát, advokátEntry, cell, dítěEntry, governingVerbs, noha, sentenceInputs } from './test-support'
 

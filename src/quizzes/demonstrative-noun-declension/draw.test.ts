@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { drawSentenceOf, splitItems, type SentenceDraw } from '../adjective-noun-declension/sentence-draw'
-import type { GoverningCase, SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import { allCells, cellsOfCase, type CellFilter } from '../noun-declension/filter'
+import { drawSentenceOf, splitItems, type SentenceDraw } from '../sentence/sentence-draw'
+import type { GoverningCase, SentenceNounItem } from '../sentence/sentence-items'
+import { advokát, být, dítě, dívatSeNa, dveře, otherVerbs, pomáhat, seeded, zdraví } from '../sentence/test-support-items'
 import { demonstrativeRules } from './page'
 import { DEMONSTRATIVE_TABLES } from './tables'
-import { advokát, být, dítě, dívatSeNa, dveře, otherVerbs, pomáhat, seeded, zdraví } from './test-support'
 
 // The draw is the one every sentence quiz shares (tested with adjectives with nouns); this is what its rules make of it.
 

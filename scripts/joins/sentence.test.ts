@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { Category } from '../../src/quizzes/adjective-noun-declension/categories'
-import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/governing-verbs'
-import { KNOWN_CATEGORIES } from '../../src/quizzes/adjective-noun-declension/test-support'
 import { DEMONSTRATIVE_TABLES, demonstrativeNounContract } from '../../src/quizzes/demonstrative-noun-declension'
+import type { Category } from '../../src/quizzes/sentence/categories'
+import type { GoverningVerb } from '../../src/quizzes/sentence/governing-verbs'
 import type { SentenceInputs } from '../../src/quizzes/sentence/join'
 import { czechDemonstrativesWithNouns } from '../../src/quizzes/sentence/joins.cs'
 import { advokát, advokátEntry, cell, dítě, dítěEntry, governingVerbs, sentenceInputs, verbs } from '../../src/quizzes/sentence/test-support'
+import { KNOWN_CATEGORIES } from '../../src/quizzes/sentence/test-support-items'
 import { checkSentenceJoin, czechSentenceCheck } from './sentence'
 
 // What is checked of every sentence quiz's join, once: what one quiz adds is tested with it.

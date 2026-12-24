@@ -1,4 +1,4 @@
-import type { NounRemarkTextKey, SentenceTextKey } from './sentence-texts'
+import type { NounRemarkTextKey, SentenceTextKey } from '../sentence/sentence-texts'
 
 /**
  * The quiz's own texts, with every text a sentence quiz has. Its Czech twin is typed against these keys, so a key missing

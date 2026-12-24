@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { GOVERNING_CASES, type GoverningCase } from '../adjective-noun-declension/sentence-items'
 import { nounNumbers, type GrammaticalNumber } from '../noun-declension/cells'
+import { GOVERNING_CASES, type GoverningCase } from '../sentence/sentence-items'
 import { pronoun, type GrammarCase, type GrammarGender, type GrammarNumber } from './base-pronouns'
 import { acceptedPronouns } from './positions'
 import { PERSONAL_PRONOUN_TABLES } from './tables'

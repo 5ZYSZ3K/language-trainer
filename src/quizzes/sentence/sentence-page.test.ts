@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { advokát, dítě, mluvitS } from '../demonstrative-noun-declension/test-support'
 import type { QuizHost } from '../quiz-type'
 import { PREPOSITION_RULES } from './prepositions'
 import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from './sentence-items'
 import { agreementOf, agreementsOf, isDualForm, sentencePageHost, TwoFieldSentencePage, type TwoFieldSentenceRules } from './sentence-page'
-import { noha, ruka } from './test-support'
+import { advokát, dítě, mluvitS, noha, ruka } from './test-support-items'
 
 describe('what a sentence quiz’s page takes from outside', () => {
   const hostOf = (language: string) =>

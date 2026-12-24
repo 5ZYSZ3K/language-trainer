@@ -1,8 +1,8 @@
 import { nounCaseIds, type CaseId } from '../noun-declension/cells'
 import type { CellFilter } from '../noun-declension/filter'
-import { adjectiveFitsNoun } from './categories'
+import { adjectiveFitsNoun } from '../sentence/categories'
+import { drawSentenceOf, pick, type SentenceDraw, type SentenceRules } from '../sentence/sentence-draw'
 import type { AdjectiveItem, AdjectiveNounItem, GoverningVerbItem, SentenceNounItem } from './items'
-import { drawSentenceOf, pick, type SentenceDraw, type SentenceRules } from './sentence-draw'
 
 /** What one round asks: an adjective with its noun, in a case and a number, after a governing verb's form. */
 export type Draw = SentenceDraw<SentenceNounItem, 'adjective', CaseId>

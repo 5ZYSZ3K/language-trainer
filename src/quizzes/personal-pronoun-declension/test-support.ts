@@ -1,10 +1,8 @@
-import type { GoverningCase, GoverningVerbItem, SentenceNounItem } from '../adjective-noun-declension/sentence-items'
+import type { GoverningCase, GoverningVerbItem, SentenceNounItem } from '../sentence/sentence-items'
 
-// Small items of personal pronouns, as the join makes them, for the tests of the draw and the page: the nouns of
-// demonstratives with nouns' tests, and governing verbs of every kind the position needs: with a subject, with a
-// preposition, reflexive (its particle in its forms, as in the verb dataset), and plain.
-
-export { advokát, dítě, dveře, seeded, zdraví } from '../demonstrative-noun-declension/test-support'
+// Small items that only personal pronouns' tests use, as the join makes them: governing verbs of every kind the position
+// needs: with a subject, with a preposition, reflexive (its particle in its forms, as in the verb dataset), and plain,
+// and nouns whose first letters pick a preposition's form.
 
 const verb = (name: string, caseId: GoverningCase, forms: string[], parts: Partial<GoverningVerbItem> = {}): GoverningVerbItem => ({
   kind: 'verb',

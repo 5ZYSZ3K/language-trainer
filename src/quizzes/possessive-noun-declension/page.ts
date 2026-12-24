@@ -1,6 +1,6 @@
-import { pick, splitItems } from '../adjective-noun-declension/sentence-draw'
-import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
-import { TwoFieldSentencePage, type SentencePageHost, type TwoFieldSentenceRules } from '../adjective-noun-declension/sentence-page'
+import { pick, splitItems } from '../sentence/sentence-draw'
+import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from '../sentence/sentence-items'
+import { TwoFieldSentencePage, type SentencePageHost, type TwoFieldSentenceRules } from '../sentence/sentence-page'
 import type { PossessiveNounItem } from './items'
 import { pronounsIn, type PossessiveRemark, type PossessiveTable } from './tables'
 

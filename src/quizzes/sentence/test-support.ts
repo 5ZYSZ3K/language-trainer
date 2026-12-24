@@ -1,5 +1,5 @@
 import type { Variant } from '../../core/cell'
-import type { GoverningVerb } from '../adjective-noun-declension/governing-verbs'
+import type { GoverningVerb } from './governing-verbs'
 import type { NounListEntry, SentenceInputs } from './join'
 
 // Small inputs of the join of the sentence quizzes, for the tests of the join and of what check-data checks of it: a

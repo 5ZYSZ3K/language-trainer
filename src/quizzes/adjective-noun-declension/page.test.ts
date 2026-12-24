@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { CaseId } from '../noun-declension/cells'
 import { allCells, cellsOfCase } from '../noun-declension/filter'
+import { PREPOSITION_RULES } from '../sentence/prepositions'
+import { advokát, bydletV, být, dívatSeNa, dveře, jítZ, mluvitS, noha, otherVerbs, pomáhat, ruka, zdraví } from '../sentence/test-support-items'
 import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
 import type { AdjectiveItem, AdjectiveNounItem, GoverningVerbItem, SentenceNounItem } from './items'
 import { SentencePage } from './page'
-import { PREPOSITION_RULES } from './prepositions'
-import { adjectiveFor, advokát, bydletV, být, dívatSeNa, dobrý, dřevěný, dveře, jítZ, mluvitS, noha, otherVerbs, pomáhat, ruka, zdraví, žítBez } from './test-support'
+import { adjectiveFor, dobrý, dřevěný, žítBez } from './test-support'
 
 // The page without its DOM: mount.ts draws what this model says and hands it every key press and click.
 

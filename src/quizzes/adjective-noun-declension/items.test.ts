@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { nounCaseIds } from '../noun-declension/cells'
+import { KNOWN_CATEGORIES } from '../sentence/test-support-items'
 import { verbPresentCellIds } from '../verb-present-tense'
 import { adjectiveNounContract, GOVERNING_CASES, isGoverningCase, PERSONS } from './items'
-import { KNOWN_CATEGORIES } from './test-support'
 
 const noun = {
   kind: 'noun',

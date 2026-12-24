@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
-import type { GoverningCase, GoverningVerbItem, Person } from '../adjective-noun-declension/sentence-items'
+import { PREPOSITION_RULES } from '../sentence/prepositions'
+import type { GoverningCase, GoverningVerbItem, Person } from '../sentence/sentence-items'
+import { advokát, dítě } from '../sentence/test-support-items'
 import type { PronounDraw } from './draw'
 import type { Position } from './positions'
-import { advokát, bátSe, bydletV, být, dítě, dívatSeNa, hýbat, mluvitO, pomáhat, všimnoutSi } from './test-support'
+import { bátSe, bydletV, být, dívatSeNa, hýbat, mluvitO, pomáhat, všimnoutSi } from './test-support'
 import { sentenceOf } from './word-order'
 
 /** A round on `advokát` in `caseId` and the singular, unless the draw says otherwise. */

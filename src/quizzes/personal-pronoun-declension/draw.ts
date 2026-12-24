@@ -1,7 +1,7 @@
-import { drawForm, drawNoun, drawPerson, pick, verbsFor } from '../adjective-noun-declension/sentence-draw'
-import { GOVERNING_CASES, type GoverningCase, type GoverningVerbItem, type Person, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import type { GrammaticalNumber } from '../noun-declension/cells'
 import type { CellFilter } from '../noun-declension/filter'
+import { drawForm, drawNoun, drawPerson, pick, verbsFor } from '../sentence/sentence-draw'
+import { GOVERNING_CASES, type GoverningCase, type GoverningVerbItem, type Person, type SentenceNounItem } from '../sentence/sentence-items'
 import { allows, POSITIONS, type Position } from './positions'
 
 /** What one round asks: the personal pronoun for a noun in a case and a number, where a governing verb's sentence puts the noun. */

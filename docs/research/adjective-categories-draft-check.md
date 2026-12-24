@@ -305,7 +305,7 @@ category its verbs name. No current verb would gain by naming one either: `jíst
 `person`, `work`, `time`, `plant` and `thing` fit the members as they fit the rest.
 
 **Adding one** takes what any category takes: the id in `CATEGORIES`
-(`src/quizzes/adjective-noun-declension/categories.ts`), a row in the README's category table, an entry in
+(`src/quizzes/sentence/categories.ts`), a row in the README's category table, an entry in
 `docs/sentence-categories.md` (with the exception to the flat rule), and the id added to each member noun in
 `lists/cs/sentence-nouns.json`, next to the old one. A noun added to the list later must get the overlay if it passes
 the test.
@@ -742,7 +742,7 @@ All requests were made on 2026-12-20.
 **The repo**
 
 - `docs/agents/domain.md`, `GLOSSARY.md`, `docs/sentence-categories.md`, the README's category table (Data), issue #35
-  (`gh issue view 35`, read only), `src/quizzes/adjective-noun-declension/categories.ts` (the fit rule and
+  (`gh issue view 35`, read only), `src/quizzes/sentence/categories.ts` (the fit rule and
   `CATEGORIES`) and the module's `governing-verbs.cs.ts` (which verbs name which category).
 - `docs/research/adjective-categories-review.md` (note 1) and `docs/research/governing-verb-categories-corpus-check.md`
   (the grades, the query shape).

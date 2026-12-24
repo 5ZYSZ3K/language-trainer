@@ -1,5 +1,5 @@
-import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
-import type { NounRemarkTextKey, SentenceTextKey } from '../adjective-noun-declension/sentence-texts'
+import type { GoverningCase } from '../sentence/sentence-items'
+import type { NounRemarkTextKey, SentenceTextKey } from '../sentence/sentence-texts'
 
 /**
  * The quiz's own texts, with every text a sentence quiz has for the cases it offers (all but the vocative). Its Czech

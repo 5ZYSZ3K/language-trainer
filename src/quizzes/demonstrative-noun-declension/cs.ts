@@ -1,4 +1,4 @@
-import { CZECH_GENDERS, czechKeysOf } from '../adjective-noun-declension/grammar-keys.cs'
+import { CZECH_GENDERS, czechKeysOf } from '../sentence/grammar-keys.cs'
 import { pointingPronoun } from './pointing-pronouns'
 import type { DemonstrativeTable } from './tables'
 

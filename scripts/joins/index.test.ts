@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { poolKey } from '../../src/datasets/pool'
-import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/governing-verbs'
+import type { GoverningVerb } from '../../src/quizzes/sentence/governing-verbs'
 import { CZECH_ADJECTIVE_LIST, CZECH_NOUN_LIST, CZECH_NOUNS, CZECH_VERBS } from '../../src/quizzes/sentence/joins.cs'
 import { advokátEntry, dítěEntry, governingVerbs, sentenceInputs } from '../../src/quizzes/sentence/test-support'
 import { JOIN_CHECKS } from './index'
@@ -10,7 +10,7 @@ import { JOIN_CHECKS } from './index'
 
 // The Czech joins read the governing verbs from their module, not from their inputs, so the tests stand in for it.
 const module = vi.hoisted(() => ({ verbs: [] as readonly GoverningVerb[] }))
-vi.mock('../../src/quizzes/adjective-noun-declension/governing-verbs.cs', () => ({
+vi.mock('../../src/quizzes/sentence/governing-verbs.cs', () => ({
   get czechGoverningVerbs() {
     return module.verbs
   },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { KNOWN_CATEGORIES } from '../adjective-noun-declension/test-support'
+import { KNOWN_CATEGORIES } from '../sentence/test-support-items'
 import { demonstrativeNounContract } from './items'
 
 const noun = {

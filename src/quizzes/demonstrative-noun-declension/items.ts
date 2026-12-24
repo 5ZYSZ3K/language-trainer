@@ -5,7 +5,7 @@ import {
   sentenceItemProblems,
   type GoverningVerbItem,
   type SentenceNounItem,
-} from '../adjective-noun-declension/sentence-items'
+} from '../sentence/sentence-items'
 
 /** A noun (`SentenceNounItem`; the quiz never asks its vocative cells) or a governing verb. */
 export type DemonstrativeNounItem = SentenceNounItem | GoverningVerbItem

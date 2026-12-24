@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { CaseId } from '../noun-declension/cells'
 import { cellsOfCase } from '../noun-declension/filter'
+import { PREPOSITION_RULES } from '../sentence/prepositions'
+import { advokát, dítě, dveře, zdraví } from '../sentence/test-support-items'
 import type { PersonalPronounItem } from './items'
-import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import { PersonalPronounPage } from './page'
 import { PERSONAL_PRONOUN_TABLES } from './tables'
-import { advokát, bátSe, bojovatProti, bydletV, den, dítě, dveře, hmota, jítK, klíč, mluvitS, pomáhat, být, státPřed, vrátitSeOd, zdraví } from './test-support'
+import { bátSe, bojovatProti, bydletV, den, hmota, jítK, klíč, mluvitS, pomáhat, být, státPřed, vrátitSeOd } from './test-support'
 
 // The page without its DOM: the shared sentence mount draws what this model says and hands it every key press and click.
 

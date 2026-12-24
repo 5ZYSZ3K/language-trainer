@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import type { GoverningVerbItem } from '../adjective-noun-declension/sentence-items'
 import type { CaseId } from '../noun-declension/cells'
 import { allCells, cellsOfCase, type CellFilter } from '../noun-declension/filter'
+import type { GoverningVerbItem } from '../sentence/sentence-items'
+import { advokát, dítě, dveře, seeded, zdraví } from '../sentence/test-support-items'
 import { drawPronounSentence, type PronounDraw } from './draw'
-import { advokát, bátSe, bojovatProti, být, bydletU, děkovat, dítě, dívatSeNa, dveře, hýbat, mluvitO, pomáhat, seeded, verbs, věřit, vidět, zdraví } from './test-support'
+import { bátSe, bojovatProti, být, bydletU, děkovat, dívatSeNa, hýbat, mluvitO, pomáhat, verbs, věřit, vidět } from './test-support'
 
 const nouns = [advokát, dveře, zdraví, dítě]
 
