@@ -4,6 +4,7 @@ import { DUAL, nounCell, type GoverningCase } from '../adjective-noun-declension
 import { capitalised } from '../adjective-noun-declension/sentence-page'
 import type { GrammaticalNumber } from '../noun-declension/cells'
 import type { PronounDraw } from './draw'
+import { reflexiveOf, withoutParticle } from './items'
 
 /** What the page shows of a round: the noun above the sentence, the sentence with the noun, and the words around the field. */
 export interface PronounSentence {
@@ -40,7 +41,8 @@ const shownVariant = ({ acceptedForms }: Cell): Variant =>
  * The sentence of `draw`. When the noun follows the verb: the subject, the verb form, the reflexive particle, the
  * preposition, the noun (`To je advokát.`, `Bojím se advokáta.`, `Dívám se na advokáta.`). When the noun, or its
  * preposition, starts the sentence: the preposition, the noun, the reflexive particle, which is always second, the verb
- * form (`Advokáta se bojím.`, `Na advokáta se dívám.`, `O advokátovi mluvím.`). The noun is in the usual variant of its
+ * form (`Advokáta se bojím.`, `Na advokáta se dívám.`, `O advokátovi mluvím.`). A reflexive verb's form ends with its
+ * particle (`bojím se`), which is split off here. The noun is in the usual variant of its
  * cell (see shownVariant); the first word is capitalised and a full stop ends the sentence.
  *
  * Each of the two sentences has the preposition in the form the word after it needs (see `prepositionRule`): the
@@ -52,8 +54,10 @@ export function sentenceOf(
   pronoun: string,
   prepositionRule: PrepositionRule,
 ): PronounSentence {
-  const { subject, preposition, reflexive, forms } = verb.item
-  const form = forms[verb.person]
+  const { subject, preposition, forms } = verb.item
+  const reflexive = reflexiveOf(verb.item.verb)
+  const wholeForm = forms[verb.person]
+  const form = reflexive === undefined ? wholeForm : withoutParticle(wholeForm, reflexive)
   const nounFirst = position === 'start' || prepositionFirst
   /** The words before `word`, the noun's form or the pronoun, with the preposition in the form `word` needs. */
   const before = (word: string) => {

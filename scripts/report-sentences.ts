@@ -10,8 +10,8 @@
  *
  * With --prune it prints no report and rewrites the adjective list instead: it removes from each adjective's `nouns`
  * the nouns that its `categories` already fit, and the `nouns` key when none is left. The list is laid out by Prettier
- * and replaced in one step, as a join writes its dataset; nothing else in it changes, and a list with nothing to remove
- * is not written at all. Run the join of adjectives with nouns after it, and commit both files.
+ * and replaced in one step, as the scraper writes a dataset; nothing else in it changes, and a list with nothing to remove
+ * is not written at all. Run check-data after it, and commit the list.
  *
  * If it cannot read one of its files or an entry of a list, it prints and writes nothing, lists every problem and
  * exits 1.
@@ -33,12 +33,12 @@ import {
 import type { GoverningVerb } from '../src/quizzes/adjective-noun-declension/governing-verbs'
 import { czechGoverningVerbs } from '../src/quizzes/adjective-noun-declension/governing-verbs.cs'
 import { adjectivePartsProblems } from '../src/quizzes/adjective-noun-declension/items'
-import { CZECH_ADJECTIVE_LIST, czechAdjectivesWithNouns, namedNounsAlreadyFitted } from './joins/adjective-noun-declension'
+import { CZECH_ADJECTIVE_LIST, CZECH_NOUN_LIST, CZECH_NOUNS } from '../src/quizzes/sentence/joins.cs'
+import { namedNounsAlreadyFitted } from './joins/adjective-noun-declension'
+import { datasetItems, parseInput, readFilesBelow } from './joins/check'
 import { verbGaps, type GapNoun } from './joins/gaps'
-import { parseInput, readFilesBelow } from './joins/join'
 import { listedNames, listEntries } from './joins/list-entries'
 import { POSITION_NAMES, positionGaps, type PositionGapVerb } from './joins/personal-pronoun-declension'
-import { CZECH_NOUN_LIST, CZECH_NOUNS, datasetOf } from './joins/sentence'
 
 /** What the report reads of an adjective, an entry of the adjective list: its base form, and the categories it fits and the nouns it names. */
 export interface ReportAdjective extends AdjectiveToFit {
@@ -79,7 +79,7 @@ export function adjectiveLines(nouns: readonly NamedNounToFit[], adjectives: rea
 }
 
 /**
- * The second part of the report, one line per gap, with every noun of it, where a join's warning names five: first the
+ * The second part of the report, one line per gap, with every noun of it, where check-data's warning names five: first the
  * gaps of the cases, which every sentence quiz has (see verbGaps), as `in ins (181): čepice, kalhotky, …`; then those of
  * the positions, which personal pronouns have besides (see positionGaps), as `personal pronouns, in ins after the verb
  * (12): …`. None while every governing verb fits every noun.
@@ -157,6 +157,9 @@ export function reportLines({ nouns, adjectives, verbs }: ReportInputs): string[
   ]
 }
 
+/** The npm script that checks the lists: it says why an entry of one cannot be read, and is to run after `--prune`. */
+export const CHECK_DATA = 'npm run check-data'
+
 /** What the report of one learned language reads. */
 export interface SentenceReport {
   /** The noun list, by path below lists/. */
@@ -166,8 +169,6 @@ export interface SentenceReport {
   /** The noun dataset, which says in which cases each noun of the noun list has a form. */
   readonly nouns: Pool
   readonly governingVerbs: readonly GoverningVerb[]
-  /** The npm script that joins adjectives with nouns: it says why an entry of a list cannot be read, and is to run after `--prune`. */
-  readonly joinCommand: string
 }
 
 /** What runReport runs on: the repository, the script's arguments, the reports there are, and where its lines go. */
@@ -189,8 +190,8 @@ export interface ReportOptions {
  * entry cannot be read: it has no name or the name of an earlier entry; a noun's `categories` are not a list of
  * categories, or it is not a noun of the noun dataset; an adjective's `categories` or `nouns` are not what an adjective
  * may have (see adjectivePartsProblems), or it names a noun that is not in the noun list. The join of adjectives with
- * nouns refuses each of those entries too and says what is wrong with it, so the problem only names the entry and that
- * command.
+ * nouns is refused for each of those entries too, by check-data, which says what is wrong with it, so the problem only
+ * names the entry and that command.
  */
 function readInputs(
   report: SentenceReport,
@@ -206,7 +207,7 @@ function readInputs(
   }
   const nounList = listOf(report.nounList, 'nouns')
   const adjectiveList = listOf(report.adjectiveList, 'adjectives')
-  const items = datasetOf(report.nouns, data, problems)?.items
+  const items = datasetItems(report.nouns, data, problems)
   if (!nounList || !adjectiveList || !items) return { nouns: [], adjectives: [], problems }
 
   /** What `read` makes of each entry of a list (see listEntries); an entry it makes nothing of is a problem. */
@@ -215,7 +216,7 @@ function readInputs(
       const made = listed.fault === undefined ? read(listed.entry, listed.name) : undefined
       if (made !== undefined) return [made]
       const { number, name } = listed
-      problems.push(`${name === undefined ? `${what} list entry ${number}` : `${what} ${JSON.stringify(name)}`} cannot be read (${report.joinCommand} says why)`)
+      problems.push(`${name === undefined ? `${what} list entry ${number}` : `${what} ${JSON.stringify(name)}`} cannot be read (${CHECK_DATA} says why)`)
       return []
     })
 
@@ -248,8 +249,8 @@ const TMP_FILE = '.prune-list.tmp'
 
 /**
  * Prints the report of the learned language `args` name, over the repository at `root`; with `--prune`, rewrites its
- * adjective list instead (see pruneAdjectiveList), laid out by Prettier and replaced in one step, by what writes a
- * join's dataset (see writeJson), and says what it removed; a list with nothing to remove is left as it is. Gives the
+ * adjective list instead (see pruneAdjectiveList), laid out by Prettier and replaced in one step like the scraper's files
+ * (see writeJson), and says what it removed; a list with nothing to remove is left as it is. Gives the
  * exit code: 0 printed or pruned; 1 refused: nothing is printed or written, and every problem is listed (see
  * readInputs); 2 bad usage.
  */
@@ -283,7 +284,7 @@ export async function runReport({ root, args, reports, log }: ReportOptions): Pr
   await writeJson(joinPath(root, where), joinPath(root, TMP_FILE), list)
   log(`Pruned ${where}: removed ${removed.reduce((sum, { nouns }) => sum + nouns.length, 0)} noun(s) from ${removed.length} adjective(s).`)
   for (const { adjective, nouns } of removed) log(`  - ${adjective}: ${nouns.length}`)
-  log(`Run: ${report.joinCommand}`)
+  log(`Run: ${CHECK_DATA}`)
   return 0
 }
 
@@ -294,7 +295,6 @@ export const SENTENCE_REPORTS: Readonly<Record<string, SentenceReport>> = {
     adjectiveList: CZECH_ADJECTIVE_LIST,
     nouns: CZECH_NOUNS,
     governingVerbs: czechGoverningVerbs,
-    joinCommand: czechAdjectivesWithNouns.command,
   },
 }
 

@@ -1,36 +1,29 @@
-import { POSSESSIVE_TABLES, possessiveNounContract, type PossessiveNounItem, type PossessiveTable } from '../../src/quizzes/possessive-noun-declension'
-import type { Join, JoinResult } from './join'
-import { czechSentenceJoin, joinSentenceQuiz, nounsWithoutVocative, VERBS_AS_THEY_ARE, type SentenceJoinInputs } from './sentence'
-
-export interface PossessiveNounJoinInputs extends SentenceJoinInputs {
-  /** The learned language's possessive pronoun table, which must give a form of each pronoun for every cell of every noun. */
-  readonly table: PossessiveTable
-}
+import { POSSESSIVE_TABLES, possessiveNounContract, type PossessiveTable } from '../../src/quizzes/possessive-noun-declension'
+import type { SentenceInputs } from '../../src/quizzes/sentence/join'
+import { czechPossessivesWithNouns } from '../../src/quizzes/sentence/joins.cs'
+import type { JoinCheck, JoinCheckResult } from './check'
+import { checkSentenceJoin, czechSentenceCheck, pronounProblems } from './sentence'
 
 /**
- * The dataset of possessives with nouns, joined from the noun list, the noun and verb datasets and the governing verbs
- * (see joinSentenceQuiz): exactly the items of demonstratives with nouns, the nouns in
- * noun list order, each without its vocative cells, which this quiz never asks, then the verbs in module order.
- * Besides what every sentence quiz's join refuses, nothing is made, and every problem is listed, if the table gives no
- * form of one of its pronouns for a cell a noun has, or a plural gender is not one the table knows.
+ * Checks the join of possessives with nouns (see checkSentenceJoin). Besides what every sentence quiz refuses, `table`,
+ * the learned language's possessive pronoun table, must give a form of each of its pronouns for every cell of every noun
+ * but the vocative ones.
  */
-export function joinPossessivesWithNouns({ table, ...inputs }: PossessiveNounJoinInputs): JoinResult<PossessiveNounItem> {
-  // A lookup per pronoun, in the table's order. Every pronoun counts in every case, `svůj` in the nominative too, which no
-  // sentence asks.
-  const nouns = nounsWithoutVocative(table.genders, 'the possessive pronoun', (form) =>
-    table.pronouns.map((pronoun) => ({ values: table.forms(pronoun, form).map(({ value }) => value), where: `for ${pronoun}` })),
-  )
-  return joinSentenceQuiz(inputs, nouns, possessiveNounContract, VERBS_AS_THEY_ARE)
+export function checkPossessivesWithNouns(inputs: SentenceInputs, table: PossessiveTable): JoinCheckResult {
+  return checkSentenceJoin(inputs, {
+    contract: possessiveNounContract,
+    genders: table.genders,
+    // A lookup per pronoun, in the table's order. Every pronoun counts in every case, `svůj` in the nominative too, which
+    // no sentence asks.
+    nounProblems: pronounProblems('the possessive pronoun', (form) =>
+      table.pronouns.map((pronoun) => ({ values: table.forms(pronoun, form).map(({ value }) => value), where: `for ${pronoun}` })),
+    ),
+  })
 }
 
-/**
- * `npm run join:cs:possessives`: the Czech possessives with nouns, from `lists/cs/sentence-nouns.json`,
- * `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the Czech governing verbs.
- */
-export const czechPossessivesWithNouns: Join = czechSentenceJoin({
-  quizType: 'possessive-noun-declension',
-  command: 'npm run join:cs:possessives',
+export const czechPossessivesCheck: JoinCheck = czechSentenceCheck({
+  join: czechPossessivesWithNouns,
   declensions: POSSESSIVE_TABLES,
   declensionName: 'possessive pronoun table',
-  join: (inputs, table) => joinPossessivesWithNouns({ ...inputs, table }),
+  check: checkPossessivesWithNouns,
 })

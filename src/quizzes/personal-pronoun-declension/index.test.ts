@@ -42,7 +42,7 @@ describe('personalPronounDeclension', () => {
     expect(source!.provides.find(({ quizType }) => quizType === personalPronounDeclension.id)).toEqual({
       language: 'cs',
       quizType: 'personal-pronoun-declension',
-      delivery: { kind: 'bundled' },
+      delivery: { kind: 'joined' },
       manual: true,
     })
   })

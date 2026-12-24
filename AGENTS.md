@@ -20,4 +20,4 @@ GitHub's `bug` and `enhancement` as categories. Live scrapes, publishing, licens
 ### Domain docs
 
 Single-context: `GLOSSARY.md` at the root holds the domain language. The README holds the spec and the decisions
-(there is no `docs/adr/` yet). See `docs/agents/domain.md`.
+and `docs/adr/` the reasons of those that needed them. See `docs/agents/domain.md`.

@@ -1,5 +1,4 @@
 import type { Contract } from '../../core/contract'
-import { nounDeclensionCellIds } from '../noun-declension/cells'
 import { fitCategoriesProblems, type Category } from './categories'
 import { isText, nounProblems, sentenceItemKey, sentenceItemProblems, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
 
@@ -51,12 +50,12 @@ export type AdjectiveNounItem = SentenceNounItem | AdjectiveItem | GoverningVerb
  * each of `PERSONS`. Other properties are ignored.
  *
  * A contract sees one item at a time: that the nouns an adjective names are nouns of the dataset, and that some
- * adjective fits each noun, is the join's to check.
+ * adjective fits each noun, is for check-data to check.
  */
 export const adjectiveNounContract: Contract<AdjectiveNounItem> = {
   validateItem: (value) =>
     sentenceItemProblems(value, {
-      noun: (noun) => nounProblems(noun, nounDeclensionCellIds),
+      noun: nounProblems,
       adjective: adjectivePartsProblems,
     }),
   // A noun's and a verb's as in every sentence quiz; an adjective's is its base form.

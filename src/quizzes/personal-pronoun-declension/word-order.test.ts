@@ -1,15 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
-import type { GoverningCase, Person } from '../adjective-noun-declension/sentence-items'
+import type { GoverningCase, GoverningVerbItem, Person } from '../adjective-noun-declension/sentence-items'
 import type { PronounDraw } from './draw'
-import type { PronounVerbItem } from './items'
 import type { Position } from './positions'
-import { advokát, bátSe, bydletV, být, dítě, dívatSeNa, hýbat, mluvitO, pomáhat } from './test-support'
+import { advokát, bátSe, bydletV, být, dítě, dívatSeNa, hýbat, mluvitO, pomáhat, všimnoutSi } from './test-support'
 import { sentenceOf } from './word-order'
 
 /** A round on `advokát` in `caseId` and the singular, unless the draw says otherwise. */
 const draw = (
-  item: PronounVerbItem,
+  item: GoverningVerbItem,
   position: Position,
   { prepositionFirst = false, person = '1sg', ...rest }: Partial<PronounDraw> & { person?: Person } = {},
 ): PronounDraw => ({ noun: advokát, caseId: item.case, number: 'sg', position, prepositionFirst, verb: { item, person }, ...rest })
@@ -45,6 +44,11 @@ describe('the sentence of a round, with the noun and with a field in its place',
     expect(sentence(draw(pomáhat, 'start', { person: '2pl' }), 'jemu')).toMatchObject({ withNoun: 'Advokátovi pomáháte.', lead: '', tail: 'pomáháte' })
   })
 
+  it('splits off the particle si too, which every form of the verb ends with: Advokáta si všimnu.', () => {
+    expect(sentence(draw(všimnoutSi, 'after-verb'), 'jeho')).toMatchObject({ withNoun: 'Všimnu si advokáta.', lead: 'Všimnu si', tail: '' })
+    expect(sentence(draw(všimnoutSi, 'start', { person: '3pl' }), 'jeho')).toMatchObject({ withNoun: 'Advokáta si všimnou.', lead: '', tail: 'si všimnou' })
+  })
+
   it('with the preposition first: the preposition, capitalised, the noun, the reflexive particle second, the verb form: Na advokáta se dívám.', () => {
     expect(sentence(draw(dívatSeNa, 'after-preposition', { prepositionFirst: true }), 'něj')).toMatchObject({
       withNoun: 'Na advokáta se dívám.',
@@ -60,7 +64,7 @@ describe('the sentence of a round, with the noun and with a field in its place',
 
   describe('shows the noun in the first variant with no remark but dual', () => {
     /** The sentence with a noun whose only cell, `cellId`, has these variants, `[value, ...remarks]`, after `verb`. */
-    const withNoun = (verb: PronounVerbItem, caseId: GoverningCase, number: 'sg' | 'pl', ...variants: string[][]) => {
+    const withNoun = (verb: GoverningVerbItem, caseId: GoverningCase, number: 'sg' | 'pl', ...variants: string[][]) => {
       const acceptedForms = variants.map(([value, ...remarks]) => ({ value: value!, ...(remarks.length > 0 && { remarks }) }))
       const noun = { ...advokát, cells: [{ id: `${caseId}-${number}`, acceptedForms }] }
       const position = verb.preposition === undefined ? 'after-verb' : 'after-preposition'

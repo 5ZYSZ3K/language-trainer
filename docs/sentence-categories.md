@@ -8,7 +8,7 @@ So a category on a noun is a promise. Every governing verb and every adjective t
 with that noun: `pomáhat` with every `person`, `bydlet v` with every `building`, `hodný` with every `animal`.
 
 Status: this is the list of #30, with `sound` added by #32 and `role`, `tree`, `container`, `dish`, `day` and
-`artwork` by #35: 32 categories. The joins and the sentence quizzes read a noun's categories (#31), the governing
+`artwork` by #35: 32 categories. The joins of the sentence quizzes read a noun's categories (#31), the governing
 verbs name theirs (#32), and the adjectives name theirs (#35): 248 of the 426 name some. The others fit only the nouns
 they name, on purpose: fixed collocations (`přídavný` names `jméno`), nouns with no category, and adjectives that no
 whole category fits. `npm run report:cs:sentences` prints what the lists hold, to choose them from (see the README,

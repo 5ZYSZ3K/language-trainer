@@ -3,9 +3,9 @@ import { GOVERNING_CASES, type GoverningCase } from '../../src/quizzes/adjective
 import { partsOf } from '../../src/quizzes/noun-declension'
 
 // The gaps of the sentence quizzes (see the glossary): the nouns a quiz never asks somewhere, because no governing verb
-// fits them there. A gap is not a mistake (a verb is never made to fit a noun just to fill one), so a join only warns
-// about it. Every noun of a gap is given here; a join's warning shortens it to a count and the first few nouns.
-// Personal pronouns have gaps of their own, by position (positionGaps, with their join).
+// fits them there. A gap is not a mistake (a verb is never made to fit a noun just to fill one), so check-data only
+// warns about it. Every noun of a gap is given here; the warning shortens it to a count and the first few nouns.
+// Personal pronouns have gaps of their own, by position (positionGaps, with their checks).
 
 /** What a gap reads of a noun: its prompt, its categories and the cells it has, as an item of a sentence quiz has them. */
 export interface GapNoun extends NounToFit {
@@ -44,7 +44,7 @@ export function verbGaps(nouns: readonly GapNoun[], verbs: readonly GapVerb[]): 
 const NAMED = 5
 
 /**
- * A join's warning about a gap, one line: how many nouns are never asked `where`, why (`why` is given the word for the
+ * The warning about a gap, one line: how many nouns are never asked `where`, why (`why` is given the word for the
  * nouns, `them` or `it`), and the first five of them: `181 nouns are never asked in ins: no governing verb fits them
  * (čepice, kalhotky, kožich, minisukně, oděv and 176 more)`. It does not name the dataset.
  */
@@ -55,5 +55,5 @@ export function gapWarning(nouns: readonly string[], where: string, why: (them: 
   return `${nouns.length} ${one ? 'noun is' : 'nouns are'} never asked ${where}: ${why(one ? 'it' : 'them')} (${named})`
 }
 
-/** A join's warning about a gap of a case (see gapWarning). */
+/** The warning about a gap of a case (see gapWarning). */
 export const verbGapWarning = (gap: VerbGap): string => gapWarning(gap.nouns, `in ${gap.case}`, (them) => `no governing verb fits ${them}`)

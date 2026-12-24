@@ -34,11 +34,9 @@ describe('possessiveNounContract', () => {
     expect(check({ ...noun, kind: 'adjective' })).toEqual(['kind must be noun or verb, found "adjective"'])
   })
 
-  it('refuses a vocative cell, which this quiz never asks', () => {
+  it('accepts a vocative cell, as every sentence quiz has the same nouns, though this quiz never asks it', () => {
     const vocative = { id: 'voc-sg', acceptedForms: [{ value: 'dítě' }] }
-    expect(check({ ...noun, cells: [noun.cells[0], vocative] })).toEqual([
-      'cell ids must be among nom-sg, gen-sg, dat-sg, acc-sg, loc-sg, ins-sg, nom-pl, gen-pl, dat-pl, acc-pl, loc-pl, ins-pl, found nom-sg, voc-sg',
-    ])
+    expect(check({ ...noun, cells: [noun.cells[0], vocative] })).toEqual([])
   })
 
   it('accepts the other remarks a noun keeps in a sentence quiz, and its explanation, as adjectives with nouns does', () => {

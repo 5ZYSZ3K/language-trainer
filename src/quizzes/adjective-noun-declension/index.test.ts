@@ -43,7 +43,7 @@ describe('adjectiveNounDeclension', () => {
     expect(source!.provides.find(({ quizType }) => quizType === adjectiveNounDeclension.id)).toEqual({
       language: 'cs',
       quizType: 'adjective-noun-declension',
-      delivery: { kind: 'bundled' },
+      delivery: { kind: 'joined' },
       manual: true,
     })
   })

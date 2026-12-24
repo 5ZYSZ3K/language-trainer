@@ -1,33 +1,25 @@
-import { DEMONSTRATIVE_TABLES, demonstrativeNounContract, type DemonstrativeNounItem, type DemonstrativeTable } from '../../src/quizzes/demonstrative-noun-declension'
-import type { Join, JoinResult } from './join'
-import { czechSentenceJoin, joinSentenceQuiz, nounsWithoutVocative, VERBS_AS_THEY_ARE, type SentenceJoinInputs } from './sentence'
-
-export interface DemonstrativeNounJoinInputs extends SentenceJoinInputs {
-  /** The learned language's demonstrative pronoun table, which must give a form for every cell of every noun. */
-  readonly table: DemonstrativeTable
-}
+import { DEMONSTRATIVE_TABLES, demonstrativeNounContract, type DemonstrativeTable } from '../../src/quizzes/demonstrative-noun-declension'
+import type { SentenceInputs } from '../../src/quizzes/sentence/join'
+import { czechDemonstrativesWithNouns } from '../../src/quizzes/sentence/joins.cs'
+import type { JoinCheck, JoinCheckResult } from './check'
+import { checkSentenceJoin, czechSentenceCheck, pronounProblems } from './sentence'
 
 /**
- * The dataset of demonstratives with nouns, joined from the noun list, the noun and verb datasets and the governing
- * verbs (see joinSentenceQuiz): the nouns in noun list order, each without its vocative
- * cells, which this quiz never asks, then the verbs in module order. Besides what every sentence quiz's join
- * refuses, nothing is made, and every problem is listed, if the table gives no form for a cell a noun has, or a plural
- * gender is not one the table knows.
+ * Checks the join of demonstratives with nouns (see checkSentenceJoin). Besides what every sentence quiz refuses, `table`,
+ * the learned language's demonstrative pronoun table, must give a form for every cell of every noun but the vocative ones.
  */
-export function joinDemonstrativesWithNouns({ table, ...inputs }: DemonstrativeNounJoinInputs): JoinResult<DemonstrativeNounItem> {
-  // One lookup: the table has one form of the pronoun for each form of a noun.
-  const nouns = nounsWithoutVocative(table.genders, 'the demonstrative pronoun', (form) => [{ values: [table.form(form)] }])
-  return joinSentenceQuiz(inputs, nouns, demonstrativeNounContract, VERBS_AS_THEY_ARE)
+export function checkDemonstrativesWithNouns(inputs: SentenceInputs, table: DemonstrativeTable): JoinCheckResult {
+  return checkSentenceJoin(inputs, {
+    contract: demonstrativeNounContract,
+    genders: table.genders,
+    // One lookup: the table has one form of the pronoun for each form of a noun.
+    nounProblems: pronounProblems('the demonstrative pronoun', (form) => [{ values: [table.form(form)] }]),
+  })
 }
 
-/**
- * `npm run join:cs:demonstratives`: the Czech demonstratives with nouns, from `lists/cs/sentence-nouns.json`,
- * `cs/prirucka/noun-declension`, `cs/prirucka/verb-present-tense` and the Czech governing verbs.
- */
-export const czechDemonstrativesWithNouns: Join = czechSentenceJoin({
-  quizType: 'demonstrative-noun-declension',
-  command: 'npm run join:cs:demonstratives',
+export const czechDemonstrativesCheck: JoinCheck = czechSentenceCheck({
+  join: czechDemonstrativesWithNouns,
   declensions: DEMONSTRATIVE_TABLES,
   declensionName: 'demonstrative pronoun table',
-  join: (inputs, table) => joinDemonstrativesWithNouns({ ...inputs, table }),
+  check: checkDemonstrativesWithNouns,
 })

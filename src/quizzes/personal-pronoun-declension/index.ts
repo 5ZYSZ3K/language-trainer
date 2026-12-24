@@ -8,10 +8,7 @@ export { PERSONAL_PRONOUN_TABLES, PRONOUN_REMARKS, type PersonalPronounTable, ty
 export { acceptedPronouns, allows, POSITIONS, type Position } from './positions'
 export {
   personalPronounContract,
-  reflexiveOf,
   type PersonalPronounItem,
-  type PronounVerbItem,
-  type ReflexiveParticle,
 } from './items'
 
 // The page records into this one (see page.ts): the pronoun, the one field of every sentence.

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import type { GoverningVerbItem } from '../adjective-noun-declension/sentence-items'
 import type { CaseId } from '../noun-declension/cells'
 import { allCells, cellsOfCase, type CellFilter } from '../noun-declension/filter'
 import { drawPronounSentence, type PronounDraw } from './draw'
-import type { PronounVerbItem } from './items'
 import { advokát, bátSe, bojovatProti, být, bydletU, děkovat, dítě, dívatSeNa, dveře, hýbat, mluvitO, pomáhat, seeded, verbs, věřit, vidět, zdraví } from './test-support'
 
 const nouns = [advokát, dveře, zdraví, dítě]
@@ -11,7 +11,7 @@ const nouns = [advokát, dveře, zdraví, dítě]
 const casesTicked = (...caseIds: CaseId[]): CellFilter => new Set(caseIds.flatMap(cellsOfCase))
 
 /** `count` rounds in a row, each drawn after the one before, as the page does. */
-function draws(filter: CellFilter, count = 600, from = nouns, seed = 1, governing: readonly PronounVerbItem[] = verbs): PronounDraw[] {
+function draws(filter: CellFilter, count = 600, from = nouns, seed = 1, governing: readonly GoverningVerbItem[] = verbs): PronounDraw[] {
   const random = seeded(seed)
   const drawn: PronounDraw[] = []
   for (let i = 0; i < count; i++) {
@@ -79,7 +79,7 @@ describe('drawPronounSentence', () => {
   })
 
   it('draws a position only if a verb that fits the noun allows it: none after a preposition for a thing, when the only verb with one fits people', () => {
-    const protiLidem: PronounVerbItem = { ...bojovatProti, categories: ['person'] }
+    const protiLidem: GoverningVerbItem = { ...bojovatProti, categories: ['person'] }
     const fitted = verbs.map((verb) => (verb === bojovatProti ? protiLidem : verb))
     const drawn = draws(casesTicked('dat'), 600, [advokát, dveře], 1, fitted)
     expect(positionsOf(drawn.filter((draw) => draw.noun === advokát))).toEqual(new Set(['after-verb', 'after-preposition', 'start']))
@@ -87,7 +87,7 @@ describe('drawPronounSentence', () => {
   })
 
   it('draws the verb among those that fit the noun and allow the position: a verb that fits only things is never drawn for a person', () => {
-    const pomáhatVěcem: PronounVerbItem = { ...pomáhat, categories: ['thing'] }
+    const pomáhatVěcem: GoverningVerbItem = { ...pomáhat, categories: ['thing'] }
     const fitted = verbs.map((verb) => (verb === pomáhat ? pomáhatVěcem : verb))
     const drawn = draws(casesTicked('dat'), 600, [advokát, dveře], 1, fitted)
     const verbsOf = (noun: unknown, position: string) =>
@@ -133,7 +133,7 @@ describe('drawPronounSentence', () => {
 
   it('never asks a noun in a case none of whose verbs fits it, and leaves it out when the filter ticks no other case', () => {
     // The instrumental's only verb fits only people; dveře are a thing, zdraví has no category.
-    const hýbatLidmi: PronounVerbItem = { ...hýbat, categories: ['person'] }
+    const hýbatLidmi: GoverningVerbItem = { ...hýbat, categories: ['person'] }
     const fitted = verbs.map((verb) => (verb === hýbat ? hýbatLidmi : verb))
     const casesOf = (drawn: readonly PronounDraw[], noun: unknown) => new Set(drawn.filter((draw) => draw.noun === noun).map((draw) => draw.caseId))
 

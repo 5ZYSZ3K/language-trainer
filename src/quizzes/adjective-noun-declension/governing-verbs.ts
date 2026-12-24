@@ -3,8 +3,8 @@ import type { GoverningCase, Person } from './items'
 
 /**
  * One governing verb of a learned language: a verb, with at most one preposition, that is always followed by one case.
- * Only the joins, the build and the report of the sentence quizzes read these (each learned language has its own module,
- * `governing-verbs.<id>.ts`); the page gets the verbs from the dataset.
+ * The joins, check-data and the report of the sentence quizzes read these (each learned language has its own module,
+ * `governing-verbs.<id>.ts`).
  */
 export interface GoverningVerb {
   /** A prompt of the verb dataset. */

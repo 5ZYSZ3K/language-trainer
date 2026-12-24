@@ -25,7 +25,7 @@
 // syllabic r or l, abbreviations such as `tzv` and `dph`, which no quiz shows.
 //
 // The rows were written once, #19's from the counts in its issue and #27's from the saved counts; nothing reads the
-// corpus at scrape, join, build or run time.
+// corpus at scrape, build or run time.
 
 /**
  * One word form after a preposition, with its hits in SYN2020 after each of the preposition's two forms: for a syllabic

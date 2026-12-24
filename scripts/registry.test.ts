@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { JOINS } from '../src/datasets/joins'
 import { loadDataset } from '../src/datasets/load'
 import { poolKey, type Pool } from '../src/datasets/pool'
 import { LANGUAGES } from '../src/languages'
@@ -10,9 +11,10 @@ import { QUIZ_TYPES } from '../src/quizzes'
 import { defaultPool } from '../src/selection'
 import { SOURCES, type Source } from '../src/sources'
 import { ADAPTERS, SCRAPER_SOURCES } from '../scraper/harness/registry'
-import { JOINS } from './joins'
-import { CZECH_ADJECTIVE_LIST, CZECH_PRUNE, czechAdjectivesWithNouns } from './joins/adjective-noun-declension'
-import { SENTENCE_REPORTS } from './report-sentences'
+import { CZECH_ADJECTIVE_LIST } from '../src/quizzes/sentence/joins.cs'
+import { JOIN_CHECKS } from './joins'
+import { CZECH_PRUNE } from './joins/adjective-noun-declension'
+import { CHECK_DATA, SENTENCE_REPORTS } from './report-sentences'
 
 const duplicates = (values: string[]) => values.filter((value, i) => values.indexOf(value) !== i)
 
@@ -92,20 +94,23 @@ describe('scraper registry', () => {
 })
 
 describe('joins', () => {
-  it('make each a dataset that a source provides with no adapter (manual), one join per dataset', () => {
-    const joined = JOINS.map((entry) => poolKey(entry.pool))
-    expect(duplicates(joined)).toEqual([])
-    const manual = SOURCES.flatMap((source) => source.provides.filter((entry) => entry.manual).map((entry) => poolKey({ ...entry, source: source.id })))
-    expect(joined.filter((key) => !manual.includes(key))).toEqual([])
+  const provided = SOURCES.flatMap((source) => source.provides.map((entry) => ({ ...entry, key: poolKey({ ...entry, source: source.id }) })))
+
+  it('are one for each dataset provided with joined delivery, exactly, and no other dataset', () => {
+    const joined = provided.filter((entry) => entry.delivery.kind === 'joined').map((entry) => entry.key)
+    expect(JOINS.map((join) => poolKey(join.pool)).sort()).toEqual(joined.sort())
+    expect(duplicates(JOINS.map((join) => poolKey(join.pool)))).toEqual([])
   })
 
-  it('each have the npm script they name, which runs scripts/join.ts on their dataset', () => {
-    const scripts = npmScripts()
-    for (const entry of JOINS) {
-      const script = /^npm run (\S+)$/.exec(entry.command)?.[1]
-      expect(script, entry.command).toBeDefined()
-      expect(scripts[script!], entry.command).toBe(`tsx scripts/join.ts ${poolKey(entry.pool)}`)
-    }
+  it('make datasets that no adapter makes (manual), from datasets with a file (bundled)', () => {
+    const keysOf = (test: (entry: (typeof provided)[number]) => boolean) => provided.filter(test).map((entry) => entry.key)
+    expect(keysOf((entry) => entry.delivery.kind === 'joined' && !entry.manual)).toEqual([])
+    const bundled = keysOf((entry) => entry.delivery.kind === 'bundled')
+    expect(JOINS.flatMap((join) => join.datasets.map(poolKey)).filter((key) => !bundled.includes(key))).toEqual([])
+  })
+
+  it('are each checked by check-data, once', () => {
+    expect(JOIN_CHECKS.map((entry) => entry.join)).toEqual(JOINS)
   })
 })
 
@@ -118,16 +123,15 @@ describe('the reports of the sentence quizzes', () => {
     expect([...run].sort()).toEqual(Object.keys(SENTENCE_REPORTS).map(reportOf).sort())
   })
 
-  it('each name, as the join to run, the npm script of a join', () => {
-    const commands = JOINS.map((entry) => entry.command)
-    for (const [language, report] of Object.entries(SENTENCE_REPORTS)) expect(commands, language).toContain(report.joinCommand)
+  it('name the npm script that checks the data, which says why an entry cannot be read and checks a pruned list', () => {
+    expect(npmScripts()[CHECK_DATA.replace('npm run ', '')]).toBe('tsx scripts/check-data.ts')
   })
 
-  it('have the npm script that the prune command of the Czech adjectives with nouns names, with --prune, for the list and the join it is about', () => {
+  it('have the npm script that the prune command of the Czech adjectives with nouns names, with --prune, for the list it is about', () => {
     const script = /^npm run (\S+) -- --prune$/.exec(CZECH_PRUNE)?.[1]
     expect(script, CZECH_PRUNE).toBeDefined()
     expect(npmScripts()[script!], CZECH_PRUNE).toBe(reportOf('cs'))
-    expect(SENTENCE_REPORTS.cs).toMatchObject({ adjectiveList: CZECH_ADJECTIVE_LIST, joinCommand: czechAdjectivesWithNouns.command })
+    expect(SENTENCE_REPORTS.cs).toMatchObject({ adjectiveList: CZECH_ADJECTIVE_LIST })
   })
 })
 
@@ -135,13 +139,13 @@ describe('data delivery', () => {
   it('has no source that uses a delivery kind without a loader', () => {
     for (const source of SOURCES) {
       for (const { language, quizType, delivery } of source.provides) {
-        expect(delivery.kind, `${source.id} ${language}/${quizType}`).toBe('bundled')
+        expect(delivery.kind, `${source.id} ${language}/${quizType}`).toMatch(/^(bundled|joined)$/)
       }
     }
   })
 
-  // It loads every committed dataset, which takes seconds while the other test files run.
-  it('bundles a dataset file for every provided pool, which the loader finds', async () => {
+  // It loads every dataset, which takes seconds while the other test files run.
+  it('gives the items of every provided pool, from its file or from the inputs of its join, all of them bundled', async () => {
     for (const source of SOURCES) {
       for (const { language, quizType } of source.provides) {
         const pool = { language, source: source.id, quizType }

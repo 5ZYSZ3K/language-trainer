@@ -46,7 +46,7 @@ describe('demonstrativeNounDeclension', () => {
     expect(source!.provides.find(({ quizType }) => quizType === demonstrativeNounDeclension.id)).toEqual({
       language: 'cs',
       quizType: 'demonstrative-noun-declension',
-      delivery: { kind: 'bundled' },
+      delivery: { kind: 'joined' },
       manual: true,
     })
   })

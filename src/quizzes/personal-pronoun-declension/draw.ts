@@ -1,8 +1,7 @@
 import { drawForm, drawNoun, drawPerson, pick, verbsFor } from '../adjective-noun-declension/sentence-draw'
-import { GOVERNING_CASES, type GoverningCase, type Person, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
+import { GOVERNING_CASES, type GoverningCase, type GoverningVerbItem, type Person, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import type { GrammaticalNumber } from '../noun-declension/cells'
 import type { CellFilter } from '../noun-declension/filter'
-import type { PronounVerbItem } from './items'
 import { allows, POSITIONS, type Position } from './positions'
 
 /** What one round asks: the personal pronoun for a noun in a case and a number, where a governing verb's sentence puts the noun. */
@@ -14,7 +13,7 @@ export interface PronounDraw {
   /** After a preposition: whether the preposition starts the sentence (`O advokátovi mluvím.`). Otherwise false. */
   readonly prepositionFirst: boolean
   /** The governing verb and the person its form is in. */
-  readonly verb: { readonly item: PronounVerbItem; readonly person: Person }
+  readonly verb: { readonly item: GoverningVerbItem; readonly person: Person }
 }
 
 /**
@@ -28,7 +27,7 @@ export interface PronounDraw {
  */
 export function drawPronounSentence(
   nouns: readonly SentenceNounItem[],
-  verbs: readonly PronounVerbItem[],
+  verbs: readonly GoverningVerbItem[],
   filter: CellFilter,
   previous: SentenceNounItem | undefined,
   random: () => number,

@@ -58,7 +58,7 @@ export interface QuizInstance {
  * interaction (`mount`).
  */
 export interface QuizType<Item> {
-  /** Permanent: the data file name and part of the pool key. */
+  /** Permanent: part of the pool key, and the data file name where the dataset has a file. */
   readonly id: string
   readonly contract: Contract<Item>
   /** Score counters, in display order. */
