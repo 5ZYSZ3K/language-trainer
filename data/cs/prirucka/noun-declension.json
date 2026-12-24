@@ -864,8 +864,8 @@
       "prompt": "bratr",
       "gender": "m. živ.",
       "explanation": {
-        "en": "<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> and <em>bratřími</em> are older forms with a collective meaning: they name brothers as a community. They live on in set phrases and names (<em>čeští bratří</em>, the Unity of the Brethren; <em>bratří Čapkové</em>; <em>ulice Bratří Čapků</em>) and sound bookish elsewhere. Otherwise the plural is <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>.",
-        "cs": "Tvary <em>bratří</em>, <em>bratřím</em>, <em>bratřích</em> a <em>bratřími</em> jsou starší a mají význam hromadný: označovali se jimi bratři jako společenství. Žijí v ustálených spojeních a názvech (<em>čeští bratří</em> – Jednota bratrská, <em>bratří Čapkové</em>, <em>ulice Bratří Čapků</em>), jinde působí knižně. Jinak se užívají tvary <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>."
+        "en": "<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> and <em>bratřími</em> are older forms for brothers taken as one group, such as a family or a church. Today they are found mainly in names and set phrases (<em>čeští bratří</em>, the Unity of the Brethren; <em>pohádky bratří Grimmů</em>); elsewhere they sound bookish. The ordinary plural is <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>.",
+        "cs": "<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> a <em>bratřími</em> jsou starší tvary pro bratry jako jeden celek, třeba rodinu nebo církev. Dnes je najdete hlavně v názvech a ustálených spojeních (<em>čeští bratří</em>, tedy Jednota bratrská, <em>pohádky bratří Grimmů</em>), jinde znějí knižně. Běžné tvary množného čísla jsou <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bratr" }] },
@@ -9970,8 +9970,8 @@
       "prompt": "manžel",
       "gender": "m. živ.",
       "explanation": {
-        "en": "In the nominative and vocative plural the two forms differ in meaning: <em>manželé</em> is used of married couples (<em>manželé Novákovi</em>), less often of married men, while <em>manželové</em> means only married men (<em>Oba její manželové zemřeli.</em>). In the other cases of the plural the forms do not differ in meaning.",
-        "cs": "V 1. a 5. pádě množného čísla se tvary liší významem: <em>manželé</em> označuje manželské páry (<em>manželé Novákovi</em>), řidčeji i ženaté muže, <em>manželové</em> jen ženaté muže (<em>Oba její manželové zemřeli.</em>). V ostatních pádech množného čísla se tvary významem neliší."
+        "en": "Only the nominative and vocative plural tell two meanings apart. <em>Manželé</em> are mostly a husband and wife together (<em>Manželé Dvořákovi jedou na dovolenou.</em>), and only sometimes several husbands. <em>Manželové</em> are always several husbands (<em>Manželové obou sester hrají šachy.</em>). In the other cases of the plural both forms mean the same.",
+        "cs": "Dva významy rozlišuje jen 1. a 5. pád množného čísla. <em>Manželé</em> jsou většinou muž a žena, kteří jsou svoji (<em>Manželé Dvořákovi jedou na dovolenou.</em>), a jen někdy několik ženatých mužů. <em>Manželové</em> jsou vždy ženatí muži (<em>Manželové obou sester hrají šachy.</em>). V ostatních pádech množného čísla mají oba tvary stejný význam."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "manžel" }] },

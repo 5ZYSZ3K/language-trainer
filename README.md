@@ -657,8 +657,8 @@ among it).
     page does not quote has none.
   - **Tests** read it from the pages of `moct`, `noha`, `manžel` and `bratr` (`fixtures/`), which have the site's markup
     and forms but invented examples, notes, dictionary entries and articles: the site's own texts may not be
-    republished. The other saved pages are trimmed to the entry, so their markers lead to articles they do not hold,
-    and only warn.
+    republished. The other saved pages are trimmed to the entry, with invented examples and notes too, so their
+    markers lead to articles they do not hold, and only warn.
 - **Politeness.** One request at a time, 30 s timeout, up to 4 retries (the wait before retry n is at least n × 15 s), and
   a pause of 1.5 s by default between one request finishing (answer, error or timeout) and the next one
   starting, so a slow answer never leaves two requests in flight. The requests carry the User-Agent
