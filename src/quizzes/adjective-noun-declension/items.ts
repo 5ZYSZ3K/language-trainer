@@ -50,7 +50,7 @@ export type AdjectiveNounItem = SentenceNounItem | AdjectiveItem | GoverningVerb
  * each of `PERSONS`. Other properties are ignored.
  *
  * A contract sees one item at a time: that the nouns an adjective names are nouns of the dataset, and that some
- * adjective fits each noun, is the join's to check.
+ * adjective fits each noun, is for check-data to check.
  */
 export const adjectiveNounContract: Contract<AdjectiveNounItem> = {
   validateItem: (value) =>

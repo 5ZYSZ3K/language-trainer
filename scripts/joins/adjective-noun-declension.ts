@@ -149,7 +149,6 @@ export const CZECH_PRUNE = 'npm run report:cs:sentences -- --prune'
 
 export const czechAdjectivesCheck: JoinCheck = czechSentenceCheck({
   join: czechAdjectivesWithNouns,
-  command: 'npm run join:cs:adjectives',
   declensions: ADJECTIVE_DECLENSION_GENERATORS,
   declensionName: 'adjective declension generator',
   check: (inputs, generator) => checkAdjectivesWithNouns(inputs, generator, CZECH_PRUNE),

@@ -9,7 +9,7 @@ and one set of decisions at the root.
   as the source for every name you write.
 - **`README.md`**: the detailed spec and the current record of decisions. Read the section for the area you are
   working in:
-  - *How it works* and *Everyday use*: the manual steps (scrape, join, build, publish) and the npm scripts.
+  - *How it works* and *Everyday use*: the manual steps (scrape, build, publish) and the npm scripts.
   - *Data*: each quiz type's contract, the cell ids, the numerals ranges, and what `check-data` refuses.
   - *The scraper* and *The prirucka adapter*: targets, incremental scrapes, exit codes, politeness, how entries are
     accepted, and *Words known to fail*.
@@ -17,8 +17,8 @@ and one set of decisions at the root.
   - *Adding things later*: how to add a quiz type, source, dataset, learned language or UI language.
   - *Page behaviour in short*: what the page does for each quiz type. Treat this as the expected behaviour when you
     reproduce a bug or write a test.
-- **`docs/adr/`**: does not exist yet. Create it lazily, using the domain-modeling skill's ADR format, the first
-  time a new decision qualifies for an ADR.
+- **`docs/adr/`**: the decisions that needed their reasons written down, one file each. Read those about the area you are
+  working in, and add one, in the domain-modeling skill's ADR format, when a new decision qualifies.
 
 ## Decisions already made
 
@@ -26,8 +26,8 @@ These are recorded in the README and, where noted, enforced by a test. Treat the
 silently.
 
 1. **No server, no CI, no fetching at run time.** Scraping, building and publishing are steps the owner runs by
-   hand. The page never calls a source, and no parser or HTML library goes into its bundle. Every dataset is
-   bundled into the page.
+   hand. The page never calls a source, and no parser or HTML library goes into its bundle. Every dataset with a file is
+   bundled into the page, and a joined dataset is made there from bundled inputs (ADR 1).
 2. **The dependency rule.** `src/` never imports from `scraper/` or `scripts/`, and `src/core/` knows nothing about
    languages, sources, quiz types or texts. `scraper/` and `scripts/` may import types, registries and contracts
    from `src/`. Enforced by `src/dependency-rule.test.ts`.
@@ -36,18 +36,19 @@ silently.
 4. **Adding things touches nothing existing.** A new quiz type, source, dataset, learned language or UI language
    must not require changing the shell, the scores, the selection rules, the scraper harness or the other quiz
    types. If it does, fix the architecture first.
-5. **Ids and saved state are permanent.** A quiz type's id is its data file name and part of the pool key that
-   scores are saved under. The browser keeps `pool`, `scores`, `settings` and `language` in `localStorage`. Saved
+5. **Ids and saved state are permanent.** A quiz type's id is part of the pool key that scores are saved under, and its
+   data file name where its dataset has a file. The browser keeps `pool`, `scores`, `settings` and `language` in `localStorage`. Saved
    settings may come from an older build, so the quiz checks them before using them.
 6. **Data is neutral.** Cell ids are neutral (`1sg`, `nom-sg`), and each quiz type's texts map them to labels.
    Data never holds UI texts, and cases are named, never numbered. The one exception, on purpose (#2), is a noun's
    `explanation` (`{ en, cs }`): the owner's hand-written note on that noun's special variants, which no text of the
    quiz could say. A new UI language has to be written into every one of them; `check-data` refuses a missing one,
    the compiler does not.
-7. **The scraped data is committed.** Datasets live on `main` and are the only copy. A list is the only thing
+7. **The scraped data is committed.** Datasets live on `main` and are the only copy; a joined dataset has no file
+   (ADR 1). A list is the only thing
    that decides what a scrape fetches.
 8. **A dataset holds only valid items.** An item that fails its contract is never written. `check-data` fails the
-   build on an invalid dataset, or when no dataset holds any item.
+   build on an invalid dataset, a joined one too, or when no dataset holds any item.
 9. **The source is treated politely.** One request at a time, never two scrapes at once, and no re-running of a
    scrape that keeps failing. The site's "busy" state lasts tens of minutes.
 10. **Every text exists in every UI language.** A missing key is a compile error, so a new text needs both its

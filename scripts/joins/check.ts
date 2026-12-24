@@ -1,7 +1,5 @@
 import { readFile } from 'node:fs/promises'
 import { join as joinPath } from 'node:path'
-import { resolveConfig } from 'prettier'
-import { serialise } from '../../scraper/harness/data-file'
 import type { Contract } from '../../src/core/contract'
 import { isRecord } from '../../src/core/is-record'
 import type { Join, JoinInputs } from '../../src/datasets/join'
@@ -29,8 +27,6 @@ export interface JoinCheckResult {
 /** What check-data checks of a join, which the page runs without any check: its inputs, and the items it makes of them. */
 export interface JoinCheck {
   readonly join: Join
-  /** The npm script that writes the joined dataset, which check-data names when the committed file is out of step. */
-  readonly command: string
   /** Runs the join on `inputs`, or on what of them it can use, and checks both. Must not throw, whatever the inputs hold. */
   check(inputs: JoinInputs): JoinCheckResult
 }
@@ -51,12 +47,6 @@ export async function readFilesBelow(dir: string, paths: readonly string[]): Pro
     }
   }
   return files
-}
-
-/** The text of the joined dataset with `items`: laid out by Prettier like every data file (with the repository's config for `file`, if given). */
-export async function joinedText(pool: Pool, items: readonly unknown[], file?: string): Promise<string> {
-  const options = file === undefined ? undefined : ((await resolveConfig(file)) ?? undefined)
-  return serialise({ ...pool, items: [...items] }, options)
 }
 
 /** What `join` reads, parsed; undefined, with every problem, if a file is missing, is not valid JSON or, a dataset's, has no item list. */

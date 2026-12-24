@@ -1,4 +1,4 @@
-// The categories of the sentence quizzes (see the glossary) and the fit rule, which the page and the joins both use. A
+// The categories of the sentence quizzes (see the glossary) and the fit rule, which the page and check-data both use. A
 // category is an id only: the page never shows it and it has no UI text. It is not per learned language. The README's
 // table (Data) says what each one holds; to add one, add its id here and its row there.
 
@@ -87,7 +87,7 @@ export function adjectiveFitsNoun(adjective: AdjectiveToFit, noun: NamedNounToFi
   return adjective.nouns?.includes(noun.prompt) === true || sharesCategory(adjective.categories, noun)
 }
 
-// The checks of a `categories` key, which the contracts and the joins share, so that they word a problem alike. Each
+// The checks of a `categories` key, which the contracts and check-data share, so that they word a problem alike. Each
 // problem reads after what has the categories (`noun "dítě": …`).
 
 /**

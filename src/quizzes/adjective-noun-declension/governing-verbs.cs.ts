@@ -20,9 +20,7 @@ const WHAT_STANDS_SOMEWHERE: readonly Category[] = [
 
 /**
  * The Czech governing verbs, settled with the owner (#11, #16, #19, #32), in the order of the cases. Each verb is a
- * prompt of `cs/prirucka/verb-present-tense`. Every sentence quiz has them: run `npm run join:cs:adjectives`,
- * `npm run join:cs:demonstratives`, `npm run join:cs:personal-pronouns` and `npm run join:cs:possessives` after
- * changing them.
+ * prompt of `cs/prirucka/verb-present-tense`. Every sentence quiz has them.
  *
  * A preposition is a non-syllabic preposition, kept in its non-syllabic form (`v`, `s`, `k`, `z`), or a syllabic
  * preposition, kept in its form without e (`před`, `nad`, `pod`, `bez`, `od`, `přes`), whose form the page picks for
@@ -42,8 +40,8 @@ const WHAT_STANDS_SOMEWHERE: readonly Category[] = [
  *
  * An entry may name the categories it fits (`categories`, of `CATEGORIES` in categories.ts): a sentence then has it
  * only with a noun that has one of them. An entry without `categories` fits every noun, a noun with no category too, so
- * a missing `categories` is not a gap to fill: it says the verb goes with anything. The key is never an empty list: the
- * joins refuse one. The categories are the owner's (#32), who keeps a pair that is only poetic or unusual
+ * a missing `categories` is not a gap to fill: it says the verb goes with anything. The key is never an empty list:
+ * check-data refuses one. The categories are the owner's (#32), who keeps a pair that is only poetic or unusual
  * (`Bydlím v divadle`, `Miluji paniku`) and leaves out only a whole category that would be absurd. `time` never goes to
  * `bydlet v` or `pracovat v`: with a day, `v` takes the accusative (`pracuji v pondělí`).
  */

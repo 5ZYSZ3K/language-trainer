@@ -9,7 +9,7 @@ export type Draw = SentenceDraw<SentenceNounItem, 'adjective', CaseId>
 
 /**
  * The adjectives that fit `noun`, in dataset order: those that name it and those that fit one of its categories (see
- * adjectiveFitsNoun). The join leaves no noun of the dataset without one.
+ * adjectiveFitsNoun). check-data refuses a noun without one.
  */
 export const adjectivesFitting = (adjectives: readonly AdjectiveItem[], noun: SentenceNounItem): AdjectiveItem[] =>
   adjectives.filter((adjective) => adjectiveFitsNoun(adjective, noun))

@@ -178,7 +178,6 @@ describe('the check of a Czech sentence quiz', () => {
   it('refuses a quiz with nothing to decline its first blank’s word by in Czech', () => {
     const { check } = czechSentenceCheck({
       join: czechDemonstrativesWithNouns,
-      command: '',
       declensions: {} as typeof DEMONSTRATIVE_TABLES,
       declensionName: 'demonstrative pronoun table',
       check: () => ({ items: [], problems: [], warnings: [] }),

@@ -295,11 +295,9 @@ export function firstFormProblem<C extends CaseId>(
   return undefined
 }
 
-/** What makes the check of a Czech sentence quiz's join: its npm script, and how it checks the join's inputs. */
+/** What makes the check of a Czech sentence quiz's join: the join, what declines its first blank's word, and how it checks the join's inputs. */
 export interface CzechSentenceCheck<Declension> {
   readonly join: SentenceJoin
-  /** The npm script that writes the dataset. */
-  readonly command: string
   /** What declines the quiz's first blank's word, by language id: its generators or its tables. */
   readonly declensions: Readonly<Partial<Record<string, Declension>>>
   /** What `declensions` holds, as the problem names it when there is none for Czech (`demonstrative pronoun table`). */
@@ -309,10 +307,9 @@ export interface CzechSentenceCheck<Declension> {
 }
 
 /** The check of a Czech sentence quiz's join, with the Czech one of `declensions`; that there is none is a problem. */
-export function czechSentenceCheck<Declension>({ join, command, declensions, declensionName, check }: CzechSentenceCheck<Declension>): JoinCheck {
+export function czechSentenceCheck<Declension>({ join, declensions, declensionName, check }: CzechSentenceCheck<Declension>): JoinCheck {
   return {
     join,
-    command,
     check(inputs) {
       const declension = declensions.cs
       if (!declension) return { items: [], problems: [`there is no Czech ${declensionName}`], warnings: [] }

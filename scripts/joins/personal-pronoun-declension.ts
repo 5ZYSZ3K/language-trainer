@@ -78,7 +78,6 @@ const positionGapWarning = (gap: PositionGap): string =>
 
 export const czechPersonalPronounsCheck: JoinCheck = czechSentenceCheck({
   join: czechPersonalPronouns,
-  command: 'npm run join:cs:personal-pronouns',
   declensions: PERSONAL_PRONOUN_TABLES,
   declensionName: 'personal pronoun table',
   check: checkPersonalPronouns,

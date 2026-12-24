@@ -13,8 +13,8 @@ import { SOURCES, type Source } from '../src/sources'
 import { ADAPTERS, SCRAPER_SOURCES } from '../scraper/harness/registry'
 import { CZECH_ADJECTIVE_LIST } from '../src/quizzes/sentence/joins.cs'
 import { JOIN_CHECKS } from './joins'
-import { CZECH_PRUNE, czechAdjectivesCheck } from './joins/adjective-noun-declension'
-import { SENTENCE_REPORTS } from './report-sentences'
+import { CZECH_PRUNE } from './joins/adjective-noun-declension'
+import { CHECK_DATA, SENTENCE_REPORTS } from './report-sentences'
 
 const duplicates = (values: string[]) => values.filter((value, i) => values.indexOf(value) !== i)
 
@@ -112,15 +112,6 @@ describe('joins', () => {
   it('are each checked by check-data, once', () => {
     expect(JOIN_CHECKS.map((entry) => entry.join)).toEqual(JOINS)
   })
-
-  it('each have the npm script they name, which runs scripts/join.ts on their dataset', () => {
-    const scripts = npmScripts()
-    for (const entry of JOIN_CHECKS) {
-      const script = /^npm run (\S+)$/.exec(entry.command)?.[1]
-      expect(script, entry.command).toBeDefined()
-      expect(scripts[script!], entry.command).toBe(`tsx scripts/join.ts ${poolKey(entry.join.pool)}`)
-    }
-  })
 })
 
 describe('the reports of the sentence quizzes', () => {
@@ -132,16 +123,15 @@ describe('the reports of the sentence quizzes', () => {
     expect([...run].sort()).toEqual(Object.keys(SENTENCE_REPORTS).map(reportOf).sort())
   })
 
-  it('each name, as the join to run, the npm script of a join', () => {
-    const commands = JOIN_CHECKS.map((entry) => entry.command)
-    for (const [language, report] of Object.entries(SENTENCE_REPORTS)) expect(commands, language).toContain(report.joinCommand)
+  it('name the npm script that checks the data, which says why an entry cannot be read and checks a pruned list', () => {
+    expect(npmScripts()[CHECK_DATA.replace('npm run ', '')]).toBe('tsx scripts/check-data.ts')
   })
 
-  it('have the npm script that the prune command of the Czech adjectives with nouns names, with --prune, for the list and the join it is about', () => {
+  it('have the npm script that the prune command of the Czech adjectives with nouns names, with --prune, for the list it is about', () => {
     const script = /^npm run (\S+) -- --prune$/.exec(CZECH_PRUNE)?.[1]
     expect(script, CZECH_PRUNE).toBeDefined()
     expect(npmScripts()[script!], CZECH_PRUNE).toBe(reportOf('cs'))
-    expect(SENTENCE_REPORTS.cs).toMatchObject({ adjectiveList: CZECH_ADJECTIVE_LIST, joinCommand: czechAdjectivesCheck.command })
+    expect(SENTENCE_REPORTS.cs).toMatchObject({ adjectiveList: CZECH_ADJECTIVE_LIST })
   })
 })
 

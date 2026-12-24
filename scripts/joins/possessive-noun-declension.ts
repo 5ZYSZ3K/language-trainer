@@ -23,7 +23,6 @@ export function checkPossessivesWithNouns(inputs: SentenceInputs, table: Possess
 
 export const czechPossessivesCheck: JoinCheck = czechSentenceCheck({
   join: czechPossessivesWithNouns,
-  command: 'npm run join:cs:possessives',
   declensions: POSSESSIVE_TABLES,
   declensionName: 'possessive pronoun table',
   check: checkPossessivesWithNouns,

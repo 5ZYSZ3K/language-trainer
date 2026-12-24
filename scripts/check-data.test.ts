@@ -7,7 +7,7 @@ import { QUIZ_TYPES, type QuizType } from '../src/quizzes'
 import { SOURCES, type Source } from '../src/sources'
 import { checkData, checkJoins, checkSourceMaterial, readDataFiles, runCheckData } from './check-data'
 import { JOIN_CHECKS } from './joins'
-import { joinedText, type JoinCheck } from './joins/check'
+import type { JoinCheck } from './joins/check'
 
 /** A made-up quiz type whose items are `{ n: number }`, so that these tests do not depend on a real contract. */
 const numbers: QuizType<unknown> = {
@@ -55,6 +55,19 @@ describe('checkData', () => {
     expect(run({ [OK_PATH]: file([{ n: 1 }]) }, regs).problems).toEqual([])
     const withBadFile = run({ [OK_PATH]: file([{ n: 1 }]), 'de/alpha/numbers.json': file([{ n: 'x' }], { language: 'de' }) }, regs)
     expect(withBadFile.problems.join('\n')).toMatch(/de\/alpha\/numbers\.json.*item 1.*n must be a number/)
+  })
+
+  it('reports a file for a joined dataset, which has none, and a joined dataset whose quiz type is not registered', () => {
+    const joined = { kind: 'joined' } as const
+    const regs = {
+      ...registries,
+      sources: [...registries.sources, source('beta', [{ language: 'cs', quizType: 'numbers', delivery: joined }, { language: 'cs', quizType: 'words', delivery: joined }])],
+    }
+    expect(run({ [OK_PATH]: file([{ n: 1 }]) }, regs).problems).toEqual(['cs/beta/words: quiz type "words" is not registered'])
+    expect(run({ [OK_PATH]: file([{ n: 1 }]), 'cs/beta/numbers.json': file([{ n: 1 }], { source: 'beta' }) }, regs).problems).toEqual([
+      'cs/beta/words: quiz type "words" is not registered',
+      'data/cs/beta/numbers.json: must not be there: beta provides it with joined delivery, so its join makes it',
+    ])
   })
 
   it('reports files that no source provides, whatever they are', () => {
@@ -253,16 +266,14 @@ describe('checkSourceMaterial', () => {
   })
 })
 
-const JOINED = 'cs/alpha/numbers.json'
 /** A made-up join and its check: the numbers of the list `cs/numbers.json`, as `{ n }` items. It only warns about a negative one. */
 const numbersCheck: JoinCheck = {
   join: {
-    pool: { language: 'cs', source: 'alpha', quizType: 'numbers' },
+    pool: { language: 'cs', source: 'beta', quizType: 'numbers' },
     datasets: [],
     lists: ['cs/numbers.json'],
     make: ({ lists }) => (lists['cs/numbers.json'] as number[]).map((n) => ({ n })),
   },
-  command: 'npm run join:numbers',
   check(inputs) {
     const bad = (inputs.lists['cs/numbers.json'] as unknown[]).filter((n) => typeof n !== 'number')
     if (bad.length > 0) return { items: [], problems: bad.map((n) => `${JSON.stringify(n)} is not a number`), warnings: [] }
@@ -270,11 +281,9 @@ const numbersCheck: JoinCheck = {
     return { items, problems: [], warnings: items.filter(({ n }) => n < 0).map(({ n }) => `${n} is negative`) }
   },
 }
-const TWINS = 'cs/alpha/twins.json'
 /** A second made-up check, of a join of the same list: it warns about what the first one does, and about something of its own. */
 const twinsCheck: JoinCheck = {
-  join: { ...numbersCheck.join, pool: { language: 'cs', source: 'alpha', quizType: 'twins' } },
-  command: 'npm run join:twins',
+  join: { ...numbersCheck.join, pool: { language: 'cs', source: 'beta', quizType: 'twins' } },
   check(inputs) {
     const result = numbersCheck.check(inputs)
     return result.problems.length > 0 ? result : { ...result, warnings: [...result.warnings, 'the twins are the numbers again'] }
@@ -282,62 +291,44 @@ const twinsCheck: JoinCheck = {
 }
 
 describe('checkJoins', () => {
-  const check = (committed: string | undefined, list: string) =>
-    checkJoins([numbersCheck], { data: committed === undefined ? {} : { [JOINED]: committed }, lists: { 'cs/numbers.json': list } })
+  const check = (list: string) => checkJoins([numbersCheck], { data: {}, lists: { 'cs/numbers.json': list } })
 
-  it('has no problems when the committed file is what the join would write now', async () => {
-    const written = await joinedText(numbersCheck.join.pool, [{ n: 1 }, { n: 2 }])
-    expect(await check(written, '[1, 2]')).toEqual({ problems: [], warnings: [] })
+  it('has no problems when no check finds one, and counts the items made', () => {
+    expect(check('[1, 2]')).toEqual({ problems: [], warnings: [], items: 2 })
   })
 
-  it('fails on a stale joined dataset: one whose inputs changed since it was joined, naming the command that joins it again', async () => {
-    const written = await joinedText(numbersCheck.join.pool, [{ n: 1 }, { n: 2 }])
-    expect((await check(written, '[1, 2, 3]')).problems).toEqual(['data/cs/alpha/numbers.json is out of step with its inputs. Run: npm run join:numbers'])
-    expect((await check(undefined, '[1]')).problems).toEqual(['data/cs/alpha/numbers.json is out of step with its inputs. Run: npm run join:numbers'])
-  })
-
-  it('fails on a joined dataset edited by hand, even when its items are still valid', async () => {
-    const edited = (await joinedText(numbersCheck.join.pool, [{ n: 1 }, { n: 2 }])).replace('2', '7')
-    expect((await check(edited, '[1, 2]')).problems).toEqual(['data/cs/alpha/numbers.json is out of step with its inputs. Run: npm run join:numbers'])
-  })
-
-  it("reports every problem the join finds in its inputs, and nothing about the file, which it could not make again", async () => {
-    expect(await check('{}', '[1, "x", "y"]')).toEqual({
-      problems: ['data/cs/alpha/numbers.json cannot be joined: "x" is not a number', 'data/cs/alpha/numbers.json cannot be joined: "y" is not a number'],
+  it('reports every problem the check of a join finds, with the dataset it cannot make', () => {
+    expect(check('[1, "x", "y"]')).toEqual({
+      problems: ['cs/beta/numbers cannot be joined: "x" is not a number', 'cs/beta/numbers cannot be joined: "y" is not a number'],
       warnings: [],
+      items: 0,
     })
   })
 
-  it('reports an input that cannot be read: missing, not valid JSON or, a dataset, without an item list', async () => {
+  it('reports an input that cannot be read: missing, not valid JSON or, a dataset, without an item list', () => {
     const reading: JoinCheck = {
       ...numbersCheck,
       join: { ...numbersCheck.join, datasets: ['one', 'two', 'three'].map((quizType) => ({ language: 'cs', source: 'alpha', quizType })), lists: ['cs/a.json', 'cs/b.json'] },
     }
     const data = { 'cs/alpha/two.json': '{"items":', 'cs/alpha/three.json': '{"items": 3}' }
-    expect(await checkJoins([reading], { data, lists: { 'cs/b.json': '[' } })).toEqual({
+    expect(checkJoins([reading], { data, lists: { 'cs/b.json': '[' } })).toEqual({
       problems: [
         'lists/cs/a.json is missing',
         'lists/cs/b.json is not valid JSON',
         'data/cs/alpha/one.json is missing',
         'data/cs/alpha/two.json is not valid JSON',
         'data/cs/alpha/three.json has no item list',
-      ].map((problem) => `data/cs/alpha/numbers.json cannot be joined: ${problem}`),
+      ].map((problem) => `cs/beta/numbers cannot be joined: ${problem}`),
       warnings: [],
+      items: 0,
     })
   })
 
-  it('gives what the joins only warn about, as it is and each distinct warning once, and no problem for it', async () => {
-    const data = { [JOINED]: await joinedText(numbersCheck.join.pool, [{ n: 1 }, { n: -2 }, { n: -3 }]), [TWINS]: await joinedText(twinsCheck.join.pool, [{ n: 1 }, { n: -2 }, { n: -3 }]) }
-    expect(await checkJoins([numbersCheck, twinsCheck], { data, lists: { 'cs/numbers.json': '[1, -2, -3]' } })).toEqual({
+  it('gives what the checks only warn about, as it is and each distinct warning once, and no problem for it', () => {
+    expect(checkJoins([numbersCheck, twinsCheck], { data: {}, lists: { 'cs/numbers.json': '[1, -2, -3]' } })).toEqual({
       problems: [],
       warnings: ['-2 is negative', '-3 is negative', 'the twins are the numbers again'],
-    })
-  })
-
-  it('gives the warnings of a join whose committed file is out of step too', async () => {
-    expect(await check(await joinedText(numbersCheck.join.pool, [{ n: 1 }]), '[1, -2]')).toEqual({
-      problems: ['data/cs/alpha/numbers.json is out of step with its inputs. Run: npm run join:numbers'],
-      warnings: ['-2 is negative'],
+      items: 6,
     })
   })
 })
@@ -364,38 +355,39 @@ describe('runCheckData', () => {
     return { code, lines }
   }
 
+  /** A repository with the dataset of `alpha`, which has one item, and the list the joins read. */
+  const withList = (list: string) => repository({ [`data/${OK_PATH}`]: file([{ n: 1 }]), 'lists/cs/numbers.json': list })
+  const joined = (...quizTypes: string[]) => ({
+    sources: [...registries.sources, source('beta', quizTypes.map((quizType) => ({ language: 'cs', quizType, delivery: { kind: 'joined' }, manual: true })))],
+    quizTypes: [numbers, { ...numbers, id: 'twins' }],
+  })
+
   it('says that the data is fine, with its counts, and exits 0', async () => {
-    await repository({ 'lists/cs/numbers.json': '[1, 2]', [`data/${JOINED}`]: await joinedText(numbersCheck.join.pool, [{ n: 1 }, { n: 2 }]) })
-    expect(await run([numbersCheck])).toEqual({ code: 0, lines: ['out Data OK: 2 items in 1 dataset file(s), 0 source-material file(s).'] })
+    await withList('[1, 2]')
+    expect(await run([numbersCheck], joined('numbers'))).toEqual({
+      code: 0,
+      lines: ['out Data OK: 1 items in 1 dataset file(s), 2 items in 1 joined dataset(s), 0 source-material file(s).'],
+    })
   })
 
   it('lists every problem of its checks, and exits 1', async () => {
-    await repository({ 'lists/cs/numbers.json': '[1, "x"]', [`data/${JOINED}`]: file([{}]) })
-    expect(await run([numbersCheck])).toEqual({
+    await repository({ [`data/${OK_PATH}`]: file([{}]), 'lists/cs/numbers.json': '[1, "x"]' })
+    expect(await run([numbersCheck], joined('numbers'))).toEqual({
       code: 1,
       lines: [
         'err Data check failed, 2 problem(s):',
         'err   - data/cs/alpha/numbers.json: item 1: n is missing',
-        'err   - data/cs/alpha/numbers.json cannot be joined: "x" is not a number',
+        'err   - cs/beta/numbers cannot be joined: "x" is not a number',
       ],
     })
   })
 
-  it('lists what the joins only warn about after Data OK, each distinct warning once, and exits 0 all the same', async () => {
-    const withTwins = {
-      sources: [source('alpha', [{ language: 'cs', quizType: 'numbers', delivery: bundled }, { language: 'cs', quizType: 'twins', delivery: bundled }])],
-      quizTypes: [numbers, { ...numbers, id: 'twins' }],
-    }
-    const items = [{ n: 1 }, { n: -2 }]
-    await repository({
-      'lists/cs/numbers.json': '[1, -2]',
-      [`data/${JOINED}`]: await joinedText(numbersCheck.join.pool, items),
-      [`data/${TWINS}`]: await joinedText(twinsCheck.join.pool, items),
-    })
-    expect(await run([numbersCheck, twinsCheck], withTwins)).toEqual({
+  it('lists what the checks of the joins only warn about after Data OK, each distinct warning once, and exits 0 all the same', async () => {
+    await withList('[1, -2]')
+    expect(await run([numbersCheck, twinsCheck], joined('numbers', 'twins'))).toEqual({
       code: 0,
       lines: [
-        'out Data OK: 4 items in 2 dataset file(s), 0 source-material file(s).',
+        'out Data OK: 1 items in 1 dataset file(s), 4 items in 2 joined dataset(s), 0 source-material file(s).',
         'out 2 warning(s):',
         'out   - -2 is negative',
         'out   - the twins are the numbers again',
@@ -404,15 +396,10 @@ describe('runCheckData', () => {
   })
 
   it('lists them after the problems of a check that fails too, and exits 1 for the problems alone', async () => {
-    await repository({ 'lists/cs/numbers.json': '[1, -2]', [`data/${JOINED}`]: await joinedText(numbersCheck.join.pool, [{ n: 1 }]) })
-    expect(await run([numbersCheck])).toEqual({
+    await repository({ [`data/${OK_PATH}`]: file([{}]), 'lists/cs/numbers.json': '[1, -2]' })
+    expect(await run([numbersCheck], joined('numbers'))).toEqual({
       code: 1,
-      lines: [
-        'err Data check failed, 1 problem(s):',
-        'err   - data/cs/alpha/numbers.json is out of step with its inputs. Run: npm run join:numbers',
-        'out 1 warning(s):',
-        'out   - -2 is negative',
-      ],
+      lines: ['err Data check failed, 1 problem(s):', 'err   - data/cs/alpha/numbers.json: item 1: n is missing', 'out 1 warning(s):', 'out   - -2 is negative'],
     })
   })
 })
@@ -430,7 +417,7 @@ describe('runCheckData, on the committed data', () => {
       log: (line) => lines.push(`out ${line}`),
       error: (line) => lines.push(`err ${line}`),
     })
-    expect(lines).toEqual([expect.stringMatching(/^out Data OK: \d+ items in \d+ dataset file\(s\), \d+ source-material file\(s\)\.$/)])
+    expect(lines).toEqual([expect.stringMatching(/^out Data OK: \d+ items in \d+ dataset file\(s\), \d+ items in 4 joined dataset\(s\), \d+ source-material file\(s\)\.$/)])
     expect(code).toBe(0)
   }, 30_000)
 })

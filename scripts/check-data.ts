@@ -2,9 +2,10 @@
  * Usage: npm run check-data  (also the second step of `npm run build`)
  *
  * Validates the committed datasets in data/ against the registries, so that a broken or empty site is never
- * built, and therefore never published; then the side files in source-material/ against their datasets; then each
- * joined dataset against what its join (scripts/joins) makes of its inputs now. Lists every problem, then exits 1.
- * What a join only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that fits no noun or names nouns its
+ * built, and therefore never published; then the side files in source-material/ against their datasets; then the inputs
+ * of every joined dataset, which has no file, and the items its join makes of them (scripts/joins), since the page runs
+ * the same join and checks nothing. Lists every problem, then exits 1.
+ * What the check of a join only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that fits no noun or names nouns its
  * categories already fit) is listed too, each distinct warning once, and is no problem: with nothing else wrong, it says
  * `Data OK` and exits 0.
  */
@@ -14,12 +15,13 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { dictionariesPath } from '../scraper/harness/source-material'
 import { isRecord } from '../src/core/is-record'
-import { datasetPath, POOL_FIELDS, type Pool } from '../src/datasets/pool'
+import { datasetPath, POOL_FIELDS, poolKey, type Pool } from '../src/datasets/pool'
 import { QUIZ_TYPES, type QuizType } from '../src/quizzes'
 import { findById } from '../src/registry'
 import { SOURCES, type Source } from '../src/sources'
+import type { Delivery } from '../src/sources/source'
 import { JOIN_CHECKS } from './joins'
-import { contractProblems, joinedText, readFilesBelow, readJoinInputs, warningLines, type JoinCheck, type JoinFiles } from './joins/check'
+import { contractProblems, readFilesBelow, readJoinInputs, warningLines, type JoinCheck, type JoinFiles } from './joins/check'
 
 export interface DataRegistries {
   readonly sources: readonly Source[]
@@ -29,14 +31,15 @@ export interface DataRegistries {
 export interface DataCheck {
   /** One line per problem, each starting with the file it is about; empty means the data is fine. */
   readonly problems: string[]
-  /** The number of items in all datasets together (invalid ones included). */
+  /** The number of items in all dataset files together (invalid ones included). */
   readonly items: number
 }
 
 /**
  * Checks the contents of data/ against what the sources provide. `files` maps each file's path below data/
  * (slash-separated, e.g. `cs/prirucka/verb-present-tense.json`) to its text. A problem is reported if:
- * a dataset provided with `bundled` delivery has no file; a file is not provided by any source; a file's
+ * a dataset provided with `bundled` delivery has no file, or one with `joined` delivery has one; a dataset's quiz type is
+ * not registered; a file is not provided by any source; a file's
  * envelope (language, source, quiz type) does not match its location; an item violates its quiz type's
  * contract, or repeats the key (`keyOf`) of an earlier item of its file; or no dataset holds any item at all (an
  * empty site). A dataset with zero items is valid.
@@ -44,16 +47,19 @@ export interface DataCheck {
 export function checkData({ sources, quizTypes }: DataRegistries, files: Readonly<Record<string, string>>): DataCheck {
   const problems: string[] = []
 
-  const provided = new Map<string, { language: string; source: Source; quizType: string; bundled: boolean }>()
+  const provided = new Map<string, { language: string; source: Source; quizType: string; delivery: Delivery['kind'] }>()
   for (const source of sources) {
     for (const { language, quizType, delivery } of source.provides) {
-      provided.set(datasetPath({ language, source: source.id, quizType }), { language, source, quizType, bundled: delivery.kind === 'bundled' })
+      provided.set(datasetPath({ language, source: source.id, quizType }), { language, source, quizType, delivery: delivery.kind })
     }
   }
 
   for (const [path, entry] of provided) {
-    if (entry.bundled && !(path in files)) {
+    if (entry.delivery === 'bundled' && !(path in files)) {
       problems.push(`data/${path}: missing, but ${entry.source.id} provides it with bundled delivery`)
+    }
+    if (entry.delivery === 'joined' && !findById(quizTypes, entry.quizType)) {
+      problems.push(`${poolKey({ language: entry.language, source: entry.source.id, quizType: entry.quizType })}: quiz type "${entry.quizType}" is not registered`)
     }
   }
 
@@ -63,6 +69,10 @@ export function checkData({ sources, quizTypes }: DataRegistries, files: Readonl
     const entry = provided.get(path)
     if (!entry) {
       problems.push(`${where}: not provided by any source`)
+      continue
+    }
+    if (entry.delivery === 'joined') {
+      problems.push(`${where}: must not be there: ${entry.source.id} provides it with joined delivery, so its join makes it`)
       continue
     }
 
@@ -225,38 +235,37 @@ function articleIdProblems(entry: Record<string, unknown>, articles: Record<stri
   return problems
 }
 
-/** What checkJoins finds: what stops the build, and what the joins only warn about. */
+/** What checkJoins finds: what stops the build, and what the checks of the joins only warn about. */
 export interface JoinsCheck {
   /** One line per problem, each starting with the joined dataset it is about; empty means the joined datasets are fine. */
   readonly problems: string[]
-  /** What the joins only warn about, as they word it, each distinct warning once (several joins may give the same one). */
+  /** What the checks only warn about, as they word it, each distinct warning once (several may give the same one). */
   readonly warnings: string[]
+  /** The number of items in all joined datasets together. */
+  readonly items: number
 }
 
 /**
- * Checks each join on `files` (`data` is every file below data/, the committed joined datasets among them, and
- * `lists` the lists the joins read) and reports, for each joined dataset, every problem its join finds in its inputs,
- * or, if there is none, that the committed file is out of step when it differs from what the join would write now
- * (also when it is missing). So a re-scrape or an edit of an input can never reach the site with a stale joined dataset.
- * What a join only warns about is no problem: it is given apart, each distinct warning once.
- * `root`, if given, is where the repository's Prettier config is looked up.
+ * Runs each check of a join on `files` (`data` is every file below data/, and `lists` the lists the joins read) and
+ * reports, for each joined dataset, every problem found in the inputs of its join or in the items it makes. So a
+ * re-scrape or an edit of an input that a sentence quiz cannot use never reaches the site. What a check only warns about
+ * is no problem: it is given apart, each distinct warning once.
  */
-export async function checkJoins(checks: readonly JoinCheck[], files: JoinFiles, root?: string): Promise<JoinsCheck> {
+export function checkJoins(checks: readonly JoinCheck[], files: JoinFiles): JoinsCheck {
   const problems: string[] = []
   const warnings = new Set<string>()
-  for (const { join, command, check } of checks) {
-    const path = datasetPath(join.pool)
+  let items = 0
+  for (const { join, check } of checks) {
     const found: string[] = []
     const inputs = readJoinInputs(join, files, found)
     const result = inputs && check(inputs)
     found.push(...(result?.problems ?? []))
-    problems.push(...found.map((problem) => `data/${path} cannot be joined: ${problem}`))
+    problems.push(...found.map((problem) => `${poolKey(join.pool)} cannot be joined: ${problem}`))
     if (!result || found.length > 0) continue
     for (const warning of result.warnings) warnings.add(warning)
-    const text = await joinedText(join.pool, result.items, root === undefined ? undefined : resolve(root, 'data', path))
-    if (files.data[path] !== text) problems.push(`data/${path} is out of step with its inputs. Run: ${command}`)
+    items += result.items.length
   }
-  return { problems, warnings: [...warnings] }
+  return { problems, warnings: [...warnings], items }
 }
 
 /**
@@ -306,13 +315,14 @@ export async function runCheckData({ root, registries, checks, log, error }: Che
   const lists = await readFilesBelow(join(root, 'lists'), checks.flatMap((entry) => entry.join.lists))
   const data = checkData(registries, files)
   const material = checkSourceMaterial(registries, files, sideFiles)
-  const joined = await checkJoins(checks, { data: files, lists }, root)
+  const joined = checkJoins(checks, { data: files, lists })
   const problems = [...data.problems, ...material.problems, ...joined.problems]
   if (problems.length > 0) {
     error(`Data check failed, ${problems.length} problem(s):`)
     for (const problem of problems) error(`  - ${problem}`)
   } else {
-    log(`Data OK: ${data.items} items in ${Object.keys(files).length} dataset file(s), ${material.files} source-material file(s).`)
+    const counts = `${data.items} items in ${Object.keys(files).length} dataset file(s), ${joined.items} items in ${checks.length} joined dataset(s)`
+    log(`Data OK: ${counts}, ${material.files} source-material file(s).`)
   }
   for (const line of warningLines(joined.warnings)) log(line)
   return problems.length > 0 ? 1 : 0

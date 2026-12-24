@@ -192,7 +192,6 @@ describe('runReport', () => {
     adjectiveList: 'cs/sentence-adjectives.json',
     nouns: { language: 'cs', source: 'prirucka', quizType: 'noun-declension' },
     governingVerbs,
-    joinCommand: 'npm run join:cs:adjectives',
   }
 
   const item = (prompt: string, ...cells: string[]) => ({ prompt, cells: cells.map((id) => ({ id, acceptedForms: [{ value: `${prompt} (${id})` }] })) })
@@ -308,7 +307,7 @@ describe('runReport', () => {
       })
     })
 
-    it('it cannot read an entry of a list, which the join of adjectives with nouns refuses too and says why', async () => {
+    it('it cannot read an entry of a list, which check-data refuses too and says why', async () => {
       await repository({
         nounList: [
           nounList[0],
@@ -328,7 +327,7 @@ describe('runReport', () => {
           { adjective: 'lidský', nouns: ['advokát'] },
         ],
       })
-      const why = '(npm run join:cs:adjectives says why)'
+      const why = '(npm run check-data says why)'
       expect(await run(['cs'])).toEqual({
         code: 1,
         lines: [
@@ -358,7 +357,7 @@ describe('runReport', () => {
       })
       expect(await run(['cs', '--prune'])).toEqual({
         code: 0,
-        lines: ['Pruned lists/cs/sentence-adjectives.json: removed 3 noun(s) from 2 adjective(s).', '  - hodný: 1', '  - lidský: 2', 'Run: npm run join:cs:adjectives'],
+        lines: ['Pruned lists/cs/sentence-adjectives.json: removed 3 noun(s) from 2 adjective(s).', '  - hodný: 1', '  - lidský: 2', 'Run: npm run check-data'],
       })
       expect(await readFile(join(root, ADJECTIVE_LIST), 'utf8')).toBe(
         [
@@ -392,7 +391,7 @@ describe('runReport', () => {
       const files = await repository({ adjectiveList: [{ adjective: 'hodný', categories: ['person'], nouns: ['advokát'] }, { adjective: 'starý', nouns: ['dům'] }] })
       expect(await run(['cs', '--prune'])).toEqual({
         code: 1,
-        lines: ['Nothing pruned: 1 problem(s):', '  - adjective "starý" cannot be read (npm run join:cs:adjectives says why)'],
+        lines: ['Nothing pruned: 1 problem(s):', '  - adjective "starý" cannot be read (npm run check-data says why)'],
       })
       expect(await readFile(join(root, ADJECTIVE_LIST), 'utf8')).toBe(files[ADJECTIVE_LIST])
     })

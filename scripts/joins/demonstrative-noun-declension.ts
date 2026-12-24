@@ -19,7 +19,6 @@ export function checkDemonstrativesWithNouns(inputs: SentenceInputs, table: Demo
 
 export const czechDemonstrativesCheck: JoinCheck = czechSentenceCheck({
   join: czechDemonstrativesWithNouns,
-  command: 'npm run join:cs:demonstratives',
   declensions: DEMONSTRATIVE_TABLES,
   declensionName: 'demonstrative pronoun table',
   check: checkDemonstrativesWithNouns,
