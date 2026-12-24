@@ -692,6 +692,7 @@
   { "noun": "ministr", "gender": "m. živ.", "categories": ["person", "role"] },
   { "noun": "minisukně", "gender": "ž.", "categories": ["clothing"] },
   { "noun": "minuta", "gender": "ž.", "categories": ["time"] },
+  { "noun": "míra", "gender": "ž.", "categories": ["measure"] },
   { "noun": "místnost", "gender": "ž.", "categories": ["building"] },
   { "noun": "místo", "gender": "s.", "categories": ["site"] },
   {
@@ -1124,6 +1125,7 @@
   { "noun": "roh", "gender": "m. neživ.", "categories": ["body-part"] },
   { "noun": "rohlík", "gender": "m. neživ.", "categories": ["food"] },
   { "noun": "rohožka", "gender": "ž.", "categories": ["thing"] },
+  { "noun": "rok", "gender": "m. neživ.", "categories": ["time"] },
   { "noun": "román", "gender": "m. neživ.", "categories": ["work", "artwork"] },
   { "noun": "romantismus", "gender": "m. neživ.", "categories": ["field"] },
   { "noun": "rozdíl", "gender": "m. neživ.", "categories": [] },
@@ -1187,6 +1189,7 @@
   { "noun": "sekretářka", "gender": "ž.", "categories": ["person", "role"] },
   { "noun": "semestr", "gender": "m. neživ.", "categories": ["time"] },
   { "noun": "seminář", "gender": "m. neživ.", "categories": ["event"] },
+  { "noun": "sen", "gender": "m. neživ.", "categories": [] },
   { "noun": "sendvič", "gender": "m. neživ.", "categories": ["food"] },
   {
     "noun": "seník",
@@ -1457,6 +1460,7 @@
   { "noun": "veletrh", "gender": "m. neživ.", "categories": ["event"] },
   { "noun": "velryba", "gender": "ž.", "categories": ["animal"] },
   { "noun": "věnec", "gender": "m. neživ.", "categories": ["thing"] },
+  { "noun": "vepř", "gender": "m. živ.", "categories": ["animal"] },
   { "noun": "verbum", "gender": "s.", "categories": ["term"] },
   { "noun": "vernisáž", "gender": "ž.", "categories": ["event"] },
   { "noun": "ves", "gender": "ž.", "categories": ["area", "site"] },
@@ -1506,6 +1510,11 @@
   { "noun": "východisko", "gender": "s.", "categories": [] },
   { "noun": "výjimka", "gender": "ž.", "categories": [] },
   { "noun": "vykání", "gender": "s.", "categories": [] },
+  {
+    "noun": "výklad",
+    "gender": "m. neživ.",
+    "categories": ["work", "idea", "sound"]
+  },
   { "noun": "výlet", "gender": "m. neživ.", "categories": ["event"] },
   { "noun": "výmysl", "gender": "m. neživ.", "categories": [] },
   { "noun": "výraz", "gender": "m. neživ.", "categories": ["term"] },

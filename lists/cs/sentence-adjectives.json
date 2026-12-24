@@ -265,7 +265,8 @@
       "kamarád",
       "kamarádka",
       "magie",
-      "mládí"
+      "mládí",
+      "sen"
     ]
   },
   { "adjective": "deklinační", "nouns": ["cvičení", "koncovka"] },
@@ -822,7 +823,7 @@
       "language",
       "phenomenon"
     ],
-    "nouns": ["hlas", "hudba", "jméno", "mládí", "pohled", "vyhlídka"]
+    "nouns": ["hlas", "hudba", "jméno", "mládí", "pohled", "sen", "vyhlídka"]
   },
   {
     "adjective": "krátký",
@@ -3038,7 +3039,7 @@
   {
     "adjective": "zlý",
     "categories": ["person", "animal"],
-    "nouns": ["doba", "jazyk"]
+    "nouns": ["doba", "jazyk", "sen"]
   },
   {
     "adjective": "známý",

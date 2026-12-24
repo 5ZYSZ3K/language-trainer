@@ -11847,6 +11847,26 @@
     },
     {
       "kind": "noun",
+      "prompt": "míra",
+      "gender": "ž.",
+      "categories": ["measure"],
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "míra" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "míry" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "míře" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "míru" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "míře" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "mírou" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "míry" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "měr" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "mírám" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "míry" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "mírách" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "mírami" }] }
+      ]
+    },
+    {
+      "kind": "noun",
       "prompt": "místnost",
       "gender": "ž.",
       "categories": ["building"],
@@ -19423,6 +19443,42 @@
     },
     {
       "kind": "noun",
+      "prompt": "rok",
+      "gender": "m. neživ.",
+      "categories": ["time"],
+      "explanation": {
+        "en": "<em>Roka</em> is used only in <em>do roka</em> (within a year). Otherwise the genitive is <em>roku</em>, after <em>do</em> too (<em>do roku 2030</em>).",
+        "cs": "Tvar <em>roka</em> se užívá jen ve spojení <em>do roka</em> (‚během roku‘). Jinak má 2. pád tvar <em>roku</em>, i po <em>do</em> (<em>do roku 2030</em>)."
+      },
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "rok" }] },
+        {
+          "id": "gen-sg",
+          "acceptedForms": [
+            { "value": "roka", "remarks": ["set-phrase:do"] },
+            { "value": "roku" }
+          ]
+        },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "roku" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "rok" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [
+            { "value": "roce" },
+            { "value": "roku", "remarks": ["less-commonly-used"] }
+          ]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "rokem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "roky" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "roků" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "rokům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "roky" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "rocích" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "roky" }] }
+      ]
+    },
+    {
+      "kind": "noun",
       "prompt": "román",
       "gender": "m. neživ.",
       "categories": ["work", "artwork"],
@@ -20544,6 +20600,42 @@
         { "id": "acc-pl", "acceptedForms": [{ "value": "semináře" }] },
         { "id": "loc-pl", "acceptedForms": [{ "value": "seminářích" }] },
         { "id": "ins-pl", "acceptedForms": [{ "value": "semináři" }] }
+      ]
+    },
+    {
+      "kind": "noun",
+      "prompt": "sen",
+      "gender": "m. neživ.",
+      "categories": [],
+      "explanation": {
+        "en": "<em>Sna</em> is used only after <em>ze</em> (<em>probudit se ze sna</em>), and <em>snách</em> only after <em>ve</em> (<em>ve snách</em>). Otherwise the forms are <em>snu</em> and <em>snech</em>, which are right after <em>ze</em> and <em>ve</em> too.",
+        "cs": "Tvar <em>sna</em> se užívá jen po předložce <em>ze</em> (<em>probudit se ze sna</em>) a tvar <em>snách</em> jen po předložce <em>ve</em> (<em>ve snách</em>). Jinak se užívají tvary <em>snu</em> a <em>snech</em>, které jsou správné i po <em>ze</em> a <em>ve</em>."
+      },
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "sen" }] },
+        {
+          "id": "gen-sg",
+          "acceptedForms": [
+            { "value": "sna", "remarks": ["set-phrase:z"] },
+            { "value": "snu" }
+          ]
+        },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "snu" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "sen" }] },
+        { "id": "loc-sg", "acceptedForms": [{ "value": "snu" }] },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "snem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "sny" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "snů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "snům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "sny" }] },
+        {
+          "id": "loc-pl",
+          "acceptedForms": [
+            { "value": "snách", "remarks": ["set-phrase:v"] },
+            { "value": "snech" }
+          ]
+        },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "sny" }] }
       ]
     },
     {
@@ -25353,6 +25445,42 @@
     },
     {
       "kind": "noun",
+      "prompt": "vepř",
+      "gender": "m. živ.",
+      "categories": ["animal"],
+      "explanation": {
+        "en": "<em>Vepřovi</em> is used only when the pig is personified, as in a fable. Otherwise the form is <em>vepři</em>.",
+        "cs": "Tvar <em>vepřovi</em> se užívá jen tehdy, když je vepř zosobněn (např. v bajce). Jinak se užívá tvar <em>vepři</em>."
+      },
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "vepř" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "vepře" }] },
+        {
+          "id": "dat-sg",
+          "acceptedForms": [
+            { "value": "vepři" },
+            { "value": "vepřovi", "remarks": ["meaning"] }
+          ]
+        },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "vepře" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [
+            { "value": "vepři" },
+            { "value": "vepřovi", "remarks": ["meaning"] }
+          ]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "vepřem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "vepři" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "vepřů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "vepřům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "vepře" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "vepřích" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "vepři" }] }
+      ]
+    },
+    {
+      "kind": "noun",
       "prompt": "verbum",
       "gender": "s.",
       "categories": ["term"],
@@ -26354,6 +26482,36 @@
         { "id": "acc-pl", "acceptedForms": [{ "value": "vykání" }] },
         { "id": "loc-pl", "acceptedForms": [{ "value": "vykáních" }] },
         { "id": "ins-pl", "acceptedForms": [{ "value": "vykáními" }] }
+      ]
+    },
+    {
+      "kind": "noun",
+      "prompt": "výklad",
+      "gender": "m. neživ.",
+      "categories": ["work", "idea", "sound"],
+      "explanation": {
+        "en": "<em>Výkladě</em> is for a shop window (<em>ve výkladě</em>). For an explanation the locative is only <em>výkladu</em> (<em>při výkladu</em>).",
+        "cs": "Tvar <em>výkladě</em> se užívá jen ve významu ‚výloha‘ (<em>ve výkladě</em>). Ve významu ‚vysvětlení‘ má 6. pád jen tvar <em>výkladu</em> (<em>při výkladu</em>)."
+      },
+      "cells": [
+        { "id": "nom-sg", "acceptedForms": [{ "value": "výklad" }] },
+        { "id": "gen-sg", "acceptedForms": [{ "value": "výkladu" }] },
+        { "id": "dat-sg", "acceptedForms": [{ "value": "výkladu" }] },
+        { "id": "acc-sg", "acceptedForms": [{ "value": "výklad" }] },
+        {
+          "id": "loc-sg",
+          "acceptedForms": [
+            { "value": "výkladě", "remarks": ["meaning"] },
+            { "value": "výkladu" }
+          ]
+        },
+        { "id": "ins-sg", "acceptedForms": [{ "value": "výkladem" }] },
+        { "id": "nom-pl", "acceptedForms": [{ "value": "výklady" }] },
+        { "id": "gen-pl", "acceptedForms": [{ "value": "výkladů" }] },
+        { "id": "dat-pl", "acceptedForms": [{ "value": "výkladům" }] },
+        { "id": "acc-pl", "acceptedForms": [{ "value": "výklady" }] },
+        { "id": "loc-pl", "acceptedForms": [{ "value": "výkladech" }] },
+        { "id": "ins-pl", "acceptedForms": [{ "value": "výklady" }] }
       ]
     },
     {
