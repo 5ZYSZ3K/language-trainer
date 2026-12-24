@@ -2,11 +2,12 @@ import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
 import { enableShortcuts, fillSpecialChars, finder, renderShortcutHelp, syncRoundActions, type UiTextKey } from '../../ui'
 import type { CaseId } from '../noun-declension/cells'
+import { createExplanationDialog, explainButton, type ExplanationDialog } from '../noun-declension/explanation-dialog'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { createFilterDialog } from './filter-dialog'
-import type { SentenceNounItem } from './sentence-items'
+import { DUAL, type SentenceNounItem } from './sentence-items'
 import type { AnswerPart, TwoFieldSentencePage, SentenceRoundPage } from './sentence-page'
-import { fieldLabelKey, formText, remarkLabelKey, type SentenceTextKey } from './sentence-texts'
+import { fieldLabelKey, formText, remarkLabelKey, type DualTextKey, type SentenceTextKey } from './sentence-texts'
 
 /** Looks up an element of the quiz's area (see finder). */
 export type Find = ReturnType<typeof finder>
@@ -22,6 +23,11 @@ export interface SentenceView {
    * `data-i18n` attributes, filled in with the rest of the area.
    */
   readonly html: string
+  /**
+   * The HTML of the view's own dialogs, if it has any, which the shared part puts beside its filter dialog, outside the
+   * exercise: an Enter in one is the dialog's, never the exercise's, which would start the next sentence.
+   */
+  readonly dialogs?: string
   /** The text of the button that checks every open field: `checkAll`, or `check` for a quiz of one field. */
   readonly checkKey: 'check' | 'checkAll'
   /**
@@ -41,15 +47,16 @@ export type AnswerLineBold = 'each-form' | 'whole-line'
 
 /**
  * A field's answer line (see AnswerPart) as the nodes of its `.answer-forms`: the forms joined by " / ", in bold as
- * `bold` says, each one with remarks followed by a chip per remark. The forms are in the learned language, as the
- * sentence they are in; a chip is in the UI language, its text `remark.<code>` from `t`, styled as every remark's tag,
- * never bold (see .remark). The text between two elements is one text, so a line of a quiz of two fields without remarks
- * is the one text it has always been (`dobrým / dobrými`).
+ * `bold` says, each one with remarks followed by a chip per remark, and a dual form's chip by its ⓘ, which `explain`
+ * makes (a line with no ⓘ needs none). The forms are in the learned language, as the sentence they are in; a chip is in
+ * the UI language, its text `remark.<code>` from `t`, styled as every remark's tag, never bold (see .remark). The text
+ * between two elements is one text, so a line of a quiz of two fields without remarks is the one text it has always
+ * been (`dobrým / dobrými`).
  */
 export function answerLineNodes<Remark extends string>(
   parts: readonly AnswerPart<Remark>[],
   t: (key: NoInfer<`remark.${Remark}`>) => string,
-  { bold }: { readonly bold: AnswerLineBold },
+  { bold, explain }: { readonly bold: AnswerLineBold; readonly explain?: (value: string) => Node },
 ): (Node | string)[] {
   const nodes: (Node | string)[] = []
   /** Adds `node` to the line, a text to the text the line ends with, if it does. */
@@ -60,6 +67,13 @@ export function answerLineNodes<Remark extends string>(
   }
   let forms = 0
   for (const part of parts) {
+    if (part.kind === 'explain') {
+      if (explain) {
+        add(' ')
+        add(explain(part.value))
+      }
+      continue
+    }
     if (part.kind === 'remark') {
       const chip = document.createElement('span')
       chip.className = 'remark'
@@ -84,7 +98,7 @@ export function answerLineNodes<Remark extends string>(
 
 // The quiz's area of the page. The static texts are filled in by applyTexts() via the data-i18n attributes; the round
 // is drawn by render(), the view's part of it by the view.
-const area = ({ html, checkKey }: SentenceView) => `
+const area = ({ html, checkKey, dialogs = '' }: SentenceView) => `
   <main id="exercise" hidden>
     <div id="round">${html}</div>
     <p id="nothing" class="nothing" data-i18n="nothing" hidden></p>
@@ -96,7 +110,7 @@ const area = ({ html, checkKey }: SentenceView) => `
     </div>
   </main>
 
-  <dialog id="filter-dialog" class="filters"></dialog>
+  <dialog id="filter-dialog" class="filters"></dialog>${dialogs}
 
   <section class="help" aria-labelledby="help-title">
     <h2 id="help-title" data-i18n="help.title"></h2>
@@ -251,18 +265,27 @@ export interface TwoFieldMountOptions<Noun extends SentenceNounItem, Kind extend
    */
   readonly page: TwoFieldSentencePage<Noun, Kind, C, Remark> | undefined
   /**
-   * Translates what the quiz's area shows: its own texts (every sentence quiz text, `field.<kind>`, `field.noun` and a
-   * `remark.<code>` for each remark its word's variants may have) and the shared type-in ones.
+   * Translates what the quiz's area shows: its own texts (every sentence quiz text, `field.<kind>`, `field.noun`, a
+   * `remark.<code>` for each remark its word's variants may have, and the texts of the dual) and the shared type-in ones.
    */
-  readonly t: (key: NoInfer<SentenceTextKey<C> | `field.${Kind}` | 'field.noun' | `remark.${Remark}`> | UiTextKey) => string
+  readonly t: (key: NoInfer<SentenceTextKey<C> | `field.${Kind}` | 'field.noun' | `remark.${Remark}` | DualTextKey> | UiTextKey) => string
+}
+
+/**
+ * The ⓘ after a dual form, `value`, in a wrong field's answer line (see explainButton), labelled by the quiz's texts: it
+ * opens `dialog`, the noun quiz's explanation dialog, on the form with its dual chip, under the shared explanation of
+ * the dual. A sentence quiz's noun has no explanation of its own to show.
+ */
+export function dualExplainButton(value: string, t: (key: 'explanation.open') => string, dialog: ExplanationDialog): HTMLButtonElement {
+  return explainButton(t('explanation.open'), () => dialog.open({ value, remarks: [DUAL] }, undefined))
 }
 
 /**
  * The round of a sentence quiz of two fields: the first blank's word and the noun in their base forms with the case and
  * number above the sentence, then the verb form, a field for the word and one for the noun, and a full stop. A wrong
- * field's answer line is every form it accepts, each with remarks followed by a chip per remark, in the UI language. The
- * page's kind names the first field's label, `field.<kind>`; without a page no round is shown, and that field has no
- * label.
+ * field's answer line is every form it accepts, each with remarks followed by a chip per remark, in the UI language, and
+ * a dual form's chip by an ⓘ that opens the explanation dialog. The page's kind names the first field's label,
+ * `field.<kind>`; without a page no round is shown, and that field has no label.
  */
 export function twoFieldView<Noun extends SentenceNounItem, Kind extends string, C extends CaseId, Remark extends string = never>(
   page: TwoFieldSentencePage<Noun, Kind, C, Remark> | undefined,
@@ -287,10 +310,14 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
       </p>
     `,
     checkKey: 'checkAll',
+    dialogs: '<dialog id="explanation-dialog" class="explanation"></dialog>',
     attach(find, htmlLang) {
       for (const element of [find('#word'), find('#noun'), find('#sentence')]) element.lang = htmlLang
       const answerLineEls = [...find('#sentence').querySelectorAll<HTMLElement>('.answer-forms')]
       const leadEl = find('#lead')
+      // Its Close button is labelled with the rest of the area, by the quiz's texts.
+      const explanationDialog = createExplanationDialog(find<HTMLDialogElement>('#explanation-dialog'), htmlLang)
+      const explain = (value: string) => dualExplainButton(value, t, explanationDialog)
       return () => {
         const sentence = page!.sentence!
         find('#word').textContent = sentence[page!.kind]
@@ -300,8 +327,8 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
         leadEl.hidden = sentence.lead === ''
         find('#end').textContent = sentence.end
         // Only a wrong field shows its answer line. All of it is bold here, the slashes too, as it has always been in a
-        // quiz of two fields; a chip is not (see .remark).
-        page!.answerLines.forEach((parts, i) => answerLineEls[i]!.replaceChildren(...answerLineNodes(parts, t, { bold: 'whole-line' })))
+        // quiz of two fields; a chip is not (see .remark), nor an ⓘ (see .explain).
+        page!.answerLines.forEach((parts, i) => answerLineEls[i]!.replaceChildren(...answerLineNodes(parts, t, { bold: 'whole-line', explain })))
       }
     },
   }

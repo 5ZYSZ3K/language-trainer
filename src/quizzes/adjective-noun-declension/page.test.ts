@@ -5,7 +5,7 @@ import { ADJECTIVE_DECLENSION_GENERATORS } from './generators'
 import type { AdjectiveItem, AdjectiveNounItem, GoverningVerbItem, SentenceNounItem } from './items'
 import { SentencePage } from './page'
 import { PREPOSITION_RULES } from './prepositions'
-import { adjectiveFor, advokát, bydletV, být, dívatSeNa, dobrý, dřevěný, dveře, mluvitS, otherVerbs, pomáhat, zdraví, žítBez } from './test-support'
+import { adjectiveFor, advokát, bydletV, být, dívatSeNa, dobrý, dřevěný, dveře, mluvitS, noha, otherVerbs, pomáhat, ruka, zdraví, žítBez } from './test-support'
 
 // The page without its DOM: mount.ts draws what this model says and hands it every key press and click.
 
@@ -18,7 +18,7 @@ const dítě: SentenceNounItem = {
   categories: ['person'],
   cells: [{ id: 'nom-pl', acceptedForms: [{ value: 'děti' }] }],
 }
-const malý = adjectiveFor('malý', dítě)
+const malý = adjectiveFor('malý', dítě, noha, ruka)
 
 /**
  * A page over `items` with `saved` settings. `random` is 0 unless given, so every draw takes the first choice there is:
@@ -106,6 +106,148 @@ describe('a sentence', () => {
       { state: 'wrong', acceptedForms: ['dobrému'] },
       { state: 'wrong', acceptedForms: ['advokátovi'] },
     ])
+  })
+})
+
+describe('a noun with a dual form and a plain one: noha, nohama / nohami in the instrumental plural', () => {
+  // Mluvím s___ ___. with malý and noha in the instrumental plural: the dual pairs are malýma nohama and malými nohami,
+  // never a mix.
+  const nohaPage = () => pageOf([noha, malý, mluvitS], { cells: ['ins-pl'] })
+
+  it('after a right adjective, takes only the noun form that pairs with it: malými ✓, then nohama ✗, with the answer line nohami', () => {
+    const { page, records } = nohaPage()
+    page.enter(0, 'malými')
+    page.enter(1, 'nohama')
+    expect(page.fields).toEqual([
+      { state: 'correct', acceptedForms: ['malýma', 'malými'] },
+      { state: 'wrong', acceptedForms: ['nohami'] },
+    ])
+    expect(page.answerLines).toEqual([[], [{ kind: 'form', value: 'nohami' }]])
+    expect(records).toEqual([
+      ['adjectives', true],
+      ['nouns', false],
+      ['sentences', false],
+    ])
+  })
+
+  it('after a right noun checked first, takes only the adjective form that pairs with it: nohama ✓, then malými ✗, with malýma, its chip and an ⓘ', () => {
+    const { page } = nohaPage()
+    expect(page.enter(1, 'nohama')).toBe(0)
+    page.enter(0, 'malými')
+    expect(page.fields).toEqual([
+      { state: 'wrong', acceptedForms: ['malýma'] },
+      { state: 'correct', acceptedForms: ['nohama', 'nohami'] },
+    ])
+    expect(page.answerLines).toEqual([
+      [
+        { kind: 'form', value: 'malýma' },
+        { kind: 'remark', code: 'dual' },
+        { kind: 'explain', value: 'malýma' },
+      ],
+      [],
+    ])
+  })
+
+  it('after a wrong adjective, which decides nothing, takes either noun form: malých ✗, with malýma / malými, then nohama ✓ or nohami ✓', () => {
+    for (const nohy of ['nohama', 'nohami']) {
+      const { page, records } = nohaPage()
+      page.enter(0, 'malých')
+      expect(page.answerLines[0], nohy).toEqual([
+        { kind: 'form', value: 'malýma' },
+        { kind: 'remark', code: 'dual' },
+        { kind: 'explain', value: 'malýma' },
+        { kind: 'form', value: 'malými' },
+      ])
+      expect(page.fields[1], nohy).toEqual({ state: 'open', acceptedForms: ['nohama', 'nohami'] })
+      page.enter(1, nohy)
+      expect(page.fields[1]?.state, nohy).toBe('correct')
+      // The noun was checked second: it decides nothing, and the adjective's answer line stays as it was.
+      expect(page.answerLines[0], nohy).toHaveLength(4)
+      expect(records, nohy).toEqual([
+        ['adjectives', false],
+        ['nouns', true],
+        ['sentences', false],
+      ])
+    }
+  })
+
+  it('with Check all, checks the fields in their order: malýma nohami gives the adjective ✓, then the noun ✗, with nohama', () => {
+    const { page, records } = nohaPage()
+    page.checkAll(['malýma', 'nohami'])
+    expect(page.fields).toEqual([
+      { state: 'correct', acceptedForms: ['malýma', 'malými'] },
+      { state: 'wrong', acceptedForms: ['nohama'] },
+    ])
+    expect(page.answerLines).toEqual([
+      [],
+      [
+        { kind: 'form', value: 'nohama' },
+        { kind: 'remark', code: 'dual' },
+        { kind: 'explain', value: 'nohama' },
+      ],
+    ])
+    expect(records).toEqual([
+      ['adjectives', true],
+      ['nouns', false],
+      ['sentences', false],
+    ])
+  })
+
+  it('puts the preposition in the form the dual form needs, first of the noun’s variants, and keeps it whatever is checked', () => {
+    const { page } = nohaPage()
+    expect(page.sentence?.lead).toBe('Mluvím s')
+    page.enter(1, 'nohami')
+    expect(page.sentence?.lead).toBe('Mluvím s')
+    const zvláštní = adjectiveFor('zvláštní', noha)
+    const strange = pageOf([noha, zvláštní, mluvitS], { cells: ['ins-pl'] }).page
+    strange.checkAll(['', ''])
+    expect(strange.fields[0]?.acceptedForms).toEqual(['zvláštníma', 'zvláštními'])
+    expect(strange.sentence?.lead).toBe('Mluvím se')
+  })
+
+  it('pairs nothing where the adjective has one form for both: malých goes with noh and with nohou, the dual form with its chip and ⓘ', () => {
+    const { page } = pageOf([noha, malý, žítBez], { cells: ['gen-pl'] })
+    expect(page.sentence?.lead).toBe('Žiji bez')
+    page.enter(0, 'malých')
+    expect(page.fields[1]).toEqual({ state: 'open', acceptedForms: ['noh', 'nohou'] })
+    page.enter(1, 'nohy')
+    expect(page.answerLines).toEqual([
+      [],
+      [
+        { kind: 'form', value: 'noh' },
+        { kind: 'form', value: 'nohou' },
+        { kind: 'remark', code: 'dual' },
+        { kind: 'explain', value: 'nohou' },
+      ],
+    ])
+    for (const nohy of ['noh', 'nohou']) {
+      const other = pageOf([noha, malý, žítBez], { cells: ['gen-pl'] }).page
+      other.checkAll(['malých', nohy])
+      const states = other.fields.map((field) => field.state)
+      expect(states, nohy).toEqual(['correct', 'correct'])
+    }
+    // Nor does the noun pair anything: malých is the adjective's only form, and has no chip.
+    const wrong = pageOf([noha, malý, žítBez], { cells: ['gen-pl'] }).page
+    wrong.checkAll(['malé', 'nohou'])
+    expect(wrong.answerLines[0]).toEqual([{ kind: 'form', value: 'malých' }])
+  })
+})
+
+describe('a noun with only a dual form in the instrumental plural: ruka, rukama', () => {
+  it('takes only the dual pair, malýma rukama, both forms with their chips and an ⓘ', () => {
+    const { page } = pageOf([ruka, malý, mluvitS], { cells: ['ins-pl'] })
+    page.checkAll(['malými', 'rukami'])
+    expect(page.fields).toEqual([
+      { state: 'wrong', acceptedForms: ['malýma'] },
+      { state: 'wrong', acceptedForms: ['rukama'] },
+    ])
+    expect(page.answerLines).toEqual(
+      ['malýma', 'rukama'].map((value) => [
+        { kind: 'form', value },
+        { kind: 'remark', code: 'dual' },
+        { kind: 'explain', value },
+      ]),
+    )
   })
 })
 

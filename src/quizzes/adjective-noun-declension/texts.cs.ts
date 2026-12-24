@@ -31,6 +31,10 @@ export const cs: Record<AdjectiveNounTextKey, string> = {
   'filters.clearAll': 'Zrušit výběr',
   'filters.done': 'Hotovo',
 
+  'remark.dual': 'duál',
+  'explanation.open': 'Vysvětlit tento tvar',
+  'explanation.close': 'Zavřít',
+
   'meter.adjectives': 'Správné tvary přídavných jmen',
   'meter.nouns': 'Správné tvary podstatných jmen',
   'meter.sentences': 'Zcela správné věty',

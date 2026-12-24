@@ -7,7 +7,7 @@ import { cellsOfCase } from '../noun-declension/filter'
 import type { PossessiveNounItem } from './items'
 import { PossessivePage, possessiveRules } from './page'
 import { POSSESSIVE_TABLES } from './tables'
-import { advokát, bydletV, být, dítě, jítK, jítZ, mluvitS, otherVerbs, pomáhat, zdraví } from './test-support'
+import { advokát, bydletV, být, dítě, jítK, jítZ, mluvitS, noha, otherVerbs, pomáhat, zdraví } from './test-support'
 
 // The page without its DOM: the shared sentence mount draws what this model says and hands it every key press and click.
 
@@ -64,7 +64,7 @@ describe('a sentence', () => {
     ])
   })
 
-  it('declines the pronoun in the plural by the noun’s plural gender, and accepts both forms of a pair: To jsou mé / moje děti', () => {
+  it('declines the pronoun in the plural by the noun’s plural gender, and accepts both of its variants: To jsou mé / moje děti', () => {
     const { page } = pageOf([dítě, být], nominativePlural)
     expect(page.sentence).toEqual({ pronoun: 'můj', noun: 'dítě', caseId: 'nom', number: 'pl', lead: 'To jsou', end: '.' })
     page.enter(0, 'má')
@@ -121,6 +121,42 @@ describe('a wrong field’s answer line', () => {
     expect(page.answerLines).toEqual([[], []])
     page.enter(0, 'moji')
     expect(page.answerLines).toEqual([[], []])
+  })
+})
+
+describe('a noun with a dual form and a plain one: noha, nohama / nohami in the instrumental plural', () => {
+  const instrumentalPlural = { cells: ['ins-pl'] }
+
+  it('pairs mýma with nohama and mými with nohami, never a mix, and puts the preposition before the dual form: s mýma, se svýma', () => {
+    const { page } = pageOf([noha, mluvitS], instrumentalPlural)
+    expect(page.sentence).toMatchObject({ pronoun: 'můj', lead: 'Mluvím s' })
+    page.enter(1, 'nohami')
+    page.enter(0, 'mýma')
+    expect(page.fields).toEqual([
+      { state: 'wrong', acceptedForms: ['mými'] },
+      { state: 'correct', acceptedForms: ['nohama', 'nohami'] },
+    ])
+    expect(page.answerLines).toEqual([[{ kind: 'form', value: 'mými' }], []])
+    expect(pageOf([noha, mluvitS], instrumentalPlural, SVŮJ).page.sentence).toMatchObject({ pronoun: 'svůj', lead: 'Mluví se' })
+  })
+
+  it('has a dual chip and an ⓘ after mýma, tvýma and svýma, and the noun’s nohama', () => {
+    const lineOf = (random: () => number) => {
+      const { page } = pageOf([noha, mluvitS], instrumentalPlural, random)
+      page.checkAll(['', ''])
+      return page.answerLines
+    }
+    const dual = (value: string) => [
+      { kind: 'form', value },
+      { kind: 'remark', code: 'dual' },
+      { kind: 'explain', value },
+    ]
+    expect(lineOf(MŮJ)).toEqual([
+      [...dual('mýma'), { kind: 'form', value: 'mými' }],
+      [...dual('nohama'), { kind: 'form', value: 'nohami' }],
+    ])
+    expect(lineOf(TVŮJ)[0]).toEqual([...dual('tvýma'), { kind: 'form', value: 'tvými' }])
+    expect(lineOf(SVŮJ)[0]).toEqual([...dual('svýma'), { kind: 'form', value: 'svými' }])
   })
 })
 

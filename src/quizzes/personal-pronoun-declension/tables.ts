@@ -22,8 +22,9 @@ export interface PersonalPronounTable {
   readonly genders: readonly string[]
   /**
    * Its variants in `form`, in the table's order: the case and the number, agreeing with the noun's gender, or with its
-   * plural gender in the plural, without a preposition or after one (a case with one list gives it either way). Throws
-   * for a gender it does not know.
+   * plural gender in the plural, without a preposition or after one (a case with one list gives it either way). It has
+   * no dual form: a `form` that agrees with a dual form gets the plain ones (`jimi`, `nimi`). Throws for a gender it
+   * does not know.
    */
   forms(form: AgreementForm<GoverningCase>, afterPreposition: boolean): readonly PronounVariant[]
 }

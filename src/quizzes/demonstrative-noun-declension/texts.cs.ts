@@ -30,6 +30,10 @@ export const cs: Record<DemonstrativeNounTextKey, string> = {
   'filters.clearAll': 'Zrušit výběr',
   'filters.done': 'Hotovo',
 
+  'remark.dual': 'duál',
+  'explanation.open': 'Vysvětlit tento tvar',
+  'explanation.close': 'Zavřít',
+
   'meter.pronouns': 'Správné tvary ukazovacích zájmen',
   'meter.nouns': 'Správné tvary podstatných jmen',
   'meter.sentences': 'Zcela správné věty',

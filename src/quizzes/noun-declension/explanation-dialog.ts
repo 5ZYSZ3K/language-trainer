@@ -18,6 +18,25 @@ export function remarkChip(code: NounRemarkCode): HTMLElement {
 }
 
 /**
+ * The ⓘ after a form with remarks, labelled `label` for a screen reader (`explanation.open`, which the quiz's texts
+ * relabel on a language switch), which `open`s its explanation. Out of the Tab order, so Enter and Tab keep moving
+ * between the fields, and it does not take the focus when clicked either: the dialog gives it back to the field the
+ * learner was in.
+ */
+export function explainButton(label: string, open: () => void): HTMLButtonElement {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.className = 'explain'
+  button.tabIndex = -1
+  button.textContent = 'ⓘ'
+  button.dataset.i18nLabel = 'explanation.open'
+  button.setAttribute('aria-label', label)
+  button.addEventListener('mousedown', (event) => event.preventDefault())
+  button.addEventListener('click', open)
+  return button
+}
+
+/**
  * Builds the dialog an ⓘ opens inside `dialog` (a `<dialog>` the quiz put in its area): the variant with its chips as
  * the title, then what `explanationOf` gives (the shared explanation of each remark that has one, then the noun's own),
  * inserted as the HTML it is written in, since these are the owner's own bundled texts. It is filled in the UI language

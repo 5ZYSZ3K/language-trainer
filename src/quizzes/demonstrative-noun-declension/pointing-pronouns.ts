@@ -85,6 +85,10 @@ const pointingPronounsMap = {
   },
 } as const;
 
+// Paired body parts (noha, ruka, oko, ucho) keep the old dual in the instrumental plural,
+// and the pronoun follows it: těma nohama, těma rukama. Other cases use the plural.
+const dualInstrumentalPronoun = "těma";
+
 export type GrammarCase = keyof typeof pointingPronounsMap;
 export type GrammarNumber = keyof (typeof pointingPronounsMap)[GrammarCase];
 export type GrammarGender =
@@ -94,9 +98,12 @@ export function pointingPronoun(
   grammarCase: GrammarCase,
   grammarNumber: GrammarNumber,
   grammarGender: GrammarGender,
+  dual = false,
 ) {
   const pronoun =
-    pointingPronounsMap[grammarCase][grammarNumber][grammarGender];
+    dual && grammarCase === "instrumentál" && grammarNumber === "plural"
+      ? dualInstrumentalPronoun
+      : pointingPronounsMap[grammarCase][grammarNumber][grammarGender];
   if (!pronoun) throw new Error("Wrong input data!");
   return pronoun;
 }

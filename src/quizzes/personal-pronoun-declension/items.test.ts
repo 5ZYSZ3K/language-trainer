@@ -55,13 +55,27 @@ describe('personalPronounContract', () => {
     ])
   })
 
-  it('refuses a noun as demonstratives with nouns does: no prompt or gender, cells out of order or with remarks', () => {
+  it('refuses a noun as demonstratives with nouns does: no prompt or gender, cells out of order or with a remark other than dual', () => {
     expect(check({ ...noun, prompt: ' ' })).toEqual(['missing prompt'])
     expect(check({ ...noun, gender: undefined })).toEqual(['gender must be text'])
     expect(check({ ...noun, cells: [] })).toEqual(['no cells'])
     expect(check({ ...noun, cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'dítěti', remarks: ['non-final'] }] }] })).toEqual([
-      'cell dat-sg has a variant with remarks, which this quiz type does not show',
+      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps only dual)',
     ])
+  })
+
+  it('accepts a noun variant with the dual remark, which its dataset keeps as the others do, though the page shows no noun form', () => {
+    expect(
+      check({
+        ...noun,
+        prompt: 'noha',
+        gender: 'ž.',
+        cells: [
+          { id: 'nom-sg', acceptedForms: [{ value: 'noha' }] },
+          { id: 'ins-pl', acceptedForms: [{ value: 'nohama', remarks: ['dual'] }, { value: 'nohami' }] },
+        ],
+      }),
+    ).toEqual([])
   })
 
   it('accepts a noun with several categories or with no category, and a verb with the categories it fits', () => {

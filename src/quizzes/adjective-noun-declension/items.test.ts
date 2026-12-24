@@ -118,15 +118,40 @@ describe('adjectiveNounContract', () => {
     expect(check({ ...verb, categories: ['person', 'person'] })).toEqual(['the category "person" is there twice'])
   })
 
-  it('refuses a noun whose cells are not noun cells in order, are missing a form, or have remarks', () => {
+  it('refuses a noun whose cells are not noun cells in order, or are missing a form', () => {
     expect(check({ ...noun, cells: [] })).toEqual(['no cells'])
     expect(check({ ...noun, cells: 'x' })).toEqual(['cells must be a list'])
     expect(check({ ...noun, cells: [noun.cells[1], noun.cells[0]] })[0]).toMatch(/^cell ids must come in the order nom-sg, gen-sg/)
     expect(check({ ...noun, cells: [{ id: '1sg', acceptedForms: [{ value: 'x' }] }] })[0]).toMatch(/^cell ids must be among nom-sg/)
     expect(check({ ...noun, cells: [{ id: 'nom-sg', acceptedForms: [] }] })).toEqual(['no form found for nom-sg'])
-    expect(check({ ...noun, cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'advokátu', remarks: ['non-final'] }] }] })).toEqual([
-      'cell dat-sg has a variant with remarks, which this quiz type does not show',
+  })
+
+  it('accepts a noun variant with the dual remark, in any cell', () => {
+    const noha = {
+      ...noun,
+      prompt: 'noha',
+      gender: 'ž.',
+      cells: [
+        { id: 'nom-sg', acceptedForms: [{ value: 'noha' }] },
+        { id: 'gen-pl', acceptedForms: [{ value: 'noh' }, { value: 'nohou', remarks: ['dual'] }] },
+        { id: 'ins-pl', acceptedForms: [{ value: 'nohama', remarks: ['dual'] }, { value: 'nohami' }] },
+      ],
+    }
+    expect(check(noha)).toEqual([])
+  })
+
+  it('refuses a noun variant with any other remark, with an empty list of them, with dual twice, or whose remarks are not a list of codes', () => {
+    const datSg = (remarks: unknown) => ({ ...noun, cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'dítěti', remarks }] }] })
+    expect(check(datSg(['non-final']))).toEqual([
+      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps only dual)',
     ])
+    expect(check(datSg(['dual', 'meaning']))).toEqual([
+      'cell dat-sg has a variant with the remark meaning, which this quiz type does not keep (it keeps only dual)',
+    ])
+    expect(check(datSg([]))).toEqual(['cell dat-sg has a variant with an empty list of remarks'])
+    expect(check(datSg(['dual', 'dual']))).toEqual(['cell dat-sg has a variant with the remark dual twice'])
+    expect(check(datSg('dual'))).toEqual(['cell dat-sg has a variant whose remarks are not a list of codes'])
+    expect(check(datSg([7]))).toEqual(['cell dat-sg has a variant whose remarks are not a list of codes'])
   })
 
   it('refuses a verb without a verb, with a subject or a preposition that is not text, or with the vocative or no case', () => {

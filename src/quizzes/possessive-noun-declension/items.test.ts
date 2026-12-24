@@ -41,9 +41,20 @@ describe('possessiveNounContract', () => {
     ])
   })
 
-  it('refuses a noun variant with remarks: only the pronoun’s variants have them', () => {
+  it('accepts a noun variant with the dual remark, and refuses any other remark of a noun variant, as demonstratives with nouns does', () => {
+    expect(
+      check({
+        ...noun,
+        prompt: 'noha',
+        gender: 'ž.',
+        cells: [
+          { id: 'nom-sg', acceptedForms: [{ value: 'noha' }] },
+          { id: 'ins-pl', acceptedForms: [{ value: 'nohama', remarks: ['dual'] }, { value: 'nohami' }] },
+        ],
+      }),
+    ).toEqual([])
     expect(check({ ...noun, cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'dítěti', remarks: ['non-final'] }] }] })).toEqual([
-      'cell dat-sg has a variant with remarks, which this quiz type does not show',
+      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps only dual)',
     ])
   })
 

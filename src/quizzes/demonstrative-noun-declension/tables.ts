@@ -10,7 +10,8 @@ export interface DemonstrativeTable {
   readonly genders: readonly string[]
   /**
    * Its form in `form`: the case and the number, agreeing with the noun's gender, or with its plural gender in the
-   * plural. Throws for a gender it does not know.
+   * plural, and its dual form in the instrumental plural if `form` agrees with a dual form (`těma nohama`). Throws for a
+   * gender it does not know.
    */
   form(form: AgreementForm<GoverningCase>): string
 }

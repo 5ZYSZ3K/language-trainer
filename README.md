@@ -299,28 +299,35 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   A noun's gender is the noun dataset's, `pluralGender` is the noun list's `plural-gender` (only when it is given), its
   `categories` are the noun list's, in its order (an empty list for a noun with no category), and its `cells` are its
   noun dataset cells, every case included, without the variants marked `non-final` (the noun ends the phrase, so
-  *advokát*'s `dat-sg` is just `advokátovi`) and without any remark (this quiz shows none). A noun has no adjectives of
-  its own: an adjective is an item, with whichever of `categories` and `nouns` its entry of the adjective list has, as
-  the entry has them, and the page draws a round's adjective among the adjective items that fit the round's noun. A
-  verb's `forms` hold one form per person: the verb dataset's first variant, unless the entry names another. A verb
-  has `categories`, between its `case` and its `forms`, only when its governing verb names some: `{ "kind": "verb",
-  "verb": "pomáhat", "case": "dat", "categories": ["person", "animal", "group"], "forms": { … } }`. The contract checks
-  the three shapes (a noun's `categories` must be a list of category ids, none twice; a verb's, where it has them, the
-  same and not empty; an adjective must have `categories`, `nouns` or both, its `categories` as a verb's, its `nouns` a
-  list of text that is not empty and holds none twice), and keeps a noun's key (`noun:<prompt>`), an adjective's
-  (`adjective:<base form>`) and a verb's (`verb:<verb>`, plus `+<preposition>`) apart. A contract sees one item at a
-  time, so what takes both lists is the join's to check: that an adjective's nouns are nouns of the noun list, and that
-  some adjective fits every noun. The adjective forms are not data: the language's adjective declension generator
-  decides them (`src/quizzes/adjective-noun-declension/declension-of-adjectives_with_nouns.ts`, the owner's, for Czech).
+  *advokát*'s `dat-sg` is just `advokátovi`), each other variant in its place, and with no remark but `dual`, which a
+  dual form keeps in any cell (`{ "id": "ins-pl", "acceptedForms": [{ "value": "nohama", "remarks": ["dual"] }, {
+  "value": "nohami" }] }`, and *rameno*'s `ramenou` in `gen-pl` and `loc-pl`): a word that agrees with a dual form has
+  its own dual form in the instrumental plural (*malýma nohama*). Every other remark is dropped, and so is a noun's
+  `explanation`. A noun has no adjectives of its own: an adjective is an item, with whichever of `categories` and
+  `nouns` its entry of the adjective list has, as the entry has them, and the page draws a round's adjective among the
+  adjective items that fit the round's noun. A verb's `forms` hold one form per person: the verb dataset's first
+  variant, unless the entry names another. A verb has `categories`, between its `case` and its `forms`, only when its
+  governing verb names some: `{ "kind": "verb", "verb": "pomáhat", "case": "dat", "categories": ["person", "animal",
+  "group"], "forms": { … } }`. The contract checks the three shapes (a noun's `categories` must be a list of category
+  ids, none twice; a noun's variant may have no remark but `dual`, and that once, so `non-final`, `meaning` or an
+  empty list of remarks is refused; a verb's `categories`, where it has them, the same as a noun's and not empty; an
+  adjective must have `categories`, `nouns` or both, its `categories` as a verb's, its `nouns` a list of text that is
+  not empty and holds none twice), and keeps a noun's key (`noun:<prompt>`), an adjective's (`adjective:<base form>`)
+  and a verb's (`verb:<verb>`, plus `+<preposition>`) apart. A contract sees one item at a time, so what takes both
+  lists is the join's to check: that an adjective's nouns are nouns of the noun list, and that some adjective fits
+  every noun. The adjective forms are not data: the language's adjective declension generator decides them
+  (`src/quizzes/adjective-noun-declension/declension-of-adjectives_with_nouns.ts`, the owner's, for Czech),
+  and for a form that agrees with a dual form of the noun its `dual` argument gives the dual form of the instrumental
+  plural, `-ýma` for a hard or a possessive adjective and `-íma` for a soft one (`malýma`, `otcovýma`, `zvláštníma`);
+  in the other cases that form is the plain one (`malých nohou`).
 
   The join writes the file laid out by Prettier and replaced in one step, as the scraper does. It writes nothing,
   lists every problem and exits 1 if a noun of the noun list is not a noun of the noun dataset, has no gender there or
   another gender there; a noun's `categories` is missing, is not a list, holds an id that is not a category (the problem
   names the id and the categories there are) or holds one twice (an empty list stops nothing: it is a noun with no
-  category); a `plural-gender` is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`; a noun's
-  `ins-pl` has a variant with the `dual` remark (the dual is not designed for this quiz yet); a governing verb is not a
-  verb of the verb dataset, or names a variant the verb does not have; a governing verb's `categories` is empty, holds
-  an id that is not a category or holds one twice; or a case other than the vocative has no governing verb. It also
+  category); a `plural-gender` is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`; a governing verb is not a verb of the
+  verb dataset, or names a variant the verb does not have; a governing verb's `categories` is empty, holds an id that is
+  not a category or holds one twice; or a case other than the vocative has no governing verb. It also
   refuses a noun list that is not a list of nouns or names a noun twice, an input dataset item that breaks its own
   contract, and anything it makes that breaks this quiz's contract.
 
@@ -329,11 +336,15 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   `nouns` is empty, is not a list of text or holds a value twice; a category id is not a category; an adjective names a
   noun that is not in the noun list; an adjective cannot be declined (the generator throws, or gives no form) in some
   form of a noun it fits; or no adjective fits a noun (`noun "dítě" has no adjective that fits it`). An adjective is
-  declined once in each distinct form of the nouns it fits, a case, a number, a gender and a plural gender, not once
-  per noun, and one that fails is listed once, with the first such form and the first noun that has it (`adjective
-  "rychle" cannot be declined in nom-sg of the noun "advokát": Not an adjective`). Every problem of an adjective is
-  listed: one whose `categories` or `nouns` have a problem is still checked against the nouns, by what can be read of
-  them.
+  declined once in each distinct form of the nouns it fits, a case, a number, a gender, a plural gender and whether it
+  agrees with a dual form, not once per noun. A cell gives its plain form, and its dual one too where it has a dual
+  form: one of each for a cell with both kinds of variant (*noha*'s `nohama / nohami`), and for one of dual forms only
+  (*ruka*'s `rukama`), since the page declines the adjective in its plain form there too, to see where the dual changes
+  it (`malýma`, but `malých`). So a generator with no dual form, or no plain one, stops the join. One that fails is
+  listed once, with the first such form and the first noun that has it (`adjective "rychle" cannot be declined in nom-sg
+  of the noun "advokát": Not an adjective`; a dual form is named after its cell, `ins-pl (dual) of the noun "noha"`).
+  Every problem of an adjective is listed: one whose `categories` or `nouns` have a problem is still checked against the
+  nouns, by what can be read of them.
 
   The join **only warns** about a **gap**: for each case a governing verb can be followed by, the nouns that have a
   form in that case but no governing verb of the case that fits them, so that no sentence ever asks them in it. A gap
@@ -359,34 +370,40 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   Its items are the nouns, in noun list order, then the verbs, in module order. A noun is `{ "kind": "noun", "prompt":
   "dítě", "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "cells": [ … ] }`: the noun of adjectives with
   nouns without its vocative cells (`voc-sg`, `voc-pl`), because this quiz never asks them;
-  its `non-final` variants and every remark are dropped, as there. A verb is exactly the verb item of adjectives with
-  nouns. The contract checks both shapes (a noun with a vocative cell is refused) and keeps a noun's key apart from a
-  verb's, as there. The pronoun's forms are not data: the language's demonstrative pronoun table decides them
-  (`src/quizzes/demonstrative-noun-declension/pointing-pronouns.ts`, the owner's, used as it is, for Czech).
+  its `non-final` variants and every remark but `dual` are dropped, as there. A verb is exactly the verb item of
+  adjectives with nouns. The contract checks both shapes as there (a noun with a vocative cell is refused) and keeps a
+  noun's key apart from a verb's, as there. The pronoun's forms are not data: the language's demonstrative pronoun
+  table decides them (`src/quizzes/demonstrative-noun-declension/pointing-pronouns.ts`, the owner's, used as it is, for
+  Czech). Like the adjective declension generator, it has a dual instrumental plural entry and a `dual` argument, for a
+  form that agrees with a dual form of the noun: `těma`, in every gender, and the plain forms in the other cases.
 
   The join writes the file as the other join does. It writes nothing, lists every problem and exits 1 on the refusals
   of adjectives with nouns that are not about adjectives: a noun of the noun list that is not a noun of the noun
   dataset, has no gender there or another gender there; a noun's `categories` that is missing, is not a list, holds an
   id that is not a category or holds one twice; a `plural-gender` that is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`;
-  a noun's `ins-pl` with a variant with the `dual` remark; a governing verb that is not a verb of the verb dataset, or
-  names a variant the verb does not have; a governing verb's `categories` that is empty, holds an id that is not a
-  category or holds one twice; a case other than the vocative with no governing verb; a noun list that is not a list of
-  nouns or names a noun twice; an input dataset item that breaks its own contract; and anything it makes that breaks
-  this quiz's contract. It also refuses a noun one of whose cells the table gives no form for. It only warns about the
-  gaps adjectives with nouns warns about, in the same words.
+  a governing verb that is not a verb of the verb dataset, or names a variant the verb does not have; a governing
+  verb's `categories` that is empty, holds an id that is not a category or holds one twice; a case other than the
+  vocative with no governing verb; a noun list that is not a list of nouns or names a noun twice; an input dataset item
+  that breaks its own contract; and anything it makes that breaks this quiz's contract. It also refuses a noun one of
+  whose cells the table gives no form for: its plain form, and its dual one where the cell has a dual form (`noun
+  "noha": the demonstrative pronoun has no form in ins-pl (dual)`), the plain one even in a cell of dual forms only
+  (*ruka*'s `rukama`), since the page declines the pronoun in it there too, as in adjectives with nouns. So a table
+  with no dual form stops the join. It only warns about the gaps adjectives with nouns warns about, in the same words.
 - **Personal pronouns** (`data/cs/language-trainer/personal-pronoun-declension.json`, `manual: true`): a joined dataset
   too, made by `npm run join:cs:personal-pronouns` from the same inputs as demonstratives with nouns.
 
   Its items are the nouns, in noun list order, then the verbs, in module order. A noun is exactly the noun of
-  demonstratives with nouns: its `categories`, no vocative cells, no `non-final` variants and no
-  remarks. A verb is the verb item of adjectives with nouns, except that a reflexive verb, one whose prompt's last word
-  is `se` or `si`, keeps that particle apart from its forms, so that a sentence can put it second
-  (`Advokáta se bojím.`): `{ "kind": "verb", "verb": "bát se", "reflexive": "se", "case": "gen", "forms": { "1sg":
-  "bojím", "2sg": "bojíš", … } }`. The join cuts the particle off the end of every form. The contract checks both shapes
-  (a noun with a vocative cell is refused, and so is a `reflexive` that is not the last word of a reflexive verb, or a
-  reflexive verb without one) and keeps a noun's key apart from a verb's, as there. The pronoun's forms are not data:
-  the language's personal pronoun table decides them (`src/quizzes/personal-pronoun-declension/base-pronouns.ts`, the
-  owner's, used as it is, for Czech).
+  demonstratives with nouns: its `categories`, no vocative cells, no `non-final` variants and no remark but `dual`,
+  which the page never shows (the learner does not type the noun). A verb is the verb item of adjectives with nouns,
+  except that a reflexive verb, one whose prompt's last word is `se` or `si`, keeps that particle apart from its
+  forms, so that a sentence can put it second (`Advokáta se bojím.`): `{ "kind": "verb", "verb": "bát se",
+  "reflexive": "se", "case": "gen", "forms": { "1sg": "bojím", "2sg": "bojíš", … } }`. The join cuts the particle off
+  the end of every form. The contract checks both shapes (a noun with a vocative cell is refused, and so is a
+  `reflexive` that is not the last word of a reflexive verb, or a reflexive verb without one) and keeps a noun's key
+  apart from a verb's, as there. The pronoun's forms are not data: the language's personal pronoun table decides them
+  (`src/quizzes/personal-pronoun-declension/base-pronouns.ts`, the owner's, used as it is, for Czech). It has no dual
+  form: for a form that agrees with a dual form of the noun it gives the plain ones (`jimi`, `nimi`; `jima` and `nima`
+  are colloquial, and used for any plural).
 
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
   demonstratives with nouns, with the personal pronoun's table in the demonstrative pronoun's: a noun one of whose cells
@@ -403,16 +420,18 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   dataset too, made by `npm run join:cs:possessives` from the same inputs as demonstratives with nouns.
 
   Its items are exactly those of demonstratives with nouns: the nouns, in noun list order, with their `categories` and
-  without vocative cells, `non-final` variants or remarks, then the verbs, in module order, each the verb
+  without vocative cells, `non-final` variants or a remark but `dual`, then the verbs, in module order, each the verb
   item of adjectives with nouns. The contract checks both shapes as there (a noun with a vocative cell, or with a
-  remark, is refused) and keeps a noun's key apart from a verb's. The pronoun's forms and their remarks (`mí`, *less
-  common*) are not data: the language's possessive pronoun table decides them
-  (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`, the owner's, used as it is, for Czech).
+  remark other than `dual`, is refused) and keeps a noun's key apart from a verb's. The pronoun's forms and their
+  remarks (`mí`, *less common*) are not data: the language's possessive pronoun table decides them
+  (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`, the owner's, used as it is, for Czech). Like the
+  demonstrative pronoun table, it has a dual instrumental plural entry and a `dual` argument: `ýma` after the stem
+  (`mýma`, `tvýma`, `svýma`), one variant each, in every gender, and the plain forms in the other cases.
 
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
   demonstratives with nouns, with the possessive pronoun table in the demonstrative pronoun's: a noun one of whose cells
-  the table gives no form for, for any of its three pronouns (`svůj` in the nominative too, though no sentence asks
-  it). It only warns about the gaps adjectives with nouns warns about. The four joins share their code
+  the table gives no form for, plain or dual, for any of its three pronouns (`svůj` in the nominative too, though no
+  sentence asks it). It only warns about the gaps adjectives with nouns warns about. The four joins share their code
   (`scripts/joins/sentence.ts`, and `scripts/joins/gaps.ts` for the gaps), and `check-data` runs all four on every
   build.
 - **The report** (`npm run report:cs:sentences`, `scripts/report-sentences.ts`): what the noun list, the adjective
@@ -689,8 +708,8 @@ src/
   quizzes/     one folder per quiz type: contract, score meters, texts, mount (the quiz's DOM)
                (registry in index.ts); noun-declension also holds its filter (pure, tested; the sentence quizzes
                use it too) and the filter dialog, its remark codes with what a checked cell's answer line and the
-               explanation dialog show (pure, tested) and the explanation dialog, and its contract's carry-over hook
-               (pure, tested);
+               explanation dialog show (pure, tested) and the explanation dialog with the ⓘ that opens it (the
+               sentence quizzes of two fields use both too), and its contract's carry-over hook (pure, tested);
                numerals holds its ranges and picking, the version list rules and the numeral generator of each
                learned language (cs.ts), all pure and tested; adjective-noun-declension holds its contract (items.ts:
                a noun, an adjective or a governing verb),
@@ -711,13 +730,19 @@ src/
                (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over
                the noun quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of
                any sentence quiz whatever its round holds, TwoFieldSentencePage, the page of a quiz of two fields that
-               takes what fills the first blank, answerLineOf, a wrong field's answer line of forms and remark chips,
-               variantOf, the quiz's variant of one as an owner's table writes it (TableVariant), and
+               makes dual pairs of what fills the first blank and the noun, agreementOf and agreementsOf, the form of
+               the word that agrees with a noun (AgreementForm), with its plain forms or with its dual forms, and those
+               that agree with a noun's cell, one for its plain forms and one for its dual forms, as it has them,
+               answerLineOf, a wrong field's answer line of forms and remark chips (a quiz of two fields adds an ⓘ
+               after a dual form's), variantOf, the quiz's variant of one as an owner's table writes it
+               (TableVariant), and
                SentencePageHost, what either takes from the shell and the learned language, its preposition rule),
-               all pure and tested, the texts every sentence quiz has (sentence-texts.ts), and the DOM that
+               all pure and tested, the texts every sentence quiz has, and those of the dual that a quiz of two fields
+               has too (sentence-texts.ts), and the DOM that
                draws the page (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its
-               round, mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView, and
-               answerLineNodes, which draws an answer line for that view and for personal pronouns'; filter-dialog.ts);
+               round, mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView, with the noun
+               quiz's explanation dialog, answerLineNodes, which draws an answer line for that view and for personal
+               pronouns', and dualExplainButton, the ⓘ after a dual form; filter-dialog.ts);
                demonstrative-noun-declension is a sentence quiz made of them: its contract (items.ts), the owner's
                Czech demonstrative pronoun table (pointing-pronouns.ts, used as it is), its adapter to the quiz's ids
                (cs.ts) and the tables by language (tables.ts), what fills its first blank (page.ts), all pure and
@@ -801,11 +826,12 @@ typed lists; nothing is discovered dynamically.
   (sentence-page.ts) made of its rules (`TwoFieldSentenceRules`: what fills the first blank, with its base form for a
   noun in a case and its variants in a case and number, each an accepted form with optional remarks, and the cases the
   quiz offers) and its meters; its texts have every `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`,
-  the first field's label, `field.noun` and, for each remark its variants may have, `remark.<code>`, the chip that
-  follows a form with that remark in a wrong field's answer line (the compiler asks for it); its mount builds the page
-  with what it takes from the shell and the learned language (`sentencePageHost`, the preposition rule from
-  `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
-  (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
+  the first field's label, `field.noun`, for each remark its variants may have, `remark.<code>`, the chip that
+  follows a form with that remark in a wrong field's answer line, and the texts of the dual, `DualTextKey`:
+  `remark.dual`, `explanation.open` and `explanation.close`, worded as the noun quiz's (the compiler asks for all of
+  them); its mount builds the page with what it takes from the shell and the learned language (`sentencePageHost`, the
+  preposition rule from `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to
+  `mountTwoFieldSentenceQuiz` (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
   draw (made of the steps in sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its
   own view of the round to `mountSentenceRounds`. Its dataset is a joined dataset (below) whose join is
   `joinSentenceQuiz` (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithoutVocative`
@@ -976,12 +1002,15 @@ still need to be reviewed.
   in the form the word right after it needs, in the sentence as it should read: here the adjective, in its first
   accepted form. So the preposition before the fields takes the form the round's adjective form needs: `Mluvím se ___
   ___.` for `strašný`, `Mluvím s ___ ___.` for `dobrý`, `Bydlím ve ___ ___.` for `starý`, `Bydlím v(e) ___ ___.` for
-  `druhý` in the singular. The adjective's base form is already shown above the sentence, so this gives nothing away.
-  The page never shows a form it isn't sure is right; where both forms are right, it writes the preposition as it is
-  (its non-syllabic form, or its form without e), then `(e)`, with no spaces: `v(e) tvém`, `k(e) tvému`,
-  `před(e) dveřmi`. When the preposition starts the sentence (personal pronouns), only its first letter is capitalised:
-  `K dceři jdu.`, `K(e) hvězdám jdu.`, `Před(e) dveřmi stojím.`. The learner never types the preposition, and the page
-  does not explain the parentheses.
+  `druhý` in the singular. With a noun that has a dual form and a plain one, the first accepted form is the one that
+  makes a dual pair with the noun's first variant (below), the dual one for `noha` (`malýma`), and a checked field never
+  changes it. With today's words the adjective's dual and plain forms take the same preposition (`s malýma`, `s malými`,
+  `se zvláštníma`, `se zvláštními`), and none of them has a SYN2020 row. The adjective's base form is already shown
+  above the sentence, so this gives nothing away. The page never shows a form it isn't sure is right; where both forms
+  are right, it writes the preposition as it is (its non-syllabic form, or its form without e), then `(e)`, with no
+  spaces: `v(e) tvém`, `k(e) tvému`, `před(e) dveřmi`. When the preposition starts the sentence (personal pronouns),
+  only its first letter is capitalised: `K dceři jdu.`, `K(e) hvězdám jdu.`, `Před(e) dveřmi stojím.`. The learner never
+  types the preposition, and the page does not explain the parentheses.
 
   **A non-syllabic preposition** (#27). Its form comes from SYN2020, as a syllabic preposition's does (below, with what
   a *hit* is and the two thresholds): from a table of rows first, and from letter steps before any other word.
@@ -1090,11 +1119,31 @@ still need to be reviewed.
 - The adjective's accepted forms come from the language's adjective declension generator (the round's case and
   number, the noun's gender, and its plural gender in the plural); the noun's are its cell's. The matching rules are
   the usual ones. The special-character buttons and the typing shortcuts work in both fields.
+- **Dual pairs.** A noun's dual form (see the glossary) takes the adjective's dual form in the instrumental plural, from
+  the same generator (`malýma nohama`), and its plain form the plain one (`malými nohami`). A noun variant with the
+  adjective form that agrees with it is a *dual pair* (see the glossary), and a sentence is right only with one of its
+  dual pairs, never a mix: `malými nohama` and `malýma nohami` are wrong. The sentence does not say which sense its noun
+  has, so `noha`, whose instrumental plural is `nohama / nohami`, takes either dual pair, and `ruka`, which has only
+  `rukama`, only `malýma rukama`. The first of the two fields to be checked decides: if it is right, the other field
+  accepts only a form that makes a dual pair with it; if it is wrong, it decides nothing, and the other field accepts
+  any of its forms. With `noha` in the instrumental plural: `malými` ✓, then `nohama` ✗ (answer line `nohami`); `nohama`
+  ✓ checked first, then `malými` ✗ (`malýma`); `malých` ✗ (`malýma / malými`), then `nohama` ✓ or `nohami` ✓; "Check
+  all" on `malýma nohami` checks the fields in their order, the adjective ✓, then the noun ✗ (`nohama`). Where the
+  adjective has one form for both, nothing is paired: in the genitive and the locative plural `malých` goes with `noh`
+  and with `nohou`, `malých` with `nohách` and with `nohou`. The meters do not change: a field that breaks a dual pair
+  counts as wrong, and the sentence is not fully correct.
 - Enter checks the field it is in and moves to the next open field (an empty field is not checked: Enter only moves
   on); when both are checked, Enter starts the next sentence. There is no Check button per field: "Check all" counts
   empty fields as wrong, and "Skip" / "Next sentence" is highlighted the way the verb and noun quizzes highlight theirs.
-  A checked field turns green with a ✓, or red with ✗ and every accepted form joined by ` / `. There are no remark
-  chips.
+  A checked field turns green with a ✓ and nothing else, or red with ✗ and its answer line: the forms that make a dual
+  pair with the form the other field held, if that field decided, or every form if it decided nothing, in the order of
+  the noun's variants (the dual first for `noha`), joined by ` / `.
+- **The dual in an answer line.** Each form with the `dual` remark is followed by a *dual* chip, in the UI language and
+  styled like the noun quiz's (*dual*, *duál*), then an ⓘ: the noun's dual forms in any cell (`noh / nohou` *dual*),
+  and the adjective's where the dual changes it (`malýma` *dual*, but `malých` has none). The ⓘ is outside the Tab
+  order, so Enter and Tab keep moving between the fields; a click or tap opens the noun quiz's explanation dialog, in
+  the UI language, with the form and its chip as the title and the shared explanation of `dual` below it, never a
+  noun's own explanation. Close, Esc or a click outside closes it, and the focus goes back to the field it was in.
 - **Filters.** The Filters button opens a dialog like the noun quiz's: a grid of all 14 forms (7 cases × singular /
   plural), each a checkbox named by its case and number (*3. dative, singular*). A row heading or a column heading
   switches the whole row or column; "Select all" and "Clear all" do what they say. All forms are ticked at first.
@@ -1122,13 +1171,15 @@ still need to be reviewed.
   takes the form the pronoun after it needs, by the preposition rule, as in adjectives with nouns (above); every form
   of `ten` starts with `t` and a vowel, and none that a sentence puts after a non-syllabic preposition has a row (only
   `z to` has, and `z` takes the genitive here), so a non-syllabic preposition always takes its non-syllabic form:
-  `s tím`, `v tom`, `k tomu`, `z toho`; and no form of `ten` has a syllabic preposition's row, so a syllabic
+  `s tím`, `v tom`, `k tomu`, `z toho`, `s těma`; and no form of `ten` has a syllabic preposition's row, so a syllabic
   preposition always takes its form without e: `bez toho`, `od té`, `přes ten`, `před tím`, `nad těmi`.
 - The pronoun's accepted form comes from the language's demonstrative pronoun table: the round's case and number, and
-  the noun's gender, or its plural gender in the plural (`To jsou ty děti`, not `ta děti`). The noun's accepted forms
-  are its cell's.
-- Enter, "Check all", "Skip" / "Next sentence", the answer lines, the matching rules, the special-character buttons
-  and the typing shortcuts work as in adjectives with nouns. There are no remark chips.
+  the noun's gender, or its plural gender in the plural (`To jsou ty děti`, not `ta děti`). With a noun's dual form it
+  is `těma` in the instrumental plural, in every gender, paired as in adjectives with nouns: `těma nohama`,
+  `těmi nohami`, `těma rukama`. The noun's accepted forms are its cell's.
+- Enter, "Check all", "Skip" / "Next sentence", the dual pairs, the answer lines with their *dual* chips and ⓘ (`těma`
+  *dual*, `nohama` *dual*) and the explanation dialog, the matching rules, the special-character buttons and the
+  typing shortcuts work as in adjectives with nouns.
 - **Filters.** The dialog is that of adjectives with nouns with the 12 forms of every case but the vocative (6 cases ×
   singular / plural), all ticked at first; a column heading switches its six. It is applied, remembered per pool and
   checked when read back the same way (of what is read back, only these 12 forms count), and a filter that leaves no
@@ -1205,16 +1256,21 @@ still need to be reviewed.
   grammatical (Czech often prefers `svůj` in the first and second person, but `můj` and `tvůj` are right too), and the
   meaning is not part of the drill.
 - The pronoun's accepted forms come from the language's possessive pronoun table: the round's pronoun, case and number,
-  and the noun's gender, or its plural gender in the plural (`To jsou mé / moje děti`). Both variants of a pair count.
-  The noun's accepted forms are its cell's.
-- A checked field turns green with a ✓, or red with ✗ and every accepted form, in the table's order, joined by ` / `.
-  In the pronoun's answer line a form with remarks is followed by a chip per remark, in the UI language and styled like
-  personal pronouns' (and the noun quiz's): `mí` *less common* `/ moji`, and the same for `tví` and `sví` (`sví` only
-  in the table: no sentence asks `svůj` in the nominative). No other form has one.
+  and the noun's gender, or its plural gender in the plural (`To jsou mé / moje děti`): `mé` and `moje` are both
+  right. With a noun's dual form the instrumental plural is `mýma`, `tvýma` or `svýma`, one variant each, paired as in
+  adjectives with nouns: `mýma nohama`, `mými nohami`. The noun's accepted forms are its cell's.
+- A checked field turns green with a ✓ and nothing else, or red with ✗ and its answer line, as in adjectives with
+  nouns: the forms that make a dual pair with the form the other field held, if it decided, or every form, in the order
+  of the noun's variants and then the table's, joined by ` / `. In the pronoun's answer line a form with remarks is
+  followed by a chip per remark, in the UI language and styled like personal pronouns' (and the noun quiz's): `mí` *less
+  common* `/ moji`, and the same for `tví` and `sví` (`sví` only in the table: no sentence asks `svůj` in the
+  nominative). A dual form is followed by a *dual* chip and an ⓘ, as in adjectives with nouns: `mýma`, `tvýma` and
+  `svýma`, and the noun's. *less common* has no ⓘ, and no other form has a chip.
 - A non-syllabic or syllabic preposition takes the form the pronoun after it needs, in its first accepted form, by the
   preposition rule, as in adjectives with nouns (above): `s mým`, `se svým`, `s tvým`, `ve svém`, `v(e) tvém`,
-  `k mému`, `k(e) tvému`, `ze svého`, `z tvého`. No form of `můj`, `tvůj` or `svůj` has a syllabic preposition's row,
-  so a syllabic one always takes its form without e: `bez mého`, `od svého`, `před tvým`.
+  `k mému`, `k(e) tvému`, `ze svého`, `z tvého`, and before a dual form `s mýma`, `s tvýma`, `se svýma`. No form of
+  `můj`, `tvůj` or `svůj` has a syllabic preposition's row, so a syllabic one always takes its form without e:
+  `bez mého`, `od svého`, `před tvým`.
 - Enter, "Check all", "Skip" / "Next sentence", the matching rules, the filter dialog with its 12 forms (all ticked at
   first), the *The current filters leave nothing to ask for.* line, the special-character buttons and the typing
   shortcuts work as in demonstratives with nouns.

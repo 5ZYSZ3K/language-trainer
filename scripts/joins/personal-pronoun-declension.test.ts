@@ -84,7 +84,7 @@ describe('joinPersonalPronouns', () => {
     ])
   })
 
-  it('makes a noun as demonstratives with nouns does: its categories, no vocative cells, no non-final variants, no remarks', () => {
+  it('makes a noun as demonstratives with nouns does: its categories, no vocative cells, no non-final variants, no remark but dual', () => {
     const [advokátItem, dítěItem] = joinPersonalPronouns(inputs()).items
     expect(advokátItem).toEqual({
       kind: 'noun',
@@ -101,6 +101,10 @@ describe('joinPersonalPronouns', () => {
       categories: ['person'],
       cells: [cell('nom-sg', 'dítě'), cell('nom-pl', 'děti')],
     })
+    // Its dataset keeps a dual form's remark too, though the page never shows the noun's forms.
+    const { items, problems } = joinPersonalPronouns(inputs(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] })))
+    expect(problems).toEqual([])
+    expect(items[0]).toEqual(expect.objectContaining({ cells: [cell('nom-sg', 'noha'), cell('ins-pl', { value: 'nohama', remarks: ['dual'] }, 'nohami')] }))
   })
 
   it('gives a noun its categories as the noun list has them, in its order, and none for a noun with no category', () => {
@@ -212,12 +216,6 @@ describe('joinPersonalPronouns', () => {
       ])
     })
 
-    it("a noun's ins-pl has a variant with the dual remark, which this quiz does not handle yet", () => {
-      expect(problemsOf(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] }))).toEqual([
-        'noun "noha" has a dual variant in ins-pl (nohama), which this quiz does not handle yet',
-      ])
-    })
-
     it('a governing verb is not a verb of the verb dataset, or names a variant the verb does not have', () => {
       const wrong: GoverningVerb[] = [{ verb: 'být', case: 'nom', show: { '3sg': 'jsi' } }, ...governingVerbs.slice(1), { verb: 'pomoct', case: 'dat' }]
       expect(problemsOf({ governingVerbs: wrong })).toEqual([
@@ -266,6 +264,13 @@ describe('joinPersonalPronouns', () => {
       const oddAdvokát = { ...advokát, gender: 'm.' }
       expect(problemsOf({ ...nounListWith({ noun: 'advokát', gender: 'm.', categories: ['person'] }), nouns: { name: 'n', items: [oddAdvokát] } })).toEqual([
         'noun "advokát": the personal pronoun has no form in nom-sg: unknown gender "m."',
+      ])
+    })
+
+    it('the table gives no dual form for a cell where a noun has a dual form, in some position: the problem says it is the dual', () => {
+      const noDual: PersonalPronounTable = { ...czech, forms: (form, afterPreposition) => (form.dual ? [] : czech.forms(form, afterPreposition)) }
+      expect(problemsOf({ ...nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] }), table: noDual })).toEqual([
+        'noun "noha": the personal pronoun has no form in ins-pl (dual) after the verb',
       ])
     })
 

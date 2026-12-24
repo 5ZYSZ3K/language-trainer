@@ -98,6 +98,19 @@ describe('what the ⓘ opens', () => {
     ])
   })
 
+  it('for dual alone on a noun without its own explanation, as in the sentence quizzes: the shared explanation, ending with the word that agrees with a dual form', () => {
+    const agreeing = {
+      en: 'In the instrumental plural, a word that agrees with a dual form takes its own dual form too (<em>malýma nohama</em>, <em>těma rukama</em>).',
+      cs: 'V 7. pádě množného čísla má duálový tvar i přídavné jméno nebo zájmeno, které se s ním shoduje (<em>malýma nohama</em>, <em>těma rukama</em>).',
+    }
+    for (const language of ['en', 'cs'] as const) {
+      const [text, ...others] = explanationOf(['dual'], undefined, language)
+      expect(others, language).toEqual([])
+      expect(text, language).toBe(texts[language]['remark-explanation.dual'])
+      expect(text?.slice(-agreeing[language].length - 1), language).toBe(` ${agreeing[language]}`)
+    }
+  })
+
   it('in the UI language, as the HTML it is written in', () => {
     expect(explanationOf(['dual'], noha, 'cs')).toEqual([texts.cs['remark-explanation.dual'], noha.cs])
     expect(explanationOf(['dual'], noha, 'cs')[1]).toBe('<em>nohama</em> o končetinách, <em>nohami</em> o stole.')

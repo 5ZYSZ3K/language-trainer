@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { GOVERNING_CASES } from '../adjective-noun-declension/sentence-items'
+import { nounNumbers } from '../noun-declension/cells'
 import { PERSONAL_PRONOUN_TABLES } from './tables'
 
 const LESS_COMMON = 'less-commonly-used'
@@ -35,6 +37,16 @@ describe('the Czech personal pronoun table, as the quiz looks it up', () => {
     expect(czech.forms({ caseId: 'nom', number: 'pl', gender: 's.', pluralGender: 'ž.' }, false)).toEqual([{ value: 'ony' }])
     expect(czech.forms({ caseId: 'nom', number: 'pl', gender: 's.' }, false)).toEqual([{ value: 'ona' }])
     expect(czech.forms({ caseId: 'nom', number: 'sg', gender: 's.', pluralGender: 'ž.' }, false)).toEqual([{ value: 'ono' }])
+  })
+
+  it('has no dual form: a form that agrees with a dual form gets the plain ones, jimi and nimi', () => {
+    for (const caseId of GOVERNING_CASES)
+      for (const number of nounNumbers)
+        for (const gender of czech.genders)
+          for (const afterPreposition of [false, true])
+            expect(czech.forms({ caseId, number, gender, dual: true }, afterPreposition)).toEqual(czech.forms({ caseId, number, gender }, afterPreposition))
+    expect(czech.forms({ caseId: 'ins', number: 'pl', gender: 'ž.', dual: true }, false)).toEqual([{ value: 'jimi' }])
+    expect(czech.forms({ caseId: 'ins', number: 'pl', gender: 'ž.', dual: true }, true)).toEqual([{ value: 'nimi' }])
   })
 
   it('knows the four genders the noun dataset words, and throws for any other', () => {

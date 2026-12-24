@@ -29,7 +29,8 @@ function pronounOf(pronoun: string): PossessivePronoun {
 
 /**
  * Czech `můj`, `tvůj`, `svůj`. In the plural each agrees with the noun's plural gender, if it has one (`mé / moje děti`
- * for `dítě`, which is neuter).
+ * for `dítě`, which is neuter), and in the instrumental plural with a dual form of the noun in its dual form (`mýma
+ * nohama`).
  */
 export const czechPossessives: PossessiveTable = {
   pronouns: PRONOUNS,
@@ -37,7 +38,7 @@ export const czechPossessives: PossessiveTable = {
   genders: CZECH_GENDERS,
   forms(pronoun, form) {
     const { grammarCase, grammarNumber, grammarGender }: TableKeys = czechKeysOf(form)
-    const variants: readonly TableVariant<PossessiveRemark>[] = possessivePronoun(pronounOf(pronoun), grammarCase, grammarNumber, grammarGender)
+    const variants: readonly TableVariant<PossessiveRemark>[] = possessivePronoun(pronounOf(pronoun), grammarCase, grammarNumber, grammarGender, form.dual)
     return variants.map(variantOf)
   },
 }

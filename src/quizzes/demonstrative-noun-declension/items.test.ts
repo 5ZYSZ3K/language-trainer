@@ -66,13 +66,27 @@ describe('demonstrativeNounContract', () => {
     ])
   })
 
-  it('refuses a noun whose cells are out of order, are missing a form, or have remarks', () => {
+  it('refuses a noun whose cells are out of order, are missing a form, or have a remark other than dual', () => {
     expect(check({ ...noun, cells: [] })).toEqual(['no cells'])
     expect(check({ ...noun, cells: [noun.cells[1], noun.cells[0]] })[0]).toMatch(/^cell ids must come in the order nom-sg, gen-sg/)
     expect(check({ ...noun, cells: [{ id: 'nom-sg', acceptedForms: [] }] })).toEqual(['no form found for nom-sg'])
     expect(check({ ...noun, cells: [{ id: 'dat-sg', acceptedForms: [{ value: 'dítěti', remarks: ['non-final'] }] }] })).toEqual([
-      'cell dat-sg has a variant with remarks, which this quiz type does not show',
+      'cell dat-sg has a variant with the remark non-final, which this quiz type does not keep (it keeps only dual)',
     ])
+  })
+
+  it('accepts a noun variant with the dual remark, as adjectives with nouns does', () => {
+    expect(
+      check({
+        ...noun,
+        prompt: 'noha',
+        gender: 'ž.',
+        cells: [
+          { id: 'nom-sg', acceptedForms: [{ value: 'noha' }] },
+          { id: 'ins-pl', acceptedForms: [{ value: 'nohama', remarks: ['dual'] }, { value: 'nohami' }] },
+        ],
+      }),
+    ).toEqual([])
   })
 
   it('accepts a verb with the categories it fits', () => {

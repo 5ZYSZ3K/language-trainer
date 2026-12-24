@@ -3,7 +3,8 @@ import { advokát, dítě, mluvitS } from '../demonstrative-noun-declension/test
 import type { QuizHost } from '../quiz-type'
 import { PREPOSITION_RULES } from './prepositions'
 import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from './sentence-items'
-import { agreementOf, sentencePageHost, TwoFieldSentencePage, type TwoFieldSentenceRules } from './sentence-page'
+import { agreementOf, agreementsOf, isDualForm, sentencePageHost, TwoFieldSentencePage, type TwoFieldSentenceRules } from './sentence-page'
+import { noha, ruka } from './test-support'
 
 describe('what a sentence quiz’s page takes from outside', () => {
   const hostOf = (language: string) =>
@@ -32,6 +33,48 @@ describe('the form of the word that agrees with a noun', () => {
     const form = agreementOf(advokát, 'loc', 'sg')
     expect(form).toEqual({ caseId: 'loc', number: 'sg', gender: 'm. živ.' })
     expect(form.pluralGender).toBeUndefined()
+  })
+
+  it('says it agrees with a dual form only when it does: malýma nohama, and malými nohami as with any noun', () => {
+    expect(agreementOf(noha, 'ins', 'pl', true)).toEqual({ caseId: 'ins', number: 'pl', gender: 'ž.', dual: true })
+    expect(agreementOf(noha, 'ins', 'pl')).not.toHaveProperty('dual')
+  })
+})
+
+describe('the forms of the word that agree with a noun’s cell', () => {
+  it('are one, the plain one, for a cell with no dual form, as for any noun: advokátech, nohám', () => {
+    expect(agreementsOf(advokát, 'loc', 'pl')).toEqual([{ caseId: 'loc', number: 'pl', gender: 'm. živ.' }])
+    expect(agreementsOf(noha, 'dat', 'pl')).toEqual([{ caseId: 'dat', number: 'pl', gender: 'ž.' }])
+    expect(agreementsOf(noha, 'dat', 'pl')[0]).not.toHaveProperty('dual')
+  })
+
+  it('are one, the dual one, for a cell of dual forms only: rukama, rukou', () => {
+    expect(agreementsOf(ruka, 'ins', 'pl')).toEqual([{ caseId: 'ins', number: 'pl', gender: 'ž.', dual: true }])
+    expect(agreementsOf(ruka, 'gen', 'pl')).toEqual([{ caseId: 'gen', number: 'pl', gender: 'ž.', dual: true }])
+  })
+
+  it('are one of each for a cell with both, in the order of its variants: nohama / nohami, noh / nohou', () => {
+    const plain = { number: 'pl', gender: 'ž.' }
+    const dual = { ...plain, dual: true }
+    expect(agreementsOf(noha, 'ins', 'pl')).toEqual([
+      { caseId: 'ins', ...dual },
+      { caseId: 'ins', ...plain },
+    ])
+    expect(agreementsOf(noha, 'gen', 'pl')).toEqual([
+      { caseId: 'gen', ...plain },
+      { caseId: 'gen', ...dual },
+    ])
+    expect(agreementsOf(ruka, 'loc', 'pl')).toEqual([
+      { caseId: 'loc', ...dual },
+      { caseId: 'loc', ...plain },
+    ])
+  })
+})
+
+describe('a noun’s dual form', () => {
+  it('is a variant with the dual remark, and only that', () => {
+    expect(isDualForm({ value: 'nohama', remarks: ['dual'] })).toBe(true)
+    expect(isDualForm({ value: 'nohami' })).toBe(false)
   })
 })
 

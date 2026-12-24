@@ -74,6 +74,14 @@ describe('the texts of demonstrativeNounDeclension', () => {
     expect(formText((key) => texts.cs[key]!, 'ins', 'pl')).toBe('7. pád – instrumentál, množné číslo')
   })
 
+  it('words the dual’s chip, the label of its ⓘ and the Close of its dialog as the noun quiz does, in each UI language', () => {
+    for (const language of UI_LANGUAGES) {
+      for (const key of ['remark.dual', 'explanation.open', 'explanation.close'] as const) {
+        expect(texts[language][key], `${language} ${key}`).toBe(nounDeclension.texts[language][key])
+      }
+    }
+  })
+
   it('does not reuse a key of the shared type-in texts, which its area is filled in together with', () => {
     for (const language of UI_LANGUAGES) {
       const shared = Object.keys(uiTexts[language])

@@ -49,6 +49,22 @@ describe('the Czech possessive pronoun table, as the quiz looks it up', () => {
     expect(czech.forms('můj', { caseId: 'nom', number: 'pl', gender: 'm. živ.' })).toEqual([{ value: 'mí', remarks: [LESS_COMMON] }, { value: 'moji' }])
   })
 
+  it('gives mýma, tvýma and svýma, one variant each, in the instrumental plural, in every gender, for a form that agrees with a dual form', () => {
+    const dual = czech.pronouns.map((pronoun) => czech.genders.map((gender) => czech.forms(pronoun, { caseId: 'ins', number: 'pl', gender, dual: true })))
+    expect(dual).toEqual([Array(4).fill([{ value: 'mýma' }]), Array(4).fill([{ value: 'tvýma' }]), Array(4).fill([{ value: 'svýma' }])])
+  })
+
+  it('gives the plain forms everywhere else, whether or not the form agrees with a dual form: mých nohou', () => {
+    for (const pronoun of czech.pronouns)
+      for (const caseId of GOVERNING_CASES)
+        for (const number of nounNumbers) {
+          if (caseId === 'ins' && number === 'pl') continue
+          for (const gender of czech.genders)
+            expect(czech.forms(pronoun, { caseId, number, gender, dual: true })).toEqual(czech.forms(pronoun, { caseId, number, gender }))
+        }
+    expect(czech.forms('můj', { caseId: 'gen', number: 'pl', gender: 'ž.', dual: true })).toEqual([{ value: 'mých' }])
+  })
+
   it('knows the four genders the noun dataset words, and throws for any other, or for a pronoun it does not have', () => {
     expect(czech.genders).toEqual(['m. živ.', 'm. neživ.', 'ž.', 's.'])
     expect(() => czech.forms('můj', { caseId: 'nom', number: 'sg', gender: 'm.' })).toThrow(/gender/)

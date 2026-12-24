@@ -1,3 +1,4 @@
+import type { Variant } from '../../core/cell'
 import { CATEGORIES } from './categories'
 import type { AdjectiveItem, GoverningCase, GoverningVerbItem, SentenceNounItem } from './items'
 
@@ -11,8 +12,11 @@ import type { AdjectiveItem, GoverningCase, GoverningVerbItem, SentenceNounItem 
  */
 export const KNOWN_CATEGORIES = `the categories are ${CATEGORIES.join(', ')}`
 
-const cells = (forms: Record<string, string | string[]>) =>
-  Object.entries(forms).map(([id, values]) => ({ id, acceptedForms: [values].flat().map((value) => ({ value })) }))
+const cells = (forms: Record<string, string | (string | Variant)[]>) =>
+  Object.entries(forms).map(([id, values]) => ({ id, acceptedForms: [values].flat().map((value) => (typeof value === 'string' ? { value } : value)) }))
+
+/** A dual form, a variant with the `dual` remark, as the noun dataset marks it and the joins keep it. */
+const dual = (value: string): Variant => ({ value, remarks: ['dual'] })
 
 export const advokát: SentenceNounItem = {
   kind: 'noun',
@@ -53,6 +57,57 @@ export const zdraví: SentenceNounItem = {
   gender: 's.',
   categories: [],
   cells: cells({ 'nom-sg': 'zdraví', 'gen-sg': 'zdraví', 'dat-sg': 'zdraví', 'acc-sg': 'zdraví', 'voc-sg': 'zdraví', 'loc-sg': 'zdraví', 'ins-sg': 'zdravím' }),
+}
+
+/**
+ * A paired part of the body, with dual forms beside its plain ones in the genitive, the locative and the instrumental
+ * plural (`noh / nohou`, `nohama / nohami`), as the noun dataset has them.
+ */
+export const noha: SentenceNounItem = {
+  kind: 'noun',
+  prompt: 'noha',
+  gender: 'ž.',
+  categories: ['body-part'],
+  cells: cells({
+    'nom-sg': 'noha',
+    'gen-sg': 'nohy',
+    'dat-sg': 'noze',
+    'acc-sg': 'nohu',
+    'voc-sg': 'noho',
+    'loc-sg': 'noze',
+    'ins-sg': 'nohou',
+    'nom-pl': 'nohy',
+    'gen-pl': ['noh', dual('nohou')],
+    'dat-pl': 'nohám',
+    'acc-pl': 'nohy',
+    'voc-pl': 'nohy',
+    'loc-pl': ['nohách', dual('nohou')],
+    'ins-pl': [dual('nohama'), 'nohami'],
+  }),
+}
+
+/** Another, whose genitive and instrumental plural have only a dual form (`rukou`, `rukama`). */
+export const ruka: SentenceNounItem = {
+  kind: 'noun',
+  prompt: 'ruka',
+  gender: 'ž.',
+  categories: ['body-part'],
+  cells: cells({
+    'nom-sg': 'ruka',
+    'gen-sg': 'ruky',
+    'dat-sg': 'ruce',
+    'acc-sg': 'ruku',
+    'voc-sg': 'ruko',
+    'loc-sg': 'ruce',
+    'ins-sg': 'rukou',
+    'nom-pl': 'ruce',
+    'gen-pl': [dual('rukou')],
+    'dat-pl': 'rukám',
+    'acc-pl': 'ruce',
+    'voc-pl': 'ruce',
+    'loc-pl': [dual('rukou'), 'rukách'],
+    'ins-pl': [dual('rukama')],
+  }),
 }
 
 /** An adjective that fits the nouns it names (`nouns`, items or prompts), whatever their categories. */
