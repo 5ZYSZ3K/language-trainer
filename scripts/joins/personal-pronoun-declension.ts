@@ -1,20 +1,18 @@
 import { verbFitsNoun } from '../../src/quizzes/adjective-noun-declension/categories'
-import { GOVERNING_CASES, PERSONS, type Person } from '../../src/quizzes/adjective-noun-declension/sentence-items'
+import { GOVERNING_CASES, type GoverningVerbItem } from '../../src/quizzes/adjective-noun-declension/sentence-items'
 import {
   acceptedPronouns,
   allows,
   PERSONAL_PRONOUN_TABLES,
   personalPronounContract,
   POSITIONS,
-  reflexiveOf,
   type PersonalPronounItem,
   type PersonalPronounTable,
   type Position,
-  type PronounVerbItem,
 } from '../../src/quizzes/personal-pronoun-declension'
 import { gapWarning, hasFormIn, type GapNoun, type GapVerb, type VerbGap } from './gaps'
 import type { Join, JoinResult } from './join'
-import { czechSentenceJoin, joinSentenceQuiz, nounsWithoutVocative, type SentenceJoinInputs, type SentenceVerbRules } from './sentence'
+import { czechSentenceJoin, joinSentenceQuiz, nounsWithPronoun, VERBS_AS_THEY_ARE, type SentenceJoinInputs, type SentenceVerbRules } from './sentence'
 
 export interface PersonalPronounJoinInputs extends SentenceJoinInputs {
   /** The learned language's personal pronoun table, which must give a form for every cell of every noun, in every position. */
@@ -23,18 +21,17 @@ export interface PersonalPronounJoinInputs extends SentenceJoinInputs {
 
 /**
  * The dataset of personal pronouns, joined from the noun list, the noun and verb datasets and the governing verbs (see
- * joinSentenceQuiz): the nouns in noun list order, each without its vocative cells, which
- * this quiz never asks, as demonstratives with nouns makes them; then the verbs in module order, each with
- * a reflexive verb's particle kept apart from its forms. Besides what every sentence quiz's join refuses, nothing is
- * made, and every problem is listed, if the table gives no form for a cell a noun has in some position, a plural gender
- * is not one the table knows, or a reflexive verb's form does not end with its particle.
+ * joinSentenceQuiz): exactly the items of demonstratives with nouns, the nouns in noun list order, then the verbs in
+ * module order. Besides what every sentence quiz's join refuses, nothing is made, and every problem is listed, if the
+ * table gives no form for a cell a noun has in some position, a plural gender is not one the table knows, or a reflexive
+ * verb's form does not end with its particle (see personalPronounContract).
  *
  * Besides what every sentence quiz's join warns about, it warns, one line per case and position, about the nouns that
  * are never asked in a position of a case (see positionGaps).
  */
 export function joinPersonalPronouns({ table, ...inputs }: PersonalPronounJoinInputs): JoinResult<PersonalPronounItem> {
   // A lookup per position: the forms accepted there (at the start, the unstressed forms are not).
-  const nouns = nounsWithoutVocative(table.genders, 'the personal pronoun', (form) =>
+  const nouns = nounsWithPronoun(table.genders, 'the personal pronoun', (form) =>
     POSITIONS.map((position) => ({ values: acceptedPronouns(table, form, position).map(({ value }) => value), where: POSITION_NAMES[position] })),
   )
   return joinSentenceQuiz(inputs, nouns, personalPronounContract, PRONOUN_VERB_RULES)
@@ -81,27 +78,9 @@ export function positionGaps(nouns: readonly GapNoun[], verbs: readonly Position
 const positionGapWarning = (gap: PositionGap): string =>
   gapWarning(gap.nouns, `in ${gap.case} ${POSITION_NAMES[gap.position]}`, (them) => `no governing verb that fits ${them} allows the position`)
 
-/**
- * The governing verbs of personal pronouns: a reflexive verb, one whose prompt's last word is `se` or `si`, has that word
- * as its `reflexive`, cut off the end of every form (`bojím se` → `bojím`), so that a sentence can put it second. The
- * join warns about the gaps of the positions they leave (see positionGaps).
- */
-const PRONOUN_VERB_RULES: SentenceVerbRules<PronounVerbItem> = {
-  make(item, verb, problems) {
-    const particle = reflexiveOf(item.verb)
-    if (particle === undefined) return item
-    const ending = ` ${particle}`
-    const forms = Object.fromEntries(
-      PERSONS.map((person) => {
-        const form = item.forms[person]
-        if (form.endsWith(ending)) return [person, form.slice(0, -ending.length)]
-        problems.push(`${verb}: its ${person}, ${JSON.stringify(form)}, does not end with its reflexive particle ${JSON.stringify(particle)}`)
-        return [person, form]
-      }),
-    ) as Record<Person, string>
-    const { kind, verb: prompt, ...rest } = item
-    return { kind, verb: prompt, reflexive: particle, ...rest, forms }
-  },
+/** The governing verbs of personal pronouns, as they are; the join warns about the gaps of the positions they leave (see positionGaps). */
+const PRONOUN_VERB_RULES: SentenceVerbRules<GoverningVerbItem> = {
+  ...VERBS_AS_THEY_ARE,
   warnings: (nouns, verbs) => positionGaps(nouns, verbs).map(positionGapWarning),
 }
 

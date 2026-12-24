@@ -1,9 +1,9 @@
 import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
 import {
-  GOVERNING_CASE_CELL_IDS,
   isText,
   nounProblems,
+  PERSONS,
   sentenceItemKey,
   sentenceItemProblems,
   type GoverningVerbItem,
@@ -20,49 +20,41 @@ export function reflexiveOf(verb: string): ReflexiveParticle | undefined {
   return (REFLEXIVE_PARTICLES as readonly (string | undefined)[]).includes(last) ? (last as ReflexiveParticle) : undefined
 }
 
-/**
- * A governing verb of this quiz: the governing verb item of the other sentence quizzes, but a reflexive verb's particle
- * is kept apart from its forms, so that a sentence can put it second (`Advokáta se bojím.`).
- */
-export interface PronounVerbItem extends GoverningVerbItem {
-  /** A reflexive verb's particle, the last word of `verb`; its `forms` are without it (`bojím`, not `bojím se`). */
-  reflexive?: ReflexiveParticle
-}
+/** `form`, a form of a reflexive verb, without the particle it ends with: `bojím se` → `bojím`. */
+export const withoutParticle = (form: string, particle: ReflexiveParticle): string => form.slice(0, -` ${particle}`.length)
 
-/** A noun (`SentenceNounItem`, with no vocative cell) or a governing verb. */
-export type PersonalPronounItem = SentenceNounItem | PronounVerbItem
+/** A noun (`SentenceNounItem`; the quiz never asks its vocative cells) or a governing verb. */
+export type PersonalPronounItem = SentenceNounItem | GoverningVerbItem
 
 /**
  * What the quiz needs of an item: a noun (`kind: 'noun'`) or a governing verb (`kind: 'verb'`).
  *
  * A noun is as in demonstratives with nouns: a non-empty `prompt` and `gender`, an optional non-empty `pluralGender`,
  * `categories` (a list of ids of `CATEGORIES`, none twice, empty for a noun with no category), and `cells`: at least
- * one, with ids among the noun quiz's cell ids but the vocative ones, in their order and without repeats, each with at
- * least one variant, whose remarks are those that every sentence quiz keeps (see isSentenceNounRemark). It may have an
- * `explanation`, a non-empty text per UI language, if a variant needs it (see needsOwnExplanation). This page shows
- * none of them.
+ * one, with ids among the noun quiz's cell ids, in their order and without repeats, each with at least one variant,
+ * whose remarks are those that every sentence quiz keeps (see isSentenceNounRemark). It may have an `explanation`, a
+ * non-empty text per UI language, if a variant needs it (see needsOwnExplanation). This page shows none of them.
  *
  * A verb is as in the other sentence quizzes: a non-empty `verb`, an optional non-empty `subject` and `preposition`, a
  * `case` among `GOVERNING_CASES`, optional `categories` (then a non-empty list of ids of `CATEGORIES`, none twice) and
- * `forms`, a non-empty text for each person. A reflexive verb, one whose last word is `se` or `si`, also has that word
- * as its `reflexive`, and no other verb has one. Other properties are ignored.
+ * `forms`, a non-empty text for each person. Every form of a reflexive verb, one whose last word is `se` or `si`, ends
+ * with that particle (`bojím se`), so that a sentence can split it off (see withoutParticle). Other properties are
+ * ignored.
  */
 export const personalPronounContract: Contract<PersonalPronounItem> = {
-  validateItem: (value) =>
-    sentenceItemProblems(value, { noun: (noun) => nounProblems(noun, GOVERNING_CASE_CELL_IDS) }).concat(
-      reflexiveProblems(value),
-    ),
+  validateItem: (value) => sentenceItemProblems(value, { noun: nounProblems }).concat(reflexiveProblems(value)),
   keyOf: sentenceItemKey,
 }
 
-/** A verb's `reflexive`: the last word of its `verb` if that is a reflexive particle, and absent otherwise. */
+/** Every form of a reflexive verb that does not end with its particle. A form that is no text is governingVerbProblems' to say. */
 function reflexiveProblems(value: unknown): string[] {
-  if (!isRecord(value) || value.kind !== 'verb' || !isText(value.verb)) return []
-  const { verb, reflexive } = value
-  const particle = reflexiveOf(verb)
-  if (particle === undefined) {
-    return reflexive === undefined ? [] : [`the verb ${JSON.stringify(verb)} is not reflexive, but has the reflexive particle ${JSON.stringify(reflexive)}`]
-  }
-  if (reflexive === undefined) return [`the reflexive verb ${JSON.stringify(verb)} has no reflexive particle apart from its forms`]
-  return reflexive === particle ? [] : [`reflexive must be ${JSON.stringify(particle)}, the last word of the verb, found ${JSON.stringify(reflexive)}`]
+  if (!isRecord(value) || value.kind !== 'verb' || !isText(value.verb) || !isRecord(value.forms)) return []
+  const particle = reflexiveOf(value.verb)
+  if (particle === undefined) return []
+  const { forms } = value
+  return PERSONS.flatMap((person) => {
+    const form = forms[person]
+    if (!isText(form) || form.endsWith(` ${particle}`)) return []
+    return [`its ${person}, ${JSON.stringify(form)}, does not end with its reflexive particle ${JSON.stringify(particle)}`]
+  })
 }

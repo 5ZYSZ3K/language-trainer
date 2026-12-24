@@ -59,11 +59,9 @@ describe('demonstrativeNounContract', () => {
     expect(check({ ...noun, categories: ['person', 'animal', 'person', 'person'] })).toEqual(['the category "person" is there twice'])
   })
 
-  it('refuses a vocative cell, which this quiz never asks', () => {
+  it('accepts a vocative cell, as every sentence quiz has the same nouns, though this quiz never asks it', () => {
     const vocative = { id: 'voc-sg', acceptedForms: [{ value: 'dítě' }] }
-    expect(check({ ...noun, cells: [noun.cells[0], vocative] })).toEqual([
-      'cell ids must be among nom-sg, gen-sg, dat-sg, acc-sg, loc-sg, ins-sg, nom-pl, gen-pl, dat-pl, acc-pl, loc-pl, ins-pl, found nom-sg, voc-sg',
-    ])
+    expect(check({ ...noun, cells: [noun.cells[0], vocative] })).toEqual([])
   })
 
   it('refuses a noun whose cells are out of order, are missing a form, or have a remark no sentence quiz keeps', () => {

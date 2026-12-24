@@ -91,7 +91,7 @@ describe('joinDemonstrativesWithNouns', () => {
       gender: 's.',
       pluralGender: 'ž.',
       categories: ['person'],
-      cells: [cell('nom-sg', 'dítě'), cell('nom-pl', 'děti')],
+      cells: [cell('nom-sg', 'dítě'), cell('voc-sg', 'dítě'), cell('nom-pl', 'děti')],
     })
     expect(Object.keys(dítěItem!)).toEqual(['kind', 'prompt', 'gender', 'pluralGender', 'categories', 'cells'])
   })
@@ -107,10 +107,10 @@ describe('joinDemonstrativesWithNouns', () => {
     ])
   })
 
-  it('drops the vocative cells, which this quiz never asks, and the non-final variants, and keeps a dual form’s remark', () => {
+  it('keeps the vocative cells, which this quiz never asks, drops the non-final variants, and keeps a dual form’s remark', () => {
     const [advokátItem] = joinDemonstrativesWithNouns(inputs()).items
     expect(advokátItem).toEqual(
-      expect.objectContaining({ cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')] }),
+      expect.objectContaining({ cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('voc-sg', 'advokáte'), cell('nom-pl', 'advokáti'), cell('voc-pl', 'advokáti'), cell('ins-pl', 'advokáty')] }),
     )
     // A dual form keeps its remark and its place in its cell, in the instrumental plural and in any other cell.
     const dualCells = [
@@ -124,7 +124,7 @@ describe('joinDemonstrativesWithNouns', () => {
     expect(items[0]).toEqual(expect.objectContaining({ cells: dualCells }))
   })
 
-  it('keeps a noun’s other remarks and its explanation, but not one that only a vocative variant needs', () => {
+  it('keeps a noun’s other remarks and its explanation, one that only a vocative variant needs too', () => {
     const explanation = { en: 'Another meaning.', cs: 'Jiný význam.' }
     const join = (...cells: ReturnType<typeof cell>[]) => {
       const { items, problems } = joinDemonstrativesWithNouns(inputs({ ...nounListWith({ noun: 'advokát', gender: 'm. živ.', categories: ['person'] }), nouns: { name: 'n', items: [{ ...advokát, explanation, cells }] } }))
@@ -134,7 +134,7 @@ describe('joinDemonstrativesWithNouns', () => {
     const meaning = { value: 'x', remarks: ['meaning'] }
     const kept = [cell('nom-sg', 'advokát', { value: 'y', remarks: ['bookish'] }), cell('nom-pl', 'advokáti', meaning)]
     expect(join(...kept)).toMatchObject({ explanation, cells: kept })
-    expect(join(cell('nom-sg', 'advokát'), cell('voc-sg', 'advokáte', meaning))).not.toHaveProperty('explanation')
+    expect(join(cell('nom-sg', 'advokát'), cell('voc-sg', 'advokáte', meaning))).toHaveProperty('explanation', explanation)
   })
 
   it('reads nothing of a noun list entry but its noun, its genders and its categories: whatever else it holds, the noun is joined without it', () => {

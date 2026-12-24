@@ -7,7 +7,6 @@ import type { GoverningVerb } from '../../src/quizzes/adjective-noun-declension/
 import { czechGoverningVerbs } from '../../src/quizzes/adjective-noun-declension/governing-verbs.cs'
 import {
   GOVERNING_CASES,
-  isGoverningCase,
   isSentenceNounRemark,
   needsOwnExplanation,
   PERSONS,
@@ -104,14 +103,14 @@ const agreementCellName = (cellId: string, form: Pick<AgreementForm, 'dual'>): s
 
 /**
  * The nouns of a sentence quiz whose first blank's word has no vocative (demonstratives with nouns, personal pronouns,
- * possessives with nouns): each without its vocative cells, which the quiz never asks. A noun is refused at the first of
- * its cells where `lookups`, given a form the word takes there (see firstFormProblem), throws or gives a lookup with no
+ * possessives with nouns): each as every sentence quiz has it, its vocative cells too, which these quizzes never ask. A
+ * noun is refused at the first of its other cells where `lookups`, given a form the word takes there (see firstFormProblem), throws or gives a lookup with no
  * form but blanks; `word` names the word in the message (`the demonstrative pronoun`).
  */
-export function nounsWithoutVocative(genders: readonly string[], word: string, lookups: WordLookups): SentenceNounRules<SentenceNounItem> {
+export function nounsWithPronoun(genders: readonly string[], word: string, lookups: WordLookups): SentenceNounRules<SentenceNounItem> {
   return {
     genders,
-    make: ({ cells, ...noun }) => ({ ...noun, cells: cells.filter((cell) => isGoverningCase(partsOf(cell.id)?.caseId)) }),
+    make: (noun) => noun,
     problems(item, noun) {
       const problem = formProblem(item, lookups)
       return problem === undefined ? [] : [`${noun}: ${word} has no form in ${problem}`]
@@ -120,7 +119,7 @@ export function nounsWithoutVocative(genders: readonly string[], word: string, l
 }
 
 /**
- * Where, and why, the first blank's word has no form for `noun` (see nounsWithoutVocative): the first of its forms (see
+ * Where, and why, the first blank's word has no form for `noun` (see nounsWithPronoun): the first of its forms (see
  * firstFormProblem) where `lookups` throws, with its message, or gives a lookup with no form but blanks, with which one
  * it is.
  */

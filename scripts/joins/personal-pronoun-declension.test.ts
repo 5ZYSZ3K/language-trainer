@@ -84,14 +84,14 @@ describe('joinPersonalPronouns', () => {
     ])
   })
 
-  it('makes a noun as demonstratives with nouns does: its categories, no vocative cells, no non-final variants, a dual form’s remark kept', () => {
+  it('makes a noun as demonstratives with nouns does: its categories, its cells, no non-final variants, a dual form’s remark kept', () => {
     const [advokátItem, dítěItem] = joinPersonalPronouns(inputs()).items
     expect(advokátItem).toEqual({
       kind: 'noun',
       prompt: 'advokát',
       gender: 'm. živ.',
       categories: ['person'],
-      cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')],
+      cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('voc-sg', 'advokáte'), cell('nom-pl', 'advokáti'), cell('voc-pl', 'advokáti'), cell('ins-pl', 'advokáty')],
     })
     expect(dítěItem).toEqual({
       kind: 'noun',
@@ -99,7 +99,7 @@ describe('joinPersonalPronouns', () => {
       gender: 's.',
       pluralGender: 'ž.',
       categories: ['person'],
-      cells: [cell('nom-sg', 'dítě'), cell('nom-pl', 'děti')],
+      cells: [cell('nom-sg', 'dítě'), cell('voc-sg', 'dítě'), cell('nom-pl', 'děti')],
     })
     // Its dataset keeps a dual form's remark too, though the page never shows the noun's forms.
     const { items, problems } = joinPersonalPronouns(inputs(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] })))
@@ -118,21 +118,17 @@ describe('joinPersonalPronouns', () => {
     ])
   })
 
-  it("keeps a reflexive verb's particle apart, cut off the end of every form: bát se → bojím, všimnout si → všimnu", () => {
-    const bátSe = verbItem('bát se')
-    expect(bátSe).toEqual({
+  it("keeps a reflexive verb's particle in its forms, as the verb dataset has them: bát se → bojím se", () => {
+    expect(verbItem('bát se')).toEqual({
       kind: 'verb',
       verb: 'bát se',
-      reflexive: 'se',
       case: 'gen',
-      forms: { '1sg': 'bojím', '2sg': 'bojíš', '3sg': 'bojí', '1pl': 'bojíme', '2pl': 'bojíte', '3pl': 'bojí' },
+      forms: { '1sg': 'bojím se', '2sg': 'bojíš se', '3sg': 'bojí se', '1pl': 'bojíme se', '2pl': 'bojíte se', '3pl': 'bojí se' },
     })
-    expect(Object.keys(bátSe!)).toEqual(['kind', 'verb', 'reflexive', 'case', 'forms'])
-    expect(verbItem('všimnout si')).toMatchObject({ reflexive: 'si', forms: { '1sg': 'všimnu', '3pl': 'všimnou' } })
-    expect(verbItem('dívat se')).toMatchObject({ reflexive: 'se', preposition: 'na', forms: { '1sg': 'dívám' } })
+    expect(verbItem('všimnout si')).toMatchObject({ forms: { '1sg': 'všimnu si', '3pl': 'všimnou si' } })
   })
 
-  it('makes any other governing verb exactly as the other sentence quizzes do, without a reflexive particle', () => {
+  it('makes a governing verb exactly as the other sentence quizzes do', () => {
     expect(verbItem('být')).toEqual({
       kind: 'verb',
       verb: 'být',
@@ -157,13 +153,6 @@ describe('joinPersonalPronouns', () => {
     })
     expect(Object.keys(pomáhat!)).toEqual(['kind', 'verb', 'case', 'categories', 'forms'])
     expect(items.filter((item) => item.kind === 'verb' && 'categories' in item)).toEqual([pomáhat])
-  })
-
-  it("keeps a reflexive verb's categories too, before its forms", () => {
-    const withCategories = governingVerbs.map((entry): GoverningVerb => (entry.verb === 'bát se' ? { ...entry, categories: ['person', 'trouble'] } : entry))
-    const bátSe = joinPersonalPronouns(inputs({ governingVerbs: withCategories })).items.find((item) => item.kind === 'verb' && item.verb === 'bát se')
-    expect(bátSe).toMatchObject({ reflexive: 'se', categories: ['person', 'trouble'], forms: { '1sg': 'bojím' } })
-    expect(Object.keys(bátSe!)).toEqual(['kind', 'verb', 'reflexive', 'case', 'categories', 'forms'])
   })
 
   describe('writes nothing, and lists every problem, when', () => {

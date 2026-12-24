@@ -1,5 +1,4 @@
 import type { Contract } from '../../core/contract'
-import { nounDeclensionCellIds } from '../noun-declension/cells'
 import { fitCategoriesProblems, type Category } from './categories'
 import { isText, nounProblems, sentenceItemKey, sentenceItemProblems, type GoverningVerbItem, type SentenceNounItem } from './sentence-items'
 
@@ -56,7 +55,7 @@ export type AdjectiveNounItem = SentenceNounItem | AdjectiveItem | GoverningVerb
 export const adjectiveNounContract: Contract<AdjectiveNounItem> = {
   validateItem: (value) =>
     sentenceItemProblems(value, {
-      noun: (noun) => nounProblems(noun, nounDeclensionCellIds),
+      noun: nounProblems,
       adjective: adjectivePartsProblems,
     }),
   // A noun's and a verb's as in every sentence quiz; an adjective's is its base form.

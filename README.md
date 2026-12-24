@@ -393,14 +393,14 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   governing verbs module, unchanged. It does not read the adjective list.
 
   Its items are the nouns, in noun list order, then the verbs, in module order. A noun is `{ "kind": "noun", "prompt":
-  "dítě", "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "cells": [ … ] }`: the noun of adjectives with
-  nouns without its vocative cells (`voc-sg`, `voc-pl`), because this quiz never asks them;
-  its variants, their remarks and its `explanation` are dropped and kept as there. A verb is exactly the verb item of
-  adjectives with nouns. The contract checks both shapes as there (a noun with a vocative cell is refused) and keeps a
-  noun's key apart from a verb's, as there. The pronoun's forms are not data: the language's demonstrative pronoun
-  table decides them (`src/quizzes/demonstrative-noun-declension/pointing-pronouns.ts`, the owner's, used as it is, for
-  Czech). Like the adjective declension generator, it has a dual instrumental plural entry and a `dual` argument, for a
-  form that agrees with a dual form of the noun: `těma`, in every gender, and the plain forms in the other cases.
+  "dítě", "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "cells": [ … ] }`: exactly the noun of
+  adjectives with nouns, its vocative cells (`voc-sg`, `voc-pl`) too, which this quiz never asks: the cases a quiz
+  offers decide what it asks, not the cells its nouns have. A verb is exactly the verb item of adjectives with nouns.
+  The contract checks both shapes as there and keeps a noun's key apart from a verb's, as there. The pronoun's forms
+  are not data: the language's demonstrative pronoun table decides them
+  (`src/quizzes/demonstrative-noun-declension/pointing-pronouns.ts`, the owner's, used as it is, for Czech). Like the
+  adjective declension generator, it has a dual instrumental plural entry and a `dual` argument, for a form that
+  agrees with a dual form of the noun: `těma`, in every gender, and the plain forms in the other cases.
 
   The join writes the file as the other join does. It writes nothing, lists every problem and exits 1 on the refusals
   of adjectives with nouns that are not about adjectives: a noun of the noun list that is not a noun of the noun
@@ -418,24 +418,21 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
 - **Personal pronouns** (`data/cs/language-trainer/personal-pronoun-declension.json`, `manual: true`): a joined dataset
   too, made by `npm run join:cs:personal-pronouns` from the same inputs as demonstratives with nouns.
 
-  Its items are the nouns, in noun list order, then the verbs, in module order. A noun is exactly the noun of
-  demonstratives with nouns: its `categories`, no vocative cells, and the same variants, remarks and `explanation`. The
-  page shows neither the remarks nor the explanation (the learner does not type the noun), but the remarks decide which
-  variant its sentence is written with. A verb is the verb item of adjectives with nouns,
-  except that a reflexive verb, one whose prompt's last word is `se` or `si`, keeps that particle apart from its
-  forms, so that a sentence can put it second (`Advokáta se bojím.`): `{ "kind": "verb", "verb": "bát se",
-  "reflexive": "se", "case": "gen", "forms": { "1sg": "bojím", "2sg": "bojíš", … } }`. The join cuts the particle off
-  the end of every form. The contract checks both shapes (a noun with a vocative cell is refused, and so is a
-  `reflexive` that is not the last word of a reflexive verb, or a reflexive verb without one) and keeps a noun's key
-  apart from a verb's, as there. The pronoun's forms are not data: the language's personal pronoun table decides them
-  (`src/quizzes/personal-pronoun-declension/base-pronouns.ts`, the owner's, used as it is, for Czech). It has no dual
-  form: for a form that agrees with a dual form of the noun it gives the plain ones (`jimi`, `nimi`; `jima` and `nima`
-  are colloquial, and used for any plural).
+  Its items are the nouns, in noun list order, then the verbs, in module order. Both are exactly those of the other
+  sentence quizzes; this quiz never asks a noun's vocative cells. The page shows neither the remarks nor the
+  explanation (the learner does not type the noun), but the remarks decide which variant its sentence is written with.
+  A reflexive verb, one whose prompt's last word is `se` or `si`, has that particle at the end of its forms (`bojím
+  se`), and the page splits it off when it writes a sentence, to put it second (`Advokáta se bojím.`). So the contract
+  also refuses a reflexive verb with a form that does not end with its particle; it checks the rest, and keeps a
+  noun's key apart from a verb's, as there. The pronoun's forms are not data: the language's personal pronoun table
+  decides them (`src/quizzes/personal-pronoun-declension/base-pronouns.ts`, the owner's, used as it is, for Czech). It
+  has no dual form: for a form that agrees with a dual form of the noun it gives the plain ones (`jimi`, `nimi`;
+  `jima` and `nima` are colloquial, and used for any plural).
 
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
-  demonstratives with nouns, with the personal pronoun's table in the demonstrative pronoun's: a noun one of whose cells
-  the table gives no form for, in any position (at the start, the unstressed forms do not count). It also refuses a
-  reflexive verb whose form, for any person, does not end with its particle.
+  demonstratives with nouns, with the personal pronoun's table in the demonstrative pronoun's: a noun one of whose
+  cells the table gives no form for, in any position (at the start, the unstressed forms do not count). A reflexive
+  verb whose form, for any person, does not end with its particle breaks the contract.
 
   Besides the gaps every sentence quiz's join warns about, this one warns about the gaps of a position: for each case
   and each position that some governing verb of the case allows, the nouns that have a form in the case and a governing
@@ -446,14 +443,13 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
 - **Possessives with nouns** (`data/cs/language-trainer/possessive-noun-declension.json`, `manual: true`): a joined
   dataset too, made by `npm run join:cs:possessives` from the same inputs as demonstratives with nouns.
 
-  Its items are exactly those of demonstratives with nouns: the nouns, in noun list order, with their `categories` and
-  without vocative cells, with the same variants, remarks and `explanation`, then the verbs, in module order, each the
-  verb item of adjectives with nouns. The contract checks both shapes as there (a noun with a vocative cell, or with a
-  remark no sentence quiz keeps, is refused) and keeps a noun's key apart from a verb's. The pronoun's forms and their
-  remarks (`mí`, *less common*) are not data: the language's possessive pronoun table decides them
-  (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`, the owner's, used as it is, for Czech). Like the
-  demonstrative pronoun table, it has a dual instrumental plural entry and a `dual` argument: `ýma` after the stem
-  (`mýma`, `tvýma`, `svýma`), one variant each, in every gender, and the plain forms in the other cases.
+  Its items are exactly those of demonstratives with nouns: the nouns, in noun list order, then the verbs, in module
+  order. The contract checks both shapes as there (a noun with a remark no sentence quiz keeps is refused) and keeps a
+  noun's key apart from a verb's. The pronoun's forms and their remarks (`mí`, *less common*) are not data: the
+  language's possessive pronoun table decides them (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`,
+  the owner's, used as it is, for Czech). Like the demonstrative pronoun table, it has a dual instrumental plural
+  entry and a `dual` argument: `ýma` after the stem (`mýma`, `tvýma`, `svýma`), one variant each, in every gender, and
+  the plain forms in the other cases.
 
   The join writes the file as the others do. It writes nothing, lists every problem and exits 1 on the refusals of
   demonstratives with nouns, with the possessive pronoun table in the demonstrative pronoun's: a noun one of whose cells
@@ -862,8 +858,8 @@ typed lists; nothing is discovered dynamically.
   (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own draw (made of the steps in
   sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its own view of the round to
   `mountSentenceRounds`. Its dataset is a joined dataset (below) whose join is `joinSentenceQuiz`
-  (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithoutVocative` makes the nouns of a
-  quiz without the vocative, from the lookups of its word in a form, one per pronoun or position, and refuses a noun
+  (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithPronoun` checks the nouns of a
+  quiz without the vocative, by the lookups of its word in a form, one per pronoun or position, and refuses a noun
   with a cell where one gives no form) and `SentenceVerbRules` (`VERBS_AS_THEY_ARE` takes the governing verb items as
   they are); a Czech one's `Join` is made by `czechSentenceJoin`. A quiz whose dataset also holds the words of its
   first blank, as adjectives with nouns holds its adjectives, gives the join its `SentenceWordRules` too, which make

@@ -1,11 +1,11 @@
 import type { Cell } from '../../core/cell'
 import type { PrepositionRule } from '../adjective-noun-declension/prepositions'
 import { splitItems } from '../adjective-noun-declension/sentence-draw'
-import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
+import { GOVERNING_CASES, type GoverningCase, type GoverningVerbItem, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
 import { agreementOf, SentenceRoundPage, type AnswerPart, type SentencePageHost } from '../adjective-noun-declension/sentence-page'
 import type { CellFilter } from '../noun-declension/filter'
 import { drawPronounSentence, type PronounDraw } from './draw'
-import type { PersonalPronounItem, PronounVerbItem } from './items'
+import type { PersonalPronounItem } from './items'
 import { acceptedPronouns } from './positions'
 import type { PersonalPronounTable, PronounRemark, PronounVariant } from './tables'
 import { sentenceOf, type PronounSentence } from './word-order'
@@ -26,7 +26,7 @@ export interface PersonalPronounPageDeps extends SentencePageHost {
  */
 export class PersonalPronounPage extends SentenceRoundPage<PronounDraw, GoverningCase> {
   private readonly nouns: SentenceNounItem[]
-  private readonly verbs: PronounVerbItem[]
+  private readonly verbs: GoverningVerbItem[]
   private readonly table: PersonalPronounTable
   private readonly prepositionRule: PrepositionRule
 

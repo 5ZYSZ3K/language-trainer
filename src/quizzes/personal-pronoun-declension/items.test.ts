@@ -16,8 +16,8 @@ const noun = {
 }
 const forms = { '1sg': 'mluvím', '2sg': 'mluvíš', '3sg': 'mluví', '1pl': 'mluvíme', '2pl': 'mluvíte', '3pl': 'mluví' }
 const verb = { kind: 'verb', verb: 'mluvit', preposition: 'o', case: 'loc', forms }
-const bojím = { '1sg': 'bojím', '2sg': 'bojíš', '3sg': 'bojí', '1pl': 'bojíme', '2pl': 'bojíte', '3pl': 'bojí' }
-const bátSe = { kind: 'verb', verb: 'bát se', reflexive: 'se', case: 'gen', forms: bojím }
+const bojímSe = { '1sg': 'bojím se', '2sg': 'bojíš se', '3sg': 'bojí se', '1pl': 'bojíme se', '2pl': 'bojíte se', '3pl': 'bojí se' }
+const bátSe = { kind: 'verb', verb: 'bát se', case: 'gen', forms: bojímSe }
 const check = (value: unknown) => personalPronounContract.validateItem(value)
 
 describe('personalPronounContract', () => {
@@ -31,16 +31,19 @@ describe('personalPronounContract', () => {
     expect(check({ ...verb, subject: 'to' })).toEqual([])
   })
 
-  it('accepts a reflexive verb with its particle apart from its forms', () => {
+  it('accepts a reflexive verb whose every form ends with its particle, the last word of the verb', () => {
     expect(check(bátSe)).toEqual([])
-    expect(check({ ...bátSe, verb: 'všimnout si', reflexive: 'si' })).toEqual([])
+    const všimnuSi = { '1sg': 'všimnu si', '2sg': 'všimneš si', '3sg': 'všimne si', '1pl': 'všimneme si', '2pl': 'všimnete si', '3pl': 'všimnou si' }
+    expect(check({ ...bátSe, verb: 'všimnout si', forms: všimnuSi })).toEqual([])
   })
 
-  it('refuses a reflexive particle that is not the last word of the verb, and a reflexive verb without one', () => {
-    expect(check({ ...bátSe, reflexive: 'si' })).toEqual(['reflexive must be "se", the last word of the verb, found "si"'])
-    expect(check({ ...verb, reflexive: 'se' })).toEqual(['the verb "mluvit" is not reflexive, but has the reflexive particle "se"'])
-    const { reflexive: _reflexive, ...withoutParticle } = bátSe
-    expect(check(withoutParticle)).toEqual(['the reflexive verb "bát se" has no reflexive particle apart from its forms'])
+  it('refuses a reflexive verb with a form that does not end with its particle, which a sentence could not split off', () => {
+    expect(check({ ...bátSe, forms: { ...bojímSe, '1sg': 'bojím', '3pl': 'bojíse' } })).toEqual([
+      'its 1sg, "bojím", does not end with its reflexive particle "se"',
+      'its 3pl, "bojíse", does not end with its reflexive particle "se"',
+    ])
+    // A form that is missing altogether is said once.
+    expect(check({ ...bátSe, forms: { ...bojímSe, '2sg': '' } })).toEqual(['forms has no text for 2sg'])
   })
 
   it('refuses anything that is neither a noun nor a verb', () => {
@@ -48,11 +51,9 @@ describe('personalPronounContract', () => {
     expect(check({ ...noun, kind: 'pronoun' })).toEqual(['kind must be noun or verb, found "pronoun"'])
   })
 
-  it('refuses a vocative cell, which this quiz never asks', () => {
+  it('accepts a vocative cell, as every sentence quiz has the same nouns, though this quiz never asks it', () => {
     const vocative = { id: 'voc-sg', acceptedForms: [{ value: 'dítě' }] }
-    expect(check({ ...noun, cells: [noun.cells[0], vocative] })).toEqual([
-      'cell ids must be among nom-sg, gen-sg, dat-sg, acc-sg, loc-sg, ins-sg, nom-pl, gen-pl, dat-pl, acc-pl, loc-pl, ins-pl, found nom-sg, voc-sg',
-    ])
+    expect(check({ ...noun, cells: [noun.cells[0], vocative] })).toEqual([])
   })
 
   it('refuses a noun as demonstratives with nouns does: no prompt or gender, cells out of order or with a remark no sentence quiz keeps', () => {

@@ -85,7 +85,7 @@ describe('joinPossessivesWithNouns', () => {
       gender: 's.',
       pluralGender: 'ž.',
       categories: ['person'],
-      cells: [cell('nom-sg', 'dítě'), cell('nom-pl', 'děti')],
+      cells: [cell('nom-sg', 'dítě'), cell('voc-sg', 'dítě'), cell('nom-pl', 'děti')],
     })
   })
 
@@ -100,10 +100,10 @@ describe('joinPossessivesWithNouns', () => {
     ])
   })
 
-  it('drops the vocative cells, which this quiz never asks, and the non-final variants, and keeps a dual form’s remark', () => {
+  it('keeps the vocative cells, which this quiz never asks, drops the non-final variants, and keeps a dual form’s remark', () => {
     const [advokátItem] = joinPossessivesWithNouns(inputs()).items
     expect(advokátItem).toEqual(
-      expect.objectContaining({ cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')] }),
+      expect.objectContaining({ cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('voc-sg', 'advokáte'), cell('nom-pl', 'advokáti'), cell('voc-pl', 'advokáti'), cell('ins-pl', 'advokáty')] }),
     )
     const { items, problems } = joinPossessivesWithNouns(inputs(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] })))
     expect(problems).toEqual([])
