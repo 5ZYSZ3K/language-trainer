@@ -178,7 +178,7 @@ describe('verbPageScraper.parse: source material', () => {
       ['poznámky k heslu', []],
     ])
     expect(lines[1]!.html).toMatch(/^moci<sup>/)
-    expect(lines[9]!.html).toBe('tvary <em>můžu</em>, <em>můžou</em> jsou hovorové')
+    expect(lines[9]!.html).toBe('zkušební poznámka o tvarech <em>můžu</em>, <em>můžou</em>')
   })
 
   it('gives a table row the HTML of its value cells, spans included', () => {
@@ -191,7 +191,7 @@ describe('verbPageScraper.parse: source material', () => {
   it('keeps the articles of the lines and of every row, and the dictionary entries', () => {
     const { articles, dictionaryEntries, cellFootnotes } = material(fixture('moct'), 'moct')
     expect(Object.keys(articles).sort()).toEqual(['135', '510', '590'])
-    expect(articles['590']).toMatch(/^<h1>Přechodníky<\/h1>/)
+    expect(articles['590']).toMatch(/^<h1>Zkušební článek 590<\/h1>/)
     expect(cellFootnotes).toEqual({})
     expect(Object.keys(dictionaryEntries)).toEqual(['ssc', 'ssjc'])
     expect(dictionaryEntries.ssjc).toContain('moci')

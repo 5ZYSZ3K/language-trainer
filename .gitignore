@@ -5,3 +5,5 @@ dist/
 .scrape.lock
 .scrape-data.tmp
 .prune-list.tmp
+# The source's own texts, which may not be republished: see docs/research/prirucka-terms-of-reuse.md
+/source-material/

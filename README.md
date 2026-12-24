@@ -45,8 +45,9 @@ hand.
    [`lists/cs/noun-declension.txt`](lists/cs/noun-declension.txt) (the declension table of each) into
    `data/cs/prirucka/noun-declension.json`. Beside each dataset, the scrape keeps the rest of every entry (its
    lines, footnotes and dictionary entries) in `source-material/cs/prirucka/`, for writing remarks and
-   explanations from; the page never ships it. Those files are **committed to `main`** as scraped source data;
-   they are the only copy, so commit them after a scrape.
+   explanations from; the page never ships it. Those files are **not committed**: they are the source's own texts,
+   which may not be republished ([`docs/research/prirucka-terms-of-reuse.md`](docs/research/prirucka-terms-of-reuse.md)).
+   Git ignores them and the owner's machine has the only copy, so back them up outside the repo after a scrape.
 2. **Build.** `npm run build` type-checks, runs `scripts/check-data.ts` (it fails the build on an invalid dataset,
    when no dataset holds any item, or when a sentence quiz cannot use an input of its join; what it only warns about
    is printed and fails nothing), then Vite builds the page into `dist/`. Each dataset with a file is bundled into the
@@ -85,7 +86,7 @@ To put a new version on the site:
 npm run scrape:cs:verbs               # only if a list changed or words are missing
 npm run scrape:cs:nouns               # (one per list)
 npm run build                         # before committing: it checks the data
-git add lists data source-material && git commit   # the lists and the scraped data live in the repo
+git add lists data && git commit      # the lists and the datasets live in the repo; source-material/ does not
 npm run publish-pages                 # commits dist/ to the local gh-pages branch
 git push origin gh-pages
 ```
@@ -181,7 +182,7 @@ adjective list. Commit the list after it.
   explanation (`remark-explanation.<code>`) in the noun quiz's; a missing text is a compile error.
 - **Source material.** Everything an entry says beyond the forms is kept beside its dataset, in two side files under
   `source-material/<language>/<source>/` (outside `data/`, so the page's glob never bundles them and `data/` holds
-  only what the page ships). They are committed and never shipped, and the scraper writes them like the dataset
+  only what the page ships). They are neither committed nor shipped, and the scraper writes them like the dataset
   (laid out by Prettier, replaced in one step). Both have the dataset's envelope.
   - `<quiz type>.json`: `items`, one per word, `{ "prompt": "manžel", "lines": [ { "label": "dělení", "html":
     "man-žel<sup>…</sup>", "footnotes": ["135"] }, { "label": "rod", "html": "m. živ.", "footnotes": [] }, … ],
@@ -498,8 +499,8 @@ adjective list. Commit the list after it.
   quiz type is not registered, a file under `data/` is not provided by any source, a file's envelope does not match
   its location, an item violates its quiz type's contract, two items of one file have the same key (the contract's
   `keyOf`), or no dataset holds any item. A dataset with zero items is valid; its pool shows the "nothing to practise
-  yet" status. A second step checks `source-material/`: a missing side file is fine (it may not have been scraped
-  yet), but a file there that is not a side file of a scraped dataset, or a side file whose envelope does not match
+  yet" status. A second step checks `source-material/`: a missing side file is fine (a fresh clone has
+  none), but a file there that is not a side file of a scraped dataset, or a side file whose envelope does not match
   its location, that has a word which is not an item of its dataset, or (the source-material file) a line or a cell
   leading to an article id that is not a key of its `footnotes`, fails the build like a dataset does. A third step
   checks every joined dataset (the list `JOIN_CHECKS` in `scripts/joins/index.ts`, one check per join): it reports
@@ -654,8 +655,10 @@ among it).
     row.
   - **Dictionary entries** are the hidden `dict_ssc` and `dict_ssjc` blocks, without their title; a dictionary the
     page does not quote has none.
-  - **Tests** read it from whole saved pages of `moct`, `noha`, `manžel` and `bratr` (`fixtures/`). The other saved
-    pages are trimmed to the entry, so their markers lead to articles they do not hold, and only warn.
+  - **Tests** read it from the pages of `moct`, `noha`, `manžel` and `bratr` (`fixtures/`), which have the site's markup
+    and forms but invented examples, notes, dictionary entries and articles: the site's own texts may not be
+    republished. The other saved pages are trimmed to the entry, so their markers lead to articles they do not hold,
+    and only warn.
 - **Politeness.** One request at a time, 30 s timeout, up to 4 retries (the wait before retry n is at least n × 15 s), and
   a pause of 1.5 s by default between one request finishing (answer, error or timeout) and the next one
   starting, so a slow answer never leaves two requests in flight. The requests carry the User-Agent
@@ -718,7 +721,7 @@ lists/<language>/sentence-adjectives.json   a join's input: the adjective list, 
                                       bundled into the page, as inputs of its joins, and no other list is
 data/<language>/<source>/<quiz type>.json   the committed datasets; a joined dataset has no file
 source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.json
-                                      each dataset's committed side files: source material, never shipped
+                                      each dataset's side files: source material, ignored by Git and never shipped
 public/                               .nojekyll only
 src/
   core/        pure, tested logic: matching, typing shortcuts, Round, Scores, Settings (what a quiz remembers per
@@ -797,9 +800,9 @@ scraper/       build-time only, never shipped
   list.ts          the word-list reader (comma-separated entries)
   list-driven.ts   the loop over a word list: fetch, parse, carry over, validate, save after every item
   sources/prirucka/   request policy, adapters, the verb and noun parsers and what they share (page.ts);
-                      fixtures/ holds real pages from prirucka.ujc.cas.cz that the parser tests run against: moct,
-                      noha, manzel and bratr whole, the others trimmed to the entry (so their footnote markers lead
-                      to articles that are not in them)
+                      fixtures/ holds pages from prirucka.ujc.cas.cz that the parser tests run against: moct,
+                      noha, manzel and bratr with invented texts in place of the site's, the others trimmed to the
+                      entry (so their footnote markers lead to articles that are not in them)
 scripts/       check-data.ts: validates data/ and source-material/ before every build, and checks the
                inputs of every join and the items it makes; publish-pages.ts: commits dist/ to the local gh-pages branch
                (tested against a temporary repo); registry.test.ts: checks the registries and the scraper's adapters against
@@ -909,7 +912,8 @@ typed lists; nothing is discovered dynamically.
 
 Other tenses, parts of speech and sources are not designed. Nor are a whole number of a noun that a source restricts
 (*volno* has no plural; #45) and a set phrase with no preposition (*velkou měrou*) in the sentence quizzes (#47).
-Before the first publish, prirucka's terms of reuse still need to be reviewed.
+prirucka's terms of reuse were reviewed in
+[`docs/research/prirucka-terms-of-reuse.md`](docs/research/prirucka-terms-of-reuse.md), which lists what is still to do.
 
 ## Page behaviour in short
 
