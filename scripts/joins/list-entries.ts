@@ -1,7 +1,7 @@
 import { isRecord } from '../../src/core/is-record'
 import { isText } from '../../src/quizzes/adjective-noun-declension/sentence-items'
 
-// How the noun list and the adjective list are walked, by the joins and by the report (scripts/report-sentences.ts), so
+// How the noun list and the adjective list are walked, by the checks of the joins and by the report (scripts/report-sentences.ts), so
 // that they agree on which entries there are. An entry is known by its name, the non-empty text under the key the list
 // is named after (`noun`, `adjective`). What else an entry must hold is each reader's to check.
 
@@ -40,7 +40,7 @@ export function listEntries(list: readonly unknown[], what: string): (NamedEntry
 }
 
 /**
- * How a join words an entry it cannot tell from the others: `noun list entry 3 must be an object with <parts>`, `noun
+ * How check-data words an entry it cannot tell from the others: `noun list entry 3 must be an object with <parts>`, `noun
  * list entry 3 has no noun`, `noun "pes" is in the noun list twice`. `parts` is what an entry of the list holds.
  */
 export function faultyEntryProblem({ number, name, fault }: FaultyEntry, what: string, parts: string): string {

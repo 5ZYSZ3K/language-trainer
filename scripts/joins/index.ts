@@ -1,10 +1,10 @@
-import { czechAdjectivesWithNouns } from './adjective-noun-declension'
-import { czechDemonstrativesWithNouns } from './demonstrative-noun-declension'
-import { czechPersonalPronouns } from './personal-pronoun-declension'
-import { czechPossessivesWithNouns } from './possessive-noun-declension'
-import type { Join } from './join'
+import { czechAdjectivesCheck } from './adjective-noun-declension'
+import type { JoinCheck } from './check'
+import { czechDemonstrativesCheck } from './demonstrative-noun-declension'
+import { czechPersonalPronounsCheck } from './personal-pronoun-declension'
+import { czechPossessivesCheck } from './possessive-noun-declension'
 
-export type { Join, JoinInputs, JoinResult } from './join'
+export type { JoinCheck, JoinCheckResult } from './check'
 
-/** The joined datasets, each with how to make it again. check-data runs every one. To add one: write its join and add it here. */
-export const JOINS: readonly Join[] = [czechAdjectivesWithNouns, czechDemonstrativesWithNouns, czechPersonalPronouns, czechPossessivesWithNouns]
+/** What check-data checks of each join (`JOINS` in src/datasets/joins.ts): one check per join. To add one: write it and add it here. */
+export const JOIN_CHECKS: readonly JoinCheck[] = [czechAdjectivesCheck, czechDemonstrativesCheck, czechPersonalPronounsCheck, czechPossessivesCheck]

@@ -33,12 +33,12 @@ import {
 import type { GoverningVerb } from '../src/quizzes/adjective-noun-declension/governing-verbs'
 import { czechGoverningVerbs } from '../src/quizzes/adjective-noun-declension/governing-verbs.cs'
 import { adjectivePartsProblems } from '../src/quizzes/adjective-noun-declension/items'
-import { CZECH_ADJECTIVE_LIST, czechAdjectivesWithNouns, namedNounsAlreadyFitted } from './joins/adjective-noun-declension'
+import { CZECH_ADJECTIVE_LIST, CZECH_NOUN_LIST, CZECH_NOUNS } from '../src/quizzes/sentence/joins.cs'
+import { czechAdjectivesCheck, namedNounsAlreadyFitted } from './joins/adjective-noun-declension'
+import { datasetItems, parseInput, readFilesBelow } from './joins/check'
 import { verbGaps, type GapNoun } from './joins/gaps'
-import { parseInput, readFilesBelow } from './joins/join'
 import { listedNames, listEntries } from './joins/list-entries'
 import { POSITION_NAMES, positionGaps, type PositionGapVerb } from './joins/personal-pronoun-declension'
-import { CZECH_NOUN_LIST, CZECH_NOUNS, datasetOf } from './joins/sentence'
 
 /** What the report reads of an adjective, an entry of the adjective list: its base form, and the categories it fits and the nouns it names. */
 export interface ReportAdjective extends AdjectiveToFit {
@@ -206,7 +206,7 @@ function readInputs(
   }
   const nounList = listOf(report.nounList, 'nouns')
   const adjectiveList = listOf(report.adjectiveList, 'adjectives')
-  const items = datasetOf(report.nouns, data, problems)?.items
+  const items = datasetItems(report.nouns, data, problems)
   if (!nounList || !adjectiveList || !items) return { nouns: [], adjectives: [], problems }
 
   /** What `read` makes of each entry of a list (see listEntries); an entry it makes nothing of is a problem. */
@@ -294,7 +294,7 @@ export const SENTENCE_REPORTS: Readonly<Record<string, SentenceReport>> = {
     adjectiveList: CZECH_ADJECTIVE_LIST,
     nouns: CZECH_NOUNS,
     governingVerbs: czechGoverningVerbs,
-    joinCommand: czechAdjectivesWithNouns.command,
+    joinCommand: czechAdjectivesCheck.command,
   },
 }
 

@@ -11,8 +11,9 @@ import { QUIZ_TYPES } from '../src/quizzes'
 import { defaultPool } from '../src/selection'
 import { SOURCES, type Source } from '../src/sources'
 import { ADAPTERS, SCRAPER_SOURCES } from '../scraper/harness/registry'
-import { JOINS as OLD_JOINS } from './joins'
-import { CZECH_ADJECTIVE_LIST, CZECH_PRUNE, czechAdjectivesWithNouns } from './joins/adjective-noun-declension'
+import { CZECH_ADJECTIVE_LIST } from '../src/quizzes/sentence/joins.cs'
+import { JOIN_CHECKS } from './joins'
+import { CZECH_PRUNE, czechAdjectivesCheck } from './joins/adjective-noun-declension'
 import { SENTENCE_REPORTS } from './report-sentences'
 
 const duplicates = (values: string[]) => values.filter((value, i) => values.indexOf(value) !== i)
@@ -108,12 +109,16 @@ describe('joins', () => {
     expect(JOINS.flatMap((join) => join.datasets.map(poolKey)).filter((key) => !bundled.includes(key))).toEqual([])
   })
 
+  it('are each checked by check-data, once', () => {
+    expect(JOIN_CHECKS.map((entry) => entry.join)).toEqual(JOINS)
+  })
+
   it('each have the npm script they name, which runs scripts/join.ts on their dataset', () => {
     const scripts = npmScripts()
-    for (const entry of OLD_JOINS) {
+    for (const entry of JOIN_CHECKS) {
       const script = /^npm run (\S+)$/.exec(entry.command)?.[1]
       expect(script, entry.command).toBeDefined()
-      expect(scripts[script!], entry.command).toBe(`tsx scripts/join.ts ${poolKey(entry.pool)}`)
+      expect(scripts[script!], entry.command).toBe(`tsx scripts/join.ts ${poolKey(entry.join.pool)}`)
     }
   })
 })
@@ -128,7 +133,7 @@ describe('the reports of the sentence quizzes', () => {
   })
 
   it('each name, as the join to run, the npm script of a join', () => {
-    const commands = OLD_JOINS.map((entry) => entry.command)
+    const commands = JOIN_CHECKS.map((entry) => entry.command)
     for (const [language, report] of Object.entries(SENTENCE_REPORTS)) expect(commands, language).toContain(report.joinCommand)
   })
 
@@ -136,7 +141,7 @@ describe('the reports of the sentence quizzes', () => {
     const script = /^npm run (\S+) -- --prune$/.exec(CZECH_PRUNE)?.[1]
     expect(script, CZECH_PRUNE).toBeDefined()
     expect(npmScripts()[script!], CZECH_PRUNE).toBe(reportOf('cs'))
-    expect(SENTENCE_REPORTS.cs).toMatchObject({ adjectiveList: CZECH_ADJECTIVE_LIST, joinCommand: czechAdjectivesWithNouns.command })
+    expect(SENTENCE_REPORTS.cs).toMatchObject({ adjectiveList: CZECH_ADJECTIVE_LIST, joinCommand: czechAdjectivesCheck.command })
   })
 })
 
