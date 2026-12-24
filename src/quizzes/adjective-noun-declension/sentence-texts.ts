@@ -26,6 +26,12 @@ export type SentenceTextKey<C extends CaseId = CaseId> =
   | 'filters.clearAll'
   | 'filters.done'
 
+/**
+ * The texts of the dual in a quiz of two fields, worded as the noun quiz's: the chip of a dual form (`remark.dual`), the
+ * label of the ⓘ after it, and the Close button of the explanation dialog that the ⓘ opens.
+ */
+export type DualTextKey = 'remark.dual' | 'explanation.open' | 'explanation.close'
+
 /** The key of a case's name: `case.<id>`. Typed against the texts, so a case without a name is a compile error. */
 export const caseLabelKey = <C extends CaseId>(caseId: C): `case.${C}` => `case.${caseId}`
 

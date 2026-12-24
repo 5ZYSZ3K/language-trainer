@@ -100,11 +100,14 @@ describe('joinPossessivesWithNouns', () => {
     ])
   })
 
-  it('drops the vocative cells, which this quiz never asks, and the non-final variants and every remark', () => {
+  it('drops the vocative cells, which this quiz never asks, and the non-final variants and every remark but dual', () => {
     const [advokátItem] = joinPossessivesWithNouns(inputs()).items
-    expect(advokátItem).toMatchObject({
-      cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')],
-    })
+    expect(advokátItem).toEqual(
+      expect.objectContaining({ cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')] }),
+    )
+    const { items, problems } = joinPossessivesWithNouns(inputs(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] })))
+    expect(problems).toEqual([])
+    expect(items[0]).toEqual(expect.objectContaining({ cells: [cell('nom-sg', 'noha'), cell('ins-pl', { value: 'nohama', remarks: ['dual'] }, 'nohami')] }))
   })
 
   it('makes a governing verb exactly as adjectives with nouns does', () => {
@@ -175,12 +178,6 @@ describe('joinPossessivesWithNouns', () => {
       ])
     })
 
-    it("a noun's ins-pl has a variant with the dual remark, which this quiz does not handle yet", () => {
-      expect(problemsOf(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] }))).toEqual([
-        'noun "noha" has a dual variant in ins-pl (nohama), which this quiz does not handle yet',
-      ])
-    })
-
     it('a governing verb is not a verb of the verb dataset, or names a variant the verb does not have', () => {
       const wrong: GoverningVerb[] = [{ verb: 'být', case: 'nom', show: { '3sg': 'jsi' } }, ...governingVerbs.slice(1), { verb: 'pomoct', case: 'dat' }]
       expect(problemsOf({ governingVerbs: wrong })).toEqual([
@@ -231,6 +228,13 @@ describe('joinPossessivesWithNouns', () => {
       const oddAdvokát = { ...advokát, gender: 'm.' }
       expect(problemsOf({ ...nounListWith({ noun: 'advokát', gender: 'm.', categories: ['person'] }), nouns: { name: 'n', items: [oddAdvokát] } })).toEqual([
         'noun "advokát": the possessive pronoun has no form in nom-sg: unknown gender "m."',
+      ])
+    })
+
+    it('the table gives no dual form of a pronoun for a cell where a noun has a dual form: the problem says it is the dual', () => {
+      const noDual: PossessiveTable = { ...czech, forms: (pronoun, form) => (pronoun === 'tvůj' && form.dual ? [] : czech.forms(pronoun, form)) }
+      expect(problemsOf({ ...nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] }), table: noDual })).toEqual([
+        'noun "noha": the possessive pronoun has no form in ins-pl (dual) for tvůj',
       ])
     })
 

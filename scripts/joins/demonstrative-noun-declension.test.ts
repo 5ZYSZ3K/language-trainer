@@ -31,6 +31,7 @@ const advokát = {
 }
 const dítě = { prompt: 'dítě', gender: 's.', cells: [cell('nom-sg', 'dítě'), cell('voc-sg', 'dítě'), cell('nom-pl', 'děti')] }
 const noha = { prompt: 'noha', gender: 'ž.', cells: [cell('nom-sg', 'noha'), cell('ins-pl', { value: 'nohama', remarks: ['dual'] }, 'nohami')] }
+const ruka = { prompt: 'ruka', gender: 'ž.', cells: [cell('nom-sg', 'ruka'), cell('ins-pl', { value: 'rukama', remarks: ['dual'] })] }
 const vedoucí = { prompt: 'vedoucí', cells: [cell('nom-sg', 'vedoucí'), cell('gen-sg', 'vedoucího')] }
 
 const verb = (prompt: string, ...forms: (string | string[])[]) => ({
@@ -59,7 +60,7 @@ const inputs = (change: Partial<DemonstrativeNounJoinInputs> = {}): Demonstrativ
     { noun: 'advokát', gender: 'm. živ.', categories: ['person'] },
     { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'] },
   ],
-  nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, noha, vedoucí] },
+  nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, noha, ruka, vedoucí] },
   verbs: { name: 'cs/prirucka/verb-present-tense', items: verbs },
   governingVerbs,
   table: czech,
@@ -106,16 +107,21 @@ describe('joinDemonstrativesWithNouns', () => {
     ])
   })
 
-  it('drops the vocative cells, which this quiz never asks, and the non-final variants and every remark', () => {
+  it('drops the vocative cells, which this quiz never asks, and the non-final variants and every remark but dual', () => {
     const [advokátItem] = joinDemonstrativesWithNouns(inputs()).items
-    expect(advokátItem).toMatchObject({
-      cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')],
-    })
-    // A dual outside the instrumental plural is kept, as a plain variant.
-    const remarked = { ...noha, cells: [cell('nom-sg', 'noha'), cell('gen-pl', 'noh', { value: 'nohou', remarks: ['dual'] })] }
+    expect(advokátItem).toEqual(
+      expect.objectContaining({ cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')] }),
+    )
+    // A dual form keeps its remark and its place in its cell, in the instrumental plural and in any other cell.
+    const dualCells = [
+      cell('nom-sg', 'noha'),
+      cell('gen-pl', 'noh', { value: 'nohou', remarks: ['dual'] }),
+      cell('ins-pl', { value: 'nohama', remarks: ['dual'] }, 'nohami'),
+    ]
     const onlyNoha = nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] })
-    const [nohaItem] = joinDemonstrativesWithNouns(inputs({ ...onlyNoha, nouns: { name: 'n', items: [remarked] } })).items
-    expect(nohaItem).toMatchObject({ cells: [cell('nom-sg', 'noha'), cell('gen-pl', 'noh', 'nohou')] })
+    const { items, problems } = joinDemonstrativesWithNouns(inputs({ ...onlyNoha, nouns: { name: 'n', items: [{ ...noha, cells: dualCells }] } }))
+    expect(problems).toEqual([])
+    expect(items[0]).toEqual(expect.objectContaining({ cells: dualCells }))
   })
 
   it('reads nothing of a noun list entry but its noun, its genders and its categories: whatever else it holds, the noun is joined without it', () => {
@@ -194,12 +200,6 @@ describe('joinDemonstrativesWithNouns', () => {
       ])
     })
 
-    it("a noun's ins-pl has a variant with the dual remark, which this quiz does not handle yet", () => {
-      expect(problemsOf(nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] }))).toEqual([
-        'noun "noha" has a dual variant in ins-pl (nohama), which this quiz does not handle yet',
-      ])
-    })
-
     it('a governing verb is not a verb of the verb dataset, or names a variant the verb does not have', () => {
       const wrong: GoverningVerb[] = [{ verb: 'být', case: 'nom', show: { '3sg': 'jsi' } }, ...governingVerbs.slice(1), { verb: 'pomoct', case: 'dat' }]
       expect(problemsOf({ governingVerbs: wrong })).toEqual([
@@ -250,6 +250,36 @@ describe('joinDemonstrativesWithNouns', () => {
       expect(problemsOf({ ...nounListWith({ noun: 'advokát', gender: 'm.', categories: ['person'] }), nouns: { name: 'n', items: [oddAdvokát] } })).toEqual([
         'noun "advokát": the demonstrative pronoun has no form in nom-sg: unknown gender "m."',
       ])
+    })
+
+    it('the table gives no dual form, or throws for one, for a cell where a noun has a dual form: the problem says it is the dual', () => {
+      const onlyNoha = nounListWith({ noun: 'noha', gender: 'ž.', categories: ['body-part'] })
+      const noDual = { ...czech, form: (form: Parameters<typeof czech.form>[0]) => (form.dual ? '' : czech.form(form)) }
+      expect(problemsOf({ ...onlyNoha, table: noDual })).toEqual(['noun "noha": the demonstrative pronoun has no form in ins-pl (dual)'])
+      const throwing = {
+        ...czech,
+        form(form: Parameters<typeof czech.form>[0]) {
+          if (form.dual) throw new Error('No dual')
+          return czech.form(form)
+        },
+      }
+      expect(problemsOf({ ...onlyNoha, table: throwing })).toEqual(['noun "noha": the demonstrative pronoun has no form in ins-pl (dual): No dual'])
+    })
+
+    it('the table gives no plain form, or throws for it, for a cell where a noun has only dual forms: the page declines the pronoun in its plain form there too', () => {
+      // The page tells the pronoun's dual form from its plain one (těma, but těch), so it asks for both.
+      const onlyRuka = nounListWith({ noun: 'ruka', gender: 'ž.', categories: ['body-part'] })
+      const isPlainInsPl = (form: Parameters<typeof czech.form>[0]) => form.caseId === 'ins' && form.number === 'pl' && !form.dual
+      const noPlain = { ...czech, form: (form: Parameters<typeof czech.form>[0]) => (isPlainInsPl(form) ? '' : czech.form(form)) }
+      expect(problemsOf({ ...onlyRuka, table: noPlain })).toEqual(['noun "ruka": the demonstrative pronoun has no form in ins-pl'])
+      const throwing = {
+        ...czech,
+        form(form: Parameters<typeof czech.form>[0]) {
+          if (isPlainInsPl(form)) throw new Error('No plain form')
+          return czech.form(form)
+        },
+      }
+      expect(problemsOf({ ...onlyRuka, table: throwing })).toEqual(['noun "ruka": the demonstrative pronoun has no form in ins-pl: No plain form'])
     })
 
     it('the noun list is not a list of nouns, or names a noun twice', () => {

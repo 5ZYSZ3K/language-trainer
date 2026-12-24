@@ -11,8 +11,10 @@ export {
   jítK,
   jítZ,
   mluvitS,
+  noha,
   otherVerbs,
   pomáhat,
+  ruka,
   seeded,
   zdraví,
 } from '../demonstrative-noun-declension/test-support'

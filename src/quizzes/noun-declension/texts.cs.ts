@@ -27,7 +27,7 @@ export const cs: Record<NounDeclensionTextKey, string> = {
   'remark.non-final': 'před dalším jménem',
   'remark.meaning': 'jiný význam',
   'remark-explanation.dual':
-    'Tvar dvojného čísla (duálu), který se v češtině zachoval u párových věcí, především částí těla (<em>rukama</em>, <em>nohama</em>, <em>očima</em>). Má-li podstatné jméno oba tvary, duálový se obvykle užívá o části těla a běžný tvar množného čísla v ostatních významech.',
+    'Tvar dvojného čísla (duálu), který se v češtině zachoval u párových věcí, především částí těla (<em>rukama</em>, <em>nohama</em>, <em>očima</em>). Má-li podstatné jméno oba tvary, duálový se obvykle užívá o části těla a běžný tvar množného čísla v ostatních významech. V 7. pádě množného čísla má duálový tvar i přídavné jméno nebo zájmeno, které se s ním shoduje (<em>malýma nohama</em>, <em>těma rukama</em>).',
   'remark-explanation.non-final':
     'Tvar podstatného jména, za kterým ve spojení následuje další jméno, například titulu před příjmením: ve 3. a 6. pádě jednotného čísla má koncovku <em>-ovi</em> jen poslední jméno a jména před ním mají <em>-u</em> (<em>panu doktoru Novákovi</em>).',
   'explanation.open': 'Vysvětlit tento tvar',

@@ -2,6 +2,7 @@ import type { Cell } from '../../core/cell'
 import { isRecord } from '../../core/is-record'
 import { checkVariants } from '../../core/variants'
 import { nounCellId, nounDeclensionCellIds, partsOf, type CaseId, type GrammaticalNumber } from '../noun-declension/cells'
+import type { NounRemarkCode } from '../noun-declension/remarks'
 import { categoriesProblems, fitCategoriesProblems, type Category } from './categories'
 
 // What the items of every sentence quiz share: a noun with its gender and cells, and the governing verbs, which frame a
@@ -26,7 +27,8 @@ export const GOVERNING_CASE_CELL_IDS: readonly string[] = nounDeclensionCellIds.
 
 /**
  * A noun of a sentence quiz: what a round asks about. Its cells are those of the noun dataset that the quiz asks,
- * without the variants a noun has only before another noun and without any remark. Its categories say which governing
+ * without the variants a noun has only before another noun, and with no remark but `dual`, on the noun's dual forms
+ * (`nohama`): a word that agrees with one has its own dual form (`malýma nohama`). Its categories say which governing
  * verbs and adjectives fit it (see categories.ts).
  */
 export interface SentenceNounItem {
@@ -107,8 +109,15 @@ export function nounPartsProblems(value: Record<string, unknown>): string[] {
 }
 
 /**
+ * The remark of a dual form: the one remark a noun's variant keeps in a sentence quiz, since a word that agrees with it
+ * has its own; in a quiz of two fields, also that word's, where its dual form is not also its plain one (see
+ * TwoFieldSentencePage).
+ */
+export const DUAL = 'dual' satisfies NounRemarkCode
+
+/**
  * A noun's `cells`: at least one, with ids among `cellIds` (the noun quiz's, or those of the cases the quiz asks), in
- * their order and without repeats, each with at least one variant and no remarks (no sentence quiz shows any).
+ * their order and without repeats, each with at least one variant and no remark but `dual` (see variantRemarksProblem).
  */
 export function nounCellsProblems(cells: unknown, cellIds: readonly string[]): string[] {
   if (!Array.isArray(cells)) return ['cells must be a list']
@@ -127,11 +136,24 @@ export function nounCellsProblems(cells: unknown, cellIds: readonly string[]): s
     const id = isRecord(cell) && typeof cell.id === 'string' ? cell.id : `#${i + 1}`
     const checked = checkVariants(id, isRecord(cell) ? cell.acceptedForms : undefined)
     if ('problem' in checked) return void problems.push(checked.problem)
-    if (checked.variants.some((variant) => variant.remarks !== undefined)) {
-      problems.push(`cell ${id} has a variant with remarks, which this quiz type does not show`)
-    }
+    problems.push(...checked.variants.flatMap(({ remarks }) => variantRemarksProblem(id, remarks) ?? []))
   })
   return problems
+}
+
+/**
+ * The problem with the `remarks` of a variant of a noun's cell `cellId`, if it has them: they must be a list of codes,
+ * not empty, each once, and none but `dual` (DUAL).
+ */
+function variantRemarksProblem(cellId: string, remarks: unknown): string | undefined {
+  if (remarks === undefined) return undefined
+  const variant = `cell ${cellId} has a variant`
+  if (!Array.isArray(remarks) || !remarks.every((code) => typeof code === 'string')) return `${variant} whose remarks are not a list of codes`
+  if (remarks.length === 0) return `${variant} with an empty list of remarks`
+  const other = remarks.find((code) => code !== DUAL)
+  if (other !== undefined) return `${variant} with the remark ${other}, which this quiz type does not keep (it keeps only ${DUAL})`
+  if (remarks.length > 1) return `${variant} with the remark ${DUAL} twice`
+  return undefined
 }
 
 /**

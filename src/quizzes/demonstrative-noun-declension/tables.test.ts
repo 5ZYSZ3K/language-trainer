@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { GOVERNING_CASES } from '../adjective-noun-declension/sentence-items'
+import { nounNumbers } from '../noun-declension/cells'
 import { DEMONSTRATIVE_TABLES } from './tables'
 
 describe('the Czech demonstrative pronoun table, as the quiz looks it up', () => {
@@ -25,6 +27,20 @@ describe('the Czech demonstrative pronoun table, as the quiz looks it up', () =>
     expect(czech.form({ caseId: 'nom', number: 'pl', gender: 's.', pluralGender: 'ž.' })).toBe('ty')
     expect(czech.form({ caseId: 'nom', number: 'pl', gender: 's.' })).toBe('ta')
     expect(czech.form({ caseId: 'nom', number: 'sg', gender: 's.', pluralGender: 'ž.' })).toBe('to')
+  })
+
+  it('gives těma in the instrumental plural, in every gender, for a form that agrees with a dual form', () => {
+    expect(czech.genders.map((gender) => czech.form({ caseId: 'ins', number: 'pl', gender, dual: true }))).toEqual(['těma', 'těma', 'těma', 'těma'])
+    expect(czech.form({ caseId: 'ins', number: 'pl', gender: 's.', pluralGender: 'ž.', dual: true })).toBe('těma')
+  })
+
+  it('gives the plain forms everywhere else, whether or not the form agrees with a dual form: těch nohou', () => {
+    for (const caseId of GOVERNING_CASES)
+      for (const number of nounNumbers) {
+        if (caseId === 'ins' && number === 'pl') continue
+        for (const gender of czech.genders) expect(czech.form({ caseId, number, gender, dual: true })).toBe(czech.form({ caseId, number, gender }))
+      }
+    expect(czech.form({ caseId: 'gen', number: 'pl', gender: 'ž.', dual: true })).toBe('těch')
   })
 
   it('knows the four genders the noun dataset words, and throws for any other', () => {

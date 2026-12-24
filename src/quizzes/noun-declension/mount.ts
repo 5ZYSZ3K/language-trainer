@@ -1,11 +1,11 @@
-import type { Cell, Variant } from '../../core/cell'
+import type { Cell } from '../../core/cell'
 import { Round } from '../../core/round'
 import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
 import { createGoTo, enableShortcuts, fillSpecialChars, finder, renderShortcutHelp, syncRoundActions } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { nounCaseLabelKey, nounNumberLabelKey, nounNumbers, partsOf, type GrammaticalNumber } from './cells'
-import { createExplanationDialog, remarkChip } from './explanation-dialog'
+import { createExplanationDialog, explainButton, remarkChip } from './explanation-dialog'
 import { createFilterDialog } from './filter-dialog'
 import { pickNoun, practiceOf, readFilter, saveFilter, type CellFilter, type Practice } from './filter'
 import type { NounItem } from './index'
@@ -264,29 +264,12 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
     let forms = 0
     return parts.flatMap((part): (Node | string)[] => {
       if (part.kind === 'remark') return [' ', remarkChip(part.code)]
-      if (part.kind === 'explain') return [' ', explainButton(part.variant)]
+      if (part.kind === 'explain') return [' ', explainButton(t('explanation.open'), () => explanationDialog.open(part.variant, item?.explanation))]
       const form = document.createElement('strong')
       form.lang = language.htmlLang
       form.textContent = part.value
       return forms++ === 0 ? [form] : [' / ', form]
     })
-  }
-
-  /**
-   * The ⓘ after a variant with remarks. Out of the Tab order, so Enter and Tab keep moving between the fields, and it
-   * does not take the focus when clicked either: the dialog gives it back to the field the learner was in.
-   */
-  function explainButton(variant: Variant): HTMLButtonElement {
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.className = 'explain'
-    button.tabIndex = -1
-    button.textContent = 'ⓘ'
-    button.dataset.i18nLabel = 'explanation.open'
-    button.setAttribute('aria-label', t('explanation.open'))
-    button.addEventListener('mousedown', (event) => event.preventDefault())
-    button.addEventListener('click', () => explanationDialog.open(variant, item?.explanation))
-    return button
   }
 
   /** "Check all" is only there to use while some field is still open: not with nothing to ask, nor once everything is checked. */

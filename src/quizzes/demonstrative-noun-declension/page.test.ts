@@ -6,7 +6,7 @@ import type { DemonstrativeNounItem } from './items'
 import { PREPOSITION_RULES } from '../adjective-noun-declension/prepositions'
 import { DemonstrativePage } from './page'
 import { DEMONSTRATIVE_TABLES } from './tables'
-import { advokát, bydletV, být, dítě, jítK, jítZ, mluvitS, otherVerbs, pomáhat, zdraví } from './test-support'
+import { advokát, bydletV, být, dítě, jítK, jítZ, mluvitS, noha, otherVerbs, pomáhat, zdraví } from './test-support'
 
 // The page without its DOM: the shared sentence mount draws what this model says and hands it every key press and click.
 
@@ -66,6 +66,50 @@ describe('a sentence', () => {
     expect(page.sentence).toEqual({ pronoun: 'ten', noun: 'dítě', caseId: 'nom', number: 'pl', lead: 'To jsou', end: '.' })
     page.enter(0, 'ta')
     expect(page.fields[0]).toEqual({ state: 'wrong', acceptedForms: ['ty'] })
+  })
+})
+
+describe('a noun with a dual form and a plain one: noha, nohama / nohami in the instrumental plural', () => {
+  const instrumentalPlural = { cells: ['ins-pl'] }
+  const dual = (value: string) => [
+    { kind: 'form', value },
+    { kind: 'remark', code: 'dual' },
+    { kind: 'explain', value },
+  ]
+
+  it('pairs těma with nohama and těmi with nohami, never a mix, whichever field is checked first', () => {
+    const { page } = pageOf([noha, mluvitS], instrumentalPlural)
+    expect(page.sentence?.lead).toBe('Mluvím s')
+    page.enter(0, 'těmi')
+    page.enter(1, 'nohama')
+    expect(page.fields).toEqual([
+      { state: 'correct', acceptedForms: ['těma', 'těmi'] },
+      { state: 'wrong', acceptedForms: ['nohami'] },
+    ])
+    expect(page.answerLines).toEqual([[], [{ kind: 'form', value: 'nohami' }]])
+
+    const nounFirst = pageOf([noha, mluvitS], instrumentalPlural).page
+    nounFirst.enter(1, 'nohama')
+    nounFirst.enter(0, 'těmi')
+    expect(nounFirst.answerLines).toEqual([dual('těma'), []])
+  })
+
+  it('shows every form of both after a wrong first field, the dual first with its chip and an ⓘ', () => {
+    const { page } = pageOf([noha, mluvitS], instrumentalPlural)
+    page.checkAll(['těm', 'noham'])
+    expect(page.answerLines).toEqual([
+      [...dual('těma'), { kind: 'form', value: 'těmi' }],
+      [...dual('nohama'), { kind: 'form', value: 'nohami' }],
+    ])
+  })
+
+  it('pairs nothing in the genitive plural, where ten has one form: těch goes with noh and with nohou', () => {
+    for (const nohy of ['noh', 'nohou']) {
+      const { page } = pageOf([noha, jítZ], { cells: ['gen-pl'] })
+      page.checkAll(['těch', nohy])
+      const states = page.fields.map((field) => field.state)
+      expect(states, nohy).toEqual(['correct', 'correct'])
+    }
   })
 })
 

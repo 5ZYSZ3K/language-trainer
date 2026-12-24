@@ -31,6 +31,7 @@ const soudce = { prompt: 'soudce', gender: 'm. živ.', cells: [cell('nom-sg', 's
 const dítě = { prompt: 'dítě', gender: 's.', cells: [cell('nom-sg', 'dítě'), cell('nom-pl', 'děti')] }
 const kufr = { prompt: 'kufr', gender: 'm. neživ.', cells: [cell('nom-sg', 'kufr'), cell('nom-pl', 'kufry')] }
 const noha = { prompt: 'noha', gender: 'ž.', cells: [cell('nom-sg', 'noha'), cell('ins-pl', { value: 'nohama', remarks: ['dual'] }, 'nohami')] }
+const ruka = { prompt: 'ruka', gender: 'ž.', cells: [cell('nom-sg', 'ruka'), cell('ins-pl', { value: 'rukama', remarks: ['dual'] })] }
 const vedoucí = { prompt: 'vedoucí', cells: [cell('nom-sg', 'vedoucí'), cell('gen-sg', 'vedoucího')] }
 
 const verb = (prompt: string, ...forms: (string | string[])[]) => ({
@@ -59,6 +60,7 @@ const governingVerbs: GoverningVerb[] = [
 const advokátEntry = { noun: 'advokát', gender: 'm. živ.', categories: ['person'] }
 const dítěEntry = { noun: 'dítě', gender: 's.', 'plural-gender': 'ž.', categories: ['person'] }
 const nohaEntry = { noun: 'noha', gender: 'ž.', categories: ['body-part'] }
+const rukaEntry = { noun: 'ruka', gender: 'ž.', categories: ['body-part'] }
 const kufrEntry = { noun: 'kufr', gender: 'm. neživ.', categories: ['thing'] }
 const dobrý = { adjective: 'dobrý', nouns: ['advokát'] }
 const chytrý = { adjective: 'chytrý', nouns: ['advokát'] }
@@ -68,7 +70,7 @@ const lidský = { adjective: 'lidský', categories: ['person'] }
 const inputs = (change: Partial<AdjectiveNounJoinInputs> = {}): AdjectiveNounJoinInputs => ({
   nounList: [advokátEntry, dítěEntry],
   adjectiveList: [dobrý, chytrý, malý],
-  nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, soudce, noha, vedoucí, kufr] },
+  nouns: { name: 'cs/prirucka/noun-declension', items: [dítě, advokát, soudce, noha, ruka, vedoucí, kufr] },
   verbs: { name: 'cs/prirucka/verb-present-tense', items: verbs },
   governingVerbs,
   generator: czech,
@@ -134,16 +136,40 @@ describe('joinAdjectivesWithNouns', () => {
     ])
   })
 
-  it('keeps every cell of a noun, but drops its non-final variants and every remark', () => {
+  it('keeps every cell of a noun, but drops its non-final variants and every remark but dual', () => {
     const [advokátItem] = joinAdjectivesWithNouns(inputs()).items
-    expect(advokátItem).toMatchObject({
-      cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')],
-    })
-    // A dual outside the instrumental plural is kept, as a plain variant.
-    const remarked = { ...noha, cells: [cell('nom-sg', 'noha'), cell('gen-pl', 'noh', { value: 'nohou', remarks: ['dual'] })] }
+    expect(advokátItem).toEqual(
+      expect.objectContaining({ cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')] }),
+    )
+    // A dual form keeps its remark and its place in its cell, in the instrumental plural and in any other cell.
+    const dualCells = [
+      cell('nom-sg', 'noha'),
+      cell('gen-pl', 'noh', { value: 'nohou', remarks: ['dual'] }),
+      cell('ins-pl', { value: 'nohama', remarks: ['dual'] }, 'nohami'),
+    ]
     const onlyNoha = { nounList: [nohaEntry], adjectiveList: [{ adjective: 'dlouhý', nouns: ['noha'] }] }
-    const [nohaItem] = joinAdjectivesWithNouns(inputs({ ...onlyNoha, nouns: { name: 'n', items: [remarked] } })).items
-    expect(nohaItem).toMatchObject({ cells: [cell('nom-sg', 'noha'), cell('gen-pl', 'noh', 'nohou')] })
+    const { items, problems } = joinAdjectivesWithNouns(inputs({ ...onlyNoha, nouns: { name: 'n', items: [{ ...noha, cells: dualCells }] } }))
+    expect(problems).toEqual([])
+    expect(items[0]).toEqual(expect.objectContaining({ cells: dualCells }))
+  })
+
+  it('drops a remark other than dual and a noun’s explanation, which no sentence quiz shows', () => {
+    const manžel = {
+      prompt: 'manžel',
+      gender: 'm. živ.',
+      cells: [cell('nom-sg', 'manžel'), cell('nom-pl', 'manželé', { value: 'manželové', remarks: ['meaning'] })],
+      explanation: { en: 'Manželové are husbands; manželé are also a married couple.', cs: 'Manželové jsou muži; manželé jsou i manželský pár.' },
+    }
+    const onlyManžel = { nounList: [{ noun: 'manžel', gender: 'm. živ.', categories: ['person'] }], adjectiveList: [lidský] }
+    const { items, problems } = joinAdjectivesWithNouns(inputs({ ...onlyManžel, nouns: { name: 'n', items: [manžel] } }))
+    expect(problems).toEqual([])
+    expect(items[0]).toEqual({
+      kind: 'noun',
+      prompt: 'manžel',
+      gender: 'm. živ.',
+      categories: ['person'],
+      cells: [cell('nom-sg', 'manžel'), cell('nom-pl', 'manželé', 'manželové')],
+    })
   })
 
   it('gives a verb its subject and its preposition when it has them, its case, and the first variant of each person unless the entry names another', () => {
@@ -180,17 +206,22 @@ describe('joinAdjectivesWithNouns', () => {
     expect(items.filter((item) => item.kind === 'verb' && 'categories' in item)).toEqual([pomáhat])
   })
 
-  it('declines each adjective once per distinct form of the nouns it fits, a case, a number, a gender and a plural gender, not once per noun', () => {
+  it('declines each adjective once per distinct form of the nouns it fits, a case, a number, a gender, a plural gender and the dual, not once per noun', () => {
     const declined: string[] = []
     const counting: AdjectiveDeclensionGenerator = {
       ...czech,
       decline(adjective, form) {
-        declined.push(`${adjective} ${form.caseId}-${form.number} ${form.gender}${form.pluralGender === undefined ? '' : ` (${form.pluralGender})`}`)
+        const pluralGender = form.pluralGender === undefined ? '' : ` (${form.pluralGender})`
+        declined.push(`${adjective} ${form.caseId}-${form.number} ${form.gender}${pluralGender}${form.dual ? ' dual' : ''}`)
         return czech.decline(adjective, form)
       },
     }
-    const threePeople = { nounList: [advokátEntry, { noun: 'soudce', gender: 'm. živ.', categories: ['person'] }, dítěEntry], adjectiveList: [lidský, malý] }
-    expect(problemsOf({ ...threePeople, generator: counting })).toEqual([])
+    const soudceEntry = { noun: 'soudce', gender: 'm. živ.', categories: ['person'] }
+    const peopleAndLimbs = {
+      nounList: [advokátEntry, soudceEntry, dítěEntry, nohaEntry, rukaEntry],
+      adjectiveList: [lidský, { adjective: 'malý', nouns: ['dítě', 'noha', 'ruka'] }],
+    }
+    expect(problemsOf({ ...peopleAndLimbs, generator: counting })).toEqual([])
     expect(declined).toEqual([
       // advokát's four forms, then the one soudce has that advokát lacks, then those of dítě, another gender.
       'lidský nom-sg m. živ.',
@@ -202,6 +233,10 @@ describe('joinAdjectivesWithNouns', () => {
       'lidský nom-pl s. (ž.)',
       'malý nom-sg s. (ž.)',
       'malý nom-pl s. (ž.)',
+      // noha's ins-pl has a dual and a plain form, in that order; ruka's has only the dual one, which noha has too.
+      'malý nom-sg ž.',
+      'malý ins-pl ž. dual',
+      'malý ins-pl ž.',
     ])
   })
 
@@ -292,6 +327,45 @@ describe('joinAdjectivesWithNouns', () => {
       ])
     })
 
+    it('an adjective has no dual form, or throws for one, where a noun it fits has a dual form: the problem says it is the dual', () => {
+      const limbs = {
+        ...nounListWith(nohaEntry, rukaEntry),
+        ...adjectiveListWith({ adjective: 'malý', nouns: ['noha'] }, { adjective: 'velký', nouns: ['ruka'] }),
+      }
+      const noDual: AdjectiveDeclensionGenerator = { ...czech, decline: (adjective, form) => (form.dual ? [] : czech.decline(adjective, form)) }
+      expect(problemsOf({ ...limbs, generator: noDual })).toEqual([
+        'adjective "malý" cannot be declined in ins-pl (dual) of the noun "noha": it gives no form',
+        'adjective "velký" cannot be declined in ins-pl (dual) of the noun "ruka": it gives no form',
+      ])
+      const throwing: AdjectiveDeclensionGenerator = {
+        ...czech,
+        decline(adjective, form) {
+          if (form.dual) throw new Error('No dual')
+          return czech.decline(adjective, form)
+        },
+      }
+      expect(problemsOf({ ...limbs, generator: throwing })).toEqual([
+        'adjective "malý" cannot be declined in ins-pl (dual) of the noun "noha": No dual',
+        'adjective "velký" cannot be declined in ins-pl (dual) of the noun "ruka": No dual',
+      ])
+    })
+
+    it('an adjective has no plain form, or throws for it, where a noun it fits has only dual forms: the page declines it in its plain form there too', () => {
+      // The page tells the adjective's dual form from its plain one (malýma, but malých), so it asks for both.
+      const rukaOnly = { ...nounListWith(rukaEntry), ...adjectiveListWith({ adjective: 'velký', nouns: ['ruka'] }) }
+      const isPlainInsPl = (form: { caseId: string; number: string; dual?: true }) => form.caseId === 'ins' && form.number === 'pl' && !form.dual
+      const noPlain: AdjectiveDeclensionGenerator = { ...czech, decline: (adjective, form) => (isPlainInsPl(form) ? [] : czech.decline(adjective, form)) }
+      expect(problemsOf({ ...rukaOnly, generator: noPlain })).toEqual(['adjective "velký" cannot be declined in ins-pl of the noun "ruka": it gives no form'])
+      const throwing: AdjectiveDeclensionGenerator = {
+        ...czech,
+        decline(adjective, form) {
+          if (isPlainInsPl(form)) throw new Error('No plain form')
+          return czech.decline(adjective, form)
+        },
+      }
+      expect(problemsOf({ ...rukaOnly, generator: throwing })).toEqual(['adjective "velký" cannot be declined in ins-pl of the noun "ruka": No plain form'])
+    })
+
     it('no adjective fits a noun: none names it, and none fits one of its categories', () => {
       const { items, problems } = joinAdjectivesWithNouns(inputs(adjectiveListWith(dobrý, { adjective: 'dřevěný', categories: ['thing', 'building'] })))
       expect(items).toEqual([])
@@ -312,8 +386,9 @@ describe('joinAdjectivesWithNouns', () => {
     })
 
     it('a noun an adjective names cannot be joined: only the noun’s own problem is listed', () => {
-      expect(problemsOf({ ...nounListWith(advokátEntry, nohaEntry), ...adjectiveListWith({ adjective: 'dobrý', nouns: ['advokát', 'noha'] }) })).toEqual([
-        'noun "noha" has a dual variant in ins-pl (nohama), which this quiz does not handle yet',
+      const wrongGender = { ...nohaEntry, gender: 'm. živ.' }
+      expect(problemsOf({ ...nounListWith(advokátEntry, wrongGender), ...adjectiveListWith({ adjective: 'dobrý', nouns: ['advokát', 'noha'] }) })).toEqual([
+        'noun "noha" is "m. živ." in the noun list but "ž." in cs/prirucka/noun-declension',
       ])
     })
 
@@ -334,12 +409,6 @@ describe('joinAdjectivesWithNouns', () => {
       expect(problemsOf({ ...twice, ...adjectiveListWith(dobrý) })).toEqual([
         `noun "advokát": "human" is not a category (${KNOWN_CATEGORIES})`,
         'noun "advokát": the category "person" is there twice',
-      ])
-    })
-
-    it("a noun's ins-pl has a variant with the dual remark, which this quiz does not handle yet", () => {
-      expect(problemsOf({ ...nounListWith(nohaEntry), ...adjectiveListWith({ adjective: 'dlouhý', nouns: ['noha'] }) })).toEqual([
-        'noun "noha" has a dual variant in ins-pl (nohama), which this quiz does not handle yet',
       ])
     })
 

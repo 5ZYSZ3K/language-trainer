@@ -28,7 +28,8 @@ export interface PossessiveTable {
   readonly genders: readonly string[]
   /**
    * The variants of `pronoun`, one of `pronouns`, in `form`, in the table's order: the case and the number, agreeing
-   * with the noun's gender, or with its plural gender in the plural. Throws for a pronoun or a gender it does not know.
+   * with the noun's gender, or with its plural gender in the plural, and its dual form in the instrumental plural if
+   * `form` agrees with a dual form (`mýma nohama`). Throws for a pronoun or a gender it does not know.
    */
   forms(pronoun: string, form: AgreementForm<GoverningCase>): readonly PossessiveVariant[]
 }

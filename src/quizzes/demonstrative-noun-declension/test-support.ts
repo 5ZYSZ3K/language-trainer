@@ -16,6 +16,10 @@ export const advokát = withoutVocative(adjectives.advokát)
 export const dveře = withoutVocative(adjectives.dveře)
 /** Singular only, and a noun with no category. */
 export const zdraví = withoutVocative(adjectives.zdraví)
+/** With dual forms beside its plain ones in the genitive, the locative and the instrumental plural (`nohama / nohami`). */
+export const noha = withoutVocative(adjectives.noha)
+/** With only a dual form in the genitive and the instrumental plural (`rukou`, `rukama`). */
+export const ruka = withoutVocative(adjectives.ruka)
 
 /** Neuter, but its plural is feminine: to dítě, ty děti. */
 export const dítě: SentenceNounItem = {

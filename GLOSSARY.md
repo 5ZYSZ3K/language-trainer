@@ -235,6 +235,13 @@ the noun (`Mluvím o ___ ___.`, `To je ___ ___.`); a vocative sentence has no ve
 sentence is shown with its noun first (`Mluvím o advokátovi.`), then again with one blank for the personal pronoun in
 the noun's place (`Mluvím o ___.`).
 
+**Dual pair**:
+A variant of a noun's cell together with a form of the word that agrees with it, in a sentence of two blanks: the word's
+dual form beside a dual form, and its plain form beside a plain one (`malýma nohama`, `malými nohami`, `těma rukama`).
+A sentence is right only with one of its dual pairs, never a mix (`malými nohama`, `malýma nohami`); where the word has
+one form for both, that form makes a dual pair with each (`malých noh`, `malých nohou`).
+_Avoid_: pair (on its own; `mé / moje` are a possessive pronoun's variants), match
+
 **Position**:
 Where the noun stands in a sentence of personal pronouns, which decides the pronoun's accepted forms: *after the verb*
 (`Pomáhám mu.`), *after a preposition*, wherever the preposition stands (`Mluvím o něm.`, `O něm mluvím.`), or *at the

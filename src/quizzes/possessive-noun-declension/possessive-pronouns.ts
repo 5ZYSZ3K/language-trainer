@@ -95,6 +95,10 @@ const grammarCaseGenderEndings = {
   },
 } as const;
 
+// Paired body parts (noha, ruka, oko, ucho) keep the old dual in the instrumental plural,
+// and the pronoun follows it: mýma nohama, svýma rukama. Other cases use the plural.
+const dualInstrumentalEndings = ["ýma"] as const;
+
 export type GrammarCase = keyof typeof grammarCaseGenderEndings;
 export type GrammarNumber = keyof (typeof grammarCaseGenderEndings)[GrammarCase];
 export type GrammarGender =
@@ -106,10 +110,13 @@ export function possessivePronoun(
   grammarCase: GrammarCase,
   grammarNumber: GrammarNumber,
   grammarGender: GrammarGender,
+  dual = false,
 ) {
   const stem = stems[pronoun];
   const endings =
-    grammarCaseGenderEndings[grammarCase][grammarNumber][grammarGender];
+    dual && grammarCase === "instrumentál" && grammarNumber === "plural"
+      ? dualInstrumentalEndings
+      : grammarCaseGenderEndings[grammarCase][grammarNumber][grammarGender];
   return endings.map((ending) =>
     typeof ending === "string"
       ? `${stem}${ending}`

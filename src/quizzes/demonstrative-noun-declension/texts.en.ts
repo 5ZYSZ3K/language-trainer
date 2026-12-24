@@ -1,5 +1,5 @@
 import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
-import type { SentenceTextKey } from '../adjective-noun-declension/sentence-texts'
+import type { DualTextKey, SentenceTextKey } from '../adjective-noun-declension/sentence-texts'
 
 /**
  * The quiz's own texts, with every text a sentence quiz has for the cases it offers (all but the vocative). Its Czech
@@ -39,9 +39,17 @@ export const en = {
   'filters.clearAll': 'Clear all',
   'filters.done': 'Done',
 
+  /**
+   * The dual, worded as the noun quiz words it: the chip after a dual form in a wrong field's answer line, the label of
+   * the ⓘ after it, and the Close button of the dialog the ⓘ opens.
+   */
+  'remark.dual': 'dual',
+  'explanation.open': 'Explain this form',
+  'explanation.close': 'Close',
+
   'meter.pronouns': 'Pronoun forms correct',
   'meter.nouns': 'Noun forms correct',
   'meter.sentences': 'Sentences fully correct',
-} satisfies Record<SentenceTextKey<GoverningCase> | 'field.pronoun', string> & Record<string, string>
+} satisfies Record<SentenceTextKey<GoverningCase> | 'field.pronoun' | DualTextKey, string> & Record<string, string>
 
 export type DemonstrativeNounTextKey = keyof typeof en

@@ -32,6 +32,10 @@ export const cs: Record<PossessiveNounTextKey, string> = {
 
   'remark.less-commonly-used': 'méně časté',
 
+  'remark.dual': 'duál',
+  'explanation.open': 'Vysvětlit tento tvar',
+  'explanation.close': 'Zavřít',
+
   'meter.pronouns': 'Správné tvary přivlastňovacích zájmen',
   'meter.nouns': 'Správné tvary podstatných jmen',
   'meter.sentences': 'Zcela správné věty',

@@ -1,4 +1,4 @@
-import type { SentenceTextKey } from './sentence-texts'
+import type { DualTextKey, SentenceTextKey } from './sentence-texts'
 
 /**
  * The quiz's own texts, with every text a sentence quiz has. Its Czech twin is typed against these keys, so a key missing
@@ -39,9 +39,17 @@ export const en = {
   'filters.clearAll': 'Clear all',
   'filters.done': 'Done',
 
+  /**
+   * The dual, worded as the noun quiz words it: the chip after a dual form in a wrong field's answer line, the label of
+   * the ⓘ after it, and the Close button of the dialog the ⓘ opens.
+   */
+  'remark.dual': 'dual',
+  'explanation.open': 'Explain this form',
+  'explanation.close': 'Close',
+
   'meter.adjectives': 'Adjective forms correct',
   'meter.nouns': 'Noun forms correct',
   'meter.sentences': 'Sentences fully correct',
-} satisfies Record<SentenceTextKey | 'field.adjective', string> & Record<string, string>
+} satisfies Record<SentenceTextKey | 'field.adjective' | DualTextKey, string> & Record<string, string>
 
 export type AdjectiveNounTextKey = keyof typeof en

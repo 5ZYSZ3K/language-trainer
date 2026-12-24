@@ -28,7 +28,7 @@ export const en = {
   'remark.non-final': 'before another noun',
   'remark.meaning': 'other meaning',
   'remark-explanation.dual':
-    'A dual form, left over from the old dual number. Czech keeps it for things that come in pairs, above all parts of the body (<em>rukama</em>, <em>nohama</em>, <em>očima</em>). Where a noun has both, the dual form is the usual one for the body part, and the ordinary plural form for its other meanings.',
+    'A dual form, left over from the old dual number. Czech keeps it for things that come in pairs, above all parts of the body (<em>rukama</em>, <em>nohama</em>, <em>očima</em>). Where a noun has both, the dual form is the usual one for the body part, and the ordinary plural form for its other meanings. In the instrumental plural, a word that agrees with a dual form takes its own dual form too (<em>malýma nohama</em>, <em>těma rukama</em>).',
   'remark-explanation.non-final':
     'The form for a noun that comes before another one in a string of nouns, such as a title before a name: in the dative and locative singular, only the last noun takes <em>-ovi</em>, and the ones before it take <em>-u</em> (<em>panu doktoru Novákovi</em>).',
   'explanation.open': 'Explain this form',

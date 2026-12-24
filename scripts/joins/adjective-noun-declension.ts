@@ -8,11 +8,18 @@ import {
   type SentenceNounItem,
 } from '../../src/quizzes/adjective-noun-declension/items'
 import { isText } from '../../src/quizzes/adjective-noun-declension/sentence-items'
-import { agreementOf } from '../../src/quizzes/adjective-noun-declension/sentence-page'
-import { partsOf } from '../../src/quizzes/noun-declension'
+import { nounCaseIds } from '../../src/quizzes/noun-declension'
 import type { Join, JoinResult } from './join'
 import { faultyEntryProblem, listedNames, listEntries } from './list-entries'
-import { czechSentenceJoin, joinSentenceQuiz, VERBS_AS_THEY_ARE, type SentenceJoinInputs, type SentenceNounRules, type SentenceWordRules } from './sentence'
+import {
+  czechSentenceJoin,
+  firstFormProblem,
+  joinSentenceQuiz,
+  VERBS_AS_THEY_ARE,
+  type SentenceJoinInputs,
+  type SentenceNounRules,
+  type SentenceWordRules,
+} from './sentence'
 
 export interface AdjectiveNounJoinInputs extends SentenceJoinInputs {
   /** The adjective list, as parsed: `[{ "adjective", "categories"?, "nouns"? }, ...]`. */
@@ -152,27 +159,26 @@ const readable = (entry: Record<string, unknown>): { categories: Category[]; nou
 
 /**
  * Where, and why, `adjective` does not decline with `nouns`, the nouns it fits: the first form it throws in or gives no
- * form for, named by its cell and the first noun that has it. A form is a case, a number, a gender and a plural gender,
- * and the adjective is declined once in each, however many of the nouns have it.
+ * form for, named by its cell (and `(dual)` for a form that agrees with a dual form) and the first noun that has it. A
+ * form is a case, a number, a gender, a plural gender and whether it agrees with a dual form: those a join checks in
+ * each of a noun's cells (see firstFormProblem). The adjective is declined once in each, however many of the nouns have
+ * it.
  */
 function declensionProblem(generator: AdjectiveDeclensionGenerator, adjective: string, nouns: readonly SentenceNounItem[]): string | undefined {
   const declined = new Set<string>()
   for (const noun of nouns) {
-    for (const cell of noun.cells) {
-      const parts = partsOf(cell.id)
-      if (!parts) continue
-      const form = agreementOf(noun, parts.caseId, parts.number)
-      const key = [cell.id, form.gender, form.pluralGender].join('|')
-      if (declined.has(key)) continue
-      declined.add(key)
-      const where = `${cell.id} of the noun ${JSON.stringify(noun.prompt)}`
-      try {
-        const forms = generator.decline(adjective, form)
-        if (!forms.some((value) => value.trim() !== '')) return `${where}: it gives no form`
-      } catch (error) {
-        return `${where}: ${error instanceof Error ? error.message : String(error)}`
-      }
-    }
+    const problem = firstFormProblem(
+      noun,
+      nounCaseIds,
+      (form, where) => {
+        const key = [form.caseId, form.number, form.gender, form.pluralGender, form.dual].join('|')
+        if (declined.has(key)) return undefined
+        declined.add(key)
+        return generator.decline(adjective, form).some((value) => value.trim() !== '') ? undefined : `${where}: it gives no form`
+      },
+      `of the noun ${JSON.stringify(noun.prompt)}`,
+    )
+    if (problem !== undefined) return problem
   }
   return undefined
 }

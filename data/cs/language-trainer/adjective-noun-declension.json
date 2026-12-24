@@ -20443,14 +20443,20 @@
         { "id": "nom-pl", "acceptedForms": [{ "value": "ramena" }] },
         {
           "id": "gen-pl",
-          "acceptedForms": [{ "value": "ramen" }, { "value": "ramenou" }]
+          "acceptedForms": [
+            { "value": "ramen" },
+            { "value": "ramenou", "remarks": ["dual"] }
+          ]
         },
         { "id": "dat-pl", "acceptedForms": [{ "value": "ramenům" }] },
         { "id": "acc-pl", "acceptedForms": [{ "value": "ramena" }] },
         { "id": "voc-pl", "acceptedForms": [{ "value": "ramena" }] },
         {
           "id": "loc-pl",
-          "acceptedForms": [{ "value": "ramenech" }, { "value": "ramenou" }]
+          "acceptedForms": [
+            { "value": "ramenech" },
+            { "value": "ramenou", "remarks": ["dual"] }
+          ]
         },
         { "id": "ins-pl", "acceptedForms": [{ "value": "rameny" }] }
       ]

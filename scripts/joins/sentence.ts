@@ -8,14 +8,16 @@ import { czechGoverningVerbs } from '../../src/quizzes/adjective-noun-declension
 import {
   GOVERNING_CASES,
   isGoverningCase,
+  DUAL,
   PERSONS,
   type GoverningCase,
   type GoverningVerbItem,
   type Person,
   type SentenceNounItem,
 } from '../../src/quizzes/adjective-noun-declension/sentence-items'
-import { agreementOf, type AgreementForm } from '../../src/quizzes/adjective-noun-declension/sentence-page'
-import { nounCellId, nounDeclensionContract, partsOf, type NounItem, type NounRemarkCode } from '../../src/quizzes/noun-declension'
+import { agreementOf, agreementsOf, isDualForm, type AgreementForm } from '../../src/quizzes/adjective-noun-declension/sentence-page'
+import { nounDeclensionContract, partsOf, type NounItem, type NounRemarkCode } from '../../src/quizzes/noun-declension'
+import type { CaseId } from '../../src/quizzes/noun-declension/cells'
 import { verbPresentTenseContract } from '../../src/quizzes/verb-present-tense'
 import { verbGaps, verbGapWarning } from './gaps'
 import { parseInput, type Join, type JoinResult } from './join'
@@ -93,10 +95,16 @@ export interface WordLookup {
 export type WordLookups = (form: AgreementForm<GoverningCase>) => readonly WordLookup[]
 
 /**
+ * A noun's cell `cellId` as a join's problem names it for `form`, a form of the first blank's word that agrees with the
+ * cell: the cell id, followed by `(dual)` for a form that agrees with a dual form (`ins-pl (dual)`).
+ */
+const agreementCellName = (cellId: string, form: Pick<AgreementForm, 'dual'>): string => (form.dual ? `${cellId} (dual)` : cellId)
+
+/**
  * The nouns of a sentence quiz whose first blank's word has no vocative (demonstratives with nouns, personal pronouns,
  * possessives with nouns): each without its vocative cells, which the quiz never asks. A noun is refused at the first of
- * its cells where `lookups`, given the form the word takes there, throws or gives a lookup with no form but blanks;
- * `word` names the word in the message (`the demonstrative pronoun`).
+ * its cells where `lookups`, given a form the word takes there (see firstFormProblem), throws or gives a lookup with no
+ * form but blanks; `word` names the word in the message (`the demonstrative pronoun`).
  */
 export function nounsWithoutVocative(genders: readonly string[], word: string, lookups: WordLookups): SentenceNounRules<SentenceNounItem> {
   return {
@@ -110,18 +118,48 @@ export function nounsWithoutVocative(genders: readonly string[], word: string, l
 }
 
 /**
- * Where, and why, the first blank's word has no form for `noun` (see nounsWithoutVocative): the first cell of the noun
- * where `lookups` throws, with its message, or gives a lookup with no form but blanks, with which one it is.
+ * Where, and why, the first blank's word has no form for `noun` (see nounsWithoutVocative): the first of its forms (see
+ * firstFormProblem) where `lookups` throws, with its message, or gives a lookup with no form but blanks, with which one
+ * it is.
  */
 function formProblem(noun: SentenceNounItem, lookups: WordLookups): string | undefined {
+  return firstFormProblem(noun, GOVERNING_CASES, (form, where) => {
+    const empty = lookups(form).find(({ values }) => values.every((value) => value.trim() === ''))
+    if (empty) return empty.where === undefined ? where : `${where} ${empty.where}`
+    return undefined
+  })
+}
+
+/**
+ * The first problem with the forms the first blank's word takes in `noun`'s cells of `cases`, as a join checks them: in
+ * cell order, every agreement of a cell (see agreementsOf), and its plain one too where the cell has only dual forms
+ * (`rukama`). Every page declines the word in its plain form: personal pronouns' in it alone, a quiz of two fields to
+ * tell the word's dual form from its plain one (`malýma` has the `dual` remark, `malých` has none).
+ *
+ * `problemIn` gives the problem with one form, if it has one, given where it is: its cell as agreementCellName names it
+ * (`ins-pl (dual)`), followed by `of` if there is one (`of the noun "noha"`). If it throws, the problem is where, with
+ * the message.
+ */
+export function firstFormProblem<C extends CaseId>(
+  noun: SentenceNounItem,
+  cases: readonly C[],
+  problemIn: (form: AgreementForm<C>, where: string) => string | undefined,
+  of?: string,
+): string | undefined {
+  const asked = (caseId: CaseId): caseId is C => (cases as readonly CaseId[]).includes(caseId)
   for (const cell of noun.cells) {
     const parts = partsOf(cell.id)
-    if (!parts || !isGoverningCase(parts.caseId)) continue
-    try {
-      const empty = lookups(agreementOf(noun, parts.caseId, parts.number)).find(({ values }) => values.every((value) => value.trim() === ''))
-      if (empty) return empty.where === undefined ? cell.id : `${cell.id} ${empty.where}`
-    } catch (error) {
-      return `${cell.id}: ${error instanceof Error ? error.message : String(error)}`
+    if (!parts || !asked(parts.caseId)) continue
+    const agreements = agreementsOf(noun, parts.caseId, parts.number)
+    const forms = agreements.some((form) => !form.dual) ? agreements : [...agreements, agreementOf(noun, parts.caseId, parts.number)]
+    for (const form of forms) {
+      const where = of === undefined ? agreementCellName(cell.id, form) : `${agreementCellName(cell.id, form)} ${of}`
+      try {
+        const problem = problemIn(form, where)
+        if (problem !== undefined) return problem
+      } catch (error) {
+        return `${where}: ${error instanceof Error ? error.message : String(error)}`
+      }
     }
   }
   return undefined
@@ -132,23 +170,20 @@ export const VERBS_AS_THEY_ARE: SentenceVerbRules<GoverningVerbItem> = { make: (
 
 /** The remark of a noun's variant that the sentence quizzes drop: the noun always ends the phrase. */
 const NON_FINAL = 'non-final' satisfies NounRemarkCode
-/** The remark they refuse in the instrumental plural (`INS_PL`): the dual is not designed for them yet. */
-const DUAL = 'dual' satisfies NounRemarkCode
-const INS_PL = nounCellId('ins', 'pl')
 
 /**
  * The dataset of a sentence quiz, joined from the noun list, the noun and verb datasets and the governing verbs: the
  * nouns in noun list order (each made by `rules`, from its noun dataset cells without the variants marked `non-final`
- * and without any remark, with the noun list's categories), then the items of the first blank's words, if the quiz has
- * any (made by `wordRules`), then the verbs in module order (each made by `verbRules` from its GoverningVerbItem). A
- * verb's forms are the first variant of each person, unless the entry names another.
+ * and with no remark but `dual`, each variant in its place, with the noun list's categories), then the items of the
+ * first blank's words, if the quiz has any (made by `wordRules`), then the verbs in module order (each made by
+ * `verbRules` from its GoverningVerbItem). A verb's forms are the first variant of each person, unless the entry names
+ * another. A noun's `explanation` is never kept.
  * Nothing is made, and every problem is listed, if a noun of the noun list is not in the noun dataset or its gender
  * differs there, a plural gender is not one of `rules.genders`, a noun's `categories` are missing or not a list of
- * categories, each once (an empty list is a noun with no category), a noun's `ins-pl` has a dual variant, the quiz's own
- * checks fail (`rules.problems`, `wordRules.make`, `verbRules.make`), a governing verb is not in the verb dataset or
- * names a variant it lacks, a governing verb's `categories` are empty or not a list of categories, each once, a case
- * other than the vocative has no governing verb, or an item made breaks `contract`. A verb item has `categories` only
- * when its governing verb does.
+ * categories, each once (an empty list is a noun with no category), the quiz's own checks fail (`rules.problems`,
+ * `wordRules.make`, `verbRules.make`), a governing verb is not in the verb dataset or names a variant it lacks, a
+ * governing verb's `categories` are empty or not a list of categories, each once, a case other than the vocative has no
+ * governing verb, or an item made breaks `contract`. A verb item has `categories` only when its governing verb does.
  *
  * With the dataset made, it warns, one line per governing case, about the nouns that are never asked in the case: they
  * have a form in it, but no governing verb of the case fits them (see verbGaps). That is a gap, not a mistake. Then come
@@ -234,10 +269,6 @@ function joinNouns<Noun extends SentenceNounItem>({ nounList, nouns }: SentenceJ
 
     // Without the noun there are no cells to look at.
     if (!item) continue
-    const dual = item.cells.find((cell) => cell.id === INS_PL)?.acceptedForms.filter((variant) => variant.remarks?.includes(DUAL)) ?? []
-    if (dual.length > 0) {
-      problems.push(`${noun} has a dual variant in ${INS_PL} (${dual.map((variant) => variant.value).join(', ')}), which this quiz does not handle yet`)
-    }
 
     // The first blank's word is declined only by a gender the two agree on and a plural gender the quiz knows: by any
     // other, every cell would fail for the gender, not for the word. It is declined whatever the categories are: a noun
@@ -271,9 +302,17 @@ function categoriesOf(entry: Record<string, unknown>, noun: string, problems: st
   return found.length > 0 ? undefined : (entry.categories as Category[])
 }
 
-/** A noun dataset cell as a sentence quiz asks it: the noun ends the phrase, so no `non-final` variant, and no remark is shown. */
+/**
+ * A noun dataset cell as a sentence quiz asks it: the noun ends the phrase, so no `non-final` variant, and each variant in
+ * its place, with the `dual` remark if it has it (a word that agrees with a dual form has its own dual form) and no other.
+ */
 function finalCell(cell: Cell): Cell {
-  return { id: cell.id, acceptedForms: cell.acceptedForms.filter((variant) => !variant.remarks?.includes(NON_FINAL)).map(({ value }) => ({ value })) }
+  return {
+    id: cell.id,
+    acceptedForms: cell.acceptedForms
+      .filter((variant) => !variant.remarks?.includes(NON_FINAL))
+      .map((variant) => (isDualForm(variant) ? { value: variant.value, remarks: [DUAL] } : { value: variant.value })),
+  }
 }
 
 function joinVerbs<Verb extends GoverningVerbItem>({ verbs, governingVerbs }: SentenceJoinInputs, rules: SentenceVerbRules<Verb>, problems: string[]): Verb[] {
