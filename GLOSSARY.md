@@ -343,7 +343,7 @@ _Avoid_: notes, metadata
 **Side file**:
 One of the files of source material kept next to a dataset, with the dataset's envelope: one holds each word's lines
 and footnotes together with the articles they lead to, the other each word's dictionary entries. A side file only
-names words that are items of its dataset. It is committed and never shipped.
+names words that are items of its dataset. It is neither committed nor shipped.
 _Avoid_: notes file, metadata file
 
 **Footnote**:

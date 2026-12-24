@@ -193,9 +193,7 @@ describe('nounPageScraper.parse: source material', () => {
       ['poznámky k heslu', []],
     ])
     expect(lines[1]!.html).toBe('ž.')
-    expect(lines[3]!.html).toBe(
-      've významu ‚končetina‘ se ve 2. a 6. pádě mn. č. užívá spíše tvar <em>nohou</em>, v 7. pádě mn. č. výhradně tvar <em>nohama</em>',
-    )
+    expect(lines[3]!.html).toBe('zkušební poznámka o tvarech <em>nohou</em>, <em>nohama</em>')
   })
 
   it('keeps the HTML of a line with its markers and links, and each article once, in order ("manžel")', () => {
@@ -229,9 +227,9 @@ describe('nounPageScraper.parse: source material', () => {
 
   it('gives an article as its block holds it: the heading, then the text', () => {
     const article = material('manzel', 'manžel').articles['224']!
-    expect(article).toMatch(/^<h1>Skloňování mužských životných jmen – konkurence krátkých a dlouhých tvarů ve 3\. \(6\.\) p\. j\. č\.<\/h1>/)
-    expect(article).toContain('<h2 id="nadpis_2"><a id="ref_id_77_2"></a>Koncovka <em>‑ovi</em></h2>')
-    expect(material('noha', 'noha').articles['135']).toMatch(/^<h1>Dělení slov na konci řádku<\/h1>/)
+    expect(article).toMatch(/^<h1>Zkušební článek 224<\/h1>/)
+    expect(article).toContain('<h2 id="nadpis_2"><a id="ref_id_224_2"></a>Druhý <em>oddíl</em></h2>')
+    expect(material('noha', 'noha').articles['135']).toMatch(/^<h1>Zkušební článek 135<\/h1>/)
   })
 
   it('gives an article the same text whichever word it was read from', () => {
@@ -253,7 +251,7 @@ describe('nounPageScraper.parse: source material', () => {
   it('keeps the entry of each dictionary the page quotes, by its id, without the title', () => {
     const { dictionaryEntries } = material('noha', 'noha')
     expect(Object.keys(dictionaryEntries)).toEqual(['ssc', 'ssjc'])
-    expect(dictionaryEntries.ssc).toMatch(/^<b class="ssc">noha, <\/b>-y <small class="ssc">ž <\/small>/)
+    expect(dictionaryEntries.ssc).toMatch(/^<b class="ssc">noha, <\/b><small class="ssc">ž <\/small>/)
     expect(dictionaryEntries.ssjc).toMatch(/^<b class="red head">noha, <\/b>/)
     for (const entry of Object.values(dictionaryEntries)) expect(entry).not.toMatch(/<b>SSJ?Č<\/b>/)
   })

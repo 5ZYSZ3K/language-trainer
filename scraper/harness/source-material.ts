@@ -1,7 +1,8 @@
 /**
  * Source material: everything an entry says beyond the forms (its lines, the footnotes that lead to the source's
  * articles, its dictionary entries), kept beside each dataset for the owner to write remarks and explanations from.
- * It is committed and never shipped: it lives in source-material/, outside data/, so the page never sees it.
+ * It is neither committed (the texts are the source's) nor shipped: it lives in source-material/, which Git ignores,
+ * outside data/, so the page never sees it.
  *
  * Each dataset has two side files there, with the dataset's envelope, read and written here:
  * - `<language>/<source>/<quiz type>.json`, named like the dataset: `items` (one source-material entry per word) and

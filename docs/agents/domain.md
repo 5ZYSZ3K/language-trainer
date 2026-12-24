@@ -46,6 +46,9 @@ silently.
    the compiler does not.
 7. **The scraped data is committed.** Datasets live on `main` and are the only copy; a joined dataset has no file (ADR
    1). A list is the only thing that decides what a scrape fetches.
+   `source-material/` is the exception: it holds the source's own texts, which may not be republished, so Git ignores
+   it. Never commit it, nor put the source's articles or dictionary entries into a fixture
+   (`docs/research/prirucka-terms-of-reuse.md`).
 8. **A dataset holds only valid items.** An item that fails its contract is never written. `check-data` fails the
    build on an invalid dataset, a joined one too, or when no dataset holds any item.
 9. **The source is treated politely.** One request at a time, never two scrapes at once, and no re-running of a
