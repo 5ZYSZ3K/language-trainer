@@ -38,18 +38,21 @@ A (language, source, quiz type) combination: the thing the learner practises. It
 alone, and scores and settings are kept per pool. The page's selector calls a pool an *exercise*.
 _Avoid_: deck, set, exercise (outside the UI)
 
-**Dataset**: All the items of one quiz type, for one language, from one source. It has a file of its own, unless it is
-joined. _Avoid_: word list, data file
+**Dataset**:
+All the items of one quiz type, for one language, from one source. It has a file of its own, unless it is joined.
+_Avoid_: word list, data file
 
 **Manual dataset**:
 A dataset that no adapter makes: one written by hand (the numerals ranges), or a joined dataset.
 
-**Joined dataset**: A manual dataset with no file of its own: a join makes it from other datasets, lists and other
-hand-written input when its quiz opens. The datasets of the sentence quizzes are joined.
+**Joined dataset**:
+A manual dataset with no file of its own: a join makes it from other datasets, lists and other hand-written input when
+its quiz opens. The datasets of the sentence quizzes are joined.
 
-**Join**: What makes one joined dataset from its inputs. The page runs it when the quiz opens; the build runs it too,
-to check its inputs and the items it makes. A problem stops the build; a gap is only warned about. _Avoid_: merge,
-generate
+**Join**:
+What makes one joined dataset from its inputs. The page runs it when the quiz opens; the build runs it too, to check
+its inputs and the items it makes. A problem stops the build; a gap is only warned about.
+_Avoid_: merge, generate
 
 ### A round
 
@@ -263,10 +266,11 @@ them, usually one or two, and may have none. A governing verb or an adjective *f
 noun's categories; an adjective also fits a noun it names.
 _Avoid_: tag, class, type, kind (that is an item's)
 
-**Gap**: The nouns a sentence quiz never asks in a case, because no governing verb of that case fits them; in personal
-pronouns also the nouns it never asks in a position of a case, because no governing verb that fits them allows that
-position. A gap is not a mistake: a governing verb is never made to fit a noun just to fill one. The build only warns
-about a gap. _Avoid_: hole, missing verb, error
+**Gap**:
+The nouns a sentence quiz never asks in a case, because no governing verb of that case fits them; in personal pronouns
+also the nouns it never asks in a position of a case, because no governing verb that fits them allows that position. A
+gap is not a mistake: a governing verb is never made to fit a noun just to fill one. The build only warns about a gap.
+_Avoid_: hole, missing verb, error
 
 **Plural gender**:
 The gender a noun's plural agrees in, where it differs from the noun's own: `dítě` is neuter, `děti` are feminine.
@@ -299,12 +303,14 @@ _Avoid_: owner (that is the repository's maintainer)
 
 ### Building the data
 
-**List**: The input that alone decides which words a dataset holds, for one language: the words a scrape fetches, by
-prompt; the noun list, the nouns of the sentence quizzes, each with its categories, which the join of every sentence
-quiz takes; or the adjective list, the adjectives of adjectives with nouns, each with the categories it fits, the
-nouns it names, or both, which only the join of adjectives with nouns takes. A word removed from a scrape's list is
-removed from the data at the next scrape; one removed from the noun list or the adjective list is gone from the
-sentence quizzes at once. _Avoid_: vocabulary, word bank
+**List**:
+The input that alone decides which words a dataset holds, for one language: the words a scrape fetches, by prompt; the
+noun list, the nouns of the sentence quizzes, each with its categories, which the join of every sentence quiz takes;
+or the adjective list, the adjectives of adjectives with nouns, each with the categories it fits, the nouns it names,
+or both, which only the join of adjectives with nouns takes. A word removed from a scrape's list is removed from the
+data at the next scrape; one removed from the noun list or the adjective list is gone from the sentence quizzes at
+once.
+_Avoid_: vocabulary, word bank
 
 **Vocabulary**:
 Raw word material kept for picking words from. Nothing reads it.
@@ -358,8 +364,9 @@ _Avoid_: schema
 **Envelope**:
 The language, source and quiz type a dataset states about itself; it must agree with where the dataset is kept.
 
-**Delivery**: How the page gets a dataset: *bundled* into the page as a file, or *joined* from bundled inputs when its
-quiz opens. Nothing is fetched at run time.
+**Delivery**:
+How the page gets a dataset: *bundled* into the page as a file, or *joined* from bundled inputs when its quiz opens.
+Nothing is fetched at run time.
 
 **Registry**:
 The written-out list of every language, source or quiz type (and the scraper's adapters). Nothing is discovered.

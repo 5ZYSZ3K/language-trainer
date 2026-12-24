@@ -251,10 +251,10 @@ adjective list. Commit the list after it.
   `plant` and `tree`). The list, the table above and each noun's categories are the owner's (#30; `sound` came with
   the governing verbs' categories, #32, and `role`, `tree`, `container`, `dish`, `day` and `artwork` with the
   adjectives', #35).
-- **Adjectives with nouns** (`cs/language-trainer/adjective-noun-declension`, `manual: true` because no adapter makes
-  it): a **joined dataset**. It has no file: its join (`src/quizzes/sentence/`) makes it from its inputs when the quiz
-  opens, and `check-data` runs the same join to check it. The four sentence quizzes share one join, one set of nouns
-  and one set of verbs. Its inputs, all committed and all bundled into the page:
+- **Adjectives with nouns** (`cs/language-trainer/adjective-noun-declension`, `manual: true` because no adapter
+  makes it): a **joined dataset**. It has no file: its join (`src/quizzes/sentence/`) makes it from its inputs when
+  the quiz opens, and `check-data` runs the same join to check it. The four sentence quizzes share the code of their
+  joins, one set of nouns and one set of verbs. Its inputs, all committed and all bundled into the page:
   - **The noun list**, [`lists/cs/sentence-nouns.json`](lists/cs/sentence-nouns.json), the list that alone decides
     which nouns the dataset holds: `[{ "noun": "dítě", "gender": "s.", "plural-gender": "ž.", "categories": ["person"]
     }, …]`, with each noun's categories. `plural-gender` is there only where the plural agrees in another gender than
@@ -710,11 +710,12 @@ The tests run the same logic against a temporary git repository; they never touc
 index.html, vite.config.ts, tsconfig.json   the page's HTML, the Vite / Vitest and the TypeScript configuration
 lists/<language>/<quiz type>.txt      scraper input (comma-separated entries)
 lists/<language>/sentence-nouns.json  a join's input: the noun list, the nouns of the sentence quizzes with their
-                                      categories, which the joins of every sentence quiz read
+                                      categories, which the joins of every sentence quiz read, and so do check-data
+                                      and the report
 lists/<language>/sentence-adjectives.json   a join's input: the adjective list, the adjectives of adjectives with
-                                      nouns with the categories they fit and the nouns they name, which only its join
-                                      reads, and the report's `--prune` rewrites; both are bundled into the page, as
-                                      inputs of its joins, and no other list is
+                                      nouns with the categories they fit and the nouns they name, which its join,
+                                      check-data and the report read, and the report's `--prune` rewrites; both are
+                                      bundled into the page, as inputs of its joins, and no other list is
 data/<language>/<source>/<quiz type>.json   the committed datasets; a joined dataset has no file
 source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.json
                                       each dataset's committed side files: source material, never shipped
@@ -731,20 +732,18 @@ src/
                sentence quizzes of two fields use both too), and its contract's carry-over hook (pure, tested);
                numerals holds its ranges and picking, the version list rules and the numeral generator of each
                learned language (cs.ts), all pure and tested; adjective-noun-declension holds its contract (items.ts:
-               a noun, an adjective or a governing verb),
-               the owner's Czech adjective declension generator (declension-of-adjectives_with_nouns.ts, used as it
-               is), its adapter to the quiz's ids (cs.ts) and the generators by language (generators.ts), the
-               governing verbs of each learned language (governing-verbs.<id>.ts, read by the joins, check-data and the
-               report), what fills
-               its first blank, an adjective of the dataset that fits the round's noun (draw.ts, page.ts), and its
-               mount (mount.ts). It also holds what every sentence quiz
-               shares, each part taking the cases the quiz offers, its texts and its meters: the items and their
-               contract checks (sentence-items.ts), the categories of the nouns, with the fit rule, which says whether
-               a governing verb or an adjective fits a noun, and the checks of a list of categories (categories.ts),
-               the keys that every Czech adapter looks a form up by in the
-               owner's files (grammar-keys.cs.ts), the preposition rule of each learned language, which picks the
-               form of a non-syllabic or syllabic preposition for each sentence (prepositions.ts; Czech's is
-               prepositions.cs.ts, with its table of SYN2020 counts in prepositions.cs.corpus.ts),
+               a noun, an adjective or a governing verb), the owner's Czech adjective declension generator
+               (declension-of-adjectives_with_nouns.ts, used as it is), its adapter to the quiz's ids (cs.ts) and the
+               generators by language (generators.ts), the governing verbs of each learned language
+               (governing-verbs.<id>.ts, read by the joins, check-data and the report), what fills its first blank, an
+               adjective of the dataset that fits the round's noun (draw.ts, page.ts), and its mount (mount.ts). It
+               also holds what every sentence quiz shares, each part taking the cases the quiz offers, its texts and
+               its meters: the items and their contract checks (sentence-items.ts), the categories of the nouns, with
+               the fit rule, which says whether a governing verb or an adjective fits a noun, and the checks of a list
+               of categories (categories.ts), the keys that every Czech adapter looks a form up by in the owner's
+               files (grammar-keys.cs.ts), the preposition rule of each learned language, which picks the form of a
+               non-syllabic or syllabic preposition for each sentence (prepositions.ts; Czech's is prepositions.cs.ts,
+               with its table of SYN2020 counts in prepositions.cs.corpus.ts),
                the draw of a round and its steps, the noun, the case and number and the verb's person
                (sentence-draw.ts), the filter dialog's ticks while it is open (filter.ts, over
                the noun quiz's filter) and the page without its DOM (sentence-page.ts: SentenceRoundPage, the page of
@@ -851,7 +850,7 @@ typed lists; nothing is discovered dynamically.
   (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own draw (made of the steps in
   sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its own view of the round to
   `mountSentenceRounds`. Its dataset is a joined dataset (below), with the same nouns and verbs as the others: a Czech
-  one is a `SentenceJoin` in `src/quizzes/sentence/joins.cs.ts`, over `joinSentenceItems` (join.ts). A quiz whose
+  one is a `SentenceJoin` (join.ts) in `src/quizzes/sentence/joins.cs.ts`, over `joinSentenceItems`. A quiz whose
   dataset also holds the words of its first blank, as adjectives with nouns holds its adjectives, has its join read a
   list of its own, and its contract and its page take the third kind of item. Its check (`czechSentenceCheck`,
   `scripts/joins/sentence.ts`) gives `checkSentenceJoin` its contract, the genders its table or generator knows and

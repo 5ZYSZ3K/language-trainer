@@ -36,17 +36,16 @@ silently.
 4. **Adding things touches nothing existing.** A new quiz type, source, dataset, learned language or UI language
    must not require changing the shell, the scores, the selection rules, the scraper harness or the other quiz
    types. If it does, fix the architecture first.
-5. **Ids and saved state are permanent.** A quiz type's id is part of the pool key that scores are saved under, and its
-   data file name where its dataset has a file. The browser keeps `pool`, `scores`, `settings` and `language` in `localStorage`. Saved
-   settings may come from an older build, so the quiz checks them before using them.
+5. **Ids and saved state are permanent.** A quiz type's id is part of the pool key that scores are saved under, and
+   its data file name where its dataset has a file. The browser keeps `pool`, `scores`, `settings` and `language` in
+   `localStorage`. Saved settings may come from an older build, so the quiz checks them before using them.
 6. **Data is neutral.** Cell ids are neutral (`1sg`, `nom-sg`), and each quiz type's texts map them to labels.
    Data never holds UI texts, and cases are named, never numbered. The one exception, on purpose (#2), is a noun's
    `explanation` (`{ en, cs }`): the owner's hand-written note on that noun's special variants, which no text of the
    quiz could say. A new UI language has to be written into every one of them; `check-data` refuses a missing one,
    the compiler does not.
-7. **The scraped data is committed.** Datasets live on `main` and are the only copy; a joined dataset has no file
-   (ADR 1). A list is the only thing
-   that decides what a scrape fetches.
+7. **The scraped data is committed.** Datasets live on `main` and are the only copy; a joined dataset has no file (ADR
+   1). A list is the only thing that decides what a scrape fetches.
 8. **A dataset holds only valid items.** An item that fails its contract is never written. `check-data` fails the
    build on an invalid dataset, a joined one too, or when no dataset holds any item.
 9. **The source is treated politely.** One request at a time, never two scrapes at once, and no re-running of a
