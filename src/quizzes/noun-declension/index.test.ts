@@ -52,14 +52,20 @@ describe('the texts of nounDeclension', () => {
     }
   })
 
-  it('labels every remark code in each UI language, and explains dual and non-final but not meaning', () => {
+  it('labels every remark code in each UI language, and explains each but meaning and set-phrase, which only the noun can', () => {
     for (const language of UI_LANGUAGES) {
       const own: Record<string, string | undefined> = texts[language]
       for (const code of NOUN_REMARK_CODES) expect(own[`remark.${code}`], `${language} ${code}`).toBeTruthy()
-      expect(own['remark-explanation.dual'], language).toBeTruthy()
-      expect(own['remark-explanation.non-final'], language).toBeTruthy()
-      expect(own['remark-explanation.meaning'], language).toBeUndefined()
+      const explained = NOUN_REMARK_CODES.filter((code) => own[`remark-explanation.${code}`])
+      expect(explained, language).toEqual(['dual', 'non-final', 'bookish', 'colloquial', 'expressive', 'archaic', 'less-commonly-used'])
     }
+  })
+
+  it('names the source’s labels as dictionaries do, in both UI languages', () => {
+    const labels = (language: 'en' | 'cs') =>
+      (['set-phrase', 'bookish', 'colloquial', 'expressive', 'archaic', 'less-commonly-used'] as const).map((code) => texts[language][`remark.${code}`])
+    expect(labels('en')).toEqual(['set phrase', 'bookish', 'colloquial', 'expressive', 'archaic', 'less common'])
+    expect(labels('cs')).toEqual(['ustálené spojení', 'knižní', 'hovorové', 'expresivní', 'zastaralé', 'méně časté'])
   })
 
   it('numbers the Czech cases the way Czech does, with the vocative fifth', () => {
@@ -187,11 +193,15 @@ describe('nounDeclensionContract', () => {
     }
     const nomPl = 7
     const insPl = 13
-    const givenRefused = (id: string) =>
-      `cell ${id} is the given cell: the page shows only its first value and never an answer line there, so a remark on it could never be shown`
+    const known = '(known: dual, non-final, meaning, set-phrase, bookish, colloquial, expressive, archaic, less-commonly-used, set-phrase:<preposition>)'
+    const needsExplanation = (cell: string, code: string) =>
+      `cell ${cell} has the remark ${code}, which only the noun's own explanation explains, but the noun has no explanation`
+    const nothingOpens = 'the noun has an explanation, but no variant outside the given cell has a remark to open it'
 
     it('accepts remarks from NOUN_REMARK_CODES, on a noun with or without its own explanation', () => {
-      expect(NOUN_REMARK_CODES).toEqual(['dual', 'non-final', 'meaning'])
+      expect(NOUN_REMARK_CODES).toEqual([
+        'dual', 'non-final', 'meaning', 'set-phrase', 'bookish', 'colloquial', 'expressive', 'archaic', 'less-commonly-used',
+      ])
       const dual = withVariants(insPl, [{ value: 'nohami' }, { value: 'nohama', remarks: ['dual'] }])
       expect(problems(dual)).toEqual([])
       expect(problems({ ...dual, explanation })).toEqual([])
@@ -201,12 +211,34 @@ describe('nounDeclensionContract', () => {
       expect(problems({ ...meaning, explanation })).toEqual([])
       const both = withVariants(nomPl, [{ value: 'manželé' }, { value: 'manželové', remarks: ['meaning', 'dual'] }])
       expect(problems({ ...both, explanation })).toEqual([])
+      for (const code of ['bookish', 'colloquial', 'expressive', 'archaic', 'less-commonly-used']) {
+        expect(problems(withVariants(nomPl, [{ value: 'lidé' }, { value: 'lidi', remarks: [code] }])), code).toEqual([])
+      }
+    })
+
+    it('accepts a set phrase with its preposition or without one, only on a noun with an explanation', () => {
+      for (const remark of ['set-phrase', 'set-phrase:z', 'set-phrase:do']) {
+        const phrase = withVariants(1, [{ value: 'sna', remarks: [remark] }, { value: 'snu' }])
+        expect(problems({ ...phrase, explanation }), remark).toEqual([])
+        expect(problems(phrase), remark).toEqual([needsExplanation('gen-sg', 'set-phrase')])
+      }
+    })
+
+    it('refuses a set phrase whose preposition is not one lowercase word, and a preposition on any other code', () => {
+      for (const remark of ['set-phrase:', 'set-phrase:Z', 'set-phrase: z', 'set-phrase:z ', 'set-phrase:z:do', 'bookish:z']) {
+        const phrase = withVariants(1, [{ value: 'sna', remarks: [remark] }, { value: 'snu' }])
+        expect(problems({ ...phrase, explanation }), remark).toEqual([`cell gen-sg has a variant with the unknown remark ${remark} ${known}`])
+      }
+    })
+
+    it('counts a set phrase as one code, whatever its preposition: a variant has it once', () => {
+      const twice = withVariants(1, [{ value: 'sna', remarks: ['set-phrase:z', 'set-phrase:do'] }, { value: 'snu' }])
+      expect(problems({ ...twice, explanation })).toEqual(['cell gen-sg has a variant with the remark set-phrase twice'])
     })
 
     it('reports a code that is not in NOUN_REMARK_CODES, such as a numerals one, with or without a part', () => {
-      const known = '(known: dual, non-final, meaning)'
-      const numerals = withVariants(2, [{ value: 'pánovi' }, { value: 'pánu', remarks: ['less-commonly-used'] }])
-      expect(problems(numerals)).toEqual([`cell dat-sg has a variant with the unknown remark less-commonly-used ${known}`])
+      const numerals = withVariants(2, [{ value: 'pánovi' }, { value: 'pánu', remarks: ['inverted-order'] }])
+      expect(problems(numerals)).toEqual([`cell dat-sg has a variant with the unknown remark inverted-order ${known}`])
       const withPart = withVariants(insPl, [{ value: 'nohama', remarks: ['noha:dual'] }])
       expect(problems(withPart)).toEqual([`cell ins-pl has a variant with the unknown remark noha:dual ${known}`])
     })
@@ -234,47 +266,42 @@ describe('nounDeclensionContract', () => {
       const item = withVariants(insPl, [{ value: 'a', remarks: [] }, { value: 'b' }, { value: 'c', remarks: ['x', 'x'] }])
       expect(problems(item)).toEqual([
         'cell ins-pl has a variant with an empty list of remarks',
-        'cell ins-pl has a variant with the unknown remark x (known: dual, non-final, meaning)',
+        `cell ins-pl has a variant with the unknown remark x ${known}`,
       ])
     })
 
     it('reports a meaning remark on a noun without an explanation: only the noun can say which meaning is which', () => {
       const meaning = withVariants(nomPl, [{ value: 'manželé' }, { value: 'manželové', remarks: ['meaning'] }])
-      expect(problems(meaning)).toEqual([
-        "cell nom-pl has the remark meaning, which only the noun's own explanation explains, but the noun has no explanation",
-      ])
+      expect(problems(meaning)).toEqual([needsExplanation('nom-pl', 'meaning')])
     })
 
     it('reports an explanation on a noun with no remark on any variant, because nothing could open it', () => {
-      expect(problems({ ...valid(), explanation })).toEqual(['the noun has an explanation, but no variant has a remark to open it'])
+      expect(problems({ ...valid(), explanation })).toEqual([nothingOpens])
     })
 
-    it('refuses a remark on the given cell, which the page shows only by its first value and without an answer line', () => {
-      const given = withVariants(0, [{ value: 'pán' }, { value: 'pan', remarks: ['non-final'] }])
-      expect(problems(given)).toEqual([givenRefused('nom-sg')])
-      const first = withVariants(0, [{ value: 'pán', remarks: ['dual'] }])
-      expect(problems(first)).toEqual([givenRefused('nom-sg')])
+    it('accepts a remark on the given cell, which the sentence quizzes show in the nominative: rámě', () => {
+      expect(problems(withVariants(0, [{ value: 'rameno' }, { value: 'rámě', remarks: ['bookish'] }]))).toEqual([])
       const pluralOnly = { prompt: 'dveře', cells: [{ id: 'nom-pl', acceptedForms: [{ value: 'dveře', remarks: ['dual'] }] }, ...cellsFor(['gen-pl'])] }
-      expect(problems(pluralOnly)).toEqual([givenRefused('nom-pl')])
+      expect(problems(pluralOnly)).toEqual([])
     })
 
-    it("does not count a remark on the given cell as one that opens the noun's explanation, nor as one that needs it", () => {
-      const refused = givenRefused('nom-sg')
+    it('refuses there what it refuses in any cell: an unknown remark, and a meaning on a noun without an explanation', () => {
+      expect(problems(withVariants(0, [{ value: 'pán', remarks: ['x'] }]))).toEqual([`cell nom-sg has a variant with the unknown remark x ${known}`])
+      expect(problems(withVariants(0, [{ value: 'pán', remarks: ['meaning'] }]))).toEqual([needsExplanation('nom-sg', 'meaning')])
+    })
+
+    it("does not count a remark on the given cell as one that opens the noun's explanation", () => {
       const opener = withVariants(0, [{ value: 'manžel' }, { value: 'manžel', remarks: ['meaning'] }])
-      expect(problems({ ...opener, explanation })).toEqual([refused, 'the noun has an explanation, but no variant has a remark to open it'])
-      expect(problems(opener)).toEqual([refused])
+      expect(problems({ ...opener, explanation })).toEqual([nothingOpens])
       // Nothing in the given cell could open it, read or not.
       const unreadGiven = withVariants(0, [{ value: 7 as unknown as string, remarks: ['meaning'] }])
-      expect(problems({ ...unreadGiven, explanation })).toEqual([
-        'cell nom-sg has a variant without a text value',
-        'the noun has an explanation, but no variant has a remark to open it',
-      ])
+      expect(problems({ ...unreadGiven, explanation })).toEqual(['cell nom-sg has a variant without a text value', nothingOpens])
     })
 
     it.each([
       ['remarks that are not a list of codes', [{ value: 'nohama', remarks: 'dual' }], 'cell ins-pl has a variant whose remarks are not a list of codes'],
       ['an empty list of remarks', [{ value: 'nohama', remarks: [] }], 'cell ins-pl has a variant with an empty list of remarks'],
-      ['an unknown code', [{ value: 'nohama', remarks: ['duál'] }], 'cell ins-pl has a variant with the unknown remark duál (known: dual, non-final, meaning)'],
+      ['an unknown code', [{ value: 'nohama', remarks: ['duál'] }], `cell ins-pl has a variant with the unknown remark duál ${known}`],
       ['a variant without a text value', [{ value: 7, remarks: ['dual'] }], 'cell ins-pl has a variant without a text value'],
     ])('reports only the real problem when the remarks of an explained noun cannot be read: %s', (_case, acceptedForms, problem) => {
       const item = withVariants(insPl, acceptedForms as { value: string; remarks?: string[] }[])

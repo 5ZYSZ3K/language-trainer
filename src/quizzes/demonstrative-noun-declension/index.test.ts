@@ -74,9 +74,12 @@ describe('the texts of demonstrativeNounDeclension', () => {
     expect(formText((key) => texts.cs[key]!, 'ins', 'pl')).toBe('7. pád – instrumentál, množné číslo')
   })
 
-  it('words the dual’s chip, the label of its ⓘ and the Close of its dialog as the noun quiz does, in each UI language', () => {
+  it('words each chip of a noun, the label of the ⓘ and the Close of its dialog as the noun quiz does, in each UI language', () => {
     for (const language of UI_LANGUAGES) {
-      for (const key of ['remark.dual', 'explanation.open', 'explanation.close'] as const) {
+      const chips = (['dual', 'meaning', 'set-phrase', 'bookish', 'colloquial', 'expressive', 'archaic', 'less-commonly-used'] as const).map(
+        (code) => `remark.${code}` as const,
+      )
+      for (const key of [...chips, 'explanation.open', 'explanation.close'] as const) {
         expect(texts[language][key], `${language} ${key}`).toBe(nounDeclension.texts[language][key])
       }
     }

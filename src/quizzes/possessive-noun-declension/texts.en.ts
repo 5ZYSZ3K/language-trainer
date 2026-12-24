@@ -1,5 +1,5 @@
 import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
-import type { DualTextKey, SentenceTextKey } from '../adjective-noun-declension/sentence-texts'
+import type { NounRemarkTextKey, SentenceTextKey } from '../adjective-noun-declension/sentence-texts'
 import type { PossessiveRemark } from './tables'
 
 /**
@@ -41,21 +41,28 @@ export const en = {
   'filters.clearAll': 'Clear all',
   'filters.done': 'Done',
 
-  /** The chip after an accepted form in a wrong pronoun field's answer line, one per remark: personal pronouns' wording. */
+  /** The chip after a checked pronoun field's form, one per remark: personal pronouns' wording. */
   'remark.less-commonly-used': 'less common',
 
   /**
-   * The dual, worded as the noun quiz words it: the chip after a dual form in a wrong field's answer line, the label of
-   * the ⓘ after it, and the Close button of the dialog the ⓘ opens.
+   * The noun's remarks, worded as the noun quiz words them: the chips after a checked field's form (*dual* also after the
+   * pronoun's), the label of the ⓘ after them, and the Close button of the dialog the ⓘ opens. The noun's *less common* is the
+   * pronoun's, above.
    */
   'remark.dual': 'dual',
+  'remark.meaning': 'other meaning',
+  'remark.set-phrase': 'set phrase',
+  'remark.bookish': 'bookish',
+  'remark.colloquial': 'colloquial',
+  'remark.expressive': 'expressive',
+  'remark.archaic': 'archaic',
   'explanation.open': 'Explain this form',
   'explanation.close': 'Close',
 
   'meter.pronouns': 'Pronoun forms correct',
   'meter.nouns': 'Noun forms correct',
   'meter.sentences': 'Sentences fully correct',
-} satisfies Record<SentenceTextKey<GoverningCase> | 'field.pronoun' | 'field.noun' | `remark.${PossessiveRemark}` | DualTextKey, string> &
+} satisfies Record<SentenceTextKey<GoverningCase> | 'field.pronoun' | 'field.noun' | `remark.${PossessiveRemark}` | NounRemarkTextKey, string> &
   Record<string, string>
 
 export type PossessiveNounTextKey = keyof typeof en

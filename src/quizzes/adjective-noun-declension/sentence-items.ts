@@ -1,8 +1,19 @@
-import type { Cell } from '../../core/cell'
+import type { Cell, Variant } from '../../core/cell'
 import { isRecord } from '../../core/is-record'
 import { checkVariants } from '../../core/variants'
 import { nounCellId, nounDeclensionCellIds, partsOf, type CaseId, type GrammaticalNumber } from '../noun-declension/cells'
-import type { NounRemarkCode } from '../noun-declension/remarks'
+import {
+  explanationProblems,
+  hasSharedExplanation,
+  NOUN_REMARK_CODES,
+  nounRemarkCodeOf,
+  remarkCodesOf,
+  remarksProblem,
+  SET_PHRASE,
+  SET_PHRASE_WITH_ITS_PREPOSITION,
+  type NounExplanation,
+  type NounRemarkCode,
+} from '../noun-declension/remarks'
 import { categoriesProblems, fitCategoriesProblems, type Category } from './categories'
 
 // What the items of every sentence quiz share: a noun with its gender and cells, and the governing verbs, which frame a
@@ -27,9 +38,10 @@ export const GOVERNING_CASE_CELL_IDS: readonly string[] = nounDeclensionCellIds.
 
 /**
  * A noun of a sentence quiz: what a round asks about. Its cells are those of the noun dataset that the quiz asks,
- * without the variants a noun has only before another noun, and with no remark but `dual`, on the noun's dual forms
- * (`nohama`): a word that agrees with one has its own dual form (`malýma nohama`). Its categories say which governing
- * verbs and adjectives fit it (see categories.ts).
+ * without the variants that are right in no sentence of it, those a noun has only before another noun or in a set phrase
+ * with no preposition; the others keep their remarks (see isSentenceNounRemark). A word that agrees with a dual form
+ * (`nohama`) has its own dual form (`malýma nohama`). Its categories say which governing verbs and adjectives fit it (see
+ * categories.ts).
  */
 export interface SentenceNounItem {
   kind: 'noun'
@@ -41,6 +53,8 @@ export interface SentenceNounItem {
   pluralGender?: string
   /** What kind of thing it names, in the noun list's order and each once: none for a noun with no category. The page never shows them. */
   categories: Category[]
+  /** The noun's own note on its variants, as the noun dataset has it, only where a variant needs it (see needsOwnExplanation). */
+  explanation?: NounExplanation
   cells: Cell[]
 }
 
@@ -97,10 +111,24 @@ export const sentenceItemKey = (item: SentenceNounItem | GoverningVerbItem): str
   item.kind === 'noun' ? `noun:${item.prompt}` : `verb:${item.verb}${item.preposition === undefined ? '' : `+${item.preposition}`}`
 
 /**
- * A noun's own parts: a non-empty `prompt` and `gender`, an optional non-empty `pluralGender`, and `categories`, a list
- * of categories (see categoriesProblems).
+ * A noun: a non-empty `prompt` and `gender`, an optional non-empty `pluralGender`, `categories`, a list of categories
+ * (see categoriesProblems), `cells` with ids among `cellIds` (see nounCellsProblems), and an optional `explanation`, a
+ * non-empty text per UI language, only on a noun with a variant that needs it (see needsOwnExplanation).
  */
-export function nounPartsProblems(value: Record<string, unknown>): string[] {
+export function nounProblems(value: Record<string, unknown>, cellIds: readonly string[]): string[] {
+  const cellProblems = nounCellsProblems(value.cells, cellIds)
+  const problems = [...nounPartsProblems(value), ...cellProblems]
+  if (value.explanation === undefined) return problems
+  problems.push(...explanationProblems(value.explanation))
+  // Whether a variant needs it can only be told once the cells can be read.
+  if (cellProblems.length === 0 && !needsOwnExplanation(value.cells as Cell[])) {
+    problems.push(`the noun has an explanation, but no variant with the remark ${OWN_EXPLANATION_REMARKS.join(' or ')}`)
+  }
+  return problems
+}
+
+/** A noun's `prompt`, `gender`, `pluralGender` and `categories` (see nounProblems). */
+function nounPartsProblems(value: Record<string, unknown>): string[] {
   const problems: string[] = []
   if (!isText(value.prompt)) problems.push('missing prompt')
   if (!isText(value.gender)) problems.push('gender must be text')
@@ -109,17 +137,49 @@ export function nounPartsProblems(value: Record<string, unknown>): string[] {
 }
 
 /**
- * The remark of a dual form: the one remark a noun's variant keeps in a sentence quiz, since a word that agrees with it
- * has its own; in a quiz of two fields, also that word's, where its dual form is not also its plain one (see
- * TwoFieldSentencePage).
+ * The remark of a dual form of the noun, which a word that agrees with it has its own form for; in a quiz of two fields,
+ * also that word's remark, where its dual form is not also its plain one (see TwoFieldSentencePage).
  */
 export const DUAL = 'dual' satisfies NounRemarkCode
 
 /**
- * A noun's `cells`: at least one, with ids among `cellIds` (the noun quiz's, or those of the cases the quiz asks), in
- * their order and without repeats, each with at least one variant and no remark but `dual` (see variantRemarksProblem).
+ * The remarks, as the noun dataset writes them, of the variants that are right in no sentence: `non-final` (the noun
+ * always ends the phrase) and a `set-phrase` with no preposition (no sentence is the phrase). A sentence quiz keeps every
+ * other remark of a noun, `set-phrase:z` too.
  */
-export function nounCellsProblems(cells: unknown, cellIds: readonly string[]): string[] {
+const DROPPED_REMARKS = ['non-final', SET_PHRASE] as const satisfies readonly NounRemarkCode[]
+const isDroppedRemark = (remark: string): boolean => (DROPPED_REMARKS as readonly string[]).includes(remark)
+
+/** The remark codes a noun's variant may have in a sentence quiz: `set-phrase` is one, for a phrase with its preposition. */
+export type SentenceNounRemark = Exclude<NounRemarkCode, (typeof DROPPED_REMARKS)[number]> | typeof SET_PHRASE
+
+/** The remarks a noun's variant may have in a sentence quiz, as a problem names them. */
+const SENTENCE_NOUN_REMARKS = [...NOUN_REMARK_CODES, SET_PHRASE_WITH_ITS_PREPOSITION].filter((remark) => !isDroppedRemark(remark))
+
+/** The code of `remark`, as the noun dataset writes it, if a sentence quiz keeps it (see DROPPED_REMARKS). */
+const sentenceNounRemarkOf = (remark: string): SentenceNounRemark | undefined =>
+  isDroppedRemark(remark) ? undefined : (nounRemarkCodeOf(remark) as SentenceNounRemark | undefined)
+
+/** Whether a variant with `remark`, as the noun dataset writes it, may be right in a sentence (see DROPPED_REMARKS). */
+export const isSentenceNounRemark = (remark: string): boolean => sentenceNounRemarkOf(remark) !== undefined
+
+/** The codes of the remarks of a noun's variant of a sentence quiz. */
+export const sentenceNounRemarksOf = ({ remarks = [] }: Variant): SentenceNounRemark[] =>
+  remarks.flatMap((remark) => sentenceNounRemarkOf(remark) ?? [])
+
+/** The remarks of a sentence quiz that only the noun's own explanation explains, as a problem names them. */
+const OWN_EXPLANATION_REMARKS = ['meaning', SET_PHRASE_WITH_ITS_PREPOSITION]
+
+/** Whether a noun with these cells needs its own explanation: a variant has a remark that only it explains (`meaning`, `set-phrase:z`). */
+export const needsOwnExplanation = (cells: readonly Cell[]): boolean =>
+  cells.some((cell) => cell.acceptedForms.some((variant) => remarkCodesOf(variant).some((code) => !hasSharedExplanation(code))))
+
+/**
+ * A noun's `cells`: at least one, with ids among `cellIds` (the noun quiz's, or those of the cases the quiz asks), in
+ * their order and without repeats, each with at least one variant, whose remarks, if it has any, are a list of those a
+ * sentence quiz keeps (see isSentenceNounRemark), not empty, each once.
+ */
+function nounCellsProblems(cells: unknown, cellIds: readonly string[]): string[] {
   if (!Array.isArray(cells)) return ['cells must be a list']
   if (cells.length === 0) return ['no cells']
 
@@ -136,25 +196,14 @@ export function nounCellsProblems(cells: unknown, cellIds: readonly string[]): s
     const id = isRecord(cell) && typeof cell.id === 'string' ? cell.id : `#${i + 1}`
     const checked = checkVariants(id, isRecord(cell) ? cell.acceptedForms : undefined)
     if ('problem' in checked) return void problems.push(checked.problem)
-    problems.push(...checked.variants.flatMap(({ remarks }) => variantRemarksProblem(id, remarks) ?? []))
+    problems.push(...checked.variants.flatMap(({ remarks }) => remarksProblem(id, remarks, droppedRemark) ?? []))
   })
   return problems
 }
 
-/**
- * The problem with the `remarks` of a variant of a noun's cell `cellId`, if it has them: they must be a list of codes,
- * not empty, each once, and none but `dual` (DUAL).
- */
-function variantRemarksProblem(cellId: string, remarks: unknown): string | undefined {
-  if (remarks === undefined) return undefined
-  const variant = `cell ${cellId} has a variant`
-  if (!Array.isArray(remarks) || !remarks.every((code) => typeof code === 'string')) return `${variant} whose remarks are not a list of codes`
-  if (remarks.length === 0) return `${variant} with an empty list of remarks`
-  const other = remarks.find((code) => code !== DUAL)
-  if (other !== undefined) return `${variant} with the remark ${other}, which this quiz type does not keep (it keeps only ${DUAL})`
-  if (remarks.length > 1) return `${variant} with the remark ${DUAL} twice`
-  return undefined
-}
+/** What is wrong with a remark that no sentence quiz keeps (see isSentenceNounRemark), for remarksProblem. */
+const droppedRemark = (remark: string): string | undefined =>
+  isSentenceNounRemark(remark) ? undefined : `the remark ${remark}, which this quiz type does not keep (it keeps ${SENTENCE_NOUN_REMARKS.join(', ')})`
 
 /**
  * A governing verb: a non-empty `verb`, an optional non-empty `subject` and `preposition`, a `case` among

@@ -90,7 +90,7 @@ describe('a wrong field’s answer line', () => {
     const lineOf = (random: () => number) => {
       const { page } = pageOf([advokát, být], nominativePlural, random)
       page.checkAll(['', ''])
-      return page.answerLines
+      return page.answerParts
     }
     expect(lineOf(MŮJ)).toEqual([
       [{ kind: 'form', value: 'mí' }, { kind: 'remark', code: 'less-commonly-used' }, { kind: 'form', value: 'moji' }],
@@ -107,20 +107,41 @@ describe('a wrong field’s answer line', () => {
   it('has no chip anywhere else: mé / moje děti, mému advokátovi', () => {
     const children = pageOf([dítě, být], nominativePlural).page
     children.checkAll(['', ''])
-    expect(children.answerLines[0]).toEqual([
+    expect(children.answerParts[0]).toEqual([
       { kind: 'form', value: 'mé' },
       { kind: 'form', value: 'moje' },
     ])
     const lawyer = pageOf([advokát, pomáhat], dative).page
     lawyer.checkAll(['', ''])
-    expect(lawyer.answerLines).toEqual([[{ kind: 'form', value: 'mému' }], [{ kind: 'form', value: 'advokátovi' }]])
+    expect(lawyer.answerParts).toEqual([[{ kind: 'form', value: 'mému' }], [{ kind: 'form', value: 'advokátovi' }]])
   })
 
-  it('shows nothing while a field is open, or once it is right', () => {
+  it('shows nothing while a field is open, or once it is right with a form without remarks', () => {
     const { page } = pageOf([advokát, být], nominativePlural)
-    expect(page.answerLines).toEqual([[], []])
+    expect(page.answerParts).toEqual([[], []])
     page.enter(0, 'moji')
-    expect(page.answerLines).toEqual([[], []])
+    expect(page.answerParts).toEqual([[], []])
+  })
+})
+
+describe('a right field', () => {
+  it('shows the chip of the pronoun typed, with no ⓘ, and the noun’s chips with one: mí hosti', () => {
+    const host: PossessiveNounItem = {
+      ...advokát,
+      prompt: 'host',
+      cells: [{ id: 'nom-pl', acceptedForms: [{ value: 'hosté' }, { value: 'hosti', remarks: ['less-commonly-used'] }] }],
+    }
+    const { page } = pageOf([host, být], nominativePlural)
+    page.checkAll(['Mí', 'hosti'])
+    expect(page.fields.map((field) => field.state)).toEqual(['correct', 'correct'])
+    // The same remark on both: only the noun's has an explanation.
+    expect(page.answerParts).toEqual([
+      [{ kind: 'remark', code: 'less-commonly-used' }],
+      [
+        { kind: 'remark', code: 'less-commonly-used' },
+        { kind: 'explain', variant: { value: 'hosti', remarks: ['less-commonly-used'] } },
+      ],
+    ])
   })
 })
 
@@ -136,7 +157,7 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
       { state: 'wrong', acceptedForms: ['mými'] },
       { state: 'correct', acceptedForms: ['nohama', 'nohami'] },
     ])
-    expect(page.answerLines).toEqual([[{ kind: 'form', value: 'mými' }], []])
+    expect(page.answerParts).toEqual([[{ kind: 'form', value: 'mými' }], []])
     expect(pageOf([noha, mluvitS], instrumentalPlural, SVŮJ).page.sentence).toMatchObject({ pronoun: 'svůj', lead: 'Mluví se' })
   })
 
@@ -144,12 +165,12 @@ describe('a noun with a dual form and a plain one: noha, nohama / nohami in the 
     const lineOf = (random: () => number) => {
       const { page } = pageOf([noha, mluvitS], instrumentalPlural, random)
       page.checkAll(['', ''])
-      return page.answerLines
+      return page.answerParts
     }
     const dual = (value: string) => [
       { kind: 'form', value },
       { kind: 'remark', code: 'dual' },
-      { kind: 'explain', value },
+      { kind: 'explain', variant: { value, remarks: ['dual'] } },
     ]
     expect(lineOf(MŮJ)).toEqual([
       [...dual('mýma'), { kind: 'form', value: 'mými' }],
@@ -257,7 +278,7 @@ describe('the filter dialog', () => {
     expect(saved()).toEqual({ cells: [] })
     expect(page.sentence).toBeUndefined()
     expect(page.fields).toEqual([])
-    expect(page.answerLines).toEqual([])
+    expect(page.answerParts).toEqual([])
     expect(page.complete).toBe(true)
 
     page.checkAll([])

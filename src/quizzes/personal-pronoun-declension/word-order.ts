@@ -1,5 +1,6 @@
+import type { Cell, Variant } from '../../core/cell'
 import { prepositionFormBefore, type PrepositionRule } from '../adjective-noun-declension/prepositions'
-import { nounCell, type GoverningCase } from '../adjective-noun-declension/sentence-items'
+import { DUAL, nounCell, type GoverningCase } from '../adjective-noun-declension/sentence-items'
 import { capitalised } from '../adjective-noun-declension/sentence-page'
 import type { GrammaticalNumber } from '../noun-declension/cells'
 import type { PronounDraw } from './draw'
@@ -29,11 +30,18 @@ export interface PronounSentence {
 const joined = (words: readonly (string | undefined)[]): string => words.filter((word) => word !== undefined).join(' ')
 
 /**
+ * The variant of the noun's `cell` that the sentence is written with: the first with no remark but `dual` (`pánovi`, not
+ * `pánu`; `Řekové`, not `Řeci`, which is archaic; `nohama`), or the first of all if each has another.
+ */
+const shownVariant = ({ acceptedForms }: Cell): Variant =>
+  acceptedForms.find(({ remarks = [] }) => remarks.every((remark) => remark === DUAL)) ?? acceptedForms[0]!
+
+/**
  * The sentence of `draw`. When the noun follows the verb: the subject, the verb form, the reflexive particle, the
  * preposition, the noun (`To je advokát.`, `Bojím se advokáta.`, `Dívám se na advokáta.`). When the noun, or its
  * preposition, starts the sentence: the preposition, the noun, the reflexive particle, which is always second, the verb
- * form (`Advokáta se bojím.`, `Na advokáta se dívám.`, `O advokátovi mluvím.`). The noun is in the first variant of its
- * cell (`pánovi`, not `pánu`); the first word is capitalised and a full stop ends the sentence.
+ * form (`Advokáta se bojím.`, `Na advokáta se dívám.`, `O advokátovi mluvím.`). The noun is in the usual variant of its
+ * cell (see shownVariant); the first word is capitalised and a full stop ends the sentence.
  *
  * Each of the two sentences has the preposition in the form the word after it needs (see `prepositionRule`): the
  * sentence with the noun, the noun's form (`Jdu ke klíči.`); the one with the field, `pronoun`, the pronoun's first
@@ -53,7 +61,7 @@ export function sentenceOf(
     return nounFirst ? [prepositionForm] : [subject, form, reflexive, prepositionForm]
   }
   const after = nounFirst ? [reflexive, form] : []
-  const nounForm = nounCell(noun, caseId, number).acceptedForms[0]!.value
+  const nounForm = shownVariant(nounCell(noun, caseId, number)).value
   return {
     noun: noun.prompt,
     caseId,

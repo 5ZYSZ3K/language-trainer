@@ -1,5 +1,5 @@
 import type { GoverningCase } from '../adjective-noun-declension/sentence-items'
-import { answerLineNodes, mountSentenceRounds, type SentenceView } from '../adjective-noun-declension/sentence-mount'
+import { answerPartNodes, mountSentenceRounds, type SentenceView } from '../adjective-noun-declension/sentence-mount'
 import { sentencePageHost } from '../adjective-noun-declension/sentence-page'
 import { formText } from '../adjective-noun-declension/sentence-texts'
 import type { QuizHost, QuizInstance } from '../quiz-type'
@@ -11,8 +11,8 @@ import { t } from './texts'
 /**
  * The round of personal pronouns: the noun in its base form with the case and number above the sentence, the sentence
  * with the noun, then the same sentence with one field for the pronoun in the noun's place. A wrong field's answer line
- * is every accepted form, each with remarks followed by a chip per remark (`less common`), in the UI language (see
- * answerLineNodes).
+ * is every accepted form, each with remarks followed by a chip per remark (`less common`), in the UI language; a right
+ * field shows the chips of the form typed (see answerPartNodes).
  */
 function pronounView(page: PersonalPronounPage | undefined): SentenceView {
   return {
@@ -47,7 +47,7 @@ function pronounView(page: PersonalPronounPage | undefined): SentenceView {
         tailEl.textContent = `${sentence.tail}.`
         tailEl.hidden = sentence.tail === ''
         find('#end').hidden = sentence.tail !== ''
-        answerEl.replaceChildren(...answerLineNodes(page!.answer, t, { bold: 'each-form' }))
+        answerEl.replaceChildren(...answerPartNodes(page!.answer, t, { bold: 'each-form' }))
       }
     },
   }

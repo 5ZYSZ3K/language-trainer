@@ -112,6 +112,9 @@ words. Only the scraper, the joins and the report (`npm run report:cs:sentences`
 from the dataset alone.
 (`lists/cs/vocabulary/` is raw material, not read by anything.)
 
+A new noun's variants get their remarks by hand, in the noun dataset, the way *Data* describes: from a research pass
+over the příručka, SSČ, SSJČ and SYN2020, before the noun joins the noun list.
+
 The nouns of the sentence quizzes (adjectives with nouns, demonstratives with nouns, personal pronouns and possessives
 with nouns) are in the noun list, [`lists/cs/sentence-nouns.json`](lists/cs/sentence-nouns.json) (see *Data*), each
 with its gender and its `categories`. A new noun needs its `categories`: the ids of the table in *Data* that say what
@@ -151,23 +154,39 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   (*pán*'s `dat-sg` is `[{ "value": "pánovi" }, { "value": "pánu" }]`). A verb variant may not have `remarks`.
 - **Noun remarks and explanations.** A noun variant may have `remarks`: a non-empty list of codes, each once, from
   `NOUN_REMARK_CODES` in `src/quizzes/noun-declension/remarks.ts`: `dual` (a dual form, *nohama*), `non-final` (the
-  form for a noun before another one, *panu doktoru Novákovi*) and `meaning` (another meaning, *manželové* next to
-  *manželé*). Unlike numerals' remarks, a code has no `part:` in front. A noun may have an `explanation`,
-  `{ "en": "…", "cs": "…" }`: its own note on its special variants, as HTML, with a non-empty text for every UI
-  language. `{ "prompt": "manžel", "explanation": { … }, "cells": [ …, { "id": "nom-pl", "acceptedForms":
-  [{ "value": "manželé" }, { "value": "manželové", "remarks": ["meaning"] }] } ] }`. An explanation is the one place
-  where data holds UI texts, and on purpose: it is the owner's hand-written note on one noun, which no text of the quiz
-  could say (so a new UI language has to be written into it, see *Adding things later*). The noun contract refuses a
-  code it does not know; a remark on the given cell (the page shows only its first value there and never an answer
-  line, so the remark could never be shown); a `meaning` remark on a noun without an explanation (only the noun can say
-  which meaning is which; `meaning` is the one code without a shared explanation); an explanation on a noun with no
-  remark outside the given cell (nothing could open it); and an explanation without a non-empty text for every UI
-  language. Remarks and explanations are written by hand in the dataset, by the owner. `non-final` goes on the `-u`
-  of a `pán`-pattern noun of a person that the příručka's article 224 leads to, `člověk` aside, and never on an
-  animal's: the dictionaries use an animal's `-u` at the end of a phrase too (*jet na slonu*; #4, and
-  `docs/research/new-nouns-categories-and-remarks.md`). Adding a code is one more code
-  in `NOUN_REMARK_CODES` plus its texts: a label (`remark.<code>`) and, unless the code is marked as having none, a
-  shared explanation (`remark-explanation.<code>`); a missing text is a compile error.
+  form for a noun before another one, *panu doktoru Novákovi*), `meaning` (another meaning, *manželové* next to
+  *manželé*), `set-phrase` (a form a source ties to a set phrase, see the glossary), the style labels `bookish`,
+  `colloquial`, `expressive` and `archaic`, and `less-commonly-used` (*less common*, as for pronouns and numerals).
+  Unlike numerals' remarks, a code has no `part:` in front. `set-phrase` alone may have something after it, the
+  phrase's preposition, lowercase and in its base form, as the governing verbs write theirs: `{ "value": "sna",
+  "remarks": ["set-phrase:z"] }` (*ze sna*); without one, the phrase has no preposition (*velkou měrou*). Its label,
+  its explanation and every rule here are those of `set-phrase`.
+  A noun may have an `explanation`, `{ "en": "…", "cs": "…" }`: its own note on its special variants, as HTML, with a
+  non-empty text for every UI language. `{ "prompt": "manžel", "explanation": { … }, "cells": [ …, { "id": "nom-pl",
+  "acceptedForms": [{ "value": "manželé" }, { "value": "manželové", "remarks": ["meaning"] }] } ] }`. An explanation
+  is the one place where data holds UI texts, and on purpose: it is the owner's hand-written note on one noun, which
+  no text of the quiz could say (so a new UI language has to be written into it, see *Adding things later*). The noun
+  contract refuses a code it does not know; a `meaning` or a `set-phrase` remark on a noun without an explanation
+  (only the noun can say which meaning or which phrase: they are the two codes without a shared explanation); an
+  explanation on a noun with no remark outside the given cell (nothing in the noun quiz could open it); and an
+  explanation without a non-empty text for every UI language. A remark may sit on the given cell: the noun quiz still
+  shows only that cell's first value, with no chip, but the sentence quizzes ask the nominative and show it (*rámě* in
+  `nom-sg`).
+  Remarks and explanations are written by hand in the dataset, by the owner. How a variant gets its remark (#41, and
+  `docs/research/restricted-variants.md`): the příručka's own note on the entry or its article comes first, then SSČ,
+  then SSJČ, and the first of them that lists the form decides its label. kniž. is `bookish`, hovor. or ob.
+  `colloquial`, expr. `expressive`, zast. `archaic`, and řidč., zř. or the příručka's *řidší*, *řídký* or *méně
+  frekventované* `less-commonly-used`, as is a form only the příručka's table gives; a form listed with no label gets
+  no label-based remark. Then the corpus rule: a variant with no label-based remark gets `less-commonly-used` when
+  SYN2020 has it under 1% of its cell, or under 10 times, while the rest of the cell has at least 50. A locative is
+  counted by its hits right after `v`, `ve`, `na`, `o`, `při` or `po`, every other cell by the tokens tagged with that
+  case and number, and a vocative with the same form as its nominative gets the nominative's remark. `non-final` goes
+  on the `-u` of a `pán`-pattern noun of a person that the příručka's article 224 leads to, `člověk` aside, and never
+  on an animal's: the dictionaries use an animal's `-u` at the end of a phrase too (*jet na slonu*; #4, and
+  `docs/research/new-nouns-categories-and-remarks.md`).
+  Adding a code is one more code in `NOUN_REMARK_CODES` plus its texts: a label (`remark.<code>`), in the noun quiz's
+  texts and in those of the sentence quizzes of two fields, and, unless the code is marked as having none, a shared
+  explanation (`remark-explanation.<code>`) in the noun quiz's; a missing text is a compile error.
 - **Source material.** Everything an entry says beyond the forms is kept beside its dataset, in two side files under
   `source-material/<language>/<source>/` (outside `data/`, so the page's glob never bundles them and `data/` holds
   only what the page ships). They are committed and never shipped, and the scraper writes them like the dataset
@@ -298,19 +317,23 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   non-syllabic form (`"preposition": "s"`) and a syllabic preposition in its form without e (`"preposition": "před"`).
   A noun's gender is the noun dataset's, `pluralGender` is the noun list's `plural-gender` (only when it is given), its
   `categories` are the noun list's, in its order (an empty list for a noun with no category), and its `cells` are its
-  noun dataset cells, every case included, without the variants marked `non-final` (the noun ends the phrase, so
-  *advokát*'s `dat-sg` is just `advokátovi`), each other variant in its place, and with no remark but `dual`, which a
-  dual form keeps in any cell (`{ "id": "ins-pl", "acceptedForms": [{ "value": "nohama", "remarks": ["dual"] }, {
-  "value": "nohami" }] }`, and *rameno*'s `ramenou` in `gen-pl` and `loc-pl`): a word that agrees with a dual form has
-  its own dual form in the instrumental plural (*malýma nohama*). Every other remark is dropped, and so is a noun's
-  `explanation`. A noun has no adjectives of its own: an adjective is an item, with whichever of `categories` and
-  `nouns` its entry of the adjective list has, as the entry has them, and the page draws a round's adjective among the
+  noun dataset cells, every case included, without the variants that are right in none of its sentences: those marked
+  `non-final` (the noun ends the phrase, so *advokát*'s `dat-sg` is just `advokátovi`) and those marked `set-phrase`
+  with no preposition (no sentence is the phrase). Each other variant keeps its place and its remarks: `dual`,
+  `meaning`, `set-phrase:<preposition>`, `bookish`, `colloquial`, `expressive`, `archaic` and `less-commonly-used` (`{
+  "id": "ins-pl", "acceptedForms": [{ "value": "nohama", "remarks": ["dual"] }, { "value": "nohami" }] }`; a word that
+  agrees with a dual form has its own dual form in the instrumental plural, *malýma nohama*). A noun also keeps its
+  `explanation`, before its `cells`, when it keeps a variant with `meaning` or `set-phrase:<preposition>`, and only
+  then. A noun has no adjectives of its own: an adjective is an item, with whichever of `categories` and `nouns` its
+  entry of the adjective list has, as the entry has them, and the page draws a round's adjective among the
   adjective items that fit the round's noun. A verb's `forms` hold one form per person: the verb dataset's first
   variant, unless the entry names another. A verb has `categories`, between its `case` and its `forms`, only when its
   governing verb names some: `{ "kind": "verb", "verb": "pomáhat", "case": "dat", "categories": ["person", "animal",
   "group"], "forms": { … } }`. The contract checks the three shapes (a noun's `categories` must be a list of category
-  ids, none twice; a noun's variant may have no remark but `dual`, and that once, so `non-final`, `meaning` or an
-  empty list of remarks is refused; a verb's `categories`, where it has them, the same as a noun's and not empty; an
+  ids, none twice; a noun's variant may have only the remarks above, each once, so `non-final`, a `set-phrase` with no
+  preposition or an empty list of remarks is refused; its `explanation`, where it has one, must have a text in every
+  UI language and a variant with `meaning` or `set-phrase:<preposition>`; a verb's `categories`, where it has them,
+  the same as a noun's and not empty; an
   adjective must have `categories`, `nouns` or both, its `categories` as a verb's, its `nouns` a list of text that is
   not empty and holds none twice), and keeps a noun's key (`noun:<prompt>`), an adjective's (`adjective:<base form>`)
   and a verb's (`verb:<verb>`, plus `+<preposition>`) apart. A contract sees one item at a time, so what takes both
@@ -327,7 +350,9 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   names the id and the categories there are) or holds one twice (an empty list stops nothing: it is a noun with no
   category); a `plural-gender` is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`; a governing verb is not a verb of the
   verb dataset, or names a variant the verb does not have; a governing verb's `categories` is empty, holds an id that is
-  not a category or holds one twice; or a case other than the vocative has no governing verb. It also
+  not a category or holds one twice; a case other than the vocative has no governing verb; or a cell of a noun is left
+  with no variant that every sentence takes (`noun "sen": no variant of its gen-sg is left: each is right only before
+  another noun or in a set phrase`: a `set-phrase:<preposition>` alone is not enough). It also
   refuses a noun list that is not a list of nouns or names a noun twice, an input dataset item that breaks its own
   contract, and anything it makes that breaks this quiz's contract.
 
@@ -370,7 +395,7 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   Its items are the nouns, in noun list order, then the verbs, in module order. A noun is `{ "kind": "noun", "prompt":
   "dítě", "gender": "s.", "pluralGender": "ž.", "categories": ["person"], "cells": [ … ] }`: the noun of adjectives with
   nouns without its vocative cells (`voc-sg`, `voc-pl`), because this quiz never asks them;
-  its `non-final` variants and every remark but `dual` are dropped, as there. A verb is exactly the verb item of
+  its variants, their remarks and its `explanation` are dropped and kept as there. A verb is exactly the verb item of
   adjectives with nouns. The contract checks both shapes as there (a noun with a vocative cell is refused) and keeps a
   noun's key apart from a verb's, as there. The pronoun's forms are not data: the language's demonstrative pronoun
   table decides them (`src/quizzes/demonstrative-noun-declension/pointing-pronouns.ts`, the owner's, used as it is, for
@@ -380,21 +405,23 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   The join writes the file as the other join does. It writes nothing, lists every problem and exits 1 on the refusals
   of adjectives with nouns that are not about adjectives: a noun of the noun list that is not a noun of the noun
   dataset, has no gender there or another gender there; a noun's `categories` that is missing, is not a list, holds an
-  id that is not a category or holds one twice; a `plural-gender` that is not one of `m. živ.`, `m. neživ.`, `ž.`, `s.`;
-  a governing verb that is not a verb of the verb dataset, or names a variant the verb does not have; a governing
-  verb's `categories` that is empty, holds an id that is not a category or holds one twice; a case other than the
-  vocative with no governing verb; a noun list that is not a list of nouns or names a noun twice; an input dataset item
-  that breaks its own contract; and anything it makes that breaks this quiz's contract. It also refuses a noun one of
-  whose cells the table gives no form for: its plain form, and its dual one where the cell has a dual form (`noun
-  "noha": the demonstrative pronoun has no form in ins-pl (dual)`), the plain one even in a cell of dual forms only
-  (*ruka*'s `rukama`), since the page declines the pronoun in it there too, as in adjectives with nouns. So a table
-  with no dual form stops the join. It only warns about the gaps adjectives with nouns warns about, in the same words.
+  id that is not a category or holds one twice; a `plural-gender` that is not one of `m. živ.`, `m. neživ.`, `ž.`,
+  `s.`; a cell left with no variant that every sentence takes; a governing verb that is not a verb of the verb
+  dataset, or names a variant the verb does not have; a governing verb's `categories` that is empty, holds an id that
+  is not a category or holds one twice; a case other than the vocative with no governing verb; a noun list that is not
+  a list of nouns or names a noun twice; an input dataset item that breaks its own contract; and anything it makes
+  that breaks this quiz's contract. It also refuses a noun one of whose cells the table gives no form for: its plain
+  form, and its dual one where the cell has a dual form (`noun "noha": the demonstrative pronoun has no form in ins-pl
+  (dual)`), the plain one even in a cell of dual forms only (*ruka*'s `rukama`), since the page declines the pronoun
+  in it there too, as in adjectives with nouns. So a table with no dual form stops the join. It only warns about the
+  gaps adjectives with nouns warns about, in the same words.
 - **Personal pronouns** (`data/cs/language-trainer/personal-pronoun-declension.json`, `manual: true`): a joined dataset
   too, made by `npm run join:cs:personal-pronouns` from the same inputs as demonstratives with nouns.
 
   Its items are the nouns, in noun list order, then the verbs, in module order. A noun is exactly the noun of
-  demonstratives with nouns: its `categories`, no vocative cells, no `non-final` variants and no remark but `dual`,
-  which the page never shows (the learner does not type the noun). A verb is the verb item of adjectives with nouns,
+  demonstratives with nouns: its `categories`, no vocative cells, and the same variants, remarks and `explanation`. The
+  page shows neither the remarks nor the explanation (the learner does not type the noun), but the remarks decide which
+  variant its sentence is written with. A verb is the verb item of adjectives with nouns,
   except that a reflexive verb, one whose prompt's last word is `se` or `si`, keeps that particle apart from its
   forms, so that a sentence can put it second (`Advokáta se bojím.`): `{ "kind": "verb", "verb": "bát se",
   "reflexive": "se", "case": "gen", "forms": { "1sg": "bojím", "2sg": "bojíš", … } }`. The join cuts the particle off
@@ -420,9 +447,9 @@ Run `npm run join:cs:adjectives` after it, and commit the list with the dataset.
   dataset too, made by `npm run join:cs:possessives` from the same inputs as demonstratives with nouns.
 
   Its items are exactly those of demonstratives with nouns: the nouns, in noun list order, with their `categories` and
-  without vocative cells, `non-final` variants or a remark but `dual`, then the verbs, in module order, each the verb
-  item of adjectives with nouns. The contract checks both shapes as there (a noun with a vocative cell, or with a
-  remark other than `dual`, is refused) and keeps a noun's key apart from a verb's. The pronoun's forms and their
+  without vocative cells, with the same variants, remarks and `explanation`, then the verbs, in module order, each the
+  verb item of adjectives with nouns. The contract checks both shapes as there (a noun with a vocative cell, or with a
+  remark no sentence quiz keeps, is refused) and keeps a noun's key apart from a verb's. The pronoun's forms and their
   remarks (`mí`, *less common*) are not data: the language's possessive pronoun table decides them
   (`src/quizzes/possessive-noun-declension/possessive-pronouns.ts`, the owner's, used as it is, for Czech). Like the
   demonstrative pronoun table, it has a dual instrumental plural entry and a `dual` argument: `ýma` after the stem
@@ -733,16 +760,16 @@ src/
                makes dual pairs of what fills the first blank and the noun, agreementOf and agreementsOf, the form of
                the word that agrees with a noun (AgreementForm), with its plain forms or with its dual forms, and those
                that agree with a noun's cell, one for its plain forms and one for its dual forms, as it has them,
-               answerLineOf, a wrong field's answer line of forms and remark chips (a quiz of two fields adds an ⓘ
-               after a dual form's), variantOf, the quiz's variant of one as an owner's table writes it
-               (TableVariant), and
-               SentencePageHost, what either takes from the shell and the learned language, its preposition rule),
-               all pure and tested, the texts every sentence quiz has, and those of the dual that a quiz of two fields
-               has too (sentence-texts.ts), and the DOM that
+               answerLineOf, a wrong field's answer line of forms and remark chips, each form with its ⓘ if the quiz
+               gives it one (a quiz of two fields does; a right field shows the chips of the form typed), variantOf,
+               the quiz's variant of one as an owner's table writes it (TableVariant), and SentencePageHost, what
+               either takes from the shell and the learned language, its preposition rule),
+               all pure and tested, the texts every sentence quiz has, and those of a noun's remarks that a quiz of two
+               fields has too (sentence-texts.ts), and the DOM that
                draws the page (sentence-mount.ts: mountSentenceRounds, the page around the quiz's own view of its
                round, mountTwoFieldSentenceQuiz, the page with the view of two fields, twoFieldView, with the noun
-               quiz's explanation dialog, answerLineNodes, which draws an answer line for that view and for personal
-               pronouns', and dualExplainButton, the ⓘ after a dual form; filter-dialog.ts);
+               quiz's explanation dialog, answerLineNodes, which draws what a checked field shows for that view and
+               for personal pronouns', and formExplainButton, the ⓘ after a form's chips; filter-dialog.ts);
                demonstrative-noun-declension is a sentence quiz made of them: its contract (items.ts), the owner's
                Czech demonstrative pronoun table (pointing-pronouns.ts, used as it is), its adapter to the quiz's ids
                (cs.ts) and the tables by language (tables.ts), what fills its first blank (page.ts), all pure and
@@ -821,28 +848,29 @@ typed lists; nothing is discovered dynamically.
   `host.settings`, which the shell keeps per pool. If its items hold something written by hand, its contract gets a
   `carryOver` hook, so that a forced scrape keeps it. Its id is permanent. The selector picks it up by itself.
 - **A sentence quiz** (see the glossary) is such a quiz type built from what the sentence quizzes share, in
-  `src/quizzes/adjective-noun-declension/`. Its noun item is a `SentenceNounItem` (sentence-items.ts, with the checks its
-  contract is made of). A quiz of two fields, a word and the noun after the verb form, is a `TwoFieldSentencePage`
+  `src/quizzes/adjective-noun-declension/`. Its noun item is a `SentenceNounItem` (sentence-items.ts, with the checks
+  its contract is made of). A quiz of two fields, a word and the noun after the verb form, is a `TwoFieldSentencePage`
   (sentence-page.ts) made of its rules (`TwoFieldSentenceRules`: what fills the first blank, with its base form for a
   noun in a case and its variants in a case and number, each an accepted form with optional remarks, and the cases the
-  quiz offers) and its meters; its texts have every `SentenceTextKey` of its cases (sentence-texts.ts), `field.<kind>`,
-  the first field's label, `field.noun`, for each remark its variants may have, `remark.<code>`, the chip that
-  follows a form with that remark in a wrong field's answer line, and the texts of the dual, `DualTextKey`:
-  `remark.dual`, `explanation.open` and `explanation.close`, worded as the noun quiz's (the compiler asks for all of
-  them); its mount builds the page with what it takes from the shell and the learned language (`sentencePageHost`, the
-  preposition rule from `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to
-  `mountTwoFieldSentenceQuiz` (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own
-  draw (made of the steps in sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its
-  own view of the round to `mountSentenceRounds`. Its dataset is a joined dataset (below) whose join is
-  `joinSentenceQuiz` (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithoutVocative`
-  makes the nouns of a quiz without the vocative, from the lookups of its word in a form, one per pronoun or position,
-  and refuses a noun with a cell where one gives no form) and `SentenceVerbRules` (`VERBS_AS_THEY_ARE` takes the
-  governing verb items as they are); a Czech one's `Join` is made by `czechSentenceJoin`. A quiz whose dataset also
-  holds the words of its first blank, as adjectives with nouns holds its adjectives, gives the join its
-  `SentenceWordRules` too, which make those items, between the nouns and the verbs, from a list of its own (the `lists`
-  of `czechSentenceJoin`), and its contract and its page take the third kind of item. What a quiz warns about beyond
-  the gaps of the cases is the `warnings` of those rules: of its `SentenceVerbRules` (the gaps of the positions of
-  personal pronouns) or of its `SentenceWordRules` (the adjectives that fit no noun or name one for nothing).
+  quiz offers) and its meters; its texts have every `SentenceTextKey` of its cases (sentence-texts.ts),
+  `field.<kind>`, the first field's label, `field.noun`, for each remark its variants may have, `remark.<code>`, the
+  chip that follows a form with that remark once its field is checked, and the texts of a noun's remarks,
+  `NounRemarkTextKey`: `remark.<code>` for each remark a noun keeps in a sentence quiz, `explanation.open` and
+  `explanation.close`, worded as the noun quiz's (the compiler asks for all of them); its mount builds the page with
+  what it takes from the shell and the learned language (`sentencePageHost`, the preposition rule from
+  `PREPOSITION_RULES`, prepositions.ts), and hands it and its translator to `mountTwoFieldSentenceQuiz`
+  (sentence-mount.ts). Any other sentence quiz extends `SentenceRoundPage` with its own draw (made of the steps in
+  sentence-draw.ts) and the cells its round asks, and hands the page, its translator and its own view of the round to
+  `mountSentenceRounds`. Its dataset is a joined dataset (below) whose join is `joinSentenceQuiz`
+  (`scripts/joins/sentence.ts`) with the quiz's own `SentenceNounRules` (`nounsWithoutVocative` makes the nouns of a
+  quiz without the vocative, from the lookups of its word in a form, one per pronoun or position, and refuses a noun
+  with a cell where one gives no form) and `SentenceVerbRules` (`VERBS_AS_THEY_ARE` takes the governing verb items as
+  they are); a Czech one's `Join` is made by `czechSentenceJoin`. A quiz whose dataset also holds the words of its
+  first blank, as adjectives with nouns holds its adjectives, gives the join its `SentenceWordRules` too, which make
+  those items, between the nouns and the verbs, from a list of its own (the `lists` of `czechSentenceJoin`), and its
+  contract and its page take the third kind of item. What a quiz warns about beyond the gaps of the cases is the
+  `warnings` of those rules: of its `SentenceVerbRules` (the gaps of the positions of personal pronouns) or of its
+  `SentenceWordRules` (the adjectives that fit no noun or name one for nothing).
 - **A category** (see the glossary). Add its id to `CATEGORIES`
   (`src/quizzes/adjective-noun-declension/categories.ts`) and its row to the table in *Data*: a test compares the two.
   No other code and no test changes: the contracts and the joins then accept the id in a noun's `categories`, a
@@ -890,8 +918,9 @@ typed lists; nothing is discovered dynamically.
 - **The `github` delivery.** Add the loader, change a dataset's `delivery`, extend the test; the data files do
   not move.
 
-Other tenses, parts of speech and sources are not designed. Before the first publish, prirucka's terms of reuse
-still need to be reviewed.
+Other tenses, parts of speech and sources are not designed. Nor are a whole number of a noun that a source restricts
+(*volno* has no plural; #45) and a set phrase with no preposition (*velkou měrou*) in the sentence quizzes (#47).
+Before the first publish, prirucka's terms of reuse still need to be reviewed.
 
 ## Page behaviour in short
 
@@ -938,11 +967,13 @@ still need to be reviewed.
 - Checking, "Check all", "Skip" / "Next noun", Enter and the matching rules work as for verbs.
 - **Remarks.** Nothing about them shows until a cell is checked. Then, in that cell's answer line, each variant with
   remarks is followed by a chip per remark, labelled in the UI language and styled like the numerals' remarks
-  (*dual*, *before another noun*, *other meaning*), and an ⓘ. Plain variants get neither, and there is no legend. The
-  ⓘ is outside the Tab order, so Enter and Tab keep moving between the fields; a click or tap opens a dialog, in the
-  UI language, with the variant and its chips, then the shared explanation of each remark that has one (`dual`,
-  `non-final`), then the noun's own explanation if it has one (`meaning` shows only that). Close, Esc or a click
-  outside closes it, and the focus goes back to the field it was in. The given cell still shows only its first value.
+  (*dual*, *before another noun*, *other meaning*, *set phrase*, whatever its preposition, *bookish*, *colloquial*,
+  *expressive*, *archaic*, *less common*), and an ⓘ. Plain variants get neither, and there is no legend. The ⓘ is
+  outside the Tab order, so Enter and Tab keep moving between the fields; a click or tap opens a dialog, in the UI
+  language, with the variant and its chips, then the shared explanation of each remark that has one (every remark but
+  `meaning` and `set-phrase`), then the noun's own explanation if it has one (`meaning` and `set-phrase` show only
+  that). Close, Esc or a click outside closes it, and the focus goes back to the field it was in. The given cell still
+  shows only its first value, with no chip, even if a variant there has a remark.
 - **Filters.** The Filters button opens a dialog with a grid of all 14 forms (7 cases × singular / plural), each a
   checkbox. A row heading or a column heading switches the whole row or column; "Select all" and "Clear all" do
   what they say. Closing the dialog (Done, Esc, a click outside) applies the choice, if anything changed, and starts
@@ -1116,9 +1147,15 @@ still need to be reviewed.
   The preposition rule is the learned language's (`PREPOSITION_RULES`; Czech's is
   `src/quizzes/adjective-noun-declension/prepositions.cs.ts`), shared by the four sentence quizzes; the data keeps a
   non-syllabic preposition in its non-syllabic form and a syllabic preposition in its form without e.
-- The adjective's accepted forms come from the language's adjective declension generator (the round's case and
-  number, the noun's gender, and its plural gender in the plural); the noun's are its cell's. The matching rules are
-  the usual ones. The special-character buttons and the typing shortcuts work in both fields.
+- The adjective's accepted forms come from the language's adjective declension generator (the round's case and number,
+  the noun's gender, and its plural gender in the plural); the noun's are its cell's, whatever their remarks, but for
+  a form of a set phrase. The matching rules are the usual ones. The special-character buttons and the typing
+  shortcuts work in both fields.
+- **Set phrases.** A noun's form with a `set-phrase:<preposition>` remark is accepted only in a sentence whose
+  governing verb has that preposition (in its base form, so `z` covers `ze`), and the cell's other variants are right
+  there too: with a verb with `z`, `sen` in the genitive would take `sna` and `snu`. After any other preposition,
+  after none and in the vocative it is wrong, and it is not in the answer line. No governing verb has such a sentence
+  today.
 - **Dual pairs.** A noun's dual form (see the glossary) takes the adjective's dual form in the instrumental plural, from
   the same generator (`malýma nohama`), and its plain form the plain one (`malými nohami`). A noun variant with the
   adjective form that agrees with it is a *dual pair* (see the glossary), and a sentence is right only with one of its
@@ -1135,15 +1172,20 @@ still need to be reviewed.
 - Enter checks the field it is in and moves to the next open field (an empty field is not checked: Enter only moves
   on); when both are checked, Enter starts the next sentence. There is no Check button per field: "Check all" counts
   empty fields as wrong, and "Skip" / "Next sentence" is highlighted the way the verb and noun quizzes highlight theirs.
-  A checked field turns green with a ✓ and nothing else, or red with ✗ and its answer line: the forms that make a dual
+  A checked field turns green with a ✓ and the chips of the form typed, if it has remarks (below), or red with ✗ and its
+  answer line: the forms that make a dual
   pair with the form the other field held, if that field decided, or every form if it decided nothing, in the order of
   the noun's variants (the dual first for `noha`), joined by ` / `.
-- **The dual in an answer line.** Each form with the `dual` remark is followed by a *dual* chip, in the UI language and
-  styled like the noun quiz's (*dual*, *duál*), then an ⓘ: the noun's dual forms in any cell (`noh / nohou` *dual*),
-  and the adjective's where the dual changes it (`malýma` *dual*, but `malých` has none). The ⓘ is outside the Tab
+- **Remarks.** In an answer line, each form with remarks is followed by a chip per remark, in the UI language and
+  styled like the noun quiz's, then one ⓘ; after the ✓ of a right field come the chips and the ⓘ of the form typed,
+  and nothing if it has no remark, whatever the other forms have. With `dobrý` and `člověk` in `To jsou ___ ___.`,
+  `dobří lidi` gives ✓ and ✓ *colloquial* ⓘ, and `dobří lid` gives ✓ and ✗ with `lidé / lidi` *colloquial* ⓘ. The
+  chips are the noun's remarks, in any cell, the nominative included (`To je dobré rámě.` gives ✓ *bookish* ⓘ), and
+  the adjective's *dual* where the dual changes it (`malýma` *dual*, but `malých` has none). The ⓘ is outside the Tab
   order, so Enter and Tab keep moving between the fields; a click or tap opens the noun quiz's explanation dialog, in
-  the UI language, with the form and its chip as the title and the shared explanation of `dual` below it, never a
-  noun's own explanation. Close, Esc or a click outside closes it, and the focus goes back to the field it was in.
+  the UI language, with the form and its chips as the title, then the shared explanation of each remark that has one,
+  then, for the noun's form, the noun's own explanation, if the dataset has it. Close, Esc or a click outside closes
+  it, and the focus goes back to the field it was in.
 - **Filters.** The Filters button opens a dialog like the noun quiz's: a grid of all 14 forms (7 cases × singular /
   plural), each a checkbox named by its case and number (*3. dative, singular*). A row heading or a column heading
   switches the whole row or column; "Select all" and "Clear all" do what they say. All forms are ticked at first.
@@ -1177,9 +1219,9 @@ still need to be reviewed.
   the noun's gender, or its plural gender in the plural (`To jsou ty děti`, not `ta děti`). With a noun's dual form it
   is `těma` in the instrumental plural, in every gender, paired as in adjectives with nouns: `těma nohama`,
   `těmi nohami`, `těma rukama`. The noun's accepted forms are its cell's.
-- Enter, "Check all", "Skip" / "Next sentence", the dual pairs, the answer lines with their *dual* chips and ⓘ (`těma`
-  *dual*, `nohama` *dual*) and the explanation dialog, the matching rules, the special-character buttons and the
-  typing shortcuts work as in adjectives with nouns.
+- Enter, "Check all", "Skip" / "Next sentence", the set phrases, the dual pairs, the chips and the ⓘ in the answer
+  lines and after a right field (`těma` *dual*, `lidi` *colloquial*) and the explanation dialog, the matching rules,
+  the special-character buttons and the typing shortcuts work as in adjectives with nouns.
 - **Filters.** The dialog is that of adjectives with nouns with the 12 forms of every case but the vocative (6 cases ×
   singular / plural), all ticked at first; a column heading switches its six. It is applied, remembered per pool and
   checked when read back the same way (of what is read back, only these 12 forms count), and a filter that leaves no
@@ -1204,15 +1246,16 @@ still need to be reviewed.
   sentences after a preposition common. A verb with a subject never has its preposition first, since the subject comes
   first (no verb has both today).
 - Above the sentence: the noun and the case and number in the UI language, e.g. `advokát — 3. dative, singular`. The
-  gender is not shown (knowing it is part of the drill); the number is, because the noun's form does not always tell it
-  (`Ptám se paní` can be `jí` or `jich`). Then the sentence with the noun, in the first variant of its cell (`pánovi`,
-  not `pánu`), and below it the same sentence with one field in the noun's place. When the noun follows the verb, the
-  words are the subject, the verb form, the reflexive particle, the preposition, the noun: `To je advokát.`, `Bojím se
-  advokáta.`, `Dívám se na advokáta.`. When the noun or its preposition starts the sentence, they are the preposition,
-  the noun, the reflexive particle, which is always second, the verb form: `Advokáta se bojím.`, `Na advokáta se
-  dívám.`, `O advokátovi mluvím.`. The first word is capitalised and a full stop ends the sentence. The page does not
-  name the position: the sentence shows it, and there is no filter of positions. A sentence is as sensible as the
-  categories given to its verb, and a verb with none fits every noun.
+  gender is not shown (knowing it is part of the drill); the number is, because the noun's form does not always tell
+  it (`Ptám se paní` can be `jí` or `jich`). Then the sentence with the noun, in the first variant of its cell with no
+  remark but `dual` (`pánovi`, not `pánu`; `Řekové`, not the archaic `Řeci`; `nohama`), or in the first of all if each
+  has another remark, with no chip, and below it the same sentence with one field in the noun's place. When the noun
+  follows the verb, the words are the subject, the verb form, the reflexive particle, the preposition, the noun: `To
+  je advokát.`, `Bojím se advokáta.`, `Dívám se na advokáta.`. When the noun or its preposition starts the sentence,
+  they are the preposition, the noun, the reflexive particle, which is always second, the verb form: `Advokáta se
+  bojím.`, `Na advokáta se dívám.`, `O advokátovi mluvím.`. The first word is capitalised and a full stop ends the
+  sentence. The page does not name the position: the sentence shows it, and there is no filter of positions. A
+  sentence is as sensible as the categories given to its verb, and a verb with none fits every noun.
 - Each of the two sentences writes a non-syllabic or syllabic preposition in its own form, by the preposition rule, as
   in adjectives with nouns (above): the sentence with the noun takes it from the noun, and the one with the field from
   the pronoun, in its first accepted form. Every form of the pronoun after a preposition starts with `n` and a vowel,
@@ -1234,10 +1277,10 @@ still need to be reviewed.
   buttons and the typing shortcuts work in the field.
 - Enter in the empty field does nothing; in a filled one it checks it, and once it is checked Enter starts the next
   sentence. "Check" counts an empty field as wrong. "Skip" / "Next sentence" is highlighted as in the other sentence
-  quizzes. A checked field turns green with a ✓, or red with ✗ and every accepted form joined by ` / `, in the table's
-  order. In that answer line each form with remarks is followed by a chip per remark, in the UI language and styled
-  like the noun quiz's: *less common*, *unstressed* (only ever after the verb, because of the rule above), *IJP: animate
-  only*. There is no ⓘ, no dialog and no legend.
+  quizzes. A checked field turns green with a ✓ and the chips of the form typed, if it has remarks, or red with ✗ and
+  every accepted form joined by ` / `, in the table's order. In that answer line each form with remarks is followed by
+  a chip per remark. The chips are in the UI language and styled like the noun quiz's: *less common*, *unstressed*
+  (only ever after the verb, because of the rule above), *IJP: animate only*. There is no ⓘ, no dialog and no legend.
 - **Filters.** The dialog, the 12 forms and the *The current filters leave nothing to ask for.* line are those of
   demonstratives with nouns, remembered per pool.
 - Scores, per pool: pronouns correct / checked. A skipped sentence counts nothing.
@@ -1259,13 +1302,14 @@ still need to be reviewed.
   and the noun's gender, or its plural gender in the plural (`To jsou mé / moje děti`): `mé` and `moje` are both
   right. With a noun's dual form the instrumental plural is `mýma`, `tvýma` or `svýma`, one variant each, paired as in
   adjectives with nouns: `mýma nohama`, `mými nohami`. The noun's accepted forms are its cell's.
-- A checked field turns green with a ✓ and nothing else, or red with ✗ and its answer line, as in adjectives with
-  nouns: the forms that make a dual pair with the form the other field held, if it decided, or every form, in the order
-  of the noun's variants and then the table's, joined by ` / `. In the pronoun's answer line a form with remarks is
-  followed by a chip per remark, in the UI language and styled like personal pronouns' (and the noun quiz's): `mí` *less
-  common* `/ moji`, and the same for `tví` and `sví` (`sví` only in the table: no sentence asks `svůj` in the
-  nominative). A dual form is followed by a *dual* chip and an ⓘ, as in adjectives with nouns: `mýma`, `tvýma` and
-  `svýma`, and the noun's. *less common* has no ⓘ, and no other form has a chip.
+- A checked field turns green with a ✓ and the chips of the form typed, or red with ✗ and its answer line, as in
+  adjectives with nouns: the forms that make a dual pair with the form the other field held, if it decided, or every
+  form, in the order of the noun's variants and then the table's, joined by ` / `. A pronoun's form with remarks is
+  followed by a chip per remark, in the UI language and styled like personal pronouns' (and the noun quiz's), in both:
+  `mí` gives ✓ *less common*, and the answer line is `mí` *less common* `/ moji`, and the same for `tví` and `sví`
+  (`sví` only in the table: no sentence asks `svůj` in the nominative). The pronoun's dual forms (`mýma`, `tvýma` and
+  `svýma`) and the noun's forms with remarks have their chips and an ⓘ, as in adjectives with nouns. The pronoun's
+  *less common* has no ⓘ; the noun's has.
 - A non-syllabic or syllabic preposition takes the form the pronoun after it needs, in its first accepted form, by the
   preposition rule, as in adjectives with nouns (above): `s mým`, `se svým`, `s tvým`, `ve svém`, `v(e) tvém`,
   `k mému`, `k(e) tvému`, `ze svého`, `z tvého`, and before a dual form `s mýma`, `s tvýma`, `se svýma`. No form of

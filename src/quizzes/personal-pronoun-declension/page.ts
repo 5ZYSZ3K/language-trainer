@@ -2,7 +2,7 @@ import type { Cell } from '../../core/cell'
 import type { PrepositionRule } from '../adjective-noun-declension/prepositions'
 import { splitItems } from '../adjective-noun-declension/sentence-draw'
 import { GOVERNING_CASES, type GoverningCase, type SentenceNounItem } from '../adjective-noun-declension/sentence-items'
-import { agreementOf, answerLineOf, SentenceRoundPage, type AnswerPart, type SentencePageHost } from '../adjective-noun-declension/sentence-page'
+import { agreementOf, SentenceRoundPage, type AnswerPart, type SentencePageHost } from '../adjective-noun-declension/sentence-page'
 import type { CellFilter } from '../noun-declension/filter'
 import { drawPronounSentence, type PronounDraw } from './draw'
 import type { PersonalPronounItem, PronounVerbItem } from './items'
@@ -48,12 +48,12 @@ export class PersonalPronounPage extends SentenceRoundPage<PronounDraw, Governin
   }
 
   /**
-   * The field's answer line (see answerLineOf): nothing while it is open or once it is right; once it is wrong, every
-   * accepted form in the table's order, each one with remarks followed by a chip per remark.
+   * What the field shows beside its mark (see answerOf): nothing while it is open; once it is right, a chip per remark of
+   * the form typed; once it is wrong, every accepted form in the table's order, each one with remarks followed by its
+   * chips. A chip has no ⓘ here.
    */
   get answer(): readonly AnswerPart<PronounRemark>[] {
-    if (!this.draw || this.fields[0]?.state !== 'wrong') return []
-    return answerLineOf(this.accepted(this.draw))
+    return this.draw ? this.answerOf(0, this.accepted(this.draw)) : []
   }
 
   /** A new round (see drawPronounSentence). */

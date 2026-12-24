@@ -109,19 +109,19 @@ describe('a sentence quiz of two fields whose first blank’s word has variants 
     expect(pageOf().sentence?.lead).toBe('Mluvím se')
   })
 
-  it('shows no answer line while a field is open, or once it is right, as the value of any variant is', () => {
+  it('shows nothing while a field is open, and once it is right, as the value of any variant is, the chips of the form typed', () => {
     const page = pageOf()
-    expect(page.answerLines).toEqual([[], []])
+    expect(page.answerParts).toEqual([[], []])
     page.enter(0, 'tvým')
-    expect(page.answerLines).toEqual([[], []])
+    expect(page.answerParts).toEqual([[{ kind: 'remark', code: 'rare' }], []])
     page.enter(1, 'advokáta')
-    expect(page.answerLines).toEqual([[], [{ kind: 'form', value: 'advokátem' }]])
+    expect(page.answerParts).toEqual([[{ kind: 'remark', code: 'rare' }], [{ kind: 'form', value: 'advokátem' }]])
   })
 
   it('shows a wrong field’s every accepted form, in the rules’ order, each one with remarks followed by a chip per remark', () => {
     const page = pageOf()
     page.checkAll(['', ''])
-    expect(page.answerLines).toEqual([
+    expect(page.answerParts).toEqual([
       [
         { kind: 'form', value: 'svým' },
         { kind: 'remark', code: 'rare' },

@@ -8,16 +8,18 @@ import { czechGoverningVerbs } from '../../src/quizzes/adjective-noun-declension
 import {
   GOVERNING_CASES,
   isGoverningCase,
-  DUAL,
+  isSentenceNounRemark,
+  needsOwnExplanation,
   PERSONS,
   type GoverningCase,
   type GoverningVerbItem,
   type Person,
   type SentenceNounItem,
 } from '../../src/quizzes/adjective-noun-declension/sentence-items'
-import { agreementOf, agreementsOf, isDualForm, type AgreementForm } from '../../src/quizzes/adjective-noun-declension/sentence-page'
-import { nounDeclensionContract, partsOf, type NounItem, type NounRemarkCode } from '../../src/quizzes/noun-declension'
+import { agreementOf, agreementsOf, type AgreementForm } from '../../src/quizzes/adjective-noun-declension/sentence-page'
+import { nounDeclensionContract, partsOf, type NounItem } from '../../src/quizzes/noun-declension'
 import type { CaseId } from '../../src/quizzes/noun-declension/cells'
+import { setPhrasePrepositionOf } from '../../src/quizzes/noun-declension/remarks'
 import { verbPresentTenseContract } from '../../src/quizzes/verb-present-tense'
 import { verbGaps, verbGapWarning } from './gaps'
 import { parseInput, type Join, type JoinResult } from './join'
@@ -168,22 +170,20 @@ export function firstFormProblem<C extends CaseId>(
 /** The governing verb items as they are: what adjectives with nouns and demonstratives with nouns make. */
 export const VERBS_AS_THEY_ARE: SentenceVerbRules<GoverningVerbItem> = { make: (item) => item }
 
-/** The remark of a noun's variant that the sentence quizzes drop: the noun always ends the phrase. */
-const NON_FINAL = 'non-final' satisfies NounRemarkCode
-
 /**
  * The dataset of a sentence quiz, joined from the noun list, the noun and verb datasets and the governing verbs: the
- * nouns in noun list order (each made by `rules`, from its noun dataset cells without the variants marked `non-final`
- * and with no remark but `dual`, each variant in its place, with the noun list's categories), then the items of the
- * first blank's words, if the quiz has any (made by `wordRules`), then the verbs in module order (each made by
- * `verbRules` from its GoverningVerbItem). A verb's forms are the first variant of each person, unless the entry names
- * another. A noun's `explanation` is never kept.
+ * nouns in noun list order (each made by `rules`, from its noun dataset cells without the variants that no sentence
+ * takes, see sentenceCell, with the noun list's categories, and with its explanation if a variant it keeps needs it,
+ * see needsOwnExplanation), then the items of the first blank's words, if the quiz has any (made by `wordRules`), then
+ * the verbs in module order (each made by `verbRules` from its GoverningVerbItem). A verb's forms are the first variant
+ * of each person, unless the entry names another.
  * Nothing is made, and every problem is listed, if a noun of the noun list is not in the noun dataset or its gender
  * differs there, a plural gender is not one of `rules.genders`, a noun's `categories` are missing or not a list of
- * categories, each once (an empty list is a noun with no category), the quiz's own checks fail (`rules.problems`,
- * `wordRules.make`, `verbRules.make`), a governing verb is not in the verb dataset or names a variant it lacks, a
- * governing verb's `categories` are empty or not a list of categories, each once, a case other than the vocative has no
- * governing verb, or an item made breaks `contract`. A verb item has `categories` only when its governing verb does.
+ * categories, each once (an empty list is a noun with no category), a cell it asks is left with no variant for every
+ * sentence (see cellLeftWithoutVariant), the quiz's own checks fail (`rules.problems`, `wordRules.make`,
+ * `verbRules.make`), a governing verb is not in the verb dataset or names a variant it lacks, a governing verb's
+ * `categories` are empty or not a list of categories, each once, a case other than the vocative has no governing verb,
+ * or an item made breaks `contract`. A verb item has `categories` only when its governing verb does.
  *
  * With the dataset made, it warns, one line per governing case, about the nouns that are never asked in the case: they
  * have a form in it, but no governing verb of the case fits them (see verbGaps). That is a gap, not a mistake. Then come
@@ -280,8 +280,13 @@ function joinNouns<Noun extends SentenceNounItem>({ nounList, nouns }: SentenceJ
       gender: item.gender,
       ...(typeof pluralGender === 'string' ? { pluralGender } : {}),
       categories: categories ?? [],
-      cells: item.cells.map(finalCell),
+      ...(item.explanation === undefined ? {} : { explanation: item.explanation }),
+      cells: item.cells.map(sentenceCell),
     })
+    if (!needsOwnExplanation(made.cells)) delete made.explanation
+    for (const { id } of made.cells.filter(cellLeftWithoutVariant)) {
+      problems.push(`${noun}: no variant of its ${id} is left: each is right only before another noun or in a set phrase`)
+    }
     problems.push(...rules.problems(made, noun))
     if (problems.length === before) joined.push(made)
   }
@@ -303,17 +308,23 @@ function categoriesOf(entry: Record<string, unknown>, noun: string, problems: st
 }
 
 /**
- * A noun dataset cell as a sentence quiz asks it: the noun ends the phrase, so no `non-final` variant, and each variant in
- * its place, with the `dual` remark if it has it (a word that agrees with a dual form has its own dual form) and no other.
+ * A noun dataset cell as a sentence quiz asks it: without the variants that are right in no sentence of it, those only for
+ * before another noun or for a set phrase with no preposition, each other one in its place with its remarks (see
+ * isSentenceNounRemark).
  */
-function finalCell(cell: Cell): Cell {
-  return {
-    id: cell.id,
-    acceptedForms: cell.acceptedForms
-      .filter((variant) => !variant.remarks?.includes(NON_FINAL))
-      .map((variant) => (isDualForm(variant) ? { value: variant.value, remarks: [DUAL] } : { value: variant.value })),
-  }
-}
+const sentenceCell = (cell: Cell): Cell => ({
+  id: cell.id,
+  acceptedForms: cell.acceptedForms
+    .filter(({ remarks = [] }) => remarks.every(isSentenceNounRemark))
+    .map(({ value, remarks }) => (remarks === undefined ? { value } : { value, remarks: [...remarks] })),
+})
+
+/**
+ * Whether a sentence cell has no variant that every sentence takes: none at all, or only those of a set phrase, which a
+ * sentence without its preposition refuses.
+ */
+const cellLeftWithoutVariant = (cell: Cell): boolean =>
+  cell.acceptedForms.every(({ remarks = [] }) => remarks.some((remark) => setPhrasePrepositionOf(remark) !== undefined))
 
 function joinVerbs<Verb extends GoverningVerbItem>({ verbs, governingVerbs }: SentenceJoinInputs, rules: SentenceVerbRules<Verb>, problems: string[]): Verb[] {
   const { valid, invalid } = byPrompt<Item>(verbs, (value) => verbPresentTenseContract.validateItem(value))

@@ -31,6 +31,13 @@ export const cs: Record<DemonstrativeNounTextKey, string> = {
   'filters.done': 'Hotovo',
 
   'remark.dual': 'duál',
+  'remark.meaning': 'jiný význam',
+  'remark.set-phrase': 'ustálené spojení',
+  'remark.bookish': 'knižní',
+  'remark.colloquial': 'hovorové',
+  'remark.expressive': 'expresivní',
+  'remark.archaic': 'zastaralé',
+  'remark.less-commonly-used': 'méně časté',
   'explanation.open': 'Vysvětlit tento tvar',
   'explanation.close': 'Zavřít',
 

@@ -518,7 +518,7 @@ dialog.explanation::backdrop {
   background: rgba(0, 0, 0, 0.45);
 }
 
-/* The ⓘ after a noun variant with remarks, and after a dual form in a sentence quiz: a mark in the line, not a
+/* The ⓘ after a noun variant with remarks, and after a word's dual form in a sentence quiz: a mark in the line, not a
    full-size button, never bold (a sentence quiz's answer line is). */
 .cell .explain {
   border: 0;
@@ -639,9 +639,10 @@ dialog.explanation::backdrop {
   font-size: 0.95rem;
 }
 
-/* A checked field has a mark, not colour alone; a wrong one also shows every accepted form. */
+/* A checked field has a mark, not colour alone; a right one also shows the chips of the form typed, a wrong one every
+   accepted form. */
 .sentence .blank[data-state='correct'] .answer::before {
-  content: '✓';
+  content: '✓ ';
   color: var(--ok-border);
 }
 

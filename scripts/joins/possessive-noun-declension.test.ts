@@ -100,7 +100,7 @@ describe('joinPossessivesWithNouns', () => {
     ])
   })
 
-  it('drops the vocative cells, which this quiz never asks, and the non-final variants and every remark but dual', () => {
+  it('drops the vocative cells, which this quiz never asks, and the non-final variants, and keeps a dual form’s remark', () => {
     const [advokátItem] = joinPossessivesWithNouns(inputs()).items
     expect(advokátItem).toEqual(
       expect.objectContaining({ cells: [cell('nom-sg', 'advokát'), cell('dat-sg', 'advokátovi'), cell('nom-pl', 'advokáti'), cell('ins-pl', 'advokáty')] }),

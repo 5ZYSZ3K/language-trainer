@@ -1,4 +1,5 @@
 import type { CaseId, GrammaticalNumber } from '../noun-declension/cells'
+import type { SentenceNounRemark } from './sentence-items'
 
 /**
  * The texts every sentence quiz has, for the cases `C` it offers: what the shared page shows on its behalf (see
@@ -27,10 +28,11 @@ export type SentenceTextKey<C extends CaseId = CaseId> =
   | 'filters.done'
 
 /**
- * The texts of the dual in a quiz of two fields, worded as the noun quiz's: the chip of a dual form (`remark.dual`), the
- * label of the ⓘ after it, and the Close button of the explanation dialog that the ⓘ opens.
+ * The texts of a noun's remarks in a quiz of two fields, worded as the noun quiz's: the chip of each (`remark.<code>`;
+ * `remark.dual` is also the word's), the label of the ⓘ after them, and the Close button of the explanation dialog that the
+ * ⓘ opens. The explanations themselves are the noun quiz's, since the dialog is (see explanationOf).
  */
-export type DualTextKey = 'remark.dual' | 'explanation.open' | 'explanation.close'
+export type NounRemarkTextKey = `remark.${SentenceNounRemark}` | 'explanation.open' | 'explanation.close'
 
 /** The key of a case's name: `case.<id>`. Typed against the texts, so a case without a name is a compile error. */
 export const caseLabelKey = <C extends CaseId>(caseId: C): `case.${C}` => `case.${caseId}`

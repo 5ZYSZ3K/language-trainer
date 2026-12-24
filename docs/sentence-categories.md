@@ -200,7 +200,7 @@ Such a noun is fitted only by a governing verb without categories (one that goes
 `myslet na`) and by an adjective that names it.
 
 There used to be a category for these, `abstract`. It held 71 nouns that shared no verb and no adjective, so it
-promised nothing, and it was removed. The list has 161 nouns with no category. The 38 of #30 are of these kinds:
+promised nothing, and it was removed. The list has 162 nouns with no category. The 38 of #30 are of these kinds:
 
 - **qualities and faculties:** `čich`, `fantazie`, `humor`, `hygiena`, `chuť`, `imunita`, `kvalita`, `péče`, `praxe`,
   `zdraví`

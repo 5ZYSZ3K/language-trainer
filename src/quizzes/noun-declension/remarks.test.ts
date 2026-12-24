@@ -18,8 +18,8 @@ const manzel = {
 }
 
 describe('the codes', () => {
-  it('have a shared explanation for dual and non-final, and none for meaning', () => {
-    expect(NOUN_REMARK_CODES.filter(hasSharedExplanation)).toEqual(['dual', 'non-final'])
+  it('have a shared explanation, but for meaning and set-phrase', () => {
+    expect(NOUN_REMARK_CODES.filter((code) => !hasSharedExplanation(code))).toEqual(['meaning', 'set-phrase'])
   })
 })
 
@@ -56,6 +56,16 @@ describe("a cell's answer line", () => {
     ])
   })
 
+  it('shows a set phrase as its chip, whatever its preposition, and leaves the preposition on the variant', () => {
+    const sna = { value: 'sna', remarks: ['set-phrase:z'] }
+    expect(answerLine({ id: 'gen-sg', acceptedForms: [sna, { value: 'snu' }] }, 'correct')).toEqual([
+      { kind: 'form', value: 'sna' },
+      { kind: 'remark', code: 'set-phrase' },
+      { kind: 'explain', variant: sna },
+      { kind: 'form', value: 'snu' },
+    ])
+  })
+
   it('puts the chips and the ⓘ right after their own variant, one ⓘ for all of its remarks', () => {
     const cell: Cell = {
       id: 'ins-pl',
@@ -84,6 +94,29 @@ describe('what the ⓘ opens', () => {
 
   it("the noun's own explanation alone, for meaning", () => {
     expect(explanationOf(['meaning'], manzel.explanation, 'en')).toEqual([manzel.explanation.en])
+  })
+
+  it("the noun's own explanation alone, for a set phrase", () => {
+    expect(explanationOf(['set-phrase'], manzel.explanation, 'cs')).toEqual([manzel.explanation.cs])
+  })
+
+  it('the shared explanation of each style and frequency remark, in both UI languages', () => {
+    const shown = (language: 'en' | 'cs') =>
+      (['bookish', 'colloquial', 'expressive', 'archaic', 'less-commonly-used'] as const).map((code) => explanationOf([code], undefined, language))
+    expect(shown('en')).toEqual([
+      ['A bookish form: correct, but it belongs to formal or literary writing. Everyday Czech uses the other variant.'],
+      ['A colloquial form: usual in speech and informal writing, and the dictionaries accept it, but formal writing uses the other variant.'],
+      ['An expressive form: it carries a feeling, such as scorn or fondness, and is not neutral. Neutral Czech uses the other variant.'],
+      ['An old form. The dictionaries still list it, but it is hardly used today; the other variant is the usual one.'],
+      ['Correct, but used less often than the other variant.'],
+    ])
+    expect(shown('cs')).toEqual([
+      ['Knižní tvar: je správný, ale patří spíše do psaných, zvláště odborných nebo uměleckých textů. V běžné češtině se užívá druhý tvar.'],
+      ['Hovorový tvar: běžný v mluvené řeči a v neformálních textech a slovníky ho uznávají, ve formálních textech se však užívá druhý tvar.'],
+      ['Expresivní tvar: vyjadřuje citový postoj, například pohrdání nebo zálibu, a není neutrální. V neutrálních textech se užívá druhý tvar.'],
+      ['Zastaralý tvar. Slovníky ho ještě uvádějí, dnes se ale téměř neužívá; běžný je druhý tvar.'],
+      ['Správný tvar, ale užívá se méně často než druhý tvar.'],
+    ])
   })
 
   it("the shared explanation and then the noun's own, for dual on a noun with its own explanation", () => {

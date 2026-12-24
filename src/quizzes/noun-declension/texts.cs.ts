@@ -26,10 +26,26 @@ export const cs: Record<NounDeclensionTextKey, string> = {
   'remark.dual': 'duál',
   'remark.non-final': 'před dalším jménem',
   'remark.meaning': 'jiný význam',
+  'remark.set-phrase': 'ustálené spojení',
+  'remark.bookish': 'knižní',
+  'remark.colloquial': 'hovorové',
+  'remark.expressive': 'expresivní',
+  'remark.archaic': 'zastaralé',
+  'remark.less-commonly-used': 'méně časté',
   'remark-explanation.dual':
     'Tvar dvojného čísla (duálu), který se v češtině zachoval u párových věcí, především částí těla (<em>rukama</em>, <em>nohama</em>, <em>očima</em>). Má-li podstatné jméno oba tvary, duálový se obvykle užívá o části těla a běžný tvar množného čísla v ostatních významech. V 7. pádě množného čísla má duálový tvar i přídavné jméno nebo zájmeno, které se s ním shoduje (<em>malýma nohama</em>, <em>těma rukama</em>).',
   'remark-explanation.non-final':
     'Tvar podstatného jména, za kterým ve spojení následuje další jméno, například titulu před příjmením: ve 3. a 6. pádě jednotného čísla má koncovku <em>-ovi</em> jen poslední jméno a jména před ním mají <em>-u</em> (<em>panu doktoru Novákovi</em>).',
+  'remark-explanation.bookish':
+    'Knižní tvar: je správný, ale patří spíše do psaných, zvláště odborných nebo uměleckých textů. V běžné češtině se užívá druhý tvar.',
+  'remark-explanation.colloquial':
+    'Hovorový tvar: běžný v mluvené řeči a v neformálních textech a slovníky ho uznávají, ve formálních textech se však užívá druhý tvar.',
+  'remark-explanation.expressive':
+    'Expresivní tvar: vyjadřuje citový postoj, například pohrdání nebo zálibu, a není neutrální. V neutrálních textech se užívá druhý tvar.',
+  'remark-explanation.archaic':
+    'Zastaralý tvar. Slovníky ho ještě uvádějí, dnes se ale téměř neužívá; běžný je druhý tvar.',
+  'remark-explanation.less-commonly-used':
+    'Správný tvar, ale užívá se méně často než druhý tvar.',
   'explanation.open': 'Vysvětlit tento tvar',
   'explanation.close': 'Zavřít',
 

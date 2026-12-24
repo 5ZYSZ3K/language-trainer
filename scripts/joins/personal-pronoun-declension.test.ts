@@ -84,7 +84,7 @@ describe('joinPersonalPronouns', () => {
     ])
   })
 
-  it('makes a noun as demonstratives with nouns does: its categories, no vocative cells, no non-final variants, no remark but dual', () => {
+  it('makes a noun as demonstratives with nouns does: its categories, no vocative cells, no non-final variants, a dual form’s remark kept', () => {
     const [advokátItem, dítěItem] = joinPersonalPronouns(inputs()).items
     expect(advokátItem).toEqual({
       kind: 'noun',

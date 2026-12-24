@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { Item } from '../src/core/cell'
 import type { Contract } from '../src/core/contract'
+import { nounDeclensionContract, type NounItem } from '../src/quizzes/noun-declension'
 import { createRunContext, type RunContext } from './harness/context'
 import { sideFilesIn, type EntryMaterial, type SourceMaterial } from './harness/source-material'
 import { testContext } from './harness/test-support'
@@ -857,6 +858,22 @@ describe('scrapeList: source material', () => {
       expect(calls).toEqual([[remarked('a'), stub.parse('page:a', 'a').item]])
       expect(result.items[0]!.cells[0]!.acceptedForms).toEqual([{ value: 'page:a/1sg', remarks: ['dual'] }])
       expect(lines).toEqual(['warn   a (1/1): cell 1sg: carried dual', 'ok     a (1/1)'])
+    })
+
+    it('keeps a noun’s set-phrase:z, and the explanation it needs, through a forced scrape', async () => {
+      const noun = (genitive: Item['cells'][number]['acceptedForms']): NounItem => ({
+        prompt: 'sen',
+        cells: [
+          { id: 'nom-sg', acceptedForms: [{ value: 'sen' }] },
+          { id: 'gen-sg', acceptedForms: genitive },
+        ],
+      })
+      const written: NounItem = { ...noun([{ value: 'sna', remarks: ['set-phrase:z'] }, { value: 'snu' }]), explanation: { en: 'After ze.', cs: 'Po ze.' } }
+      const scraper: EntryScraper<NounItem> = { ...stub, parse: () => ({ item: noun([{ value: 'sna' }, { value: 'snu' }]) }) }
+      const get = recordingGet().get
+      const result = await scrapeList({ scraper, contract: nounDeclensionContract, entries: ['sen'], existing: [written], force: true, get, save: noSave })
+      expect(result.failures).toEqual([])
+      expect(result.items).toEqual([written])
     })
 
     it('does not call the hook for a word that has no previous item', async () => {
