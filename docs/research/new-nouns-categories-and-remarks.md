@@ -543,7 +543,7 @@ point to the corpus results above.
 | Noun | Origin | Gender | Categories | Note |
 | --- | --- | --- | --- | --- |
 | `ponorka` | 842d90e | ž. | `vehicle` | Q7 1 hit: `Jedu ponorkou` is unusual, as `Jedu letadlem`. |
-| `přípoj` | earlier | m. neživ. | `vehicle` | SSČ 2 "dopr. prostředek tomu sloužící: stihnout přípoj". `Jedu přípojem`: Q7 0 hits, 94 occurrences in Q8; correct by judgment. |
+| `přípoj` | earlier | m. neživ. | `vehicle` | SSČ 2: the connecting train or bus. `Jedu přípojem`: Q7 0 hits, 94 occurrences in Q8; correct by judgment. |
 | `taxík` | earlier | m. neživ. | `vehicle` | Q7 100 hits. |
 | `tramvaj` | earlier | ž. | `vehicle` | Q7 86 hits. |
 | `trolejbus` | earlier | m. neživ. | `vehicle` | Q7 5 hits. |
@@ -888,7 +888,7 @@ point to the corpus results above.
 | `jásot` | 842d90e | m. neživ. | `sound` |  |
 | `melodie` | 842d90e | ž. | `sound` | Q12 7 hits. Not `work`: `Vidím melodii`, `Dívám se na melodii` are absurd (judgment). |
 | `povyk` | 842d90e | m. neživ. | `sound` | Like `halas`. |
-| `příval` | earlier | m. neživ. | `phenomenon` | SSČ: "prudký silný proud vody (při dešti n. povodni)": weather. |
+| `příval` | earlier | m. neživ. | `phenomenon` | SSČ: a strong rush of water, in rain or a flood: weather. |
 | `řinkot` | earlier | m. neživ. | `sound` |  |
 | `slunce` | earlier | s. | `phenomenon` |  |
 | `smích` | earlier | m. neživ. | `sound` | Q12 3 hits. Like `chichot`. |
@@ -1334,7 +1334,7 @@ The same, by adjective, as it would go into the adjective list's `nouns` (held n
 
 - `ruka`: `ins-pl` is `rukama` only (SSČ "7. -ama"). Proposed `body-part`.
 - `noha`: `ins-pl` is `nohama`, `nohami` (SSČ "v 1. význ. … 7. jen -ama"). Proposed `body-part`.
-- `nožička`: `ins-pl` is `nožičkama`, `nožičkami` (SSJČ "7. -ami, o lidských údech a o podobné dvojici -ama").
+- `nožička`: `ins-pl` is `nožičkama`, `nožičkami` (SSJČ has `-ami`, and `-ama` for human limbs and similar pairs).
   Proposed `body-part`.
 
 `rameno` passes: its dual `ramenou` is in `gen-pl` and `loc-pl`, and its `ins-pl` is `rameny`.
@@ -1369,7 +1369,7 @@ have a form in every cell (question 9).
    `zbývající sever` are absurd, while `Pracuji na západě`, `Vracím se ze severu` read well. Proposed none, with `celý`,
    `chudý`, `bohatý` named (`divoký` for `západ`). `site` instead?
 5. **`rádio` and `televize`.** Both also name the broadcaster (SSČ `rádio` 1: "hlásilo to rádio"; SSJČ `televize`
-   2: "instituce, kt. toto vysílání a jeho program zajišťuje"). As `group` they would get `Poslouchám rádio` (Q12: 106
+   2: the institution that broadcasts). As `group` they would get `Poslouchám rádio` (Q12: 106
    hits), but also `Ptám se televize`, `Telefonuji rádiu`, `Bojuji proti rádiu`. Proposed `thing` alone. Agreed?
 6. **`staročeština` and `staroslověnština`.** They are languages, but `language`'s adjectives include `moderní`,
    `současný`, `živý`, `hovorový`, `mluvený`, `obchodní` and `plynulý`, absurd for a dead language. Proposed none, with
@@ -1402,10 +1402,10 @@ have a form in every cell (question 9).
     variants and keep every other one (README, *Data*). So the sentence quizzes would accept:
     - `výkladě` (`loc-sg`) for the explanation, which `výklad`'s proposed categories mean; SSJČ gives `-ě` only to the
       shop window ("6. j. -ě, -u") and `-u` alone to the explanation ("6. j. -u"), and the příručka's examples split
-      the same way ("Při výkladu dávejte pozor. Ve výkladě je módní zboží.");
+      the same way (`při výkladu` for the explanation, `ve výkladě` for the shop window);
     - `roka` (`gen-sg`) after any verb; SSČ gives it only in `do roka` ("rok, -u (ale do roka)");
-    - `měrou`, `měrám`, `měrách` for `míra` as a measure; SSJČ gives them only for the old measure and set phrases
-      ("ve význ. ,měřice' a v někt. ust. spoj. 7. j. měrou, mn. 3. měrám atd."), SSČ only `měrou`, as "řidč.";
+    - `měrou`, `měrám`, `měrách` for `míra` as a measure; SSJČ gives them only for the old measure
+      (`měřice`) and some set phrases, SSČ only `měrou`, as "řidč.";
     - `sna` (`gen-sg`) and `snách` (`loc-pl`) for `sen` outside `ze sna` and `ve snách` (SSČ and SSJČ "sen, snu (ale ze
       sna)", "6. mn. snech, ale ve snách"), and `vepřovi` (`dat-sg`, `loc-sg`) for the animal itself (the příručka:
       "vepřovi jen při personifikaci"). Both came from the remarks part and were added here when the parts were merged.
@@ -2321,10 +2321,10 @@ follows the `pán` pattern and has a footnote to article 224 on both cells, wher
 
 Article 224 says two things that settle these rows:
 
-- "Koncovku ‑u mají pouze jména vzoru „pán“ (doktoru, inženýru, profesoru), a to obvykle ve spojení s osobním jménem".
-- "U několikaslovného výrazu … se koncovka ‑ovi připojuje zpravidla jen k poslednímu členu".
+- Only `pán`-pattern nouns take `-u`, and usually next to a person's name.
+- In an expression of several words, `-ovi` as a rule goes only on the last one.
 
-The article exempts only `člověk` and `bůh`, which "mívají obvykle koncovku ‑u i tehdy, stojí‑li samostatně". No
+The article exempts only `člověk` and `bůh`, which usually have `-u` when they stand alone too. No
 entry and no dictionary treats any of the 43 that way.
 
 The Source column gives three SYN2020 counts per noun, all for forms tagged as dative or locative masculine animate
@@ -2398,7 +2398,7 @@ are `nf-ovi`, `nf-all` and `nf-nonfinal`.
 **No remark, on purpose.**
 
 - **`muž` and `soudce` pattern, `-i` and `-ovi`.** Article 224 says that in these patterns `-i` is the more common
-  ending for common nouns ("U měkkých typů … je u obecných jmen běžnější koncovka ‑i"). The owner put no remark on the
+  ending for common nouns. The owner put no remark on the
   same pairs on the list. The new nouns with such a pair:
   - `rodič`, `ředitel`, `řezbář`, `řidič`, `soudce`, `příjemce`, `přítel`, `školitel`, `tesař`, `tvůrce`, `učitel`;
   - `umělec`, `vepř` (its `vepřovi` is under `meaning`), `veterinář`, `vinař`, `volnomyšlenkář`, `zajíc`, `zelinář`, `malíř`, `strýc`, `zubař`;
@@ -2422,7 +2422,7 @@ animals. The `non-final` remark misdescribes it, so the proposal is to take the 
 evidence, the same for animals and for people:
 
 1. **Article 224 is about people.** All its examples are people, and its sentence on `-u` ties the ending to a name:
-   "Koncovku ‑u mají pouze jména vzoru „pán“ (doktoru, inženýru, profesoru), a to obvykle ve spojení s osobním jménem".
+   only `pán`-pattern nouns take it, and usually next to a person's name.
    It says nothing about animals. Even for people it describes a tendency, not a rule: a noun standing alone "mívá
    koncovku delší".
 2. **The dictionaries use final `-u` with animals, unlabelled.** In the entries kept in
@@ -2627,13 +2627,13 @@ The counts for every noun, animals and people alike:
 
 | Noun | Origin | Cell | Variant | Proposal | Source |
 |---|---|---|---|---|---|
-| `noha` | a8d6ba2 | gen-pl | `nohou` (beside `noh`) | `dual` | entry note: "ve významu ‚končetina‘ se ve 2. a 6. pádě mn. č. užívá spíše tvar nohou, v 7. pádě mn. č. výhradně tvar nohama"; SSČ "v 1. význ. častěji 2., 6. -ou, 7. jen -ama"; SSJČ "o lidských údech a o podobné dvojici mn. 2., 6. čast. nohou, 7. jen nohama" |
+| `noha` | a8d6ba2 | gen-pl | `nohou` (beside `noh`) | `dual` | entry note: for the limb, `nohou` is preferred in the genitive and locative plural and `nohama` is the only instrumental; SSČ (sense 1) and SSJČ (human limbs and similar pairs) say the same |
 | `noha` | a8d6ba2 | loc-pl | `nohou` (beside `nohách`) | `dual` | the same |
 | `noha` | a8d6ba2 | ins-pl | `nohama` (beside `nohami`) | `dual` | the same; a footnote to article 202 |
 | `ruka` | b17a26c | gen-pl | `rukou` (the only variant) | `dual` | footnote to article 202; SSČ "2. -ou" |
 | `ruka` | b17a26c | loc-pl | `rukou` (beside `rukách`) | `dual` | footnote to article 202; SSČ "6. -ou, -ách" |
 | `ruka` | b17a26c | ins-pl | `rukama` (the only variant) | `dual` | footnote to article 202; SSČ "7. -ama" |
-| `nožička` | 842d90e | ins-pl | `nožičkama` (beside `nožičkami`) | `dual` | entry note: "Tvar nožičkama používáme při označení částí těla. V případě, že se jedná o přenesený význam, užíváme tvar nožičkami." |
+| `nožička` | 842d90e | ins-pl | `nožičkama` (beside `nožičkami`) | `dual` | entry note: `nožičkama` for the part of the body, `nožičkami` in a figurative sense |
 | `rameno` | 842d90e | gen-pl | `ramenou` (beside `ramen`) | `dual` | SSČ "2. -menou, -men"; SSJČ the same; article 202 (`ramenou`, "i z ramen") |
 | `rameno` | 842d90e | loc-pl | `ramenou` (beside `ramenech`) | `dual` | footnote to article 202; SSČ "6. -ou, -ech" |
 
@@ -2658,21 +2658,21 @@ The counts for every noun, animals and people alike:
 
 | Noun | Origin | Cell | Variant | Proposal | Source |
 |---|---|---|---|---|---|
-| `manžel` | a8d6ba2 | nom-pl | `manželové` | `meaning` | entry note: "bez významového rozlišení kromě 1. pádu. V něm tvar manželové znamená ‚ženatí muži‘, tvar manželé označuje ‚manželské páry‘, řidčeji i ‚ženaté muže‘"; SSČ "2. manželé mn. manželská dvojice"; article 226 "manželé ‚manželská dvojice‘"; SYN2020 `manželé` 2156, `manželové` 3. The README's own example of `meaning` is this variant |
+| `manžel` | a8d6ba2 | nom-pl | `manželové` | `meaning` | entry note: the forms differ in meaning only in the nominative, where `manželové` are husbands and `manželé` couples, less often husbands; SSČ "2. manželé mn. manželská dvojice"; article 226 "manželé ‚manželská dvojice‘"; SYN2020 `manželé` 2156, `manželové` 3. The README's own example of `meaning` is this variant |
 | `manžel` | a8d6ba2 | voc-pl | `manželové` | `meaning` | the vocative plural repeats the nominative plural form; that the difference in meaning carries over is judgment |
-| `bratr` | a8d6ba2 | nom-pl | `bratří` | `meaning` | entry note: "tvary bratří, -ím, -ích, -ími jsou významu hromadného, označovali se jimi bratři jako komunita, v některých spojeních žijí dodnes"; SSČ "bratří Čapkové", "(čeští) bratří, bratři jednota bratrská"; SSJČ "kniž. a zast. 1., 2., 4. -ří, 3. -řím, 6. -řích, 7. -řími"; SYN2020 `bratři` 2041, `bratří` 14 (as `nom-pl`) |
+| `bratr` | a8d6ba2 | nom-pl | `bratří` | `meaning` | entry note: the `bratří` forms are collective, for brothers as a community, and survive in some phrases; SSČ "bratří Čapkové", "(čeští) bratří, bratři jednota bratrská"; SSJČ labels them "kniž. a zast."; SYN2020 `bratři` 2041, `bratří` 14 (as `nom-pl`) |
 | `bratr` | a8d6ba2 | gen-pl | `bratří` | `meaning` | the same |
 | `bratr` | a8d6ba2 | dat-pl | `bratřím` | `meaning` | the same |
 | `bratr` | a8d6ba2 | acc-pl | `bratří` | `meaning` | the same |
 | `bratr` | a8d6ba2 | voc-pl | `bratří` | `meaning` | the same; SSJČ names cases 1, 2 and 4 only, so the vocative is judgment as for `manžel` |
 | `bratr` | a8d6ba2 | loc-pl | `bratřích` | `meaning` | the same |
 | `bratr` | a8d6ba2 | ins-pl | `bratřími` | `meaning` | the same |
-| `míra` | a8d6ba2 | ins-sg | `měrou` | `meaning`, flagged | SSČ "řidč. 7. j. měrou", and "(přispět, podílet se) velkou měrou velmi značně"; SSJČ "ve význ. ,měřice' a v někt. ust. spoj. 7. j. měrou, mn. 3. měrám atd."; SYN2020 858 hits. In all but a few dozen, the word before is an adjective or a pronoun (`stejnou` 177, `velkou` 122, `významnou` 83, `výraznou` 50) |
+| `míra` | a8d6ba2 | ins-sg | `měrou` | `meaning`, flagged | SSČ "řidč. 7. j. měrou", and the phrase `velkou měrou`; SSJČ only for the old measure (`měřice`) and some set phrases; SYN2020 858 hits. In all but a few dozen, the word before is an adjective or a pronoun (`stejnou` 177, `velkou` 122, `významnou` 83, `výraznou` 50) |
 | `míra` | a8d6ba2 | dat-pl | `měrám` | `meaning`, flagged | SSČ gives only "mn. 3. mírám"; SSJČ restricts it as above; SYN2020 0 hits |
 | `míra` | a8d6ba2 | loc-pl | `měrách` | `meaning`, flagged | SSČ gives only "6. mírách"; SSJČ as above; SYN2020 0 hits |
-| `vepř` | 842d90e | dat-sg | `vepřovi` | `meaning`, flagged | entry note: "3. a 6. j. č. vepřovi jen při personifikaci"; SSČ and SSJČ give no form for these cells |
+| `vepř` | 842d90e | dat-sg | `vepřovi` | `meaning`, flagged | entry note: `vepřovi` in the dative and locative only when personified; SSČ and SSJČ give no form for these cells |
 | `vepř` | 842d90e | loc-sg | `vepřovi` | `meaning`, flagged | the same |
-| `rameno` | 842d90e | acc-sg | `rámě` | `meaning`, flagged | entry note: "tvar rámě je knižní"; SSČ "(v 1., 4. j. řidč. kniž.) rámě" and, in sense 2, "(nabídnout někomu) rámě paži k zavěšení"; SSJČ "kniž. a zast. rámě", and the phrase `nabídnout někomu rámě` as the common use |
+| `rameno` | 842d90e | acc-sg | `rámě` | `meaning`, flagged | entry note: "tvar rámě je knižní"; SSČ "řidč. kniž." for the nominative and accusative and, in sense 2, the phrase of offering one's arm; SSJČ "kniž. a zast. rámě", and the phrase `nabídnout někomu rámě` as the common use |
 | `rameno` | 842d90e | voc-sg | `rámě` | `meaning`, flagged | the entry's table has it; no dictionary names the vocative |
 
 **Why three are flagged:**
@@ -2696,13 +2696,13 @@ text too, the change is mechanical.
 
 **`manžel`**
 
-- en: `In the nominative and vocative plural the two forms differ in meaning: <em>manželé</em> is used of married couples (<em>manželé Novákovi</em>), less often of married men, while <em>manželové</em> means only married men (<em>Oba její manželové zemřeli.</em>). In the other cases of the plural the forms do not differ in meaning.`
-- cs: `V 1. a 5. pádě množného čísla se tvary liší významem: <em>manželé</em> označuje manželské páry (<em>manželé Novákovi</em>), řidčeji i ženaté muže, <em>manželové</em> jen ženaté muže (<em>Oba její manželové zemřeli.</em>). V ostatních pádech množného čísla se tvary významem neliší.`
+- en: `Only the nominative and vocative plural tell two meanings apart. <em>Manželé</em> are mostly a husband and wife together (<em>Manželé Dvořákovi jedou na dovolenou.</em>), and only sometimes several husbands. <em>Manželové</em> are always several husbands (<em>Manželové obou sester hrají šachy.</em>). In the other cases of the plural both forms mean the same.`
+- cs: `Dva významy rozlišuje jen 1. a 5. pád množného čísla. <em>Manželé</em> jsou většinou muž a žena, kteří jsou svoji (<em>Manželé Dvořákovi jedou na dovolenou.</em>), a jen někdy několik ženatých mužů. <em>Manželové</em> jsou vždy ženatí muži (<em>Manželové obou sester hrají šachy.</em>). V ostatních pádech množného čísla mají oba tvary stejný význam.`
 
 **`bratr`**
 
-- en: `<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> and <em>bratřími</em> are older forms with a collective meaning: they name brothers as a community. They live on in set phrases and names (<em>čeští bratří</em>, the Unity of the Brethren; <em>bratří Čapkové</em>; <em>ulice Bratří Čapků</em>) and sound bookish elsewhere. Otherwise the plural is <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>.`
-- cs: `Tvary <em>bratří</em>, <em>bratřím</em>, <em>bratřích</em> a <em>bratřími</em> jsou starší a mají význam hromadný: označovali se jimi bratři jako společenství. Žijí v ustálených spojeních a názvech (<em>čeští bratří</em> – Jednota bratrská, <em>bratří Čapkové</em>, <em>ulice Bratří Čapků</em>), jinde působí knižně. Jinak se užívají tvary <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>.`
+- en: `<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> and <em>bratřími</em> are older forms for brothers taken as one group, such as a family or a church. Today they are found mainly in names and set phrases (<em>čeští bratří</em>, the Unity of the Brethren; <em>pohádky bratří Grimmů</em>); elsewhere they sound bookish. The ordinary plural is <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>.`
+- cs: `<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> a <em>bratřími</em> jsou starší tvary pro bratry jako jeden celek, třeba rodinu nebo církev. Dnes je najdete hlavně v názvech a ustálených spojeních (<em>čeští bratří</em>, tedy Jednota bratrská, <em>pohádky bratří Grimmů</em>), jinde znějí knižně. Běžné tvary množného čísla jsou <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>.`
 
 **`míra`** (if taken)
 
@@ -2729,7 +2729,7 @@ recommendation is to keep each one, and to decide on a style code once (question
 | Noun | Cell | Variant | Dictionaries | SYN2020 (`nom-pl` query) | Recommendation |
 |---|---|---|---|---|---|
 | `rodič` | nom-pl, voc-pl | `rodičové` | SSČ "rodiče (řidč. rodičové)"; SSJČ "kniž. rodičové" | 54, against `rodiče` 11654 | keep |
-| `turista` | nom-pl, voc-pl | `turisti` | SSČ "1. mn. -é, hovor. -i"; SSJČ "-é" only; article 226 on `-ista`: "Podoba s ‑i – pokud se vyskytuje – se hodnotí jako hovorová" | 99, against `turisté` 1369 | keep |
+| `turista` | nom-pl, voc-pl | `turisti` | SSČ "1. mn. -é, hovor. -i"; SSJČ "-é" only; article 226 on `-ista`: `-i`, where it occurs, is colloquial | 99, against `turisté` 1369 | keep |
 | `soused` | nom-pl, voc-pl | `sousedi` | SSČ "1. mn. -é" only; SSJČ "1. mn. -é, ob. -i"; article 226 gives the pair as a doublet: "ve dvojici s koncovkou … ‑é (sousedi/sousedé)" | 410, against `sousedé` 1198 | keep on the příručka's word; `ob.` is the strongest label in this list (question 7) |
 | `Řek` | nom-pl, voc-pl | `Řeci` (listed first) | SSJČ "mn. 1. -kové, zast. -ci"; no SSČ entry is kept | 2, against `Řekové` 553 | keep; the rule looks dead (question 8) |
 | `soudce` | nom-pl, voc-pl | `soudcové` | article 226 on `-ce` nouns: "je tato podoba pociťována spíše jako knižní" | 31, against `soudci` 656 | keep |
@@ -2739,9 +2739,9 @@ recommendation is to keep each one, and to decide on a style code once (question
 | `taxík` | gen-sg, acc-sg | `taxíka` | SSČ "hovor. -a"; SSJČ "j. 4. -k, expr. -a" | not queried | keep |
 | `bídník` | voc-sg | `bídníče` | SSČ "5. j. -ku, expr. -če" | not queried | keep |
 | `století` | every plural cell | `staletí` | SSČ "1. mn. i sta-"; SSJČ "mn. expr. též staletí" | the tags do not separate the numbers (59 and 8) | keep |
-| `tráva` | ins-sg | `travou` | SSJČ "7. j. trávou" only; entry note: "Přestože kodifikace uvádí … pouze dlouhý tvar trávou, ve spisovném úzu se vyskytuje i krátký tvar travou. I tuto podobu považujeme za přijatelnou." | not queried | keep |
+| `tráva` | ins-sg | `travou` | SSJČ "7. j. trávou" only; entry note: only `trávou` is codified, but `travou` occurs in standard usage and is acceptable too | not queried | keep |
 | `vítr`, `protivítr` | voc-sg | `větre` | SSČ and SSJČ "5. j. větře"; entry note: "SSČ uvádí pouze tvar vokativu větře" | not queried | keep; the příručka's table has both |
-| `sklep` | gen-sg | `sklepa`, `sklepu` | entry note: "SSČ uvádí v 2. p. podobu sklepu, PČP sklepa, v praxi jednoznačně převažuje podoba sklepa"; SSJČ "sklep, -a" | not queried | keep both |
+| `sklep` | gen-sg | `sklepa`, `sklepu` | entry note: SSČ has `sklepu`, PČP `sklepa`, and `sklepa` clearly prevails in practice; SSJČ "sklep, -a" | not queried | keep both |
 | `sklep` | loc-pl | `sklepích` | SSČ "6. mn. -ech, -ích"; SSJČ "poněk. zast. -ích" | not queried | keep |
 | `pták` | voc-pl | `ptákové` | not in `nom-pl`, which has `ptáci` only; neither dictionary gives `-ové` | not queried | a data question (question 9) |
 
@@ -2765,8 +2765,8 @@ There is no code for these forms. Until the owner decides (question 1), they car
 | Noun | Cell | Variant | Source | SYN2020 (`phrase`) |
 |---|---|---|---|---|
 | `rok` | gen-sg | `roka` | SSČ and SSJČ "rok, -u (ale do roka)" | 860 of 876 hits right after `do`; the rest are noise or foreign text |
-| `sen` | gen-sg | `sna` | entry note: "podoba sna se používá ve spojení s předložkou ze"; SSČ and SSJČ "sen, snu (ale ze sna)" | 168 of 203 hits right after `ze` |
-| `sen` | loc-pl | `snách` | entry note: "podoba snách se používá ve spojení s předložkou ve"; SSČ and SSJČ "6. mn. snech, ale ve snách" | 81 of 85 hits right after `ve`, 3 after `v` |
+| `sen` | gen-sg | `sna` | entry note: `sna` goes with the preposition `ze`; SSČ and SSJČ "sen, snu (ale ze sna)" | 168 of 203 hits right after `ze` |
+| `sen` | loc-pl | `snách` | entry note: `snách` goes with the preposition `ve`; SSČ and SSJČ "6. mn. snech, ale ve snách" | 81 of 85 hits right after `ve`, 3 after `v` |
 
 Outside the phrase, these forms are not what the dictionaries give. The noun quiz accepts them with no word, and a join
 would accept them too: `bez roka` or `o snách` would count as correct in a sentence quiz.
@@ -2806,7 +2806,7 @@ removed.
 |---|---|---|---|---|
 | `chtít se` | all six | Only the impersonal form exists (`chce se mi spát`). `chci se`, `chceš se`, `chceme se`, `chcete se` and `chtějí se` are not forms of this verb, and `chce se` has no subject the six-cell shape could show. | SSČ "chtít se ned. neos. chce se mi"; SSJČ the same. SYN2020 `chtit-se-all` has 1766 hits; `chtit-se-noinf` keeps the 182 with no infinitive in the next three words. In the page of those I read, `se` belongs to a later infinitive or is the preposition (`se všemi`): judgment | drop; `chtít` is already in the verb dataset |
 | `navštěvovat se` | 1sg, 2sg; 3sg reads only as a passive (judgment) | The verb is reciprocal only, with a plural subject (`navštěvujeme se`, `navštěvují se`). `navštěvuji se` and `navštěvuješ se` have no reading. | SSČ "vzájemně se navštěvují"; SSJČ "často se vzájemně navštěvují". SYN2020 `navst-sg-se`: 6 hits of `navštěvovat` in the 1sg or 2sg with `se` within three words, and in none does `se` belong to the verb (judgment, from the view) | drop; `navštěvovat` is already in the verb dataset |
-| `uhadovat` | all six | correct but rare | Only SSJČ has an entry. The entry note: "toto sloveso se užívá zřídka, častější je dokonavý protějšek uhádnout / uhodnout". SYN2020 9 hits | owner's call; keeping it is correct, and `uhádnout` is already in the dataset |
+| `uhadovat` | all six | correct but rare | Only SSJČ has an entry. The entry note: the verb is rare, and its perfective counterpart `uhádnout` / `uhodnout` more common. SYN2020 9 hits | owner's call; keeping it is correct, and `uhádnout` is already in the dataset |
 | `zesinat` | all six | correct but bookish | SSČ "z(e)sinat dok. kniž."; the entry: "podoba zesinat je běžnější". SYN2020 46 hits | owner's call |
 | `pamatovat`, `existovat`, `zopakovat`, `sledovat`, `časovat`, `diskutovat`, `vyslovovat`, `skloňovat`, `zatelefonovat`, `pochodovat`, `operovat` | 1sg, 3pl | `-uju`, `-ujou` beside `-uji`, `-ují` | article 500, `kupovat` pattern: `-i`/`-í` neutral, `-u`/`-ou` "hovorové"; SSČ "hovor. -ju" | keep; the older verbs accept the same pairs (question 13) |
 | `zakrýt si`, `pokrýt`, `ohřát si` | 1sg, 3pl | `zakryju`, `pokryju`, `ohřeju` and their `-jou` forms | article 500, `krýt` pattern: `-u`/`-ou` "hovorové" | keep |
@@ -2890,16 +2890,16 @@ This appendix lists candidates and decides nothing.
 
 | Noun | Cell | Variant | Source |
 |---|---|---|---|
-| `dáma` | gen-pl | `dám` | entry note: "Pokud jde o ženu, užívá se ve 2. p. mn. č. pouze tvar dam. V ostatních významech je možné užít dubletní podobu dám i dam." This is a clear `meaning` candidate |
-| `kuchyně` | gen-pl | `kuchyň` | entry note: "pro způsob úpravy pokrmů se užívá jen podoba kuchyně"; SSJČ "řidč. (a zprav. jen ve význ. 1, 3) kuchyň". A `meaning` candidate |
+| `dáma` | gen-pl | `dám` | entry note: for a woman the genitive plural is only `dam`; in the other senses both `dám` and `dam` are possible. This is a clear `meaning` candidate |
+| `kuchyně` | gen-pl | `kuchyň` | entry note: for a style of cooking only `kuchyně` is used; SSJČ labels `kuchyň` "řidč.", mostly in senses 1 and 3. A `meaning` candidate |
 | `člověk` | nom-pl, voc-pl | `lidi` | entry note: "…s hovorovou variantou lidi" |
 | `břemeno` | acc-sg, voc-sg | `břímě` | entry note: "tvar břímě je knižní"; SSČ and SSJČ "kniž. břímě"; `nom-sg` is the given cell |
-| `neteř` | every cell with `neť` forms | `neť`, `neti`, `netí`, … | entry note: "tvary od základu neť jsou zastaralé, zřídka užívané"; SSJČ "kniž. neť"; `nom-sg` is the given cell |
+| `neteř` | every cell with `neť` forms | `neť`, `neti`, `netí`, … | entry note: the forms from `neť` are archaic and rare; SSJČ "kniž. neť"; `nom-sg` is the given cell |
 | `den` | dat-sg, loc-sg, plural | `dni`, `dnu`, `dny` | entry note on `ve dne`, and on an animate `dnové` that the data does not have; SSJČ "dnu (ve dne)", "bás. a kniž. dnové" |
-| `hříbek` | gen-sg, acc-sg, nom-pl, voc-pl, loc-pl | `hříbka`, `hříbci`, `hříbcích` | entry note: "Životné podoby názvů hub nemusejí být vždy vnímány jako zcela neutrální, ve formálnějších projevech proto doporučujeme používat spíše tvary neživotné" |
+| `hříbek` | gen-sg, acc-sg, nom-pl, voc-pl, loc-pl | `hříbka`, `hříbci`, `hříbcích` | entry note: the animate forms of mushroom names may not sound neutral, so in formal language the inanimate ones are recommended |
 | `hřib` | gen-sg, acc-sg | `hřiba` | SSJČ "expr. též 2., 4. j. -a" |
 | `lžíce` | ins-sg, dat-pl, loc-pl, ins-pl | `lžicí`, `lžicím`, `lžicích`, `lžicemi` | entry note: "výrazně méně frekventované" |
-| `ovce` | gen-pl | `ovec` | entry note: "se v dnešních textech užívá jen sporadicky" |
+| `ovce` | gen-pl | `ovec` | entry note: only sporadic in today's texts |
 | `odjezd` | loc-sg | `odjezdě` | entry note: "výrazně řidší" |
 | `kout` | gen-sg | `koutu` | SSJČ "kout, -a, zast. -u" |
 | `nit` | gen-sg, nom-pl, acc-pl, voc-pl | `niti` | SSJČ "řidč. -i" |
