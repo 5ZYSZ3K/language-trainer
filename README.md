@@ -1469,15 +1469,16 @@ prirucka's terms of reuse were reviewed in
      word, but the dictionary form is wanted;
   4. a synonym: it fits too, but another word is meant.
 - **There is one try.** Any other answer is wrong at once, and so is an empty field, which is the way to see the answer.
-  After the check, right or wrong, the word is shown under the field, and below the buttons, in place of the clue, a link
-  to the word's entry and all of its meanings in full, with their grammar notes. Before the check neither the word nor
-  the link is anywhere in the page.
+  After the check, right or wrong, the word is shown under the field, and a link to its entry below the buttons. The
+  meanings stay where they are, above the field: their blanks are filled in and their grammar notes added. Those that
+  were not on the page (after the fifth, or of a part of speech not ticked) are behind "Show all", so that the field keeps
+  its place, but for a line that a note or a filled-in blank may add. Before the check neither the word nor the link is anywhere in the page.
 - Until the check, Check is the highlighted button and the other one reads "Skip" (another word, this one unanswered and
   not scored). After it, Check is disabled and the highlighted one is "Next word", which Enter presses too, wherever in
   the exercise the focus is, except on the link.
 - **Filters.** The Filters button opens a dialog with four checkboxes: nouns, verbs, adjectives and adverbs, all ticked
   at first. A word is drawn if one of its parts of speech is ticked, and the clue has only the meanings of the ticked
-  ones: with only nouns ticked, `kout` shows the corner and not the forging. After the check all its meanings are shown.
+  ones: with only nouns ticked, `kout` shows the corner and not the forging, which is behind "Show all" after the check.
   Closing the dialog (Done, Esc, a click outside) applies the choice, if anything changed: if the word on the page is
   left out, another one is drawn; otherwise the round goes on, with its clue brought up to date. With nothing ticked the
   page says *The current filters leave nothing to ask for.* The choice is remembered per pool in `localStorage` under

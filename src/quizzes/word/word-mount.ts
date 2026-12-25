@@ -13,16 +13,16 @@ export type Find = ReturnType<typeof finder>
 /** A word quiz's own parts of its area: its clue, and what it shows beside the word once the round is checked. */
 export interface WordView {
   /**
-   * The clue's HTML, above the field, there until the check. Its texts are `data-i18n` attributes, filled in with the
-   * rest of the area.
+   * The clue's HTML, above the field. It stays there after the check, so that the field does not move; the view's
+   * drawing may then show it in full. Its texts are `data-i18n` attributes, filled in with the rest of the area.
    */
   readonly clue: string
   /** The HTML under the buttons, there after the check. It may name nothing of the word: `attach`'s drawing puts that in. */
   readonly result: string
   /**
    * Called once the HTML is in the area (`find` looks inside it), with the learned language's `lang`: gives what draws
-   * both parts, on every change and language switch. While `page.answer` is undefined it must leave nothing in the
-   * result that gives the word away, not even hidden.
+   * both parts, on every change and language switch. While `page.answer` is undefined it must put
+   * nothing but the clue in the page: whatever else gives the word away may not be there, not even hidden.
    */
   attach(find: Find, htmlLang: string): () => void
 }
@@ -70,8 +70,8 @@ const area = ({ clue, result }: WordView) => `
 /**
  * The page of any word quiz (see WordRoundPage, which decides everything this draws): the quiz's clue, one field with
  * its Check button, the reply to a near answer or, once checked, the word, the special characters, "Filters" (a dialog
- * of the parts of speech) and "Skip", which turns into "Next word" once the word is checked. The quiz's result then
- * takes the clue's place, under the buttons. Enter checks the field; once it is checked, it starts the next word.
+ * of the parts of speech) and "Skip", which turns into "Next word" once the word is checked. The clue
+ * stays in its place, and the quiz's result shows under the buttons. Enter checks the field; once it is checked, it starts the next word.
  */
 export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>, { page, t, view }: WordRoundsOptions): QuizInstance {
   const { items, language } = host
@@ -99,7 +99,6 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
     const checked = page.answer !== undefined
     find('#round').hidden = !page.asking
     find('#nothing').hidden = page.asking
-    find('#clue').hidden = checked
     find('#result').hidden = !checked
     cellEl.dataset.state = page.near ? 'near' : page.state
     inputEl.readOnly = page.complete

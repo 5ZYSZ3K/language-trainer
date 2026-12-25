@@ -2,11 +2,11 @@ import { withBlanks } from '../word/blank'
 import { WordRoundPage } from '../word/word-page'
 import type { DefinedWord, Meaning } from './items'
 
-/** How many meanings the clue shows before "Show all". */
+/** How many meanings the page shows before "Show all". */
 const VISIBLE_MEANINGS = 5
 
-/** A meaning in full, as the page shows it after the check. */
-export type FullMeaning = Pick<Meaning, 'note' | 'text'>
+/** A meaning as the page shows it: censored and without its note until the check, in full after it. */
+export type ShownMeaning = Pick<Meaning, 'note' | 'text'>
 
 /**
  * The page of words from definitions without its DOM: the word quizzes' page (see WordRoundPage), whose clue is the
@@ -21,22 +21,24 @@ export class DefinitionsPage extends WordRoundPage<DefinedWord> {
   }
 
   /**
-   * The meanings the clue shows, as text: those of the ticked parts of speech, in the word's order, without their notes
-   * and with their censored parts blanked; the first five until "Show all". None when there is nothing to ask.
+   * The meanings on the page, in the word's order: the first five of the ticked parts of speech until "Show all". The
+   * check changes none of that, so that nothing on the page moves; it only fills in the censored parts and adds the
+   * notes. None when there is nothing to ask.
    */
-  get clue(): readonly string[] {
-    const shown = this.showsAll ? this.ticked : this.ticked.slice(0, VISIBLE_MEANINGS)
-    return shown.map(({ text, censored }) => withBlanks(text, censored))
+  get meanings(): readonly ShownMeaning[] {
+    const shown = this.showsAll ? this.all : this.ticked.slice(0, VISIBLE_MEANINGS)
+    if (this.answer) return shown.map(({ note, text }) => (note === undefined ? { text } : { note, text }))
+    return shown.map(({ text, censored }) => ({ text: withBlanks(text, censored) }))
   }
 
-  /** How many meanings the clue has, those behind "Show all" too. */
-  get clueCount(): number {
-    return this.ticked.length
+  /** How many meanings there are to show, those behind "Show all" too. */
+  get meaningCount(): number {
+    return this.all.length
   }
 
-  /** Whether the clue needs "Show all". */
+  /** Whether some meanings are behind "Show all", or would be. */
   get hasMore(): boolean {
-    return this.clueCount > VISIBLE_MEANINGS
+    return this.meaningCount > Math.min(this.ticked.length, VISIBLE_MEANINGS)
   }
 
   /** Whether "Show all" is on. */
@@ -48,9 +50,9 @@ export class DefinitionsPage extends WordRoundPage<DefinedWord> {
     this.showsAll = !this.showsAll
   }
 
-  /** Every meaning of the word in full, whatever the filter, once the round is checked; none before. */
-  get meanings(): readonly FullMeaning[] {
-    return (this.answer?.meanings ?? []).map(({ note, text }) => (note === undefined ? { text } : { note, text }))
+  /** What "Show all" shows: the meanings of the ticked parts of speech, and once the word is checked every meaning. */
+  private get all(): readonly Meaning[] {
+    return this.answer?.meanings ?? this.ticked
   }
 
   private get ticked(): readonly Meaning[] {
