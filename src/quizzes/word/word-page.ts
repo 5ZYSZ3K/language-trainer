@@ -1,0 +1,111 @@
+import { isCorrect } from '../../core/matching'
+import { pickNext } from '../../core/pick'
+import type { CellState } from '../../core/round'
+import type { QuizSettings } from '../quiz-type'
+import { hasTickedPart, readFilter, saveFilter, type PartFilter } from './filter'
+import { nearAnswerOf, type NearAnswer } from './near-answers'
+import type { WordFacts } from './word-facts'
+
+/** The one meter of a word quiz: words correct of words checked. */
+export const WORD_METER = 'words'
+
+export interface WordPageDeps<Word extends WordFacts> {
+  readonly items: readonly Word[]
+  /** The quiz's saved settings for the pool: the filter. */
+  readonly settings: QuizSettings
+  record(meterId: string, correct: boolean): void
+  /** Returns [0, 1), like Math.random. */
+  readonly random: () => number
+}
+
+/**
+ * The page of a word quiz without its DOM: the word drawn, the one try at it with its near answers, and the filter. The
+ * clue is the quiz's own, and so is what counts as right (`rightAnswers`). word-mount.ts draws what this says, and
+ * hands it every Enter, click and changed filter.
+ */
+export class WordRoundPage<Word extends WordFacts> {
+  private partFilter: PartFilter
+  private drawn: Word | undefined
+  /** The word drawn last, still known while the filter leaves nothing to ask, so that it does not come twice in a row. */
+  private previous: Word | undefined
+  private result: CellState = 'open'
+  private nearAnswer: { kind: NearAnswer; typed: string } | undefined
+
+  constructor(private readonly deps: WordPageDeps<Word>) {
+    // Saved settings may come from an older build: readFilter checks them.
+    this.partFilter = readFilter(deps.settings.get())
+  }
+
+  get filter(): PartFilter {
+    return this.partFilter
+  }
+
+  /** Whether there is a word to ask for; false when the filter leaves none. */
+  get asking(): boolean {
+    return this.drawn !== undefined
+  }
+
+  get state(): CellState {
+    return this.result
+  }
+
+  /** The last check's near answer, as typed, while the round is open. */
+  get near(): { readonly kind: NearAnswer; readonly typed: string } | undefined {
+    return this.nearAnswer
+  }
+
+  /** True once the word is checked, and from the start when there is nothing to ask: then only a new word is left. */
+  get complete(): boolean {
+    return !this.asking || this.result !== 'open'
+  }
+
+  /** The word, once it is checked. Before that the page must not have it, nor its entry: they give the answer away. */
+  get answer(): Word | undefined {
+    return this.result === 'open' ? undefined : this.drawn
+  }
+
+  /** A new round on a random word the filter lets through. The word on the page is left as it is, unscored if it was open. */
+  start(): void {
+    const words = this.deps.items.filter((item) => hasTickedPart(item, this.partFilter))
+    this.drawn = words.length > 0 ? pickNext(words, this.previous, this.deps.random) : undefined
+    this.previous = this.drawn ?? this.previous
+    this.result = 'open'
+    this.nearAnswer = undefined
+  }
+
+  /**
+   * Checks `input`: a near answer leaves the round open and is not scored; anything else ends it, right or wrong. An
+   * empty field counts as wrong: it is the way to see the answer.
+   */
+  check(input: string): void {
+    if (!this.drawn || this.complete) return
+    const correct = isCorrect(input, this.rightAnswers(this.drawn))
+    const kind = correct ? undefined : nearAnswerOf(this.drawn, input)
+    this.nearAnswer = kind && { kind, typed: input.trim() }
+    if (kind) return
+    this.result = correct ? 'correct' : 'wrong'
+    this.deps.record(WORD_METER, correct)
+  }
+
+  /**
+   * Applies and saves a changed filter. The round goes on if the word on the page is still let through; otherwise
+   * another word is drawn. Says whether a new round was started.
+   */
+  applyFilter(filter: PartFilter): boolean {
+    this.partFilter = filter
+    this.deps.settings.set(saveFilter(filter))
+    if (this.drawn && hasTickedPart(this.drawn, filter)) return false
+    this.start()
+    return true
+  }
+
+  /** The word of the round, for the quiz's clue; undefined when the filter leaves nothing to ask. */
+  protected get word(): Word | undefined {
+    return this.drawn
+  }
+
+  /** What counts as right for `word`: its dictionary form, unless the quiz takes more. */
+  protected rightAnswers(word: Word): readonly string[] {
+    return [word.prompt]
+  }
+}

@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+import { UI_LANGUAGES } from '../../i18n'
+import { uiTexts } from '../../ui'
+import { QUIZ_TYPES } from '../index'
+import { wordFromDefinitions, wordFromDefinitionsContract } from './index'
+
+describe('wordFromDefinitions', () => {
+  it('has the permanent id word-from-definitions, which names its data file and its scores', () => {
+    expect(wordFromDefinitions.id).toBe('word-from-definitions')
+  })
+
+  it('is a registered quiz type, after those there were, with its own contract', () => {
+    expect(QUIZ_TYPES.indexOf(wordFromDefinitions)).toBe(7)
+    expect(wordFromDefinitions.contract).toBe(wordFromDefinitionsContract)
+  })
+
+  it('has one meter, the words correct', () => {
+    expect(wordFromDefinitions.meters).toEqual([{ id: 'words', label: 'meter.words' }])
+    expect(UI_LANGUAGES.map((language) => wordFromDefinitions.texts[language]['meter.words'])).toEqual(['Words correct', 'Správná slova'])
+  })
+})
+
+describe('the texts of wordFromDefinitions', () => {
+  const texts = wordFromDefinitions.texts
+
+  it('name the quiz in the selector in both UI languages', () => {
+    expect(UI_LANGUAGES.map((language) => texts[language].name)).toEqual(['Words from definitions', 'Slova podle definic'])
+  })
+
+  it('say of each near answer, in both UI languages, what is close about the word typed', () => {
+    for (const language of UI_LANGUAGES) {
+      const replies = (['synonym', 'aspect-partner', 'missing-particle', 'other-form'] as const).map((kind) => texts[language][`near.${kind}`])
+      expect(new Set(replies).size, language).toBe(4)
+      for (const reply of replies) expect(reply, language).toContain('{word}')
+    }
+  })
+
+  it('do not reuse a key of the shared type-in texts, which the area is filled in together with', () => {
+    for (const language of UI_LANGUAGES) {
+      const shared = Object.keys(uiTexts[language])
+      expect(Object.keys(texts[language]).filter((key) => shared.includes(key)), language).toEqual([])
+    }
+  })
+})
