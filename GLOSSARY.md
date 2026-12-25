@@ -325,13 +325,13 @@ A sentence from Tatoeba that uses the word, shown with the word blanked. It has 
 _Avoid_: sentence (on its own; that is what a sentence quiz shows)
 
 **Word family**:
-The words that would give the answer away: its own forms, the words Wikislovník relates to it with their forms, and
+The words that show the answer's root: its own forms, the words Wikislovník relates to it with their forms, and
 words with the same stem (`zub`, `zuby` and `zubní` for `zubař`).
 _Avoid_: related words, stem (that is only one of the tests)
 
 **Censored**:
-Replaced by a blank in a definition because it belongs to the answer's word family. The whole text shows once the round is
-checked.
+Replaced by a blank in a definition because it is a form of the answer. The rest of the word family stays readable. The
+whole text shows once the round is checked.
 _Avoid_: hidden, masked
 
 **Near answer**:

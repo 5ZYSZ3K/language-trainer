@@ -11,6 +11,9 @@ and one set of decisions at the root.
   working in:
   - *How it works* and *Everyday use*: the manual steps (scrape, build, publish) and the npm scripts.
   - *Data*: each quiz type's contract, the cell ids, the numerals ranges, and what `check-data` refuses.
+  - *The exports*: the published files the word quizzes are made from, and the command that makes their data. **They may
+    already be on the machine**, in `exports/` in the repo root of the main checkout (Git ignores the folder, so a worktree
+    does not have it: link it). Look there first, and never download one again without a reason.
   - *The scraper* and *The prirucka adapter*: targets, incremental scrapes, exit codes, politeness, how entries are
     accepted, and *Words known to fail*.
   - *Code layout*: what lives where, and the layout's rules.
@@ -44,20 +47,20 @@ silently.
    `explanation` (`{ en, cs }`): the owner's hand-written note on that noun's special variants, which no text of the
    quiz could say. A new UI language has to be written into every one of them; `check-data` refuses a missing one,
    the compiler does not.
-7. **The scraped data is committed.** Datasets live on `main` and are the only copy; a joined dataset has no file (ADR
-   1). A list is the only thing that decides what a scrape fetches.
+7. **The data is committed.** Datasets live on `main`, and a scraped one is the only copy; a joined dataset has no file
+   (ADR 1). The exports are not committed. A list is the only thing that decides what a scrape fetches.
    `source-material/` is the exception: it holds the source's own texts, which may not be republished, so Git ignores
    it. Never commit it, nor put the source's articles or dictionary entries into a fixture
    (`docs/research/prirucka-terms-of-reuse.md`).
 8. **A dataset holds only valid items.** An item that fails its contract is never written. `check-data` fails the
    build on an invalid dataset, a joined one too, or when no dataset holds any item.
 9. **The source is treated politely.** One request at a time, never two scrapes at once, and no re-running of a
-   scrape that keeps failing. The site's "busy" state lasts tens of minutes.
+   scrape that keeps failing. The site's "busy" state lasts tens of minutes. An export is downloaded once and kept.
 10. **Every text exists in every UI language.** A missing key is a compile error, so a new text needs both its
     `en` and its `cs` wording.
 
-The README also lists what is not designed yet: other tenses, other parts of speech, other sources, the `github`
-delivery, and a way to name the entry meant for a word with several entries. Work in those areas needs a design
+The README also lists what is not designed yet: other tenses, parts of speech and sources beyond those it describes
+(inflection has verbs and nouns; the word quizzes have adjectives and adverbs too), the `github` delivery, and a way to name the entry meant for a word with several entries. Work in those areas needs a design
 first (see `/grill-with-docs`). Don't improvise one inside a ticket.
 
 ## Use the glossary's vocabulary

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Item } from '../../core/cell'
+import { sameSet } from '../../core/same-set'
 import { nounDeclensionCellIds } from './cells'
-import { allCells, cellsOfCase, cellsOfNumber, pickNoun, practiceOf, readFilter, sameFilter, saveFilter, toggleGroup } from './filter'
+import { allCells, cellsOfCase, cellsOfNumber, pickNoun, practiceOf, readFilter, saveFilter, toggleGroup } from './filter'
 
 const item = (ids: readonly string[]): Item => ({ prompt: 'x', cells: ids.map((id) => ({ id, acceptedForms: [{ value: id }] })) })
 const regular = item(nounDeclensionCellIds)
@@ -92,7 +93,7 @@ describe('the saved filter', () => {
   it('comes back as it was saved, in display order', () => {
     const filter = new Set(['ins-pl', 'nom-sg', 'gen-pl'])
     expect(saveFilter(filter)).toEqual({ cells: ['nom-sg', 'gen-pl', 'ins-pl'] })
-    expect(sameFilter(readFilter(saveFilter(filter)), filter)).toBe(true)
+    expect(sameSet(readFilter(saveFilter(filter)), filter)).toBe(true)
   })
 
   it('keeps an empty choice empty: asking for nothing is a real choice', () => {
@@ -101,18 +102,12 @@ describe('the saved filter', () => {
 
   it('means everything on when nothing, or something unreadable, was saved', () => {
     for (const saved of [undefined, null, 'cells', 7, [], {}, { cells: 'nom-sg' }, { cells: null }]) {
-      expect(sameFilter(readFilter(saved), allCells()), JSON.stringify(saved)).toBe(true)
+      expect(sameSet(readFilter(saved), allCells()), JSON.stringify(saved)).toBe(true)
     }
   })
 
   it('drops ids it does not know and anything that is not text', () => {
     expect(readFilter({ cells: ['nom-sg', '1sg', 'xx-yy', 4, null, 'gen-pl'] })).toEqual(new Set(['nom-sg', 'gen-pl']))
-  })
-
-  it('compares filters by what is ticked, not by order', () => {
-    expect(sameFilter(new Set(['a', 'b']), new Set(['b', 'a']))).toBe(true)
-    expect(sameFilter(new Set(['a']), new Set(['a', 'b']))).toBe(false)
-    expect(sameFilter(new Set(['a', 'c']), new Set(['a', 'b']))).toBe(false)
   })
 })
 

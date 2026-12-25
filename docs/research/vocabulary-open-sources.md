@@ -16,7 +16,8 @@ Settled with the owner on 2026-12-25. The issues hold the full design; where the
 - **Two separate quizzes, not one with hints:** words from definitions (Czech Wiktionary) and words from sentences
   (Tatoeba). Listening, aspect pairs and opposites come later.
 - **Definitions are censored, not dropped,** when they contain a word of the answer's family. A meaning with fewer than
-  two real words left goes.
+  two real words left goes. Changed the same day: only the answer's own forms are censored, see
+  [Does censoring make words from definitions impossible to guess?](censoring-and-guessing.md).
 - **The words** are the nouns, verbs, adjectives and adverbs of `lists/cs/vocabulary/`: 2,553 words without `být`, `mít`
   and `moct`. With the rules above, 1,974 have a definition and 1,364 have three sentences. These replace the counts in
   _What the filters leave_, which dropped definitions instead.

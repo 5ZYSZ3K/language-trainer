@@ -1,0 +1,16 @@
+{
+  "excludedWords": [
+    "být", "mít", "moct",
+    "estetický", "grogy", "klučina", "křovina", "kuřecí", "množství", "péro", "přání", "šťoural", "zdravý"
+  ],
+  "excludedMeanings": [],
+  "excludedSentences": [],
+  "censoring": [],
+  "synonyms": [
+    { "word": "maminka", "add": ["matka"] },
+    { "word": "tancovat", "add": ["tančit"] },
+    { "word": "ohromný", "add": ["velký"] },
+    { "word": "napsaný", "add": ["psaný"] },
+    { "word": "muž", "add": ["člověk"] }
+  ]
+}
