@@ -20,13 +20,15 @@ _Avoid_: language (on its own), locale
 
 **Quiz type**:
 One kind of quiz: present-tense verb conjugation, noun declension, numerals, adjectives with nouns, demonstratives with
-nouns, personal pronouns or possessives with nouns. It owns its contract, its interaction, its meters and its texts. Its
-id is permanent: a quiz type that is removed, such as `translation-from-polish`, leaves its id unused for good.
+nouns, personal pronouns, possessives with nouns, words from definitions or words from sentences. It owns its contract,
+its interaction, its meters and its texts. Its id is permanent: a quiz type that is removed, such as
+`translation-from-polish`, leaves its id unused for good.
 _Avoid_: exercise, mode, game
 
 **Source**:
-Where data comes from: the Internetová jazyková příručka, or the site's own rules. Every source has a trust level. Its
-id is permanent: a source that is removed, such as `handouts`, leaves its id unused for good.
+Where data comes from: the Internetová jazyková příručka, Wikislovník (the Czech Wiktionary), Tatoeba, or the site's own
+rules. Every source has a trust level. Its id is permanent: a source that is removed, such as `handouts`, leaves its id
+unused for good.
 _Avoid_: provider, dictionary
 
 **Trusted / unverified**:
@@ -66,7 +68,8 @@ _Avoid_: entry, card, question, word (numerals items are not words)
 
 **Prompt**:
 What an item shows and is known by: a verb's infinitive with its reflexive particle (`bát se`), or a noun's dictionary
-form (`dveře`). No two items of a dataset share one.
+form (`dveře`). No two items of a dataset share one. In a word quiz the item is known by its word, which is the answer,
+so the page shows the clue in its place.
 _Avoid_: headword, lemma
 
 **Cell**:
@@ -133,7 +136,8 @@ What the learner has chosen to be asked. In noun declension it is the noun cells
 them except the given cell are asked, and a random noun is only picked if at least one of its cells is asked. In the
 sentence quizzes it is the same set of cells, a case and a number each, over the cases the quiz offers (demonstratives
 with nouns, personal pronouns and possessives with nouns have no vocative), read as the forms a sentence may ask for: a
-noun is only drawn in a form that is ticked and that it has.
+noun is only drawn in a form that is ticked and that it has. In the word quizzes it is a set of parts of speech: a word
+is only drawn if one of its own is ticked.
 
 ### Grammar
 
@@ -301,19 +305,69 @@ Whoever a possessive pronoun says the noun belongs to: the speaker for `můj`, t
 sentence's subject for `svůj`.
 _Avoid_: owner (that is the repository's maintainer)
 
+### Word quizzes
+
+**Word quiz**:
+A quiz type whose round shows a clue and asks for the word: *words from definitions* or *words from sentences*. An item
+is one spelling, whatever its parts of speech (`kout` is a noun and a verb).
+_Avoid_: vocabulary quiz, sentence quiz (that is built around a governing verb)
+
+**Clue**:
+What a round of a word quiz shows in place of the word: its meanings, or three of its example sentences.
+_Avoid_: hint, prompt
+
+**Meaning**:
+One numbered sense of a word in Wikislovník, with its part of speech and the text of its definition.
+_Avoid_: sense, definition (that is the meaning's text)
+
+**Example sentence**:
+A sentence from Tatoeba that uses the word, shown with the word blanked. It has an author, who is always credited.
+_Avoid_: sentence (on its own; that is what a sentence quiz shows)
+
+**Word family**:
+The words that would give the answer away: its own forms, the words Wikislovník relates to it with their forms, and
+words with the same stem (`zub`, `zuby` and `zubní` for `zubař`).
+_Avoid_: related words, stem (that is only one of the tests)
+
+**Censored**:
+Replaced by a blank in a definition because it belongs to the answer's word family. The whole text shows once the round is
+checked.
+_Avoid_: hidden, masked
+
+**Near answer**:
+An answer that is not the word but is close enough for the page to say how: a synonym, the verb's other aspect, a verb
+without its reflexive particle, or a form of the word that the round does not take. It is not scored, and the learner
+tries again.
+_Avoid_: almost correct, partial answer
+
+**Aspect partner**:
+The verb of the other aspect with the same meaning: `kupovat` for `koupit`.
+_Avoid_: aspect pair (that is the two verbs together)
+
+**Exclusion**:
+A word, a meaning or an example sentence that the owner keeps out of the word quizzes by hand.
+_Avoid_: blacklist, filter
+
 ### Building the data
 
 **List**:
 The input that alone decides which words a dataset holds, for one language: the words a scrape fetches, by prompt; the
 noun list, the nouns of the sentence quizzes, each with its categories, which the join of every sentence quiz takes;
 or the adjective list, the adjectives of adjectives with nouns, each with the categories it fits, the nouns it names,
-or both, which only the join of adjectives with nouns takes. A word removed from a scrape's list is removed from the
+or both, which only the join of adjectives with nouns takes. The word quizzes take their words from the vocabulary. A
+word removed from a scrape's list is removed from the
 data at the next scrape; one removed from the noun list or the adjective list is gone from the sentence quizzes at
 once.
 _Avoid_: vocabulary, word bank
 
 **Vocabulary**:
-Raw word material kept for picking words from. Nothing reads it.
+The words the owner has collected, one file per part of speech. The word quizzes take their words from its nouns, verbs,
+adjectives and adverbs; the rest is raw material that nothing reads.
+
+**Export**:
+A file in which a source publishes all its data at once. The datasets of the word quizzes are made from exports, kept on
+the owner's machine and never committed.
+_Avoid_: dump, download
 
 **Scraper**:
 The build-time tool that fetches source pages and writes datasets. It is never shipped with the page.
