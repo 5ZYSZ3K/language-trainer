@@ -18,6 +18,10 @@ export interface WordChanges {
   readonly synonyms: readonly { readonly word: string; readonly add: readonly string[] }[]
 }
 
+/** Whether `excluded`, the meaning of an exclusion, is the meaning with this text and note: with its note in front or without it. */
+export const isMeaning = (excluded: string, { note, text }: { readonly note?: string; readonly text: string }): boolean =>
+  excluded === text || excluded === `${note} ${text}`
+
 const isWord = (value: unknown): value is string => typeof value === 'string' && value !== '' && value === value.trim()
 const isWords = (value: unknown): boolean => Array.isArray(value) && value.length > 0 && value.every(isWord) && new Set(value).size === value.length
 

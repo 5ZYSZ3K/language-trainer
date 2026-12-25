@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { censor, withBlanks, wordFamily, type Corrections } from './censor'
+import { withBlanks } from '../../src/quizzes/word/blank'
+import { censor, wordFamily, type Corrections } from './censor'
 import { entry, familyDictionary } from './test-support'
 import { dictionaryOf } from './wiktionary'
 

@@ -1,5 +1,6 @@
 import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
+import type { TextRange } from '../word/blank'
 import { wordFactsProblems, type PartOfSpeech, type WordFacts } from '../word/word-facts'
 
 /** One meaning of a word: the whole definition, and which parts of it give the word away. */
@@ -9,8 +10,8 @@ export interface Meaning {
   note?: string
   /** The definition without its note, never censored. */
   text: string
-  /** The parts of `text` to blank before the check, as `[start, end)` string offsets, in order and apart. Left out if there are none. */
-  censored?: [start: number, end: number][]
+  /** The parts of `text` to blank before the check, in order and apart. Left out if there are none. */
+  censored?: TextRange[]
 }
 
 /** A word with its meanings, in the source's order. */

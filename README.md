@@ -834,7 +834,8 @@ source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.j
 public/                               .nojekyll only
 src/
   core/        pure, tested logic: matching, typing shortcuts, Round, Scores, Settings (what a quiz remembers per
-               pool), random pick, the record guard; knows nothing about languages, sources, quiz types or texts
+               pool), random pick, comparing sets, the record guard; knows nothing about languages, sources, quiz types or
+               texts
   languages/   the languages that can be learned: characters, typing shortcuts, names (registry in index.ts)
   sources/     the data sources and which datasets each provides (registry in index.ts)
   quizzes/     one folder per quiz type: contract, score meters, texts, mount (the quiz's DOM)
@@ -890,10 +891,11 @@ src/
                filter-dialog.ts); word-from-definitions is a word quiz: its contract (items.ts), its page without the
                DOM, which makes the clue of the word's meanings (page.ts, pure and tested), and its mount with its view
                of the clue and the result (mount.ts); word is not a quiz type: it holds what the word quizzes share:
-               the facts of a word and their checks (word-facts.ts), the near answers (near-answers.ts), the filter of
-               parts of speech (filter.ts), the blanks in a clue (blank.ts) and the page without its DOM (word-page.ts:
-               WordRoundPage, the round with its one try, the filter, and `rightAnswers`, which a quiz overrides to
-               take more than the dictionary form), all pure and tested, the texts both have (texts.ts, joined with the
+               the facts of a word and their checks (word-facts.ts), the near answers (near-answers.ts), the reflexive
+               particles of Czech verbs (particles.cs.ts, which scripts/words uses too), the filter of parts of speech
+               (filter.ts), the blanks in a clue (blank.ts) and the page without its DOM (word-page.ts: WordRoundPage,
+               the round with its one try, the filter, and `rightAnswers`, which a quiz overrides to take more than the
+               dictionary form), all pure and tested, the texts both have (texts.ts, joined with the
                quiz's own), and the DOM that draws the page around the quiz's own view (word-mount.ts,
                filter-dialog.ts)
   datasets/    the pool (language, source, quiz type), the dataset file's envelope, what a join is (join.ts), the

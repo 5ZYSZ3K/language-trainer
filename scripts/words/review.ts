@@ -1,6 +1,6 @@
 /** The report for the owner's review of words from definitions: counts by reason, and random items to read. */
 import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
-import { withBlanks } from './censor'
+import { withBlanks } from '../../src/quizzes/word/blank'
 import { LEFT_OUT_REASONS, type LeftOutReason, type MadeWords } from './definitions'
 
 const REVIEWED = 50

@@ -1,6 +1,7 @@
+import { sameSet } from '../../core/same-set'
 import { fillTexts } from '../../i18n/dom'
 import { nounCaseIds, nounCaseLabelKey, nounCellId, nounNumberLabelKey, nounNumbers, type CaseId, type GrammaticalNumber } from './cells'
-import { allCells, cellsOfCase, cellsOfNumber, sameFilter, toggleGroup, type CellFilter } from './filter'
+import { allCells, cellsOfCase, cellsOfNumber, toggleGroup, type CellFilter } from './filter'
 import { t } from './texts'
 
 export interface FilterDialog {
@@ -87,7 +88,7 @@ export function createFilterDialog(dialog: HTMLDialogElement, onClose: (filter: 
     if (event.target === dialog) dialog.close()
   })
   dialog.addEventListener('close', () => {
-    if (!sameFilter(before, working)) onClose(new Set(working))
+    if (!sameSet(before, working)) onClose(new Set(working))
   })
 
   function applyTexts(): void {

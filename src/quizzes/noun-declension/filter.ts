@@ -32,8 +32,6 @@ export function toggleGroup(filter: CellFilter, ids: readonly string[]): Set<str
   return next
 }
 
-export const sameFilter = (a: CellFilter, b: CellFilter): boolean => a.size === b.size && [...a].every((id) => b.has(id))
-
 /** What gets saved for a pool: `{ cells: [...ids in display order] }`. */
 export const saveFilter = (filter: CellFilter): { cells: string[] } => ({ cells: nounDeclensionCellIds.filter((id) => filter.has(id)) })
 

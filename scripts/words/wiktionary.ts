@@ -1,7 +1,8 @@
 /** What the two Wiktionary exports say, as wiktextract writes them: the parts that the word quizzes read. */
 import { isRecord } from '../../src/core/is-record'
+import { particleOf, withoutParticle } from '../../src/quizzes/word/particles.cs'
 import type { PartOfSpeech } from '../../src/quizzes/word/word-facts'
-import { particleOf, soundsOf, withoutParticle } from './word-family.cs'
+import { soundsOf } from './word-family.cs'
 
 /** A word that an entry lists, or one of its forms, with the export's tags; `raw_tags` are those it could not translate. */
 interface Listed {

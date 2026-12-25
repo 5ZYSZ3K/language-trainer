@@ -1,4 +1,5 @@
 /** Censoring: which words of a definition give the answer away, and what is left of the definition without them. */
+import type { TextRange } from '../../src/quizzes/word/blank'
 import { FUNCTION_WORDS, hasStem, holdsStem, isMadeOfParticiple, startsWithStem, stemOf } from './word-family.cs'
 import type { Dictionary } from './wiktionary'
 
@@ -47,13 +48,13 @@ export function wordFamily(answer: string, dictionary: Dictionary): (word: strin
 
 /** The ranges of `text` to censor, and how many content words are left outside them. */
 export interface CensoredText {
-  readonly censored: [start: number, end: number][]
+  readonly censored: TextRange[]
   readonly wordsLeft: number
 }
 
 /** Censors the words of `text` that `isFamily` finds, apart from the owner's corrections, which win. */
 export function censor(text: string, isFamily: (word: string) => boolean, corrections: Corrections = NO_CORRECTIONS): CensoredText {
-  const censored: [number, number][] = []
+  const censored: TextRange[] = []
   let wordsLeft = 0
   const givesAway = (word: string) => corrections.censor.includes(word) || (!corrections.keep.includes(word) && isFamily(word))
   for (const joined of text.matchAll(JOINED)) {
@@ -69,15 +70,4 @@ export function censor(text: string, isFamily: (word: string) => boolean, correc
     }
   }
   return { censored, wordsLeft }
-}
-
-/** `text` with a blank for each censored part. */
-export function withBlanks(text: string, censored: readonly (readonly [number, number])[] = []): string {
-  let shown = ''
-  let from = 0
-  for (const [start, end] of censored) {
-    shown += `${text.slice(from, start)}___`
-    from = end
-  }
-  return shown + text.slice(from)
 }

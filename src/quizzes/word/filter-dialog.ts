@@ -1,4 +1,4 @@
-import { sameFilter } from '../noun-declension/filter'
+import { sameSet } from '../../core/same-set'
 import { allParts, type PartFilter } from './filter'
 import { PARTS_OF_SPEECH, type PartOfSpeech } from './word-facts'
 
@@ -36,7 +36,7 @@ export function createFilterDialog(dialog: HTMLDialogElement, onClose: (filter: 
   })
   dialog.addEventListener('close', () => {
     const ticked = new Set(boxes.filter((box) => box.checked).map((box) => box.value as PartOfSpeech))
-    if (!sameFilter(before, ticked)) onClose(ticked)
+    if (!sameSet(before, ticked)) onClose(ticked)
   })
 
   return {

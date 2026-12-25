@@ -1,5 +1,6 @@
+import { sameSet } from '../../core/same-set'
 import { nounCaseIds, nounDeclensionCellIds, partsOf, type CaseId, type GrammaticalNumber, type NounCellId } from '../noun-declension/cells'
-import { cellsOfCase, cellsOfNumber, sameFilter, toggleGroup, type CellFilter } from '../noun-declension/filter'
+import { cellsOfCase, cellsOfNumber, toggleGroup, type CellFilter } from '../noun-declension/filter'
 
 /** The forms of `cases`, a case and a number each, in display order (the singular ones first): all 14 for every case. */
 export const cellsOfCases = (cases: readonly CaseId[]): Set<string> =>
@@ -64,7 +65,7 @@ export class FilterDraft {
   }
 
   close(): Set<string> | undefined {
-    if (sameFilter(this.before, this.working)) return undefined
+    if (sameSet(this.before, this.working)) return undefined
     return new Set(nounDeclensionCellIds.filter((id) => this.working.has(id)))
   }
 }

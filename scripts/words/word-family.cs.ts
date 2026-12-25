@@ -1,15 +1,8 @@
 /** The Czech rules for telling whether two words share a stem, for the censoring of definitions (see censor.ts). */
+import { withoutParticle } from '../../src/quizzes/word/particles.cs'
 
-/** The reflexive particles. A reflexive verb's forms are compared without them. */
-const PARTICLE = / (se|si)$/
 const VOWEL = /[aáeéěiíoóuúůyý]/
 const SHORTEST = 4
-
-/** `word` without its reflexive particle, if it has one. */
-export const withoutParticle = (word: string): string => word.replace(PARTICLE, '')
-
-/** The reflexive particle that ends `word`, with the space before it, or an empty text. */
-export const particleOf = (word: string): string => PARTICLE.exec(word)?.[0] ?? ''
 
 /**
  * Words with a grammatical role only. They say little about the meaning, so they don't count towards what is left of a

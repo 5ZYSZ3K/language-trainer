@@ -1,9 +1,10 @@
 /** Makes the items of words from definitions: which words and meanings are kept, and what of each is censored. */
 import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
+import { withoutParticle } from '../../src/quizzes/word/particles.cs'
 import { PARTS_OF_SPEECH } from '../../src/quizzes/word/word-facts'
 import { censor, wordFamily, wordsIn, type Corrections } from './censor'
-import type { WordChanges } from './changes'
-import { FUNCTION_WORDS, withoutParticle } from './word-family.cs'
+import { isMeaning, type WordChanges } from './changes'
+import { FUNCTION_WORDS } from './word-family.cs'
 import { formsIn, isOutOfUse, isVariant, partOfSpeech, variantsIn, wordsNamed, type Dictionary, type ExportEntry } from './wiktionary'
 
 /** How many content words a meaning must have left to be a clue. */
@@ -39,15 +40,15 @@ export interface WordSources {
 export function makeDefinedWords({ words, dictionary, aspectPartnersOf, changes }: WordSources): MadeWords {
   const items: DefinedWord[] = []
   const leftOut: { word: string; reason: LeftOutReason }[] = []
-  const matches = new Matches(changes)
+  const applied = new AppliedChanges(changes)
 
   for (const word of new Set(words)) {
-    if (matches.excludesWord(word)) {
+    if (applied.takeOutWord(word)) {
       leftOut.push({ word, reason: 'excluded' })
       continue
     }
     const entries = dictionary.entriesOf(word).filter((entry) => partOfSpeech(entry) !== undefined)
-    const meanings = meaningsOf(word, entries, dictionary, matches)
+    const meanings = meaningsOf(word, entries, dictionary, applied)
     if (typeof meanings === 'string') {
       leftOut.push({ word, reason: meanings })
       continue
@@ -59,12 +60,12 @@ export function makeDefinedWords({ words, dictionary, aspectPartnersOf, changes 
       sourceUrl: `https://cs.wiktionary.org/wiki/${encodeURIComponent(word.replace(/ /g, '_'))}`,
       partsOfSpeech: PARTS_OF_SPEECH.filter((part) => meanings.some((meaning) => meaning.partOfSpeech === part)),
       forms: others(entries.flatMap((entry) => formsIn(entry, (form) => !isOutOfUse(form) && !isVariant(form)))).filter((form) => form !== plain),
-      synonyms: others([...entries.flatMap((entry) => [...synonymsIn(entry, dictionary), ...variantsIn(entry)]), ...matches.synonymsOf(word)]),
+      synonyms: others([...entries.flatMap((entry) => [...synonymsIn(entry, dictionary), ...variantsIn(entry)]), ...applied.takeSynonyms(word)]),
       aspectPartners: others(aspectPartnersOf(word)),
       meanings,
     })
   }
-  return { items, leftOut, unmatched: matches.unmatched() }
+  return { items, leftOut, unmatched: applied.unmatched() }
 }
 
 /**
@@ -77,7 +78,7 @@ const synonymsIn = (entry: ExportEntry, dictionary: Dictionary): string[] =>
     .filter((word) => entry.pos !== 'verb' || word.includes(' ') || dictionary.entriesOf(word).length === 0 || dictionary.entriesOf(word).some(({ pos }) => pos === 'verb'))
 
 /** The meanings to ask `word` by, or why there are none. */
-function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, changes: Matches): Meaning[] | LeftOutReason {
+function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, changes: AppliedChanges): Meaning[] | LeftOutReason {
   if (entries.length === 0) return 'noEntry'
   const isFamily = wordFamily(word, dictionary)
   const { forms } = dictionary.formsOf(word)
@@ -97,8 +98,8 @@ function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: D
         continue
       }
       const { note, text } = splitNote(definition, forms)
-      const corrections = changes.correctionsOf(word, text)
-      if (changes.excludesMeaning(word, note, text)) {
+      const corrections = changes.takeCorrections(word, text)
+      if (changes.takeOutMeaning(word, { note, text })) {
         lost('meaningsExcluded')
         continue
       }
@@ -166,33 +167,38 @@ function closingBracket(text: string): number | undefined {
   return undefined
 }
 
-/** The changes written by hand, and which of them have matched something so far. */
-class Matches {
+/** The changes written by hand as a run applies them. Each `take` method also notes that the change has matched something. */
+class AppliedChanges {
   private readonly matched = new Set<unknown>()
 
   constructor(private readonly changes: WordChanges) {}
 
-  excludesWord(word: string): boolean {
-    return this.changes.excludedWords.includes(word) && this.match(word)
+  /** Whether the word is excluded. */
+  takeOutWord(word: string): boolean {
+    const excluded = this.changes.excludedWords.includes(word)
+    if (excluded) this.markMatched(word)
+    return excluded
   }
 
-  excludesMeaning(word: string, note: string | undefined, text: string): boolean {
-    const found = this.changes.excludedMeanings.filter((entry) => entry.word === word && (entry.meaning === text || entry.meaning === `${note} ${text}`))
-    return found.map((entry) => this.match(entry)).length > 0
+  /** Whether the meaning is excluded. */
+  takeOutMeaning(word: string, meaning: { note?: string; text: string }): boolean {
+    const found = this.changes.excludedMeanings.filter((entry) => entry.word === word && isMeaning(entry.meaning, meaning))
+    for (const entry of found) this.markMatched(entry)
+    return found.length > 0
   }
 
-  /** The corrections of `word`. Those that name a word of `text` count as matched. */
-  correctionsOf(word: string, text: string): Corrections {
+  /** The corrections of `word`; those that name a word of `text` have matched. */
+  takeCorrections(word: string, text: string): Corrections {
     const { censor = [], keep = [] } = this.changes.censoring.find((entry) => entry.word === word) ?? {}
     const found = new Set(wordsIn(text))
-    for (const corrected of [...censor, ...keep]) if (found.has(corrected.toLowerCase())) this.match(`${word}/${corrected}`)
+    for (const corrected of [...censor, ...keep]) if (found.has(corrected.toLowerCase())) this.markMatched(`${word}/${corrected}`)
     return { censor: censor.map((other) => other.toLowerCase()), keep: keep.map((other) => other.toLowerCase()) }
   }
 
-  /** The synonyms added to `word`, which is an item. */
-  synonymsOf(word: string): readonly string[] {
+  /** The synonyms added to `word`, which has to be an item. */
+  takeSynonyms(word: string): readonly string[] {
     const entry = this.changes.synonyms.find((synonym) => synonym.word === word)
-    if (entry) this.match(entry)
+    if (entry) this.markMatched(entry)
     return entry?.add ?? []
   }
 
@@ -209,8 +215,7 @@ class Matches {
     ]
   }
 
-  private match(key: unknown): true {
+  private markMatched(key: unknown): void {
     this.matched.add(key)
-    return true
   }
 }

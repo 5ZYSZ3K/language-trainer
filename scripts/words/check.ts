@@ -9,7 +9,7 @@
 import { isRecord } from '../../src/core/is-record'
 import { wordFromDefinitionsContract, type DefinedWord } from '../../src/quizzes/word-from-definitions/items'
 import { wordsIn } from './censor'
-import { changesMark, parseChanges, type WordChanges } from './changes'
+import { changesMark, isMeaning, parseChanges, type WordChanges } from './changes'
 import { CZECH_CHANGES, CZECH_VOCABULARY, MAKE_DEFINITIONS, vocabularyWords } from './files'
 
 /** The files a check of the word quizzes reads: every file below data/, and its own lists by path below lists/. */
@@ -42,7 +42,7 @@ function checkCzechChanges({ data, lists }: WordCheckFiles): string[] {
   if ('problems' in read) return read.problems.map((problem) => `${where}: ${problem}`)
   const { changes } = read
 
-  const problems = strangers(changes, vocabulary).map((problem) => `${where}: ${problem}`)
+  const problems = outsideVocabulary(changes, vocabulary).map((problem) => `${where}: ${problem}`)
   const dataset = readDataset(data[DATASET])
   // A dataset that is missing or cannot be read is a problem of its own, which checkData reports.
   if (!dataset) return problems
@@ -51,7 +51,7 @@ function checkCzechChanges({ data, lists }: WordCheckFiles): string[] {
 }
 
 /** The changes that name a word the vocabulary does not have, so that they match nothing. */
-function strangers(changes: WordChanges, vocabulary: ReadonlySet<string>): string[] {
+function outsideVocabulary(changes: WordChanges, vocabulary: ReadonlySet<string>): string[] {
   const named = {
     excludedWords: changes.excludedWords,
     excludedMeanings: changes.excludedMeanings.map(({ word }) => word),
@@ -69,7 +69,7 @@ function ignoredChanges(changes: WordChanges, items: readonly DefinedWord[]): st
   return [
     ...changes.excludedWords.filter((word) => byPrompt.has(word)).map((word) => `${word} is an item, but it is excluded`),
     ...changes.excludedMeanings
-      .filter(({ word, meaning }) => byPrompt.get(word)?.meanings.some(({ note, text }) => meaning === text || meaning === `${note} ${text}`))
+      .filter(({ word, meaning }) => byPrompt.get(word)?.meanings.some((other) => isMeaning(meaning, other)))
       .map(({ word, meaning }) => `${word} has the meaning "${meaning}", but it is excluded`),
     ...changes.censoring.flatMap(({ word, censor = [], keep = [] }) => {
       const meanings = byPrompt.get(word)?.meanings ?? []
