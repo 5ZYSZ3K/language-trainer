@@ -2,7 +2,7 @@
 import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
 import { withoutParticle } from '../../src/quizzes/word/particles.cs'
 import { PARTS_OF_SPEECH } from '../../src/quizzes/word/word-facts'
-import { censor, wordFamily, wordsIn, type Corrections } from './censor'
+import { censor, formsOfAnswer, wordsIn, type Corrections } from './censor'
 import { isMeaning, type WordChanges } from './changes'
 import { FUNCTION_WORDS } from './word-family.cs'
 import { formsIn, isOutOfUse, isVariant, partOfSpeech, variantsIn, wordsNamed, type Dictionary, type ExportEntry } from './wiktionary'
@@ -80,7 +80,7 @@ const synonymsIn = (entry: ExportEntry, dictionary: Dictionary): string[] =>
 /** The meanings to ask `word` by, or why there are none. */
 function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, changes: AppliedChanges): Meaning[] | LeftOutReason {
   if (entries.length === 0) return 'noEntry'
-  const isFamily = wordFamily(word, dictionary)
+  const isForm = formsOfAnswer(word, dictionary)
   const { forms } = dictionary.formsOf(word)
 
   const meanings: Meaning[] = []
@@ -103,7 +103,7 @@ function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: D
         lost('meaningsExcluded')
         continue
       }
-      const { censored, wordsLeft } = censor(text, isFamily, corrections)
+      const { censored, wordsLeft } = censor(text, isForm, corrections)
       if (wordsLeft < ENOUGH_WORDS) {
         lost('thin')
         continue

@@ -45,14 +45,14 @@ describe('the items of words from definitions', () => {
   })
 
   it('keep the whole text and say which parts of it are censored', () => {
-    const hrac = entry('hráč', 'noun', { senses: ['člověk hrající nějakou hru nebo sport'] })
+    const hrac = entry('hráč', 'noun', { senses: ['člověk hrající nějakou hru, hráč sportu'], forms: ['hráči'] })
     expect(only(['hráč'], [hrac, ...FAMILIES]).meanings).toEqual([
-      { partOfSpeech: 'noun', text: 'člověk hrající nějakou hru nebo sport', censored: [[7, 14], [23, 26]] },
+      { partOfSpeech: 'noun', text: 'člověk hrající nějakou hru, hráč sportu', censored: [[28, 32]] },
     ])
   })
 
   it('leave out a meaning with fewer than two content words left, and a word with no meaning left', () => {
-    const lesni = entry('lesní', 'adj', { senses: ['související s lesem', 'rostoucí v lese mezi stromy'], forms: ['lesního'], related: ['les'] })
+    const lesni = entry('lesní', 'adj', { senses: ['část lesního', 'rostoucí v lese mezi stromy'], forms: ['lesního'], related: ['les'] })
     const les = entry('les', 'noun', { senses: ['háj'], forms: ['lesem', 'lese'] })
     const { items, leftOut } = make(['lesní', 'les'], [lesni, les])
     expect(items.map(({ meanings }) => meanings.map(({ text }) => text))).toEqual([['rostoucí v lese mezi stromy']])

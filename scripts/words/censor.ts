@@ -20,10 +20,21 @@ export const wordsIn = (text: string): string[] =>
   (text.match(JOINED) ?? []).flatMap((word) => (word.includes('-') ? [word, ...word.split('-')] : [word])).map((word) => word.toLowerCase())
 
 /**
- * The test for `answer`'s word family: whether a word is a form of the answer or of a word that Wikislovník relates to
+ * The test for what to censor in `answer`'s definitions: its own forms, and nothing else of its word family. Censoring the
+ * whole family left clues that nobody could solve (`příslušník ___ národa` for `Fin`): see
+ * docs/research/censoring-and-guessing.md.
+ */
+export function formsOfAnswer(answer: string, dictionary: Dictionary): (word: string) => boolean {
+  const { forms } = dictionary.formsOf(answer)
+  return (word) => forms.has(word.toLowerCase())
+}
+
+/**
+ * The test for `answer`'s word family, which words from sentences (#53) needs to pass over a sentence with another word of
+ * it. Definitions are not censored by it (see `formsOfAnswer`). It says whether a word is a form of the answer or of a word that Wikislovník relates to
  * it, or shares a stem with the answer (either may hold the other's, after a prefix or in a compound), or starts with
  * the stem of a related word (`srbské` for `Srb`, by `Srbsko`). A word may be negated (`nehrát`) or made of a participle
- * (`hrající`), which the entries list no forms for. A word with a grammatical role only is censored just as a form of
+ * (`hrající`), which the entries list no forms for. A word with a grammatical role only counts just as a form of
  * the answer, and one with a hyphen just as a form or by a stem with a hyphen: its parts are words of their own.
  */
 export function wordFamily(answer: string, dictionary: Dictionary): (word: string) => boolean {
@@ -52,11 +63,11 @@ export interface CensoredText {
   readonly wordsLeft: number
 }
 
-/** Censors the words of `text` that `isFamily` finds, apart from the owner's corrections, which win. */
-export function censor(text: string, isFamily: (word: string) => boolean, corrections: Corrections = NO_CORRECTIONS): CensoredText {
+/** Censors the words of `text` that `isForm` finds, apart from the owner's corrections, which win. */
+export function censor(text: string, isForm: (word: string) => boolean, corrections: Corrections = NO_CORRECTIONS): CensoredText {
   const censored: TextRange[] = []
   let wordsLeft = 0
-  const givesAway = (word: string) => corrections.censor.includes(word) || (!corrections.keep.includes(word) && isFamily(word))
+  const givesAway = (word: string) => corrections.censor.includes(word) || (!corrections.keep.includes(word) && isForm(word))
   for (const joined of text.matchAll(JOINED)) {
     const whole = joined[0].toLowerCase()
     if (givesAway(whole)) {
