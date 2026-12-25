@@ -586,8 +586,7 @@
           "partOfSpeech": "noun",
           "text": "chemická látka používaná k bělení",
           "censored": [[27, 33]]
-        },
-        { "partOfSpeech": "noun", "text": "místo, kde se bělí" }
+        }
       ]
     },
     {
@@ -759,7 +758,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/brambor",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "brambora",
         "brambory",
         "bramboru",
         "bramborů",
@@ -774,7 +772,8 @@
         "erteple",
         "jablóško",
         "krumpla",
-        "kobzol"
+        "kobzol",
+        "brambora"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -864,8 +863,8 @@
       "prompt": "brk",
       "sourceUrl": "https://cs.wiktionary.org/wiki/brk",
       "partsOfSpeech": ["noun"],
-      "forms": ["brko", "brky", "brku", "brků", "brkům", "brcích", "brkem"],
-      "synonyms": [],
+      "forms": ["brky", "brku", "brků", "brkům", "brcích", "brkem"],
+      "synonyms": ["brko"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -878,8 +877,8 @@
       "prompt": "brko",
       "sourceUrl": "https://cs.wiktionary.org/wiki/brko",
       "partsOfSpeech": ["noun"],
-      "forms": ["brk", "brka", "brku", "brkům", "brkách", "brkem", "brky"],
-      "synonyms": [],
+      "forms": ["brka", "brk", "brku", "brkům", "brkách", "brkem", "brky"],
+      "synonyms": ["brk"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "ptačí pero" },
@@ -1033,9 +1032,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/b%C3%BDk",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "bék",
-        "byk",
-        "byjk",
         "býci",
         "býka",
         "býků",
@@ -1046,7 +1042,7 @@
         "býcích",
         "býkem"
       ],
-      "synonyms": [],
+      "synonyms": ["bék", "byk", "byjk"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "samec tura domácího" },
@@ -1230,14 +1226,13 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/civilizace",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "civilisace",
         "civilizací",
         "civilizaci",
         "civilizacím",
         "civilizacích",
         "civilizacemi"
       ],
-      "synonyms": [],
+      "synonyms": ["civilisace"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -1408,7 +1403,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "periodikum vycházející v delším časovém intervalu"
+          "text": "periodikum vycházející v delším časovém intervalu",
+          "censored": [[32, 39]]
         }
       ]
     },
@@ -1543,18 +1539,8 @@
       "prompt": "čepice",
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C4%8Depice",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "čapica",
-        "čepjice",
-        "čepka",
-        "čepic",
-        "čepici",
-        "čepicím",
-        "čepicích",
-        "čepicí",
-        "čepicemi"
-      ],
-      "synonyms": ["čapka", "čepička", "pěna"],
+      "forms": ["čepic", "čepici", "čepicím", "čepicích", "čepicí", "čepicemi"],
+      "synonyms": ["čapka", "čepička", "pěna", "čapica", "čepjice", "čepka"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -1610,10 +1596,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C4%8Desnek",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "češněk",
-        "česenek",
-        "čosnek",
-        "česinek",
         "česneky",
         "česneku",
         "česneků",
@@ -1621,7 +1603,7 @@
         "česnecích",
         "česnekem"
       ],
-      "synonyms": [],
+      "synonyms": ["češněk", "česenek", "čosnek", "česinek"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -1777,7 +1759,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C4%8Dlov%C4%9Bk",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "čověk",
         "lidé",
         "lidi",
         "člověka",
@@ -1797,7 +1778,8 @@
         "ty",
         "my",
         "se",
-        "jeden"
+        "jeden",
+        "čověk"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -1822,12 +1804,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C4%8Dokol%C3%A1da",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "čokuláda",
-        "čukoláda",
-        "čekoláda",
-        "čikuláda",
-        "čekuláda",
-        "šukoláda",
         "čokolády",
         "čokolád",
         "čokoládě",
@@ -1838,7 +1814,19 @@
         "čokoládou",
         "čokoládami"
       ],
-      "synonyms": ["čokoška", "svorkovnice", "negativ", "komín", "negr"],
+      "synonyms": [
+        "čokoška",
+        "svorkovnice",
+        "negativ",
+        "komín",
+        "negr",
+        "čokuláda",
+        "čukoláda",
+        "čekoláda",
+        "čikuláda",
+        "čekuláda",
+        "šukoláda"
+      ],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "potravina z kakaových bobů" },
@@ -1851,7 +1839,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C4%8Dtvrtek",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "štvrtek",
         "čtvrtky",
         "čtvrtka",
         "čtvrtků",
@@ -1860,7 +1847,7 @@
         "čtvrtcích",
         "čtvrtkem"
       ],
-      "synonyms": [],
+      "synonyms": ["štvrtek"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -1983,7 +1970,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/dcera",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "dcíra",
         "dcery",
         "dcer",
         "dceři",
@@ -1994,7 +1980,7 @@
         "dcerou",
         "dcerami"
       ],
-      "synonyms": ["dcerka", "dceruška"],
+      "synonyms": ["dcerka", "dceruška", "dcíra"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "potomek ženského pohlaví" }
@@ -2201,19 +2187,17 @@
       "prompt": "déšť",
       "sourceUrl": "https://cs.wiktionary.org/wiki/d%C3%A9%C5%A1%C5%A5",
       "partsOfSpeech": ["noun"],
-      "forms": [
+      "forms": ["deště", "dešťů", "dešti", "dešťům", "deštích", "deštěm"],
+      "synonyms": [
+        "liják",
+        "lijavec",
+        "deštík",
+        "deštíček",
         "dýšč",
         "déšč",
         "dešč",
-        "dešt",
-        "deště",
-        "dešťů",
-        "dešti",
-        "dešťům",
-        "deštích",
-        "deštěm"
+        "dešt"
       ],
-      "synonyms": ["liják", "lijavec", "deštík", "deštíček"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -2369,7 +2353,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/d%C3%ADra",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "ďoura",
         "díry",
         "děr",
         "díře",
@@ -2401,7 +2384,8 @@
         "prdel",
         "prdel světa",
         "sakrabónie",
-        "tramtárie"
+        "tramtárie",
+        "ďoura"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -2508,14 +2492,7 @@
       "prompt": "diskuse",
       "sourceUrl": "https://cs.wiktionary.org/wiki/diskuse",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "diskuze",
-        "diskusí",
-        "diskusi",
-        "diskusím",
-        "diskusích",
-        "diskusemi"
-      ],
+      "forms": ["diskusí", "diskusi", "diskusím", "diskusích", "diskusemi"],
       "synonyms": [
         "debata",
         "dialog",
@@ -2525,7 +2502,8 @@
         "polemika",
         "rokování",
         "jednání",
-        "spor"
+        "spor",
+        "diskuze"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -2540,8 +2518,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/d%C3%ADt%C4%9B",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "děťo",
-        "děť",
         "děti",
         "dítěte",
         "dětí",
@@ -2567,7 +2543,9 @@
         "kidi",
         "kindři",
         "potomek",
-        "ratolest"
+        "ratolest",
+        "děťo",
+        "děť"
       ],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "noun", "text": "nedospělý člověk" }]
@@ -2626,7 +2604,11 @@
           ]
         },
         { "partOfSpeech": "noun", "text": "provedení dramatického díla" },
-        { "partOfSpeech": "noun", "text": "podívaná, zajímavá událost" }
+        {
+          "partOfSpeech": "noun",
+          "text": "podívaná, zajímavá událost",
+          "censored": [[0, 8]]
+        }
       ]
     },
     {
@@ -3283,16 +3265,8 @@
       "prompt": "dveře",
       "sourceUrl": "https://cs.wiktionary.org/wiki/dve%C5%99e",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "dveřa",
-        "dvéři",
-        "dvíře",
-        "dveří",
-        "dveřím",
-        "dveřích",
-        "dveřmi"
-      ],
-      "synonyms": [],
+      "forms": ["dveří", "dveřím", "dveřích", "dveřmi"],
+      "synonyms": ["dveřa", "dvéři", "dvíře"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -3306,7 +3280,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/d%C5%BEez",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "jazz",
         "džezy",
         "džezu",
         "džezů",
@@ -3315,7 +3288,7 @@
         "džezech",
         "džezem"
       ],
-      "synonyms": [],
+      "synonyms": ["jazz"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "hudební styl afroamerického původu" }
@@ -3355,10 +3328,15 @@
           "partOfSpeech": "noun",
           "text": "přenos zpráv, popř. připojených počítačových souborů, prostřednictvím internetu"
         },
-        { "partOfSpeech": "noun", "text": "zpráva zaslaná e-mailem" },
         {
           "partOfSpeech": "noun",
-          "text": "adresa elektronické schránky, na kterou je možné zaslat e-mail"
+          "text": "zpráva zaslaná e-mailem",
+          "censored": [[15, 23]]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "adresa elektronické schránky, na kterou je možné zaslat e-mail",
+          "censored": [[56, 62]]
         }
       ]
     },
@@ -3755,8 +3733,8 @@
       "prompt": "fólie",
       "sourceUrl": "https://cs.wiktionary.org/wiki/f%C3%B3lie",
       "partsOfSpeech": ["noun"],
-      "forms": ["folie", "fólií", "fólii", "fóliím", "fóliích", "fóliemi"],
-      "synonyms": ["film"],
+      "forms": ["fólií", "fólii", "fóliím", "fóliích", "fóliemi"],
+      "synonyms": ["film", "folie"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "tenká blána z ohebného materiálu" }
@@ -3858,7 +3836,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/francouz%C5%A1tina",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "frančtina",
         "francouzštiny",
         "francouzštin",
         "francouzštině",
@@ -3869,7 +3846,7 @@
         "francouzštinou",
         "francouzštinami"
       ],
-      "synonyms": [],
+      "synonyms": ["frančtina"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -4021,7 +3998,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/gentleman",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "džentlmen",
         "gentlemani",
         "gentlemana",
         "gentlemanů",
@@ -4033,7 +4009,7 @@
         "gentlemanech",
         "gentlemanem"
       ],
-      "synonyms": ["rytíř"],
+      "synonyms": ["rytíř", "džentlmen"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -4190,16 +4166,7 @@
       "prompt": "guláš",
       "sourceUrl": "https://cs.wiktionary.org/wiki/gul%C3%A1%C5%A1",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "gulaš",
-        "gulajš",
-        "guláše",
-        "gulášů",
-        "guláši",
-        "gulášům",
-        "guláších",
-        "gulášem"
-      ],
+      "forms": ["guláše", "gulášů", "guláši", "gulášům", "guláších", "gulášem"],
       "synonyms": [
         "gulášek",
         "brajgl",
@@ -4223,7 +4190,9 @@
         "frmol",
         "zmatek",
         "chaos",
-        "vřava"
+        "vřava",
+        "gulaš",
+        "gulajš"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -4239,7 +4208,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/gymn%C3%A1zium",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "gymnasium",
         "gymnázia",
         "gymnázií",
         "gymnáziu",
@@ -4248,7 +4216,7 @@
         "gymnáziem",
         "gymnázii"
       ],
-      "synonyms": ["gympl"],
+      "synonyms": ["gympl", "gymnasium"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -4467,16 +4435,8 @@
       "prompt": "haléř",
       "sourceUrl": "https://cs.wiktionary.org/wiki/hal%C3%A9%C5%99",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "halíř",
-        "haléře",
-        "haléřů",
-        "haléři",
-        "haléřům",
-        "haléřích",
-        "haléřem"
-      ],
-      "synonyms": [],
+      "forms": ["haléře", "haléřů", "haléři", "haléřům", "haléřích", "haléřem"],
+      "synonyms": ["halíř"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -4510,7 +4470,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/hanba",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "gaňba",
         "hanby",
         "hanb",
         "haneb",
@@ -4522,7 +4481,7 @@
         "hanbou",
         "hanbami"
       ],
-      "synonyms": ["stud", "zahanbení"],
+      "synonyms": ["stud", "zahanbení", "gaňba"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -5404,18 +5363,8 @@
       "prompt": "hrábě",
       "sourceUrl": "https://cs.wiktionary.org/wiki/hr%C3%A1b%C4%9B",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "hrable",
-        "hrábky",
-        "hrábře",
-        "hrabičky",
-        "hráde",
-        "hrábí",
-        "hrábím",
-        "hrábích",
-        "hráběmi"
-      ],
-      "synonyms": [],
+      "forms": ["hrábí", "hrábím", "hrábích", "hráběmi"],
+      "synonyms": ["hrable", "hrábky", "hrábře", "hrabičky", "hráde"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -5701,8 +5650,8 @@
       "prompt": "hřad",
       "sourceUrl": "https://cs.wiktionary.org/wiki/h%C5%99ad",
       "partsOfSpeech": ["noun"],
-      "forms": ["hřada", "hřád"],
-      "synonyms": ["bidýlko", "bidlo"],
+      "forms": [],
+      "synonyms": ["bidýlko", "bidlo", "hřada", "hřád"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -5716,7 +5665,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/h%C5%99bet",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "hřibet",
         "hřbety",
         "hřbetu",
         "hřbetů",
@@ -5775,7 +5723,8 @@
         "svršek",
         "hořejšek",
         "temeno",
-        "vazba"
+        "vazba",
+        "hřibet"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -5821,8 +5770,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/h%C5%99%C3%ADb%C4%9B",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "hříbja",
-        "hřibja",
         "hříbata",
         "hříběte",
         "hříbat",
@@ -5832,7 +5779,7 @@
         "hříbětem",
         "hříbaty"
       ],
-      "synonyms": [],
+      "synonyms": ["hříbja", "hřibja"],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "noun", "text": "mládě koně" }]
     },
@@ -5840,18 +5787,8 @@
       "prompt": "hřiště",
       "sourceUrl": "https://cs.wiktionary.org/wiki/h%C5%99i%C5%A1t%C4%9B",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "hříště",
-        "hříšt",
-        "hřisko",
-        "hřišť",
-        "hřiští",
-        "hřišti",
-        "hřištím",
-        "hřištích",
-        "hřištěm"
-      ],
-      "synonyms": [],
+      "forms": ["hřišť", "hřiští", "hřišti", "hřištím", "hřištích", "hřištěm"],
+      "synonyms": ["hříště", "hříšt", "hřisko"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -6132,7 +6069,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/h%C3%BDl",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "hejl",
         "hýli",
         "hýlové",
         "hýla",
@@ -6145,7 +6081,7 @@
         "hýlech",
         "hýlem"
       ],
-      "synonyms": [],
+      "synonyms": ["hejl"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -6390,8 +6326,8 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/chl%C3%A9b",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "chleba",
         "chleby",
+        "chleba",
         "chlebů",
         "chlebu",
         "chlebům",
@@ -6400,7 +6336,7 @@
         "chlebech",
         "chlebem"
       ],
-      "synonyms": [],
+      "synonyms": ["chleba"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -6420,7 +6356,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/chl%C3%A9v",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "chlív",
         "chlévy",
         "chléva",
         "chlévů",
@@ -6431,7 +6366,7 @@
         "chlévech",
         "chlévem"
       ],
-      "synonyms": ["chlívek", "kravín"],
+      "synonyms": ["chlívek", "kravín", "chlív"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -6552,16 +6487,8 @@
       "prompt": "chvíle",
       "sourceUrl": "https://cs.wiktionary.org/wiki/chv%C3%ADle",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "chvila",
-        "chvil",
-        "chvíli",
-        "chvílím",
-        "chvílích",
-        "chvílí",
-        "chvílemi"
-      ],
-      "synonyms": ["okamžik", "moment"],
+      "forms": ["chvil", "chvíli", "chvílím", "chvílích", "chvílí", "chvílemi"],
+      "synonyms": ["okamžik", "moment", "chvila"],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "noun", "text": "krátký časový úsek" }]
     },
@@ -6761,7 +6688,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/jablko",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "jabko",
         "jablka",
         "jablek",
         "jablku",
@@ -6771,7 +6697,7 @@
         "jablkem",
         "jablky"
       ],
-      "synonyms": [],
+      "synonyms": ["jabko"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -6863,8 +6789,8 @@
       "prompt": "jedle",
       "sourceUrl": "https://cs.wiktionary.org/wiki/jedle",
       "partsOfSpeech": ["noun"],
-      "forms": ["jedl", "jedlí", "jedli", "jedlím", "jedlích", "jedlemi"],
-      "synonyms": [],
+      "forms": ["jedlí", "jedli", "jedlím", "jedlích", "jedlemi"],
+      "synonyms": ["jedl"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "rod stromů z čeledi borovicovitých" }
@@ -7012,10 +6938,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/j%C3%ADdlo",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "jidlo",
-        "idlo",
-        "hídlo",
-        "jodlo",
         "jídla",
         "jídel",
         "jídlu",
@@ -7041,7 +6963,11 @@
         "papání",
         "papáníčko",
         "pokrm",
-        "jedení"
+        "jedení",
+        "jidlo",
+        "idlo",
+        "hídlo",
+        "jodlo"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -7081,9 +7007,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/jm%C3%A9no",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "méno",
-        "mino",
-        "míno",
         "jména",
         "jmen",
         "jménu",
@@ -7093,7 +7016,7 @@
         "jménem",
         "jmény"
       ],
-      "synonyms": [],
+      "synonyms": ["méno", "mino", "míno"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -7267,7 +7190,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/k%C3%A1men",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "kameň",
         "kameny",
         "kamene",
         "kamenu",
@@ -7286,7 +7208,8 @@
         "skála",
         "kamenivo",
         "drahokam",
-        "polodrahokam"
+        "polodrahokam",
+        "kameň"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -7499,18 +7422,8 @@
       "prompt": "klíč",
       "sourceUrl": "https://cs.wiktionary.org/wiki/kl%C3%AD%C4%8D",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "klúč",
-        "kluč",
-        "klóč",
-        "klíče",
-        "klíčů",
-        "klíči",
-        "klíčům",
-        "klíčích",
-        "klíčem"
-      ],
-      "synonyms": [],
+      "forms": ["klíče", "klíčů", "klíči", "klíčům", "klíčích", "klíčem"],
+      "synonyms": ["klúč", "kluč", "klóč"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -8095,10 +8008,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/komin%C3%ADk",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "kominik",
-        "kominář",
-        "komiňář",
-        "komínek",
         "kominíci",
         "kominíka",
         "kominíků",
@@ -8109,7 +8018,7 @@
         "kominících",
         "kominíkem"
       ],
-      "synonyms": [],
+      "synonyms": ["kominik", "kominář", "komiňář", "komínek"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -8148,7 +8057,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/komunismus",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "komunizmus",
         "komunismy",
         "komunismu",
         "komunismů",
@@ -8157,7 +8065,7 @@
         "komunismech",
         "komunismem"
       ],
-      "synonyms": ["bolševismus"],
+      "synonyms": ["bolševismus", "komunizmus"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -8244,16 +8152,7 @@
       "prompt": "konev",
       "sourceUrl": "https://cs.wiktionary.org/wiki/konev",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "komva",
-        "konvja",
-        "konve",
-        "konví",
-        "konvi",
-        "konvím",
-        "konvích",
-        "konvemi"
-      ],
+      "forms": ["konve", "konví", "konvi", "konvím", "konvích", "konvemi"],
       "synonyms": [
         "kropice",
         "kropička",
@@ -8283,7 +8182,10 @@
         "konev z ružó",
         "konev s cezanem",
         "konev s trachtírem",
-        "konev na vodu"
+        "konev na vodu",
+        "komva",
+        "konvja",
+        "konve"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -8455,8 +8357,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ko%C5%99en",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "kořan",
-        "kořán",
         "kořeny",
         "kořene",
         "kořenu",
@@ -8469,7 +8369,7 @@
         "kořena",
         "kořenovi"
       ],
-      "synonyms": ["kořínek"],
+      "synonyms": ["kořínek", "kořan", "kořán"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -8597,8 +8497,7 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "pomůcka pro zakrytí tlamy psa k zabránění kousání",
-          "censored": [[42, 49]]
+          "text": "pomůcka pro zakrytí tlamy psa k zabránění kousání"
         }
       ]
     },
@@ -8743,8 +8642,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/kov%C3%A1%C5%99",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "koval",
-        "kováč",
         "kováři",
         "kováře",
         "kovářů",
@@ -8753,7 +8650,7 @@
         "kovářích",
         "kovářem"
       ],
-      "synonyms": [],
+      "synonyms": ["koval", "kováč"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -8872,17 +8769,8 @@
       "prompt": "kraj",
       "sourceUrl": "https://cs.wiktionary.org/wiki/kraj",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "kré",
-        "kroj",
-        "kraje",
-        "krajů",
-        "kraji",
-        "krajům",
-        "krajích",
-        "krajem"
-      ],
-      "synonyms": ["okraj", "pokraj", "region", "oblast"],
+      "forms": ["kraje", "krajů", "kraji", "krajům", "krajích", "krajem"],
+      "synonyms": ["okraj", "pokraj", "region", "oblast", "kré", "kroj"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -8921,7 +8809,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/kr%C3%A1va",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "krova",
         "krávy",
         "krav",
         "krávě",
@@ -8935,7 +8822,7 @@
         "kravami",
         "krávami"
       ],
-      "synonyms": [],
+      "synonyms": ["krova"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "samice tura domácího" },
@@ -8977,8 +8864,8 @@
       "prompt": "krk",
       "sourceUrl": "https://cs.wiktionary.org/wiki/krk",
       "partsOfSpeech": ["noun"],
-      "forms": ["krky", "krku", "krků", "krkům", "krcích", "krkem", "krknul"],
-      "synonyms": ["dítě", "děcko", "hlava", "říh"],
+      "forms": ["krky", "krku", "krků", "krkům", "krcích", "krkem"],
+      "synonyms": ["dítě", "děcko", "hlava", "říh", "krknul"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -9243,14 +9130,13 @@
       "partsOfSpeech": ["noun"],
       "forms": [
         "kuchyň",
-        "kuchýň",
         "kuchyní",
         "kuchyni",
         "kuchyním",
         "kuchyních",
         "kuchyněmi"
       ],
-      "synonyms": [],
+      "synonyms": ["kuchyň", "kuchýň"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -9301,7 +9187,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "zvíře, lichokopytník z čeledi koňovitých"
+          "text": "zvíře, lichokopytník z čeledi koňovitých",
+          "censored": [[30, 40]]
         },
         { "partOfSpeech": "noun", "text": "šachová figura" },
         {
@@ -9328,8 +9215,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ku%C5%99e",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "kuřa",
-        "kurča",
         "kuřata",
         "kuřete",
         "kuřat",
@@ -9339,7 +9224,7 @@
         "kuřetem",
         "kuřaty"
       ],
-      "synonyms": [],
+      "synonyms": ["kuřa", "kurča"],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "noun", "text": "mládě hrabavých ptáků" }]
     },
@@ -9347,8 +9232,8 @@
       "prompt": "kůže",
       "sourceUrl": "https://cs.wiktionary.org/wiki/k%C5%AF%C5%BEe",
       "partsOfSpeech": ["noun"],
-      "forms": ["koža", "kůží", "kůži", "kůžím", "kůžích", "kůžemi"],
-      "synonyms": ["pokožka", "useň"],
+      "forms": ["kůží", "kůži", "kůžím", "kůžích", "kůžemi"],
+      "synonyms": ["pokožka", "useň", "koža"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -9488,16 +9373,8 @@
       "prompt": "láhev",
       "sourceUrl": "https://cs.wiktionary.org/wiki/l%C3%A1hev",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "lahev",
-        "láhve",
-        "láhví",
-        "láhvi",
-        "láhvím",
-        "láhvích",
-        "láhvemi"
-      ],
-      "synonyms": ["flaška"],
+      "forms": ["láhve", "láhví", "láhvi", "láhvím", "láhvích", "láhvemi"],
+      "synonyms": ["flaška", "lahev"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -9789,7 +9666,10 @@
         {
           "partOfSpeech": "noun",
           "text": "místo, odkud odlétají a kde přistávají letadla",
-          "censored": [[39, 46]]
+          "censored": [
+            [13, 21],
+            [39, 46]
+          ]
         },
         {
           "partOfSpeech": "noun",
@@ -9804,8 +9684,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/l%C3%A9to",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "leto",
-        "lato",
         "léta",
         "let",
         "létu",
@@ -9818,7 +9696,7 @@
         "léty",
         "lety"
       ],
-      "synonyms": ["rok"],
+      "synonyms": ["rok", "leto", "lato"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -9847,10 +9725,9 @@
         "lvy",
         "lve",
         "lvech",
-        "lvem",
-        "leva"
+        "lvem"
       ],
-      "synonyms": ["bulharský lev", "BGN"],
+      "synonyms": ["bulharský lev", "BGN", "leva"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -9885,7 +9762,10 @@
         {
           "partOfSpeech": "noun",
           "text": "savec z řádu Perissodactyla; dolní končetiny jsou zakončeny lichým počtem prstů s kopyty",
-          "censored": [[82, 88]]
+          "censored": [
+            [60, 66],
+            [82, 88]
+          ]
         }
       ]
     },
@@ -10252,18 +10132,8 @@
       "prompt": "lůj",
       "sourceUrl": "https://cs.wiktionary.org/wiki/l%C5%AFj",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "loj",
-        "łuj",
-        "łoj",
-        "u̯oj",
-        "loje",
-        "loji",
-        "lojům",
-        "lojích",
-        "lojem"
-      ],
-      "synonyms": [],
+      "forms": ["loje", "loji", "lojům", "lojích", "lojem"],
+      "synonyms": ["loj", "łuj", "łoj", "u̯oj"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -10346,8 +10216,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/l%C5%BE%C3%ADce",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "žlíce",
-        "vžíce",
         "lžic",
         "lžíci",
         "lžicím",
@@ -10359,7 +10227,7 @@
         "lžicemi",
         "lžícemi"
       ],
-      "synonyms": ["ležka", "lyžka"],
+      "synonyms": ["ležka", "lyžka", "žlíce", "vžíce"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -10443,7 +10311,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/magistr",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "magister",
         "magistři",
         "magistra",
         "magistrů",
@@ -10455,7 +10322,7 @@
         "magistrech",
         "magistrem"
       ],
-      "synonyms": ["lékárník", "farmaceut"],
+      "synonyms": ["lékárník", "farmaceut", "magister"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -10469,7 +10336,7 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/m%C3%A1k",
       "partsOfSpeech": ["noun"],
       "forms": ["máky", "máku", "máků", "mákům", "mácích", "mákem"],
-      "synonyms": ["sáh", "šáh"],
+      "synonyms": ["šáh"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -10520,7 +10387,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/maminka",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "mamjinka",
         "maminky",
         "maminek",
         "mamince",
@@ -10542,7 +10408,8 @@
         "mamička",
         "maminečka",
         "maměnečka",
-        "mamá"
+        "mamá",
+        "mamjinka"
       ],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "noun", "text": "rodič ženského pohlaví" }]
@@ -10808,7 +10675,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/mechanismus",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "mechanizmus",
         "mechanismy",
         "mechanismu",
         "mechanismů",
@@ -10817,7 +10683,7 @@
         "mechanismech",
         "mechanismem"
       ],
-      "synonyms": ["ústrojí"],
+      "synonyms": ["ústrojí", "mechanizmus"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -10989,7 +10855,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/mil%C3%A9nium",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "millennium",
         "milénia",
         "milénií",
         "miléniu",
@@ -10998,7 +10863,7 @@
         "miléniem",
         "milénii"
       ],
-      "synonyms": ["tisíciletí", "tisícletí"],
+      "synonyms": ["tisíciletí", "tisícletí", "millennium"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "časový úsek trvající tisíc let" }
@@ -11258,9 +11123,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/mistr",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "majstr",
-        "majster",
-        "mister",
         "mistři",
         "mistra",
         "mistrů",
@@ -11272,7 +11134,14 @@
         "mistrech",
         "mistrem"
       ],
-      "synonyms": ["učitel", "přeborník", "šampión"],
+      "synonyms": [
+        "učitel",
+        "přeborník",
+        "šampión",
+        "majstr",
+        "majster",
+        "mister"
+      ],
       "aspectPartners": [],
       "meanings": [
         {
@@ -11422,8 +11291,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ml%C3%A9ko",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "mliko",
-        "mleko",
         "mléka",
         "mlék",
         "mléku",
@@ -11434,7 +11301,7 @@
         "mlékem",
         "mléky"
       ],
-      "synonyms": [],
+      "synonyms": ["mliko", "mleko"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -11586,8 +11453,8 @@
       "prompt": "moře",
       "sourceUrl": "https://cs.wiktionary.org/wiki/mo%C5%99e",
       "partsOfSpeech": ["noun"],
-      "forms": ["mořo", "moří", "moři", "mořím", "mořích", "mořem"],
-      "synonyms": ["oceán", "spousta", "hromada"],
+      "forms": ["moří", "moři", "mořím", "mořích", "mořem"],
+      "synonyms": ["oceán", "spousta", "hromada", "mořo"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -11829,9 +11696,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/m%C3%BDdlo",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "médlo",
-        "mydlo",
-        "myjdlo",
         "mýdla",
         "mýdel",
         "mýdlu",
@@ -11841,7 +11705,7 @@
         "mýdlem",
         "mýdly"
       ],
-      "synonyms": [],
+      "synonyms": ["médlo", "mydlo", "myjdlo"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -11876,7 +11740,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "drobný živočich z čeledi myšovitých"
+          "text": "drobný živočich z čeledi myšovitých",
+          "censored": [[25, 35]]
         },
         { "partOfSpeech": "noun", "text": "polohovací zařízení počítače" },
         { "partOfSpeech": "noun", "text": "ostýchavý, nenápadný člověk" },
@@ -11893,8 +11758,8 @@
       "prompt": "naděje",
       "sourceUrl": "https://cs.wiktionary.org/wiki/nad%C4%9Bje",
       "partsOfSpeech": ["noun"],
-      "forms": ["naděj", "nadějí", "naději", "nadějím", "nadějích", "nadějemi"],
-      "synonyms": ["šance", "doufání", "favorit"],
+      "forms": ["nadějí", "naději", "nadějím", "nadějích", "nadějemi"],
+      "synonyms": ["šance", "doufání", "favorit", "naděj"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -11918,7 +11783,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "staniční budova s přiléhajícím drážním zařízením, zpravidla s více kolejemi"
+          "text": "staniční budova s přiléhajícím drážním zařízením, zpravidla s více kolejemi",
+          "censored": [[31, 38]]
         },
         {
           "partOfSpeech": "noun",
@@ -12342,12 +12208,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/nit",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "níť",
-        "nítě",
-        "hniť",
-        "hnit",
-        "nít",
-        "hinť",
         "niti",
         "nitě",
         "nití",
@@ -12362,7 +12222,7 @@
         "nitech",
         "nitem"
       ],
-      "synonyms": ["příze", "nt"],
+      "synonyms": ["příze", "níť", "nítě", "hniť", "hnit", "nít", "hinť", "nt"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -12454,16 +12314,7 @@
       "prompt": "nos",
       "sourceUrl": "https://cs.wiktionary.org/wiki/nos",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "nosy",
-        "nosu",
-        "nosů",
-        "nosům",
-        "nose",
-        "nosech",
-        "nosem",
-        "nuš"
-      ],
+      "forms": ["nosy", "nosu", "nosů", "nosům", "nose", "nosech", "nosem"],
       "synonyms": [
         "chřípí",
         "nosánek",
@@ -12477,7 +12328,8 @@
         "raťafák",
         "chobot",
         "pršák",
-        "čuchometr"
+        "čuchometr",
+        "nuš"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -12499,28 +12351,6 @@
           "partOfSpeech": "noun",
           "text": "periodikum vycházející zpravidla denně"
         }
-      ]
-    },
-    {
-      "prompt": "Novozélanďan",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/Novoz%C3%A9lan%C4%8Fan",
-      "partsOfSpeech": ["noun"],
-      "forms": [
-        "Novozélanďané",
-        "Novozélanďana",
-        "Novozélanďanů",
-        "Novozélanďanu",
-        "Novozélanďanovi",
-        "Novozélanďanům",
-        "Novozélanďany",
-        "Novozélanďane",
-        "Novozélanďanech",
-        "Novozélanďanem"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        { "partOfSpeech": "noun", "text": "obyvatel Nového Zélandu" }
       ]
     },
     {
@@ -12586,7 +12416,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ob%C4%9Bd",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "voběd",
         "obědy",
         "oběda",
         "obědů",
@@ -12597,7 +12426,7 @@
         "obědech",
         "obědem"
       ],
-      "synonyms": ["obídek"],
+      "synonyms": ["obídek", "voběd"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -12645,7 +12474,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/obchod",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vobchod",
         "obchody",
         "obchodu",
         "obchodů",
@@ -12662,7 +12490,8 @@
         "prodejna",
         "krám",
         "kvelb",
-        "sklep"
+        "sklep",
+        "vobchod"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -12710,7 +12539,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/obor",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vobor",
         "obory",
         "oboru",
         "oborů",
@@ -12719,7 +12547,7 @@
         "oborech",
         "oborem"
       ],
-      "synonyms": ["pole", "doména"],
+      "synonyms": ["pole", "doména", "vobor"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "odvětví (např. činnosti)" }
@@ -12874,18 +12702,15 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/obraz",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "obroz",
         "obrazy",
         "obrazu",
         "obrazů",
         "obrazům",
         "obraze",
         "obrazech",
-        "obrazem",
-        "vobraž",
-        "obraž"
+        "obrazem"
       ],
-      "synonyms": ["malba", "vyobrazení"],
+      "synonyms": ["malba", "vyobrazení", "obroz", "vobraž", "obraž"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "výtvarné umělecké dílo" },
@@ -12995,8 +12820,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/odpoledne",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vodpolodne",
-        "odpoledňa",
         "odpolední",
         "odpoledni",
         "odpoledním",
@@ -13004,7 +12827,7 @@
         "odpolednem",
         "odpoledny"
       ],
-      "synonyms": ["odpůldne"],
+      "synonyms": ["odpůldne", "vodpolodne", "odpoledňa"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -13019,7 +12842,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/odpov%C4%9B%C4%8F",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vodpověď",
         "odpovědi",
         "odpovědí",
         "odpovědím",
@@ -13027,7 +12849,7 @@
         "odpověďmi",
         "odpovědmi"
       ],
-      "synonyms": ["odezva"],
+      "synonyms": ["odezva", "vodpověď"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -13108,7 +12930,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/okno",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vokno",
         "okna",
         "oken",
         "oknu",
@@ -13118,7 +12939,7 @@
         "oknem",
         "okny"
       ],
-      "synonyms": [],
+      "synonyms": ["vokno"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "otvor ve zdi, obvykle prosklený" },
@@ -13225,7 +13046,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/organismus",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "organizmus",
         "organismy",
         "organismu",
         "organismů",
@@ -13234,7 +13054,7 @@
         "organismech",
         "organismem"
       ],
-      "synonyms": ["jedinec", "tvor", "bytost"],
+      "synonyms": ["jedinec", "tvor", "bytost", "organizmus"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -13289,16 +13109,8 @@
       "prompt": "ořech",
       "sourceUrl": "https://cs.wiktionary.org/wiki/o%C5%99ech",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "orech",
-        "ořechy",
-        "ořechu",
-        "ořechů",
-        "ořechům",
-        "ořeších",
-        "ořechem"
-      ],
-      "synonyms": [],
+      "forms": ["ořechy", "ořechu", "ořechů", "ořechům", "ořeších", "ořechem"],
+      "synonyms": ["orech"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "druh plodu se skořápkou" },
@@ -13339,7 +13151,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/osel",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vosel",
         "osli",
         "oslové",
         "osla",
@@ -13352,7 +13163,7 @@
         "oslech",
         "oslem"
       ],
-      "synonyms": [],
+      "synonyms": ["vosel"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "podrod čeledi koňovitých (Asinus)" }
@@ -13435,7 +13246,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ostrov",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vostrov",
         "ostrovy",
         "ostrova",
         "ostrovů",
@@ -13446,7 +13256,7 @@
         "ostrovech",
         "ostrovem"
       ],
-      "synonyms": ["ostrůvek", "výspa"],
+      "synonyms": ["ostrůvek", "výspa", "vostrov"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -13460,7 +13270,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ot%C3%A1zka",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "votázka",
         "otázky",
         "otázek",
         "otázce",
@@ -13471,7 +13280,7 @@
         "otázkou",
         "otázkami"
       ],
-      "synonyms": ["dotaz", "zeptání", "problém", "záležitost"],
+      "synonyms": ["dotaz", "zeptání", "problém", "záležitost", "votázka"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -13536,8 +13345,8 @@
       "prompt": "ovce",
       "sourceUrl": "https://cs.wiktionary.org/wiki/ovce",
       "partsOfSpeech": ["noun"],
-      "forms": ["ovca", "ovcí", "ovec", "ovci", "ovcím", "ovcích", "ovcemi"],
-      "synonyms": [],
+      "forms": ["ovcí", "ovec", "ovci", "ovcím", "ovcích", "ovcemi"],
+      "synonyms": ["ovca"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -13758,8 +13567,8 @@
       "prompt": "paní",
       "sourceUrl": "https://cs.wiktionary.org/wiki/pan%C3%AD",
       "partsOfSpeech": ["noun"],
-      "forms": ["pani", "paním", "paních", "paními"],
-      "synonyms": ["pí", "žena", "manželka", "choť", "majitelka"],
+      "forms": ["paním", "paních", "paními"],
+      "synonyms": ["pí", "žena", "manželka", "choť", "majitelka", "pani"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -14048,7 +13857,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/penicilin",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "penicilín",
         "peniciliny",
         "penicilinu",
         "penicilinů",
@@ -14057,7 +13865,7 @@
         "penicilinech",
         "penicilinem"
       ],
-      "synonyms": [],
+      "synonyms": ["penicilín"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -14113,17 +13921,8 @@
       "prompt": "pero",
       "sourceUrl": "https://cs.wiktionary.org/wiki/pero",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "péro",
-        "pera",
-        "per",
-        "peru",
-        "perům",
-        "perech",
-        "perem",
-        "pery"
-      ],
-      "synonyms": ["brko", "pružina"],
+      "forms": ["pera", "per", "peru", "perům", "perech", "perem", "pery"],
+      "synonyms": ["brko", "pružina", "péro"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "útvar vyrůstající z kůže ptáků" },
@@ -14139,16 +13938,7 @@
       "prompt": "péro",
       "sourceUrl": "https://cs.wiktionary.org/wiki/p%C3%A9ro",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "pero",
-        "péra",
-        "per",
-        "péru",
-        "pérům",
-        "pérech",
-        "pérem",
-        "péry"
-      ],
+      "forms": ["péra", "per", "péru", "pérům", "pérech", "pérem", "péry"],
       "synonyms": [
         "brk",
         "pružina",
@@ -14162,7 +13952,8 @@
         "bodák",
         "mečoun",
         "pindík",
-        "pinďa"
+        "pinďa",
+        "pero"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -14361,7 +14152,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/pivo",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "pjivo",
         "piva",
         "piv",
         "pivu",
@@ -14371,7 +14161,7 @@
         "pivem",
         "pivy"
       ],
-      "synonyms": ["pivečko", "pivko"],
+      "synonyms": ["pivečko", "pivko", "pjivo"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -14562,10 +14352,7 @@
         {
           "partOfSpeech": "noun",
           "text": "nažky pohanky obecné používané jako potravina",
-          "censored": [
-            [6, 13],
-            [21, 30]
-          ]
+          "censored": [[6, 13]]
         },
         { "partOfSpeech": "noun", "text": "nevěřící žena" }
       ]
@@ -14947,8 +14734,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/pol%C3%A9vka",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "polívka",
-        "polevka",
         "polévky",
         "polévek",
         "polévce",
@@ -14959,7 +14744,7 @@
         "polévkou",
         "polévkami"
       ],
-      "synonyms": ["polívčička"],
+      "synonyms": ["polívčička", "polívka", "polevka"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -15115,7 +14900,7 @@
       "prompt": "pondělí",
       "sourceUrl": "https://cs.wiktionary.org/wiki/pond%C4%9Bl%C3%AD",
       "partsOfSpeech": ["noun"],
-      "forms": ["pondělek", "pondělím", "pondělích", "pondělími"],
+      "forms": ["pondělím", "pondělích", "pondělími"],
       "synonyms": ["pondělek"],
       "aspectPartners": [],
       "meanings": [
@@ -15261,7 +15046,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/po%C5%A1ta",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "počta",
         "pošty",
         "pošt",
         "poště",
@@ -15277,7 +15061,7 @@
         "poštům",
         "poštech"
       ],
-      "synonyms": ["spěšnovedství", "postillon", "postillion"],
+      "synonyms": ["spěšnovedství", "počta", "postillon", "postillion"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -15417,18 +15201,8 @@
       "prompt": "pouť",
       "sourceUrl": "https://cs.wiktionary.org/wiki/pou%C5%A5",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "póť",
-        "púť",
-        "puť",
-        "poutě",
-        "pouti",
-        "poutí",
-        "poutím",
-        "poutích",
-        "poutěmi"
-      ],
-      "synonyms": ["putování"],
+      "forms": ["poutě", "pouti", "poutí", "poutím", "poutích", "poutěmi"],
+      "synonyms": ["putování", "póť", "púť", "puť"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "daleká cesta" },
@@ -15569,7 +15343,7 @@
       "prompt": "práce",
       "sourceUrl": "https://cs.wiktionary.org/wiki/pr%C3%A1ce",
       "partsOfSpeech": ["noun"],
-      "forms": ["praca", "prací", "práci", "pracím", "pracích", "pracemi"],
+      "forms": ["prací", "práci", "pracím", "pracích", "pracemi"],
       "synonyms": [
         "dělání",
         "činnost",
@@ -15583,7 +15357,8 @@
         "dřina",
         "fuška",
         "makačka",
-        "dílo"
+        "dílo",
+        "praca"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -16068,7 +15843,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "psací náčiní s náplní a kuličkovým hrotem"
+          "text": "psací náčiní s náplní a kuličkovým hrotem",
+          "censored": [[0, 5]]
         }
       ]
     },
@@ -16123,17 +15899,8 @@
       "prompt": "prs",
       "sourceUrl": "https://cs.wiktionary.org/wiki/prs",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "prso",
-        "prsy",
-        "prsu",
-        "prsů",
-        "prsům",
-        "prse",
-        "prsech",
-        "prsem"
-      ],
-      "synonyms": ["ňadro", "prsník", "cecek", "koza"],
+      "forms": ["prsy", "prsu", "prsů", "prsům", "prse", "prsech", "prsem"],
+      "synonyms": ["ňadro", "prsník", "cecek", "koza", "prso"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -16475,7 +16242,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "spoj časově navazující na jiný, umožňující přestup"
+          "text": "spoj časově navazující na jiný, umožňující přestup",
+          "censored": [[0, 4]]
         }
       ]
     },
@@ -16979,7 +16747,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/realismus",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "realizmus",
         "realismy",
         "realismu",
         "realismů",
@@ -16988,7 +16755,7 @@
         "realismech",
         "realismem"
       ],
-      "synonyms": [],
+      "synonyms": ["realizmus"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -17171,7 +16938,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/re%C5%BEis%C3%A9r",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "režizér",
         "režiséři",
         "režiséra",
         "režisérů",
@@ -17183,7 +16949,7 @@
         "režisérech",
         "režisérem"
       ],
-      "synonyms": ["rejža"],
+      "synonyms": ["rejža", "režizér"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -17310,17 +17076,8 @@
       "prompt": "roh",
       "sourceUrl": "https://cs.wiktionary.org/wiki/roh",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "ruh",
-        "rug",
-        "rohy",
-        "rohu",
-        "rohů",
-        "rohům",
-        "rozích",
-        "rohem"
-      ],
-      "synonyms": ["nároží", "kout", "vrchol", "rohový kop"],
+      "forms": ["rohy", "rohu", "rohů", "rohům", "rozích", "rohem"],
+      "synonyms": ["nároží", "kout", "vrchol", "rohový kop", "ruh", "rug"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -17407,7 +17164,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/romantismus",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "romantizmus",
         "romantismy",
         "romantismu",
         "romantismů",
@@ -17416,7 +17172,7 @@
         "romantismech",
         "romantismem"
       ],
-      "synonyms": [],
+      "synonyms": ["romantizmus"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -17653,8 +17409,8 @@
       "prompt": "růže",
       "sourceUrl": "https://cs.wiktionary.org/wiki/r%C5%AF%C5%BEe",
       "partsOfSpeech": ["noun"],
-      "forms": ["ruža", "růží", "růži", "růžím", "růžích", "růžemi"],
-      "synonyms": ["růžička"],
+      "forms": ["růží", "růži", "růžím", "růžích", "růžemi"],
+      "synonyms": ["růžička", "ruža"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "okrasná květina s trny" },
@@ -17896,7 +17652,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%99eka",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "říka",
         "řeky",
         "řek",
         "řece",
@@ -17907,7 +17662,7 @@
         "řekou",
         "řekami"
       ],
-      "synonyms": [],
+      "synonyms": ["říka"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "větší přirozený vodní tok" },
@@ -18046,15 +17801,19 @@
       "synonyms": [],
       "aspectPartners": [],
       "meanings": [
-        { "partOfSpeech": "noun", "text": "obyvatel starověké Římské říše" }
+        {
+          "partOfSpeech": "noun",
+          "text": "obyvatel starověké Římské říše",
+          "censored": [[19, 25]]
+        }
       ]
     },
     {
       "prompt": "říše",
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%99%C3%AD%C5%A1e",
       "partsOfSpeech": ["noun"],
-      "forms": ["říš", "říší", "říši", "říším", "říších", "říšemi"],
-      "synonyms": ["impérium"],
+      "forms": ["říší", "říši", "říším", "říších", "říšemi"],
+      "synonyms": ["impérium", "říš"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "větší státní útvar" },
@@ -18471,7 +18230,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/sionismus",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "sionizmus",
         "sionismy",
         "sionismu",
         "sionismů",
@@ -18480,7 +18238,7 @@
         "sionismech",
         "sionismem"
       ],
-      "synonyms": [],
+      "synonyms": ["sionizmus"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -18503,7 +18261,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/sklep",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "sklyp",
         "sklepy",
         "sklepu",
         "sklepa",
@@ -18515,7 +18272,7 @@
         "sklepích",
         "sklepem"
       ],
-      "synonyms": ["loch", "krám"],
+      "synonyms": ["loch", "krám", "sklyp"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -18695,8 +18452,8 @@
       "prompt": "slunce",
       "sourceUrl": "https://cs.wiktionary.org/wiki/slunce",
       "partsOfSpeech": ["noun"],
-      "forms": ["Slunce", "sluncí", "slunci", "sluncím", "sluncích", "sluncem"],
-      "synonyms": ["slunko", "parhélium", "parhelium"],
+      "forms": ["sluncí", "slunci", "sluncím", "sluncích", "sluncem"],
+      "synonyms": ["slunko", "parhélium", "parhelium", "Slunce"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -18809,16 +18566,8 @@
       "prompt": "smrk",
       "sourceUrl": "https://cs.wiktionary.org/wiki/smrk",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "smrky",
-        "smrku",
-        "smrků",
-        "smrkům",
-        "smrcích",
-        "smrkem",
-        "smrknul"
-      ],
-      "synonyms": [],
+      "forms": ["smrky", "smrku", "smrků", "smrkům", "smrcích", "smrkem"],
+      "synonyms": ["smrknul"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "rod stromů z čeledi borovicovitých" }
@@ -18919,7 +18668,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/soudce",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "soudca",
         "soudci",
         "soudcové",
         "soudců",
@@ -18928,7 +18676,7 @@
         "soudcích",
         "soudcem"
       ],
-      "synonyms": ["arbitr", "rozhodce", "sudí", "rozhodčí"],
+      "synonyms": ["arbitr", "rozhodce", "sudí", "rozhodčí", "soudca"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -19037,7 +18785,10 @@
         {
           "partOfSpeech": "noun",
           "text": "dopravní spojnice (propojka) dvou dopravních staveb",
-          "censored": [[9, 17]]
+          "censored": [
+            [9, 17],
+            [19, 27]
+          ]
         },
         {
           "partOfSpeech": "noun",
@@ -19328,7 +19079,10 @@
         {
           "partOfSpeech": "noun",
           "text": "časový úsek trvající sto let",
-          "censored": [[25, 28]]
+          "censored": [
+            [21, 24],
+            [25, 28]
+          ]
         }
       ]
     },
@@ -19491,7 +19245,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/studium",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "študium",
         "studia",
         "studií",
         "studiu",
@@ -19500,7 +19253,7 @@
         "studiem",
         "studii"
       ],
-      "synonyms": ["studování", "zkoumání"],
+      "synonyms": ["studování", "zkoumání", "študium"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -19627,7 +19380,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/sva%C4%8Dina",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "svačně",
         "svačiny",
         "svačin",
         "svačině",
@@ -19644,7 +19396,8 @@
         "druhá snídaně",
         "desátek",
         "posnídávka",
-        "předobědek"
+        "předobědek",
+        "svačně"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -19681,7 +19434,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/svatba",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "svajba",
         "svatby",
         "svateb",
         "svatbě",
@@ -19700,7 +19452,8 @@
         "veselka",
         "zdavky",
         "veselice",
-        "svarba"
+        "svarba",
+        "svajba"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -19870,11 +19623,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/s%C3%BDr",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "sejr",
-        "sér",
-        "syr",
-        "sr",
-        "syjr",
         "sýry",
         "sýra",
         "sýru",
@@ -19884,7 +19632,7 @@
         "sýrech",
         "sýrem"
       ],
-      "synonyms": [],
+      "synonyms": ["sejr", "sér", "syr", "sr", "syjr"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -19975,7 +19723,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "místnost určená k převlékání a ukládání šatstva"
+          "text": "místnost určená k převlékání a ukládání šatstva",
+          "censored": [[40, 47]]
         }
       ]
     },
@@ -19983,8 +19732,8 @@
       "prompt": "šaty",
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%A1aty",
       "partsOfSpeech": ["noun"],
-      "forms": ["šat", "šatů", "šatům", "šatech"],
-      "synonyms": ["oděv", "šatstvo"],
+      "forms": ["šatů", "šatům", "šatech"],
+      "synonyms": ["oděv", "šatstvo", "šat"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -20176,8 +19925,8 @@
       "prompt": "štěstí",
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%A1t%C4%9Bst%C3%AD",
       "partsOfSpeech": ["noun"],
-      "forms": ["chčestí", "štěstím", "štěstích", "štěstími"],
-      "synonyms": ["blaženost", "klika", "štígro", "haluz"],
+      "forms": ["štěstím", "štěstích", "štěstími"],
+      "synonyms": ["blaženost", "klika", "štígro", "haluz", "chčestí"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -20195,7 +19944,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%A1%C5%A5oural",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "šťoura",
         "šťouralové",
         "šťourala",
         "šťouralů",
@@ -20213,7 +19961,8 @@
         "posměváček",
         "kritik",
         "hnidopich",
-        "zlý jazyk"
+        "zlý jazyk",
+        "šťoura"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -20417,17 +20166,7 @@
       "prompt": "talíř",
       "sourceUrl": "https://cs.wiktionary.org/wiki/tal%C3%AD%C5%99",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "taleř",
-        "taliř",
-        "telíř",
-        "talíře",
-        "talířů",
-        "talíři",
-        "talířům",
-        "talířích",
-        "talířem"
-      ],
+      "forms": ["talíře", "talířů", "talíři", "talířům", "talířích", "talířem"],
       "synonyms": [
         "litr",
         "tác",
@@ -20435,7 +20174,10 @@
         "hadr",
         "klacek",
         "tisícovka",
-        "tisícikoruna"
+        "tisícikoruna",
+        "taleř",
+        "taliř",
+        "telíř"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -20666,17 +20408,16 @@
       "prompt": "tchyně",
       "sourceUrl": "https://cs.wiktionary.org/wiki/tchyn%C4%9B",
       "partsOfSpeech": ["noun"],
-      "forms": [
+      "forms": ["tchyní", "tchyni", "tchyním", "tchyních", "tchyněmi"],
+      "synonyms": [
+        "svegruše",
+        "švígrmutr",
+        "švígrmutra",
+        "panímáma",
         "tchyňa",
         "tchýňa",
-        "tchejně",
-        "tchyní",
-        "tchyni",
-        "tchyním",
-        "tchyních",
-        "tchyněmi"
+        "tchejně"
       ],
-      "synonyms": ["svegruše", "švígrmutr", "švígrmutra", "panímáma"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "matka manželky" },
@@ -21111,7 +20852,6 @@
       "synonyms": [],
       "aspectPartners": [],
       "meanings": [
-        { "partOfSpeech": "noun", "text": "proces vytváření" },
         { "partOfSpeech": "noun", "text": "činnost, zejména umělecká" }
       ]
     },
@@ -21147,10 +20887,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/t%C3%BDden",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "tédeň",
-        "týdeň",
-        "tydeň",
-        "tyjden",
         "týdny",
         "týdne",
         "týdnů",
@@ -21160,7 +20896,7 @@
         "týdnech",
         "týdnem"
       ],
-      "synonyms": ["týhoden", "neděle"],
+      "synonyms": ["týhoden", "neděle", "tédeň", "týdeň", "tydeň", "tyjden"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -21269,8 +21005,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C3%BA%C4%8Det",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "óčet",
-        "učet",
         "účty",
         "účtu",
         "účtů",
@@ -21280,7 +21014,16 @@
         "účtech",
         "účtem"
       ],
-      "synonyms": ["vyúčtování", "účtenka", "faktura", "konto", "úkor", "vrub"],
+      "synonyms": [
+        "vyúčtování",
+        "účtenka",
+        "faktura",
+        "konto",
+        "úkor",
+        "vrub",
+        "óčet",
+        "učet"
+      ],
       "aspectPartners": [],
       "meanings": [
         {
@@ -21362,8 +21105,8 @@
       "prompt": "uhlí",
       "sourceUrl": "https://cs.wiktionary.org/wiki/uhl%C3%AD",
       "partsOfSpeech": ["noun"],
-      "forms": ["uhlé", "hohlí", "hohli", "ohli", "uhlím"],
-      "synonyms": [],
+      "forms": ["uhlím"],
+      "synonyms": ["uhlé", "hohlí", "hohli", "ohli"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -21459,17 +21202,7 @@
       "prompt": "ulice",
       "sourceUrl": "https://cs.wiktionary.org/wiki/ulice",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "ulic",
-        "hulica",
-        "hulic",
-        "hulice",
-        "ulici",
-        "ulicím",
-        "ulicích",
-        "ulicí",
-        "ulicemi"
-      ],
+      "forms": ["ulic", "ulici", "ulicím", "ulicích", "ulicí", "ulicemi"],
       "synonyms": [
         "cesta",
         "prospekt",
@@ -21477,7 +21210,11 @@
         "bulvár",
         "veřejnost",
         "dav",
-        "lid"
+        "lid",
+        "ulic",
+        "hulica",
+        "hulic",
+        "hulice"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -21531,7 +21268,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/um%C3%BDvadlo",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "umyvadlo",
         "umývadla",
         "umývadel",
         "umývadlu",
@@ -21541,7 +21277,7 @@
         "umývadlem",
         "umývadly"
       ],
-      "synonyms": ["lavabo", "dřez", "lavor", "sink"],
+      "synonyms": ["lavabo", "dřez", "lavor", "sink", "umyvadlo"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -21593,7 +21329,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/univerzita",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "universita",
         "univerzity",
         "univerzit",
         "univerzitě",
@@ -21604,7 +21339,7 @@
         "univerzitou",
         "univerzitami"
       ],
-      "synonyms": ["vysoká škola"],
+      "synonyms": ["vysoká škola", "universita"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -21677,8 +21412,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C3%BA%C5%99edn%C3%ADk",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "ouředník",
-        "ouřadník",
         "úředníci",
         "úředníka",
         "úředníků",
@@ -21689,7 +21422,7 @@
         "úřednících",
         "úředníkem"
       ],
-      "synonyms": ["úřada", "ouřada"],
+      "synonyms": ["úřada", "ouřada", "ouředník", "ouřadník"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -21704,8 +21437,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C3%BAsp%C4%9Bch",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "óspěch",
-        "uspěch",
         "úspěchy",
         "úspěchu",
         "úspěchů",
@@ -21713,7 +21444,7 @@
         "úspěších",
         "úspěchem"
       ],
-      "synonyms": ["zdar", "sukces"],
+      "synonyms": ["zdar", "sukces", "óspěch", "uspěch"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -21870,8 +21601,8 @@
       "prompt": "Vánoce",
       "sourceUrl": "https://cs.wiktionary.org/wiki/V%C3%A1noce",
       "partsOfSpeech": ["noun"],
-      "forms": ["vánoce", "Vánoc", "Vánocům", "Vánocích", "Vánocemi", "Vánoci"],
-      "synonyms": [],
+      "forms": ["Vánoc", "Vánocům", "Vánocích", "Vánocemi", "Vánoci"],
+      "synonyms": ["vánoce"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -21921,8 +21652,8 @@
       "prompt": "večeře",
       "sourceUrl": "https://cs.wiktionary.org/wiki/ve%C4%8De%C5%99e",
       "partsOfSpeech": ["noun"],
-      "forms": ["večeř", "večeří", "večeři", "večeřím", "večeřích", "večeřemi"],
-      "synonyms": ["véča", "večeřeje"],
+      "forms": ["večeří", "večeři", "večeřím", "večeřích", "večeřemi"],
+      "synonyms": ["véča", "večeř", "večeřeje"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -21935,7 +21666,7 @@
     {
       "prompt": "vedoucí",
       "sourceUrl": "https://cs.wiktionary.org/wiki/vedouc%C3%AD",
-      "partsOfSpeech": ["noun", "adjective"],
+      "partsOfSpeech": ["noun"],
       "forms": ["vedoucího", "vedoucích", "vedoucímu", "vedoucím", "vedoucími"],
       "synonyms": [
         "šéf",
@@ -21949,15 +21680,16 @@
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "nadřízený muž" },
-        { "partOfSpeech": "noun", "text": "nadřízená žena" },
-        { "partOfSpeech": "adjective", "text": "první; který vede" }
+        { "partOfSpeech": "noun", "text": "nadřízená žena" }
       ]
     },
     {
       "prompt": "vejce",
       "sourceUrl": "https://cs.wiktionary.org/wiki/vejce",
       "partsOfSpeech": ["noun"],
-      "forms": [
+      "forms": ["vejcete", "vajec", "vejci", "vejcím", "vejcích", "vejcem"],
+      "synonyms": [
+        "vajíčko",
         "vajco",
         "vajce",
         "vijce",
@@ -21966,15 +21698,8 @@
         "vejca",
         "vejceti",
         "vajcete",
-        "véca",
-        "vejcete",
-        "vajec",
-        "vejci",
-        "vejcím",
-        "vejcích",
-        "vejcem"
+        "véca"
       ],
-      "synonyms": ["vajíčko"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -22096,7 +21821,7 @@
         "vesnicí",
         "vesnicemi"
       ],
-      "synonyms": ["ves", "víska", "dědina"],
+      "synonyms": ["ves", "víska", "dědina", "vesnic"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -22213,17 +21938,8 @@
       "prompt": "víko",
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C3%ADko",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "viko",
-        "víka",
-        "vík",
-        "víku",
-        "víkům",
-        "víkách",
-        "víkem",
-        "víky"
-      ],
-      "synonyms": ["poklop", "krytka", "uzávěr"],
+      "forms": ["víka", "vík", "víku", "víkům", "víkách", "víkem", "víky"],
+      "synonyms": ["poklop", "krytka", "uzávěr", "viko"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -22297,7 +22013,10 @@
         {
           "partOfSpeech": "noun",
           "text": "pěstitel vinné révy, výrobce vína",
-          "censored": [[29, 33]]
+          "censored": [
+            [9, 14],
+            [29, 33]
+          ]
         }
       ]
     },
@@ -22349,7 +22068,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/vitam%C3%ADn",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vitamin",
         "vitamíny",
         "vitamínu",
         "vitamínů",
@@ -22358,7 +22076,7 @@
         "vitamínech",
         "vitamínem"
       ],
-      "synonyms": [],
+      "synonyms": ["vitamin"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -22372,10 +22090,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C3%ADtr",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vitr",
-        "věter",
-        "vjater",
-        "víter",
         "větry",
         "větru",
         "větrů",
@@ -22385,7 +22099,18 @@
         "větrech",
         "větrem"
       ],
-      "synonyms": ["vichr", "fučák", "van", "prd", "pšouk", "plynatost"],
+      "synonyms": [
+        "vichr",
+        "fučák",
+        "van",
+        "prd",
+        "pšouk",
+        "plynatost",
+        "vitr",
+        "věter",
+        "vjater",
+        "víter"
+      ],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "proudění vzduchu" },
@@ -22646,12 +22371,8 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/vosa",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vos",
-        "vusa",
-        "vosák",
-        "vůsa",
-        "fůsa",
         "vosy",
+        "vos",
         "vose",
         "vosám",
         "vosu",
@@ -22660,7 +22381,7 @@
         "vosou",
         "vosami"
       ],
-      "synonyms": ["sršně"],
+      "synonyms": ["sršně", "vos", "vusa", "vosák", "vůsa", "fůsa"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -22674,9 +22395,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/vous",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "fous",
-        "fús",
-        "fus",
         "vousy",
         "vousu",
         "vousů",
@@ -22685,7 +22403,7 @@
         "vousech",
         "vousem"
       ],
-      "synonyms": ["chlup", "bradka", "knír", "strniště"],
+      "synonyms": ["chlup", "bradka", "knír", "strniště", "fous", "fús", "fus"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -22921,9 +22639,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C3%BDlet",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vélet",
-        "vylet",
-        "vyjlet",
         "výlety",
         "výletu",
         "výletů",
@@ -22933,7 +22648,14 @@
         "výletech",
         "výletem"
       ],
-      "synonyms": ["vyjížďka", "vycházka", "landpartie"],
+      "synonyms": [
+        "vyjížďka",
+        "vycházka",
+        "landpartie",
+        "vélet",
+        "vylet",
+        "vyjlet"
+      ],
       "aspectPartners": [],
       "meanings": [
         {
@@ -22957,7 +22679,11 @@
       "synonyms": ["lux"],
       "aspectPartners": [],
       "meanings": [
-        { "partOfSpeech": "noun", "text": "zařízení pro vysávání nečistot" }
+        {
+          "partOfSpeech": "noun",
+          "text": "zařízení pro vysávání nečistot",
+          "censored": [[13, 21]]
+        }
       ]
     },
     {
@@ -22965,8 +22691,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C3%BDsledek",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "vésledek",
-        "vysledek",
         "výsledky",
         "výsledku",
         "výsledků",
@@ -22974,10 +22698,14 @@
         "výsledcích",
         "výsledkem"
       ],
-      "synonyms": [],
+      "synonyms": ["vésledek", "vysledek"],
       "aspectPartners": [],
       "meanings": [
-        { "partOfSpeech": "noun", "text": "konečný stav jako následek něčeho" }
+        {
+          "partOfSpeech": "noun",
+          "text": "konečný stav jako následek něčeho",
+          "censored": [[18, 26]]
+        }
       ]
     },
     {
@@ -22996,11 +22724,13 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "obvyklý způsob tvorby zvukové podoby slov v jazyku"
+          "text": "obvyklý způsob tvorby zvukové podoby slov v jazyku",
+          "censored": [[37, 41]]
         },
         {
           "partOfSpeech": "noun",
-          "text": "způsob tvorby zvukové podoby slova jedincem"
+          "text": "způsob tvorby zvukové podoby slova jedincem",
+          "censored": [[29, 34]]
         }
       ]
     },
@@ -23026,66 +22756,6 @@
           "partOfSpeech": "noun",
           "text": "část zemského povrchu s nadmořskou výškou větší než 200 metrů",
           "censored": [[35, 41]]
-        }
-      ]
-    },
-    {
-      "prompt": "vysokoškolačka",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/vysoko%C5%A1kola%C4%8Dka",
-      "partsOfSpeech": ["noun"],
-      "forms": [
-        "vysokoškolačky",
-        "vysokoškolaček",
-        "vysokoškolačce",
-        "vysokoškolačkám",
-        "vysokoškolačku",
-        "vysokoškolačko",
-        "vysokoškolačkách",
-        "vysokoškolačkou",
-        "vysokoškolačkami"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        {
-          "partOfSpeech": "noun",
-          "text": "studentka vysoké školy",
-          "censored": [[17, 22]]
-        },
-        {
-          "partOfSpeech": "noun",
-          "text": "absolventka vysoké školy",
-          "censored": [[19, 24]]
-        }
-      ]
-    },
-    {
-      "prompt": "vysokoškolák",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/vysoko%C5%A1kol%C3%A1k",
-      "partsOfSpeech": ["noun"],
-      "forms": [
-        "vysokoškoláci",
-        "vysokoškoláka",
-        "vysokoškoláků",
-        "vysokoškoláku",
-        "vysokoškolákovi",
-        "vysokoškolákům",
-        "vysokoškoláky",
-        "vysokoškolácích",
-        "vysokoškolákem"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        {
-          "partOfSpeech": "noun",
-          "text": "student vysoké školy",
-          "censored": [[15, 20]]
-        },
-        {
-          "partOfSpeech": "noun",
-          "text": "absolvent vysoké školy",
-          "censored": [[17, 22]]
         }
       ]
     },
@@ -23278,8 +22948,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/zaj%C3%ADc",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "zajec",
-        "zajc",
         "zajíci",
         "zajícové",
         "zajíce",
@@ -23289,7 +22957,7 @@
         "zajících",
         "zajícem"
       ],
-      "synonyms": ["zajunc", "polňák", "vaněk", "ušák"],
+      "synonyms": ["zajunc", "polňák", "vaněk", "ušák", "zajec", "zajc"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -23458,8 +23126,8 @@
       "prompt": "záře",
       "sourceUrl": "https://cs.wiktionary.org/wiki/z%C3%A1%C5%99e",
       "partsOfSpeech": ["noun"],
-      "forms": ["září", "záři", "zářím", "zářích", "zářemi", "zář"],
-      "synonyms": [],
+      "forms": ["září", "záři", "zářím", "zářích", "zářemi"],
+      "synonyms": ["zář"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -23565,8 +23233,8 @@
       "prompt": "zeď",
       "sourceUrl": "https://cs.wiktionary.org/wiki/ze%C4%8F",
       "partsOfSpeech": ["noun"],
-      "forms": ["zed", "zdi", "zdí", "zdem", "zdím", "zdech", "zdích", "zdmi"],
-      "synonyms": ["stěna", "hradba", "múr"],
+      "forms": ["zdi", "zdí", "zdem", "zdím", "zdech", "zdích", "zdmi"],
+      "synonyms": ["stěna", "hradba", "múr", "zed"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -23626,8 +23294,8 @@
       "prompt": "zelí",
       "sourceUrl": "https://cs.wiktionary.org/wiki/zel%C3%AD",
       "partsOfSpeech": ["noun"],
-      "forms": ["zelé", "zelím", "zelích", "zelími"],
-      "synonyms": [],
+      "forms": ["zelím", "zelích", "zelími"],
+      "synonyms": ["zelé"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -23642,8 +23310,8 @@
       "prompt": "země",
       "sourceUrl": "https://cs.wiktionary.org/wiki/zem%C4%9B",
       "partsOfSpeech": ["noun"],
-      "forms": ["zem", "zemí", "zemi", "zemím", "zemích", "zeměmi"],
-      "synonyms": [],
+      "forms": ["zemí", "zemi", "zemím", "zemích", "zeměmi"],
+      "synonyms": ["zem"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "pevnina, souš" },
@@ -23661,9 +23329,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/zima",
       "partsOfSpeech": ["noun", "adverb"],
       "forms": [
-        "zema",
-        "zíma",
-        "zéma",
         "zimy",
         "zim",
         "zimě",
@@ -23674,7 +23339,16 @@
         "zimou",
         "zimami"
       ],
-      "synonyms": ["kosa", "sibérie", "kláda", "klendra", "chladno"],
+      "synonyms": [
+        "kosa",
+        "sibérie",
+        "kláda",
+        "klendra",
+        "zema",
+        "zíma",
+        "zéma",
+        "chladno"
+      ],
       "aspectPartners": [],
       "meanings": [
         {
@@ -24023,9 +23697,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%BEaludek",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "žalúdek",
-        "žolundek",
-        "žaúdek",
         "žaludky",
         "žaludku",
         "žaludků",
@@ -24033,7 +23704,7 @@
         "žaludcích",
         "žaludkem"
       ],
-      "synonyms": [],
+      "synonyms": ["žalúdek", "žolundek", "žaúdek"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -24350,7 +24021,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/str%C3%BDc",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "strejc",
         "strýci",
         "strýcové",
         "strýce",
@@ -24361,7 +24031,7 @@
         "strýcích",
         "strýcem"
       ],
-      "synonyms": ["strýček", "strejda", "ujec", "tetec", "posel"],
+      "synonyms": ["strýček", "strejda", "ujec", "tetec", "posel", "strejc"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -24437,8 +24107,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ve%C4%8Der",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "večér",
-        "večir",
         "večery",
         "večera",
         "večerů",
@@ -24448,7 +24116,7 @@
         "večerech",
         "večerem"
       ],
-      "synonyms": ["navečer", "kvečeru"],
+      "synonyms": ["večér", "večir", "navečer", "kvečeru"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "doba, kdy den přechází do noci" }
@@ -24458,17 +24126,8 @@
       "prompt": "brýle",
       "sourceUrl": "https://cs.wiktionary.org/wiki/br%C3%BDle",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "brejle",
-        "bryle",
-        "bryjle",
-        "brele",
-        "brýlí",
-        "brýlím",
-        "brýlích",
-        "brýlemi"
-      ],
-      "synonyms": ["okuláry"],
+      "forms": ["brýlí", "brýlím", "brýlích", "brýlemi"],
+      "synonyms": ["okuláry", "brejle", "bryle", "bryjle", "brele"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -24702,7 +24361,11 @@
       "synonyms": ["sousedství"],
       "aspectPartners": [],
       "meanings": [
-        { "partOfSpeech": "noun", "text": "stav toho, co je poblíž, nedaleko" },
+        {
+          "partOfSpeech": "noun",
+          "text": "stav toho, co je poblíž, nedaleko",
+          "censored": [[17, 23]]
+        },
         {
           "partOfSpeech": "noun",
           "text": "stav toho, co se má brzy udát; brzkost"
@@ -24773,7 +24436,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/muzeum",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "museum",
         "muzea",
         "muzeí",
         "muzeu",
@@ -24782,7 +24444,7 @@
         "muzeem",
         "muzei"
       ],
-      "synonyms": [],
+      "synonyms": ["museum"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -24942,8 +24604,7 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "atmosférický jev, kdy fouká vítr, bijí blesky a hřmí, obvykle i prší; soubor elektrických, optických a akustických jevů vznikajících mezi oblaky navzájem nebo mezi oblaky a zemí",
-          "censored": [[70, 76]]
+          "text": "atmosférický jev, kdy fouká vítr, bijí blesky a hřmí, obvykle i prší; soubor elektrických, optických a akustických jevů vznikajících mezi oblaky navzájem nebo mezi oblaky a zemí"
         }
       ]
     },
@@ -25074,7 +24735,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/cappuccino",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "kapučíno",
         "cappuccina",
         "cappuccin",
         "cappuccinu",
@@ -25083,7 +24743,7 @@
         "cappuccinem",
         "cappucciny"
       ],
-      "synonyms": [],
+      "synonyms": ["kapučíno"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -25209,8 +24869,8 @@
       "prompt": "úterý",
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C3%BAter%C3%BD",
       "partsOfSpeech": ["noun"],
-      "forms": ["úterek", "úterým", "úterých", "úterými"],
-      "synonyms": [],
+      "forms": ["úterým", "úterých", "úterými"],
+      "synonyms": ["úterek"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -25280,8 +24940,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C3%BAnor",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "ónor",
-        "unor",
         "únory",
         "února",
         "únorů",
@@ -25291,7 +24949,7 @@
         "únorech",
         "únorem"
       ],
-      "synonyms": [],
+      "synonyms": ["ónor", "unor"],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "noun", "text": "druhý měsíc v roce" }]
     },
@@ -25335,7 +24993,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/kurz",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "kurs",
         "kurzy",
         "kurzu",
         "kurzů",
@@ -25344,7 +25001,7 @@
         "kurzech",
         "kurzem"
       ],
-      "synonyms": ["školení", "směr"],
+      "synonyms": ["školení", "směr", "kurs"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -25425,11 +25082,13 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "přechod od jednoho stavu k druhému; proměna určitých prvků, vlastností"
+          "text": "přechod od jednoho stavu k druhému; proměna určitých prvků, vlastností",
+          "censored": [[36, 43]]
         },
         {
           "partOfSpeech": "noun",
-          "text": "výměna, nahrazení, vystřídání něčeho za něco jiného"
+          "text": "výměna, nahrazení, vystřídání něčeho za něco jiného",
+          "censored": [[0, 6]]
         }
       ]
     },
@@ -25523,10 +25182,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/soused",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "súsed",
-        "sused",
-        "susid",
-        "sumsod",
         "sousedé",
         "sousedi",
         "souseda",
@@ -25539,7 +25194,7 @@
         "sousedech",
         "sousedem"
       ],
-      "synonyms": [],
+      "synonyms": ["súsed", "sused", "susid", "sumsod"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -25634,7 +25289,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/spolu%C5%BEa%C4%8Dka",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "spolužákyně",
         "spolužačky",
         "spolužaček",
         "spolužačce",
@@ -25645,7 +25299,7 @@
         "spolužačkou",
         "spolužačkami"
       ],
-      "synonyms": [],
+      "synonyms": ["spolužákyně"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -26154,16 +25808,8 @@
       "prompt": "olej",
       "sourceUrl": "https://cs.wiktionary.org/wiki/olej",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "volej",
-        "oleje",
-        "olejů",
-        "oleji",
-        "olejům",
-        "olejích",
-        "olejem"
-      ],
-      "synonyms": ["omastek", "oliváč", "olejomalba"],
+      "forms": ["oleje", "olejů", "oleji", "olejům", "olejích", "olejem"],
+      "synonyms": ["omastek", "oliváč", "olejomalba", "volej"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -26261,7 +25907,10 @@
         {
           "partOfSpeech": "noun",
           "text": "šampaňské vyrobené výhradně v oblasti Champagne ve Francii",
-          "censored": [[0, 9]]
+          "censored": [
+            [0, 9],
+            [38, 47]
+          ]
         }
       ]
     },
@@ -26294,7 +25943,7 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/pep%C5%99",
       "partsOfSpeech": ["noun"],
       "forms": ["pepře", "pepřů", "pepři", "pepřům", "pepřích", "pepřem"],
-      "synonyms": ["pepřovník"],
+      "synonyms": ["pepřovník", "pepři"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -26342,7 +25991,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "text, v němž se vyskytuje určité slovo a který určuje význam tohoto slova nebo umožňuje upřesnit jeho význam"
+          "text": "text, v němž se vyskytuje určité slovo a který určuje význam tohoto slova nebo umožňuje upřesnit jeho význam",
+          "censored": [[0, 4]]
         },
         {
           "partOfSpeech": "noun",
@@ -26419,15 +26069,7 @@
       "prompt": "komedie",
       "sourceUrl": "https://cs.wiktionary.org/wiki/komedie",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "komédia",
-        "komedia",
-        "komedií",
-        "komedii",
-        "komediím",
-        "komediích",
-        "komediemi"
-      ],
+      "forms": ["komedií", "komedii", "komediím", "komediích", "komediemi"],
       "synonyms": [
         "veselohra",
         "směšnohra",
@@ -26441,7 +26083,9 @@
         "tragikomedie",
         "groteska",
         "sranda",
-        "legrace"
+        "legrace",
+        "komédia",
+        "komedia"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -26986,7 +26630,8 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "pohled na entitu shora (i přeneseně)"
+          "text": "pohled na entitu shora (i přeneseně)",
+          "censored": [[0, 6]]
         }
       ]
     },
@@ -26995,8 +26640,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C3%BArove%C5%88",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "óroveň",
-        "uroveň",
         "úrovně",
         "úrovní",
         "úrovni",
@@ -27004,7 +26647,7 @@
         "úrovních",
         "úrovněmi"
       ],
-      "synonyms": ["hladina", "kvalita"],
+      "synonyms": ["hladina", "kvalita", "óroveň", "uroveň"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "myšlená rovina na určitém místě" },
@@ -27153,7 +26796,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/fl%C3%A9tna",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "flauta",
         "flétny",
         "fléten",
         "flétně",
@@ -27164,7 +26806,7 @@
         "flétnou",
         "flétnami"
       ],
-      "synonyms": [],
+      "synonyms": ["flauta"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -27237,8 +26879,7 @@
         "potřebo",
         "potřebách",
         "potřebou",
-        "potřebami",
-        "potřebí"
+        "potřebami"
       ],
       "synonyms": [
         "nutnost",
@@ -27248,7 +26889,8 @@
         "rekvizita",
         "třeba",
         "zapotřebí",
-        "nutno"
+        "nutno",
+        "potřebí"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -27339,7 +26981,11 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "dědeček nebo babička, rodič některého z rodičů (otce nebo matky)"
+          "text": "dědeček nebo babička, rodič některého z rodičů (otce nebo matky)",
+          "censored": [
+            [22, 27],
+            [40, 46]
+          ]
         }
       ]
     },
@@ -27672,8 +27318,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/hol%C3%ADnka",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "holinka",
-        "holina",
         "holínky",
         "holínek",
         "holínce",
@@ -27684,7 +27328,7 @@
         "holínkou",
         "holínkami"
       ],
-      "synonyms": ["kozačka", "gumák"],
+      "synonyms": ["kozačka", "gumák", "holinka", "holina"],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "noun", "text": "vysoká bota" }]
     },
@@ -28168,7 +27812,8 @@
         {
           "partOfSpeech": "noun",
           "note": "(smysl pro + akuzativ)",
-          "text": "schopnost, nadání, cit pro určitý druh jednání či myšlení"
+          "text": "schopnost, nadání, cit pro určitý druh jednání či myšlení",
+          "censored": [[50, 57]]
         }
       ]
     },
@@ -28306,16 +27951,8 @@
       "prompt": "opice",
       "sourceUrl": "https://cs.wiktionary.org/wiki/opice",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "opica",
-        "opic",
-        "opici",
-        "opicím",
-        "opicích",
-        "opicí",
-        "opicemi"
-      ],
-      "synonyms": ["op", "opička", "špička"],
+      "forms": ["opic", "opici", "opicím", "opicích", "opicí", "opicemi"],
+      "synonyms": ["op", "opička", "špička", "opica"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -28540,7 +28177,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/oko",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "voko",
         "oči",
         "oka",
         "očí",
@@ -28559,6 +28195,7 @@
         "očičko",
         "kukadlo",
         "bulva",
+        "voko",
         "oko bere",
         "očko",
         "jedenadvacet"
@@ -28637,7 +28274,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "člověk pasoucí dobytek, zejména dlouhodobě"
+          "text": "člověk pasoucí dobytek, zejména dlouhodobě",
+          "censored": [[7, 14]]
         },
         {
           "partOfSpeech": "noun",
@@ -28789,7 +28427,8 @@
         { "partOfSpeech": "noun", "text": "plátek masa" },
         {
           "partOfSpeech": "noun",
-          "text": "část rostliny odříznutá za účelem vegetativního rozmnožování"
+          "text": "část rostliny odříznutá za účelem vegetativního rozmnožování",
+          "censored": [[14, 23]]
         },
         {
           "partOfSpeech": "noun",
@@ -28802,17 +28441,8 @@
       "prompt": "krev",
       "sourceUrl": "https://cs.wiktionary.org/wiki/krev",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "krév",
-        "kryv",
-        "krve",
-        "krví",
-        "krvi",
-        "krvím",
-        "krvích",
-        "krvemi"
-      ],
-      "synonyms": [],
+      "forms": ["krve", "krví", "krvi", "krvím", "krvích", "krvemi"],
+      "synonyms": ["krév", "kryv"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -28831,17 +28461,8 @@
       "prompt": "košile",
       "sourceUrl": "https://cs.wiktionary.org/wiki/ko%C5%A1ile",
       "partsOfSpeech": ["noun"],
-      "forms": [
-        "košila",
-        "košela",
-        "košil",
-        "košili",
-        "košilím",
-        "košilích",
-        "košilí",
-        "košilemi"
-      ],
-      "synonyms": [],
+      "forms": ["košil", "košili", "košilím", "košilích", "košilí", "košilemi"],
+      "synonyms": ["košila", "košela"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -29032,7 +28653,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "věc či jev, který si zasluhuje obecnou pozornost či zájem"
+          "text": "věc či jev, který si zasluhuje obecnou pozornost či zájem",
+          "censored": [[52, 57]]
         }
       ]
     },
@@ -29524,7 +29146,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/trpasl%C3%ADk",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "trpajzlík",
         "trpaslíci",
         "trpaslíka",
         "trpaslíků",
@@ -29562,7 +29183,8 @@
         "omezenec",
         "zaostalec",
         "ignorant",
-        "malicherník"
+        "malicherník",
+        "trpajzlík"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -30099,7 +29721,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "velký mořský savec vzhledem podobný rybám"
+          "text": "velký mořský savec vzhledem podobný rybám",
+          "censored": [[36, 41]]
         }
       ]
     },
@@ -30258,9 +29881,14 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "zahradní prosklená konstrukce určená k pěstování rostlin"
+          "text": "zahradní prosklená konstrukce určená k pěstování rostlin",
+          "censored": [[9, 18]]
         },
-        { "partOfSpeech": "noun", "text": "prosklená skříň na nádobí" }
+        {
+          "partOfSpeech": "noun",
+          "text": "prosklená skříň na nádobí",
+          "censored": [[0, 9]]
+        }
       ]
     },
     {
@@ -30315,7 +29943,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "předmět používaný pro zatížení misky vah, popř. něčeho jiného"
+          "text": "předmět používaný pro zatížení misky vah, popř. něčeho jiného",
+          "censored": [[37, 40]]
         }
       ]
     },
@@ -30396,14 +30025,13 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/zodpov%C4%9Bdnost",
       "partsOfSpeech": ["noun"],
       "forms": [
-        "odpovědnost",
         "zodpovědnosti",
         "zodpovědností",
         "zodpovědnostem",
         "zodpovědnostech",
         "zodpovědnostmi"
       ],
-      "synonyms": [],
+      "synonyms": ["odpovědnost"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -30662,7 +30290,8 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "místnost resp. budova určená pro cvičení resp. provozování sportu"
+          "text": "místnost resp. budova určená pro cvičení resp. provozování sportu",
+          "censored": [[33, 40]]
         }
       ]
     },
@@ -30670,18 +30299,18 @@
       "prompt": "výtah",
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C3%BDtah",
       "partsOfSpeech": ["noun"],
-      "forms": [
+      "forms": ["výtahy", "výtahu", "výtahů", "výtahům", "výtazích", "výtahem"],
+      "synonyms": [
+        "zdviž",
+        "lift",
+        "výpis",
+        "synopse",
+        "výňatek",
+        "shrnutí",
         "vétah",
         "vytah",
-        "vyjtah",
-        "výtahy",
-        "výtahu",
-        "výtahů",
-        "výtahům",
-        "výtazích",
-        "výtahem"
+        "vyjtah"
       ],
-      "synonyms": ["zdviž", "lift", "výpis", "synopse", "výňatek", "shrnutí"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -30930,10 +30559,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/b%C3%ADt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "bjít",
-        "biť",
-        "bíť",
-        "bič",
         "biji",
         "biju",
         "biješ",
@@ -30958,7 +30583,7 @@
         "bijíc",
         "bijíce"
       ],
-      "synonyms": ["tlouci", "zvonit"],
+      "synonyms": ["tlouci", "zvonit", "bjít", "biť", "bíť", "bič"],
       "aspectPartners": ["zbít"],
       "meanings": [
         { "partOfSpeech": "verb", "text": "dávat rány, údery" },
@@ -31041,7 +30666,6 @@
         "mařit",
         "srovnávat se zemí",
         "mít",
-        "havárii",
         "autonehodu"
       ],
       "aspectPartners": ["zbořit"],
@@ -31090,7 +30714,6 @@
         "havarovat",
         "vybourat se",
         "mít",
-        "havárii",
         "autonehodu"
       ],
       "aspectPartners": ["zbourat"],
@@ -31181,7 +30804,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/bydlet",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "bydlit",
         "bydlím",
         "bydlíš",
         "bydlí",
@@ -31208,7 +30830,7 @@
         "bydlíce",
         "bydlejíce"
       ],
-      "synonyms": ["žít"],
+      "synonyms": ["žít", "bydlit"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -31256,11 +30878,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/c%C3%ADtit",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "cétit",
-        "citit",
-        "citiť",
-        "cítiť",
-        "cejtiť",
         "cítím",
         "cítíš",
         "cítí",
@@ -31283,7 +30900,18 @@
         "cítíc",
         "cítíce"
       ],
-      "synonyms": ["čít", "domnívat se", "pociťovat", "tušit", "soucítit"],
+      "synonyms": [
+        "čít",
+        "domnívat se",
+        "pociťovat",
+        "tušit",
+        "soucítit",
+        "cétit",
+        "citit",
+        "citiť",
+        "cítiť",
+        "cejtiť"
+      ],
       "aspectPartners": [],
       "meanings": [
         {
@@ -31377,8 +31005,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C4%8Dichat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "čuchat",
-        "čmuchat",
         "čichám",
         "čicháš",
         "čichá",
@@ -31410,7 +31036,9 @@
         "smrdět",
         "zapáchat",
         "páchnout",
-        "být cítit"
+        "být cítit",
+        "čuchat",
+        "čmuchat"
       ],
       "aspectPartners": ["čichnout"],
       "meanings": [
@@ -31569,12 +31197,8 @@
         },
         {
           "partOfSpeech": "verb",
-          "note": "(v trpném rodu, nejčastěji středního rodu)",
-          "text": "(dát být dáno něčím) být zapříčiněn, být způsoben",
-          "censored": [
-            [1, 4],
-            [9, 13]
-          ]
+          "note": "(v trpném rodu, nejčastěji středního rodu) (dát být dáno něčím)",
+          "text": "být zapříčiněn, být způsoben"
         }
       ]
     },
@@ -31611,7 +31235,11 @@
       "meanings": [
         {
           "partOfSpeech": "verb",
-          "text": "vzdalovat od sebe směrem k někomu jinému; odevzdávat, poskytovat, předávat do vlastnictví"
+          "text": "vzdalovat od sebe směrem k někomu jinému; odevzdávat, poskytovat, předávat do vlastnictví",
+          "censored": [
+            [42, 52],
+            [66, 74]
+          ]
         },
         { "partOfSpeech": "verb", "text": "umísťovat, pokládat" },
         { "partOfSpeech": "verb", "text": "nechávat dělat" },
@@ -31911,8 +31539,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/don%C3%A9st",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "donýst",
-        "donyst",
         "donesu",
         "doneseš",
         "donese",
@@ -31935,7 +31561,7 @@
         "donesši",
         "donesše"
       ],
-      "synonyms": ["přinést"],
+      "synonyms": ["přinést", "donýst", "donyst"],
       "aspectPartners": ["donášet"],
       "meanings": [
         {
@@ -31977,7 +31603,11 @@
       "synonyms": ["spadnout", "skončit", "dolehnout"],
       "aspectPartners": ["dopadat"],
       "meanings": [
-        { "partOfSpeech": "verb", "text": "skončit pohyb pádem" },
+        {
+          "partOfSpeech": "verb",
+          "text": "skončit pohyb pádem",
+          "censored": [[14, 19]]
+        },
         {
           "partOfSpeech": "verb",
           "text": "dospět k závěru (s nějakým výsledkem)"
@@ -32059,7 +31689,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/dov%C4%9Bd%C4%9Bt_se",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "dozvědět",
         "dovím",
         "dovíš",
         "doví",
@@ -32573,14 +32202,12 @@
         "plápolat",
         "plát",
         "být",
-        "vzrušený",
         "pýřit se",
         "rudnout",
         "pospíchat",
         "spěchat",
         "chvátat",
-        "nesnést",
-        "odkladu"
+        "nesnést"
       ],
       "aspectPartners": ["shořet", "uhořet"],
       "meanings": [
@@ -32707,7 +32334,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/h%C5%99m%C3%ADt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "hřmět",
         "hřmím",
         "hřmíš",
         "hřmí",
@@ -32725,7 +32351,7 @@
         "hřmíc",
         "hřmíce"
       ],
-      "synonyms": ["rachotit", "burácet"],
+      "synonyms": ["rachotit", "burácet", "hřmět"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "verb", "text": "vytvářet zvuk hromu během bouře" }
@@ -32769,10 +32395,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/h%C3%BDbat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "hébat",
-        "hybať",
-        "hejbať",
-        "hyjbat",
         "hýbám",
         "hýbu",
         "hýbáš",
@@ -32797,7 +32419,7 @@
         "hýbajíc",
         "hýbajíce"
       ],
-      "synonyms": [],
+      "synonyms": ["hébat", "hybať", "hejbať", "hyjbat"],
       "aspectPartners": ["hnout"],
       "meanings": [{ "partOfSpeech": "verb", "text": "měnit polohu" }]
     },
@@ -32914,15 +32536,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/cht%C3%ADt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "chtit",
-        "chcet",
-        "chcit",
-        "chceť",
-        "chtěť",
-        "chcít",
-        "chtiť",
-        "scit",
-        "scet",
         "chci",
         "chceš",
         "chce",
@@ -32958,7 +32571,16 @@
         "dychtit",
         "lačnět",
         "potřebovat",
-        "snést"
+        "snést",
+        "chtit",
+        "chcet",
+        "chcit",
+        "chceť",
+        "chtěť",
+        "chcít",
+        "chtiť",
+        "scit",
+        "scet"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -33133,9 +32755,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/jet",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "jejct",
-        "jeť",
-        "jéť",
         "jedu",
         "jedeš",
         "jede",
@@ -33179,7 +32798,10 @@
         "fungovat",
         "chutnat",
         "šmakovat",
-        "padat"
+        "padat",
+        "jejct",
+        "jeť",
+        "jéť"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -33237,8 +32859,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/j%C3%ADst",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "jest",
-        "jesť",
         "jím",
         "jíš",
         "jí",
@@ -33269,13 +32889,14 @@
         "papat",
         "baštit",
         "futrovat",
-        "se",
         "ládovat",
         "cpát se",
         "bagrovat",
         "dlabat",
         "tlačit",
-        "pošmáknout si"
+        "pošmáknout si",
+        "jest",
+        "jesť"
       ],
       "aspectPartners": ["sníst"],
       "meanings": [
@@ -33290,12 +32911,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/j%C3%ADt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "ít",
-        "íť",
-        "iť",
-        "hít",
-        "jíť",
-        "jiť",
         "jdu",
         "jdeš",
         "jde",
@@ -33341,7 +32956,13 @@
         "jednat se",
         "běžet",
         "týkat se",
-        "pronásledovat"
+        "pronásledovat",
+        "ít",
+        "íť",
+        "iť",
+        "hít",
+        "jíť",
+        "jiť"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -33393,8 +33014,7 @@
         "spadnout",
         "zmrznout",
         "podat si",
-        "vydusit",
-        "na"
+        "vydusit"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -33867,7 +33487,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/l%C3%A9tat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "lítat",
         "létám",
         "létáš",
         "létá",
@@ -33891,7 +33510,7 @@
         "létajíc",
         "létajíce"
       ],
-      "synonyms": ["poletovat"],
+      "synonyms": ["poletovat", "lítat"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -33951,11 +33570,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/l%C3%A9zt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "lezt",
-        "lizt",
-        "lezť",
-        "lejzt",
-        "lozit",
         "lezu",
         "lezeš",
         "leze",
@@ -33974,14 +33588,13 @@
         "lezouc",
         "lezouce"
       ],
-      "synonyms": [],
+      "synonyms": ["lezt", "lizt", "lezť", "lejzt", "lozit"],
       "aspectPartners": [],
       "meanings": [
         {
           "partOfSpeech": "verb",
           "text": "pohybovat se po všech čtyřech končetinách"
         },
-        { "partOfSpeech": "verb", "text": "šplhat, zlézat" },
         {
           "partOfSpeech": "verb",
           "text": "projevovat příznaky počínající nemoci"
@@ -34025,7 +33638,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/lh%C3%A1t",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "vhát",
         "lžu",
         "lžeš",
         "lže",
@@ -34047,11 +33659,11 @@
       ],
       "synonyms": [
         "neříkat",
-        "pravdu",
         "kecat",
         "vrdlouhat",
         "hrdlouhat",
-        "cigánit"
+        "cigánit",
+        "vhát"
       ],
       "aspectPartners": ["zalhat"],
       "meanings": [
@@ -34385,7 +33997,7 @@
         "milujíc",
         "milujíce"
       ],
-      "synonyms": ["zbožňovat", "žrát", "slabost", "chutnat"],
+      "synonyms": ["zbožňovat", "žrát", "chutnat"],
       "aspectPartners": ["zamilovat"],
       "meanings": [
         { "partOfSpeech": "verb", "text": "cítit erotickou lásku" },
@@ -34404,7 +34016,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ml%C4%8Det",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "mlčeti",
         "mlčím",
         "mlčíš",
         "mlčí",
@@ -34432,7 +34043,8 @@
         "nedutat",
         "kušovat",
         "držet hubu",
-        "držet pysk"
+        "držet pysk",
+        "mlčeti"
       ],
       "aspectPartners": ["pomlčet"],
       "meanings": [
@@ -34599,10 +34211,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/muset",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "moset",
-        "museť",
-        "mušit",
-        "musiti",
         "musím",
         "musíš",
         "musí",
@@ -34623,7 +34231,7 @@
         "musejíc",
         "musejíce"
       ],
-      "synonyms": [],
+      "synonyms": ["moset", "museť", "mušit", "musiti"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -34699,8 +34307,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/m%C3%BDt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "mejť",
-        "myjt",
         "myji",
         "myju",
         "myješ",
@@ -34726,7 +34332,7 @@
         "myjíc",
         "myjíce"
       ],
-      "synonyms": ["umývat", "pomývat", "omývat"],
+      "synonyms": ["umývat", "pomývat", "omývat", "mejť", "myjt"],
       "aspectPartners": ["umýt"],
       "meanings": [
         {
@@ -34913,7 +34519,6 @@
       "meanings": [
         { "partOfSpeech": "verb", "text": "objevit se v něčí mysli" },
         { "partOfSpeech": "verb", "text": "provést útok proti někomu" },
-        { "partOfSpeech": "verb", "text": "padáním přibýt" },
         { "partOfSpeech": "verb", "text": "vznést námitku" }
       ]
     },
@@ -35178,12 +34783,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/n%C3%A9st",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "nest",
-        "nyst",
-        "nesť",
-        "nisť",
-        "nejst",
-        "nýsť",
         "nesu",
         "neseš",
         "nese",
@@ -35213,7 +34812,7 @@
         "nesouc",
         "nesouce"
       ],
-      "synonyms": [],
+      "synonyms": ["nest", "nyst", "nesť", "nisť", "nejst", "nýsť"],
       "aspectPartners": ["donést", "ponést"],
       "meanings": [
         { "partOfSpeech": "verb", "text": "pohybovat se a držet něco" },
@@ -35313,7 +34912,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/obl%C3%A9kat_se",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "oblíkat",
         "oblékám",
         "oblékáš",
         "obléká",
@@ -35337,7 +34935,7 @@
         "oblékajíc",
         "oblékajíce"
       ],
-      "synonyms": ["strojit se", "nosit"],
+      "synonyms": ["strojit se", "nosit", "oblíkat se"],
       "aspectPartners": ["obléct se", "obléknout se"],
       "meanings": [
         {
@@ -35357,8 +34955,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/obt%C4%9B%C5%BEovat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "vobtěžovat",
-        "obtěžovati",
         "obtěžuji",
         "obtěžuješ",
         "obtěžuje",
@@ -35390,7 +34986,9 @@
         "prudit",
         "opruzovat",
         "dotírat",
-        "lézt na nervy"
+        "lézt na nervy",
+        "vobtěžovat",
+        "obtěžovati"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -35450,8 +35048,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/odpo%C4%8D%C3%ADvat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "odpočívať",
-        "vodpočívať",
         "odpočívám",
         "odpočíváš",
         "odpočívá",
@@ -35470,7 +35066,7 @@
         "odpočívajíc",
         "odpočívajíce"
       ],
-      "synonyms": [],
+      "synonyms": ["odpočívať", "vodpočívať"],
       "aspectPartners": ["odpočinout"],
       "meanings": [
         {
@@ -35635,7 +35231,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/on%C4%9Bm%C4%9Bt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "voněmět",
         "oněmím",
         "oněmíš",
         "oněmí",
@@ -35662,17 +35257,15 @@
       "synonyms": [
         "ztratit",
         "hlas",
-        "řeč",
         "zmlknout",
         "odmlčet se",
         "nemoci",
-        "ani",
         "promluvit",
         "utichnout",
         "ztichnout",
         "přestat",
         "vydávat",
-        "zvuk"
+        "voněmět"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -35688,7 +35281,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/opakovat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "vopakovat",
         "opakuji",
         "opakuješ",
         "opakuje",
@@ -35711,7 +35303,7 @@
         "opakujíc",
         "opakujíce"
       ],
-      "synonyms": ["přeříkávat"],
+      "synonyms": ["přeříkávat", "vopakovat"],
       "aspectPartners": ["zopakovat"],
       "meanings": [
         { "partOfSpeech": "verb", "text": "znovu provádět" },
@@ -35765,7 +35357,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/otev%C3%ADrat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "otvírat",
         "otevírám",
         "otevíráš",
         "otevírá",
@@ -35789,7 +35380,7 @@
         "otevírajíc",
         "otevírajíce"
       ],
-      "synonyms": ["rozevírat", "zpřístupňovat", "zahajovat"],
+      "synonyms": ["rozevírat", "zpřístupňovat", "zahajovat", "otvírat"],
       "aspectPartners": ["otevřít"],
       "meanings": [
         {
@@ -35807,8 +35398,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/otev%C5%99%C3%ADt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "vodevřít",
-        "vorevřít",
         "otevřeš",
         "otevře",
         "otevřeme",
@@ -35828,7 +35417,13 @@
         "otevřevši",
         "otevřevše"
       ],
-      "synonyms": ["rozevřít", "zpřístupnit", "zahájit"],
+      "synonyms": [
+        "rozevřít",
+        "zpřístupnit",
+        "zahájit",
+        "vodevřít",
+        "vorevřít"
+      ],
       "aspectPartners": ["otevírat", "otvírat"],
       "meanings": [
         {
@@ -35846,7 +35441,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/oto%C4%8Dit",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "votočit",
         "otočím",
         "otočíš",
         "otočí",
@@ -35879,7 +35473,8 @@
         "čmajznout",
         "ukrást",
         "zcizit",
-        "odcizit"
+        "odcizit",
+        "votočit"
       ],
       "aspectPartners": ["otáčet"],
       "meanings": [
@@ -36057,14 +35652,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/p%C3%A9ct",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "péci",
-        "pect",
-        "pict",
-        "pec",
-        "pícť",
-        "pécť",
-        "pejct",
-        "píc",
         "peču",
         "pečeš",
         "peče",
@@ -36097,7 +35684,15 @@
         "kašlat",
         "srát",
         "mrdat",
-        "prcat"
+        "prcat",
+        "péci",
+        "pect",
+        "pict",
+        "pec",
+        "pícť",
+        "pécť",
+        "pejct",
+        "píc"
       ],
       "aspectPartners": ["upéct"],
       "meanings": [
@@ -36242,7 +35837,6 @@
         "slzet",
         "lkát",
         "ronit",
-        "slzy",
         "bulet",
         "fňukat",
         "kňourat"
@@ -36419,8 +36013,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/po%C4%8D%C3%ADtat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "počétat",
-        "počitať",
         "počítám",
         "počítáš",
         "počítá",
@@ -36447,12 +36039,13 @@
       "synonyms": [
         "považovat",
         "zařazovat",
-        "mezi",
         "spoléhat",
         "spoléhat se",
         "myslet si",
         "domnívat se",
-        "předpokládat"
+        "předpokládat",
+        "počétat",
+        "počitať"
       ],
       "aspectPartners": ["spočítat", "vypočítat"],
       "meanings": [
@@ -36745,7 +36338,7 @@
         "pomlouvajíc",
         "pomlouvajíce"
       ],
-      "synonyms": ["ostouzet", "očerňovat", "šířit", "klepy", "drbat"],
+      "synonyms": ["ostouzet", "očerňovat", "šířit", "drbat"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -36759,7 +36352,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/pomoct",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "pomoci",
         "pomohu",
         "pomůžu",
         "pomůžeš",
@@ -36785,7 +36377,7 @@
         "pomohši",
         "pomohše"
       ],
-      "synonyms": ["bodnout", "helfnout", "píchnout", "ulevit"],
+      "synonyms": ["bodnout", "helfnout", "píchnout", "ulevit", "pomoci"],
       "aspectPartners": ["pomáhat"],
       "meanings": [
         { "partOfSpeech": "verb", "text": "způsobit zlepšení" },
@@ -37247,8 +36839,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/pr%C3%A1t",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "prať",
-        "práť",
         "peru",
         "pereš",
         "pere",
@@ -37279,7 +36869,7 @@
         "prátech",
         "prátem"
       ],
-      "synonyms": [],
+      "synonyms": ["prať", "práť"],
       "aspectPartners": ["vyprat"],
       "meanings": [
         {
@@ -37633,7 +37223,7 @@
       "prompt": "přičinit se",
       "sourceUrl": "https://cs.wiktionary.org/wiki/p%C5%99i%C4%8Dinit_se",
       "partsOfSpeech": ["verb"],
-      "forms": ["přičiniti"],
+      "forms": [],
       "synonyms": [
         "mít",
         "zásluhu",
@@ -37644,8 +37234,8 @@
         "vynasnažit se",
         "vyvzdorovat si",
         "zapracovat",
-        "na",
-        "vydupat ze země"
+        "vydupat ze země",
+        "přičiniti se"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -37852,7 +37442,8 @@
       "meanings": [
         {
           "partOfSpeech": "verb",
-          "text": "jízdou se dostávat blíže k určitému místu nebo přímo do něj"
+          "text": "jízdou se dostávat blíže k určitému místu nebo přímo do něj",
+          "censored": [[0, 6]]
         }
       ]
     },
@@ -38272,10 +37863,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/r%C5%AFst",
       "partsOfSpeech": ["noun", "verb"],
       "forms": [
-        "rust",
-        "rusť",
-        "róst",
-        "růsť",
         "růsty",
         "růstu",
         "růstů",
@@ -38307,7 +37894,16 @@
         "rostouc",
         "rostouce"
       ],
-      "synonyms": ["přibývání", "zvětšování", "nárůst", "rozvoj"],
+      "synonyms": [
+        "přibývání",
+        "zvětšování",
+        "nárůst",
+        "rozvoj",
+        "rust",
+        "rusť",
+        "róst",
+        "růsť"
+      ],
       "aspectPartners": [],
       "meanings": [
         {
@@ -38473,14 +38069,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%99%C3%ADct",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "říci",
-        "říc",
-        "řict",
-        "řeknuť",
-        "řec",
-        "řícť",
-        "řeknút",
-        "řeknyť",
         "řeknu",
         "řku",
         "řekneš",
@@ -38522,7 +38110,15 @@
         "požádat",
         "zažádat",
         "nazvat",
-        "označit"
+        "označit",
+        "říci",
+        "říc",
+        "řict",
+        "řeknuť",
+        "řec",
+        "řícť",
+        "řeknút",
+        "řeknyť"
       ],
       "aspectPartners": ["říkat"],
       "meanings": [
@@ -38576,7 +38172,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%99%C3%ADkat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "řikať",
         "říkám",
         "říkáš",
         "říká",
@@ -38600,7 +38195,7 @@
         "říkajíc",
         "říkajíce"
       ],
-      "synonyms": ["mluvit", "povídat", "hovořit", "pronášet"],
+      "synonyms": ["mluvit", "povídat", "hovořit", "pronášet", "řikať"],
       "aspectPartners": ["říct"],
       "meanings": [{ "partOfSpeech": "verb", "text": "projevovat se hlasem" }]
     },
@@ -38846,37 +38441,6 @@
       ]
     },
     {
-      "prompt": "sílit",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/s%C3%ADlit",
-      "partsOfSpeech": ["verb"],
-      "forms": [
-        "sílím",
-        "sílíš",
-        "sílí",
-        "sílíme",
-        "sílíte",
-        "sil",
-        "silme",
-        "silte",
-        "sílil",
-        "sílila",
-        "sílilo",
-        "sílili",
-        "sílily",
-        "sílen",
-        "sílena",
-        "síleno",
-        "síleni",
-        "síleny",
-        "síle",
-        "sílíc",
-        "sílíce"
-      ],
-      "synonyms": ["zesilovat se"],
-      "aspectPartners": ["posílit"],
-      "meanings": [{ "partOfSpeech": "verb", "text": "stávat se silným" }]
-    },
-    {
       "prompt": "skládat",
       "sourceUrl": "https://cs.wiktionary.org/wiki/skl%C3%A1dat",
       "partsOfSpeech": ["verb"],
@@ -38923,7 +38487,8 @@
         { "partOfSpeech": "verb", "text": "absolvovat (významnou zkoušku)" },
         {
           "partOfSpeech": "verb",
-          "text": "překládat, ohýbat (papír, látku apod.)"
+          "text": "překládat, ohýbat (papír, látku apod.)",
+          "censored": [[0, 9]]
         },
         {
           "partOfSpeech": "verb",
@@ -39212,8 +38777,16 @@
       "synonyms": ["shromažďovat", "trpět", "tolerovat", "klást"],
       "aspectPartners": ["snést"],
       "meanings": [
-        { "partOfSpeech": "verb", "text": "nosit shora dolů" },
-        { "partOfSpeech": "verb", "text": "nosit na jedno místo" },
+        {
+          "partOfSpeech": "verb",
+          "text": "nosit shora dolů",
+          "censored": [[0, 5]]
+        },
+        {
+          "partOfSpeech": "verb",
+          "text": "nosit na jedno místo",
+          "censored": [[0, 5]]
+        },
         {
           "partOfSpeech": "verb",
           "text": "nic nepodnikat proti nepříznivým okolnostem"
@@ -39435,7 +39008,11 @@
       "synonyms": ["upadnout", "poklesnout"],
       "aspectPartners": [],
       "meanings": [
-        { "partOfSpeech": "verb", "text": "dostat se pádem do nižší polohy" },
+        {
+          "partOfSpeech": "verb",
+          "text": "dostat se pádem do nižší polohy",
+          "censored": [[10, 15]]
+        },
         {
           "partOfSpeech": "verb",
           "text": "přejít do stavu s nižší hodnotou určitého ukazatele či veličiny"
@@ -39447,7 +39024,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/sp%C3%A1t",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "spať",
         "spím",
         "spíš",
         "spí",
@@ -39481,7 +39057,8 @@
         "jebat",
         "mrdat",
         "píchat",
-        "šoustat"
+        "šoustat",
+        "spať"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -39738,9 +39315,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/stihnout",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "stihnút",
-        "stihnuť",
-        "stihnouť",
         "stihnu",
         "stihneš",
         "stihne",
@@ -39765,7 +39339,16 @@
         "stihnuvši",
         "stihnuvše"
       ],
-      "synonyms": ["zasáhnout", "potrefit", "postihnout", "chytit", "stačit"],
+      "synonyms": [
+        "zasáhnout",
+        "potrefit",
+        "postihnout",
+        "chytit",
+        "stačit",
+        "stihnút",
+        "stihnuť",
+        "stihnouť"
+      ],
       "aspectPartners": ["stíhat"],
       "meanings": [
         {
@@ -40054,8 +39637,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%A1t%C4%9Bkat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "ščekať",
-        "štěkať",
         "štěkám",
         "štěkáš",
         "štěká",
@@ -40074,7 +39655,7 @@
         "štěkajíc",
         "štěkajíce"
       ],
-      "synonyms": ["bafat", "hafat", "ňafat"],
+      "synonyms": ["bafat", "hafat", "ňafat", "ščekať", "štěkať"],
       "aspectPartners": ["štěknout"],
       "meanings": [
         { "partOfSpeech": "verb", "text": "vydávat charakteristický zvuk psa" }
@@ -40187,7 +39768,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/tan%C4%8Dit",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "tancovat",
         "tančím",
         "tančíš",
         "tančí",
@@ -40210,7 +39790,7 @@
         "tančíc",
         "tančíce"
       ],
-      "synonyms": ["hopsat", "křepčit", "trsat"],
+      "synonyms": ["hopsat", "křepčit", "trsat", "tancovat"],
       "aspectPartners": ["zatančit"],
       "meanings": [
         {
@@ -40278,7 +39858,7 @@
         "těšíc",
         "těšíce"
       ],
-      "synonyms": ["již", "vyhlížet", "požívat", "užívat si", "utěšovat se"],
+      "synonyms": ["vyhlížet", "požívat", "užívat si", "utěšovat se"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -40414,8 +39994,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/trp%C4%9Bt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "trpěti",
-        "trpít",
         "trpím",
         "trpíš",
         "trpí",
@@ -40438,14 +40016,13 @@
         "trpíc",
         "trpíce"
       ],
-      "synonyms": ["strádat"],
+      "synonyms": ["strádat", "trpěti", "trpít"],
       "aspectPartners": ["protrpět", "přetrpět", "utrpět"],
       "meanings": [
         {
           "partOfSpeech": "verb",
-          "note": "(nepřechodné nebo)",
-          "text": "(trpět + něčím) zakoušet intenzivní fyzickou a/nebo psychickou bolest; být něčím sužován",
-          "censored": [[1, 6]]
+          "note": "(nepřechodné nebo) (trpět + něčím)",
+          "text": "zakoušet intenzivní fyzickou a/nebo psychickou bolest; být něčím sužován"
         },
         {
           "partOfSpeech": "verb",
@@ -40951,7 +40528,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ut%C3%A9ct",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "utéci",
         "uteču",
         "utečeš",
         "uteče",
@@ -40977,7 +40553,8 @@
         "zdrhnout",
         "pláchnout",
         "prásknout do bot",
-        "vzít roha"
+        "vzít roha",
+        "utéci"
       ],
       "aspectPartners": ["utíkat"],
       "meanings": [
@@ -40985,7 +40562,11 @@
           "partOfSpeech": "verb",
           "text": "rychle se vzdálit, např. během, z místa nebezpečí, s cílem zachránit se, nepřijít k úhoně nebo se vyhnout nepříjemnostem"
         },
-        { "partOfSpeech": "verb", "text": "ubýt tokem, tečením" }
+        {
+          "partOfSpeech": "verb",
+          "text": "ubýt tokem, tečením",
+          "censored": [[12, 19]]
+        }
       ]
     },
     {
@@ -41205,14 +40786,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C3%A9st",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "víst",
-        "víct",
-        "vest",
-        "vist",
-        "vesť",
-        "vejct",
-        "visť",
-        "vísť",
         "vedu",
         "vedeš",
         "vede",
@@ -41254,7 +40827,15 @@
         "vyhrávat",
         "vodit",
         "prodávat",
-        "obchodovat"
+        "obchodovat",
+        "víst",
+        "víct",
+        "vest",
+        "vist",
+        "vesť",
+        "vejct",
+        "visť",
+        "vísť"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -41425,7 +41006,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/volat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "volát",
         "volám",
         "voláš",
         "volá",
@@ -41449,7 +41029,7 @@
         "volajíc",
         "volajíce"
       ],
-      "synonyms": ["křičet", "telefonovat"],
+      "synonyms": ["křičet", "telefonovat", "volát"],
       "aspectPartners": ["zavolat"],
       "meanings": [
         { "partOfSpeech": "verb", "text": "sdělovat informace silným hlasem" },
@@ -41970,8 +41550,11 @@
       "synonyms": ["vymrštit", "zahodit", "propustit", "vyrazit", "vynést"],
       "aspectPartners": ["vyhazovat"],
       "meanings": [
-        { "partOfSpeech": "verb", "text": "hodit ven z vymezeného prostoru" },
-        { "partOfSpeech": "verb", "text": "hodit do výšky" },
+        {
+          "partOfSpeech": "verb",
+          "text": "hodit ven z vymezeného prostoru",
+          "censored": [[0, 5]]
+        },
         {
           "partOfSpeech": "verb",
           "text": "uložit na místo, kde předmět nebude možno používat resp. na místo pro odpadky"
@@ -42064,7 +41647,8 @@
       "meanings": [
         {
           "partOfSpeech": "verb",
-          "text": "odjet zevnitř ven; jízdou se dostat ven"
+          "text": "odjet zevnitř ven; jízdou se dostat ven",
+          "censored": [[0, 5]]
         },
         {
           "partOfSpeech": "verb",
@@ -42074,8 +41658,6 @@
           "partOfSpeech": "verb",
           "text": "začít jezdit; začít přepravovat (resp. dopravovat); začít sloužit jako dopravní prostředek"
         },
-        { "partOfSpeech": "verb", "text": "odjet do zahraničí" },
-        { "partOfSpeech": "verb", "text": "dojet nahoru" },
         {
           "partOfSpeech": "verb",
           "text": "jízdou se dostat mimo cestu, trasu, dráhu apod."
@@ -42123,7 +41705,6 @@
         "podařit se",
         "stát",
         "přijít",
-        "na",
         "absolvovat",
         "vychodit"
       ],
@@ -42167,8 +41748,8 @@
       "prompt": "vymáhat",
       "sourceUrl": "https://cs.wiktionary.org/wiki/vym%C3%A1hat",
       "partsOfSpeech": ["verb"],
-      "forms": ["vymáhati"],
-      "synonyms": ["vynucovat", "prosazovat", "dožadovat se"],
+      "forms": [],
+      "synonyms": ["vynucovat", "prosazovat", "dožadovat se", "vymáhati"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "verb", "text": "nutit ke splacení dluhu" },
@@ -42184,7 +41765,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/vym%C4%9Bnit",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "vyměniti",
         "vyměním",
         "vyměníš",
         "vymění",
@@ -42213,7 +41793,8 @@
         "směnit",
         "obměnit",
         "nahradit",
-        "vystřídat"
+        "vystřídat",
+        "vyměniti"
       ],
       "aspectPartners": ["vyměňovat"],
       "meanings": [
@@ -42511,7 +42092,11 @@
       "aspectPartners": ["vytvářet"],
       "meanings": [
         { "partOfSpeech": "verb", "text": "dát něčemu vzniknout" },
-        { "partOfSpeech": "verb", "text": "stvořit (umělecké dílo ap.)" }
+        {
+          "partOfSpeech": "verb",
+          "text": "stvořit (umělecké dílo ap.)",
+          "censored": [[0, 7]]
+        }
       ]
     },
     {
@@ -42519,9 +42104,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/vz%C3%ADt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "vzať",
-        "vziť",
-        "vžunšč",
         "vezmu",
         "vezmeš",
         "vezme",
@@ -42564,7 +42146,10 @@
         "drapnout",
         "chňapnout",
         "čapnout",
-        "bafnout"
+        "bafnout",
+        "vzať",
+        "vziť",
+        "vžunšč"
       ],
       "aspectPartners": ["brát"],
       "meanings": [
@@ -42585,8 +42170,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/zab%C3%BDvat_se",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "zabévat",
-        "zabyvať",
         "zabývám",
         "zabýváš",
         "zabývá",
@@ -42605,7 +42188,14 @@
         "zabývajíc",
         "zabývajíce"
       ],
-      "synonyms": ["zaobírat se", "věnovat se", "pojednávat", "zaměstnávat se"],
+      "synonyms": [
+        "zaobírat se",
+        "věnovat se",
+        "pojednávat",
+        "zaměstnávat se",
+        "zabévat se",
+        "zabyvať se"
+      ],
       "aspectPartners": [],
       "meanings": [
         {
@@ -42654,7 +42244,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/za%C4%8D%C3%ADt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "začíti",
         "začnu",
         "začneš",
         "začne",
@@ -42678,7 +42267,14 @@
         "začavši",
         "začavše"
       ],
-      "synonyms": ["započít", "pustit se", "jmout se", "zahájit", "spustit"],
+      "synonyms": [
+        "započít",
+        "pustit se",
+        "jmout se",
+        "zahájit",
+        "spustit",
+        "začíti"
+      ],
       "aspectPartners": ["začínat"],
       "meanings": [
         {
@@ -42843,7 +42439,11 @@
       "synonyms": [],
       "aspectPartners": [],
       "meanings": [
-        { "partOfSpeech": "verb", "text": "uvádět do klidového stavu" },
+        {
+          "partOfSpeech": "verb",
+          "text": "uvádět do klidového stavu",
+          "censored": [[20, 25]]
+        },
         { "partOfSpeech": "verb", "text": "ukončovat akci nebo činnost" },
         {
           "partOfSpeech": "verb",
@@ -43028,7 +42628,7 @@
         "zjistivši",
         "zjistivše"
       ],
-      "synonyms": ["konstatovat", "dozvědět se", "přijít", "na", "vyzkoumat"],
+      "synonyms": ["konstatovat", "dozvědět se", "přijít", "vyzkoumat"],
       "aspectPartners": ["zjišťovat"],
       "meanings": [
         { "partOfSpeech": "verb", "text": "seznámit se (se skutečností)" },
@@ -43473,7 +43073,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/z%C5%AFstat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "zvostat",
         "zůstanu",
         "zůstaneš",
         "zůstane",
@@ -43492,7 +43091,7 @@
         "zůstavši",
         "zůstavše"
       ],
-      "synonyms": ["setrvat", "zbýt"],
+      "synonyms": ["setrvat", "zbýt", "zvostat"],
       "aspectPartners": ["zůstávat"],
       "meanings": [
         {
@@ -43612,8 +43211,6 @@
         "žity",
         "žijíc",
         "žijíce",
-        "žnout",
-        "žati",
         "žnu",
         "žneš",
         "žne",
@@ -43636,12 +43233,13 @@
         "žat",
         "žata",
         "žato",
+        "žati",
         "žaty",
         "žna",
         "žnouc",
         "žnouce"
       ],
-      "synonyms": [],
+      "synonyms": ["žnout", "žati"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "verb", "text": "být naživu; nebýt mrtvý" },
@@ -43800,7 +43398,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/hn%C3%A1t",
       "partsOfSpeech": ["noun", "verb"],
       "forms": [
-        "hnáta",
         "hnáty",
         "hnátu",
         "hnátů",
@@ -43831,7 +43428,7 @@
         "ženouc",
         "ženouce"
       ],
-      "synonyms": ["končetina", "ruka", "noha", "úd", "pohánět"],
+      "synonyms": ["končetina", "ruka", "noha", "úd", "hnáta", "pohánět"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "dlouhá kost končetiny" },
@@ -44013,14 +43610,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/p%C5%AFj%C4%8Dit",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "požčat",
-        "poučit",
-        "půčit",
-        "pučet",
-        "požčať",
-        "pojčať",
-        "pojčiť",
-        "pojžčať",
         "půjčím",
         "půjčíš",
         "půjčí",
@@ -44043,7 +43632,17 @@
         "půjčivši",
         "půjčivše"
       ],
-      "synonyms": ["zapůjčit"],
+      "synonyms": [
+        "zapůjčit",
+        "požčat",
+        "poučit",
+        "půčit",
+        "pučet",
+        "požčať",
+        "pojčať",
+        "pojčiť",
+        "pojžčať"
+      ],
       "aspectPartners": ["půjčovat"],
       "meanings": [
         {
@@ -44135,7 +43734,8 @@
       "meanings": [
         {
           "partOfSpeech": "verb",
-          "text": "jízdou se dostávat pryč z určitého místa"
+          "text": "jízdou se dostávat pryč z určitého místa",
+          "censored": [[0, 6]]
         }
       ]
     },
@@ -44343,8 +43943,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/odpov%C4%9Bd%C4%9Bt",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "odpovědít",
-        "odpovědíti",
         "odpovím",
         "odpovíš",
         "odpoví",
@@ -44368,7 +43966,15 @@
         "odpověděvši",
         "odpověděvše"
       ],
-      "synonyms": ["odtušit", "opáčit", "odvětit", "odseknout", "zareagovat"],
+      "synonyms": [
+        "odtušit",
+        "opáčit",
+        "odvětit",
+        "odseknout",
+        "zareagovat",
+        "odpovědít",
+        "odpovědíti"
+      ],
       "aspectPartners": ["odpovídat"],
       "meanings": [
         {
@@ -44386,7 +43992,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/pamatovat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "pamatovati",
         "pamatuji",
         "pamatuješ",
         "pamatuje",
@@ -44414,7 +44019,8 @@
         "pamatovat si",
         "myslet",
         "brát v úvahu",
-        "nezapomínat"
+        "nezapomínat",
+        "pamatovati"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -44465,10 +44071,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/p%C5%99em%C3%BD%C5%A1let",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "přeméšlet",
-        "přemyšleť",
-        "přemejšleť",
-        "přemyjšlet",
         "přemýšlím",
         "přemýšlíš",
         "přemýšlí",
@@ -44487,7 +44089,17 @@
         "přemýšlejíc",
         "přemýšlejíce"
       ],
-      "synonyms": ["myslet", "uvažovat", "rozvažovat", "přemítat", "hloubat"],
+      "synonyms": [
+        "myslet",
+        "uvažovat",
+        "rozvažovat",
+        "přemítat",
+        "hloubat",
+        "přeméšlet",
+        "přemyšleť",
+        "přemejšleť",
+        "přemyjšlet"
+      ],
       "aspectPartners": ["popřemýšlet"],
       "meanings": [
         {
@@ -44727,7 +44339,8 @@
       "meanings": [
         {
           "partOfSpeech": "verb",
-          "text": "brát a umísťovat pod svoji kontrolu"
+          "text": "brát a umísťovat pod svoji kontrolu",
+          "censored": [[0, 4]]
         }
       ]
     },
@@ -44801,7 +44414,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C4%8Dasovat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "časovati",
         "časuji",
         "časuju",
         "časuješ",
@@ -44826,7 +44438,7 @@
         "časujíc",
         "časujíce"
       ],
-      "synonyms": ["konjugovat", "ohýbat"],
+      "synonyms": ["konjugovat", "ohýbat", "časovati"],
       "aspectPartners": ["vyčasovat"],
       "meanings": [
         {
@@ -45018,7 +44630,6 @@
         "odbočit",
         "zatočit",
         "připojit se",
-        "lze",
         "nechat se"
       ],
       "aspectPartners": ["dávat se"],
@@ -45300,7 +44911,6 @@
       "synonyms": ["opsat", "převést"],
       "aspectPartners": ["přepisovat"],
       "meanings": [
-        { "partOfSpeech": "verb", "text": "napsat znovu" },
         {
           "partOfSpeech": "verb",
           "text": "překrýt psaním navrch",
@@ -45560,7 +45170,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/opsat",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "vopsat",
         "opíši",
         "opíšu",
         "opíšeš",
@@ -45594,11 +45203,16 @@
         "obtáhnout",
         "opajcnout",
         "oprat",
-        "parafrázovat"
+        "parafrázovat",
+        "vopsat"
       ],
       "aspectPartners": ["opisovat"],
       "meanings": [
-        { "partOfSpeech": "verb", "text": "napsat shodně podle předlohy" },
+        {
+          "partOfSpeech": "verb",
+          "text": "napsat shodně podle předlohy",
+          "censored": [[0, 6]]
+        },
         {
           "partOfSpeech": "verb",
           "text": "vyjádřit vlastnosti pomocí nepřímého popisu"
@@ -45615,9 +45229,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/vzniknout",
       "partsOfSpeech": ["verb"],
       "forms": [
-        "vzniknút",
-        "vzniknuť",
-        "vzniknouť",
         "vzniknu",
         "vznikneš",
         "vznikne",
@@ -45636,7 +45247,14 @@
         "vzniknuvši",
         "vzniknuvše"
       ],
-      "synonyms": ["povstat", "objevit se", "nastat"],
+      "synonyms": [
+        "povstat",
+        "objevit se",
+        "nastat",
+        "vzniknút",
+        "vzniknuť",
+        "vzniknouť"
+      ],
       "aspectPartners": ["vznikat"],
       "meanings": [{ "partOfSpeech": "verb", "text": "začít existovat" }]
     },
@@ -45727,7 +45345,8 @@
       "meanings": [
         {
           "partOfSpeech": "verb",
-          "text": "zjistit počet entit jejich postupným započítáváním"
+          "text": "zjistit počet entit jejich postupným započítáváním",
+          "censored": [[37, 50]]
         },
         {
           "partOfSpeech": "verb",
@@ -45966,8 +45585,7 @@
         "vykouřit se z hlavy",
         "nepamatovat si",
         "pustit z hlavy",
-        "nevzpomenout",
-        "si"
+        "nevzpomenout"
       ],
       "aspectPartners": ["zapomínat"],
       "meanings": [
@@ -46182,13 +45800,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ciz%C3%AD",
       "partsOfSpeech": ["noun", "adjective"],
       "forms": [
-        "cizi",
-        "cuzi",
-        "cezí",
-        "cízej",
-        "cuzí",
-        "cuzy",
-        "cudzy",
         "cizího",
         "cizích",
         "cizímu",
@@ -46199,6 +45810,13 @@
       ],
       "synonyms": [
         "nepovolaný",
+        "cizi",
+        "cuzi",
+        "cezí",
+        "cízej",
+        "cuzí",
+        "cuzy",
+        "cudzy",
         "neznámý",
         "zahraniční",
         "exotický",
@@ -46495,9 +46113,7 @@
       "synonyms": ["tuzemský", "vnitrozemský", "domácký"],
       "aspectPartners": [],
       "meanings": [
-        { "partOfSpeech": "noun", "text": "majitel domu" },
         { "partOfSpeech": "noun", "text": "tým hrající na vlastním hřišti" },
-        { "partOfSpeech": "noun", "text": "majitelka domu" },
         {
           "partOfSpeech": "noun",
           "text": "ženský tým hrající na vlastním hřišti"
@@ -46779,8 +46395,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/hloup%C3%BD",
       "partsOfSpeech": ["adjective"],
       "forms": [
-        "hlúpý",
-        "hlupy",
         "hloupá",
         "hloupé",
         "hloupí",
@@ -46804,7 +46418,9 @@
         "dementní",
         "vylízaný",
         "vymaštěný",
-        "absurdní"
+        "absurdní",
+        "hlúpý",
+        "hlupy"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -47167,59 +46783,10 @@
       ]
     },
     {
-      "prompt": "jihočeský",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/jiho%C4%8Desk%C3%BD",
-      "partsOfSpeech": ["adjective"],
-      "forms": [
-        "jihočeská",
-        "jihočeské",
-        "jihočeští",
-        "jihočeského",
-        "jihočeských",
-        "jihočeskému",
-        "jihočeským",
-        "jihočeskou",
-        "jihočeském",
-        "jihočeskými"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        { "partOfSpeech": "adjective", "text": "související s jižními Čechami" }
-      ]
-    },
-    {
-      "prompt": "jihomoravský",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/jihomoravsk%C3%BD",
-      "partsOfSpeech": ["adjective"],
-      "forms": [
-        "jihomoravská",
-        "jihomoravské",
-        "jihomoravští",
-        "jihomoravského",
-        "jihomoravských",
-        "jihomoravskému",
-        "jihomoravským",
-        "jihomoravskou",
-        "jihomoravském",
-        "jihomoravskými"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        {
-          "partOfSpeech": "adjective",
-          "text": "související s jižní Moravou",
-          "censored": [[20, 27]]
-        }
-      ]
-    },
-    {
       "prompt": "jiný",
       "sourceUrl": "https://cs.wiktionary.org/wiki/jin%C3%BD",
       "partsOfSpeech": ["noun", "adjective"],
       "forms": [
-        "hiný",
         "jiní",
         "jiného",
         "jiných",
@@ -47232,6 +46799,7 @@
         "jinou"
       ],
       "synonyms": [
+        "hiný",
         "odlišný",
         "jinaký",
         "jinačí",
@@ -47754,30 +47322,6 @@
       ]
     },
     {
-      "prompt": "mlžný",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/ml%C5%BEn%C3%BD",
-      "partsOfSpeech": ["adjective"],
-      "forms": [
-        "mlžná",
-        "mlžné",
-        "mlžní",
-        "mlžného",
-        "mlžných",
-        "mlžnému",
-        "mlžným",
-        "mlžnou",
-        "mlžném",
-        "mlžnými",
-        "mlžnější",
-        "nejmlžnější"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        { "partOfSpeech": "adjective", "text": "související s mlžením" }
-      ]
-    },
-    {
       "prompt": "množný",
       "sourceUrl": "https://cs.wiktionary.org/wiki/mno%C5%BEn%C3%BD",
       "partsOfSpeech": ["adjective"],
@@ -48013,11 +47557,7 @@
       ],
       "synonyms": ["přilepený", "přilnutý"],
       "aspectPartners": [],
-      "meanings": [
-        { "partOfSpeech": "adjective", "text": "připevněný lepidlem" },
-        { "partOfSpeech": "adjective", "text": "přichycený něčím lepkavým" },
-        { "partOfSpeech": "adjective", "text": "v těsné blízkosti" }
-      ]
+      "meanings": [{ "partOfSpeech": "adjective", "text": "v těsné blízkosti" }]
     },
     {
       "prompt": "napsaný",
@@ -48117,7 +47657,8 @@
         },
         {
           "partOfSpeech": "adjective",
-          "text": "který nepodléhá konkrétnímu pravidlu; který se odchyluje od zavedeného, ustáleného způsobu"
+          "text": "který nepodléhá konkrétnímu pravidlu; který se odchyluje od zavedeného, ustáleného způsobu",
+          "censored": [[28, 36]]
         }
       ]
     },
@@ -48168,32 +47709,6 @@
         {
           "partOfSpeech": "adjective",
           "text": "prožívající období / chvíli / okamžik vlastní duševní lability vůči podnětům"
-        }
-      ]
-    },
-    {
-      "prompt": "nevychovaný",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/nevychovan%C3%BD",
-      "partsOfSpeech": ["adjective"],
-      "forms": [
-        "nevychovaná",
-        "nevychované",
-        "nevychovaní",
-        "nevychovaného",
-        "nevychovaných",
-        "nevychovanému",
-        "nevychovaným",
-        "nevychovanou",
-        "nevychovaném",
-        "nevychovanými"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        {
-          "partOfSpeech": "adjective",
-          "text": "takový, který nemá vychování čili není vychovaný, tj. obhroublý apod.",
-          "censored": [[54, 63]]
         }
       ]
     },
@@ -48258,7 +47773,8 @@
       "meanings": [
         {
           "partOfSpeech": "adjective",
-          "text": "(definice platná pro relevantní slovanské jazyky) mluvnická kategorie podstatných jmen, poddruh mužského rodu pro zpravidla neživé nebo nemyslící živé entity mužského rodu, která se odráží na jejich způsobu skloňování nebo skloňování připojených přídavných jmen"
+          "text": "(definice platná pro relevantní slovanské jazyky) mluvnická kategorie podstatných jmen, poddruh mužského rodu pro zpravidla neživé nebo nemyslící živé entity mužského rodu, která se odráží na jejich způsobu skloňování nebo skloňování připojených přídavných jmen",
+          "censored": [[124, 130]]
         },
         { "partOfSpeech": "adjective", "text": "působící dojmem nereálnosti" }
       ]
@@ -48537,7 +48053,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ostatn%C3%AD",
       "partsOfSpeech": ["adjective"],
       "forms": [
-        "vostatní",
         "ostatního",
         "ostatních",
         "ostatnímu",
@@ -48546,7 +48061,7 @@
         "ostatnější",
         "nejostatnější"
       ],
-      "synonyms": [],
+      "synonyms": ["vostatní"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "adjective", "text": "všichni další, zbývající" }
@@ -48557,7 +48072,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/ostr%C3%BD",
       "partsOfSpeech": ["adjective"],
       "forms": [
-        "vostrý",
         "ostrá",
         "ostré",
         "ostří",
@@ -48587,7 +48101,8 @@
         "vyostřený",
         "citlivý",
         "bystrý",
-        "jemný"
+        "jemný",
+        "vostrý"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -48625,7 +48140,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/o%C5%A1kliv%C3%BD",
       "partsOfSpeech": ["adjective"],
       "forms": [
-        "vošklivý",
         "ošklivá",
         "ošklivé",
         "oškliví",
@@ -48649,7 +48163,8 @@
         "sychravý",
         "lezavý",
         "nevlídný",
-        "hanebný"
+        "hanebný",
+        "vošklivý"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -48972,26 +48487,6 @@
           "text": "takový, který se nerad namáhá či který se vyhýbá námaze"
         }
       ]
-    },
-    {
-      "prompt": "politováníhodný",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/politov%C3%A1n%C3%ADhodn%C3%BD",
-      "partsOfSpeech": ["adjective"],
-      "forms": [
-        "politováníhodná",
-        "politováníhodné",
-        "politováníhodní",
-        "politováníhodného",
-        "politováníhodných",
-        "politováníhodnému",
-        "politováníhodným",
-        "politováníhodnou",
-        "politováníhodném",
-        "politováníhodnými"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [{ "partOfSpeech": "adjective", "text": "hodný politování" }]
     },
     {
       "prompt": "pořádný",
@@ -49333,12 +48828,6 @@
         {
           "partOfSpeech": "adjective",
           "text": "ve stavu, kdy může začít podílet se na určité činnosti"
-        },
-        {
-          "partOfSpeech": "adjective",
-          "note": "(nestupňovatelné)",
-          "text": "(připravený o + akuzativ) takový, jemuž něco bylo odňato",
-          "censored": [[1, 11]]
         }
       ]
     },
@@ -49429,14 +48918,13 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/reflexivn%C3%AD",
       "partsOfSpeech": ["adjective"],
       "forms": [
-        "reflexívní",
         "reflexivního",
         "reflexivních",
         "reflexivnímu",
         "reflexivním",
         "reflexivními"
       ],
-      "synonyms": ["bezděčný", "mimovolný", "zvratný"],
+      "synonyms": ["bezděčný", "mimovolný", "zvratný", "reflexívní"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -49589,32 +49077,6 @@
         {
           "partOfSpeech": "adjective",
           "text": "vybírající si jen některé položky seznamu či pouze některé možnosti a oportunisticky ignorující ty ostatní"
-        }
-      ]
-    },
-    {
-      "prompt": "severoamerický",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/severoamerick%C3%BD",
-      "partsOfSpeech": ["adjective"],
-      "forms": [
-        "severoamerická",
-        "severoamerické",
-        "severoameričtí",
-        "severoamerického",
-        "severoamerických",
-        "severoamerickému",
-        "severoamerickým",
-        "severoamerickou",
-        "severoamerickém",
-        "severoamerickými"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        {
-          "partOfSpeech": "adjective",
-          "text": "související se Severní Amerikou",
-          "censored": [[23, 31]]
         }
       ]
     },
@@ -50090,7 +49552,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/svat%C3%BD",
       "partsOfSpeech": ["noun", "adjective"],
       "forms": [
-        "svatej",
         "svatí",
         "svatého",
         "svatých",
@@ -50112,7 +49573,7 @@
         "nejsvětější",
         "nejsvatější"
       ],
-      "synonyms": ["světec", "svatoušek"],
+      "synonyms": ["světec", "svatoušek", "svatej"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "ctnostný, mravně dokonalý" },
@@ -50178,8 +49639,8 @@
       "prompt": "šik",
       "sourceUrl": "https://cs.wiktionary.org/wiki/%C5%A1ik",
       "partsOfSpeech": ["noun"],
-      "forms": ["šík", "šiky", "šiku", "šiků", "šikům", "šicích", "šikem"],
-      "synonyms": [],
+      "forms": ["šiky", "šiku", "šiků", "šikům", "šicích", "šikem"],
+      "synonyms": ["šík", "šikem"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -50527,7 +49988,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/univerz%C3%A1ln%C3%AD",
       "partsOfSpeech": ["adjective"],
       "forms": [
-        "universální",
         "univerzálního",
         "univerzálních",
         "univerzálnímu",
@@ -50680,7 +50140,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/velk%C3%BD",
       "partsOfSpeech": ["adjective"],
       "forms": [
-        "veliký",
         "velká",
         "velké",
         "velcí",
@@ -50712,7 +50171,8 @@
         "významný",
         "dospělý",
         "majuskulový",
-        "majuskulní"
+        "majuskulní",
+        "veliký"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -50930,28 +50390,6 @@
           "partOfSpeech": "adjective",
           "text": "(ve školním známkování) nejlepší známka, 1"
         }
-      ]
-    },
-    {
-      "prompt": "vysokoškolský",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/vysoko%C5%A1kolsk%C3%BD",
-      "partsOfSpeech": ["adjective"],
-      "forms": [
-        "vysokoškolská",
-        "vysokoškolské",
-        "vysokoškolští",
-        "vysokoškolského",
-        "vysokoškolských",
-        "vysokoškolskému",
-        "vysokoškolským",
-        "vysokoškolskou",
-        "vysokoškolském",
-        "vysokoškolskými"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        { "partOfSpeech": "adjective", "text": "vztahující se k vysoké škole" }
       ]
     },
     {
@@ -51200,33 +50638,6 @@
         {
           "partOfSpeech": "adjective",
           "text": "postrádající přehled či rozvážnost"
-        }
-      ]
-    },
-    {
-      "prompt": "ztuhlý",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/ztuhl%C3%BD",
-      "partsOfSpeech": ["adjective"],
-      "forms": [
-        "ztuhlá",
-        "ztuhlé",
-        "ztuhlí",
-        "ztuhlého",
-        "ztuhlých",
-        "ztuhlému",
-        "ztuhlým",
-        "ztuhlou",
-        "ztuhlém",
-        "ztuhlými",
-        "ztuhlejší",
-        "nejztuhlejší"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        {
-          "partOfSpeech": "adjective",
-          "text": "takový, u kterého proběhlo tuhnutí"
         }
       ]
     },
@@ -52242,7 +51653,10 @@
         {
           "partOfSpeech": "adjective",
           "text": "(objekt) takový, který byl zlomen, přelomen; jehož celistvost byla narušena",
-          "censored": [[27, 33]]
+          "censored": [
+            [27, 33],
+            [35, 43]
+          ]
         },
         {
           "partOfSpeech": "adjective",
@@ -52300,28 +51714,6 @@
           "text": "zcela vyčerpán, neschopen dalšího boje, unaven, apod.; (zpravidla jen ve spojení být grogy)",
           "censored": [[85, 90]]
         }
-      ]
-    },
-    {
-      "prompt": "jihofrancouzský",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/jihofrancouzsk%C3%BD",
-      "partsOfSpeech": ["adjective"],
-      "forms": [
-        "jihofrancouzská",
-        "jihofrancouzské",
-        "jihofrancouzští",
-        "jihofrancouzského",
-        "jihofrancouzských",
-        "jihofrancouzskému",
-        "jihofrancouzským",
-        "jihofrancouzskou",
-        "jihofrancouzském",
-        "jihofrancouzskými"
-      ],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [
-        { "partOfSpeech": "adjective", "text": "vztahující se k jižní Francii" }
       ]
     },
     {
@@ -52714,7 +52106,6 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/svatoj%C3%A1nsk%C3%BD",
       "partsOfSpeech": ["adjective"],
       "forms": [
-        "svatojanský",
         "svatojánská",
         "svatojánské",
         "svatojánští",
@@ -52726,20 +52117,22 @@
         "svatojánském",
         "svatojánskými"
       ],
-      "synonyms": [],
+      "synonyms": ["svatojanský"],
       "aspectPartners": [],
       "meanings": [
         {
           "partOfSpeech": "adjective",
           "text": "úzce související se svatým Janem, zejména Janem Křtitelem",
           "censored": [
+            [20, 26],
             [27, 32],
             [42, 47]
           ]
         },
         {
           "partOfSpeech": "adjective",
-          "text": "související se čtyřiadvacátým a pětadvacátým červnem, tedy svátkem tohoto světce plus jeho předvečerem"
+          "text": "související se čtyřiadvacátým a pětadvacátým červnem, tedy svátkem tohoto světce plus jeho předvečerem",
+          "censored": [[59, 66]]
         }
       ]
     },
@@ -53072,7 +52465,8 @@
         "ruče",
         "skoro",
         "časně",
-        "včas"
+        "včas",
+        "brzy"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -53094,7 +52488,8 @@
         "ruče",
         "skoro",
         "časně",
-        "včas"
+        "včas",
+        "brzo"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -53106,8 +52501,16 @@
       "prompt": "bůhvíkde",
       "sourceUrl": "https://cs.wiktionary.org/wiki/b%C5%AFhv%C3%ADkde",
       "partsOfSpeech": ["adverb"],
-      "forms": ["bůhví", "kde", "bůh", "ví"],
-      "synonyms": ["čertvíkde", "kdovíkde", "nevímkde"],
+      "forms": [],
+      "synonyms": [
+        "čertvíkde",
+        "kdovíkde",
+        "nevímkde",
+        "bůhví",
+        "kde",
+        "bůh",
+        "ví"
+      ],
       "aspectPartners": [],
       "meanings": [
         {
@@ -53255,7 +52658,7 @@
       "prompt": "hned",
       "sourceUrl": "https://cs.wiktionary.org/wiki/hned",
       "partsOfSpeech": ["adverb"],
-      "forms": ["hnedka", "hnedky", "hneď"],
+      "forms": [],
       "synonyms": [
         "ihned",
         "okamžitě",
@@ -53270,7 +52673,10 @@
         "ajncvaj",
         "vcukuletu",
         "přímo",
-        "dokonce"
+        "dokonce",
+        "hnedka",
+        "hnedky",
+        "hneď"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -53286,22 +52692,17 @@
       "prompt": "jen",
       "sourceUrl": "https://cs.wiktionary.org/wiki/jen",
       "partsOfSpeech": ["noun", "adverb"],
-      "forms": [
+      "forms": ["jeny", "jenu", "jenů", "jenům", "jene", "jenech", "jenem"],
+      "synonyms": [
         "jenom",
         "enem",
         "edem",
         "ene",
         "jenomej",
         "len",
-        "jeny",
-        "jenu",
-        "jenů",
-        "jenům",
-        "jene",
-        "jenech",
-        "jenem"
+        "pouze",
+        "toliko"
       ],
-      "synonyms": ["pouze", "toliko"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "noun", "text": "jednotka japonské měny" },
@@ -53315,8 +52716,8 @@
       "prompt": "ještě",
       "sourceUrl": "https://cs.wiktionary.org/wiki/je%C5%A1t%C4%9B",
       "partsOfSpeech": ["adverb"],
-      "forms": ["ešče", "ješče", "echče", "jechče", "hešče", "hišče"],
-      "synonyms": [],
+      "forms": [],
+      "synonyms": ["ešče", "ješče", "echče", "jechče", "hešče", "hišče"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -53424,15 +52825,6 @@
       ]
     },
     {
-      "prompt": "nakonec",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/nakonec",
-      "partsOfSpeech": ["adverb"],
-      "forms": [],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [{ "partOfSpeech": "adverb", "text": "na konci, konečně" }]
-    },
-    {
       "prompt": "nanic",
       "sourceUrl": "https://cs.wiktionary.org/wiki/nanic",
       "partsOfSpeech": ["adverb"],
@@ -53445,8 +52837,8 @@
       "prompt": "naopak",
       "sourceUrl": "https://cs.wiktionary.org/wiki/naopak",
       "partsOfSpeech": ["adverb"],
-      "forms": ["navopak"],
-      "synonyms": ["opačně", "obráceně"],
+      "forms": [],
+      "synonyms": ["opačně", "obráceně", "navopak"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -53573,7 +52965,12 @@
       "prompt": "poprvé",
       "sourceUrl": "https://cs.wiktionary.org/wiki/poprv%C3%A9",
       "partsOfSpeech": ["adverb"],
-      "forms": [
+      "forms": [],
+      "synonyms": [
+        "ponejprv",
+        "ponejprve",
+        "napoprvé",
+        "prvně",
         "po",
         "prvé",
         "poprv",
@@ -53582,12 +52979,12 @@
         "poprvéj",
         "poprve"
       ],
-      "synonyms": ["ponejprv", "ponejprve", "napoprvé", "prvně"],
       "aspectPartners": [],
       "meanings": [
         {
           "partOfSpeech": "adverb",
-          "text": "v případě, který je první v pořadí"
+          "text": "v případě, který je první v pořadí",
+          "censored": [[20, 25]]
         }
       ]
     },
@@ -53595,8 +52992,8 @@
       "prompt": "pořád",
       "sourceUrl": "https://cs.wiktionary.org/wiki/po%C5%99%C3%A1d",
       "partsOfSpeech": ["adverb"],
-      "forms": ["pořad"],
-      "synonyms": ["imrvére", "furt"],
+      "forms": [],
+      "synonyms": ["imrvére", "furt", "pořad"],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "adverb", "text": "vždy, stále" }]
     },
@@ -53682,13 +53079,14 @@
       "prompt": "raději",
       "sourceUrl": "https://cs.wiktionary.org/wiki/rad%C4%9Bji",
       "partsOfSpeech": ["adverb"],
-      "forms": ["radši"],
-      "synonyms": ["spíše", "spíš", "raděj", "radš"],
+      "forms": [],
+      "synonyms": ["spíše", "spíš", "raděj", "radš", "radši"],
       "aspectPartners": [],
       "meanings": [
         {
           "partOfSpeech": "adverb",
-          "text": "komparativ (2. stupeň) příslovce (přídavného jména s platností příslovce) rád; označuje vhodnější možnost"
+          "text": "komparativ (2. stupeň) příslovce (přídavného jména s platností příslovce) rád; označuje vhodnější možnost",
+          "censored": [[74, 77]]
         }
       ]
     },
@@ -53743,8 +53141,8 @@
       "prompt": "také",
       "sourceUrl": "https://cs.wiktionary.org/wiki/tak%C3%A9",
       "partsOfSpeech": ["adverb"],
-      "forms": ["taky", "teky", "teký"],
-      "synonyms": ["též", "rovněž", "taktéž", "aj"],
+      "forms": [],
+      "synonyms": ["též", "rovněž", "taktéž", "aj", "taky", "teky", "teký"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -53924,8 +53322,8 @@
       "prompt": "vždy",
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C5%BEdy",
       "partsOfSpeech": ["adverb"],
-      "forms": ["vždycky", "dycky"],
-      "synonyms": ["pokaždé", "dycinky", "vždycinky"],
+      "forms": [],
+      "synonyms": ["pokaždé", "dycinky", "vždycinky", "vždycky", "dycky"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "adverb", "text": "při každé příležitosti" }
@@ -53935,8 +53333,8 @@
       "prompt": "vždycky",
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C5%BEdycky",
       "partsOfSpeech": ["adverb"],
-      "forms": ["vždy", "dycky"],
-      "synonyms": ["pokaždé", "dycinky", "vždycinky"],
+      "forms": [],
+      "synonyms": ["pokaždé", "dycinky", "vždycinky", "vždy", "dycky"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "adverb", "text": "při každé příležitosti" }
@@ -53946,7 +53344,7 @@
       "prompt": "zatím",
       "sourceUrl": "https://cs.wiktionary.org/wiki/zat%C3%ADm",
       "partsOfSpeech": ["adverb"],
-      "forms": ["zatim"],
+      "forms": [],
       "synonyms": [
         "mezitím",
         "prozatím",
@@ -53954,7 +53352,8 @@
         "dosud",
         "až",
         "ahoj",
-        "čau"
+        "čau",
+        "zatim"
       ],
       "aspectPartners": [],
       "meanings": [
@@ -53988,8 +53387,16 @@
       "prompt": "zítra",
       "sourceUrl": "https://cs.wiktionary.org/wiki/z%C3%ADtra",
       "partsOfSpeech": ["adverb"],
-      "forms": ["zitra", "vzejtra", "zajtra", "zutra", "zautra", "zijtra"],
-      "synonyms": ["jutro"],
+      "forms": [],
+      "synonyms": [
+        "jutro",
+        "zitra",
+        "vzejtra",
+        "zajtra",
+        "zutra",
+        "zautra",
+        "zijtra"
+      ],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "adverb", "text": "v den následující po dnešku" }
@@ -54030,8 +53437,8 @@
       "prompt": "víc",
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C3%ADc",
       "partsOfSpeech": ["adverb"],
-      "forms": ["více"],
-      "synonyms": ["dále", "jinak", "víckrát", "vícekrát"],
+      "forms": [],
+      "synonyms": ["dále", "jinak", "víckrát", "vícekrát", "více"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -54135,8 +53542,8 @@
       "prompt": "odkud",
       "sourceUrl": "https://cs.wiktionary.org/wiki/odkud",
       "partsOfSpeech": ["adverb"],
-      "forms": ["odkaď", "odkad", "odkuď"],
-      "synonyms": ["z kama", "zkama"],
+      "forms": [],
+      "synonyms": ["z kama", "zkama", "odkaď", "odkad", "odkuď"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "adverb", "text": "vyjadřuje otázku po původu" },
@@ -54271,7 +53678,14 @@
       "sourceUrl": "https://cs.wiktionary.org/wiki/nap%C5%99%C3%ADklad",
       "partsOfSpeech": ["adverb"],
       "forms": [],
-      "synonyms": ["kupříkladu", "třeba", "příkladmo", "dejme tomu", "zejména"],
+      "synonyms": [
+        "kupříkladu",
+        "třeba",
+        "příkladmo",
+        "dejme tomu",
+        "zejména",
+        "na příklad"
+      ],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "adverb", "text": "uvozuje demonstrativní výčet" }
@@ -54302,8 +53716,8 @@
       "prompt": "nejprve",
       "sourceUrl": "https://cs.wiktionary.org/wiki/nejprve",
       "partsOfSpeech": ["adverb"],
-      "forms": ["nejprv"],
-      "synonyms": ["nejdříve", "zprvu", "ponejprv", "napřed"],
+      "forms": [],
+      "synonyms": ["nejdříve", "zprvu", "ponejprv", "napřed", "nejprv"],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "adverb", "text": "před jiným dějem" }]
     },
@@ -54311,8 +53725,8 @@
       "prompt": "zase",
       "sourceUrl": "https://cs.wiktionary.org/wiki/zase",
       "partsOfSpeech": ["adverb"],
-      "forms": ["zas", "zasej", "zaséj", "zasé"],
-      "synonyms": ["znovu", "opět", "poznovu"],
+      "forms": [],
+      "synonyms": ["znovu", "opět", "poznovu", "zas", "zasej", "zaséj", "zasé"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "adverb", "text": "vyjadřuje opakování děje" },
@@ -54337,8 +53751,8 @@
       "prompt": "tehdy",
       "sourceUrl": "https://cs.wiktionary.org/wiki/tehdy",
       "partsOfSpeech": ["adverb"],
-      "forms": ["tehda", "tehdá"],
-      "synonyms": ["tenkrát", "onehdy", "vtedy", "potom"],
+      "forms": [],
+      "synonyms": ["tenkrát", "onehdy", "vtedy", "potom", "tehda", "tehdá"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -54372,8 +53786,8 @@
       "prompt": "dneska",
       "sourceUrl": "https://cs.wiktionary.org/wiki/dneska",
       "partsOfSpeech": ["adverb"],
-      "forms": ["dnes"],
-      "synonyms": [],
+      "forms": [],
+      "synonyms": ["dnes"],
       "aspectPartners": [],
       "meanings": [
         {
@@ -54393,15 +53807,6 @@
       "meanings": [
         { "partOfSpeech": "adverb", "text": "na straně opačné k cíli pohybu" }
       ]
-    },
-    {
-      "prompt": "uprostřed",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/uprost%C5%99ed",
-      "partsOfSpeech": ["adverb"],
-      "forms": ["veprostřed", "vprostřed", "vprostředku"],
-      "synonyms": [],
-      "aspectPartners": [],
-      "meanings": [{ "partOfSpeech": "adverb", "text": "ve střední části" }]
     },
     {
       "prompt": "doprava",
@@ -54447,10 +53852,10 @@
           "text": "odvětví hospodářství zabývající se dopravou",
           "censored": [[35, 43]]
         },
-        { "partOfSpeech": "adverb", "text": "na pravou stranu" },
         {
           "partOfSpeech": "adverb",
-          "text": "ve shodě s pravicovými politickými zásadami"
+          "text": "ve shodě s pravicovými politickými zásadami",
+          "censored": [[11, 22]]
         }
       ]
     },
@@ -54458,8 +53863,8 @@
       "prompt": "vpředu",
       "sourceUrl": "https://cs.wiktionary.org/wiki/vp%C5%99edu",
       "partsOfSpeech": ["adverb"],
-      "forms": ["vepředu"],
-      "synonyms": [],
+      "forms": [],
+      "synonyms": ["vepředu"],
       "aspectPartners": [],
       "meanings": [
         { "partOfSpeech": "adverb", "text": "na straně směrem k cíli pohybu" }
@@ -54507,8 +53912,8 @@
       "prompt": "všude",
       "sourceUrl": "https://cs.wiktionary.org/wiki/v%C5%A1ude",
       "partsOfSpeech": ["adverb"],
-      "forms": ["všade", "všady", "všindy", "všaj", "všudež"],
-      "synonyms": [],
+      "forms": [],
+      "synonyms": ["všade", "všady", "všindy", "všaj", "všudež"],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "adverb", "text": "na všech místech" }]
     },
@@ -54570,8 +53975,8 @@
       "prompt": "jinak",
       "sourceUrl": "https://cs.wiktionary.org/wiki/jinak",
       "partsOfSpeech": ["adverb"],
-      "forms": ["jináč"],
-      "synonyms": ["odlišně", "ostatně", "mimoto", "na druhou stranu"],
+      "forms": [],
+      "synonyms": ["odlišně", "ostatně", "mimoto", "na druhou stranu", "jináč"],
       "aspectPartners": [],
       "meanings": [{ "partOfSpeech": "adverb", "text": "odlišným způsobem" }]
     },
@@ -54599,7 +54004,7 @@
       "prompt": "dost",
       "sourceUrl": "https://cs.wiktionary.org/wiki/dost",
       "partsOfSpeech": ["adverb"],
-      "forms": ["dosti"],
+      "forms": [],
       "synonyms": [
         "dostatečně",
         "dosti",
@@ -54627,5 +54032,5 @@
       "meanings": [{ "partOfSpeech": "adverb", "text": "málo, nemnoho" }]
     }
   ],
-  "changes": "fa2878a20955cadc"
+  "changes": "fc5aa53f7f198ebc"
 }

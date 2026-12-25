@@ -4,7 +4,7 @@ import { PARTS_OF_SPEECH } from '../../src/quizzes/word/word-facts'
 import { censor, wordFamily, wordsIn, type Corrections } from './censor'
 import type { WordChanges } from './changes'
 import { FUNCTION_WORDS, withoutParticle } from './word-family.cs'
-import { formsIn, isOutOfUse, partOfSpeech, wordsNamed, type Dictionary, type ExportEntry } from './wiktionary'
+import { formsIn, isOutOfUse, isVariant, partOfSpeech, variantsIn, wordsNamed, type Dictionary, type ExportEntry } from './wiktionary'
 
 /** How many content words a meaning must have left to be a clue. */
 const ENOUGH_WORDS = 2
@@ -58,14 +58,23 @@ export function makeDefinedWords({ words, dictionary, aspectPartnersOf, changes 
       prompt: word,
       sourceUrl: `https://cs.wiktionary.org/wiki/${encodeURIComponent(word.replace(/ /g, '_'))}`,
       partsOfSpeech: PARTS_OF_SPEECH.filter((part) => meanings.some((meaning) => meaning.partOfSpeech === part)),
-      forms: others(entries.flatMap((entry) => formsIn(entry, (form) => !isOutOfUse(form)))).filter((form) => form !== plain),
-      synonyms: others([...entries.flatMap(({ synonyms = [] }) => synonyms.flatMap((synonym) => wordsNamed(synonym.word))), ...matches.synonymsOf(word)]),
+      forms: others(entries.flatMap((entry) => formsIn(entry, (form) => !isOutOfUse(form) && !isVariant(form)))).filter((form) => form !== plain),
+      synonyms: others([...entries.flatMap((entry) => [...synonymsIn(entry, dictionary), ...variantsIn(entry)]), ...matches.synonymsOf(word)]),
       aspectPartners: others(aspectPartnersOf(word)),
       meanings,
     })
   }
   return { items, leftOut, unmatched: matches.unmatched() }
 }
+
+/**
+ * The synonyms an entry lists. The export breaks some phrases into words (`neříkat pravdu` under `lhát`); a piece is
+ * recognised only where a verb's synonym has entries, but none as a verb.
+ */
+const synonymsIn = (entry: ExportEntry, dictionary: Dictionary): string[] =>
+  (entry.synonyms ?? [])
+    .flatMap(({ word }) => wordsNamed(word))
+    .filter((word) => entry.pos !== 'verb' || word.includes(' ') || dictionary.entriesOf(word).length === 0 || dictionary.entriesOf(word).some(({ pos }) => pos === 'verb'))
 
 /** The meanings to ask `word` by, or why there are none. */
 function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, changes: Matches): Meaning[] | LeftOutReason {
@@ -125,17 +134,25 @@ const GRAMMAR_TERM =
   /sloves|přechodn|tranzitivn|singulár|plurál|množném|\bmn\.|počitateln|hromadné|pomnožné|stupňovateln|zvratn|osobně|\brodu\b|uvozuje|připojuje|vazb|způsobu|absolutně|infinitiv|\bve spojení\b|^\((místa|času|míry)\)$/
 
 /**
- * Takes the grammar note off the start of a definition: brackets with a `+`, a form of the word, a term of grammar, or
- * nothing but words such as `něco`. Any other brackets there say what the meaning is about (`(o rybách)`), so they stay.
+ * Takes the grammar notes off the start of a definition: brackets with a `+`, a form of the word, a term of grammar, or
+ * nothing but words such as `něco`. Any other brackets there say what the meaning is about (`(o rybách)`), so they stay
+ * in the text, also in front of a note.
  */
 function splitNote(definition: string, forms: ReadonlySet<string>): { note?: string; text: string } {
-  const end = closingBracket(definition)
-  if (end === undefined) return { text: definition }
-  const note = definition.slice(0, end + 1)
-  const words = wordsIn(note)
-  const isGrammar = note.includes('+') || GRAMMAR_TERM.test(note) || words.some((word) => forms.has(word)) || words.every((word) => FUNCTION_WORDS.has(word))
-  const text = definition.slice(end + 1).replace(/^[\s:,;]+/, '')
-  return isGrammar && text !== '' ? { note, text } : { text: definition }
+  const notes: string[] = []
+  const about: string[] = []
+  let rest = definition
+  for (let end = closingBracket(rest); end !== undefined; end = closingBracket(rest)) {
+    const brackets = rest.slice(0, end + 1)
+    ;(isGrammarNote(brackets, forms) ? notes : about).push(brackets)
+    rest = rest.slice(end + 1).replace(/^[\s:,;]+/, '')
+  }
+  return notes.length > 0 && rest !== '' ? { note: notes.join(' '), text: [...about, rest].join(' ') } : { text: definition }
+}
+
+function isGrammarNote(brackets: string, forms: ReadonlySet<string>): boolean {
+  const words = wordsIn(brackets)
+  return brackets.includes('+') || GRAMMAR_TERM.test(brackets) || words.some((word) => forms.has(word)) || words.every((word) => FUNCTION_WORDS.has(word))
 }
 
 /** Where the brackets that open `text` close, or undefined if it opens with none. */

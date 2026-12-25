@@ -517,17 +517,24 @@ definitions* under *Data*). Run the same command after an edit of it.
     is not given the plain verb's. One that the export lacks is left out, and the command names it. That is no error.
   - **Meanings** marked obsolete, archaic, dated, rare, dialectal or regional are left out, and so are those that only say
     which form of another word this is. The rest keep Wikislovník's order. Numbers that refer to other meanings of its
-    page (`samec psa (1)`) are taken out. Brackets at the start are a `note` if they hold a `+`, a form of the word or a
-    term of grammar, or only words such as `něco`; others (`(o rybách)`) stay in the text.
+    page (`samec psa (1)`) are taken out. Brackets at the start go into the `note` if they hold a `+`, a form of the word
+    or a term of grammar, or only words such as `něco`, all of them if there are several; others (`(o rybách)`) stay in
+    the text.
   - **Censoring** (`scripts/words/censor.ts`, and the Czech rules in `word-family.cs.ts`). A word is censored if it is a
-    form of the answer, a form of a word related to it, or has its stem of at least four letters. Two words are related
+    form of the answer, a form of a word related to it, or has its stem of at least four letters; or if the answer holds
+    the word's own stem, in a compound or after a prefix (`vysoké školy` for `vysokoškolský`, `rodič` for `prarodič`). A
+    word with a hyphen is censored whole if it is a form (`e-mailem`), and otherwise part by part. Two words are related
     if the entry of either lists the other (`zub` lists `zubař`, not the other way round). A stem of three letters counts
     with the vowel after it, which may then be any vowel (`zub-ař`, `zub-ů`). The stem of a related word counts at the
     start of a word only (`srbské` for `Srb`, by `Srbsko`). Words with a grammatical role only (`který`, `někdo`,
     `mající`) are never censored, unless they are forms of the answer.
   - **A meaning needs two content words** outside the censored parts, not counting those with a grammatical role only;
     otherwise it is dropped (`související s ___`), and so is a word with no meaning left.
-  - **Synonyms** are Wikislovník's and those written by hand. **Aspect partners** come from the English Wiktionary only,
+  - **Synonyms** are Wikislovník's and those written by hand, and the variants of the dictionary form that Wikislovník lists
+    (`veliký` for `velký`, `říci` for `říct`): such a variant is a dictionary form itself, so it is not among the `forms`,
+    but it is censored as one. The export breaks some phrases in the synonyms into words (`neříkat pravdu`). A piece is
+    dropped if a verb has it and the export knows it, but not as a verb; the others can't be told from synonyms and stay
+    (`krychlový` for `litr`). **Aspect partners** come from the English Wiktionary only,
     which keeps a reflexive verb under the plain one, so `dívat se` gets the partner of `dívat` with its particle.
   - **The changes written by hand** are in `lists/cs/vocabulary/word-quiz-changes.json`, which every run keeps to. All five
     keys are always there, with an empty list if there is nothing to say:
@@ -1037,8 +1044,9 @@ typed lists; nothing is discovered dynamically.
 - **The `github` delivery.** Add the loader, change a dataset's `delivery`, extend the test; the data files do
   not move.
 
-Other tenses, parts of speech and sources are not designed. Nor are a whole number of a noun that a source restricts
-(*volno* has no plural; #45) and a set phrase with no preposition (*velkou měrou*) in the sentence quizzes (#47).
+Other tenses are not designed, nor are other parts of speech and sources than those above: the inflection quizzes have
+only verbs and nouns, and the word quizzes only nouns, verbs, adjectives and adverbs. Nor are a whole number of a noun
+that a source restricts (*volno* has no plural; #45) and a set phrase with no preposition (*velkou měrou*) in the sentence quizzes (#47).
 prirucka's terms of reuse were reviewed in
 [`docs/research/prirucka-terms-of-reuse.md`](docs/research/prirucka-terms-of-reuse.md), which lists what is still to do.
 

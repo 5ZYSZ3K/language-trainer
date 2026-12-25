@@ -52,6 +52,12 @@ export function wordsNamed(text: string): string[] {
 export const formsIn = ({ forms = [] }: ExportEntry, keep: (form: Listed) => boolean = () => true): string[] =>
   forms.filter(keep).flatMap(({ form }) => wordsNamed(form).map(withoutParticle)).filter((form) => !form.includes(' '))
 
+/** Whether a form is a variant of the dictionary form (`veliký` of `velký`), not an inflected form. */
+export const isVariant = ({ tags = [] }: Listed): boolean => tags.includes('alternative')
+
+/** The variants of the dictionary form that an entry lists and that are in use, with their reflexive particle. */
+export const variantsIn = ({ forms = [] }: ExportEntry): string[] => forms.filter((form) => isVariant(form) && !isOutOfUse(form)).flatMap(({ form }) => wordsNamed(form))
+
 /** A word's forms in lower case, itself among them, and its participles as they sound, which more words are made of. */
 export interface WordForms {
   readonly forms: ReadonlySet<string>

@@ -59,8 +59,8 @@ silently.
 10. **Every text exists in every UI language.** A missing key is a compile error, so a new text needs both its
     `en` and its `cs` wording.
 
-The README also lists what is not designed yet: other tenses, other parts of speech, other sources, the `github`
-delivery, and a way to name the entry meant for a word with several entries. Work in those areas needs a design
+The README also lists what is not designed yet: other tenses, parts of speech and sources beyond those it describes
+(inflection has verbs and nouns; the word quizzes have adjectives and adverbs too), the `github` delivery, and a way to name the entry meant for a word with several entries. Work in those areas needs a design
 first (see `/grill-with-docs`). Don't improvise one inside a ticket.
 
 ## Use the glossary's vocabulary

@@ -30,6 +30,24 @@ describe('censoring', () => {
     expect(shown('hráč', 'člověk nehrající, hraný, hraní, nehraje')).toBe('člověk ___, ___, ___, ___')
   })
 
+  it('takes a word with a hyphen as one word if it is of the family, and otherwise part by part', () => {
+    const dictionary = dictionaryOf([entry('e-mail', 'noun', { forms: ['e-mailem'] }), entry('hudba', 'noun', { related: ['hudební'] })])
+    const blanks = (answer: string, text: string) => withBlanks(text, censor(text, wordFamily(answer, dictionary)).censored)
+    expect(blanks('e-mail', 'zpráva zaslaná e-mailem, e-mailový text')).toBe('zpráva zaslaná ___, ___ text')
+    expect(blanks('hudba', 'hudebně-literární dílo')).toBe('___-literární dílo')
+    expect(blanks('dílo', 'hudebně-literární text')).toBe('hudebně-literární text')
+  })
+
+  it('blanks a word whose stem the answer holds after a prefix of its own or in a compound', () => {
+    const text = 'rodič rodičů, vysoké školy, hodný politování, má vychování'
+    expect(shown('prarodič', text)).toBe('___ ___, vysoké školy, hodný politování, má vychování')
+    expect(shown('vysokoškolský', text)).toBe('rodič rodičů, ___ ___, hodný politování, má vychování')
+    expect(shown('politováníhodný', text)).toBe('rodič rodičů, vysoké školy, ___ ___, má vychování')
+    expect(shown('nevychovaný', text)).toBe('rodič rodičů, vysoké školy, hodný politování, má ___')
+    expect(shown('vysavač', 'přístroj k vysávání')).toBe('přístroj k ___')
+    expect(shown('Novozélanďan', 'obyvatel Nového Zélandu')).toBe('obyvatel Nového ___')
+  })
+
   it('blanks the words with the stem of the answer', () => {
     expect(shown('zubař', 'lékař zubů')).toBe('lékař ___')
   })

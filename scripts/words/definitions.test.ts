@@ -90,6 +90,27 @@ describe('the items of words from definitions', () => {
     ])
   })
 
+  it('have all the grammar notes that lead a definition in the note', () => {
+    const senses = ['(nepřechodné nebo) (trpět + něčím) snášet velkou bolest', '(v trpném rodu) (být trpěn) (o lidech) snášet velkou nouzi', '(o strojích) (trpět + něčím) často se kazit']
+    expect(only(['trpět'], [entry('trpět', 'verb', { senses, forms: ['trpěn'] })]).meanings).toEqual([
+      { partOfSpeech: 'verb', note: '(nepřechodné nebo) (trpět + něčím)', text: 'snášet velkou bolest' },
+      { partOfSpeech: 'verb', note: '(v trpném rodu) (být trpěn)', text: '(o lidech) snášet velkou nouzi' },
+      { partOfSpeech: 'verb', note: '(trpět + něčím)', text: '(o strojích) často se kazit' },
+    ])
+  })
+
+  it('have a variant of the dictionary form among the synonyms, censored as a form of the answer', () => {
+    const velky = entry('velký', 'adj', { senses: ['veliký co do rozměrů a váhy'], forms: ['veliký[alternative]', 'velikej[alternative,dialectal]', 'velká'], synonyms: ['rozměrný'] })
+    expect(only(['velký'], [velky])).toMatchObject({ forms: ['velká'], synonyms: ['rozměrný', 'veliký'], meanings: [{ censored: [[0, 6]] }] })
+    const vratit = entry('vrátit se', 'verb', { senses: ['přijít znovu na totéž místo'], forms: ['vrátiti se[alternative]', 'vrátím se'] })
+    expect(only(['vrátit se'], [vratit])).toMatchObject({ forms: ['vrátím'], synonyms: ['vrátiti se'] })
+  })
+
+  it('have no synonym of a verb that the export knows, but not as a verb: it is a piece of a phrase', () => {
+    const lhat = entry('lhát', 'verb', { senses: ['říkat vědomě něco nesprávného'], synonyms: ['neříkat', 'pravdu', 'klamat'] })
+    expect(only(['lhát'], [lhat, entry('pravdu', 'noun'), entry('klamat', 'verb')]).synonyms).toEqual(['neříkat', 'klamat'])
+  })
+
   it('have a text without references to the other meanings of the page', () => {
     expect(texts(['mléko'], [entry('mléko', 'noun', { senses: ['druh nápoje (1) [2], [3] z kravína (asi 20) , teplý'] })])).toEqual(['druh nápoje z kravína (asi 20), teplý'])
   })

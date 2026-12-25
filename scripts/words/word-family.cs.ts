@@ -65,7 +65,7 @@ export const soundsOf = (word: string): readonly [string, string] => [sound(word
 
 const SUFFIXES = `a e ě o y i u á é í ý
   ovat ávat ívat ývat nout at át it ít et ět ovávat
-  ost ství ctví stvo ista istka ismus izmus ník nice nictví ář ař ářka ařka ák ek ík ka ko ina ení ání ění tel telka an ec ce ček čka ečka ička ovna árna írna iště isko ie ium um us
+  ost ství ctví stvo ista istka ismus izmus ník nice nictví ář ař ářka ařka ač ačka ák ek ík ka ko ina ení ání ění tel telka an ec ce ček čka ečka ička ovna árna írna iště isko ie ium um us
   ový ný ní ský cký ivý avý ený aný itý ovaný ovní ající ující ící ější ově ně sky cky ivě avě eně aně itě`
   .split(/\s+/)
   .sort((a, b) => b.length - a.length)
@@ -104,6 +104,20 @@ export const startsWithStem = (word: string, { sounds, open }: Stem): boolean =>
 export function hasStem(word: string, stem: Stem): boolean {
   const lower = word.toLowerCase()
   return (stem.open ? ['', 'ne', 'nej'] : ['', ...PREFIXES]).some((prefix) => lower.startsWith(prefix) && startsWithStem(lower.slice(prefix.length), stem))
+}
+
+/** Endings that a word may have in a definition, but not in its dictionary form. */
+const INFLECTED_ENDING = /(ého|ému|ých|ými|ým|ém|ímu|ího|ích|ími|ím|ou|ům|ách|ech|ami|emi|em|ovi|ů)$/
+
+/**
+ * Whether `answer` holds the stem of `word`, with a prefix or the rest of a compound around it (`rodič` in `prarodič`,
+ * `škola` in `vysokoškolský`). A stem of three letters is too short to count anywhere in a word.
+ */
+export function holdsStem(answer: string, word: string): boolean {
+  const lower = word.toLowerCase()
+  const bare = lower.replace(INFLECTED_ENDING, '')
+  const stem = stemOf(bare.length >= SHORTEST ? bare : lower)
+  return stem !== undefined && !stem.open && soundsOf(answer.toLowerCase()).some((sounded, i) => sounded.includes(stem.sounds[i]!))
 }
 
 /** The endings an adjective made of a participle has, and the noun's (`hraný`, `hrající`, `hraní`), as they sound. */
