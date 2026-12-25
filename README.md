@@ -1,9 +1,9 @@
 # Language trainer
 
-A small, backendless website for practising how words inflect in a foreign language. Today it has seven quizzes,
+A small, backendless website for practising how words inflect in a foreign language. Today it has eight quizzes,
 all for Czech. Two have data from the [Internetová jazyková příručka](https://prirucka.ujc.cas.cz/): present-tense
 verb conjugation and noun declension; each round shows one random word, you type its forms and check them cell by
-cell (or all at once). The other five follow the site's own rules (an *unverified* source, and the page says so):
+cell (or all at once). Five follow the site's own rules (an *unverified* source, and the page says so):
 numerals asks you to write a random number in words and accepts every version those rules allow; adjectives with
 nouns shows a sentence such as `Pomáháme ___ ___.` with an adjective and a noun in their base forms, which you type
 together in the case the verb asks for; demonstratives with nouns does the same with the demonstrative pronoun
@@ -11,13 +11,15 @@ together in the case the verb asks for; demonstratives with nouns does the same 
 a noun, `Pomáhám advokátovi.`, then the same sentence with a field in the noun's place, `Pomáhám ___.`, for the
 personal pronoun that replaces it (`mu`); and possessives with nouns does what demonstratives with nouns does with
 a possessive pronoun (`můj`, `tvůj` or `svůj`) in the demonstrative's place (`Mluvím o svém advokátovi.`). The
+eighth asks for the word itself: words from definitions shows the meanings of a word, taken from Wikislovník (the
+Czech Wiktionary, *unverified* too), with whatever would give the word away blanked, and you type the word. The
 scores are kept in your browser.
 
 It is built to be hosted as a GitHub Pages project page from the `gh-pages` branch of
 <https://github.com/5ZYSZ3K/language-trainer> (default URL: <https://5zysz3k.github.io/language-trainer/>). The
 architecture lets other quiz types, other learned languages and other data sources be added without touching
 what exists (see *Adding things later*). The page draws a selector for whatever there is a choice of: today one
-dropdown under the heading with the seven quizzes grouped by source, and a language dropdown as soon as a second
+dropdown under the heading with the eight quizzes grouped by source, and a language dropdown as soon as a second
 learned language exists.
 
 ## Words used in this repository
@@ -27,11 +29,11 @@ cell, adapter and the rest) are defined in [GLOSSARY.md](GLOSSARY.md). The ids b
 languages `en`, `cs`; sources `prirucka` (trusted), `language-trainer`, the site's own rules (unverified), and
 `wiktionary`, Wikislovník (unverified, CC BY-SA 4.0); quiz
 types `verb-present-tense`, `noun-declension`, `numerals`, `adjective-noun-declension`,
-`demonstrative-noun-declension`, `personal-pronoun-declension`, `possessive-noun-declension`. A quiz type's id is
-permanent: it is part of the score key, and the data file name where its dataset has a file, and a removed quiz type's
-id is never used again. A removed source's id is never used again either. A dataset is one JSON file, unless it is
-joined ([ADR 1](docs/adr/0001-joined-datasets-have-no-file.md)); an adapter is build-time code in `scraper/`, and a
-join is part of the page, in `src/`.
+`demonstrative-noun-declension`, `personal-pronoun-declension`, `possessive-noun-declension`,
+`word-from-definitions`. A quiz type's id is permanent: it is part of the score key, and the data file name where its
+dataset has a file, and a removed quiz type's id is never used again. A removed source's id is never used again either.
+A dataset is one JSON file, unless it is joined ([ADR 1](docs/adr/0001-joined-datasets-have-no-file.md)); an adapter is
+build-time code in `scraper/`, and a join is part of the page, in `src/`.
 
 ## How it works
 
@@ -878,6 +880,14 @@ src/
                around the quiz's own view of its round, mountTwoFieldSentenceQuiz, the page with the view of two fields,
                twoFieldView, with the noun quiz's explanation dialog, answerLineNodes, which draws what a checked field
                shows for that view and for personal pronouns', and formExplainButton, the ⓘ after a form's chips;
+               filter-dialog.ts); word-from-definitions is a word quiz: its contract (items.ts), its page without the
+               DOM, which makes the clue of the word's meanings (page.ts, pure and tested), and its mount with its view
+               of the clue and the result (mount.ts); word is not a quiz type: it holds what the word quizzes share:
+               the facts of a word and their checks (word-facts.ts), the near answers (near-answers.ts), the filter of
+               parts of speech (filter.ts), the blanks in a clue (blank.ts) and the page without its DOM (word-page.ts:
+               WordRoundPage, the round with its one try, the filter, and `rightAnswers`, which a quiz overrides to
+               take more than the dictionary form), all pure and tested, the texts both have (texts.ts, joined with the
+               quiz's own), and the DOM that draws the page around the quiz's own view (word-mount.ts,
                filter-dialog.ts)
   datasets/    the pool (language, source, quiz type), the dataset file's envelope, what a join is (join.ts), the
                joins (registry in joins.ts) and the loader, which imports a dataset's file or runs its join (load.ts)
@@ -970,6 +980,12 @@ typed lists; nothing is discovered dynamically.
   the vocative, by the lookups of its word in a form, one per pronoun or position), `adjectives`, the check of its
   adjective list, and `warnings`, what it warns about beyond the gaps of the cases (the gaps of the positions of
   personal pronouns, the adjectives that fit no noun or name one for nothing).
+- **A word quiz** (see the glossary) is such a quiz type built from what the word quizzes share, in
+  `src/quizzes/word/`, never from another word quiz's folder. Its item extends `WordFacts` and its contract starts with
+  `wordFactsProblems` (word-facts.ts). Its page extends `WordRoundPage` with its clue and, if it takes more than the
+  dictionary form, `rightAnswers`; its texts are `wordTexts` joined with its own, which have `near.other-form`, the reply
+  to a form it does not take; and its mount hands the page, its translator and its view (the clue, and the result shown
+  after the check) to `mountWordRounds`.
 - **A category** (see the glossary). Add its id to `CATEGORIES` (`src/quizzes/sentence/categories.ts`) and its row to
   the table in *Data*: a test compares the two. No other code and no test changes: the contracts and `check-data` then
   accept the id in a noun's `categories`, a governing verb's and an adjective's, the tests read the categories from
@@ -1427,6 +1443,40 @@ prirucka's terms of reuse were reviewed in
 - Scores, per pool: pronoun forms correct / checked, noun forms correct / checked, sentences fully correct /
   completed. A skipped sentence counts only the fields it checked, and is not completed.
 - The source is the site's own rules (the pronoun forms are its table's), so the unverified warning is shown.
+
+### Words from definitions
+
+- A random word each round, never the same one twice in a row (unless there is only one). In place of the word the page
+  shows its clue: its meanings, numbered, in Wikislovník's order, with the censored parts as `___`. The first five are
+  shown, the rest behind "Show all". Nothing else is said about the word: no part of speech, gender, aspect, first
+  letter or length, and the grammar note some meanings begin with is left out.
+- Type the word in one field; the matching rules, the special-character buttons and the typing shortcuts work as for
+  verbs. A reflexive verb is typed with its particle (`bát se`). Enter or Check checks it.
+- **Near answers** are not scored and leave the round open, as many times as needed. The field turns amber and a line
+  under it says what is close, with the word typed. A word that is several of these gets the first reply that fits, in
+  this order, and the right word is right whatever else it is:
+  1. a reflexive verb without its particle (`bát`): right verb, but the particle is missing;
+  2. the verb's aspect partner: right verb, other aspect;
+  3. another form of the word (`myši`), a reflexive verb's with or without its particle (`bojím se`, `bojím`): right
+     word, but the dictionary form is wanted;
+  4. a synonym: it fits too, but another word is meant.
+- **There is one try.** Any other answer is wrong at once, and so is an empty field, which is the way to see the answer.
+  After the check, right or wrong, the word is shown under the field, and below the buttons, in place of the clue, a link
+  to the word's entry and all of its meanings in full, with their grammar notes. Before the check neither the word nor
+  the link is anywhere in the page.
+- Until the check, Check is the highlighted button and the other one reads "Skip" (another word, this one unanswered and
+  not scored). After it, Check is disabled and the highlighted one is "Next word", which Enter presses too, wherever in
+  the exercise the focus is, except on the link.
+- **Filters.** The Filters button opens a dialog with four checkboxes: nouns, verbs, adjectives and adverbs, all ticked
+  at first. A word is drawn if one of its parts of speech is ticked, and the clue has only the meanings of the ticked
+  ones: with only nouns ticked, `kout` shows the corner and not the forging. After the check all its meanings are shown.
+  Closing the dialog (Done, Esc, a click outside) applies the choice, if anything changed: if the word on the page is
+  left out, another one is drawn; otherwise the round goes on, with its clue brought up to date. With nothing ticked the
+  page says *The current filters leave nothing to ask for.* The choice is remembered per pool in `localStorage` under
+  `settings`.
+- There is no *Go to*: it would mean typing the answer.
+- Switching the UI language keeps the round, and what is typed.
+- Scores: words correct / checked, per pool.
 
 ### All quizzes
 

@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest'
+import type { PartOfSpeech } from '../word/word-facts'
+import type { DefinedWord } from './items'
+import { DefinitionsPage } from './page'
+import { hlava, kout, maminka } from './test-support'
+
+/** A page over `items`, started, on the first word the filter lets through. */
+function pageOf(items: readonly DefinedWord[], ...ticked: PartOfSpeech[]) {
+  const page = new DefinitionsPage({
+    items,
+    settings: { get: () => (ticked.length > 0 ? { partsOfSpeech: ticked } : undefined), set: () => {} },
+    record: () => {},
+    random: () => 0,
+  })
+  page.start()
+  return page
+}
+
+describe('the clue', () => {
+  it('is the word’s meanings in their order, the censored parts blanked and the notes left out', () => {
+    const page = pageOf([kout])
+    expect(page.clue).toEqual(['místo, kde se stýkají dvě stěny', 'tvarovat žhavý kov ___', 'odlehlá krajina'])
+    expect(page.clueCount).toBe(3)
+  })
+
+  it('is only the meanings of the ticked parts of speech: with only nouns ticked, kout is the corner and not the forging', () => {
+    expect(pageOf([kout], 'noun').clue).toEqual(['místo, kde se stýkají dvě stěny', 'odlehlá krajina'])
+    expect(pageOf([kout], 'verb', 'adverb').clue).toEqual(['tvarovat žhavý kov ___'])
+  })
+
+  it('follows a filter change that keeps the word, in the same round', () => {
+    const page = pageOf([kout, maminka])
+    expect(page.applyFilter(new Set(['verb']))).toBe(false)
+    expect(page.clue).toEqual(['tvarovat žhavý kov ___'])
+    page.check('kout')
+    expect(page.state).toBe('correct')
+  })
+
+  it('is the first five of more meanings, and all of them after "Show all"', () => {
+    const page = pageOf([hlava])
+    expect(page.clue).toEqual(['část těla', 'přední konec', 'vedoucí osoba', 'rozum', 'část knihy'])
+    expect(page).toMatchObject({ clueCount: 7, hasMore: true, expanded: false })
+    page.toggleAll()
+    expect(page.clue).toHaveLength(7)
+    expect(page.expanded).toBe(true)
+    page.toggleAll()
+    expect(page.clue).toHaveLength(5)
+  })
+
+  it('has no "Show all" for five meanings or fewer', () => {
+    expect(pageOf([kout]).hasMore).toBe(false)
+    expect(pageOf([{ ...hlava, meanings: hlava.meanings.slice(0, 5) }]).hasMore).toBe(false)
+  })
+
+  it('starts each round with the first five', () => {
+    const page = pageOf([hlava])
+    page.toggleAll()
+    page.start()
+    expect(page.expanded).toBe(false)
+  })
+
+  it('is empty when the filter leaves nothing to ask', () => {
+    expect(pageOf([kout], 'adverb')).toMatchObject({ asking: false, clue: [], clueCount: 0, hasMore: false })
+  })
+})
+
+describe('the meanings in full', () => {
+  it('are there only after the check, right or wrong, but not after a near answer', () => {
+    const page = pageOf([maminka])
+    expect(page.meanings).toEqual([])
+    page.check('matka')
+    expect(page.meanings).toEqual([])
+    page.check('')
+    expect(page.meanings).toEqual([{ text: 'žena, která má dítě' }])
+  })
+
+  it('are all of the word’s, those of the parts of speech not ticked too, uncensored and with their notes', () => {
+    const page = pageOf([kout], 'noun')
+    page.check('kout')
+    expect(page.meanings).toEqual([
+      { text: 'místo, kde se stýkají dvě stěny' },
+      { note: '(kout + akuzativ)', text: 'tvarovat žhavý kov kováním' },
+      { text: 'odlehlá krajina' },
+    ])
+  })
+})
