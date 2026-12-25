@@ -24,7 +24,7 @@ export interface Source {
     /** Quiz type id. */
     readonly quizType: string
     readonly delivery: Delivery
-    /** True: no adapter exists or is needed; the dataset is written by hand, or joined. */
+    /** True: no adapter exists or is needed; the dataset is written by hand, made from exports by a command, or joined. */
     readonly manual?: boolean
   }[]
 }

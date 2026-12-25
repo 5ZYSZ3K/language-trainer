@@ -4,7 +4,7 @@
  * Validates the committed datasets in data/ against the registries, so that a broken or empty site is never
  * built, and therefore never published; then the side files in source-material/ against their datasets; then the inputs
  * of every joined dataset, which has no file, and the items its join makes of them (scripts/joins), since the page runs
- * the same join and checks nothing. Lists every problem, then exits 1.
+ * the same join and checks nothing; then the changes to the word quizzes written by hand (scripts/words/check.ts). Lists every problem, then exits 1.
  * What the check of a join only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that fits no noun or names
  * nouns its categories already fit) is listed too, each distinct warning once, and is no problem: with nothing else
  * wrong, it says `Data OK` and exits 0.
@@ -22,6 +22,7 @@ import { SOURCES, type Source } from '../src/sources'
 import type { Delivery } from '../src/sources/source'
 import { JOIN_CHECKS } from './joins'
 import { contractProblems, readFilesBelow, readJoinInputs, warningLines, type JoinCheck, type JoinFiles } from './joins/check'
+import { WORD_CHECKS, type WordCheck } from './words/check'
 
 export interface DataRegistries {
   readonly sources: readonly Source[]
@@ -41,7 +42,8 @@ export interface DataCheck {
  * a dataset provided with `bundled` delivery has no file, or one with `joined` delivery has one; a dataset's quiz type is
  * not registered; a file is not provided by any source; a file's
  * envelope (language, source, quiz type) does not match its location; an item violates its quiz type's
- * contract, or repeats the key (`keyOf`) of an earlier item of its file; or no dataset holds any item at all (an
+ * contract, or repeats the key (`keyOf`) of an earlier item of its file; a source with a licence has no notice of it
+ * beside its datasets; or no dataset holds any item at all (an
  * empty site). A dataset with zero items is valid.
  */
 export function checkData({ sources, quizTypes }: DataRegistries, files: Readonly<Record<string, string>>): DataCheck {
@@ -63,8 +65,16 @@ export function checkData({ sources, quizTypes }: DataRegistries, files: Readonl
     }
   }
 
+  const notices = new Map(
+    [...provided.values()].filter(({ source, delivery }) => source.license && delivery === 'bundled').map(({ language, source }) => [noticePath(language, source), source]),
+  )
+  for (const [path, source] of notices) {
+    if (!files[path]?.trim()) problems.push(`data/${path}: missing, but the data of ${source.id} is under ${source.license?.name}, which asks for a notice`)
+  }
+
   let items = 0
   for (const path of Object.keys(files).sort()) {
+    if (notices.has(path)) continue
     const where = `data/${path}`
     const entry = provided.get(path)
     if (!entry) {
@@ -92,6 +102,9 @@ export function checkData({ sources, quizTypes }: DataRegistries, files: Readonl
   if (items === 0) problems.push('no dataset holds any item, so the site would be empty. Run: npm run scrape:cs:verbs or npm run scrape:cs:nouns')
   return { problems, items }
 }
+
+/** The notice beside a source's datasets, below data/: where the text comes from, how it was changed and its licence. */
+const noticePath = (language: string, source: Source): string => `${language}/${source.id}/LICENSE.md`
 
 /**
  * The parsed file, a dataset or a side file, once its envelope and item list have been checked: undefined, with the
@@ -298,6 +311,8 @@ export interface CheckDataOptions {
   readonly root: string
   readonly registries: DataRegistries
   readonly checks: readonly JoinCheck[]
+  /** The checks of the word quizzes' files written by hand. */
+  readonly wordChecks: readonly WordCheck[]
   /** Prints a line that is no error: `Data OK`, and what the joins only warn about. */
   readonly log: (line: string) => void
   /** Prints a line of a check that fails: its problems. */
@@ -305,23 +320,24 @@ export interface CheckDataOptions {
 }
 
 /**
- * Runs the three checks (see checkData, checkSourceMaterial, checkJoins) over the repository at `root`. Gives the exit
+ * Runs the checks (see checkData, checkSourceMaterial, checkJoins, WordCheck) over the repository at `root`. Gives the exit
  * code: 0 with `Data OK` and its counts, or 1 with every problem listed. What the joins only warn about is listed after
  * that, each distinct warning once, and never changes the exit code.
  */
-export async function runCheckData({ root, registries, checks, log, error }: CheckDataOptions): Promise<number> {
+export async function runCheckData({ root, registries, checks, wordChecks, log, error }: CheckDataOptions): Promise<number> {
   const files = await readDataFiles(join(root, 'data'))
   const sideFiles = await readDataFiles(join(root, 'source-material'))
   const lists = await readFilesBelow(join(root, 'lists'), checks.flatMap((entry) => entry.join.lists))
   const data = checkData(registries, files)
   const material = checkSourceMaterial(registries, files, sideFiles)
   const joined = checkJoins(checks, { data: files, lists })
-  const problems = [...data.problems, ...material.problems, ...joined.problems]
+  const words = await Promise.all(wordChecks.map(async ({ lists: paths, check }) => check({ data: files, lists: await readFilesBelow(join(root, 'lists'), paths) })))
+  const problems = [...data.problems, ...material.problems, ...joined.problems, ...words.flat()]
   if (problems.length > 0) {
     error(`Data check failed, ${problems.length} problem(s):`)
     for (const problem of problems) error(`  - ${problem}`)
   } else {
-    const counts = `${data.items} items in ${Object.keys(files).length} dataset file(s), ${joined.items} items in ${checks.length} joined dataset(s)`
+    const counts = `${data.items} items in ${Object.keys(files).filter((path) => path.endsWith('.json')).length} dataset file(s), ${joined.items} items in ${checks.length} joined dataset(s)`
     log(`Data OK: ${counts}, ${material.files} source-material file(s).`)
   }
   for (const line of warningLines(joined.warnings)) log(line)
@@ -334,6 +350,7 @@ if (isEntryPoint) {
     root: resolve(dirname(fileURLToPath(import.meta.url)), '..'),
     registries: { sources: SOURCES, quizTypes: QUIZ_TYPES },
     checks: JOIN_CHECKS,
+    wordChecks: WORD_CHECKS,
     log: (line) => console.log(line),
     error: (line) => console.error(line),
   })

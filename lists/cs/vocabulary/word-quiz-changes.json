@@ -1,0 +1,13 @@
+{
+  "excludedWords": ["být", "mít", "moct"],
+  "excludedMeanings": [],
+  "excludedSentences": [],
+  "censoring": [{ "word": "pošta", "keep": ["poskytováním"] }],
+  "synonyms": [
+    { "word": "maminka", "add": ["matka"] },
+    { "word": "tancovat", "add": ["tančit"] },
+    { "word": "ohromný", "add": ["velký"] },
+    { "word": "napsaný", "add": ["psaný"] },
+    { "word": "muž", "add": ["člověk"] }
+  ]
+}

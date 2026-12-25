@@ -1,0 +1,138 @@
+/** What the two Wiktionary exports say, as wiktextract writes them: the parts that the word quizzes read. */
+import { isRecord } from '../../src/core/is-record'
+import type { PartOfSpeech } from '../../src/quizzes/word/word-facts'
+import { particleOf, soundsOf, withoutParticle } from './word-family.cs'
+
+/** A word that an entry lists, or one of its forms, with the export's tags; `raw_tags` are those it could not translate. */
+interface Listed {
+  readonly tags?: readonly string[]
+  readonly raw_tags?: readonly string[]
+}
+
+/** An entry of an export: one part of speech of one spelling. */
+export interface ExportEntry {
+  readonly word: string
+  readonly lang_code: string
+  readonly pos: string
+  readonly senses?: readonly (Listed & { readonly glosses?: readonly string[]; readonly form_of?: readonly unknown[] })[]
+  readonly forms?: readonly (Listed & { readonly form: string })[]
+  readonly related?: readonly (Listed & { readonly word: string })[]
+  readonly synonyms?: readonly (Listed & { readonly word: string })[]
+}
+
+/** A line of an export, or undefined if it is no Czech entry. Some lines are redirects, which have no language. */
+export const czechEntry = (value: unknown): ExportEntry | undefined =>
+  isRecord(value) && value.lang_code === 'cs' && typeof value.word === 'string' ? (value as unknown as ExportEntry) : undefined
+
+const PART_OF_SPEECH: Readonly<Record<string, PartOfSpeech>> = { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb' }
+
+/** The word quizzes' part of speech of an entry, or undefined if it has another one. */
+export const partOfSpeech = ({ pos }: ExportEntry): PartOfSpeech | undefined => PART_OF_SPEECH[pos]
+
+const DROPPED_TAGS = new Set(['obsolete', 'archaic', 'dated', 'outdated', 'rare', 'uncommon', 'dialectal', 'regional'])
+const DROPPED_LABELS = /řidčeji|řídce|zřídka|zastar|nářeč|hantec|^dříve$|^v okolí /
+
+/** Whether a meaning or a form is marked obsolete, archaic, dated, rare, dialectal or regional. */
+export const isOutOfUse = ({ tags = [], raw_tags = [] }: Listed): boolean =>
+  tags.some((tag) => DROPPED_TAGS.has(tag)) || raw_tags.some((label) => DROPPED_LABELS.test(label))
+
+/**
+ * The words that a field of an export names: `kameni / kamenu` names two, `koukat (se)` is `koukat` or `koukat se`.
+ * Footnote marks are taken off, and what is no word (a sign, an abbreviation, a note, half a word such as `staro-`) is left out.
+ */
+export function wordsNamed(text: string): string[] {
+  return text
+    .split(/\s*[/,]\s*/)
+    .flatMap((part) => (/ \((se|si)\)$/.test(part) ? [part.replace(/ \(.*$/, ''), part.replace(/[()]/g, '')] : [part]))
+    .map((part) => part.replace(/[*^†]/g, '').trim())
+    .filter((part) => /^\p{L}[\p{L}\p{M} -]*\p{L}$/u.test(part))
+}
+
+/** The forms an entry lists that are one word, without their reflexive particle. */
+export const formsIn = ({ forms = [] }: ExportEntry, keep: (form: Listed) => boolean = () => true): string[] =>
+  forms.filter(keep).flatMap(({ form }) => wordsNamed(form).map(withoutParticle)).filter((form) => !form.includes(' '))
+
+/** A word's forms in lower case, itself among them, and its participles as they sound, which more words are made of. */
+export interface WordForms {
+  readonly forms: ReadonlySet<string>
+  readonly participles: ReadonlySet<string>
+}
+
+/** The Czech entries of the Czech export. */
+export interface Dictionary {
+  /** The entries of a spelling, in the export's order. */
+  entriesOf(word: string): readonly ExportEntry[]
+  formsOf(word: string): WordForms
+  /** The words related to `word`, in its own entry or in theirs, without the phrases. */
+  relatedTo(word: string): readonly string[]
+}
+
+export function dictionaryOf(entries: Iterable<ExportEntry>): Dictionary {
+  const bySpelling = new Map<string, ExportEntry[]>()
+  const related = new Map<string, Set<string>>()
+  const add = <Value>(map: Map<string, Set<Value>>, key: string, value: Value) => void (map.get(key)?.add(value) ?? map.set(key, new Set([value])))
+
+  for (const entry of entries) {
+    const same = bySpelling.get(entry.word)
+    if (same) same.push(entry)
+    else bySpelling.set(entry.word, [entry])
+    if (partOfSpeech(entry) === undefined) continue
+    for (const { word } of entry.related ?? []) {
+      if (!isOneWord(word)) continue
+      add(related, entry.word, word)
+      add(related, word, entry.word)
+    }
+  }
+
+  const known = new Map<string, WordForms>()
+  const entriesOf = (word: string) => bySpelling.get(word) ?? []
+  return {
+    entriesOf,
+    relatedTo: (word) => [...(related.get(word) ?? [])],
+    formsOf(word) {
+      const found = known.get(word) ?? wordForms(word, entriesOf(word))
+      known.set(word, found)
+      return found
+    },
+  }
+}
+
+const isOneWord = (word: string): boolean => /^\p{L}[\p{L}\p{M}]+$/u.test(withoutParticle(word))
+
+function wordForms(word: string, entries: readonly ExportEntry[]): WordForms {
+  const isParticiple = ({ tags = [] }: Listed) => (tags.includes('participle') && tags.includes('passive')) || tags.includes('transgressive')
+  return {
+    forms: new Set([withoutParticle(word), ...entries.flatMap((entry) => formsIn(entry))].map((form) => form.toLowerCase())),
+    // Only the transgressive in `-íc` makes an adjective, and a participle needs its `n` or `t`.
+    participles: new Set(entries.flatMap((entry) => formsIn(entry, isParticiple)).filter((form) => /(íc|[nt])$/.test(form)).map((form) => soundsOf(form.toLowerCase())[0])),
+  }
+}
+
+/** The parts of a verb's entry in the English export that name its aspect partners. */
+export type AspectEntry = Pick<ExportEntry, 'word' | 'pos' | 'forms' | 'senses'>
+
+/**
+ * The aspect partners of each verb of the English export. It keeps a reflexive verb under the plain one, so `dívat se`
+ * gets the partner of `dívat` with its own particle, `podívat se`. An entry whose every sense is reflexive says nothing
+ * of the plain verb.
+ */
+export function aspectPartnersOf(entries: Iterable<AspectEntry>): (verb: string) => string[] {
+  const partners = new Map<string, { verbs: string[]; reflexiveOnly: boolean }[]>()
+  for (const { word, pos, forms = [], senses = [] } of entries) {
+    if (pos !== 'verb') continue
+    const verbs = forms
+      .filter((form) => form.tags?.some((tag) => tag === 'perfective' || tag === 'imperfective') && !isOutOfUse(form))
+      .flatMap(({ form }) => wordsNamed(form))
+      .filter((verb) => !withoutParticle(verb).includes(' '))
+    if (verbs.length === 0) continue
+    const reflexiveOnly = senses.length > 0 && senses.every(({ tags }) => tags?.includes('reflexive'))
+    partners.set(word, [...(partners.get(word) ?? []), { verbs, reflexiveOnly }])
+  }
+  return (verb) => {
+    const particle = particleOf(verb)
+    const own = partners.get(verb)?.filter((entry) => particle !== '' || !entry.reflexiveOnly)
+    const plain = particle === '' ? [] : (partners.get(withoutParticle(verb)) ?? [])
+    const found = own?.flatMap(({ verbs }) => verbs) ?? plain.flatMap(({ verbs }) => verbs.map((partner) => withoutParticle(partner) + particle))
+    return [...new Set(found)].filter((partner) => partner !== verb)
+  }
+}

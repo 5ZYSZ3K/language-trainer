@@ -5,6 +5,7 @@ dist/
 .scrape.lock
 .scrape-data.tmp
 .prune-list.tmp
+.word-data.tmp
 # The source's own texts, which may not be republished: see docs/research/prirucka-terms-of-reuse.md
 /source-material/
 # The exports the word quizzes are made from: large, and published by their sources

@@ -8,6 +8,7 @@ import { SOURCES, type Source } from '../src/sources'
 import { checkData, checkJoins, checkSourceMaterial, readDataFiles, runCheckData } from './check-data'
 import { JOIN_CHECKS } from './joins'
 import type { JoinCheck } from './joins/check'
+import { WORD_CHECKS, type WordCheck } from './words/check'
 
 /** A made-up quiz type whose items are `{ n: number }`, so that these tests do not depend on a real contract. */
 const numbers: QuizType<unknown> = {
@@ -76,6 +77,15 @@ describe('checkData', () => {
     expect(text).toMatch(/data\/cs\/beta\/numbers\.json.*not provided by any source/)
     expect(text).toMatch(/data\/cs\/alpha\/notes\.txt.*not provided by any source/)
     expect(text).toMatch(/data\/stray\.json.*not provided by any source/)
+  })
+
+  it('wants the notice of a source with a licence beside its datasets, and takes it for no dataset', () => {
+    const licensed = { ...registries, sources: registries.sources.map((alpha) => ({ ...alpha, license: { name: 'CC BY-SA 4.0' } })) }
+    const files = { [OK_PATH]: file([{ n: 1 }]), 'cs/alpha/LICENSE.md': 'where it comes from' }
+    expect(run(files, licensed)).toEqual({ problems: [], items: 1 })
+    expect(run({ [OK_PATH]: file([{ n: 1 }]) }, licensed).problems).toEqual(['data/cs/alpha/LICENSE.md: missing, but the data of alpha is under CC BY-SA 4.0, which asks for a notice'])
+    expect(run({ ...files, 'cs/alpha/LICENSE.md': ' ' }, licensed).problems).toHaveLength(1)
+    expect(run(files).problems).toEqual(['data/cs/alpha/LICENSE.md: not provided by any source'])
   })
 
   it.each([
@@ -349,9 +359,9 @@ describe('runCheckData', () => {
     }
   }
   /** What it printed, in order, each line after the stream it went to (`out` for `log`, `err` for `error`), and its exit code. */
-  const run = async (checks: readonly JoinCheck[], regs = registries) => {
+  const run = async (checks: readonly JoinCheck[], regs = registries, wordChecks: readonly WordCheck[] = []) => {
     const lines: string[] = []
-    const code = await runCheckData({ root, registries: regs, checks, log: (line) => lines.push(`out ${line}`), error: (line) => lines.push(`err ${line}`) })
+    const code = await runCheckData({ root, registries: regs, checks, wordChecks, log: (line) => lines.push(`out ${line}`), error: (line) => lines.push(`err ${line}`) })
     return { code, lines }
   }
 
@@ -380,6 +390,12 @@ describe('runCheckData', () => {
         'err   - cs/beta/numbers cannot be joined: "x" is not a number',
       ],
     })
+  })
+
+  it('lists the problems of the checks of the word quizzes, which read the data and their own lists', async () => {
+    await withList('[1]')
+    const words: WordCheck = { lists: ['cs/numbers.json'], check: ({ data, lists }) => [`${Object.keys(data).join()} and ${lists['cs/numbers.json']}`] }
+    expect(await run([], registries, [words])).toEqual({ code: 1, lines: ['err Data check failed, 1 problem(s):', `err   - ${OK_PATH} and [1]`] })
   })
 
   it('lists what the checks of the joins only warn about after Data OK, each distinct warning once, and exits 0 all the same', async () => {
@@ -414,6 +430,7 @@ describe('runCheckData, on the committed data', () => {
       root: resolve(dirname(fileURLToPath(import.meta.url)), '..'),
       registries: { sources: SOURCES, quizTypes: QUIZ_TYPES },
       checks: JOIN_CHECKS,
+      wordChecks: WORD_CHECKS,
       log: (line) => lines.push(`out ${line}`),
       error: (line) => lines.push(`err ${line}`),
     })
