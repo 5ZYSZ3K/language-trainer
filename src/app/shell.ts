@@ -6,7 +6,7 @@ import { fillTexts } from '../i18n/dom'
 import type { Meter, QuizInstance } from '../quizzes'
 import { findById } from '../registry'
 import { choose, type Choice, type Registries } from '../selection'
-import { closeOnClickOutside, externalLink, finder } from '../ui'
+import { closeOnClickOutside, finder, linkedText } from '../ui'
 import { CHEVRON_ICON, CLOSE_ICON, INFO_ICON, MENU_ICON, WARNING_ICON } from './icons'
 import { menuOf, type MenuTile } from './menu'
 import { loadPoolChoice, savePoolChoice } from './pool-choice'
@@ -21,7 +21,7 @@ export interface ShellDeps {
 }
 
 // All visible text is filled in from the dictionaries by applyTexts() via the data-i18n attributes. `menu.*`,
-// `language.*`, `info.*`, `notice.*` and `scores.*` are the shell's own texts; `title`, `name`, `intro`, the notes on
+// `language.*`, `info.*`, `notice.*`, `licences.*` and `scores.*` are the shell's own texts; `title`, `name`, `intro`, the notes on
 // the typing shortcuts (and the meter labels and the `empty` status) are the quiz type's, shown here on its behalf. The
 // quiz owns everything inside #quiz.
 const SHELL = `
@@ -79,7 +79,10 @@ const SHELL = `
     <div id="quiz"></div>
   </div>
 
-  <footer class="credits" id="credits"></footer>
+  <footer class="footer">
+    <p id="credits"></p>
+    <p><a href="./licences.html" target="_blank" data-i18n="licences.title"></a></p>
+  </footer>
 `
 
 /**
@@ -87,7 +90,7 @@ const SHELL = `
  * quiz type's main meter), the menu (the learned languages, the quizzes in their quiz groups, the page's language), what
  * the header's other buttons open (the notice about the source, the info, every meter of the quiz type), the status line,
  * the container the quiz is mounted into once the pool's items are loaded, and the footer with the pool's credits, which
- * knows nothing about the round. Choosing something else in the menu opens
+ * knows nothing about the round, and the link to the Licences page (in a new tab, so that the round stays). Choosing something else in the menu opens
  * that pool in place, and is remembered.
  */
 export async function mountShell(root: HTMLElement, { registries, storage, loadData }: ShellDeps): Promise<void> {
@@ -149,9 +152,7 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
 
   /** The footer: where the pool's data comes from, with links to the sources and their licences. */
   function renderCredits(): void {
-    find('#credits').replaceChildren(
-      ...choice.quiz.credits[getUiLanguage()].map((piece) => (typeof piece === 'string' ? piece : externalLink(piece.text, piece.url))),
-    )
+    find('#credits').replaceChildren(...linkedText(choice.quiz.credits[getUiLanguage()]))
   }
 
   function showStatus(key: 'status.loading' | 'status.loadError' | 'empty' | null): void {

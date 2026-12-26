@@ -55,6 +55,11 @@ that has one. They are the same for every item; credit for one item, such as the
 part of the quiz.
 _Avoid_: attribution, acknowledgements
 
+**Terms**:
+What the Licences page says about a source: under what licence its data may be reused, or that it has none. They are the
+source's, where credits are a pool's.
+_Avoid_: conditions, rights
+
 **Manual dataset**:
 A dataset that no adapter makes: one written by hand (the numerals ranges), or a joined dataset.
 

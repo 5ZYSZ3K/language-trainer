@@ -35,5 +35,6 @@ export const testSource = (id: string, trust: Source['trust'], provides: Provide
   name,
   url: `https://${id}.example/`,
   trust,
+  terms: { en: [], cs: [] },
   provides: provides.map(([language, quizType]) => ({ language, quizType, delivery: { kind: 'bundled' }, credits: testCredits(id, language, quizType) })),
 })

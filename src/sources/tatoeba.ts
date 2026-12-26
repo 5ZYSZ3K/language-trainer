@@ -1,4 +1,4 @@
-import type { Credits, Source } from './source'
+import type { Credits, LinkedText, Source } from './source'
 import { ENGLISH_WIKTIONARY_URL, wiktionary } from './wiktionary'
 
 const url = 'https://tatoeba.org/'
@@ -39,6 +39,11 @@ const sentencesCredits: Credits = {
   ],
 }
 
+const terms: LinkedText = {
+  en: ['The sentences were taken from ', { text: 'Tatoeba', url }, '. Each belongs to the member named with it, and is under ', licenceLink, '.'],
+  cs: ['Věty byly převzaty z ', { text: 'Tatoeby', url }, '. Každá patří členovi, který je u ní uveden, a je pod licencí ', licenceLink, '.'],
+}
+
 /**
  * Tatoeba, a collection of sentences that anyone may add to: hence `unverified`. Its dataset is joined, from its sentences
  * and Wikislovník's facts; a command makes the files of both from published exports (scripts/make-word-quizzes.ts).
@@ -49,5 +54,6 @@ export const tatoeba: Source = {
   url,
   trust: 'unverified',
   license,
+  terms,
   provides: [{ language: 'cs', quizType: 'word-from-sentences', delivery: { kind: 'joined' }, manual: true, credits: sentencesCredits }],
 }

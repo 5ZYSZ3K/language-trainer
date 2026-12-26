@@ -81,9 +81,12 @@ export function checkData({ sources, quizTypes }: DataRegistries, files: Readonl
     if (!files[path]?.trim()) problems.push(`data/${path}: missing, but the data of ${source.id} is under ${source.license?.name}, which asks for a notice`)
   }
 
+  // A source without a licence may have a notice that says so. It is not asked for: the site's own data needs none.
+  const noLicenceNotices = new Set(kept.filter(({ source }) => !source.license).map(({ language, source }) => `${language}/${source.id}/NOTICE.md`))
+
   let items = 0
   for (const path of Object.keys(files).sort()) {
-    if (notices.has(path)) continue
+    if (notices.has(path) || noLicenceNotices.has(path)) continue
     const where = `data/${path}`
     const joinFile = joinFiles.get(path)
     if (joinFile) {

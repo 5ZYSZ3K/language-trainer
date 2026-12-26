@@ -24,6 +24,16 @@ export const en = {
   'scores.reset': 'Reset all scores',
   'scores.resetConfirm': 'Reset all scores? This cannot be undone.',
 
+  /** The Licences page, and the link to it in every quiz's footer. */
+  'licences.title': 'Licences',
+  'licences.back': 'Back to the quizzes',
+  'licences.intro': 'The parts of this site have different licences.',
+  'licences.site': 'The site',
+  'licences.siteText': 'The code of this site and the texts written for it are under the MIT licence. It does not cover the data and the font below.',
+  'licences.data': 'The data',
+  'licences.font': 'The font',
+  'licences.fontText': 'The font Comic Relief is under the SIL Open Font License 1.1.',
+
   'status.loading': 'Loading…',
   'status.loadError': 'Could not load the exercise data. If you are running this locally, run "npm run scrape:cs:verbs" or "npm run scrape:cs:nouns" first.',
 }

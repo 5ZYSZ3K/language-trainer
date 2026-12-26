@@ -1,4 +1,4 @@
-import type { Credits, Source } from './source'
+import type { Credits, LinkedText, Source } from './source'
 
 const url = 'https://cs.wiktionary.org/'
 const license = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }
@@ -32,6 +32,27 @@ const definitionsCredits: Credits = {
   ],
 }
 
+const terms: LinkedText = {
+  en: [
+    'The definitions, word forms and synonyms were taken from ',
+    { text: 'Wikislovník', url },
+    ' and the aspect partners from the ',
+    { text: 'English Wiktionary', url: ENGLISH_WIKTIONARY_URL },
+    ', by the authors named in the history of each entry, and changed. This data, as changed, is under ',
+    licenceLink,
+    '.',
+  ],
+  cs: [
+    'Definice, tvary slov a synonyma byly převzaty z ',
+    { text: 'Wikislovníku', url },
+    ' a vidové protějšky z ',
+    { text: 'anglického Wikislovníku', url: ENGLISH_WIKTIONARY_URL },
+    ', jejichž autoři jsou uvedeni v historii hesel, a byly upraveny. Tato upravená data jsou pod licencí ',
+    licenceLink,
+    '.',
+  ],
+}
+
 /**
  * The Czech Wiktionary, which anyone may edit: hence `unverified`. No adapter fetches its pages: a command makes
  * its join files from published exports (scripts/make-word-quizzes.ts). Its own dataset is joined from them, and words
@@ -43,5 +64,6 @@ export const wiktionary: Source = {
   url,
   trust: 'unverified',
   license,
+  terms,
   provides: [{ language: 'cs', quizType: 'word-from-definitions', delivery: { kind: 'joined' }, manual: true, credits: definitionsCredits }],
 }
