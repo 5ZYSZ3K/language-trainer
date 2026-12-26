@@ -8,7 +8,7 @@ describe('Czech', () => {
     expect(cs.htmlLang).toBe('cs')
   })
 
-  it('offers the special characters of the on-screen buttons, in display order', () => {
+  it('offers the special characters of the letter tiles, in display order', () => {
     expect(cs.specialChars.join('')).toBe('áéíóúýčďěňřšťžů')
   })
 

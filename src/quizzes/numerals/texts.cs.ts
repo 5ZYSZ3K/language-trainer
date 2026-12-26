@@ -11,10 +11,11 @@ export const cs: Record<NumeralsTextKey, string> = {
   next: 'Další číslo',
 
   'result.yours': 'Vaše podoba:',
-  'result.others': 'Další podoby',
-  'result.all': 'Všechny správné podoby',
-  'result.showAll': 'Zobrazit všechny',
-  'result.showFewer': 'Zobrazit méně',
+  'result.correct': 'Správná podoba:',
+
+  'versions.open': 'Všechny podoby',
+  'versions.title': 'Všechny správné podoby',
+  'versions.close': 'Zavřít',
 
   'legend.title': 'Poznámky',
   'legend.parts': 'Slovo v závorce označuje část čísla, které se poznámka týká.',
@@ -36,7 +37,7 @@ export const cs: Record<NumeralsTextKey, string> = {
   'legend.mixed-form': 'obrácené i běžné pořadí v jednom čísle (jedenadvacet tisíc tři sta sedmdesát pět)',
 
   'help.versions':
-    'Za správnou se počítá každá přijatelná podoba čísla. Po kontrole stránka vypíše i ostatní podoby s poznámkami o tom, čím jsou zvláštní.',
+    'Za správnou se počítá každá přijatelná podoba čísla. Po kontrole najdete pod tlačítkem „Všechny podoby“ i ostatní podoby s poznámkami o tom, čím jsou zvláštní.',
 
   'meter.numbers': 'Správně napsaná čísla',
 }

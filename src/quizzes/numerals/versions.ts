@@ -48,6 +48,12 @@ export function findVersion(input: string, versions: readonly NumeralVersion[]):
   return versions.find((version) => isCorrect(input, [version.value]))
 }
 
+/** What the page shows of `versions` once `input` is checked: the version it spells, or the first one after a wrong answer. */
+export function versionToShow(input: string, versions: readonly NumeralVersion[]): { version: NumeralVersion | undefined; correct: boolean } {
+  const typed = findVersion(input, versions)
+  return { version: typed ?? versions[0], correct: typed !== undefined }
+}
+
 /**
  * What the legend under the versions explains: the codes that occur in them (known ones in `REMARK_CODES` order, then
  * any unknown ones as they come), and whether any remark names a part of the number.

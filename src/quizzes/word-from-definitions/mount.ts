@@ -4,15 +4,18 @@ import type { DefinedWord } from './items'
 import { DefinitionsPage, type ShownMeaning } from './page'
 import { t } from './texts'
 
-/** The clue, a numbered list of meanings with "Show all" under it, which the check fills in where it stands; and the result, the link to the word's entry. */
+/**
+ * The clue, a numbered list of meanings with "Show all" under it, which the check fills in where it
+ * stands; and the result, the link to the word's entry.
+ */
 function definitionsView(page: DefinitionsPage): WordView {
   return {
     clue: `
       <h2 id="clue-title" data-i18n="clue.title"></h2>
       <ol id="clue-list" class="meanings" aria-labelledby="clue-title"></ol>
-      <button type="button" id="show-all" class="link"></button>
+      <p class="show-all"><button type="button" id="show-all" class="link"></button></p>
     `,
-    result: '<p id="entry"></p>',
+    result: '<span id="entry"></span>',
     attach(find, htmlLang) {
       const clueEl = find('#clue-list')
       const toggle = find('#show-all')
@@ -59,7 +62,7 @@ function entryLink(url: string): HTMLElement {
 
 /**
  * The word quizzes' page (see mountWordRounds) with the word's meanings as its clue: censored until the word is
- * checked, then in full in the same place, with a link to the word's entry under the buttons. Records into the meter
+ * checked, then in full in the same place, with a link to the word's entry beside the word. Records into the meter
  * `words` (per checked word).
  */
 export function mountWordFromDefinitions(container: HTMLElement, host: QuizHost<DefinedWord>): QuizInstance {

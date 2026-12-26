@@ -1,13 +1,10 @@
 import { fillTexts } from '../../i18n/dom'
-import { enableShortcuts, fillSpecialChars, finder, syncRoundActions, type UiTextKey } from '../../ui'
+import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, oneFieldCell, roundLayout, type Find, type UiTextKey } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { createFilterDialog } from './filter-dialog'
 import type { WordTextKey } from './texts'
 import type { WordFacts } from './word-facts'
 import type { WordRoundPage } from './word-page'
-
-/** Looks up an element of the quiz's area (see finder). */
-export type Find = ReturnType<typeof finder>
 
 /** A word quiz's own parts of its area: its clue, and what it shows beside the word once the round is checked. */
 export interface WordView {
@@ -16,7 +13,10 @@ export interface WordView {
    * drawing may then show it in full. Its texts are `data-i18n` attributes, filled in with the rest of the area.
    */
   readonly clue: string
-  /** The HTML under the buttons, there after the check. It may name nothing of the word: `attach`'s drawing puts that in. */
+  /**
+   * The HTML at the right of the line under the field, beside the word, there from the start: it must be empty until
+   * `attach`'s drawing fills it in after the check.
+   */
   readonly result: string
   /**
    * Called once the HTML is in the area (`find` looks inside it), with the learned language's `lang`: gives what draws
@@ -37,35 +37,24 @@ export interface WordRoundsOptions {
 // The quiz's area of the page. The static texts are filled in by applyTexts() via the data-i18n attributes; the round
 // is drawn by render(), the view's parts of it by the view.
 const area = ({ clue, result }: WordView) => `
-  <main id="exercise" hidden>
-    <div id="round" class="word-round">
-      <div id="clue" class="clue">${clue}</div>
-      <div id="cell" class="cell" data-state="open">
-        <label id="answer-label" for="answer" data-i18n="input.label"></label>
-        <div class="row">
-          <input id="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
-          <button type="button" id="check" class="check" aria-describedby="answer-label" data-i18n="check"></button>
-        </div>
-        <p id="reply" class="word-reply" role="status"></p>
-      </div>
-    </div>
-    <p id="nothing" class="nothing" data-i18n="nothing" hidden></p>
-    <div id="chars" class="chars" role="group" data-i18n-label="chars.label"></div>
-    <div class="actions">
-      <button type="button" id="filters" data-i18n="filters.open"></button>
-      <button type="button" id="next"></button>
-    </div>
-    <section id="result" class="result" hidden>${result}</section>
-  </main>
+  ${roundLayout({
+    round: `
+      <div id="round">
+        ${clue}
+        ${oneFieldCell(result)}
+      </div>`,
+    checkKey: 'check',
+    filters: true,
+  })}
 
   <dialog id="filter-dialog" class="filters"></dialog>
 `
 
 /**
- * The page of any word quiz (see WordRoundPage, which decides everything this draws): the quiz's clue, one field with
- * its Check button, the reply to a near answer or, once checked, the word, the special characters, "Filters" (a dialog
- * of the parts of speech) and "Skip", which turns into "Next word" once the word is checked. The clue
- * stays in its place, and the quiz's result shows under the buttons. Enter checks the field; once it is checked, it starts the next word.
+ * The page of any word quiz (see WordRoundPage, which decides everything this draws): the quiz's clue, one field, the
+ * line under it with the reply to a near answer or, once checked, the word and the quiz's result, the letter tiles,
+ * "Filters" (a dialog of the parts of speech), "Skip" and "Check", or "Next word" once the word is checked. The clue
+ * stays in its place. Enter checks the field; once it is checked, it starts the next word.
  */
 export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>, { page, t, view }: WordRoundsOptions): QuizInstance {
   const { items, language } = host
@@ -75,8 +64,6 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
   const exerciseEl = find('#exercise')
   const cellEl = find('#cell')
   const inputEl = find<HTMLInputElement>('#answer')
-  const checkEl = find<HTMLButtonElement>('#check')
-  const nextEl = find<HTMLButtonElement>('#next')
   const replyEl = find('#reply')
   const renderView = view.attach(find, language.htmlLang)
   inputEl.lang = language.htmlLang
@@ -88,15 +75,13 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
 
   /** Mirrors the page's state into the DOM. What is typed in the field is left alone. */
   function render(): void {
-    const checked = page.answer !== undefined
     find('#round').hidden = !page.asking
     find('#nothing').hidden = page.asking
-    find('#result').hidden = !checked
     cellEl.dataset.state = page.near ? 'near' : page.state
     inputEl.readOnly = page.complete
     replyEl.replaceChildren(...replyNodes())
     renderView()
-    syncRoundActions(checkEl, nextEl, page.complete, t)
+    showDone(page.complete)
   }
 
   /** Under the field: the reply to a near answer, or the word once it is checked; nothing before that. */
@@ -147,8 +132,7 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
     event.preventDefault()
     check()
   })
-  checkEl.addEventListener('click', check)
-  nextEl.addEventListener('click', newWord)
+  const showDone = attachRoundActions(find, { check, next: newWord })
 
   // Enter once the word is checked starts the next one, wherever in the exercise the focus is. This listens while the
   // event is still on its way down (capture), before the field or a button sees it: so the Enter that checks the word is

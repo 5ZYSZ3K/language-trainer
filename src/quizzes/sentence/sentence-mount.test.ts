@@ -23,6 +23,14 @@ describe('the round of a sentence quiz of two fields', () => {
     expect(labels(twoFieldView(page, t).html)).toEqual(['field.adjective', 'field.noun'])
   })
 
+  it('keeps the two fields and the full stop in one unit, with the lines for the answers empty', () => {
+    const { html } = twoFieldView<SentenceNounItem, 'adjective', CaseId>(undefined, t)
+    const unit = html.slice(html.indexOf('class="fields"'))
+    expect(html.indexOf('id="lead"')).toBeLessThan(html.indexOf('class="fields"'))
+    expect([...unit.matchAll(/id="([^"]*)"/g)].map((match) => match[1])).toEqual(['field-word', 'field-noun', 'end'])
+    expect([...unit.matchAll(/<strong class="answer-forms">(.*?)<\/strong>/g)].map((match) => match[1])).toEqual(['', ''])
+  })
+
   it('without a page, which shows no round, gives the first field no label key rather than one without its kind', () => {
     expect(labels(twoFieldView<SentenceNounItem, 'adjective', CaseId>(undefined, t).html)).toEqual(['field.noun'])
   })

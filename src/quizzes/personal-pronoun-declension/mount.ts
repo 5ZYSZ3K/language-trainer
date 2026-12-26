@@ -21,12 +21,14 @@ function pronounView(page: PersonalPronounPage | undefined): SentenceView {
       <p id="with-noun" class="sentence-with-noun"></p>
       <p id="sentence" class="sentence">
         <span id="lead" class="lead"></span>
-        <span class="cell blank" data-state="open">
-          <input id="field-pronoun" type="text" data-i18n-label="field.pronoun" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
-          <span class="answer"><span class="answer-forms"></span></span>
+        <span class="fields">
+          <span class="cell blank" data-state="open">
+            <input id="field-pronoun" type="text" data-i18n-label="field.pronoun" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
+            <span class="answer"><span class="answer-forms"></span></span>
+          </span>
+          <span id="end" class="end">.</span>
         </span>
         <span id="tail" class="tail"></span>
-        <span id="end" class="end">.</span>
       </p>
     `,
     checkKey: 'check',

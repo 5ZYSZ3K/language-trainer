@@ -6,7 +6,7 @@ import { fillTexts } from '../i18n/dom'
 import type { Meter, QuizInstance } from '../quizzes'
 import { findById } from '../registry'
 import { choose, type Choice, type Registries } from '../selection'
-import { finder } from '../ui'
+import { closeOnClickOutside, finder } from '../ui'
 import { CHEVRON_ICON, CLOSE_ICON, INFO_ICON, MENU_ICON, WARNING_ICON } from './icons'
 import { menuOf, type MenuTile } from './menu'
 import { loadPoolChoice, savePoolChoice } from './pool-choice'
@@ -74,9 +74,10 @@ const SHELL = `
     <button type="button" class="link" id="reset" data-i18n="scores.reset"></button>
   </section>
 
-  <p id="status" role="status"></p>
-
-  <div id="quiz"></div>
+  <div class="stage">
+    <p id="status" role="status"></p>
+    <div id="quiz"></div>
+  </div>
 `
 
 /**
@@ -282,19 +283,16 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
   }
 
   const menuOpenEl = find('#menu-open')
+  const menuCloseEl = find('#menu-close')
   menuOpenEl.addEventListener('click', () => {
     // Safari does not give a pressed button the focus, but the focus must come back here when the menu closes.
     menuOpenEl.focus({ preventScroll: true })
     menuEl.showModal()
+    // Safari still takes the menu for hidden while it opens, and does not give the focus to anything in it.
+    menuCloseEl.focus({ preventScroll: true })
   })
-  find('#menu-close').addEventListener('click', () => menuEl.close())
-  // A press on the backdrop lands on the dialog element itself; the panel covers everything else. A press that started
-  // in the panel and ended on the backdrop is a click on the dialog too, but does not close it.
-  let pressedBackdrop = false
-  menuEl.addEventListener('pointerdown', (event) => (pressedBackdrop = event.target === menuEl))
-  menuEl.addEventListener('click', (event) => {
-    if (event.target === menuEl && pressedBackdrop) menuEl.close()
-  })
+  menuCloseEl.addEventListener('click', () => menuEl.close())
+  closeOnClickOutside(menuEl)
   menuEl.addEventListener('close', () => returnFocus(menuOpenEl))
 
   attachPopover(find('#notice-open'), find('#notice'))

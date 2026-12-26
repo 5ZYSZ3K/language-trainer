@@ -7,7 +7,7 @@ import { enableShortcuts } from './shortcut-input'
 export type GoToTextKey = 'goTo.label' | 'goTo.button' | 'goTo.notFound'
 
 export interface GoTo {
-  /** The field, so the quiz can send the special-character buttons to it. */
+  /** The field, so the quiz can send the letter tiles to it. */
   readonly input: HTMLInputElement
   /** Redraws the miss message, for a new UI language. The static texts are filled in by the quiz's own fillTexts. */
   applyTexts(): void
@@ -32,7 +32,7 @@ export function createGoTo<T extends Item>(
       <input id="go-to-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
       <button type="submit" data-i18n="goTo.button"></button>
     </div>
-    <p class="go-to-miss" role="status" hidden></p>
+    <p class="go-to-miss" role="status"></p>
   `
   const input = form.querySelector('input')!
   const miss = form.querySelector<HTMLElement>('.go-to-miss')!
@@ -43,7 +43,6 @@ export function createGoTo<T extends Item>(
   let missed: string | undefined
 
   function renderMiss(): void {
-    miss.hidden = missed === undefined
     if (missed === undefined) return void miss.replaceChildren()
     const [before = '', after = ''] = t('goTo.notFound').split('{word}')
     const word = document.createElement('strong')
