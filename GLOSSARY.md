@@ -60,7 +60,8 @@ A dataset that no adapter makes: one written by hand (the numerals ranges), or a
 
 **Joined dataset**:
 A manual dataset with no file of its own: a join makes it from other datasets, join files, lists and other hand-written
-input when its quiz opens. The datasets of the sentence quizzes are joined, and that of words from sentences.
+input when its quiz opens. The datasets of the sentence quizzes are joined, and those of words from definitions and words
+from sentences.
 
 **Join**:
 What makes one joined dataset from its inputs. The page runs it when the quiz opens; the build runs it too, to check
@@ -68,8 +69,9 @@ its inputs and the items it makes. A problem stops the build; a gap is only warn
 _Avoid_: merge, generate
 
 **Join file**:
-A data file made for a join alone, so it is no dataset and no pool has it. It is kept under the source its data comes
-from: the example sentences under Tatoeba, the facts of the same words under Wikislovník.
+A data file that only joins read, one or several, so it is no dataset and no pool has it. It holds something a source
+says, once, is named after its contents and is kept under that source: the example sentences under Tatoeba, the facts of
+the words and their definitions under Wikislovník.
 _Avoid_: partial dataset, side file (that is source material's)
 
 ### A round
@@ -388,7 +390,7 @@ The words the owner has collected, one file per part of speech. The word quizzes
 adjectives and adverbs; the rest is raw material that nothing reads.
 
 **Export**:
-A file in which a source publishes all its data at once. The datasets of the word quizzes are made from exports, kept on
+A file in which a source publishes all its data at once. The join files of the word quizzes are made from exports, kept on
 the owner's machine and never committed.
 _Avoid_: dump, download
 

@@ -1,11 +1,12 @@
-/** Makes the items of words from sentences: which example sentences each word is asked by, and why a word is left out. */
-import { formsInText, MOST_SENTENCES, SHOWN_SENTENCES, type ExampleSentence, type SentenceWord } from '../../src/quizzes/word-from-sentences/items'
+/** Chooses the example sentences that words from sentences asks each word by, and says why a word is left out. */
+import { formsInText, MOST_SENTENCES, SHOWN_SENTENCES, type ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
+import type { WordSentences } from '../../src/quizzes/word-from-sentences/join.cs'
 import { particleOf, withoutParticle } from '../../src/quizzes/word/particles.cs'
-import { PARTS_OF_SPEECH, type WordFacts } from '../../src/quizzes/word/word-facts'
+import type { WordFacts } from '../../src/quizzes/word/word-facts'
 import { wordFamily, writtenWordsIn } from './censor'
 import { AppliedChanges, type WordChanges } from './changes'
-import { factsOf, inflectedForms, readEntriesOf } from './facts'
-import { formOnlyOf, formsIn, partOfSpeech, type Dictionary } from './wiktionary'
+import { inflectedForms, readEntriesOf } from './facts'
+import { formOnlyOf, formsIn, type Dictionary } from './wiktionary'
 
 /** How long a sentence may be, in words; a number counts as one. */
 const FEWEST_WORDS = 4
@@ -27,9 +28,9 @@ export const SENTENCES_LEFT_OUT_REASONS = {
 } as const
 export type SentencesLeftOutReason = keyof typeof SENTENCES_LEFT_OUT_REASONS
 
-export interface MadeSentenceWords {
+export interface MadeSentences {
   /** In the order of the words given. */
-  readonly items: SentenceWord[]
+  readonly items: WordSentences[]
   readonly leftOut: { readonly word: string; readonly reason: SentencesLeftOutReason }[]
   /** One line for each change written by hand that matches nothing. */
   readonly unmatched: string[]
@@ -39,7 +40,6 @@ export interface SentenceSources {
   /** The words of the vocabulary; a repeated one counts once. */
   readonly words: readonly string[]
   readonly dictionary: Dictionary
-  readonly aspectPartnersOf: (verb: string) => readonly string[]
   /** Those that pass `readSentence`, in any order. */
   readonly sentences: readonly ExampleSentence[]
   /** The crude and grim words, in lower case. One that ends in `*` stands for every word that starts so. */
@@ -61,9 +61,9 @@ export function readSentence(line: string, natives: ReadonlySet<string>): Exampl
   return words >= FEWEST_WORDS && words <= MOST_WORDS ? { id: Number(id), author, text } : undefined
 }
 
-export function makeSentenceWords(sources: SentenceSources): MadeSentenceWords {
-  const { dictionary, aspectPartnersOf } = sources
-  const items: SentenceWord[] = []
+export function makeExampleSentences(sources: SentenceSources): MadeSentences {
+  const { dictionary } = sources
+  const items: WordSentences[] = []
   const leftOut: { word: string; reason: SentencesLeftOutReason }[] = []
   const vocabulary = new Set(sources.words)
   const applied = new SentenceChanges('sentences', sources.changes, vocabulary)
@@ -79,14 +79,13 @@ export function makeSentenceWords(sources: SentenceSources): MadeSentenceWords {
       leftOut.push({ word, reason: 'noEntry' })
       continue
     }
-    const sentences = sentencesOf(word, inflectedForms(word, entries))
+    const forms = inflectedForms(word, entries)
+    const sentences = sentencesOf(word, forms)
     if (typeof sentences === 'string') {
       leftOut.push({ word, reason: sentences })
       continue
     }
-    const partsOfSpeech = PARTS_OF_SPEECH.filter((part) => entries.some((entry) => partOfSpeech(entry) === part))
-    const facts = factsOf(word, entries, partsOfSpeech, { dictionary, aspectPartnersOf, addedSynonyms: applied.synonymsOf(word) })
-    items.push({ ...facts, synonymAndPartnerForms: formsOfOthers(facts, dictionary), sentences: choose(sentences, facts) })
+    items.push({ prompt: word, sentences: choose(sentences, { prompt: word, forms }) })
   }
   return { items, leftOut, unmatched: applied.unmatched() }
 }
@@ -136,12 +135,6 @@ function sentenceFinder(
     keepIf('sentencesExcluded', ({ sentence }) => !changes.takeOutSentence(sentence.id))
     return reason ?? left.map(({ sentence }) => sentence)
   }
-}
-
-/** The forms of a word's synonyms and aspect partners, by word, from their own entries; one without known forms is left out. */
-function formsOfOthers({ synonyms, aspectPartners }: WordFacts, dictionary: Dictionary): Record<string, string[]> {
-  const others = [...new Set([...synonyms, ...aspectPartners])].map((other) => [other, inflectedForms(other, readEntriesOf(other, dictionary))] as const)
-  return Object.fromEntries(others.filter(([, forms]) => forms.length > 0))
 }
 
 /** A sentence with its words, as they are written and in lower case; one with a hyphen as a whole and part by part. */
@@ -198,7 +191,7 @@ export function crudeTest(crudeWords: readonly string[]): (word: string) => bool
  * The sentences a word is asked by, at most twelve, in a fixed order: by their ids, first each one that has a form of the
  * word that none before it has, then the others.
  */
-function choose(sentences: readonly ExampleSentence[], word: Pick<SentenceWord, 'prompt' | 'forms'>): ExampleSentence[] {
+function choose(sentences: readonly ExampleSentence[], word: Pick<WordFacts, 'prompt' | 'forms'>): ExampleSentence[] {
   const seen = new Set<string>()
   const [fresh, others]: [ExampleSentence[], ExampleSentence[]] = [[], []]
   for (const sentence of [...sentences].sort((a, b) => a.id - b.id)) {

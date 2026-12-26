@@ -1,16 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { wordFromDefinitionsContract } from '../../src/quizzes/word-from-definitions/items'
 import type { WordChanges } from './changes'
-import { makeDefinedWords } from './definitions'
-import { entry, FAMILIES } from './test-support'
-import { aspectPartnersOf, dictionaryOf, type AspectEntry, type ExportEntry } from './wiktionary'
-
-const NO_CHANGES: WordChanges = { excludedWords: [], excludedFromDefinitions: [], excludedFromSentences: [], excludedMeanings: [], excludedSentences: [], censoring: [], synonyms: [] }
+import { entry, FAMILIES, makeQuizzes } from './test-support'
+import type { AspectEntry, ExportEntry } from './wiktionary'
 
 function make(words: string[], entries: ExportEntry[], { changes = {}, english = [] }: { changes?: Partial<WordChanges>; english?: AspectEntry[] } = {}) {
-  const made = makeDefinedWords({ words, dictionary: dictionaryOf(entries), aspectPartnersOf: aspectPartnersOf(english), changes: { ...NO_CHANGES, ...changes } })
-  for (const item of made.items) expect(wordFromDefinitionsContract.validateItem(item), item.prompt).toEqual([])
-  return made
+  const { definitions, unmatched } = makeQuizzes(words, entries, { changes, english })
+  return { ...definitions, unmatched }
 }
 const only = (...args: Parameters<typeof make>) => {
   const { items } = make(...args)
@@ -174,17 +169,11 @@ describe('the changes written by hand', () => {
     ])
   })
 
-  it('may leave out a word of this quiz alone, and one that matches nothing is reported; words from sentences has its own', () => {
-    const changes = { excludedFromDefinitions: ['kout', 'koud'], excludedFromSentences: ['pošta', 'pošda'] }
+  it('may leave out a word of this quiz alone, and one that matches nothing is reported; words from sentences may still have it', () => {
+    const changes = { excludedFromDefinitions: ['kout', 'koud'], excludedFromSentences: ['pošta'] }
     const { items, leftOut, unmatched } = make(['kout', 'pošta'], [...kout, entry('pošta', 'noun', { senses: ['budova se službami'] })], { changes })
     expect(items.map(({ prompt }) => prompt)).toEqual(['pošta'])
     expect(leftOut).toEqual([{ word: 'kout', reason: 'excluded' }])
     expect(unmatched).toEqual(['excludedFromDefinitions: koud is not a word of the vocabulary'])
-  })
-
-  it('may give synonyms to a word that only words from sentences asks, excluded here or without a usable definition', () => {
-    const taxik = entry('taxík', 'noun', { senses: ['auto'] })
-    const changes = { excludedFromDefinitions: ['kout'], synonyms: [{ word: 'kout', add: ['kovat'] }, { word: 'taxík', add: ['drožka'] }] }
-    expect(make(['kout', 'taxík'], [...kout, taxik], { changes })).toMatchObject({ items: [], leftOut: [{ word: 'kout' }, { word: 'taxík', reason: 'thin' }], unmatched: [] })
   })
 })

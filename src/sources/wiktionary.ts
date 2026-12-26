@@ -33,9 +33,9 @@ const definitionsCredits: Credits = {
 }
 
 /**
- * The Czech Wiktionary, which anyone may edit: hence `unverified`. No adapter fetches its pages: a command makes its
- * dataset from published exports (scripts/make-word-from-definitions.ts). Words from sentences takes its facts from here
- * too, in a join file.
+ * The Czech Wiktionary, which anyone may edit: hence `unverified`. No adapter fetches its pages: a command makes
+ * its join files from published exports (scripts/make-word-quizzes.ts). Its own dataset is joined from them, and words
+ * from sentences takes its facts from them too.
  */
 export const wiktionary: Source = {
   id: 'wiktionary',
@@ -43,5 +43,5 @@ export const wiktionary: Source = {
   url,
   trust: 'unverified',
   license,
-  provides: [{ language: 'cs', quizType: 'word-from-definitions', delivery: { kind: 'bundled' }, manual: true, credits: definitionsCredits }],
+  provides: [{ language: 'cs', quizType: 'word-from-definitions', delivery: { kind: 'joined' }, manual: true, credits: definitionsCredits }],
 }

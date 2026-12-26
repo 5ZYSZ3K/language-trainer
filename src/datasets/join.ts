@@ -1,8 +1,9 @@
 import type { Pool } from './pool'
 
 /**
- * A join file: data made for a join alone, so it is no dataset and no pool has it. It lies with the datasets of the source
- * its data comes from, which keeps each source's licence with its own data, and has their shape: an envelope and items.
+ * A join file: data that only joins read, one or several, so it is no dataset and no pool has it. It holds what one source
+ * says, once, is named after its contents (ADR 3), and lies with the datasets of that source, which keeps each source's
+ * licence with its own data. It has their shape: an envelope and items.
  */
 export interface JoinFile {
   /** Language id. */

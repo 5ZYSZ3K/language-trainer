@@ -1,14 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { parseList } from '../../scraper/list'
-import { wordFromSentencesContract, type ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
+import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
-import { crudeTest, makeSentenceWords, nativeSpeaker, readSentence } from './sentences'
+import { crudeTest, nativeSpeaker, readSentence } from './sentences'
 import { CZECH_CRUDE_WORDS } from './files'
-import { entry } from './test-support'
-import { aspectPartnersOf, dictionaryOf, type AspectEntry, type ExportEntry } from './wiktionary'
-
-const NO_CHANGES: WordChanges = { excludedWords: [], excludedFromDefinitions: [], excludedFromSentences: [], excludedMeanings: [], excludedSentences: [], censoring: [], synonyms: [] }
+import { entry, makeQuizzes } from './test-support'
+import type { AspectEntry, ExportEntry } from './wiktionary'
 
 /** Sentences with the ids 1, 2, 3 and so on. */
 const numbered = (texts: readonly string[]): ExampleSentence[] => texts.map((text, i) => ({ id: i + 1, author: 'autor', text }))
@@ -20,16 +18,9 @@ interface Given {
   english?: AspectEntry[]
 }
 function make(words: string[], entries: ExportEntry[], { sentences, changes = {}, crudeWords = [], english = [] }: Given) {
-  const made = makeSentenceWords({
-    words,
-    dictionary: dictionaryOf(entries),
-    aspectPartnersOf: aspectPartnersOf(english),
-    sentences: sentences.map((sentence, i) => (typeof sentence === 'string' ? numbered([sentence]).map((only) => ({ ...only, id: i + 1 }))[0]! : sentence)),
-    crudeWords,
-    changes: { ...NO_CHANGES, ...changes },
-  })
-  for (const item of made.items) expect(wordFromSentencesContract.validateItem(item), item.prompt).toEqual([])
-  return made
+  const read = sentences.map((sentence, i) => (typeof sentence === 'string' ? { ...numbered([sentence])[0]!, id: i + 1 } : sentence))
+  const made = makeQuizzes(words, entries, { sentences: read, changes, crudeWords, english })
+  return { ...made.sentences, unmatched: made.unmatched }
 }
 /** The ids of the sentences the first word gets, or the reason it is left out. */
 const idsOf = (...args: Parameters<typeof make>) => {
@@ -191,19 +182,10 @@ describe('the changes written by hand', () => {
     expect(idsOf(['pes'], [pes], { sentences: dogs, changes: { excludedSentences: [2] } })).toBe('sentencesExcluded')
   })
 
-  it('are reported if they match nothing, but not those for words from definitions', () => {
-    const changes = {
-      excludedWords: ['bít'],
-      excludedFromSentences: ['mít'],
-      excludedFromDefinitions: ['kočka'],
-      excludedMeanings: [{ word: 'pes', meaning: 'nic takového' }],
-      excludedSentences: [4, 99],
-      synonyms: [{ word: 'kočka', add: ['číča'] }, { word: 'myš', add: ['myška'] }],
-    }
+  it('are reported if they match nothing', () => {
+    const changes = { excludedFromSentences: ['mít'], excludedSentences: [4, 99] }
     expect(make(['pes', 'kočka'], [pes], { sentences: [...dogs, 'Kočka celý den spala.'], changes }).unmatched).toEqual([
-      'excludedWords: bít is not a word of the vocabulary',
       'excludedFromSentences: mít is not a word of the vocabulary',
-      'synonyms: myš is not a word of the vocabulary',
       'excludedSentences: no word would have the sentence 4',
       'excludedSentences: no word would have the sentence 99',
     ])

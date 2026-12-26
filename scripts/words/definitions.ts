@@ -1,9 +1,9 @@
-/** Makes the items of words from definitions: which words and meanings are kept, and what of each is censored. */
-import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
-import { PARTS_OF_SPEECH } from '../../src/quizzes/word/word-facts'
+/** Makes the definitions that words from definitions asks by: which words and meanings are kept, and what of each is censored. */
+import type { Meaning } from '../../src/quizzes/word-from-definitions/items'
+import type { WordDefinitions } from '../../src/quizzes/word-from-definitions/join.cs'
 import { censor, formsOfAnswer, wordsIn, type Corrections } from './censor'
 import { AppliedChanges, isMeaning, type WordChanges } from './changes'
-import { factsOf, readEntriesOf } from './facts'
+import { readEntriesOf } from './facts'
 import { FUNCTION_WORDS } from './word-family.cs'
 import { isOutOfUse, namesForm, partOfSpeech, type Dictionary, type ExportEntry } from './wiktionary'
 
@@ -21,24 +21,23 @@ export const LEFT_OUT_REASONS = {
 } as const
 export type LeftOutReason = keyof typeof LEFT_OUT_REASONS
 
-export interface MadeWords {
+export interface MadeDefinitions {
   /** In the order of the words given. */
-  readonly items: DefinedWord[]
+  readonly items: WordDefinitions[]
   readonly leftOut: { readonly word: string; readonly reason: LeftOutReason }[]
   /** One line for each change written by hand that matches nothing. */
   readonly unmatched: string[]
 }
 
-export interface WordSources {
+export interface DefinitionSources {
   /** The words of the vocabulary; a repeated one counts once. */
   readonly words: readonly string[]
   readonly dictionary: Dictionary
-  readonly aspectPartnersOf: (verb: string) => readonly string[]
   readonly changes: WordChanges
 }
 
-export function makeDefinedWords({ words, dictionary, aspectPartnersOf, changes }: WordSources): MadeWords {
-  const items: DefinedWord[] = []
+export function makeDefinitions({ words, dictionary, changes }: DefinitionSources): MadeDefinitions {
+  const items: WordDefinitions[] = []
   const leftOut: { word: string; reason: LeftOutReason }[] = []
   const vocabulary = new Set(words)
   const applied = new DefinitionChanges('definitions', changes, vocabulary)
@@ -48,17 +47,12 @@ export function makeDefinedWords({ words, dictionary, aspectPartnersOf, changes 
       leftOut.push({ word, reason: 'excluded' })
       continue
     }
-    const entries = readEntriesOf(word, dictionary)
-    const meanings = meaningsOf(word, entries, dictionary, applied)
+    const meanings = meaningsOf(word, readEntriesOf(word, dictionary), dictionary, applied)
     if (typeof meanings === 'string') {
       leftOut.push({ word, reason: meanings })
       continue
     }
-    const partsOfSpeech = PARTS_OF_SPEECH.filter((part) => meanings.some((meaning) => meaning.partOfSpeech === part))
-    items.push({
-      ...factsOf(word, entries, partsOfSpeech, { dictionary, aspectPartnersOf, addedSynonyms: applied.synonymsOf(word) }),
-      meanings,
-    })
+    items.push({ prompt: word, meanings })
   }
   return { items, leftOut, unmatched: applied.unmatched() }
 }
