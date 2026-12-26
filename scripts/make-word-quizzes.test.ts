@@ -82,8 +82,8 @@ describe('the command that makes the data of the word quizzes', () => {
       ...wiktionary,
       file: 'word-facts',
       items: [
-        { prompt: 'maminka', sourceUrl: 'https://cs.wiktionary.org/wiki/maminka', partsOfSpeech: ['noun'], forms: [], synonyms: ['máma', 'matka'], aspectPartners: [] },
-        { prompt: 'koupit', sourceUrl: 'https://cs.wiktionary.org/wiki/koupit', partsOfSpeech: ['verb'], forms: ['koupil', 'koupím'], synonyms: ['pořídit'], aspectPartners: ['kupovat'] },
+        { prompt: 'maminka', sourceUrl: 'https://cs.wiktionary.org/wiki/maminka', partsOfSpeech: ['noun'], forms: [], furtherForms: [], synonyms: ['máma', 'matka'], aspectPartners: [] },
+        { prompt: 'koupit', sourceUrl: 'https://cs.wiktionary.org/wiki/koupit', partsOfSpeech: ['verb'], forms: ['koupil', 'koupím'], furtherForms: [], synonyms: ['pořídit'], aspectPartners: ['kupovat'] },
       ],
       ...mark,
     })
@@ -145,7 +145,7 @@ describe('the command that makes the data of the word quizzes', () => {
       expect(await run()).toMatchObject({ code: 1, said: expect.arrayContaining(['Nothing written, 1 problem(s):', `  - ${CHANGES}: ${problem}`]) })
       expect(await readAll()).toEqual(before)
     }
-    await refused({ excludedMeanings: [{ word: 'maminka', meaning: 'něco jiného' }] }, 'excludedMeanings: maminka has no meaning "něco jiného"')
+    await refused({ excludedFromSentences: ['koupiti'] }, 'excludedFromSentences: koupiti is not a word of the vocabulary')
     await refused({ excludedSentences: [99] }, 'excludedSentences: no word would have the sentence 99')
     await refused({ synonyms: [{ word: 'být', add: ['existovat'] }] }, 'synonyms: být is not a word that a word quiz asks')
 

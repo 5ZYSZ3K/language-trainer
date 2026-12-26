@@ -513,8 +513,8 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
 
   | File | Holds | Read by |
   | --- | --- | --- |
-  | `data/cs/wiktionary/word-facts.json` | the facts of each word that a word quiz asks, once | both |
-  | `data/cs/wiktionary/definitions.json` | the `prompt` and the `meanings` of each word that words from definitions asks | words from definitions |
+  | `data/cs/wiktionary/word-facts.json` | the facts of each word that a word quiz may ask, once | both |
+  | `data/cs/wiktionary/definitions.json` | the `prompt` and the `meanings`, every one Wikislovník has, of each word that words from definitions may ask | words from definitions |
   | `data/cs/wiktionary/other-forms.json` | the `prompt` and the `forms` of the synonyms and aspect partners that words from sentences needs, only of words that are not in `word-facts` | words from sentences |
   | `data/cs/tatoeba/example-sentences.json` | the `prompt` and the `sentences` of each word that words from sentences asks | words from sentences |
 
@@ -522,40 +522,48 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
     copies it** ([ADR 3](docs/adr/0003-data-by-source.md)). The příručka's `noun-declension.json` and
     `verb-present-tense.json` are an exception, not the pattern: they are datasets, named after their quizzes, since
     nothing in them is repeated and renaming them reaches into the scraper.
-  - **A word's facts** are the six fields that every word quiz needs of it (`src/quizzes/word/word-facts.ts`): `{ "prompt":
+  - **A word's facts** are the seven fields that every word quiz needs of it (`src/quizzes/word/word-facts.ts`): `{ "prompt":
     "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms": ["kouty", …],
-    "synonyms": ["roh", …], "aspectPartners": ["vykout"] }`. `partsOfSpeech` has every one that the word has an entry of. A
-    reflexive verb's `forms` have no particle, and its bare infinitive is not among them.
+    "furtherForms": [], "synonyms": ["roh", …], "aspectPartners": ["vykout"] }`. `partsOfSpeech` has every one that the word
+    has an entry of. A reflexive verb's `forms` have no particle, and its bare infinitive is not among them.
+    `furtherForms` has, written the same way, the forms that Wikislovník lists and `forms` leaves out: variants of the
+    dictionary form (`veliký` for `velký`), forms that are out of use, and those of an entry as another part of speech (`tu`
+    as a pronoun). Only the blanks of words from definitions go by them, never a near answer or words from sentences.
   - **Each quiz has its own words**, those of `definitions` and those of `example-sentences`, so an exclusion from one does
     not touch the other. The words are in the order of the vocabulary, those of `other-forms` in the order they are needed.
   - **`check-data`** checks the files through the joins: no word is twice in one of them, or in both `word-facts` and
-    `other-forms`; each word that a quiz asks has facts; `other-forms` has no word that is not needed; and every item is as
-    the contract wants it. It also fails if `word-facts` has a word that neither quiz asks.
+    `other-forms`; each word with definitions or sentences has facts; `other-forms` has no word that is not needed; and every
+    item is as the contract wants it. It also fails if `word-facts` has a word with neither definitions nor sentences.
 - **Words from definitions** (pool `cs/wiktionary/word-from-definitions`, `manual: true` because no adapter makes it) is a
   joined dataset, made of `word-facts` and `definitions`. An item is one spelling with the meanings of all its parts of speech:
   `{ "prompt": "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms":
-  ["kouty", …], "synonyms": ["roh", …], "aspectPartners": ["vykout"], "meanings": [{ "partOfSpeech": "noun", "text":
-  "místo v rohu místnosti" }, …] }`. The first six fields are the word's facts, but `partsOfSpeech` has
-  only those of its meanings: `postup` has an entry as a verb too, but no usable meaning as one. A meaning's `text` is
-  the whole definition; `censored` lists the parts to blank before the check, as `[start, end)` offsets; `note` is the
-  grammar note that led the definition, brackets included.
+  ["kouty", …], "furtherForms": [], "synonyms": ["roh", …], "aspectPartners": ["vykout"], "meanings": [{ "partOfSpeech":
+  "noun", "text": "místo v rohu místnosti" }, …] }`. The first seven fields are the word's facts, but `partsOfSpeech` has
+  only those of the meanings that the quiz shows. A meaning's `text` is the whole definition; `note` is the
+  grammar note that led it, brackets included; `outOfUse`, only on a meaning that is out of use, lists what it is:
+  `obsolete`, `archaic`, `dated`, `rare`, `dialectal` or `regional`, in that order.
   - **Words.** A word needs a noun, verb, adjective or adverb entry of its own in the Wikislovník export: a reflexive verb
     is not given the plain verb's. One that the export lacks is left out, and the command names it. That is no error.
-  - **Meanings** marked obsolete, archaic, dated, rare, dialectal or regional are left out, and so are those that only say
-    which form of another word this is. The rest keep Wikislovník's order. Numbers that refer to other meanings of its
-    page (`samec psa (1)`) are taken out. Brackets at the start go into the `note` if they hold a `+`, a form of the word
+  - **Meanings.** `definitions` has every one, in Wikislovník's order: also a short one (`centrum`: "středisko"), one that only
+    says which form of another word this is (`brk`: "genitiv plurálu substantiva brko") and one that is out of use, by a tag or
+    a label of the export or a label in brackets at the start (`(staročesky)`, which stays in the text). Nothing is left out
+    but a sense without a definition. Numbers that refer to other meanings of the page (`samec psa (1)`) are taken out. Brackets at the start go into the `note` if they hold a `+`, a form of the word
     or a term of grammar, or only words such as `něco`, all of them if there are several; others (`(o rybách)`) stay in
     the text.
-  - **Censoring** (`scripts/words/censor.ts`). Only the forms of the answer are censored (`koš určený pro odpadky`), its
-    variants among them. A word with a hyphen is censored whole if it is a form (`e-mailem`), and otherwise part by part.
+  - **Censoring.** No file says what to blank: the page finds it when it shows a round (`blanksIn`, `items.ts` of the quiz), with the
+    code that both word quizzes share (`formsInText`, `src/quizzes/word/blank.ts`). Only the forms of the answer are
+    censored (`koš určený pro odpadky`), `forms` and `furtherForms` alike. A word with a hyphen is censored whole if it is a form (`e-mailem`), and otherwise part by part.
     The rest of the word family stays readable (`příslušník finského národa` for `Fin`): a test with blind guessers found
     that many a clue cannot be solved without it (`docs/research/censoring-and-guessing.md`). The word family
-    (`wordFamily`, with the Czech rules in `word-family.cs.ts`) is what words from sentences passes over a sentence by.
-  - **A meaning needs two content words** outside the censored parts, not counting those with a grammatical role only;
-    otherwise it is dropped (`druh ___`), and so is a word with no meaning left.
+    (`wordFamily` in `scripts/words/word-family.ts`, with the Czech rules in `word-family.cs.ts`) is what words from sentences passes over a sentence by.
+  - **What the quiz leaves out** is the join's to say (`meaningsToShow`), not the data's. A meaning that is nothing but blanks is not
+    shown (`taky`: "také"). A word is not asked if every meaning it has left is **weak**: with a blank, and fewer than three
+    words outside its blanks, words of any kind (`dědečkův`: "patřící ___"). A meaning without a blank is never weak, not
+    even one of a single word (`máma`: "matka"). Such a word stays in the vocabulary and the files, and words from sentences
+    may ask it. The command counts it among those left out.
   - **Synonyms** are Wikislovník's and those written by hand, and the variants of the dictionary form that Wikislovník lists
     (`veliký` for `velký`, `říci` for `říct`): such a variant is a dictionary form itself, so it is not among the `forms`,
-    but it is censored as one. The export breaks some phrases in the synonyms into words (`neříkat pravdu`). A piece is
+    but among the `furtherForms`. The export breaks some phrases in the synonyms into words (`neříkat pravdu`). A piece is
     dropped if a verb has it and the export knows it, but not as a verb; the others can't be told from synonyms and stay
     (`krychlový` for `litr`). **Aspect partners** come from the English Wiktionary only,
     which keeps a reflexive verb under the plain one, so `dívat se` gets the partner of `dívat` with its particle.
@@ -567,21 +575,17 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
       "excludedWords": ["být"],
       "excludedFromDefinitions": ["přání"],
       "excludedFromSentences": ["kout"],
-      "excludedMeanings": [{ "word": "kout", "meaning": "místo, oblast" }],
       "excludedSentences": [338163],
-      "censoring": [{ "word": "pošta", "censor": ["dopisů"], "keep": ["poskytováním"] }],
       "synonyms": [{ "word": "maminka", "add": ["matka"] }]
     }
     ```
 
     `excludedWords` are kept out of every word quiz, the next two lists out of one of them only: `přání` cannot be found from
-    its definitions, but its sentences are fine. `meaning` is the `text` of the meaning, with or without its note in front. `censor` and `keep` hold words as they
-    stand in the definitions of that answer; one of the two is enough. `excludedSentences` holds the Tatoeba ids
-    of sentences that no word may be asked by. `excludedMeanings` and `censoring` are for words from definitions,
-    `excludedFromSentences` and `excludedSentences` for words from sentences, and `synonyms` for both.
+    its definitions, but its sentences are fine. A word excluded from words from definitions is not in `definitions` at all; a single meaning
+    cannot be excluded, nor its blanks corrected. `excludedSentences` holds the Tatoeba ids of sentences that no word may be asked by.
+    `synonyms` are for both quizzes.
   - **A change that matches nothing** is reported in two places. The command holds the changes against the exports: if
-    one names a word the vocabulary lacks, synonyms are given to a word that neither quiz asks, an excluded meaning is none
-    of the word's, a word to censor or keep is in none of its definitions, or no word would have an excluded sentence, it
+    one names a word the vocabulary lacks, synonyms are given to a word that neither quiz has, or no word would have an excluded sentence, it
     lists them all, writes nothing and exits 1. `check-data` has no exports, so it reports what the committed files show: a
     file it cannot read, a change that names a word the vocabulary lacks, and items that don't follow the changes. For the
     rest each of the four files keeps a mark of the changes it was made with (`changes`, beside `items`): if any of them has
@@ -598,7 +602,7 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
   - `synonymAndPartnerForms` has the other forms of the word's synonyms and aspect partners by word, from their own
     Wikislovník entries (`{ "auto": ["auta", …] }`). The join looks each one up in `word-facts`, then in `other-forms`. One
     without known forms is not in it, and counts in its dictionary form only.
-  - **Words.** Those of the vocabulary with an entry of their own, as in words from definitions; a usable definition is not
+  - **Words.** Those of the vocabulary with an entry of their own, as in words from definitions; a definition is not
     needed.
   - **Sentences** (`scripts/words/sentences.ts`). One is used for a word if all of this holds:
     1. it has 4 to 12 words (a number or a word with a hyphen is one), and its owner declares Czech at native level (5);
@@ -642,7 +646,7 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
   each input that is missing or cannot be read, each problem with the inputs and each problem with the items the join
   makes of them, as `<language>/<source>/<quiz type> cannot be joined: <problem>`. So a re-scrape or an edit of an
   input that a sentence quiz cannot use never reaches the site. A fourth step checks the changes to the word quizzes
-  written by hand, and that a quiz asks each word that has facts (`WORD_CHECKS`, `scripts/words/check.ts`; see *Words from definitions*, above). It prints `Data OK: <n> items in <n> dataset file(s),
+  written by hand, and that each word with facts has definitions or sentences (`WORD_CHECKS`, `scripts/words/check.ts`; see *Words from definitions*, above). It prints `Data OK: <n> items in <n> dataset file(s),
   <n> items in <n> joined dataset(s), <n> source-material file(s).` What it only warns about (a gap, or one of the two
   things about an adjective, above) is no problem: after that line, or after the problems of a check that fails, it
   lists each distinct warning once (`<n> warning(s):`, then one line each), since the four quizzes have the same ones
@@ -964,16 +968,15 @@ src/
                around the quiz's own view of its round, mountTwoFieldSentenceQuiz, the page with the view of two fields,
                twoFieldView, with the noun quiz's explanation dialog, answerLineNodes, which draws what a checked field
                shows for that view and for personal pronouns', and formExplainButton, the ⓘ after a form's chips;
-               filter-dialog.ts); word-from-definitions is a word quiz: its contract (items.ts), its join (join.cs.ts), its page
-               without the DOM, which makes the clue of the word's meanings (page.ts), all pure and tested, and its mount with its view
-               of the clue and the result (mount.ts); word-from-sentences is a word quiz too: its contract, with what finds
-               the word's forms in a sentence (items.ts), its join (join.cs.ts), its page without the DOM, with the draw of
+               filter-dialog.ts); word-from-definitions is a word quiz: its contract, what it blanks and which meanings it
+               shows (items.ts), its join (join.cs.ts), its page without the DOM, which makes the clue of the word's meanings (page.ts), all pure and tested, and its mount with its view
+               of the clue and the result (mount.ts); word-from-sentences is a word quiz too: its contract (items.ts), its join (join.cs.ts), its page without the DOM, with the draw of
                the sentences, the forms it takes and its wider near answers (page.ts), all pure and tested, and its mount
                (mount.ts); word is not a quiz type: it holds what the word quizzes share:
                the facts of a word and their checks (word-facts.ts), the join file that the Czech ones take them from
                (word-facts.cs.ts), the near answers (near-answers.ts), the reflexive
                particles of Czech verbs (particles.cs.ts, which scripts/words uses too), the filter of parts of speech
-               (filter.ts), the blanks in a clue and the words to put them in place of (blank.ts, which
+               (filter.ts), the blanks in a clue and the forms of the word to put them in place of (blank.ts, which
                scripts/words uses too) and the page without its DOM (word-page.ts: WordRoundPage,
                the round with its one try, the filter, and `rightAnswers` and `nearAnswer`, which a quiz overrides to
                take more than the dictionary form, or to recognise more near answers), all pure and tested, the texts both have (texts.ts, joined with the
@@ -1018,7 +1021,7 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                tested against a temporary repo with exports of a few lines)
   words/       what the data of the word quizzes is made with: what goes into each file (word-data.ts), the exports, looked for before they are downloaded, and
                their reading (exports.ts), what their entries say (wiktionary.ts), the stems, alternating sounds and
-               grammatical words of Czech (word-family.cs.ts), censoring (censor.ts), the facts of a word (facts.ts), the words of each quiz with their
+               grammatical words of Czech (word-family.cs.ts), the word family (word-family.ts), the facts of a word (facts.ts), the words of each quiz with their
                meanings (definitions.ts) or their sentences (sentences.ts), the file
                written by hand (changes.ts) and what check-data checks of it and of the data made with it (check.ts), the report for the review
                (review.ts) and the committed files they read (files.ts); all tested
@@ -1624,7 +1627,8 @@ Every quiz type has the same one, and each section below says what it puts in it
 
 - A random word each round, never the same one twice in a row (unless there is only one). In place of the word the page
   shows its clue: its meanings, numbered, in Wikislovník's order, with the censored parts as `___`. The first five are
-  shown, the rest behind "Show all". Nothing else is said about the word: no part of speech, gender, aspect, first
+  shown, the rest behind "Show all". One that is out of use has a small mark after it, before the check too, that says
+  what it is, in the UI language (*archaic*, *archaické*). Nothing else is said about the word: no part of speech, gender, aspect, first
   letter or length, and the grammar note some meanings begin with is left out.
 - Type the word in one field; the matching rules, the letter tiles and the typing shortcuts work as for
   verbs. A reflexive verb is typed with its particle (`bát se`). Enter or Check checks it.

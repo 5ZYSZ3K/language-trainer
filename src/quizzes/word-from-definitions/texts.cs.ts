@@ -8,5 +8,11 @@ export const cs: Record<DefinitionsTextKey, string> = {
   'clue.title': 'Které slovo má tyto významy?',
   'clue.showAll': 'Zobrazit všechny',
   'clue.showFewer': 'Zobrazit méně',
+  'out-of-use.obsolete': 'zastaralé',
+  'out-of-use.archaic': 'archaické',
+  'out-of-use.dated': 'zastarávající',
+  'out-of-use.rare': 'řídké',
+  'out-of-use.dialectal': 'nářeční',
+  'out-of-use.regional': 'oblastní',
   'near.other-form': '„{word}“ je správné slovo, ale hledá se jeho základní tvar.',
 }

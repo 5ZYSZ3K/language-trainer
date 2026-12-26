@@ -1,6 +1,6 @@
 /** The report for the owner's review of the word quizzes: for each of them, counts by reason and random items to read. */
 import { drawSome } from '../../src/core/pick'
-import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
+import { blanksIn, type DefinedWord, type Meaning } from '../../src/quizzes/word-from-definitions/items'
 import { withBlanks } from '../../src/quizzes/word/blank'
 import { sentenceUrl, SHOWN_SENTENCES, type SentenceWord } from '../../src/quizzes/word-from-sentences/items'
 import { LEFT_OUT_REASONS } from './definitions'
@@ -60,8 +60,8 @@ const cell = (text: string): string => text.replace(/[\\|_*`~<>[\]]/g, '\\$&')
 const numbered = (meanings: readonly Meaning[], textOf: (meaning: Meaning) => string): string =>
   meanings.map((meaning, i) => `${i + 1}. ${cell(textOf(meaning))}`).join('<br>')
 
-const row = ({ prompt, sourceUrl, meanings }: DefinedWord): string =>
-  `| [${cell(prompt)}](${sourceUrl}) | ${numbered(meanings, ({ text, censored }) => withBlanks(text, censored))} | ${numbered(meanings, ({ note, text }) => (note ? `${note} ${text}` : text))} |`
+const row = (word: DefinedWord): string =>
+  `| [${cell(word.prompt)}](${word.sourceUrl}) | ${numbered(word.meanings, ({ text }) => withBlanks(text, blanksIn(word, text)))} | ${numbered(word.meanings, ({ note, text }) => (note ? `${note} ${text}` : text))} |`
 
 /** Three of the sentences of the `i`th word drawn, drawn too. */
 const sentencesCell = ({ sentences }: SentenceWord, i: number): string =>

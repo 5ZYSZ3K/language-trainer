@@ -1,20 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { wordFromDefinitionsContract, type DefinedWord } from './items'
+import { withBlanks } from '../word/blank'
+import { blanksIn, meaningsToShow, wordFromDefinitionsContract, type DefinedWord } from './items'
 
 const kout: DefinedWord = {
   prompt: 'kout',
   sourceUrl: 'https://cs.wiktionary.org/wiki/kout',
   partsOfSpeech: ['noun', 'verb'],
   forms: ['koutu', 'kovat'],
+  furtherForms: [],
   synonyms: [],
   aspectPartners: [],
   meanings: [
     { partOfSpeech: 'noun', text: 'místo, kde se stýkají dvě stěny' },
-    { partOfSpeech: 'verb', note: '(kout + akuzativ)', text: 'tvarovat kov kováním', censored: [[14, 20]] },
+    { partOfSpeech: 'verb', note: '(kout + akuzativ)', text: 'tvarovat kov kováním', outOfUse: ['archaic', 'regional'] },
   ],
 }
 const problems = (change: Record<string, unknown>) => wordFromDefinitionsContract.validateItem({ ...kout, ...change })
-const withCensored = (censored: unknown) => problems({ partsOfSpeech: ['verb'], meanings: [{ ...kout.meanings[1], censored }] })
 
 describe('wordFromDefinitionsContract', () => {
   it('accepts a word with a meaning for each of its parts of speech, known by its prompt', () => {
@@ -36,10 +37,43 @@ describe('wordFromDefinitionsContract', () => {
     expect(problems({ meanings: [kout.meanings[1], { partOfSpeech: 'noun', text: '' }] })).toEqual(['meaning 2 has no text'])
   })
 
-  it('wants the censored parts inside the text, in order and apart', () => {
-    expect(withCensored([[0, 3], [4, 20]])).toEqual([])
-    for (const wrong of [[], [[3, 3]], [[0, 21]], [[4, 8], [0, 2]], [[0, 4], [4, 8]], [[-1, 2]], [['0', 2]], 'x']) {
-      expect(withCensored(wrong), JSON.stringify(wrong)).toHaveLength(1)
+  it('wants to know the ways a meaning is out of use, in order and once each', () => {
+    for (const outOfUse of [[], ['old'], ['regional', 'archaic'], ['archaic', 'archaic'], 'archaic']) {
+      expect(problems({ partsOfSpeech: ['verb'], meanings: [{ ...kout.meanings[1], outOfUse }] }), JSON.stringify(outOfUse)).toEqual([
+        'meaning 1: outOfUse must be a non-empty list of obsolete, archaic, dated, rare, dialectal, regional, in that order, without repeats',
+      ])
     }
+  })
+})
+
+describe('blanksIn', () => {
+  it('finds every form of the word, those out of use and variants of the dictionary form too, and no other word of its family', () => {
+    const velký = { prompt: 'velký', forms: ['velká'], furtherForms: ['veliký'] }
+    const text = 'Veliký, velký nebo velká velikost'
+    expect(withBlanks(text, blanksIn(velký, text))).toBe('___, ___ nebo ___ velikost')
+  })
+})
+
+describe('meaningsToShow', () => {
+  const shown = (...texts: string[]) =>
+    meaningsToShow({ prompt: 'taky', forms: ['také'], furtherForms: [] }, texts.map((text) => ({ partOfSpeech: 'adverb', text }))).map(({ text }) => text)
+
+  it('leaves out a meaning that is nothing but blanks', () => {
+    expect(shown('také', 'rovněž', 'také, taky')).toEqual(['rovněž'])
+    expect(shown('také')).toEqual([])
+  })
+
+  it('asks no word whose every meaning left has a blank and fewer than three words outside it, whatever words they are', () => {
+    expect(shown('patřící také')).toEqual([])
+    expect(shown('také', 'patřící také', 'a také i')).toEqual([])
+    expect(shown('a také i ne')).toEqual(['a také i ne'])
+  })
+
+  it('never takes a meaning without a blank for weak, not even one of a single word', () => {
+    expect(shown('rovněž')).toEqual(['rovněž'])
+  })
+
+  it('keeps the weak meanings of a word that has a better one, all in their order', () => {
+    expect(shown('patřící také', 'rovněž', 'jako také')).toEqual(['patřící také', 'rovněž', 'jako také'])
   })
 })

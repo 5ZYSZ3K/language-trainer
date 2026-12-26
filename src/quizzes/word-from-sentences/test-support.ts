@@ -7,6 +7,7 @@ const word = (prompt: string, texts: string[], facts: Partial<SentenceWord> = {}
   sourceUrl: `https://cs.wiktionary.org/wiki/${encodeURIComponent(prompt)}`,
   partsOfSpeech: ['noun'],
   forms: [],
+  furtherForms: [],
   synonyms: [],
   aspectPartners: [],
   synonymAndPartnerForms: {},

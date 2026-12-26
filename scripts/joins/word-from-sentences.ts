@@ -1,9 +1,9 @@
 import { czechWordsFromSentences, EXAMPLE_SENTENCES, OTHER_FORMS } from '../../src/quizzes/word-from-sentences/join.cs'
 import { wordFromSentencesContract, type SentenceWord } from '../../src/quizzes/word-from-sentences/items'
-import { wordFactsProblems, type WordFacts } from '../../src/quizzes/word/word-facts'
+import type { WordFacts } from '../../src/quizzes/word/word-facts'
 import { WORD_FACTS } from '../../src/quizzes/word/word-facts.cs'
 import { contractProblems, type JoinCheck } from './check'
-import { itemsByWord, nameOf, withoutFacts } from './word-facts'
+import { factsProblems, itemsByWord, nameOf, withoutFacts } from './word-facts'
 
 /**
  * The check of words from sentences: each word once in each file, and in one of the facts and the other forms only; facts
@@ -23,8 +23,7 @@ export const czechWordsFromSentencesCheck: JoinCheck = {
       if (!Array.isArray(forms) || forms.length === 0) problems.push(`${nameOf(OTHER_FORMS)}: "${word}" must have a non-empty list of forms`)
     }
     const asked = [...facts].filter(([word]) => sentences.has(word))
-    // The join reads the facts' lists, so they have to be lists.
-    for (const [word, item] of asked) problems.push(...wordFactsProblems(item).map((problem) => `${nameOf(WORD_FACTS)}: "${word}": ${problem}`))
+    problems.push(...factsProblems(facts, (word) => sentences.has(word)))
     if (problems.length > 0) return { items: [], problems, warnings: [] }
 
     const needed = new Set((asked.map(([, item]) => item) as unknown as WordFacts[]).flatMap(({ synonyms, aspectPartners }) => [...synonyms, ...aspectPartners]))

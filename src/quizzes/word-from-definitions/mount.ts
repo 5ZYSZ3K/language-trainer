@@ -1,3 +1,4 @@
+import { getUiLanguage } from '../../i18n'
 import { externalLink } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { mountWordRounds, type WordView } from '../word/word-mount'
@@ -40,7 +41,7 @@ function definitionsView(page: DefinitionsPage): WordView {
   }
 }
 
-function meaningItem({ note, text }: ShownMeaning): HTMLElement {
+function meaningItem({ note, text, outOfUse = [] }: ShownMeaning): HTMLElement {
   const item = document.createElement('li')
   if (note !== undefined) {
     const noteEl = document.createElement('span')
@@ -49,6 +50,14 @@ function meaningItem({ note, text }: ShownMeaning): HTMLElement {
     item.append(noteEl, ' ')
   }
   item.append(text)
+  for (const kind of outOfUse) {
+    const mark = document.createElement('span')
+    mark.className = 'remark'
+    // The meanings are in the learned language, the mark in the UI language.
+    mark.lang = getUiLanguage()
+    mark.textContent = t(`out-of-use.${kind}`)
+    item.append(' ', mark)
+  }
   return item
 }
 

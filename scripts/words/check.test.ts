@@ -7,9 +7,7 @@ const CHANGES: WordChanges = {
   excludedWords: ['být'],
   excludedFromDefinitions: ['přání'],
   excludedFromSentences: ['kout'],
-  excludedMeanings: [{ word: 'pošta', meaning: 'velký kus látky' }],
   excludedSentences: [7],
-  censoring: [{ word: 'pošta', censor: ['dopisů'], keep: ['poskytováním'] }],
   synonyms: [{ word: 'maminka', add: ['matka'] }],
 }
 
@@ -20,16 +18,14 @@ const SENTENCES = 'cs/tatoeba/example-sentences.json'
 const FILE = 'lists/cs/vocabulary/word-quiz-changes.json'
 const RUN = 'Run: npm run make:cs:word-quizzes'
 
-const facts = (prompt: string, synonyms: string[] = []) => ({ prompt, sourceUrl: 'https://cs.wiktionary.org/wiki/x', partsOfSpeech: ['noun'], forms: [], synonyms, aspectPartners: [] })
-const meaning = (text: string, ...censored: [number, number][]) => ({ partOfSpeech: 'noun', text, ...(censored.length > 0 && { censored }) })
-const defined = (prompt: string, ...meanings: ReturnType<typeof meaning>[]) => ({ prompt, meanings: meanings.length > 0 ? meanings : [meaning('nějaká jiná věc')] })
+const facts = (prompt: string, synonyms: string[] = []) => ({ prompt, sourceUrl: 'https://cs.wiktionary.org/wiki/x', partsOfSpeech: ['noun'], forms: [], furtherForms: [], synonyms, aspectPartners: [] })
+const defined = (prompt: string, text = 'nějaká jiná věc') => ({ prompt, meanings: [{ partOfSpeech: 'noun', text }] })
 const withSentences = (prompt: string, ...ids: number[]) => ({ prompt, sentences: ids.map((id) => ({ id, author: 'jana', text: `To je ${prompt} pro nás.` })) })
-const text = 'budova s poskytováním služeb a dopisů'
 
 /** The data of the two quizzes, which follows the changes. */
 const DATA: Record<string, unknown[]> = {
   [FACTS]: [facts('maminka', ['matka']), facts('pošta'), facts('přání')],
-  [DEFINITIONS]: [defined('maminka'), defined('pošta', meaning(text, [31, 37]))],
+  [DEFINITIONS]: [defined('maminka'), defined('pošta')],
   [OTHER_FORMS]: [],
   [SENTENCES]: [withSentences('maminka', 1, 2, 3), withSentences('přání', 4, 5, 6)],
 }
@@ -78,16 +74,13 @@ describe('the check of the word quizzes', () => {
   it('reports items that do not follow the changes', () => {
     const data = {
       [FACTS]: ['maminka', 'pošta', 'přání', 'být', 'kout'].map((word) => facts(word)),
-      [DEFINITIONS]: [defined('být'), defined('přání'), defined('maminka'), defined('pošta', meaning(text, [9, 21]), meaning('velký kus látky'))],
+      [DEFINITIONS]: [defined('být'), defined('přání'), defined('maminka'), defined('pošta')],
       [SENTENCES]: [withSentences('být', 1, 2, 3), withSentences('kout', 4, 5, 6), withSentences('maminka', 7, 8, 9)],
     }
     expect(check({ data })).toEqual(
       [
         `data/${DEFINITIONS}: být is an item, but it is excluded`,
         `data/${DEFINITIONS}: přání is an item, but it is excluded`,
-        `data/${DEFINITIONS}: pošta has the meaning "velký kus látky", but it is excluded`,
-        `data/${DEFINITIONS}: pošta shows dopisů, which is to be censored`,
-        `data/${DEFINITIONS}: pošta has poskytováním censored, which is to be kept`,
         `data/${SENTENCES}: být is an item, but it is excluded`,
         `data/${SENTENCES}: kout is an item, but it is excluded`,
         `data/${SENTENCES}: maminka has the sentence 7, but it is excluded`,
@@ -96,8 +89,12 @@ describe('the check of the word quizzes', () => {
     )
   })
 
-  it('reports a word with facts that neither quiz asks', () => {
-    expect(check({ data: { [FACTS]: [...DATA[FACTS]!, facts('kout')] } })).toEqual([`data/${FACTS}: no word quiz asks kout. ${RUN}`])
+  it('reports a word with facts that neither quiz has definitions or sentences of', () => {
+    expect(check({ data: { [FACTS]: [...DATA[FACTS]!, facts('kout')] } })).toEqual([`data/${FACTS}: neither word quiz has kout. ${RUN}`])
+  })
+
+  it('says nothing of a word with definitions that the quiz does not ask, since each of them is weak', () => {
+    expect(check({ data: { [FACTS]: [...DATA[FACTS]!, facts('kout')], [DEFINITIONS]: [...DATA[DEFINITIONS]!, defined('kout', 'druh kout')] } })).toEqual([])
   })
 
   it('leaves data that is missing or cannot be read to the checks of the joins', () => {

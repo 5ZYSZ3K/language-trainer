@@ -31,8 +31,17 @@ describe('the check of words from definitions', () => {
     expect(check({ definitions: [{ meanings: [] }] }).problems).toEqual([`${DEFINITIONS}: item 1 has no prompt`])
   })
 
-  it('refuses meanings that cannot be read, and an item that breaks the contract', () => {
-    for (const meanings of [undefined, [null]]) expect(check({ definitions: [{ prompt: 'kout', meanings }] }).problems).toEqual([`${DEFINITIONS}: "kout" must have a list of meanings`])
-    expect(check({ definitions: [{ prompt: 'kout', meanings: [] }] })).toEqual({ items: [], problems: [expect.stringContaining('"kout": partsOfSpeech'), '"kout": needs at least one meaning'], warnings: [] })
+  it('has no item, and no problem, of a word whose every meaning is weak', () => {
+    const weak = { prompt: 'kout', meanings: [{ partOfSpeech: 'noun', text: 'druh koutu' }] }
+    expect(check({ definitions: [weak, meaningsOf(maminka)] })).toEqual({ items: [maminka], problems: [], warnings: [] })
+  })
+
+  it('refuses meanings and facts that cannot be read, and an item that breaks the contract', () => {
+    for (const meanings of [undefined, [], [null], [{ partOfSpeech: 'noun' }]]) {
+      expect(check({ definitions: [{ prompt: 'kout', meanings }] }).problems).toEqual([`${DEFINITIONS}: "kout" must have a non-empty list of meanings, each with a text`])
+    }
+    expect(check({ facts: [{ ...factsOf(kout), furtherForms: undefined }, factsOf(maminka)] }).problems).toEqual([`${FACTS}: "kout": furtherForms must be a list of words`])
+    const outOfUse = { prompt: 'kout', meanings: [{ partOfSpeech: 'noun', text: 'roh', outOfUse: [] }] }
+    expect(check({ definitions: [outOfUse] })).toEqual({ items: [], problems: [expect.stringContaining('"kout": meaning 1: outOfUse must be')], warnings: [] })
   })
 })

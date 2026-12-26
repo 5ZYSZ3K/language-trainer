@@ -154,6 +154,7 @@ describe('the facts of a word', () => {
         sourceUrl: 'https://cs.wiktionary.org/wiki/koupit',
         partsOfSpeech: ['verb'],
         forms: ['koupil', 'koupím'],
+        furtherForms: [],
         synonyms: ['pořídit', 'opatřit si', 'šlohnout'],
         aspectPartners: ['kupovat'],
         synonymAndPartnerForms: { pořídit: ['pořídil'], 'opatřit si': ['opatřil'], kupovat: ['kupuji'] },

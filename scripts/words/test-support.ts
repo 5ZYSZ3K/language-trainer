@@ -39,7 +39,7 @@ export const FAMILIES: ExportEntry[] = [
 
 export const familyDictionary: Dictionary = dictionaryOf(FAMILIES)
 
-export const NO_CHANGES: WordChanges = { excludedWords: [], excludedFromDefinitions: [], excludedFromSentences: [], excludedMeanings: [], excludedSentences: [], censoring: [], synonyms: [] }
+export const NO_CHANGES: WordChanges = { excludedWords: [], excludedFromDefinitions: [], excludedFromSentences: [], excludedSentences: [], synonyms: [] }
 
 export interface MadeOf {
   sentences?: readonly ExampleSentence[]

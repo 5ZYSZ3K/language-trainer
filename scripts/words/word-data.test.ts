@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { entry, makeQuizzes, type MadeOf } from './test-support'
 
 const auto = entry('auto', 'noun', { senses: ['vozidlo se čtyřmi koly'], forms: ['auta', 'autem'], synonyms: ['vůz', 'taxík', 'kára', 'fára'] })
-const vůz = entry('vůz', 'noun', { senses: ['vůz'], forms: ['vozu', 'vozy'], synonyms: ['auto', 'kára'] })
+const vůz = entry('vůz', 'noun', { forms: ['vozu', 'vozy'], synonyms: ['auto', 'kára'] })
 const kára = entry('kára', 'noun', { forms: ['káry'] })
-const taxík = entry('taxík', 'noun', { senses: ['auto'], forms: ['taxíku'], synonyms: ['drožka'] })
+const taxík = entry('taxík', 'noun', { forms: ['taxíku'], synonyms: ['drožka'] })
 const drožka = entry('drožka', 'noun', { forms: ['drožky'] })
 const kout = [entry('kout', 'noun', { senses: ['místo v rohu místnosti'], synonyms: ['roh'] }), entry('kout', 'verb', { forms: ['kuji'] })]
 const roh = entry('roh', 'noun', { forms: ['rohu'] })
@@ -58,7 +58,6 @@ describe('the data of the word quizzes', () => {
       excludedWords: ['bít'],
       excludedFromDefinitions: ['mít'],
       excludedFromSentences: ['pít'],
-      excludedMeanings: [{ word: 'kout', meaning: 'nic takového' }],
       excludedSentences: [99],
       synonyms: [{ word: 'myš', add: ['myška'] }],
     }
@@ -66,7 +65,6 @@ describe('the data of the word quizzes', () => {
       'excludedWords: bít is not a word of the vocabulary',
       'synonyms: myš is not a word of the vocabulary',
       'excludedFromDefinitions: mít is not a word of the vocabulary',
-      'excludedMeanings: kout has no meaning "nic takového"',
       'excludedFromSentences: pít is not a word of the vocabulary',
       'excludedSentences: no word would have the sentence 99',
     ])

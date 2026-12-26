@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { withBlanks } from '../word/blank'
-import { formsInText, wordFromSentencesContract } from './items'
-import { bátSe, vůz } from './test-support'
+import { wordFromSentencesContract } from './items'
+import { vůz } from './test-support'
 
 const problems = (change: Record<string, unknown>) => wordFromSentencesContract.validateItem({ ...vůz, ...change })
 /** What is wrong once the first sentence is changed so. */
@@ -36,12 +35,5 @@ describe('wordFromSentencesContract', () => {
     expect(problems({ synonymAndPartnerForms: undefined })).toEqual(['synonymAndPartnerForms must be an object of lists of forms by word'])
     expect(problems({ synonymAndPartnerForms: { kolo: ['kola'] } })).toEqual(['synonymAndPartnerForms has kolo, which is neither a synonym nor an aspect partner'])
     expect(problems({ synonymAndPartnerForms: { auto: [] } })).toEqual(['synonymAndPartnerForms: auto must have a non-empty list of forms'])
-  })
-})
-
-describe('the forms in a sentence', () => {
-  it('are all of the word’s, and never a reflexive verb’s particle', () => {
-    expect(withBlanks('Vedle vozu stojí další vozy.', formsInText(vůz, 'Vedle vozu stojí další vozy.'))).toBe('Vedle ___ stojí další ___.')
-    expect(withBlanks('Bát se nemusíš.', formsInText(bátSe, 'Bát se nemusíš.'))).toBe('___ se nemusíš.')
   })
 })

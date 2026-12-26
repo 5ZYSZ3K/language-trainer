@@ -1,7 +1,6 @@
 import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
-import { partsToBlank, type TextRange } from '../word/blank'
-import { withoutParticle } from '../word/particles.cs'
+import { formsInText } from '../word/blank'
 import { wordFactsProblems, type WordFacts } from '../word/word-facts'
 
 /** How many example sentences a round shows, so a word needs as many. */
@@ -26,12 +25,6 @@ export interface SentenceWord extends WordFacts {
   /** The other forms of the synonyms and the aspect partners, each under its dictionary form, without a particle. A word with no known forms is left out. */
   synonymAndPartnerForms: Record<string, string[]>
   sentences: ExampleSentence[]
-}
-
-/** The parts of `text` that are a form of `word`, for the blanks. A reflexive verb's particle is not one of them. */
-export function formsInText({ prompt, forms }: Pick<WordFacts, 'prompt' | 'forms'>, text: string): TextRange[] {
-  const blanked = new Set([withoutParticle(prompt), ...forms].map((form) => form.toLowerCase()))
-  return partsToBlank(text, (word) => blanked.has(word))
 }
 
 /**

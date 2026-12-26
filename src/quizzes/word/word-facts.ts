@@ -15,13 +15,18 @@ export interface WordFacts {
   partsOfSpeech: PartOfSpeech[]
   /** The word's other forms. A reflexive verb's come without the particle, and its bare infinitive is not among them. */
   forms: string[]
+  /**
+   * The forms that the source lists and `forms` leaves out, as `forms` has them: variants of the dictionary form
+   * (`veliký` for `velký`), those out of use, and those of an entry as another part of speech. No near answer and no blank of an example sentence goes by them.
+   */
+  furtherForms: string[]
   /** Words that fit too, from the source or written by hand. */
   synonyms: string[]
   /** The verb's partners of the other aspect, with their particle if they have one. */
   aspectPartners: string[]
 }
 
-const WORD_LISTS = ['forms', 'synonyms', 'aspectPartners'] as const
+const WORD_LISTS = ['forms', 'furtherForms', 'synonyms', 'aspectPartners'] as const
 
 /** What is wrong with the facts of `value`; other properties are ignored. A list of words may be empty, but not repeat a word or hold the prompt. */
 export function wordFactsProblems(value: Record<string, unknown>): string[] {

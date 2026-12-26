@@ -3,6 +3,7 @@ import { UI_LANGUAGES } from '../../i18n'
 import { uiTexts } from '../../ui'
 import { QUIZ_TYPES } from '../index'
 import { wordFromDefinitions, wordFromDefinitionsContract } from './index'
+import { OUT_OF_USE } from './items'
 
 describe('wordFromDefinitions', () => {
   it('has the permanent id word-from-definitions, which names its data file and its scores', () => {
@@ -33,6 +34,13 @@ describe('the texts of wordFromDefinitions', () => {
       expect(new Set(replies).size, language).toBe(4)
       for (const reply of replies) expect(reply, language).toContain('{word}')
     }
+  })
+
+  it('have a mark for each way a meaning can be out of use, all different, in both UI languages', () => {
+    for (const language of UI_LANGUAGES) {
+      expect(new Set(OUT_OF_USE.map((kind) => texts[language][`out-of-use.${kind}`])).size, language).toBe(OUT_OF_USE.length)
+    }
+    expect(texts.en['out-of-use.archaic']).toBe('archaic')
   })
 
   it('do not reuse a key of the shared type-in texts, which the area is filled in together with', () => {

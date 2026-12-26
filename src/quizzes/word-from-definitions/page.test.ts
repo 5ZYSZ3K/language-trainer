@@ -27,6 +27,10 @@ describe('the clue', () => {
     expect(page.meanings.every(({ note }) => note === undefined)).toBe(true)
   })
 
+  it('says of a meaning that it is out of use, before the check too', () => {
+    expect(pageOf([kout]).meanings.map(({ outOfUse }) => outOfUse)).toEqual([undefined, undefined, ['archaic']])
+  })
+
   it('is only the meanings of the ticked parts of speech: with only nouns ticked, kout is the corner and not the forging', () => {
     expect(textsOf(pageOf([kout], 'noun'))).toEqual(['místo, kde se stýkají dvě stěny', 'odlehlá krajina'])
     expect(textsOf(pageOf([kout], 'verb', 'adverb'))).toEqual(['tvarovat žhavý kov ___'])
@@ -76,7 +80,7 @@ describe('the check', () => {
       expect(page.meanings, typed).toEqual([
         { text: 'místo, kde se stýkají dvě stěny' },
         { note: '(kout + akuzativ)', text: 'tvarovat žhavý kov kováním' },
-        { text: 'odlehlá krajina' },
+        { text: 'odlehlá krajina', outOfUse: ['archaic'] },
       ])
       expect(page.hasMore).toBe(false)
     }

@@ -1,5 +1,5 @@
 /**
- * Makes the data of the Czech word quizzes, one list for each file: the facts of every word that a quiz asks, once,
+ * Makes the data of the Czech word quizzes, one list for each file: the facts of every word that a quiz may ask, once,
  * and what only one of the quizzes needs. The joins make each quiz's items of them.
  */
 import { joinFileKey, type JoinFile } from '../../src/datasets/join'
@@ -23,15 +23,15 @@ export interface WordSources extends DefinitionSources, SentenceSources {
 }
 
 export interface WordData {
-  /** The facts of each word that a word quiz asks, in the order of the words given. */
+  /** The facts of each word that has definitions or sentences here, in the order of the words given. */
   readonly facts: readonly WordFacts[]
-  /** The words of words from definitions, in the same order. */
+  /** The words that words from definitions may ask, in the same order. */
   readonly definitions: readonly WordDefinitions[]
   /** The words of words from sentences, in the same order. */
   readonly sentences: readonly WordSentences[]
   /** The synonyms and aspect partners of the words of words from sentences that have known forms and are not in the facts. */
   readonly otherForms: readonly OtherForms[]
-  /** The words that each quiz leaves out, each with the id of its reason. */
+  /** The words that are not among the definitions or the sentences, each with the id of its reason. */
   readonly leftOut: { readonly definitions: MadeDefinitions['leftOut']; readonly sentences: MadeSentences['leftOut'] }
   /** One line for each change written by hand that matches nothing. */
   readonly unmatched: readonly string[]
@@ -85,9 +85,12 @@ export function quizzesOf(data: WordData): { readonly made: MadeQuizzes; readonl
   const inputs = { datasets: Object.fromEntries(filesOf(data).map(({ file, items }) => [joinFileKey(file), items])), lists: {} }
   const definitions = czechWordsFromDefinitionsCheck.check(inputs)
   const sentences = czechWordsFromSentencesCheck.check(inputs)
+  const items = definitions.items as readonly DefinedWord[]
+  const asked = new Set(items.map(({ prompt }) => prompt))
+  const weak = data.definitions.filter(({ prompt }) => !asked.has(prompt)).map(({ prompt }) => ({ word: prompt, reason: 'weak' as const }))
   return {
     made: {
-      definitions: { items: definitions.items as readonly DefinedWord[], leftOut: data.leftOut.definitions },
+      definitions: { items, leftOut: [...data.leftOut.definitions, ...weak] },
       sentences: { items: sentences.items as readonly SentenceWord[], leftOut: data.leftOut.sentences },
     },
     problems: [...new Set([...definitions.problems, ...sentences.problems])],
