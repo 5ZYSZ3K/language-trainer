@@ -25,6 +25,11 @@ its interaction, its meters and its texts. Its id is permanent: a quiz type that
 `translation-from-polish`, leaves its id unused for good.
 _Avoid_: exercise, mode, game
 
+**Quiz group**:
+The quiz types that practise the same kind of thing, shown together in the page's menu: *word forms*, *sentences* or
+*vocabulary*. Every quiz type is in one. It says nothing about the source.
+_Avoid_: category (that is a noun's), section
+
 **Source**:
 Where data comes from: the Internetová jazyková příručka, Wikislovník (the Czech Wiktionary), Tatoeba, or the site's own
 rules. Every source has a trust level. Its id is permanent: a source that is removed, such as `handouts`, leaves its id
@@ -123,6 +128,11 @@ gives `á`).
 **Meter**:
 One score counter of a quiz type, e.g. forms correct of forms checked, or words fully correct of words completed.
 _Avoid_: stat, counter
+
+**Main meter**:
+The one meter of a quiz type that is always in view; the others show on request. In a sentence quiz with two blanks it is
+the sentences fully correct, elsewhere the single answers correct (forms, numbers, pronouns or words).
+_Avoid_: main score, total
 
 **Scores**:
 The meters' counts, kept per pool in the learner's browser.
