@@ -1062,7 +1062,8 @@ prirucka's terms of reuse were reviewed in
 - **Header.** One row at every width, in line with the page's one column (800 px of content at most): the menu's button
   on the left; on the right the place of the warning, the info and the main meter. The place of the warning is kept when
   it is empty. No title is shown: the quiz type's `title` is the document's, and a heading for screen readers only.
-- **Menu.** A panel from the left over the page, as wide as the screen on a narrow one. From the top: *Language to
+- **Menu.** A panel that slides in from the left over the page, and back out when it closes (at once where the system
+  asks for less motion), as wide as the screen on a narrow one. From the top: *Language to
   learn* (only once there are two), the quizzes of that language as tiles under the headings of their quiz groups, and
   *Page language*, the EN / CZ switch. A tile of an unverified source has a small warning icon, the current one a
   thicker frame, a ✓ and bold type, and where two sources provide the same quiz type, their tiles name the source.
