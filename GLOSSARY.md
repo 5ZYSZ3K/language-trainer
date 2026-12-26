@@ -60,7 +60,8 @@ A dataset that no adapter makes: one written by hand (the numerals ranges), or a
 
 **Joined dataset**:
 A manual dataset with no file of its own: a join makes it from other datasets, join files, lists and other hand-written
-input when its quiz opens. The datasets of the sentence quizzes are joined, and that of words from sentences.
+input when its quiz opens. The datasets of the sentence quizzes are joined, and those of words from definitions and words
+from sentences.
 
 **Join**:
 What makes one joined dataset from its inputs. The page runs it when the quiz opens; the build runs it too, to check
@@ -68,8 +69,9 @@ its inputs and the items it makes. A problem stops the build; a gap is only warn
 _Avoid_: merge, generate
 
 **Join file**:
-A data file made for a join alone, so it is no dataset and no pool has it. It is kept under the source its data comes
-from: the example sentences under Tatoeba, the facts of the same words under Wikislovník.
+A data file that only joins read, one or several, so it is no dataset and no pool has it. It holds something a source
+says, once, is named after its contents and is kept under that source: the example sentences under Tatoeba, the words'
+facts and their meanings under Wikislovník.
 _Avoid_: partial dataset, side file (that is source material's)
 
 ### A round
@@ -333,6 +335,12 @@ A quiz type whose round shows a clue and asks for the word: *words from definiti
 is one spelling, whatever its parts of speech (`kout` is a noun and a verb).
 _Avoid_: vocabulary quiz, sentence quiz (that is built around a governing verb)
 
+**Facts**:
+What every word quiz knows of a word, whatever its clue is: its parts of speech, its forms, its synonyms and aspect
+partners, and the address of its entry. They are Wikislovník's, but for the aspect partners, which are the English
+Wiktionary's, and the synonyms added by hand. A word's meanings and example sentences are not among them.
+_Avoid_: word data, information
+
 **Clue**:
 What a round of a word quiz shows in place of the word: its meanings, or three of its example sentences.
 _Avoid_: hint, prompt
@@ -388,7 +396,7 @@ The words the owner has collected, one file per part of speech. The word quizzes
 adjectives and adverbs; the rest is raw material that nothing reads.
 
 **Export**:
-A file in which a source publishes all its data at once. The datasets of the word quizzes are made from exports, kept on
+A file in which a source publishes all its data at once. The join files of the word quizzes are made from exports, kept on
 the owner's machine and never committed.
 _Avoid_: dump, download
 

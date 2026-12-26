@@ -2,27 +2,48 @@ import { describe, expect, it } from 'vitest'
 import { bátSe, vůz } from '../../src/quizzes/word-from-sentences/test-support'
 import { czechWordsFromSentencesCheck } from './word-from-sentences'
 
-const factsOf = ({ sentences: _sentences, ...facts }: typeof vůz) => facts
+const factsOf = ({ sentences: _sentences, synonymAndPartnerForms: _forms, ...facts }: typeof vůz) => facts
 const sentencesOf = ({ prompt, sentences }: typeof vůz) => ({ prompt, sentences })
-const check = (sentences: unknown[] = [vůz, bátSe].map(sentencesOf), facts: unknown[] = [bátSe, vůz].map(factsOf)) =>
-  czechWordsFromSentencesCheck.check({ datasets: { 'cs/tatoeba/example-sentences': sentences, 'cs/wiktionary/example-sentence-words': facts }, lists: {} })
+/** The facts of a word that no sentence asks for here, as words from definitions may. */
+const auto = { ...factsOf(vůz), prompt: 'auto', forms: ['auta', 'autem'], synonyms: [] }
+const obávatSe = { prompt: 'obávat se', forms: ['obávám'] }
+
+const FACTS = 'data/cs/wiktionary/word-facts.json'
+const OTHER_FORMS = 'data/cs/wiktionary/other-forms.json'
+const check = ({ sentences = [vůz, bátSe].map(sentencesOf), facts = [auto, factsOf(bátSe), factsOf(vůz)], otherForms = [obávatSe] }: { sentences?: unknown[]; facts?: unknown[]; otherForms?: unknown[] } = {}) =>
+  czechWordsFromSentencesCheck.check({ datasets: { 'cs/tatoeba/example-sentences': sentences, 'cs/wiktionary/word-facts': facts, 'cs/wiktionary/other-forms': otherForms }, lists: {} })
 
 describe('the check of words from sentences', () => {
-  it('gives each word its facts and its sentences, whatever their order', () => {
+  it('gives each word its facts and its sentences, with the forms of its synonyms from the facts or the other forms', () => {
     expect(check()).toEqual({ items: [vůz, bátSe], problems: [], warnings: [] })
   })
 
-  it('refuses a word that only one of the files has', () => {
-    expect(check(undefined, [factsOf(vůz)]).problems).toEqual(['data/cs/wiktionary/example-sentence-words.json has no facts of "bát se", which has sentences'])
-    expect(check([sentencesOf(vůz)]).problems).toEqual(['data/cs/tatoeba/example-sentences.json has no sentences of "bát se", which has facts'])
+  it('leaves out a synonym or an aspect partner without forms, wherever it is', () => {
+    const { items } = check({ facts: [{ ...auto, forms: [] }, factsOf(bátSe), factsOf(vůz)] })
+    expect(items).toMatchObject([{ prompt: 'vůz', synonyms: ['auto', 'vozidlo'], synonymAndPartnerForms: {} }, bátSe])
   })
 
-  it('refuses a word given twice, and an item without one', () => {
-    expect(check([vůz, vůz, bátSe].map(sentencesOf)).problems).toEqual(['data/cs/tatoeba/example-sentences.json: item 2 repeats "vůz"'])
-    expect(check(undefined, [...[vůz, bátSe].map(factsOf), 3]).problems).toEqual(['data/cs/wiktionary/example-sentence-words.json: item 3 has no prompt'])
+  it('refuses a word with sentences that has no facts, but not one with facts that has no sentences', () => {
+    expect(check({ facts: [auto, factsOf(vůz)] }).problems).toEqual([`${FACTS} has no facts of "bát se", which data/cs/tatoeba/example-sentences.json asks`])
   })
 
-  it('refuses an item that breaks the contract', () => {
-    expect(check([{ prompt: 'vůz', sentences: vůz.sentences.slice(0, 2) }, sentencesOf(bátSe)])).toEqual({ items: [], problems: ['"vůz": needs 3 to 12 sentences'], warnings: [] })
+  it('refuses a word given twice in a file, or in the facts and the other forms, and an item without one', () => {
+    expect(check({ sentences: [vůz, vůz, bátSe].map(sentencesOf) }).problems).toEqual(['data/cs/tatoeba/example-sentences.json: item 2 repeats "vůz"'])
+    expect(check({ facts: [auto, auto, ...[vůz, bátSe].map(factsOf)] }).problems).toEqual([`${FACTS}: item 2 repeats "auto"`])
+    expect(check({ otherForms: [obávatSe, obávatSe] }).problems).toEqual([`${OTHER_FORMS}: item 2 repeats "obávat se"`])
+    expect(check({ otherForms: [obávatSe, { prompt: 'auto', forms: ['auta'] }] }).problems).toEqual([`${OTHER_FORMS} has "auto", which ${FACTS} has too`])
+    expect(check({ facts: [auto, ...[vůz, bátSe].map(factsOf), 3] }).problems).toEqual([`${FACTS}: item 4 has no prompt`])
+  })
+
+  it('refuses other forms that cannot be used, or that no word with sentences needs', () => {
+    expect(check({ otherForms: [{ prompt: 'obávat se', forms: [] }] }).problems).toEqual([`${OTHER_FORMS}: "obávat se" must have a non-empty list of forms`])
+    expect(check({ otherForms: [obávatSe, { prompt: 'dům', forms: ['domu'] }] }).problems).toEqual([
+      `${OTHER_FORMS} has "dům", which is neither a synonym nor an aspect partner of a word with sentences`,
+    ])
+  })
+
+  it('refuses facts that cannot be read, and an item that breaks the contract', () => {
+    expect(check({ facts: [auto, factsOf(bátSe), { ...factsOf(vůz), synonyms: undefined }] }).problems).toEqual([`${FACTS}: "vůz": synonyms must be a list of words`])
+    expect(check({ sentences: [{ prompt: 'vůz', sentences: vůz.sentences.slice(0, 2) }, sentencesOf(bátSe)] })).toEqual({ items: [], problems: ['"vůz": needs 3 to 12 sentences'], warnings: [] })
   })
 })

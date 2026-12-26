@@ -1,5 +1,8 @@
 # A join may read files that are no dataset
 
+> [ADR 3](0003-data-by-source.md) replaces what this says about the facts being in the repo twice, and a join file being
+> made for a join alone: the facts are there once, in a join file that both word quizzes read. The rest stands.
+
 Words from sentences is made of Tatoeba's sentences (CC BY 2.0 FR) and Wikislovník's facts (CC BY-SA 4.0), and each
 licence has to stay with its own data. So a join may now read **join files**: data files made for a join alone, which no
 pool has. Each lies under the source its data comes from, beside that source's licence notice. The joined dataset itself

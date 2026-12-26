@@ -71,9 +71,16 @@ export function serialise<File extends Dataset<unknown>>(data: File, options?: O
  * filesystem. For a file without the envelope of a data file: a list that a script rewrites.
  */
 export async function writeJson(file: string, tmpFile: string, value: unknown): Promise<void> {
-  await mkdir(dirname(file), { recursive: true })
-  await writeFile(tmpFile, await jsonText(value, (await resolveConfig(file)) ?? undefined))
-  await rename(tmpFile, file)
+  await writeJsonFiles([{ file, tmpFile, value }])
+}
+
+/** Replaces several files as writeJson does one. None is replaced before the text of all is on the disk, each in a `tmpFile` of its own. */
+export async function writeJsonFiles(files: readonly { readonly file: string; readonly tmpFile: string; readonly value: unknown }[]): Promise<void> {
+  for (const { file, tmpFile, value } of files) {
+    await mkdir(dirname(file), { recursive: true })
+    await writeFile(tmpFile, await jsonText(value, (await resolveConfig(file)) ?? undefined))
+  }
+  for (const { file, tmpFile } of files) await rename(tmpFile, file)
 }
 
 /** Replaces `file` with the serialised data (see serialise) in one step, as writeJson does. */

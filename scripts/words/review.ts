@@ -1,10 +1,10 @@
-/** The reports for the owner's review of the word quizzes: counts by reason, and random items to read. */
+/** The report for the owner's review of the word quizzes: for each of them, counts by reason and random items to read. */
 import { drawSome } from '../../src/core/pick'
 import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
 import { withBlanks } from '../../src/quizzes/word/blank'
 import { sentenceUrl, SHOWN_SENTENCES, type SentenceWord } from '../../src/quizzes/word-from-sentences/items'
-import { LEFT_OUT_REASONS, type MadeWords } from './definitions'
-import { SENTENCES_LEFT_OUT_REASONS, type MadeSentenceWords } from './sentences'
+import { LEFT_OUT_REASONS } from './definitions'
+import { SENTENCES_LEFT_OUT_REASONS } from './sentences'
 
 const REVIEWED = 50
 /** Fixed, so that nobody picks the items: the same data gives the same ones. */
@@ -24,14 +24,31 @@ function randomFrom(seed: number): () => number {
 /** `count` items drawn at random with a fixed seed, in the order they are drawn; all of them if there are fewer. */
 export const drawItems = <Item>(items: readonly Item[], count = REVIEWED, seed = SEED): Item[] => drawSome(items, count, randomFrom(seed))
 
-/** A run's words: those kept, and those left out, each with the id of its reason. */
-interface Counted {
-  readonly items: readonly unknown[]
-  readonly leftOut: readonly { readonly reason: string }[]
+/** A quiz's words: the items of those kept, and those left out, each with the id of its reason. */
+export interface MadeQuiz<Item> {
+  readonly items: readonly Item[]
+  readonly leftOut: readonly { readonly word: string; readonly reason: string }[]
 }
 
+/** What a run has made of each word quiz. */
+export interface MadeQuizzes {
+  readonly definitions: MadeQuiz<DefinedWord>
+  readonly sentences: MadeQuiz<SentenceWord>
+}
+
+/** How many words of a quiz, by its name, are kept and left out. */
+interface QuizCounts {
+  readonly quiz: string
+  readonly counts: ReturnType<typeof countsOf>
+}
+
+export const countsByQuiz = ({ definitions, sentences }: MadeQuizzes): [definitions: QuizCounts, sentences: QuizCounts] => [
+  { quiz: 'Words from definitions', counts: countsOf(definitions, LEFT_OUT_REASONS) },
+  { quiz: 'Words from sentences', counts: countsOf(sentences, SENTENCES_LEFT_OUT_REASONS) },
+]
+
 /** How many words are kept, and left out for each of `reasons`, which says what each id means. */
-export const countsOf = ({ items, leftOut }: Counted, reasons: Readonly<Record<string, string>>): { readonly what: string; readonly words: number }[] => [
+const countsOf = ({ items, leftOut }: MadeQuiz<unknown>, reasons: Readonly<Record<string, string>>): { readonly what: string; readonly words: number }[] => [
   { what: 'kept', words: items.length },
   ...Object.entries(reasons).map(([id, reason]) => ({ what: `left out: ${reason}`, words: leftOut.filter((word) => word.reason === id).length })),
   { what: 'all', words: items.length + leftOut.length },
@@ -46,19 +63,24 @@ const numbered = (meanings: readonly Meaning[], textOf: (meaning: Meaning) => st
 const row = ({ prompt, sourceUrl, meanings }: DefinedWord): string =>
   `| [${cell(prompt)}](${sourceUrl}) | ${numbered(meanings, ({ text, censored }) => withBlanks(text, censored))} | ${numbered(meanings, ({ note, text }) => (note ? `${note} ${text}` : text))} |`
 
-/** The report on words from definitions as Markdown: the counts, then the table of the items drawn. */
-export const reviewOf = (made: MadeWords): string => report(countsOf(made, LEFT_OUT_REASONS), ['Word', 'As shown', 'In full'], drawItems(made.items).map(row))
+/** Three of the sentences of the `i`th word drawn, drawn too. */
+const sentencesCell = ({ sentences }: SentenceWord, i: number): string =>
+  drawItems(sentences, SHOWN_SENTENCES, SEED + i).map(({ id, text }) => `[${id}](${sentenceUrl(id, 'en')}) ${cell(text)}`).join('<br>')
 
-/** The report on words from sentences: the counts, then the table of the words drawn, each with three of its sentences, drawn too. */
-export function sentencesReviewOf(made: MadeSentenceWords): string {
-  const sentencesOf = ({ sentences }: SentenceWord, i: number) =>
-    drawItems(sentences, SHOWN_SENTENCES, SEED + i).map(({ id, text }) => `[${id}](${sentenceUrl(id, 'en')}) ${cell(text)}`)
-  const rows = drawItems(made.items).map((item, i) => `| [${cell(item.prompt)}](${item.sourceUrl}) | ${sentencesOf(item, i).join('<br>')} |`)
-  return report(countsOf(made, SENTENCES_LEFT_OUT_REASONS), ['Word', 'Three of its sentences'], rows)
+/** The report as Markdown: for each quiz the counts, then the table of the items drawn. */
+export function reviewOf(made: MadeQuizzes): string {
+  const [definitions, sentences] = countsByQuiz(made)
+  const sentenceRows = drawItems(made.sentences.items).map((item, i) => `| [${cell(item.prompt)}](${item.sourceUrl}) | ${sentencesCell(item, i)} |`)
+  return [
+    section(definitions, ['Word', 'As shown', 'In full'], drawItems(made.definitions.items).map(row)),
+    section(sentences, ['Word', 'Three of its sentences'], sentenceRows),
+  ].join('\n')
 }
 
-const report = (counts: ReturnType<typeof countsOf>, columns: readonly string[], rows: readonly string[]): string =>
+const section = ({ quiz, counts }: QuizCounts, columns: readonly string[], rows: readonly string[]): string =>
   [
+    `## ${quiz}`,
+    '',
     '| Words | |',
     '| --- | ---: |',
     ...counts.map(({ what, words }) => `| ${what} | ${words} |`),

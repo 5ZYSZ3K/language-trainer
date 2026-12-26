@@ -1,6 +1,6 @@
 /**
  * The file written by hand: what the owner changes in the word quizzes of a learned language. Every run of the command
- * that makes a dataset reads it, so nothing in it is lost when the dataset is made again.
+ * that makes their data reads it, so nothing in it is lost when the data is made again.
  */
 import { createHash } from 'node:crypto'
 import { isRecord } from '../../src/core/is-record'
@@ -91,32 +91,29 @@ export function parseChanges(text: string): { readonly changes: WordChanges } | 
 /** The word quizzes of a language, as the changes tell them apart: words from definitions, words from sentences. */
 export type ChangedQuiz = 'definitions' | 'sentences'
 
-/** The changes that are for one quiz alone: the words it does not ask, and the rest, each entry as a list so that the order of its keys doesn't count. */
-const ALONE = {
-  definitions: {
-    excluded: 'excludedFromDefinitions',
-    others: ({ excludedMeanings, censoring }: WordChanges): unknown[] => [
-      excludedMeanings.map(({ word, meaning }) => [word, meaning]),
-      censoring.map(({ word, censor = [], keep = [] }) => [word, censor, keep]),
-    ],
-  },
-  sentences: { excluded: 'excludedFromSentences', others: ({ excludedSentences }: WordChanges): unknown[] => [excludedSentences] },
-} as const satisfies Record<ChangedQuiz, unknown>
+/** Which list has the words that one quiz alone does not ask. */
+const EXCLUDED_ALONE = { definitions: 'excludedFromDefinitions', sentences: 'excludedFromSentences' } as const satisfies Record<ChangedQuiz, keyof WordChanges>
 
 /** The words that this quiz does not ask: those excluded from every word quiz, and from it alone. */
-export const excludedFrom = (quiz: ChangedQuiz, changes: WordChanges): readonly string[] => [...changes.excludedWords, ...changes[ALONE[quiz].excluded]]
+export const excludedFrom = (quiz: ChangedQuiz, changes: WordChanges): readonly string[] => [...changes.excludedWords, ...changes[EXCLUDED_ALONE[quiz]]]
 
 /**
- * A short mark of the changes that a quiz's data, which asks the words `asked`, is made with. The data keeps it, so that
- * check-data, which has no exports, can tell that the file has changed since: only a new run can say whether what is new
- * there matches. A change for the other quiz alone leaves it as it is, and so do synonyms for a word that only the
- * other one asks.
+ * A short mark of all the changes, however their entries are written. Each file of the word quizzes' data keeps that of
+ * the changes it is made with, so that check-data, which has no exports, can tell that they have changed since: only a
+ * new run can say whether what is new there matches.
  */
-export function changesMark(quiz: ChangedQuiz, changes: WordChanges, asked: Iterable<unknown>): string {
-  const words = new Set(asked)
-  const synonyms = changes.synonyms.filter(({ word }) => words.has(word)).map(({ word, add }) => [word, add])
-  const applied = [excludedFrom(quiz, changes), ...ALONE[quiz].others(changes), synonyms]
-  return createHash('sha256').update(JSON.stringify(applied)).digest('hex').slice(0, 16)
+export function changesMark(changes: WordChanges): string {
+  // Each entry as a list, so that the order of its keys doesn't count.
+  const entries = [
+    changes.excludedWords,
+    changes.excludedFromDefinitions,
+    changes.excludedFromSentences,
+    changes.excludedMeanings.map(({ word, meaning }) => [word, meaning]),
+    changes.excludedSentences,
+    changes.censoring.map(({ word, censor = [], keep = [] }) => [word, censor, keep]),
+    changes.synonyms.map(({ word, add }) => [word, add]),
+  ]
+  return createHash('sha256').update(JSON.stringify(entries)).digest('hex').slice(0, 16)
 }
 
 /** The changes written by hand as a run applies them to one quiz. The rest of what it applies is the quiz's own. */
@@ -132,19 +129,10 @@ export class AppliedChanges {
     return excludedFrom(this.quiz, this.changes).includes(word)
   }
 
-  /** The synonyms added to `word`. */
-  synonymsOf(word: string): readonly string[] {
-    return this.changes.synonyms.find((entry) => entry.word === word)?.add ?? []
-  }
-
-  /**
-   * One line for each change that matches nothing. Synonyms given to a word of the vocabulary that this quiz doesn't ask
-   * may be for the other one: check-data, which sees the data of both, reports those of a word that neither asks.
-   */
+  /** One line for each change for this quiz alone that matches nothing. Those for both are makeWordData's to report. */
   unmatched(): string[] {
-    const { excluded } = ALONE[this.quiz]
-    const named = { excludedWords: this.changes.excludedWords, [excluded]: this.changes[excluded], synonyms: this.changes.synonyms.map(({ word }) => word) }
-    return outsideVocabulary(named, this.words)
+    const excluded = EXCLUDED_ALONE[this.quiz]
+    return outsideVocabulary({ [excluded]: this.changes[excluded] }, this.words)
   }
 }
 

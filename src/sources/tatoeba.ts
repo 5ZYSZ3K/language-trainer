@@ -41,7 +41,7 @@ const sentencesCredits: Credits = {
 
 /**
  * Tatoeba, a collection of sentences that anyone may add to: hence `unverified`. Its dataset is joined, from its sentences
- * and Wikislovník's facts; a command makes both files from published exports (scripts/make-word-from-sentences.ts).
+ * and Wikislovník's facts; a command makes the files of both from published exports (scripts/make-word-quizzes.ts).
  */
 export const tatoeba: Source = {
   id: 'tatoeba',

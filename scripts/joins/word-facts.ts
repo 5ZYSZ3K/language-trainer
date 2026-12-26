@@ -1,0 +1,22 @@
+/** What the checks of the word quizzes' joins share: the words of a join file, each once, and the facts of those a quiz asks. */
+import { isRecord } from '../../src/core/is-record'
+import { joinFileKey, joinFilePath, type JoinFile, type JoinInputs } from '../../src/datasets/join'
+import { WORD_FACTS } from '../../src/quizzes/word/word-facts.cs'
+
+export const nameOf = (file: JoinFile): string => `data/${joinFilePath(file)}`
+
+/** The items of a join file by word. One without a word, or with the word of an earlier one, is a problem. */
+export function itemsByWord(file: JoinFile, { datasets }: JoinInputs, problems: string[]): Map<string, Record<string, unknown>> {
+  const items = new Map<string, Record<string, unknown>>()
+  for (const [i, item] of (datasets[joinFileKey(file)] ?? []).entries()) {
+    const prompt = isRecord(item) ? item.prompt : undefined
+    if (typeof prompt !== 'string' || prompt.trim() === '') problems.push(`${nameOf(file)}: item ${i + 1} has no prompt`)
+    else if (items.has(prompt)) problems.push(`${nameOf(file)}: item ${i + 1} repeats "${prompt}"`)
+    else items.set(prompt, item as Record<string, unknown>)
+  }
+  return items
+}
+
+/** One line for each word that `file` asks and the facts lack. */
+export const withoutFacts = (file: JoinFile, asked: Iterable<string>, facts: ReadonlyMap<string, unknown>): string[] =>
+  [...asked].filter((word) => !facts.has(word)).map((word) => `${nameOf(WORD_FACTS)} has no facts of "${word}", which ${nameOf(file)} asks`)

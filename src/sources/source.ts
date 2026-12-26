@@ -39,7 +39,7 @@ export interface Source {
     readonly delivery: Delivery
     /** What the page's footer says while the quiz is open. A pool may credit several sources. */
     readonly credits: Credits
-    /** True: no adapter exists or is needed; the dataset is written by hand, made from exports by a command, or joined. */
+    /** True: no adapter exists or is needed; the dataset is written by hand or joined. */
     readonly manual?: boolean
   }[]
 }

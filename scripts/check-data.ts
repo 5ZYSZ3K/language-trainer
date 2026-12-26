@@ -4,7 +4,7 @@
  * Validates the committed datasets in data/ against the registries, so that a broken or empty site is never
  * built, and therefore never published; then the credits of every pool, which the page shows; then the side files in source-material/ against their datasets; then the inputs
  * of every joined dataset, which has no file, and the items its join makes of them (scripts/joins), since the page runs
- * the same join and checks nothing; then the changes to the word quizzes written by hand (scripts/words/check.ts). Lists every problem, then exits 1.
+ * the same join and checks nothing; then the changes to the word quizzes written by hand, and whether a quiz asks each word that has facts (scripts/words/check.ts). Lists every problem, then exits 1.
  * What the check of a join only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that fits no noun or names
  * nouns its categories already fit) is listed too, each distinct warning once, and is no problem: with nothing else
  * wrong, it says `Data OK` and exits 0.
@@ -361,7 +361,7 @@ export interface CheckDataOptions {
   readonly root: string
   readonly registries: DataRegistries
   readonly checks: readonly JoinCheck[]
-  /** The checks of the word quizzes' files written by hand. */
+  /** The checks of the word quizzes that no join's check can make. */
   readonly wordChecks: readonly WordCheck[]
   /** Prints a line that is no error: `Data OK`, and what the joins only warn about. */
   readonly log: (line: string) => void

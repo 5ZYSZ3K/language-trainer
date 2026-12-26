@@ -52,29 +52,22 @@ describe('parseChanges', () => {
 })
 
 describe('changesMark', () => {
-  /** The quizzes whose mark a change moves, so that their data has to be made again. */
-  const asked = { definitions: ['maminka', 'pošta'], sentences: ['maminka', 'taxík'] }
-  const moved = (change: Partial<WordChanges>) =>
-    (['definitions', 'sentences'] as const).filter((quiz) => changesMark(quiz, { ...EMPTY, ...change }, asked[quiz]) !== changesMark(quiz, EMPTY, asked[quiz]))
-
-  it('changes with a change for every word quiz', () => {
-    expect(moved({ excludedWords: ['být'] })).toEqual(['definitions', 'sentences'])
-    expect(moved({ synonyms: [{ word: 'maminka', add: ['matka'] }] })).toEqual(['definitions', 'sentences'])
-  })
-
-  it('does not change with a change for the other quiz only', () => {
-    expect(moved({ excludedFromDefinitions: ['přání'] })).toEqual(['definitions'])
-    expect(moved({ excludedMeanings: [{ word: 'kout', meaning: 'místo' }] })).toEqual(['definitions'])
-    expect(moved({ censoring: [{ word: 'pošta', keep: ['dům'] }] })).toEqual(['definitions'])
-    expect(moved({ excludedFromSentences: ['kout'] })).toEqual(['sentences'])
-    expect(moved({ excludedSentences: [1] })).toEqual(['sentences'])
-    expect(moved({ synonyms: [{ word: 'pošta', add: ['balík'] }] })).toEqual(['definitions'])
-    expect(moved({ synonyms: [{ word: 'taxík', add: ['drožka'] }] })).toEqual(['sentences'])
+  it('changes with every kind of change, whichever quiz it is for', () => {
+    const changes: Partial<WordChanges>[] = [
+      { excludedWords: ['být'] },
+      { excludedFromDefinitions: ['být'] },
+      { excludedFromSentences: ['být'] },
+      { excludedMeanings: [{ word: 'kout', meaning: 'místo' }] },
+      { excludedSentences: [1] },
+      { censoring: [{ word: 'pošta', keep: ['dům'] }] },
+      { censoring: [{ word: 'pošta', censor: ['dům'] }] },
+      { synonyms: [{ word: 'maminka', add: ['matka'] }] },
+    ]
+    const marks = [{}, ...changes].map((change) => changesMark({ ...EMPTY, ...change }))
+    expect(new Set(marks).size).toBe(marks.length)
   })
 
   it('is the same however an entry is written', () => {
-    expect(changesMark('definitions', { ...EMPTY, censoring: [{ keep: ['a'], word: 'b' }] }, [])).toBe(
-      changesMark('definitions', { ...EMPTY, censoring: [{ word: 'b', censor: [], keep: ['a'] }] }, []),
-    )
+    expect(changesMark({ ...EMPTY, censoring: [{ keep: ['a'], word: 'b' }] })).toBe(changesMark({ ...EMPTY, censoring: [{ word: 'b', censor: [], keep: ['a'] }] }))
   })
 })

@@ -33,7 +33,8 @@ types `verb-present-tense`, `noun-declension`, `numerals`, `adjective-noun-decle
 `word-from-definitions`, `word-from-sentences`. A quiz type's id is permanent: it is part of the score key, and the data file name where its
 dataset has a file, and a removed quiz type's id is never used again. A removed source's id is never used again either.
 A dataset is one JSON file, unless it is joined ([ADR 1](docs/adr/0001-joined-datasets-have-no-file.md)); a join file is
-data that only a join reads ([ADR 2](docs/adr/0002-join-files.md)); an adapter is
+data that only joins read ([ADR 2](docs/adr/0002-join-files.md)), and what a source says is in one of them once, however
+many quizzes need it ([ADR 3](docs/adr/0003-data-by-source.md)); an adapter is
 build-time code in `scraper/`, and a join is part of the page, in `src/`.
 
 ## How it works
@@ -59,9 +60,9 @@ hand.
    the source site.
 3. **Publish.** `npm run publish-pages` commits `dist/` to the local `gh-pages` branch; you push that branch yourself.
 
-The data of the word quizzes is not scraped: `npm run make:cs:word-from-definitions` and
-`npm run make:cs:word-from-sentences` make it from published exports (see *The exports*), and it is committed like the
-rest. Words from sentences has two join files, which the page puts together when the quiz opens.
+The data of the word quizzes is not scraped: `npm run make:cs:word-quizzes` makes it from published exports (see *The
+exports*), and it is committed like the rest. It is four join files, of which the page makes the dataset of each word quiz
+when that quiz opens.
 
 The datasets of the four sentence quizzes have no file and no step of their own: the page makes each one when its quiz
 opens, from the noun dataset, the verb dataset, the noun list
@@ -84,8 +85,7 @@ npm run build             # typecheck + data check + production build into dist/
 npm run preview           # serve dist/ (the build uses a relative base, so it works from a sub-path)
 npm run scrape:cs:verbs   # fetch the Czech verbs that are not scraped yet (see "The scraper" below)
 npm run scrape:cs:nouns   # the same for the Czech nouns
-npm run make:cs:word-from-definitions   # make words from definitions from the exports and the vocabulary (see "The exports")
-npm run make:cs:word-from-sentences     # the same for words from sentences
+npm run make:cs:word-quizzes   # make the data of the word quizzes from the exports and the vocabulary (see "The exports")
 npm run report:cs:sentences   # what the noun list, the adjective list and the governing verbs give (see "Data" below)
 npm run report:cs:sentences -- --prune   # drop from the adjective list the nouns an adjective's categories already fit
 ```
@@ -141,13 +141,13 @@ adjective list. Commit the list after it.
 The word quizzes take their words from the vocabulary: `nouns.txt`, `verbs.txt`, `adjectives.txt` and `adverbs.txt` in
 [`lists/cs/vocabulary/`](lists/cs/vocabulary/) (comma-separated, as the scraper's lists; the other files there are raw
 material that nothing reads). Add a word to the file of its part of speech, then run
-`npm run make:cs:word-from-definitions` and `npm run make:cs:word-from-sentences`, and commit the list and the data. The scraper's lists are separate: a word
-added to one is not added to the other.
+`npm run make:cs:word-quizzes`, and commit the list and the data. The scraper's lists are separate: a word added to one is
+not added to the other.
 
 What the owner changes by hand is in
 [`lists/cs/vocabulary/word-quiz-changes.json`](lists/cs/vocabulary/word-quiz-changes.json) (see *Words from
-definitions* and *Words from sentences* under *Data*). After an edit of it, run the command of the quiz the change is for,
-or both; `check-data` says which.
+definitions* and *Words from sentences* under *Data*). After any edit of it, run the same command:
+`check-data` fails until you do.
 
 ## Data
 
@@ -508,15 +508,37 @@ or both; `check-data` says which.
   a name, with the name of an earlier one, whose `categories` or `nouns` are not what an adjective may have, or that
   names a noun that is not in the noun list. `check-data` refuses every such entry too, and says what is wrong with
   it.
-- **Words from definitions** (`data/cs/wiktionary/word-from-definitions.json`, `manual: true` because no adapter makes
-  it, but `npm run make:cs:word-from-definitions`): an item is one spelling with the meanings of all its parts of speech.
+- **The data of the word quizzes** is kept by source, in four join files that `npm run make:cs:word-quizzes` makes together.
+  Both quizzes are joined datasets:
+
+  | File | Holds | Read by |
+  | --- | --- | --- |
+  | `data/cs/wiktionary/word-facts.json` | the facts of each word that a word quiz asks, once | both |
+  | `data/cs/wiktionary/definitions.json` | the `prompt` and the `meanings` of each word that words from definitions asks | words from definitions |
+  | `data/cs/wiktionary/other-forms.json` | the `prompt` and the `forms` of the synonyms and aspect partners that words from sentences needs, only of words that are not in `word-facts` | words from sentences |
+  | `data/cs/tatoeba/example-sentences.json` | the `prompt` and the `sentences` of each word that words from sentences asks | words from sentences |
+
+  - **What a source says is kept once, in a file named after its contents. A quiz that needs it joins that file and never
+    copies it** ([ADR 3](docs/adr/0003-data-by-source.md)). The příručka's `noun-declension.json` and
+    `verb-present-tense.json` are an exception, not the pattern: they are datasets, named after their quizzes, since
+    nothing in them is repeated and renaming them reaches into the scraper.
+  - **A word's facts** are the six fields that every word quiz needs of it (`src/quizzes/word/word-facts.ts`): `{ "prompt":
+    "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms": ["kouty", …],
+    "synonyms": ["roh", …], "aspectPartners": ["vykout"] }`. `partsOfSpeech` has every one that the word has an entry of. A
+    reflexive verb's `forms` have no particle, and its bare infinitive is not among them.
+  - **Each quiz has its own words**, those of `definitions` and those of `example-sentences`, so an exclusion from one does
+    not touch the other. The words are in the order of the vocabulary, those of `other-forms` in the order they are needed.
+  - **`check-data`** checks the files through the joins: no word is twice in one of them, or in both `word-facts` and
+    `other-forms`; each word that a quiz asks has facts; `other-forms` has no word that is not needed; and every item is as
+    the contract wants it. It also fails if `word-facts` has a word that neither quiz asks.
+- **Words from definitions** (pool `cs/wiktionary/word-from-definitions`, `manual: true` because no adapter makes it) is a
+  joined dataset, made of `word-facts` and `definitions`. An item is one spelling with the meanings of all its parts of speech:
   `{ "prompt": "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms":
   ["kouty", …], "synonyms": ["roh", …], "aspectPartners": ["vykout"], "meanings": [{ "partOfSpeech": "noun", "text":
-  "místo v rohu místnosti" }, …] }`. The first six fields are what every word quiz needs of a word
-  (`src/quizzes/word/word-facts.ts`). A reflexive verb's `forms` have no particle, and its bare infinitive is not among
-  them. A meaning's `text` is the whole definition; `censored` lists the parts to blank before the check, as
-  `[start, end)` offsets; `note` is the grammar note that led the definition, brackets included. The items are in the
-  order of the vocabulary.
+  "místo v rohu místnosti" }, …] }`. The first six fields are the word's facts, but `partsOfSpeech` has
+  only those of its meanings: `postup` has an entry as a verb too, but no usable meaning as one. A meaning's `text` is
+  the whole definition; `censored` lists the parts to blank before the check, as `[start, end)` offsets; `note` is the
+  grammar note that led the definition, brackets included.
   - **Words.** A word needs a noun, verb, adjective or adverb entry of its own in the Wikislovník export: a reflexive verb
     is not given the plain verb's. One that the export lacks is left out, and the command names it. That is no error.
   - **Meanings** marked obsolete, archaic, dated, rare, dialectal or regional are left out, and so are those that only say
@@ -557,27 +579,25 @@ or both; `check-data` says which.
     stand in the definitions of that answer; one of the two is enough. `excludedSentences` holds the Tatoeba ids
     of sentences that no word may be asked by. `excludedMeanings` and `censoring` are for words from definitions,
     `excludedFromSentences` and `excludedSentences` for words from sentences, and `synonyms` for both.
-  - **A change that matches nothing** is reported in two places. Each command holds the changes for its quiz against the
-    exports: if a change names a word the vocabulary lacks, an excluded meaning is none of the word's, a word to censor or
-    keep is in none of its definitions, or no word would have an excluded sentence, it lists them all, writes nothing and
-    exits 1. `check-data` has no exports, so it reports what the committed files show: a file it cannot read, a change that
-    names a word the vocabulary lacks, synonyms given to a word that neither quiz asks (a command, which knows its own quiz
-    only, accepts those), and items that don't follow the changes. For the rest the data keeps a mark of the changes it was
-    made with (`changes`, beside `items`): if those have changed since, `check-data` fails and says to run the command,
-    which can tell. A change for one quiz alone, such as synonyms for a word that only one of them asks, does not ask for
-    the other's data to be made again.
+  - **A change that matches nothing** is reported in two places. The command holds the changes against the exports: if
+    one names a word the vocabulary lacks, synonyms are given to a word that neither quiz asks, an excluded meaning is none
+    of the word's, a word to censor or keep is in none of its definitions, or no word would have an excluded sentence, it
+    lists them all, writes nothing and exits 1. `check-data` has no exports, so it reports what the committed files show: a
+    file it cannot read, a change that names a word the vocabulary lacks, and items that don't follow the changes. For the
+    rest each of the four files keeps a mark of the changes it was made with (`changes`, beside `items`): if any of them has
+    changed since, whichever quiz it is for, `check-data` fails and says to run the command, which can tell.
   - **Licence.** [`data/cs/wiktionary/LICENSE.md`](data/cs/wiktionary/LICENSE.md) says where the text comes from, that it was
-    changed, and that it is under CC BY-SA 4.0. `check-data` wants such a notice beside the datasets of every source with a
+    changed, and that it is under CC BY-SA 4.0. `check-data` wants such a notice beside the data of every source with a
     `license`. The page does not bundle it: its footer has the pool's credits, with the licence named and linked.
-- **Words from sentences** (pool `cs/tatoeba/word-from-sentences`) is a joined dataset, made of two join files so that each
-  licence stays with its own data ([ADR 2](docs/adr/0002-join-files.md)). `npm run make:cs:word-from-sentences` makes both.
-  - `data/cs/tatoeba/example-sentences.json` has Tatoeba's text alone: `{ "prompt": "vůz", "sentences": [{ "id": 1234,
+- **Words from sentences** (pool `cs/tatoeba/word-from-sentences`) is a joined dataset too, made of `word-facts`,
+  `other-forms` and `example-sentences`. An item is a word's facts with `synonymAndPartnerForms` and its `sentences`.
+  - `example-sentences` has Tatoeba's text alone, which is in no file with Wikislovník's, so that each licence stays with its
+    own data ([ADR 2](docs/adr/0002-join-files.md)): `{ "prompt": "vůz", "sentences": [{ "id": 1234,
     "author": "jana", "text": "…" }, …] }`, 3 to 12 sentences a word, each with its id, the member who owns it on Tatoeba and
     its unchanged text. The page finds the forms to blank.
-  - `data/cs/wiktionary/example-sentence-words.json` has what the dictionaries say of the same words: the six fields that
-    every word quiz needs, as above, with every part of speech the word has an entry of, and `synonymAndPartnerForms`, the other forms
-    of its synonyms and aspect partners by word, from their own Wikislovník entries (`{ "auto": ["auta", …] }`). One
-    without an entry is not in it, and counts in its dictionary form only.
+  - `synonymAndPartnerForms` has the other forms of the word's synonyms and aspect partners by word, from their own
+    Wikislovník entries (`{ "auto": ["auta", …] }`). The join looks each one up in `word-facts`, then in `other-forms`. One
+    without known forms is not in it, and counts in its dictionary form only.
   - **Words.** Those of the vocabulary with an entry of their own, as in words from definitions; a usable definition is not
     needed.
   - **Sentences** (`scripts/words/sentences.ts`). One is used for a word if all of this holds:
@@ -599,7 +619,6 @@ or both; `check-data` says which.
     others. A word with fewer than three is left out, and the command counts it under the first rule that left it so few.
   - **Licence.** [`data/cs/tatoeba/LICENSE.md`](data/cs/tatoeba/LICENSE.md) is Tatoeba's (CC BY 2.0 FR). Its field is the
     owner's name, and a member may adopt a sentence that somebody else wrote; crediting the owner is accepted.
-  - `check-data` checks both files through the join: the same words in both, each once, and every item by the contract.
 - **Layout:** valid JSON formatted with [Prettier](https://prettier.io/) (the repository's Prettier config, if
   there is one, otherwise Prettier's defaults). The scraper formats the file as it saves it, so saving it from
   an editor that formats on save changes nothing.
@@ -623,19 +642,20 @@ or both; `check-data` says which.
   each input that is missing or cannot be read, each problem with the inputs and each problem with the items the join
   makes of them, as `<language>/<source>/<quiz type> cannot be joined: <problem>`. So a re-scrape or an edit of an
   input that a sentence quiz cannot use never reaches the site. A fourth step checks the changes to the word quizzes
-  written by hand (`WORD_CHECKS`, `scripts/words/check.ts`; see *Words from definitions*, above). It prints `Data OK: <n> items in <n> dataset file(s),
+  written by hand, and that a quiz asks each word that has facts (`WORD_CHECKS`, `scripts/words/check.ts`; see *Words from definitions*, above). It prints `Data OK: <n> items in <n> dataset file(s),
   <n> items in <n> joined dataset(s), <n> source-material file(s).` What it only warns about (a gap, or one of the two
   things about an adjective, above) is no problem: after that line, or after the problems of a check that fails, it
   lists each distinct warning once (`<n> warning(s):`, then one line each), since the four quizzes have the same ones
   about verbs, and a warning never changes the exit code. With nothing else wrong it still says `Data OK` and exits 0.
-- **Join files.** `data/<language>/<source>/<name>.json`, data made for a join alone: no pool has it, and its name is no
-  quiz type's id. It lies under the source its data comes from, whose licence it is under, not always the joined dataset's.
-  Its envelope has `file`, its name, in place of `quizType`: `{ "language": "cs", "source": "tatoeba", "file":
-  "example-sentences", "items": [ ... ] }`. The join names the files it reads (`files`), and its check checks their items.
+- **Join files.** `data/<language>/<source>/<name>.json`, data that only joins read, one or several: no pool has it, and
+  it is named after its contents, never as a quiz type's id. It lies under the source its data comes from, whose licence
+  it is under, not always the joined dataset's. Its envelope has `file`, its name, in place of `quizType`: `{
+  "language": "cs", "source": "tatoeba", "file": "example-sentences", "items": [ ... ] }`. The join names the files it
+  reads (`files`), and its check checks their items.
 - **Delivery.** How the page gets a dataset (`provides[].delivery`, `src/sources/source.ts`). `bundled`: its file is
   in the page's bundle. `joined`: its join (`JOINS`, `src/datasets/joins.ts`) makes it from bundled inputs, other
-  datasets, join files and lists, when its quiz opens; those of the four sentence quizzes and of words from
-  sentences are joined. The page trusts those inputs, which
+  datasets, join files and lists, when its quiz opens; those of the four sentence quizzes and of the two word
+  quizzes are joined. The page trusts those inputs, which
   `check-data` has checked. A noun of the noun list or a governing verb that its dataset lacks is never skipped: the
   quiz does not open, and says that the data could not be loaded. A `github` delivery is typed but has no loader:
   `loadDataset` rejects it with a clear error, and no source uses it.
@@ -643,8 +663,7 @@ or both; `check-data` says which.
 ## The exports
 
 ```
-npm run make:cs:word-from-definitions [-- [--download] [--review <file>]]
-npm run make:cs:word-from-sentences [-- [--download] [--review <file>]]
+npm run make:cs:word-quizzes [-- [--download] [--review <file>]]
 ```
 
 The word quizzes are not scraped. Their data is made from exports, files that a source publishes for download, kept in
@@ -657,18 +676,18 @@ The word quizzes are not scraped. Their data is made from exports, files that a 
 | `ces_sentences_detailed.tsv.bz2` (2 MB) | <https://downloads.tatoeba.org/exports/per_language/ces/ces_sentences_detailed.tsv.bz2> | the sentences, with their ids and owners |
 | `user_languages.tar.bz2` (1 MB) | <https://downloads.tatoeba.org/exports/user_languages.tar.bz2> | who declares Czech as a native language |
 
-Words from definitions needs the first two, words from sentences all four. The last two are unpacked by the system's `bzip2`
-and `tar`, since Node has no bzip2.
+The command reads each of them once and makes the four files of the word quizzes, or none if there is a problem. The
+last two are unpacked by the system's `bzip2` and `tar`, since Node has no bzip2.
 
 - **Look before downloading.** They may already be on the machine. The command uses an export that is in the folder and
-  says so, with the file's date, and downloads only a missing one. `--download` downloads all it needs again; use it only for
+  says so, with the file's date, and downloads only a missing one. `--download` downloads all four again; use it only for
   a reason, such as wanting newer data. A new git worktree has no `exports/`: link the main checkout's folder there
   instead of downloading.
 - **A broken download is never taken for an export.** A file has the ending `.part` until it is complete.
 - **The same exports, vocabulary and changes give the same files**, byte for byte.
-- **What it prints:** how many words are kept, and left out for each reason, and the words the export has no entry of.
-  `--review <file>` also writes those counts as Markdown with 50 random items, drawn with a fixed seed: each word with its
-  meanings as shown and in full, or with three of its sentences, for the pull request.
+- **What it prints:** how many words each quiz keeps, and leaves out for each reason, and the words the export has no
+  entry of. `--review <file>` also writes those counts as Markdown with 50 random items of each quiz, drawn with a fixed
+  seed: each word with its meanings as shown and in full, or with three of its sentences, for the pull request.
 - **Exit codes.** `0` the data is written; `1` nothing was written, because a list is missing, a change written by hand
   cannot be read or matches nothing, an item breaks the contract or a download failed; `2` bad usage.
 
@@ -873,13 +892,13 @@ lists/<language>/sentence-adjectives.json   a join's input: the adjective list, 
                                       nouns with the categories they fit and the nouns they name, which its join,
                                       check-data and the report read, and the report's `--prune` rewrites; both are
                                       bundled into the page, as inputs of its joins, and no other list is
-lists/<language>/vocabulary/*.txt     the vocabulary; the commands that make the word quizzes' data read its nouns, verbs,
+lists/<language>/vocabulary/*.txt     the vocabulary; the command that makes the word quizzes' data reads its nouns, verbs,
                                       adjectives and adverbs
 lists/<language>/vocabulary/word-quiz-changes.json   the changes to the word quizzes written by hand; it is a folder deeper
                                       than the lists of the joins, so it is not bundled into the page
 lists/<language>/vocabulary/word-quiz-crude-words.txt   the crude and grim words that no example sentence may have
 data/<language>/<source>/<quiz type>.json   the committed datasets; a joined dataset has no file
-data/<language>/<source>/<name>.json  a join file, which only a join reads
+data/<language>/<source>/<name>.json  a join file, which only joins read, named after its contents
 data/<language>/<source>/LICENSE.md   the notice of a source with a licence
 exports/                              the exports the word quizzes are made from, ignored by Git (see "The exports")
 source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.json
@@ -942,13 +961,14 @@ src/
                around the quiz's own view of its round, mountTwoFieldSentenceQuiz, the page with the view of two fields,
                twoFieldView, with the noun quiz's explanation dialog, answerLineNodes, which draws what a checked field
                shows for that view and for personal pronouns', and formExplainButton, the ⓘ after a form's chips;
-               filter-dialog.ts); word-from-definitions is a word quiz: its contract (items.ts), its page without the
-               DOM, which makes the clue of the word's meanings (page.ts, pure and tested), and its mount with its view
+               filter-dialog.ts); word-from-definitions is a word quiz: its contract (items.ts), its join (join.cs.ts), its page
+               without the DOM, which makes the clue of the word's meanings (page.ts), all pure and tested, and its mount with its view
                of the clue and the result (mount.ts); word-from-sentences is a word quiz too: its contract, with what finds
                the word's forms in a sentence (items.ts), its join (join.cs.ts), its page without the DOM, with the draw of
                the sentences, the forms it takes and its wider near answers (page.ts), all pure and tested, and its mount
                (mount.ts); word is not a quiz type: it holds what the word quizzes share:
-               the facts of a word and their checks (word-facts.ts), the near answers (near-answers.ts), the reflexive
+               the facts of a word and their checks (word-facts.ts), the join file that the Czech ones take them from
+               (word-facts.cs.ts), the near answers (near-answers.ts), the reflexive
                particles of Czech verbs (particles.cs.ts, which scripts/words uses too), the filter of parts of speech
                (filter.ts), the blanks in a clue and the words to put them in place of (blank.ts, which
                scripts/words uses too) and the page without its DOM (word-page.ts: WordRoundPage,
@@ -990,15 +1010,13 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                each other; report-sentences.ts: the report of the sentence quizzes (`npm run report:cs:sentences`), its three
                parts and what `--prune` makes of the adjective list (pure, tested), and the command, which with
                `--prune` rewrites that list (tested against a temporary repo)
-  make-word-from-definitions.ts   the command that makes words from definitions (`npm run make:cs:word-from-definitions`,
+  make-word-quizzes.ts   the command that makes the four files of the word quizzes (`npm run make:cs:word-quizzes`,
                tested against a temporary repo with exports of a few lines)
-  make-word-from-sentences.ts   the same for the two join files of words from sentences
-               (`npm run make:cs:word-from-sentences`)
-  words/       what the data of the word quizzes is made with: what both commands do (command.ts), the exports, looked for before they are downloaded, and
+  words/       what the data of the word quizzes is made with: what goes into each file (word-data.ts), the exports, looked for before they are downloaded, and
                their reading (exports.ts), what their entries say (wiktionary.ts), the stems, alternating sounds and
-               grammatical words of Czech (word-family.cs.ts), censoring (censor.ts), the facts of a word (facts.ts), the items of each quiz (definitions.ts,
-               sentences.ts), the file
-               written by hand (changes.ts) and what check-data checks of it (check.ts), the reports for the review
+               grammatical words of Czech (word-family.cs.ts), censoring (censor.ts), the facts of a word (facts.ts), the words of each quiz with their
+               meanings (definitions.ts) or their sentences (sentences.ts), the file
+               written by hand (changes.ts) and what check-data checks of it and of the data made with it (check.ts), the report for the review
                (review.ts) and the committed files they read (files.ts); all tested
   joins/       what check-data checks of the joins (index.ts: `JOIN_CHECKS`, one check per join): what a check is, and
                how it reads the files of its join (check.ts), what the checks of the sentence quizzes share (sentence.ts),
@@ -1007,8 +1025,9 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                adjective-noun-declension.ts, the check of the adjective list, which also warns about an adjective that
                fits no noun or names nouns its categories already fit (which nouns those are, the report's `--prune`
                takes from it), demonstrative-noun-declension.ts, personal-pronoun-declension.ts, with the gaps of a
-               position, and possessive-noun-declension.ts; and the check of words from sentences
-               (word-from-sentences.ts), which shares nothing with them (pure, tested)
+               position, and possessive-noun-declension.ts; and the checks of the word quizzes
+               (word-from-definitions.ts and word-from-sentences.ts, with what they share in word-facts.ts), which share
+               nothing with them (pure, tested)
 ```
 
 Rules the layout keeps: `src/` never imports from `scraper/` or `scripts/`, nor refers to `source-material/` (a
@@ -1025,6 +1044,11 @@ sentence quiz use.
 None of these should require changing the shell, the scores, the selection rules, the scraper harness or the
 other quiz types. If one does, the architecture needs fixing first. Languages, sources and quiz types are plain
 typed lists; nothing is discovered dynamically.
+
+**Before a new quiz or dataset adds a data file, look at what is there.** What a source says is kept once, in a file named
+after its contents, and a quiz that needs it joins that file and never copies it
+([ADR 3](docs/adr/0003-data-by-source.md)). Add a file only for what none has yet, and name it after what it holds. The
+příručka's two datasets, named after their quizzes, are an exception and not the pattern.
 
 - **A quiz type.** Create `src/quizzes/<id>/` with its item type, `Contract` (`validateItem`, `keyOf`), quiz group
   (one of `src/quizzes/groups.ts`), meters and which of them is the main meter, texts (typed `en` / `cs` dictionaries,
@@ -1063,7 +1087,18 @@ typed lists; nothing is discovered dynamically.
   `wordFactsProblems` (word-facts.ts). Its page extends `WordRoundPage` with its clue and, if it takes more than the
   dictionary form, `rightAnswers`, or if more is a near answer, `nearAnswer`; its texts are `wordTexts` joined with its own, which have `near.other-form`, the reply
   to a form it does not take; and its mount hands the page, its translator and its view (the clue, and the result shown
-  after the check) to `mountWordRounds`.
+  after the check) to `mountWordRounds`. Its dataset is a joined dataset (below): the facts of its words come from
+  `word-facts` (word-facts.cs.ts), never from a file of its own, and only its words, with what no other quiz has of them,
+  are in a new join file. The command that makes the data has no registry of the word quizzes: each is written out in these
+  places, all in `scripts/`, and the new one goes beside the others in each:
+  - `words/word-data.ts`: `makeWordData` makes the new file's items and gives facts to their words, `filesOf` lists the file,
+    and `quizzesOf` makes the quiz's items through the check of its join;
+  - `words/review.ts`: `MadeQuizzes`, the counts (`countsByQuiz`) and the quiz's part of the report (`reviewOf`);
+  - `make-word-quizzes.ts`: any further list or export the quiz needs, and the words that the export has no entry of;
+  - `words/check.ts`: the files with the mark of the changes, the words that a quiz asks, and whether the items follow the
+    changes;
+  - `words/changes.ts`, if the quiz has exclusions or other changes of its own: `WordChanges`, what an entry must be
+    (`ENTRIES`), the mark (`changesMark`) and the list of the quiz's own exclusions (`ChangedQuiz`, `EXCLUDED_ALONE`).
 - **A category** (see the glossary). Add its id to `CATEGORIES` (`src/quizzes/sentence/categories.ts`) and its row to
   the table in *Data*: a test compares the two. No other code and no test changes: the contracts and `check-data` then
   accept the id in a noun's `categories`, a governing verb's and an adjective's, the tests read the categories from
@@ -1091,11 +1126,11 @@ typed lists; nothing is discovered dynamically.
 - **A learned language.** (It shows up in the menu once a source provides something for it.) Add
   `src/languages/<id>.ts` (characters, shortcuts, names) and register it in `src/languages/index.ts`. Quiz types are unaffected; datasets for it live under `data/<id>/`, lists under
   `lists/<id>/`.
-- **A dataset made from exports.** Add the `provides` entry with `manual: true` (no adapter makes it), and write the
-  command that makes it in `scripts/`, with an npm script; one for a word quiz is a `MakeCommand`
-  (`scripts/words/command.ts`). `scripts/words/exports.ts` has the looking before downloading;
+- **Data made from exports.** It is kept in join files, each named after its contents, which a joined dataset (below) reads.
+  Write the command that makes them in `scripts/`, with an npm script; the word quizzes have theirs already
+  (`scripts/make-word-quizzes.ts`). `scripts/words/exports.ts` has the looking before downloading;
   an export of another source is one more `Export`. If the source has a `license`, write its `LICENSE.md` beside the
-  dataset.
+  files.
 - **A hand-written dataset.** Add the `provides` entry with `manual: true` and commit the file; no adapter is
   needed. The build validates it like any other.
 - **A joined dataset.** Add the `provides` entry with `joined` delivery and `manual: true` (no adapter makes it),
@@ -1105,8 +1140,8 @@ typed lists; nothing is discovered dynamically.
   it and lists every problem of its inputs and its items, without throwing; it also gives its `warnings`, what the
   owner should know that is not a mistake and stops nothing, an empty list if there is none) and add it to
   `JOIN_CHECKS` in `scripts/joins/index.ts`; the registry test asks for a join and a check for every such entry. There
-  is no file to commit and no command to run, unless it reads a join file: a command makes that, as it does a dataset made
-  from exports (above), and it is committed under its own source with that source's `LICENSE.md`. A joined dataset for another learned language is one more `Join` and
+  is no file to commit and no command to run, unless it needs a join file that is not there yet: a command makes that from
+  exports (above), and it is committed under its own source with that source's `LICENSE.md`. Several joins may read one. A joined dataset for another learned language is one more `Join` and
   `JoinCheck` the same way; for adjectives with nouns it also needs that language's governing verbs
   (`governing-verbs.<id>.ts`), its adjective list (`lists/<id>/sentence-adjectives.json`), its adjective declension
   generator in `ADJECTIVE_DECLENSION_GENERATORS` and, for the report and its `--prune`, which `check-data`'s warning
