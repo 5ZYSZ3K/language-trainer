@@ -91,25 +91,63 @@ export function parseChanges(text: string): { readonly changes: WordChanges } | 
 /** The word quizzes of a language, as the changes tell them apart: words from definitions, words from sentences. */
 export type ChangedQuiz = 'definitions' | 'sentences'
 
+/** The changes that are for one quiz alone: the words it does not ask, and the rest, each entry as a list so that the order of its keys doesn't count. */
+const ALONE = {
+  definitions: {
+    excluded: 'excludedFromDefinitions',
+    others: ({ excludedMeanings, censoring }: WordChanges): unknown[] => [
+      excludedMeanings.map(({ word, meaning }) => [word, meaning]),
+      censoring.map(({ word, censor = [], keep = [] }) => [word, censor, keep]),
+    ],
+  },
+  sentences: { excluded: 'excludedFromSentences', others: ({ excludedSentences }: WordChanges): unknown[] => [excludedSentences] },
+} as const satisfies Record<ChangedQuiz, unknown>
+
 /** The words that this quiz does not ask: those excluded from every word quiz, and from it alone. */
-export const excludedFrom = (quiz: ChangedQuiz, { excludedWords, excludedFromDefinitions, excludedFromSentences }: WordChanges): readonly string[] => [
-  ...excludedWords,
-  ...(quiz === 'definitions' ? excludedFromDefinitions : excludedFromSentences),
-]
+export const excludedFrom = (quiz: ChangedQuiz, changes: WordChanges): readonly string[] => [...changes.excludedWords, ...changes[ALONE[quiz].excluded]]
 
 /**
- * A short mark of the changes that a quiz's data is made with. The data keeps it, so that check-data, which has no
- * exports, can tell that the file has changed since: only a new run can say whether what is new there matches. A change
- * for the other quiz alone leaves it as it is.
+ * A short mark of the changes that a quiz's data, which asks the words `asked`, is made with. The data keeps it, so that
+ * check-data, which has no exports, can tell that the file has changed since: only a new run can say whether what is new
+ * there matches. A change for the other quiz alone leaves it as it is, and so do synonyms for a word that only the
+ * other one asks.
  */
-export function changesMark(quiz: ChangedQuiz, changes: WordChanges): string {
-  const { excludedMeanings, excludedSentences, censoring, synonyms } = changes
-  const applied = [
-    excludedFrom(quiz, changes),
-    ...(quiz === 'definitions'
-      ? [excludedMeanings.map(({ word, meaning }) => [word, meaning]), censoring.map(({ word, censor = [], keep = [] }) => [word, censor, keep])]
-      : [excludedSentences]),
-    synonyms.map(({ word, add }) => [word, add]),
-  ]
+export function changesMark(quiz: ChangedQuiz, changes: WordChanges, asked: Iterable<unknown>): string {
+  const words = new Set(asked)
+  const synonyms = changes.synonyms.filter(({ word }) => words.has(word)).map(({ word, add }) => [word, add])
+  const applied = [excludedFrom(quiz, changes), ...ALONE[quiz].others(changes), synonyms]
   return createHash('sha256').update(JSON.stringify(applied)).digest('hex').slice(0, 16)
 }
+
+/** The changes written by hand as a run applies them to one quiz. The rest of what it applies is the quiz's own. */
+export class AppliedChanges {
+  constructor(
+    private readonly quiz: ChangedQuiz,
+    protected readonly changes: WordChanges,
+    /** The words of the vocabulary. */
+    private readonly words: ReadonlySet<string>,
+  ) {}
+
+  excludesWord(word: string): boolean {
+    return excludedFrom(this.quiz, this.changes).includes(word)
+  }
+
+  /** The synonyms added to `word`. */
+  synonymsOf(word: string): readonly string[] {
+    return this.changes.synonyms.find((entry) => entry.word === word)?.add ?? []
+  }
+
+  /**
+   * One line for each change that matches nothing. Synonyms given to a word of the vocabulary that this quiz doesn't ask
+   * may be for the other one: check-data, which sees the data of both, reports those of a word that neither asks.
+   */
+  unmatched(): string[] {
+    const { excluded } = ALONE[this.quiz]
+    const named = { excludedWords: this.changes.excludedWords, [excluded]: this.changes[excluded], synonyms: this.changes.synonyms.map(({ word }) => word) }
+    return outsideVocabulary(named, this.words)
+  }
+}
+
+/** One line for each word that a change names and the vocabulary does not have, by the key of the change. */
+export const outsideVocabulary = (named: Readonly<Record<string, readonly string[]>>, vocabulary: ReadonlySet<string>): string[] =>
+  Object.entries(named).flatMap(([key, words]) => [...new Set(words)].filter((word) => !vocabulary.has(word)).map((word) => `${key}: ${word} is not a word of the vocabulary`))

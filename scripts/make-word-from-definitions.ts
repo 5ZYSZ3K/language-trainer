@@ -30,7 +30,7 @@ function make(inputs: WordInputs): MadeData {
   const unmatched = made.unmatched.map((change) => `lists/${CZECH_CHANGES}: ${change}`)
   return {
     problems: unmatched.length > 0 ? unmatched : contractProblems(wordFromDefinitionsContract, made.items, ({ prompt }) => prompt),
-    files: { [datasetPath(POOL)]: { ...POOL, items: made.items, changes: changesMark('definitions', inputs.changes) } },
+    files: { [datasetPath(POOL)]: { ...POOL, items: made.items, changes: changesMark('definitions', inputs.changes, made.items.map(({ prompt }) => prompt)) } },
     counts: countsOf(made, LEFT_OUT_REASONS),
     lacking: made.leftOut.filter(({ reason }) => reason === 'noEntry').map(({ word }) => word),
     review: () => reviewOf(made),

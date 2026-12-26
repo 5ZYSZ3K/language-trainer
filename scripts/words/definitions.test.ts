@@ -168,9 +168,9 @@ describe('the changes written by hand', () => {
     }
     expect(make(['kout', 'pošta'], [...kout, posta], { changes }).unmatched).toEqual([
       'excludedWords: bít is not a word of the vocabulary',
+      'synonyms: matka is not a word of the vocabulary',
       'excludedMeanings: kout has no meaning "roh"',
       'censoring: no definition of pošta has the word dopis',
-      'synonyms: matka is not a word that the quiz asks',
     ])
   })
 
@@ -182,7 +182,9 @@ describe('the changes written by hand', () => {
     expect(unmatched).toEqual(['excludedFromDefinitions: koud is not a word of the vocabulary'])
   })
 
-  it('may give synonyms to a word of words from sentences alone', () => {
-    expect(make(['kout'], kout, { changes: { excludedFromDefinitions: ['kout'], synonyms: [{ word: 'kout', add: ['kovat'] }] } }).unmatched).toEqual([])
+  it('may give synonyms to a word that only words from sentences asks, excluded here or without a usable definition', () => {
+    const taxik = entry('taxík', 'noun', { senses: ['auto'] })
+    const changes = { excludedFromDefinitions: ['kout'], synonyms: [{ word: 'kout', add: ['kovat'] }, { word: 'taxík', add: ['drožka'] }] }
+    expect(make(['kout', 'taxík'], [...kout, taxik], { changes })).toMatchObject({ items: [], leftOut: [{ word: 'kout' }, { word: 'taxík', reason: 'thin' }], unmatched: [] })
   })
 })

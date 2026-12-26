@@ -200,12 +200,12 @@ describe('the changes written by hand', () => {
       excludedSentences: [4, 99],
       synonyms: [{ word: 'kočka', add: ['číča'] }, { word: 'myš', add: ['myška'] }],
     }
-    expect(make(['pes'], [pes], { sentences: [...dogs, 'Kočka celý den spala.'], changes }).unmatched).toEqual([
+    expect(make(['pes', 'kočka'], [pes], { sentences: [...dogs, 'Kočka celý den spala.'], changes }).unmatched).toEqual([
       'excludedWords: bít is not a word of the vocabulary',
       'excludedFromSentences: mít is not a word of the vocabulary',
+      'synonyms: myš is not a word of the vocabulary',
       'excludedSentences: no word would have the sentence 4',
       'excludedSentences: no word would have the sentence 99',
-      'synonyms: kočka is not a word that a quiz asks',
     ])
   })
 })

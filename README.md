@@ -557,13 +557,15 @@ or both; `check-data` says which.
     stand in the definitions of that answer; one of the two is enough. `excludedSentences` holds the Tatoeba ids
     of sentences that no word may be asked by. `excludedMeanings` and `censoring` are for words from definitions,
     `excludedFromSentences` and `excludedSentences` for words from sentences, and `synonyms` for both.
-  - **A change that matches nothing** is reported in two places. Each command holds the changes for its quiz against the exports: if an
-    excluded meaning is none of the word's, a word to censor or keep is in none of its definitions, no word would have an
-    excluded sentence, or a synonym is given to a word that is no item, it lists them all, writes nothing and exits 1. `check-data` has no exports, so it reports
-    what the committed files show: a file it cannot read, a change that names a word the vocabulary lacks, and items that
-    don't follow the changes. For the rest the data keeps a mark of the changes it was made with (`changes`, beside
-    `items`): if those have changed since, `check-data` fails and says to run the command, which can tell. A change for one
-    quiz alone does not ask for the other's data to be made again.
+  - **A change that matches nothing** is reported in two places. Each command holds the changes for its quiz against the
+    exports: if a change names a word the vocabulary lacks, an excluded meaning is none of the word's, a word to censor or
+    keep is in none of its definitions, or no word would have an excluded sentence, it lists them all, writes nothing and
+    exits 1. `check-data` has no exports, so it reports what the committed files show: a file it cannot read, a change that
+    names a word the vocabulary lacks, synonyms given to a word that neither quiz asks (a command, which knows its own quiz
+    only, accepts those), and items that don't follow the changes. For the rest the data keeps a mark of the changes it was
+    made with (`changes`, beside `items`): if those have changed since, `check-data` fails and says to run the command,
+    which can tell. A change for one quiz alone, such as synonyms for a word that only one of them asks, does not ask for
+    the other's data to be made again.
   - **Licence.** [`data/cs/wiktionary/LICENSE.md`](data/cs/wiktionary/LICENSE.md) says where the text comes from, that it was
     changed, and that it is under CC BY-SA 4.0. `check-data` wants such a notice beside the datasets of every source with a
     `license`. The page does not bundle it: its footer has the pool's credits, with the licence named and linked.

@@ -11,7 +11,7 @@ import { joinFilePath } from '../../src/datasets/join'
 import { wordFromDefinitionsContract, type DefinedWord } from '../../src/quizzes/word-from-definitions/items'
 import { EXAMPLE_SENTENCES, SENTENCE_WORDS } from '../../src/quizzes/word-from-sentences/join.cs'
 import { wordsIn } from './censor'
-import { changesMark, excludedFrom, isMeaning, parseChanges, type WordChanges } from './changes'
+import { changesMark, excludedFrom, isMeaning, outsideVocabulary, parseChanges, type WordChanges } from './changes'
 import { CZECH_CHANGES, CZECH_CRUDE_WORDS, CZECH_VOCABULARY, MAKE_DEFINITIONS, MAKE_SENTENCES, vocabularyWords } from './files'
 
 /** The files a check of the word quizzes reads: every file below data/, and its own lists by path below lists/. */
@@ -44,7 +44,20 @@ function checkCzechChanges({ data, lists }: WordCheckFiles): string[] {
   if ('problems' in read) return read.problems.map((problem) => `${where}: ${problem}`)
   const { changes } = read
 
-  return [...outsideVocabulary(changes, vocabulary).map((problem) => `${where}: ${problem}`), ...definitionsProblems(changes, data, where), ...sentencesProblems(changes, data, where)]
+  return [
+    ...[...outsideVocabulary(wordsNamedBy(changes), vocabulary), ...unaskedSynonyms(changes, vocabulary, data)].map((problem) => `${where}: ${problem}`),
+    ...definitionsProblems(changes, data, where),
+    ...sentencesProblems(changes, data, where),
+  ]
+}
+
+/** The synonyms given to a word of the vocabulary that neither quiz asks: only here is the data of both at hand. */
+function unaskedSynonyms(changes: WordChanges, vocabulary: ReadonlySet<string>, data: WordCheckFiles['data']): string[] {
+  const files = [DATASET, joinFilePath(EXAMPLE_SENTENCES)].map((path) => readItems(data[path]))
+  // Without the data of one of them, which is a problem of its own, nobody can tell.
+  if (files.includes(undefined)) return []
+  const asked = new Set(files.flatMap((file) => promptsOf(file!.items)))
+  return changes.synonyms.filter(({ word }) => vocabulary.has(word) && !asked.has(word)).map(({ word }) => `synonyms: ${word} is not a word that a word quiz asks`)
 }
 
 /** What is wrong with the dataset of words from definitions, given the changes. */
@@ -52,7 +65,7 @@ function definitionsProblems(changes: WordChanges, data: WordCheckFiles['data'],
   const dataset = readDataset(data[DATASET])
   // A dataset that is missing or cannot be read is a problem of its own, which checkData reports.
   if (!dataset) return []
-  if (dataset.changes !== changesMark('definitions', changes)) return [`${where}: has changed since data/${DATASET} was made. Run: ${MAKE_DEFINITIONS}`]
+  if (dataset.changes !== changesMark('definitions', changes, dataset.prompts)) return [`${where}: has changed since data/${DATASET} was made. Run: ${MAKE_DEFINITIONS}`]
   return ignoredChanges(changes, dataset.items).map((problem) => `data/${DATASET}: ${problem}. Run: ${MAKE_DEFINITIONS}`)
 }
 
@@ -60,7 +73,7 @@ function definitionsProblems(changes: WordChanges, data: WordCheckFiles['data'],
 function sentencesProblems(changes: WordChanges, data: WordCheckFiles['data'], where: string): string[] {
   const read = (path: string) => ({ path, file: readItems(data[path]) })
   const [sentences, words] = [read(joinFilePath(EXAMPLE_SENTENCES)), read(joinFilePath(SENTENCE_WORDS))]
-  const stale = [sentences, words].filter(({ file }) => file && file.changes !== changesMark('sentences', changes))
+  const stale = [sentences, words].filter(({ file }) => file && file.changes !== changesMark('sentences', changes, promptsOf(file.items)))
   if (stale.length > 0) return stale.map(({ path }) => `${where}: has changed since data/${path} was made. Run: ${MAKE_SENTENCES}`)
 
   const problemsOf = ({ path, file }: ReturnType<typeof read>, find: (item: Record<string, unknown>) => string[]) =>
@@ -80,20 +93,15 @@ function sentencesProblems(changes: WordChanges, data: WordCheckFiles['data'], w
   ]
 }
 
-/** The changes that name a word the vocabulary does not have, so that they match nothing. */
-function outsideVocabulary(changes: WordChanges, vocabulary: ReadonlySet<string>): string[] {
-  const named = {
-    excludedWords: changes.excludedWords,
-    excludedFromDefinitions: changes.excludedFromDefinitions,
-    excludedFromSentences: changes.excludedFromSentences,
-    excludedMeanings: changes.excludedMeanings.map(({ word }) => word),
-    censoring: changes.censoring.map(({ word }) => word),
-    synonyms: changes.synonyms.map(({ word }) => word),
-  }
-  return Object.entries(named).flatMap(([key, words]) =>
-    [...new Set(words)].filter((word) => !vocabulary.has(word)).map((word) => `${key}: ${word} is not a word of the vocabulary`),
-  )
-}
+/** The words that the changes name, by the key of the change. */
+const wordsNamedBy = (changes: WordChanges): Record<string, readonly string[]> => ({
+  excludedWords: changes.excludedWords,
+  excludedFromDefinitions: changes.excludedFromDefinitions,
+  excludedFromSentences: changes.excludedFromSentences,
+  excludedMeanings: changes.excludedMeanings.map(({ word }) => word),
+  censoring: changes.censoring.map(({ word }) => word),
+  synonyms: changes.synonyms.map(({ word }) => word),
+})
 
 /** The changes that the items of words from definitions don't follow, as after an edit of the dataset by hand. */
 function ignoredChanges(changes: WordChanges, items: readonly DefinedWord[]): string[] {
@@ -116,18 +124,18 @@ function ignoredChanges(changes: WordChanges, items: readonly DefinedWord[]): st
     }),
     ...changes.synonyms.flatMap(({ word, add }) => {
       const item = byPrompt.get(word)
-      // A word that only this quiz leaves out has its synonyms for words from sentences.
-      if (!item) return changes.excludedFromDefinitions.includes(word) ? [] : [`${word} is no item, but it is given synonyms`]
-      return add.filter((synonym) => !item.synonyms.includes(synonym)).map((synonym) => `${word} lacks the synonym ${synonym}`)
+      return item ? add.filter((synonym) => !item.synonyms.includes(synonym)).map((synonym) => `${word} lacks the synonym ${synonym}`) : []
     }),
   ]
 }
 
-/** The valid items of the dataset of words from definitions and the mark of its changes, or undefined if it cannot be read. */
-function readDataset(text: string | undefined): { readonly items: DefinedWord[]; readonly changes: unknown } | undefined {
+/** The valid items of the dataset of words from definitions, the prompts of all and the mark of its changes, or undefined if it cannot be read. */
+function readDataset(text: string | undefined): { readonly items: DefinedWord[]; readonly prompts: unknown[]; readonly changes: unknown } | undefined {
   const file = readItems(text)
-  return file && { ...file, items: file.items.filter((item): item is DefinedWord => wordFromDefinitionsContract.validateItem(item).length === 0) }
+  return file && { ...file, prompts: promptsOf(file.items), items: file.items.filter((item): item is DefinedWord => wordFromDefinitionsContract.validateItem(item).length === 0) }
 }
+
+const promptsOf = (items: readonly unknown[]): unknown[] => items.filter(isRecord).map(({ prompt }) => prompt)
 
 /** The items of a data file and the mark of its changes, or undefined if it cannot be read. */
 function readItems(text: string | undefined): { readonly items: unknown[]; readonly changes: unknown } | undefined {

@@ -44,7 +44,7 @@ async function make({ lists, pathOf, ...inputs }: WordInputs): Promise<MadeData>
 
   const made = makeSentenceWords({ ...inputs, sentences, crudeWords: parseList(lists[CZECH_CRUDE_WORDS]!) })
   const unmatched = made.unmatched.map((change) => `lists/${CZECH_CHANGES}: ${change}`)
-  const changes = changesMark('sentences', inputs.changes)
+  const changes = changesMark('sentences', inputs.changes, made.items.map(({ prompt }) => prompt))
   const fileOf = (file: JoinFile, items: unknown[]) => ({ [joinFilePath(file)]: { ...file, items, changes } })
   return {
     problems: unmatched.length > 0 ? unmatched : contractProblems(wordFromSentencesContract, made.items, ({ prompt }) => prompt),
