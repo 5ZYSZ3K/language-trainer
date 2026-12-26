@@ -571,7 +571,7 @@ definitions* under *Data*). Run the same command after an edit of it.
   quiz type is not registered, a file under `data/` is not provided by any source, a file's envelope does not match
   its location, an item violates its quiz type's contract, two items of one file have the same key (the contract's
   `keyOf`), a source with a `license` has no `LICENSE.md` beside its datasets, or no dataset holds any item. A dataset with zero items is valid; its pool shows the "nothing to practise
-  yet" status. It also fails if a pool has no credits, or none in a UI language, or if they do not link a source that has
+  yet" status. It also fails if a pool has no credits, or none in a UI language, or if they do not link (with a text) a source that has
   a `license`, or do not name and link that licence; for a joined dataset, that goes for the sources of the datasets its
   join reads too. A second step checks `source-material/`: a missing side file is fine (a fresh clone has
   none), but a file there that is not a side file of a scraped dataset, or a side file whose envelope does not match

@@ -153,7 +153,8 @@ export function checkCredits(sources: readonly Source[], joins: readonly Join[])
       return UI_LANGUAGES.flatMap((uiLanguage) => {
         const pieces = credits[uiLanguage] ?? []
         if (!pieces.some((piece) => (typeof piece === 'string' ? piece : piece.text).trim())) return [`${where}: has no credits in the UI language ${uiLanguage}`]
-        const links = pieces.filter((piece) => typeof piece !== 'string')
+        // A link without a text shows nothing, so it credits nobody.
+        const links = pieces.filter((piece) => typeof piece !== 'string').filter((link) => link.text.trim())
         return licensed.flatMap(({ id, url, license }) => [
           ...(links.some((link) => link.url === url) ? [] : [`${where}: the credits in the UI language ${uiLanguage} do not link ${id}, whose data is under ${license.name}`]),
           ...(links.some((link) => link.url === license.url && link.text.includes(license.name))

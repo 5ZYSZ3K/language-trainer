@@ -220,6 +220,12 @@ describe('checkCredits', () => {
       expect(check({ en: ['From Alpha, ', licence], cs: full }, { license })).toEqual(['cs/alpha/numbers: the credits in the UI language en do not link alpha, whose data is under CC BY-SA 4.0'])
     })
 
+    it('reports a source whose link has no text, so that nothing shows it', () => {
+      expect(check({ en: ['From ', { ...alpha, text: ' ' }, ', ', licence], cs: full }, { license })).toEqual([
+        'cs/alpha/numbers: the credits in the UI language en do not link alpha, whose data is under CC BY-SA 4.0',
+      ])
+    })
+
     it('reports a joined dataset that is made from its data and does not credit it', () => {
       const pool = { language: 'cs', source: 'beta', quizType: 'numbers' }
       const joins = [{ pool, datasets: [{ ...pool, source: 'alpha' }], lists: [], make: () => [] }]
