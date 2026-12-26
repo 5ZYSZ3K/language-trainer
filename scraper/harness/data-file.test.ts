@@ -5,7 +5,7 @@ import { format, type Options } from 'prettier'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { Item } from '../../src/core/cell'
 import type { Dataset } from '../../src/datasets/dataset'
-import { readItems, serialise, writeData, writeJson, type DataTarget } from './data-file'
+import { readItems, serialise, writeData, writeJson, writeJsonFiles, type DataTarget } from './data-file'
 
 let dir: string
 beforeEach(async () => {
@@ -194,5 +194,18 @@ describe('writeJson', () => {
     expect(await readFile(file, 'utf8')).toBe('previous contents')
     await writeJson(file, join(dir, '.tmp'), list)
     expect(await readFile(file, 'utf8')).toBe(await format(JSON.stringify(list), { parser: 'json', tabWidth: 4 }))
+  })
+})
+
+describe('writeJsonFiles', () => {
+  it('replaces every file, or none if one of them cannot be written', async () => {
+    const files = ['a.json', 'b.json'].map((name) => join(dir, name))
+    for (const file of files) await writeFile(file, 'previous contents')
+    const write = (...tmpFiles: string[]) => writeJsonFiles(files.map((file, i) => ({ file, tmpFile: join(dir, tmpFiles[i]!), value: [i] })))
+    await expect(write('.a.tmp', 'no-such-dir/.b.tmp')).rejects.toThrow()
+    for (const file of files) expect(await readFile(file, 'utf8')).toBe('previous contents')
+    await write('.a.tmp', '.b.tmp')
+    expect(await Promise.all(files.map((file) => readFile(file, 'utf8')))).toEqual(['[0]\n', '[1]\n'])
+    expect(await readdir(dir)).toEqual(['a.json', 'b.json'])
   })
 })
