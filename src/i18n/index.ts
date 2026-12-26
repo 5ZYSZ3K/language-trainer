@@ -70,7 +70,7 @@ export function joinTexts<A extends string, B extends string>(a: Dictionaries<A>
   return Object.fromEntries(UI_LANGUAGES.map((language) => [language, { ...a[language], ...b[language] }])) as Dictionaries<A | B>
 }
 
-/** The shell's own texts: the language switch, the scores panel and the loading and error status. */
+/** The shell's own texts: the menu, the popovers and the loading and error status. */
 export const shellTexts: Dictionaries<TranslationKey> = { en, cs }
 
 /** The short name a UI language goes by on the language switch ("CZ" for Czech), in that language's own dictionary. */

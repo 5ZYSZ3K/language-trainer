@@ -61,7 +61,7 @@ function pronounView(page: PersonalPronounPage | undefined): SentenceView {
  */
 export function mountPersonalPronounDeclension(container: HTMLElement, host: QuizHost<PersonalPronounItem>): QuizInstance {
   // Without a table for the learned language there is nothing to check answers against, and without its preposition rule
-  // no sentence to write: no round, only the help.
+  // no sentence to write: no round.
   const table = PERSONAL_PRONOUN_TABLES[host.language.id]
   const pageHost = sentencePageHost(host)
   const page = table && pageHost && new PersonalPronounPage({ items: host.items, table, ...pageHost })

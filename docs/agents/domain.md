@@ -71,7 +71,7 @@ easy ones to get wrong here:
 
 - An **item** is not always a word: a numerals item is a range.
 - A cell's **variants** and a number's **versions** are different things.
-- **Exercise** is only what the selector calls a pool; it is not a domain term.
+- **Exercise** is not a domain term: say pool or quiz type.
 - The **language** is the one being learned. The page's own language is the **UI language**.
 
 If the concept you need isn't in the glossary yet, either you're inventing language the project doesn't use

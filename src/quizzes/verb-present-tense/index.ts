@@ -49,10 +49,15 @@ const meters: readonly Meter<VerbPresentTextKey>[] = [
   { id: 'items', label: 'meter.items' },
 ]
 
+const shortcutNotes: readonly VerbPresentTextKey[] = ['help.reflexive']
+
 export const verbPresentTense: QuizType<Item> = {
   id: 'verb-present-tense',
+  group: 'word-forms',
   contract: verbPresentTenseContract,
   meters,
+  mainMeter: 'cells',
+  shortcutNotes,
   texts: verbPresentTexts,
   mount: mountVerbPresentTense,
 }

@@ -22,8 +22,10 @@ const meters: readonly Meter<PossessiveNounTextKey>[] = [
  */
 export const possessiveNounDeclension: QuizType<PossessiveNounItem> = {
   id: 'possessive-noun-declension',
+  group: 'sentences',
   contract: possessiveNounContract,
   meters,
+  mainMeter: SENTENCE_METER,
   texts: possessiveNounTexts,
   mount: mountPossessiveNounDeclension,
 }

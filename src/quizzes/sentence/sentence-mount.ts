@@ -1,6 +1,6 @@
 import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
-import { enableShortcuts, fillSpecialChars, finder, renderShortcutHelp, syncRoundActions, type UiTextKey } from '../../ui'
+import { enableShortcuts, fillSpecialChars, finder, syncRoundActions, type UiTextKey } from '../../ui'
 import type { CaseId } from '../noun-declension/cells'
 import { createExplanationDialog, explainButton, type ExplanationDialog } from '../noun-declension/explanation-dialog'
 import type { QuizHost, QuizInstance } from '../quiz-type'
@@ -112,18 +112,13 @@ const area = ({ html, checkKey, dialogs = '' }: SentenceView) => `
   </main>
 
   <dialog id="filter-dialog" class="filters"></dialog>${dialogs}
-
-  <section class="help" aria-labelledby="help-title">
-    <h2 id="help-title" data-i18n="help.title"></h2>
-    <ul id="help-list"></ul>
-  </section>
 `
 
 /** What a sentence quiz hands the shared DOM: its page, the translator of its area and its own part of the area. */
 export interface SentenceRoundsOptions<C extends CaseId> {
   /**
    * The quiz's page over the host's items, settings and meters; undefined when the learned language has nothing to check
-   * answers against (no generator or table for it): then only the help is shown.
+   * answers against (no generator or table for it): then the area is empty.
    */
   readonly page: SentenceRoundPage<unknown, C> | undefined
   /** Translates what the quiz's area shows: its own texts (every sentence quiz text, and its view's) and the shared type-in ones. */
@@ -146,7 +141,6 @@ export function mountSentenceRounds<C extends CaseId>(container: HTMLElement, ho
   const exerciseEl = find('#exercise')
   const roundEl = find('#round')
   const nothingEl = find('#nothing')
-  const helpList = find('#help-list')
   const checkAllEl = find<HTMLButtonElement>('#check-all')
   const nextEl = find<HTMLButtonElement>('#next')
   const blanks = [...container.querySelectorAll<HTMLElement>('.blank')]
@@ -154,12 +148,10 @@ export function mountSentenceRounds<C extends CaseId>(container: HTMLElement, ho
   const renderView = view.attach(find, language.htmlLang)
 
   function applyStaticTexts(): void {
-    // The language's shortcut lines are the whole list: this quiz has no notes of its own.
-    renderShortcutHelp(helpList, language.texts[getUiLanguage()].shortcutHelp)
     fillTexts(container, t)
   }
 
-  // Without a page there is nothing to check answers against: no round, only the help.
+  // Without a page there is nothing to check answers against: no round.
   if (!page) {
     applyStaticTexts()
     return { applyTexts: applyStaticTexts }
@@ -262,7 +254,7 @@ export function mountSentenceRounds<C extends CaseId>(container: HTMLElement, ho
 export interface TwoFieldMountOptions<Noun extends SentenceNounItem, Kind extends string, C extends CaseId, Remark extends string = never> {
   /**
    * The quiz's page over the host's items, settings and meters; undefined when the learned language has nothing to check
-   * answers against (no adjective declension generator, no demonstrative pronoun table): then only the help is shown.
+   * answers against (no adjective declension generator, no demonstrative pronoun table): then the area is empty.
    */
   readonly page: TwoFieldSentencePage<Noun, Kind, C, Remark> | undefined
   /**

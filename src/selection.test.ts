@@ -15,8 +15,10 @@ const language = (id: string): Language => ({
 const noTexts = { title: '', name: '', intro: '', empty: '' }
 const quiz = (id: string): QuizType<unknown> => ({
   id,
+  group: 'word-forms',
   contract: { validateItem: () => [], keyOf: () => '' },
-  meters: [],
+  meters: [{ id: 'answers', label: 'meter.answers' }],
+  mainMeter: 'answers',
   texts: { en: noTexts, cs: noTexts },
   mount: () => ({ applyTexts: () => {} }),
 })
@@ -224,7 +226,7 @@ describe('choose', () => {
     expect(choose(r, { language: 'xx', source: 'extra', quizType: 'nouns' })?.quiz.pool).toEqual({ language: 'cs', source: 'extra', quizType: 'nouns' })
   })
 
-  it('follows a change of one part and keeps the others where it can, as the selector uses it', () => {
+  it('follows a change of one part and keeps the others where it can, as the menu uses it', () => {
     const current = { language: 'cs', source: 'main', quizType: 'nouns' }
     expect(choose(r, { ...current, language: 'de' })?.quiz.pool).toEqual({ language: 'de', source: 'main', quizType: 'verbs' })
     expect(choose(r, { ...current, source: 'extra' })?.quiz.pool).toEqual({ language: 'cs', source: 'extra', quizType: 'nouns' })

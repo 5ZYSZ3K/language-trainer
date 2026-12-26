@@ -13,11 +13,13 @@ import { WORD_CHECKS, type WordCheck } from './words/check'
 /** A made-up quiz type whose items are `{ n: number }`, so that these tests do not depend on a real contract. */
 const numbers: QuizType<unknown> = {
   id: 'numbers',
+  group: 'word-forms',
   contract: {
     validateItem: (value) => ((value as { n?: unknown } | null)?.n === undefined ? ['n is missing'] : typeof (value as { n: unknown }).n === 'number' ? [] : ['n must be a number']),
     keyOf: (item) => String((item as { n: number }).n),
   },
-  meters: [],
+  meters: [{ id: 'answers', label: 'meter.answers' }],
+  mainMeter: 'answers',
   texts: { en: { title: '', name: '', intro: '', empty: '' }, cs: { title: '', name: '', intro: '', empty: '' } },
   mount: () => ({ applyTexts: () => {} }),
 }

@@ -7,7 +7,8 @@ import { JOINS } from '../src/datasets/joins'
 import { loadDataset } from '../src/datasets/load'
 import { poolKey, type Pool } from '../src/datasets/pool'
 import { LANGUAGES } from '../src/languages'
-import { QUIZ_TYPES } from '../src/quizzes'
+import { UI_LANGUAGES } from '../src/i18n'
+import { QUIZ_GROUPS, QUIZ_TYPES } from '../src/quizzes'
 import { defaultPool } from '../src/selection'
 import { SOURCES, type Source } from '../src/sources'
 import { ADAPTERS, SCRAPER_SOURCES } from '../scraper/harness/registry'
@@ -33,6 +34,33 @@ describe('registries', () => {
 
   it('give each quiz type unique meter ids', () => {
     for (const quizType of QUIZ_TYPES) expect(duplicates(quizType.meters.map((m) => m.id)), quizType.id).toEqual([])
+  })
+
+  it('put every quiz type in a quiz group', () => {
+    const groupIds: string[] = QUIZ_GROUPS.map((group) => group.id)
+    for (const quizType of QUIZ_TYPES) expect(groupIds, quizType.id).toContain(quizType.group)
+  })
+
+  it('give every quiz type a main meter that is one of its meters: the answers, or the sentences where a round asks two', () => {
+    for (const quizType of QUIZ_TYPES) expect(quizType.meters.map((m) => m.id), quizType.id).toContain(quizType.mainMeter)
+    expect(Object.fromEntries(QUIZ_TYPES.map((quizType) => [quizType.id, quizType.mainMeter]))).toMatchObject({
+      'verb-present-tense': 'cells',
+      'noun-declension': 'cells',
+      numerals: 'numbers',
+      'personal-pronoun-declension': 'pronouns',
+      'word-from-definitions': 'words',
+      'adjective-noun-declension': 'sentences',
+      'demonstrative-noun-declension': 'sentences',
+      'possessive-noun-declension': 'sentences',
+    })
+  })
+
+  it('give every note a quiz type adds to the typing shortcuts a text in each UI language', () => {
+    for (const quizType of QUIZ_TYPES) {
+      for (const note of quizType.shortcutNotes ?? []) {
+        for (const uiLanguage of UI_LANGUAGES) expect(quizType.texts[uiLanguage][note], `${quizType.id} ${uiLanguage} ${note}`).toBeTruthy()
+      }
+    }
   })
 
   it('have every provides entry name an existing language and quiz type', () => {

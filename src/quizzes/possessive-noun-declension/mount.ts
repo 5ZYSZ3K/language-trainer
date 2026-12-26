@@ -15,7 +15,7 @@ import { t } from './texts'
  */
 export function mountPossessiveNounDeclension(container: HTMLElement, host: QuizHost<PossessiveNounItem>): QuizInstance {
   // Without a table for the learned language there is nothing to check answers against, and without its preposition rule
-  // no sentence to write: no round, only the help.
+  // no sentence to write: no round.
   const table = POSSESSIVE_TABLES[host.language.id]
   const pageHost = sentencePageHost(host)
   const page = table && pageHost && new PossessivePage({ items: host.items, table, ...pageHost })

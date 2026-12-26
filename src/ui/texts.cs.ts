@@ -6,5 +6,4 @@ export const cs: Record<UiTextKey, string> = {
   skip: 'Přeskočit',
   'goTo.button': 'Přejít',
   'chars.label': 'Vložit speciální znak',
-  'help.title': 'Zkratky při psaní',
 }

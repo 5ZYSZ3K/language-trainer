@@ -91,14 +91,10 @@ body {
 }
 
 #app {
-  max-width: 40rem;
+  /* 800px of content, and the padding. */
+  max-width: 52rem;
   margin: 0 auto;
   padding: 1rem 1rem 3rem;
-}
-
-h1 {
-  font-size: 1.4rem;
-  margin: 0;
 }
 
 h2 {
@@ -144,80 +140,285 @@ button.link {
   outline-offset: 0px;
 }
 
+/* For screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The header: the menu's button on the left; on the right the warning slot, the info and the main meter. */
 .top {
+  position: relative;
   display: flex;
   align-items: center;
+  gap: 0.25rem;
+}
+
+.icon {
+  display: block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.icon-button,
+.main-meter {
+  height: 2.75rem;
+  background: none;
+  border-color: transparent;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+}
+
+/* The outer edges of the icons, not of their buttons, are in line with the column. */
+#menu-open {
+  margin: 0 auto 0 -0.6rem;
+}
+
+/* It keeps its place when it is empty, so that nothing moves with the source's trust. */
+.warning-slot {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.icon-button.warning,
+.tile .icon {
+  color: var(--warn-border);
+}
+
+.main-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0 0.3rem 0 0.7rem;
+  background: var(--surface);
+  border-color: var(--border);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Room for three-digit counts, so that the header's icons stay put while the counts grow and between quizzes. */
+#main-meter {
+  min-width: 4.4em;
+  text-align: center;
+}
+
+.main-meter .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* What a button of the header opens. The button's place comes from src/app/popover.ts: the popover's right edge is in
+   line with the button's, or as far to the right as its left edge needs to stay in the window. */
+.popover {
+  --width: min(24rem, 100vw - 2rem);
+  position: absolute;
+  inset: calc(var(--anchor-bottom) + 0.4rem) auto auto max(1rem, var(--anchor-right) - var(--width));
+  width: var(--width);
+  max-height: calc(100dvh - var(--anchor-bottom) - 1.4rem);
+  margin: 0;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.25);
+}
+
+.popover h3 {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.popover p {
+  margin: 0 0 0.8rem;
+}
+
+.popover ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.popover.notice {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.popover.notice a {
+  color: inherit;
+}
+
+#score-rows {
+  margin: 0 0 0.8rem;
+}
+
+#score-rows > div {
+  display: flex;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.lang {
-  display: flex;
-}
-
-.lang button {
-  border-radius: 0;
-  padding: 0.25rem 0.6rem;
-}
-
-.lang button:first-child {
-  border-radius: 0.4rem 0 0 0.4rem;
-}
-
-.lang button:last-child {
-  border-radius: 0 0.4rem 0.4rem 0;
-  margin-left: -1px;
-}
-
-.lang button[aria-pressed='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-text);
-}
-
-.intro {
+#score-rows dt {
   color: var(--muted);
 }
 
-.scores {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.6rem;
-  padding: 0.6rem 0.9rem;
-}
-
-.scores h2 {
-  margin: 0;
-}
-
-.scores dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  margin: 0;
-}
-
-.scores dl > div {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.scores dt {
-  color: var(--muted);
-}
-
-.scores dd {
+#score-rows dd {
   margin: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.scores #reset {
-  margin-left: auto;
+/* The menu: a panel at the left edge, over the whole height, and as wide as the screen on a narrow one. */
+dialog.menu {
+  width: 100%;
+  max-width: 26rem;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 auto 0 0;
+  padding: 0;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  color: var(--text);
+  border: 0;
+}
+
+@media (max-width: 34rem) {
+  dialog.menu {
+    max-width: none;
+  }
+}
+
+dialog.menu::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.menu-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-height: 100%;
+  padding: 1rem;
+}
+
+.menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-top h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.menu-top .icon-button {
+  margin-right: -0.6rem;
+}
+
+.menu h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+#menu-groups {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+/* As thick a border as the current tile's, so that the tiles keep their size. */
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  min-height: 3.6rem;
+  border-width: 2px;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.tile-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  /* Only a word too long for a tile on a narrow screen; the others wrap whole. */
+  hyphenate-limit-chars: 13;
+}
+
+.tile-source {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tile .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Not colour alone: a mark and bold type as well. The mark is not read out; aria-current says it. */
+.tile[aria-current] {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.tile[aria-current] .tile-name::before {
+  content: '✓ ';
+  content: '✓ ' / '';
+  color: var(--accent);
+}
+
+.page-language {
+  margin-top: auto;
+}
+
+/* Buttons side by side, one of them pressed. */
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.switch button {
+  border-radius: 0;
+  padding: 0.35rem 0.9rem;
+}
+
+.switch button:first-child {
+  border-radius: 0.4rem 0 0 0.4rem;
+}
+
+.switch button:last-child {
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.switch button + button {
+  margin-left: -1px;
+}
+
+.switch button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
 }
 
 #status {
@@ -357,97 +558,6 @@ button.link {
 .go-to-miss {
   margin: 0.3rem 0 0;
   color: var(--bad-border);
-}
-
-.help {
-  margin-top: 2.5rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.help ul {
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-/* The selector: a labelled dropdown per thing there is a choice of (the learned language; the exercise, grouped by
-   source). Shown only when a dropdown has two or more options. Deliberately quiet: it looks like the page's other
-   controls (same border, radius and font), with a muted label and arrow instead of the browser's own widget. */
-.selector {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.2rem;
-  margin: 0.8rem 0 0;
-}
-
-.choice {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.choice label {
-  color: var(--muted);
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-
-.select {
-  position: relative;
-  display: inline-flex;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.select select {
-  appearance: none;
-  min-width: 0;
-  max-width: 100%;
-  font: inherit;
-  font-size: 0.95rem;
-  color: inherit;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.4rem;
-  padding: 0.2rem 1.9rem 0.2rem 0.6rem;
-  text-overflow: ellipsis;
-  cursor: pointer;
-}
-
-.select select:hover {
-  border-color: var(--accent);
-}
-
-.select::after {
-  content: '▾';
-  position: absolute;
-  right: 0.65rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-  pointer-events: none;
-}
-
-/* The open list follows the page's colours where the browser lets it (dark mode included). */
-.select optgroup,
-.select option {
-  background: var(--surface);
-  color: var(--text);
-}
-
-/* Shown while the pool's source is unverified. */
-.notice {
-  background: var(--warn-bg);
-  border-left: 4px solid var(--warn-border);
-  border-radius: 0.4rem;
-  padding: 0.5rem 0.8rem;
-  font-size: 0.95rem;
-}
-
-.notice a {
-  color: inherit;
 }
 
 /* The noun table: a column per number (singular on the left, plural on the right on a wide screen; one after the

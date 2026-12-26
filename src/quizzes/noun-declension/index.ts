@@ -123,8 +123,10 @@ const meters: readonly Meter<NounDeclensionTextKey>[] = [
 
 export const nounDeclension: QuizType<NounItem> = {
   id: 'noun-declension',
+  group: 'word-forms',
   contract: nounDeclensionContract,
   meters,
+  mainMeter: 'cells',
   texts: nounDeclensionTexts,
   mount: mountNounDeclension,
 }

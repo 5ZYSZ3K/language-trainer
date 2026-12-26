@@ -5,8 +5,8 @@ import { findById } from './registry'
 import type { Source } from './sources'
 
 /**
- * What a selector would show, as a pure function of the registries and a state. Order of choices: learned
- * language, then source, then quiz type. `choose` settles on one quiz of it; the shell draws the selector from the rest.
+ * What there is to choose from, as a pure function of the registries and a state. Order of choices: learned
+ * language, then source, then quiz type. `choose` settles on one quiz of it; the menu is made from the rest (src/app/menu.ts).
  */
 
 export interface Registries {
@@ -79,7 +79,7 @@ export function select(registries: Registries, state: SelectionState): Selection
   return { languages, language, sources, selected, others }
 }
 
-/** What `choose` settles on: the chosen quiz, and everything a selector needs to show around it. */
+/** What `choose` settles on: the chosen quiz, and everything the menu needs to show around it. */
 export interface Choice {
   /** The language, source and quiz that were chosen. */
   readonly language: Language
