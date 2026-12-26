@@ -6,7 +6,7 @@ import { fillTexts } from '../i18n/dom'
 import type { Meter, QuizInstance } from '../quizzes'
 import { findById } from '../registry'
 import { choose, type Choice, type Registries } from '../selection'
-import { closeOnClickOutside, finder } from '../ui'
+import { closeOnClickOutside, externalLink, finder } from '../ui'
 import { CHEVRON_ICON, CLOSE_ICON, INFO_ICON, MENU_ICON, WARNING_ICON } from './icons'
 import { menuOf, type MenuTile } from './menu'
 import { loadPoolChoice, savePoolChoice } from './pool-choice'
@@ -150,15 +150,7 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
   /** The footer: where the pool's data comes from, with links to the sources and their licences. */
   function renderCredits(): void {
     find('#credits').replaceChildren(
-      ...choice.quiz.credits[getUiLanguage()].map((piece) => {
-        if (typeof piece === 'string') return piece
-        const link = document.createElement('a')
-        link.href = piece.url
-        link.target = '_blank'
-        link.rel = 'noopener'
-        link.textContent = piece.text
-        return link
-      }),
+      ...choice.quiz.credits[getUiLanguage()].map((piece) => (typeof piece === 'string' ? piece : externalLink(piece.text, piece.url))),
     )
   }
 

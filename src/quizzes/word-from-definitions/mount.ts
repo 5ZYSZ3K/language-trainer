@@ -1,3 +1,4 @@
+import { externalLink } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { mountWordRounds, type WordView } from '../word/word-mount'
 import type { DefinedWord } from './items'
@@ -27,7 +28,7 @@ function definitionsView(page: DefinitionsPage): WordView {
         toggle.textContent = page.expanded ? t('clue.showFewer') : `${t('clue.showAll')} (${page.meaningCount})`
         toggle.setAttribute('aria-expanded', String(page.expanded))
         // It gives the answer away, so it is in the page only once the round is checked.
-        find('#entry').replaceChildren(...(page.answer ? [entryLink(page.answer.sourceUrl)] : []))
+        find('#entry').replaceChildren(...(page.answer ? [externalLink(t('result.entry'), page.answer.sourceUrl)] : []))
       }
 
       toggle.addEventListener('click', () => {
@@ -49,15 +50,6 @@ function meaningItem({ note, text }: ShownMeaning): HTMLElement {
   }
   item.append(text)
   return item
-}
-
-function entryLink(url: string): HTMLElement {
-  const link = document.createElement('a')
-  link.href = url
-  link.target = '_blank'
-  link.rel = 'noopener'
-  link.textContent = t('result.entry')
-  return link
 }
 
 /**

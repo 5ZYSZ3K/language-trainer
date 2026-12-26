@@ -908,7 +908,7 @@ src/
                quiz type's mount fills with its own prompt and fields, the line of accepted forms under a field
                (answer-line.ts), letter tiles, typing shortcuts on inputs, the line to go to a word, the
                click outside a dialog that closes it, the guard against stray double-clicks (double-click.ts), the
-               element look-up (finder)
+               element look-up and the link to another site (dom.ts)
   app/         shell.ts: header, menu, what the header's buttons open (the notice, the info, the scores), status line
                (thin DOM, not unit tested, as are popover.ts, which places those and returns the focus, and icons.ts);
                menu.ts: what the menu offers (pure, tested); pool-choice.ts: the saved choice of pool
