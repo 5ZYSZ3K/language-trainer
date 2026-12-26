@@ -42,8 +42,8 @@ checked against an authoritative reference.
 
 **Pool**:
 A (language, source, quiz type) combination: the thing the learner practises. Items are drawn from the pool's dataset
-alone, and scores and settings are kept per pool. The page's selector calls a pool an *exercise*.
-_Avoid_: deck, set, exercise (outside the UI)
+alone, and scores and settings are kept per pool.
+_Avoid_: deck, set, exercise
 
 **Dataset**:
 All the items of one quiz type, for one language, from one source. It has a file of its own, unless it is joined.

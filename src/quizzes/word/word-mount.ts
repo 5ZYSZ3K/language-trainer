@@ -1,6 +1,5 @@
-import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
-import { enableShortcuts, fillSpecialChars, finder, renderShortcutHelp, syncRoundActions, type UiTextKey } from '../../ui'
+import { enableShortcuts, fillSpecialChars, finder, syncRoundActions, type UiTextKey } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { createFilterDialog } from './filter-dialog'
 import type { WordTextKey } from './texts'
@@ -60,11 +59,6 @@ const area = ({ clue, result }: WordView) => `
   </main>
 
   <dialog id="filter-dialog" class="filters"></dialog>
-
-  <section class="help" aria-labelledby="help-title">
-    <h2 id="help-title" data-i18n="help.title"></h2>
-    <ul id="help-list"></ul>
-  </section>
 `
 
 /**
@@ -88,8 +82,6 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
   inputEl.lang = language.htmlLang
 
   function applyTexts(): void {
-    // The language's shortcut lines are the whole list: a word quiz has no notes of its own.
-    renderShortcutHelp(find('#help-list'), language.texts[getUiLanguage()].shortcutHelp)
     fillTexts(container, t)
     render()
   }

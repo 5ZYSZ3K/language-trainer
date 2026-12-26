@@ -14,8 +14,10 @@ const meters: readonly Meter<WordFromDefinitionsTextKey>[] = [{ id: WORD_METER, 
  */
 export const wordFromDefinitions: QuizType<DefinedWord> = {
   id: 'word-from-definitions',
+  group: 'vocabulary',
   contract: wordFromDefinitionsContract,
   meters,
+  mainMeter: WORD_METER,
   texts: wordFromDefinitionsTexts,
   mount: mountWordFromDefinitions,
 }

@@ -21,8 +21,10 @@ const meters: readonly Meter<DemonstrativeNounTextKey>[] = [
  */
 export const demonstrativeNounDeclension: QuizType<DemonstrativeNounItem> = {
   id: 'demonstrative-noun-declension',
+  group: 'sentences',
   contract: demonstrativeNounContract,
   meters,
+  mainMeter: SENTENCE_METER,
   texts: demonstrativeNounTexts,
   mount: mountDemonstrativeNounDeclension,
 }

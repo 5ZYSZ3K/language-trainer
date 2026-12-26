@@ -3,20 +3,25 @@
  * these keys, so a key missing there is a compile error.
  */
 export const en = {
-  'language.label': 'Language',
+  'menu.open': 'Open the menu',
+  'menu.title': 'Menu',
+  'menu.close': 'Close the menu',
+  'menu.learnedLanguage': 'Language to learn',
+  /** After the name of a quiz whose source is not trusted, for screen readers. */
+  'menu.unverified': 'unverified source',
+  'language.label': 'Page language',
   'language.switchLabel': 'EN',
 
-  'selector.language': 'Language to learn',
-  'selector.quiz': 'Exercise',
+  'info.open': 'About this quiz',
+  'info.shortcuts': 'Typing shortcuts',
 
-  /** After the name of a source that is not trusted, in the selector. */
-  'source.unverified': 'unverified',
+  'notice.open': 'Warning: unverified source',
   'notice.title': 'Unverified source:',
   'notice.text': 'these answers have not been checked against an authoritative reference.',
   'notice.source': 'Source:',
 
   'scores.title': 'Score',
-  'scores.reset': 'Reset scores',
+  'scores.reset': 'Reset all scores',
   'scores.resetConfirm': 'Reset all scores? This cannot be undone.',
 
   'status.loading': 'Loading…',

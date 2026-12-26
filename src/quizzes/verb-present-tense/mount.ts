@@ -1,9 +1,8 @@
 import type { Cell, Item } from '../../core/cell'
 import { pickNext } from '../../core/pick'
 import { Round } from '../../core/round'
-import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
-import { createGoTo, enableShortcuts, fillSpecialChars, finder, renderShortcutHelp, syncRoundActions } from '../../ui'
+import { createGoTo, enableShortcuts, fillSpecialChars, finder, syncRoundActions } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { verbPresentCellLabelKeys } from './cells'
 import { t } from './texts'
@@ -20,13 +19,6 @@ const AREA = `
     </div>
     <form id="go-to" class="go-to"></form>
   </main>
-
-  <section class="help" aria-labelledby="help-title">
-    <h2 id="help-title" data-i18n="help.title"></h2>
-    <ul id="help-list">
-      <li data-i18n="help.reflexive"></li>
-    </ul>
-  </section>
 `
 
 /**
@@ -42,7 +34,6 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
   const exerciseEl = find('#exercise')
   const promptEl = find('#prompt')
   const cellsEl = find('#cells')
-  const helpList = find('#help-list')
   const checkAllEl = find<HTMLButtonElement>('#check-all')
   const nextEl = find<HTMLButtonElement>('#next')
   promptEl.lang = language.htmlLang
@@ -54,8 +45,6 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
   let lastFocused: HTMLInputElement | undefined
 
   function applyTexts(): void {
-    // The language's shortcut lines come first, then the quiz's own note (the static last list item).
-    renderShortcutHelp(helpList, language.texts[getUiLanguage()].shortcutHelp)
     fillTexts(container, t)
     goTo.applyTexts()
   }

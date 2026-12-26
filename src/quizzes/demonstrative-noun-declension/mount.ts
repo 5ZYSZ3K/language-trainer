@@ -14,7 +14,7 @@ import { t } from './texts'
  */
 export function mountDemonstrativeNounDeclension(container: HTMLElement, host: QuizHost<DemonstrativeNounItem>): QuizInstance {
   // Without a table for the learned language there is nothing to check answers against, and without its preposition rule
-  // no sentence to write: no round, only the help.
+  // no sentence to write: no round.
   const table = DEMONSTRATIVE_TABLES[host.language.id]
   const pageHost = sentencePageHost(host)
   const page = table && pageHost && new DemonstrativePage({ items: host.items, table, ...pageHost })

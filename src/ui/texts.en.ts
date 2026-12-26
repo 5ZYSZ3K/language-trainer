@@ -5,7 +5,6 @@ export const en = {
   skip: 'Skip',
   'goTo.button': 'Go',
   'chars.label': 'Insert special character',
-  'help.title': 'Typing shortcuts',
 }
 
 export type UiTextKey = keyof typeof en

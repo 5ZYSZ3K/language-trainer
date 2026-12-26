@@ -54,7 +54,7 @@ describe('t and setUiLanguage', () => {
     setUiLanguage('cs', memoryStorage())
     const czech = t('scores.reset')
     expect(getUiLanguage()).toBe('cs')
-    expect(english).toBe('Reset scores')
+    expect(english).toBe('Reset all scores')
     expect(czech).not.toBe(english)
     expect(czech).not.toBe('')
   })

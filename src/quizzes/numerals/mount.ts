@@ -1,6 +1,5 @@
-import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
-import { enableShortcuts, fillSpecialChars, finder, renderShortcutHelp, syncRoundActions } from '../../ui'
+import { enableShortcuts, fillSpecialChars, finder, syncRoundActions } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { NUMERAL_GENERATORS } from './generators'
 import { pickNumber, type NumberRange } from './ranges'
@@ -38,13 +37,6 @@ const AREA = `
       </div>
     </section>
   </main>
-
-  <section class="help" aria-labelledby="help-title">
-    <h2 id="help-title" data-i18n="help.title"></h2>
-    <ul id="help-list">
-      <li data-i18n="help.versions"></li>
-    </ul>
-  </section>
 `
 
 type State = 'open' | 'correct' | 'wrong'
@@ -67,7 +59,6 @@ export function mountNumerals(container: HTMLElement, host: QuizHost<NumberRange
   const checkEl = find<HTMLButtonElement>('#check')
   const nextEl = find<HTMLButtonElement>('#next')
   const resultEl = find('#result')
-  const helpList = find('#help-list')
   promptEl.lang = language.htmlLang
   inputEl.lang = language.htmlLang
 
@@ -84,8 +75,6 @@ export function mountNumerals(container: HTMLElement, host: QuizHost<NumberRange
   let expanded = false
 
   function applyTexts(): void {
-    // The language's shortcut lines come first, then the quiz's own note (the static last list item).
-    renderShortcutHelp(helpList, language.texts[getUiLanguage()].shortcutHelp)
     fillTexts(container, t)
     renderResult()
   }

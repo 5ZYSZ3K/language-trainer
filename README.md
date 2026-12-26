@@ -18,9 +18,8 @@ scores are kept in your browser.
 It is built to be hosted as a GitHub Pages project page from the `gh-pages` branch of
 <https://github.com/5ZYSZ3K/language-trainer> (default URL: <https://5zysz3k.github.io/language-trainer/>). The
 architecture lets other quiz types, other learned languages and other data sources be added without touching
-what exists (see *Adding things later*). The page draws a selector for whatever there is a choice of: today one
-dropdown under the heading with the eight quizzes grouped by source, and a language dropdown as soon as a second
-learned language exists.
+what exists (see *Adding things later*). The page's menu offers whatever there is a choice of: today the eight quizzes
+in their quiz groups, and the learned languages as soon as a second one exists.
 
 ## Words used in this repository
 
@@ -837,7 +836,7 @@ src/
   languages/   the languages that can be learned: characters, typing shortcuts, names (registry in index.ts)
   sources/     the data sources and which datasets each provides (registry in index.ts)
   quizzes/     one folder per quiz type: contract, score meters, texts, mount (the quiz's DOM)
-               (registry in index.ts); noun-declension also holds its filter (pure, tested; the sentence quizzes
+               (registry in index.ts), and the quiz groups (groups.ts); noun-declension also holds its filter (pure, tested; the sentence quizzes
                use it too) and the filter dialog, its remark codes with what a checked cell's answer line and the
                explanation dialog show (pure, tested) and the explanation dialog with the ⓘ that opens it (the
                sentence quizzes of two fields use both too), and its contract's carry-over hook (pure, tested);
@@ -899,14 +898,15 @@ src/
   datasets/    the pool (language, source, quiz type), the dataset file's envelope, what a join is (join.ts), the
                joins (registry in joins.ts) and the loader, which imports a dataset's file or runs its join (load.ts)
   registry.ts  findById(): how anything looks up an entry of a registry by its id
-  selection.ts what the selector offers (language, source, quiz type) and `choose`: the pool to open for a saved
+  selection.ts what there is to choose from (language, source, quiz type) and `choose`: the pool to open for a saved
                choice, falling back level by level for whatever is no longer there (pure rules)
   i18n/        the UI languages, createT() and the shell's own en / cs dictionaries (a quiz type's and ui/'s
                texts live with them)
-  ui/          shared DOM building blocks: special-character buttons, typing shortcuts on inputs, help list, the
+  ui/          shared DOM building blocks: special-character buttons, typing shortcuts on inputs, the
                element look-up (finder)
-  app/         shell.ts: header, language switch, selector, scores panel, status line (thin DOM, not unit tested);
-               pool-choice.ts: the saved choice of pool
+  app/         shell.ts: header, menu, what the header's buttons open (the notice, the info, the scores), status line
+               (thin DOM, not unit tested, as are popover.ts, which places those and returns the focus, and icons.ts);
+               menu.ts: what the menu offers (pure, tested); pool-choice.ts: the saved choice of pool
   config.ts    repository coordinates
   main.ts      wiring: storage, UI language, the registries, mount
   style.css    the page's styles; fonts/ holds the bundled font files (Comic Relief, OFL)
@@ -948,7 +948,7 @@ unit test scans for both), and `scraper/` and `scripts/` may import types, regis
 The page never calls a source, and no parser or HTML library is in its bundle.
 
 Tests sit next to the code (`*.test.ts`) and run with `npm test`. The `test-support.ts` files hold the little
-helpers that several tests share (a run context, saved pages of the site); in `src/quizzes/sentence/` they are the
+helpers that several tests share (a run context, saved pages of the site, made-up registry entries); in `src/quizzes/sentence/` they are the
 inputs of the joins, and `test-support-items.ts` holds the items that the tests of more than one
 sentence quiz use.
 
@@ -958,12 +958,14 @@ None of these should require changing the shell, the scores, the selection rules
 other quiz types. If one does, the architecture needs fixing first. Languages, sources and quiz types are plain
 typed lists; nothing is discovered dynamically.
 
-- **A quiz type.** Create `src/quizzes/<id>/` with its item type, `Contract` (`validateItem`, `keyOf`), meters,
-  texts (typed `en` / `cs` dictionaries, including `name`, its label in the selector) and `mount`, and
-  add it to `src/quizzes/index.ts`. It may reuse the type-in blocks in `src/ui/` and `src/core/` or bring a
+- **A quiz type.** Create `src/quizzes/<id>/` with its item type, `Contract` (`validateItem`, `keyOf`), quiz group
+  (one of `src/quizzes/groups.ts`), meters and which of them is the main meter, texts (typed `en` / `cs` dictionaries,
+  including `name`, its label in the menu, and `intro`, for the info), the notes it adds to the typing shortcuts, if any
+  (`shortcutNotes`, keys of its texts) and `mount`, and add it to `src/quizzes/index.ts`. It may reuse the type-in blocks in `src/ui/` and `src/core/` or bring a
   different interaction. A quiz that wants to remember something between visits (a filter, say) saves it through
   `host.settings`, which the shell keeps per pool. If its items hold something written by hand, its contract gets a
-  `carryOver` hook, so that a forced scrape keeps it. Its id is permanent. The selector picks it up by itself.
+  `carryOver` hook, so that a forced scrape keeps it. Its id is permanent. The menu, the info and the scores
+  pick it up by themselves.
 - **A sentence quiz** (see the glossary) is such a quiz type built from what the sentence quizzes share, in
   `src/quizzes/sentence/`, never from another sentence quiz's folder. Its noun item is a `SentenceNounItem`
   (sentence-items.ts, with the checks its contract is made of). A quiz of two fields, a word and the noun after the verb
@@ -1000,7 +1002,7 @@ typed lists; nothing is discovered dynamically.
   it has one, and the count of categories), give it to the nouns it holds in the noun list and to the governing verbs
   (`governing-verbs.<id>.ts`) or the adjectives (the adjective list) that fit it, since a category that none of them
   names changes no sentence.
-- **A source.** (It shows up in the selector as soon as a second source provides something for the language.)
+- **A source.** (Its quizzes show up in the menu; a tile names its source only where two provide the same quiz type.)
   Add `src/sources/<id>.ts` (name, url, trust, license, attribution, `provides`) and register it
   in `src/sources/index.ts`. Add `scraper/sources/<id>/` with a request policy and one adapter per provided
   dataset, and register it in `scraper/harness/registry.ts`. An adapter may use `list-driven` or its own loop;
@@ -1010,7 +1012,7 @@ typed lists; nothing is discovered dynamically.
 - **A dataset** (a source covering another language or quiz type): add the `provides` entry and the adapter, run
   the scrape, and commit the file in `data/<language>/<source>/`. `npm run build` and the registry test
   (`scripts/registry.test.ts`) tell you what is missing.
-- **A learned language.** (It shows up in the selector once a source provides something for it.) Add
+- **A learned language.** (It shows up in the menu once a source provides something for it.) Add
   `src/languages/<id>.ts` (characters, shortcuts, names) and register it in `src/languages/index.ts`. Quiz types are unaffected; datasets for it live under `data/<id>/`, lists under
   `lists/<id>/`.
 - **A dataset made from exports.** Add the `provides` entry with `manual: true` (no adapter makes it), and write the
@@ -1038,8 +1040,8 @@ typed lists; nothing is discovered dynamically.
   nominative never asks; and each of the four that language's preposition rule in `PREPOSITION_RULES` (a test asks for
   a generator or a table, and for a preposition rule, for every provided pool).
 - **A UI language.** List it in `UI_LANGUAGES` (`src/i18n/index.ts`) and write the file the compiler then asks
-  for in each set of texts (the shell's, `src/ui/`'s, each quiz type's, each learned language's); a missing key
-  is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
+  for in each set of texts (the shell's, `src/ui/`'s, each quiz type's, each learned language's), and each quiz
+  group's name (`src/quizzes/groups.ts`); a missing key is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
   those, but `check-data` (and so `npm run build`) refuses an explanation without a text in every UI language.
 - **The `github` delivery.** Add the loader, change a dataset's `delivery`, extend the test; the data files do
   not move.
@@ -1052,15 +1054,26 @@ prirucka's terms of reuse were reviewed in
 
 ## Page behaviour in short
 
-- **Selector.** Under the heading there is a native dropdown for each thing there is a choice of: the learned
-  language (only once there are two), then the exercise. The exercise dropdown lists every quiz of the language,
-  grouped by source (trusted sources first, then by name; an unverified one is labelled `· unverified`). A dropdown
-  with fewer than two options is not shown. It is styled like the page's other controls, so it does not stand out.
-  The choice is remembered in `localStorage` under `pool`; a remembered choice that no longer exists falls back to
-  the default (the first language, its first trusted source, that source's first quiz). Scores are kept per pool,
-  and the scores panel shows the meters of the quiz on the page.
-- **Unverified sources.** While a quiz of an unverified source is open, a warning under the intro says that its
-  answers have not been checked against an authoritative reference, and links to the source.
+- **Header.** One row at every width, in line with the page's one column (800 px of content at most): the menu's button
+  on the left; on the right the place of the warning, the info and the main meter. The place of the warning is kept when
+  it is empty. No title is shown: the quiz type's `title` is the document's, and a heading for screen readers only.
+- **Menu.** A panel from the left over the page, as wide as the screen on a narrow one. From the top: *Language to
+  learn* (only once there are two), the quizzes of that language as tiles under the headings of their quiz groups, and
+  *Page language*, the EN / CZ switch. A tile of an unverified source has a small warning icon, the current one a
+  thicker frame, a ✓ and bold type, and where two sources provide the same quiz type, their tiles name the source.
+  Choosing a tile opens the quiz and closes the menu (the current one only closes it, and the round goes on); choosing a
+  language, of either kind, leaves it open. The choice is remembered in `localStorage` under `pool`; a remembered choice
+  that no longer exists falls back to the default (the first language, its first trusted source, that source's first quiz).
+- **Info.** The quiz's name, what to do, and the typing shortcuts, with the notes the quiz adds to them (verbs: the
+  reflexive particle; numerals: every accepted version counts).
+- **Unverified sources.** While a quiz of an unverified source is open, the header has a warning icon. It opens a notice
+  that says that its answers have not been checked against an authoritative reference, and links to the source.
+- **Scores.** The header shows the main meter of the quiz on the page (`11/17`): the forms, numbers, pronouns or words
+  correct, or, in a sentence quiz of two fields, the sentences fully correct. It opens all its meters, and *Reset all
+  scores*. Scores are kept per pool.
+- **Closing.** The notice, the info and the scores open under their buttons, one at a time. Esc, the button again or a
+  click outside closes them; Esc, the menu's close button or a click outside closes the menu. The focus goes back to the
+  button that opened it, unless the click outside landed on a field or another button, which then has it.
 
 ### Verbs
 
@@ -1083,7 +1096,7 @@ prirucka's terms of reuse were reviewed in
 - Typing shortcuts: `'` after a vowel → `á é í ó ú ý`, `^` after a letter → `č ď ě ň ř š ť ž`, `u@` → `ů`;
   only plain typing triggers them, not deleting or pasting. There are also buttons for the special characters.
 - Scores (forms correct / checked, verbs fully correct / completed) are kept per pool in `localStorage` under
-  the key `scores`; "Reset scores" asks for confirmation and clears the scores of every pool, not only the one
+  the key `scores`; "Reset all scores" asks for confirmation and clears the scores of every pool, not only the one
   on the page.
 ### Nouns
 
@@ -1490,4 +1503,4 @@ prirucka's terms of reuse were reviewed in
 ### All quizzes
 
 - Language follows the browser (Czech if it starts with `cs`, otherwise English); the EN / CZ switch in the
-  header is remembered in `localStorage` under `language`.
+  menu is remembered in `localStorage` under `language`.

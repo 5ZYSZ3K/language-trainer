@@ -55,7 +55,7 @@ describe('possessiveNounDeclension', () => {
 describe('the texts of possessiveNounDeclension', () => {
   const texts = possessiveNounDeclension.texts
 
-  it('names the quiz in the selector, and its pronoun field, in both UI languages', () => {
+  it('names the quiz in the menu, and its pronoun field, in both UI languages', () => {
     expect(texts.en.name).toBe('Possessives with nouns')
     expect(texts.cs.name).toBe('Přivlastňovací zájmena s podstatnými jmény')
     expect(texts.en['field.pronoun']).toBe('The possessive pronoun')

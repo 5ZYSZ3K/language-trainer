@@ -51,7 +51,7 @@ describe('personalPronounDeclension', () => {
 describe('the texts of personalPronounDeclension', () => {
   const texts = personalPronounDeclension.texts
 
-  it('names the quiz in the selector in both UI languages', () => {
+  it('names the quiz in the menu in both UI languages', () => {
     expect(texts.en.name).toBe('Personal pronouns')
     expect(texts.cs.name).toBe('Osobní zájmena')
   })

@@ -32,8 +32,10 @@ const meters: readonly Meter<AdjectiveNounTextKey>[] = [
  */
 export const adjectiveNounDeclension: QuizType<AdjectiveNounItem> = {
   id: 'adjective-noun-declension',
+  group: 'sentences',
   contract: adjectiveNounContract,
   meters,
+  mainMeter: SENTENCE_METER,
   texts: adjectiveNounTexts,
   mount: mountAdjectiveNounDeclension,
 }

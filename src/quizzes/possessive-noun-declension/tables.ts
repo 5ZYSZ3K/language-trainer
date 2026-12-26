@@ -43,7 +43,7 @@ export const pronounsIn = (table: PossessiveTable, caseId: GoverningCase): reado
 
 /**
  * The possessive pronoun table of each learned language, by language id. A pool of the quiz needs one for its language
- * (a test checks that every provided pool has one); without it the quiz asks nothing and shows only its help.
+ * (a test checks that every provided pool has one); without it the quiz asks nothing.
  */
 export const POSSESSIVE_TABLES: Readonly<Partial<Record<string, PossessiveTable>>> = {
   cs: czechPossessives,

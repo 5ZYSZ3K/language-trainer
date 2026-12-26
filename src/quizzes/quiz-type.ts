@@ -1,24 +1,25 @@
 import type { Contract } from '../core/contract'
 import type { UiLanguage } from '../i18n'
 import type { Language } from '../languages'
+import type { QuizGroupId } from './groups'
 
 /**
  * The texts a quiz type owns, in one UI language: the keys the shell shows on the quiz's behalf, and any others the
  * quiz needs inside its own area.
  */
 export interface QuizTexts {
-  /** The heading of the page and its document title. */
+  /** The document's title, and the page's heading for screen readers. */
   readonly title: string
-  /** A short name for the quiz: its option in the selector. */
+  /** A short name for the quiz: its tile in the menu, and the heading of its info. */
   readonly name: string
-  /** The sentence under the heading that says what to do. */
+  /** What to do, for the info. */
   readonly intro: string
   /** The shell's status when the pool holds no items yet. */
   readonly empty: string
   readonly [key: string]: string
 }
 
-/** One score counter of a quiz type; the scores panel is drawn from these. */
+/** One score counter of a quiz type; the page's scores are drawn from these. */
 export interface Meter<Key extends string = string> {
   readonly id: string
   /** The key of the counter's label in the quiz type's texts. */
@@ -43,7 +44,7 @@ export interface QuizHost<Item> {
   readonly language: Language
   /** The quiz's saved settings for this pool. */
   readonly settings: QuizSettings
-  /** Counts one result for one of the quiz type's meters and redraws the scores panel. */
+  /** Counts one result for one of the quiz type's meters and redraws the scores. */
   record(meterId: string, correct: boolean): void
 }
 
@@ -60,9 +61,15 @@ export interface QuizInstance {
 export interface QuizType<Item> {
   /** Permanent: part of the pool key, and the data file name where the dataset has a file. */
   readonly id: string
+  /** The quiz group its tile is under in the menu. */
+  readonly group: QuizGroupId
   readonly contract: Contract<Item>
   /** Score counters, in display order. */
   readonly meters: readonly Meter[]
+  /** The id of its main meter: the one of `meters` that is always in view. */
+  readonly mainMeter: string
+  /** The keys, in its texts, of the notes it adds to the learned language's typing shortcuts; none if it has none. */
+  readonly shortcutNotes?: readonly string[]
   /** Every text of the quiz, per UI language. A quiz type writes them as typed dictionaries, so a missing key is a compile error. */
   readonly texts: Record<UiLanguage, QuizTexts>
   /**

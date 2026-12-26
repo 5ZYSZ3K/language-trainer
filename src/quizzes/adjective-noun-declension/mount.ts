@@ -14,7 +14,7 @@ import { t } from './texts'
  */
 export function mountAdjectiveNounDeclension(container: HTMLElement, host: QuizHost<AdjectiveNounItem>): QuizInstance {
   // Without a generator for the learned language there is nothing to check answers against, and without its preposition
-  // rule no sentence to write: no round, only the help.
+  // rule no sentence to write: no round.
   const generator = ADJECTIVE_DECLENSION_GENERATORS[host.language.id]
   const pageHost = sentencePageHost(host)
   const page = generator && pageHost && new SentencePage({ items: host.items, generator, ...pageHost })

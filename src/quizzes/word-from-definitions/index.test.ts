@@ -23,7 +23,7 @@ describe('wordFromDefinitions', () => {
 describe('the texts of wordFromDefinitions', () => {
   const texts = wordFromDefinitions.texts
 
-  it('name the quiz in the selector in both UI languages', () => {
+  it('name the quiz in the menu in both UI languages', () => {
     expect(UI_LANGUAGES.map((language) => texts[language].name)).toEqual(['Words from definitions', 'Slova podle definic'])
   })
 

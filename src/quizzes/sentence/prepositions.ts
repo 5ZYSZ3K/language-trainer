@@ -20,7 +20,7 @@ export const prepositionFormBefore = (rule: PrepositionRule, preposition: string
 
 /**
  * The preposition rule of each learned language, by language id. A pool of a sentence quiz needs one for its language (a
- * test checks that every provided pool has one); without it the quiz asks nothing and shows only its help.
+ * test checks that every provided pool has one); without it the quiz asks nothing.
  */
 export const PREPOSITION_RULES: Readonly<Partial<Record<string, PrepositionRule>>> = {
   cs: czechPrepositions,

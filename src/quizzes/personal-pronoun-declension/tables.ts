@@ -31,7 +31,7 @@ export interface PersonalPronounTable {
 
 /**
  * The personal pronoun table of each learned language, by language id. A pool of the quiz needs one for its language (a
- * test checks that every provided pool has one); without it the quiz asks nothing and shows only its help.
+ * test checks that every provided pool has one); without it the quiz asks nothing.
  */
 export const PERSONAL_PRONOUN_TABLES: Readonly<Partial<Record<string, PersonalPronounTable>>> = {
   cs: czechPersonalPronouns,

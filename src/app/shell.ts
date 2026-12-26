@@ -3,11 +3,14 @@ import { Settings } from '../core/settings'
 import { poolKey, type Pool } from '../datasets/pool'
 import { createT, getUiLanguage, joinTexts, uiLanguageLabel, setUiLanguage, shellTexts, UI_LANGUAGES } from '../i18n'
 import { fillTexts } from '../i18n/dom'
-import type { QuizInstance } from '../quizzes'
+import type { Meter, QuizInstance } from '../quizzes'
+import { findById } from '../registry'
 import { choose, type Choice, type Registries } from '../selection'
-import type { Source } from '../sources'
 import { finder } from '../ui'
+import { CHEVRON_ICON, CLOSE_ICON, INFO_ICON, MENU_ICON, WARNING_ICON } from './icons'
+import { menuOf, type MenuTile } from './menu'
 import { loadPoolChoice, savePoolChoice } from './pool-choice'
+import { attachPopover, returnFocus } from './popover'
 
 export interface ShellDeps {
   /** What can be practised. The page opens on the pool the learner chose last, else on the default one. */
@@ -17,24 +20,57 @@ export interface ShellDeps {
   loadData: (pool: Pool) => Promise<{ items: readonly unknown[] }>
 }
 
-// All visible text is filled in from the dictionaries by applyTexts() via the data-i18n attributes. `language.*`,
-// `selector.*` and `scores.*` are the shell's own texts; `title`, `intro` (and the meter labels and the `empty` status)
-// are the quiz type's, shown here on its behalf. The quiz owns everything inside #quiz.
+// All visible text is filled in from the dictionaries by applyTexts() via the data-i18n attributes. `menu.*`,
+// `language.*`, `info.*`, `notice.*` and `scores.*` are the shell's own texts; `title`, `name`, `intro`, the notes on
+// the typing shortcuts (and the meter labels and the `empty` status) are the quiz type's, shown here on its behalf. The
+// quiz owns everything inside #quiz.
 const SHELL = `
   <header class="top">
-    <h1 data-i18n="title"></h1>
-    <div class="lang" role="group" data-i18n-label="language.label"></div>
+    <h1 class="visually-hidden" data-i18n="title"></h1>
+    <button type="button" class="icon-button" id="menu-open" aria-haspopup="dialog" data-i18n-label="menu.open">${MENU_ICON}</button>
+    <span class="warning-slot">
+      <button type="button" class="icon-button warning" id="notice-open" popovertarget="notice" data-i18n-label="notice.open" hidden>${WARNING_ICON}</button>
+    </span>
+    <button type="button" class="icon-button" id="info-open" popovertarget="info" data-i18n-label="info.open">${INFO_ICON}</button>
+    <button type="button" class="main-meter" id="scores-open" popovertarget="scores">
+      <span class="visually-hidden"><span data-i18n="scores.title"></span>, <span id="main-meter-label"></span>:</span>
+      <span id="main-meter"></span>${CHEVRON_ICON}
+    </button>
   </header>
-  <div class="selector" id="selector" hidden></div>
-  <p class="intro" data-i18n="intro"></p>
-  <p class="notice" id="notice" hidden>
-    <strong data-i18n="notice.title"></strong> <span data-i18n="notice.text"></span>
-    <span data-i18n="notice.source"></span> <a id="notice-source" target="_blank" rel="noopener"></a>
-  </p>
 
-  <section class="scores" aria-labelledby="scores-title">
+  <dialog class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="menu-panel">
+      <div class="menu-top">
+        <h2 id="menu-title" data-i18n="menu.title"></h2>
+        <button type="button" class="icon-button" id="menu-close" data-i18n-label="menu.close">${CLOSE_ICON}</button>
+      </div>
+      <section id="menu-languages">
+        <h3 id="learned-language-title" data-i18n="menu.learnedLanguage"></h3>
+        <div class="switch" id="learned-language" role="group" aria-labelledby="learned-language-title"></div>
+      </section>
+      <div id="menu-groups"></div>
+      <section class="page-language">
+        <h3 id="page-language-title" data-i18n="language.label"></h3>
+        <div class="switch" id="page-language" role="group" aria-labelledby="page-language-title"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <section class="popover notice" id="notice" popover aria-labelledby="notice-title">
+    <strong id="notice-title" data-i18n="notice.title"></strong> <span data-i18n="notice.text"></span>
+    <span data-i18n="notice.source"></span> <a id="notice-source" target="_blank" rel="noopener"></a>
+  </section>
+
+  <section class="popover" id="info" popover aria-labelledby="info-title">
+    <h2 id="info-title" data-i18n="name"></h2>
+    <p data-i18n="intro"></p>
+    <h3 id="info-shortcuts-title" data-i18n="info.shortcuts"></h3>
+    <ul id="info-shortcuts"></ul>
+  </section>
+
+  <section class="popover" id="scores" popover aria-labelledby="scores-title">
     <h2 id="scores-title" data-i18n="scores.title"></h2>
-    <dl></dl>
+    <dl id="score-rows"></dl>
     <button type="button" class="link" id="reset" data-i18n="scores.reset"></button>
   </section>
 
@@ -43,25 +79,12 @@ const SHELL = `
   <div id="quiz"></div>
 `
 
-/** One option of a selector dropdown. */
-interface Option {
-  label: string
-  active: boolean
-  choose(): void
-}
-
-/** Options shown together in a dropdown, under a heading (an `<optgroup>`) when `label` is given. */
-interface OptionGroup {
-  label?: string
-  options: readonly Option[]
-}
-
 /**
- * The page around a quiz: header with the UI-language switch, the selector (a dropdown for the learned language, and
- * one for the exercise whose options are grouped by source; each shown only where there is something to choose
- * between), the notice for a source that is not trusted, the scores panel (drawn from the quiz type's meters), the
- * status line, and the container the quiz is mounted into once the pool's items are loaded. Choosing something else in
- * the selector opens that pool in place, and is remembered.
+ * The page around a quiz: the header (the menu's button, the warning for a source that is not trusted, the info and the
+ * quiz type's main meter), the menu (the learned languages, the quizzes in their quiz groups, the page's language), what
+ * the header's other buttons open (the notice about the source, the info, every meter of the quiz type), the status line,
+ * and the container the quiz is mounted into once the pool's items are loaded. Choosing something else in the menu opens
+ * that pool in place, and is remembered.
  */
 export async function mountShell(root: HTMLElement, { registries, storage, loadData }: ShellDeps): Promise<void> {
   const first = choose(registries, loadPoolChoice(storage))
@@ -78,7 +101,7 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
   let text: (key: string) => string
   const statusEl = find('#status')
   const quizEl = find('#quiz')
-  const selectorEl = find('#selector')
+  const menuEl = find<HTMLDialogElement>('#menu')
   let quiz: QuizInstance | undefined
 
   // ---- text -------------------------------------------------------------------------------------
@@ -90,23 +113,33 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
     root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === getUiLanguage()))
     })
-    renderSelector()
+    renderMenu()
     renderNotice()
+    renderShortcuts()
     quiz?.applyTexts()
   }
 
-  /** A source's name as the selector shows it: with the trust word after it, unless the source is trusted. */
-  function sourceLabel(source: Source): string {
-    return source.trust === 'trusted' ? source.name : `${source.name} · ${text('source.unverified')}`
-  }
-
-  /** Says so while the pool's source is unverified, and links to it; hidden for a trusted source. */
+  /** The warning in the header, while the pool's source is unverified, and the source its notice links to. */
   function renderNotice(): void {
     const { source } = choice.source
-    find('#notice').hidden = source.trust !== 'unverified'
+    find('#notice-open').hidden = source.trust !== 'unverified'
     const link = find<HTMLAnchorElement>('#notice-source')
     link.href = source.url
     link.textContent = source.name
+  }
+
+  /** The learned language's typing shortcuts, then the notes the quiz type adds to them. */
+  function renderShortcuts(): void {
+    const notes = choice.quiz.quizType.shortcutNotes ?? []
+    const lines = [...choice.language.texts[getUiLanguage()].shortcutHelp, ...notes.map(text)]
+    find('#info-shortcuts-title').hidden = lines.length === 0
+    find('#info-shortcuts').replaceChildren(
+      ...lines.map((line) => {
+        const item = document.createElement('li')
+        item.textContent = line
+        return item
+      }),
+    )
   }
 
   function showStatus(key: 'status.loading' | 'status.loadError' | 'empty' | null): void {
@@ -118,7 +151,8 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
 
   /** One row per meter of the quiz type, in its order: the meter's label and the pool's correct/total. */
   function buildScoreRows(): void {
-    find('.scores dl').replaceChildren(
+    find('#main-meter-label').dataset.i18n = mainMeter().label
+    find('#score-rows').replaceChildren(
       ...choice.quiz.quizType.meters.map((meter) => {
         const label = document.createElement('dt')
         label.dataset.i18n = meter.label
@@ -133,13 +167,21 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
 
   function renderScores(): void {
     const poolScores = scores.get(scoreKey)
-    for (const meter of choice.quiz.quizType.meters) {
+    const countOf = (meter: Meter) => {
       const { correct, total } = poolScores[meter.id] ?? { correct: 0, total: 0 }
-      find(`#score-${meter.id}`).textContent = `${correct}/${total}`
+      return `${correct}/${total}`
     }
+    for (const meter of choice.quiz.quizType.meters) find(`#score-${meter.id}`).textContent = countOf(meter)
+    find('#main-meter').textContent = countOf(mainMeter())
   }
 
-  // ---- selector ---------------------------------------------------------------------------------
+  /** The quiz type's main meter. That it is one of its meters is checked by the registry test. */
+  function mainMeter(): Meter {
+    const { meters, mainMeter: id } = choice.quiz.quizType
+    return findById(meters, id)!
+  }
+
+  // ---- menu -------------------------------------------------------------------------------------
 
   function switchTo(change: Partial<Pool>): void {
     const next = choose(registries, { ...choice.quiz.pool, ...change })
@@ -149,93 +191,115 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
   }
 
   /**
-   * A labelled native dropdown of `groups`' options, with the active one selected; choosing another one calls its
-   * `choose`. A group with a label becomes an `<optgroup>`.
+   * Draws what the menu offers: the learned languages, once there are two, and the tiles of the quizzes under their quiz
+   * groups. It is redrawn on every choice and on every change of the UI language, whose names it shows.
    */
-  function dropdown(id: string, labelKey: string, groups: readonly OptionGroup[]): HTMLElement {
-    const label = document.createElement('label')
-    label.htmlFor = id
-    label.textContent = text(labelKey)
+  function renderMenu(): void {
+    const uiLanguage = getUiLanguage()
+    const { languages, groups } = menuOf(registries, choice)
 
-    const select = document.createElement('select')
-    select.id = id
-    const options = groups.flatMap((group) => group.options)
-    for (const group of groups) {
-      let parent: HTMLSelectElement | HTMLOptGroupElement = select
-      if (group.label !== undefined) {
-        parent = document.createElement('optgroup')
-        parent.label = group.label
-        select.append(parent)
-      }
-      for (const option of group.options) {
-        const element = document.createElement('option')
-        element.value = String(options.indexOf(option))
-        element.textContent = option.label
-        element.selected = option.active
-        parent.append(element)
-      }
-    }
-    select.addEventListener('change', () => options[Number(select.value)]?.choose())
+    find('#menu-languages').hidden = languages.length === 0
+    find('#learned-language').replaceChildren(
+      ...languages.map((language) => {
+        const current = language === choice.language
+        const button = switchButton(language.texts[uiLanguage].name, () => {
+          if (current) return
+          switchTo({ language: language.id })
+          // The buttons have been drawn anew, the one with the focus too.
+          find('#learned-language [aria-pressed="true"]').focus()
+        })
+        button.setAttribute('aria-pressed', String(current))
+        return button
+      }),
+    )
 
-    // The wrapper draws the arrow (the native one is hidden, so that the dropdown looks like the page's other controls).
-    const wrapper = document.createElement('span')
-    wrapper.className = 'select'
-    wrapper.append(select)
-
-    const choiceEl = document.createElement('div')
-    choiceEl.className = 'choice'
-    choiceEl.append(label, wrapper)
-    return choiceEl
+    find('#menu-groups').replaceChildren(
+      ...groups.map(({ group, tiles }) => {
+        const section = document.createElement('section')
+        const title = document.createElement('h3')
+        title.id = `group-${group.id}`
+        title.textContent = group.texts[uiLanguage].name
+        section.setAttribute('aria-labelledby', title.id)
+        const tilesEl = document.createElement('div')
+        tilesEl.className = 'tiles'
+        tilesEl.append(...tiles.map(tileElement))
+        section.append(title, tilesEl)
+        return section
+      }),
+    )
   }
 
-  /**
-   * Draws the dropdowns that have a choice in them: the learned language, then the exercise, whose options are grouped
-   * by source (trusted sources first, an unverified one marked as such) once there is more than one source. They are
-   * redrawn on every choice and on every change of the UI language, whose names they show.
-   */
-  function renderSelector(): void {
-    const uiLanguage = getUiLanguage()
-    const { selection, language, quiz: chosen } = choice
-    const groups: HTMLElement[] = []
-    if (selection.languages.length > 1) {
-      const languages = selection.languages.map((option) => ({
-        label: option.texts[uiLanguage].name,
-        active: option === language,
-        choose: () => switchTo({ language: option.id }),
-      }))
-      groups.push(dropdown('selector-language', 'selector.language', [{ options: languages }]))
-    }
+  /** One of the buttons side by side in a switch (`.switch`). Which one is pressed is up to the caller. */
+  function switchButton(label: string, onClick: () => void): HTMLButtonElement {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = label
+    button.addEventListener('click', onClick)
+    return button
+  }
 
-    const bySource = selection.sources.length > 1
-    const exercises: OptionGroup[] = selection.sources.map(({ source, quizzes }) => ({
-      label: bySource ? sourceLabel(source) : undefined,
-      options: quizzes.map((option) => ({
-        label: option.quizType.texts[uiLanguage].name,
-        active: poolKey(option.pool) === poolKey(chosen.pool),
-        choose: () => switchTo({ source: source.id, quizType: option.quizType.id }),
-      })),
-    }))
-    if (exercises.flatMap((group) => group.options).length > 1) {
-      groups.push(dropdown('selector-quiz', 'selector.quiz', exercises))
+  /** A quiz's button in the menu. It opens the quiz, unless it is the one on the page, whose round goes on. */
+  function tileElement({ quiz: { pool, quizType }, source, current, namesSource }: MenuTile): HTMLElement {
+    const tile = document.createElement('button')
+    tile.type = 'button'
+    tile.className = 'tile'
+    if (current) tile.setAttribute('aria-current', 'true')
+
+    const name = document.createElement('span')
+    name.className = 'tile-name'
+    name.textContent = quizType.texts[getUiLanguage()].name
+    if (namesSource) {
+      const sourceName = document.createElement('span')
+      sourceName.className = 'tile-source'
+      sourceName.textContent = source.name
+      name.append(' ', sourceName)
     }
-    selectorEl.replaceChildren(...groups)
-    selectorEl.hidden = groups.length === 0
+    tile.append(name)
+    if (source.trust === 'unverified') {
+      const warning = document.createElement('span')
+      warning.className = 'visually-hidden'
+      warning.textContent = ` (${text('menu.unverified')})`
+      tile.append(warning)
+      tile.insertAdjacentHTML('beforeend', WARNING_ICON)
+    }
+    tile.addEventListener('click', () => {
+      menuEl.close()
+      if (!current) switchTo(pool)
+    })
+    return tile
   }
 
   // ---- header and static controls --------------------------------------------------------------
 
-  const langGroup = find('.lang')
+  const langGroup = find('#page-language')
   for (const uiLanguage of UI_LANGUAGES) {
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.dataset.lang = uiLanguage
-    button.textContent = uiLanguageLabel(uiLanguage)
-    button.addEventListener('click', () => {
+    const button = switchButton(uiLanguageLabel(uiLanguage), () => {
       setUiLanguage(uiLanguage, storage)
       applyTexts()
     })
+    button.dataset.lang = uiLanguage
     langGroup.append(button)
   }
+
+  const menuOpenEl = find('#menu-open')
+  menuOpenEl.addEventListener('click', () => {
+    // Safari does not give a pressed button the focus, but the focus must come back here when the menu closes.
+    menuOpenEl.focus({ preventScroll: true })
+    menuEl.showModal()
+  })
+  find('#menu-close').addEventListener('click', () => menuEl.close())
+  // A press on the backdrop lands on the dialog element itself; the panel covers everything else. A press that started
+  // in the panel and ended on the backdrop is a click on the dialog too, but does not close it.
+  let pressedBackdrop = false
+  menuEl.addEventListener('pointerdown', (event) => (pressedBackdrop = event.target === menuEl))
+  menuEl.addEventListener('click', (event) => {
+    if (event.target === menuEl && pressedBackdrop) menuEl.close()
+  })
+  menuEl.addEventListener('close', () => returnFocus(menuOpenEl))
+
+  attachPopover(find('#notice-open'), find('#notice'))
+  attachPopover(find('#info-open'), find('#info'))
+  attachPopover(find('#scores-open'), find('#scores'))
 
   find('#reset').addEventListener('click', () => {
     if (window.confirm(text('scores.resetConfirm'))) {
@@ -246,7 +310,7 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
 
   // ---- pools ------------------------------------------------------------------------------------
 
-  /** (Re)builds the quiz in its container. Without items it shows no exercise, only what surrounds one (its help). */
+  /** (Re)builds the quiz in its container. Without items it shows no round. */
   function mountQuiz(items: readonly unknown[]): void {
     const { quizType } = choice.quiz
     const key = scoreKey

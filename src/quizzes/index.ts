@@ -8,6 +8,7 @@ import { verbPresentTense } from './verb-present-tense'
 import { wordFromDefinitions } from './word-from-definitions'
 import type { QuizType } from './quiz-type'
 
+export { QUIZ_GROUPS, type QuizGroup, type QuizGroupId } from './groups'
 export type { Meter, QuizHost, QuizInstance, QuizSettings, QuizType } from './quiz-type'
 
 /** The quiz types. To add one: create its folder and add it here. */

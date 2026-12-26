@@ -1,8 +1,7 @@
 import type { Cell } from '../../core/cell'
 import { Round } from '../../core/round'
-import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
-import { createGoTo, enableShortcuts, fillSpecialChars, finder, renderShortcutHelp, syncRoundActions } from '../../ui'
+import { createGoTo, enableShortcuts, fillSpecialChars, finder, syncRoundActions } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { nounCaseLabelKey, nounNumberLabelKey, nounNumbers, partsOf, type GrammaticalNumber } from './cells'
 import { createExplanationDialog, explainButton, remarkChip } from './explanation-dialog'
@@ -29,11 +28,6 @@ const AREA = `
 
   <dialog id="filter-dialog" class="filters"></dialog>
   <dialog id="explanation-dialog" class="explanation"></dialog>
-
-  <section class="help" aria-labelledby="help-title">
-    <h2 id="help-title" data-i18n="help.title"></h2>
-    <ul id="help-list"></ul>
-  </section>
 `
 
 const NO_EVENTS = { cellChecked: () => {}, itemCompleted: () => {} }
@@ -57,7 +51,6 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
   const cellsEl = find('#cells')
   const nothingEl = find('#nothing')
   const charsEl = find('#chars')
-  const helpList = find('#help-list')
   const checkAllEl = find<HTMLButtonElement>('#check-all')
   const nextEl = find<HTMLButtonElement>('#next')
   promptEl.lang = language.htmlLang
@@ -79,8 +72,6 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
   const explanationDialog = createExplanationDialog(find<HTMLDialogElement>('#explanation-dialog'), language.htmlLang)
 
   function applyTexts(): void {
-    // The language's shortcut lines are the whole list: this quiz has no notes of its own.
-    renderShortcutHelp(helpList, language.texts[getUiLanguage()].shortcutHelp)
     fillTexts(container, t)
     filterDialog.applyTexts()
     goTo.applyTexts()

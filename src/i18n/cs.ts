@@ -1,19 +1,24 @@
 import type { TranslationKey } from './en'
 
 export const cs: Record<TranslationKey, string> = {
-  'language.label': 'Jazyk',
+  'menu.open': 'Otevřít nabídku',
+  'menu.title': 'Nabídka',
+  'menu.close': 'Zavřít nabídku',
+  'menu.learnedLanguage': 'Jazyk, který se učíte',
+  'menu.unverified': 'neověřený zdroj',
+  'language.label': 'Jazyk stránky',
   'language.switchLabel': 'CZ',
 
-  'selector.language': 'Učený jazyk',
-  'selector.quiz': 'Cvičení',
+  'info.open': 'O tomto cvičení',
+  'info.shortcuts': 'Zkratky při psaní',
 
-  'source.unverified': 'neověřeno',
+  'notice.open': 'Upozornění: neověřený zdroj',
   'notice.title': 'Neověřený zdroj:',
   'notice.text': 'tyto odpovědi nebyly ověřeny podle autoritativního zdroje.',
   'notice.source': 'Zdroj:',
 
   'scores.title': 'Skóre',
-  'scores.reset': 'Vynulovat skóre',
+  'scores.reset': 'Vynulovat všechna skóre',
   'scores.resetConfirm': 'Opravdu vynulovat všechna skóre? Tuto akci nelze vrátit.',
 
   'status.loading': 'Načítání…',

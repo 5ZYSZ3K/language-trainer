@@ -22,8 +22,10 @@ const meters: readonly Meter<PersonalPronounTextKey>[] = [{ id: PRONOUN_METER, l
  */
 export const personalPronounDeclension: QuizType<PersonalPronounItem> = {
   id: 'personal-pronoun-declension',
+  group: 'sentences',
   contract: personalPronounContract,
   meters,
+  mainMeter: PRONOUN_METER,
   texts: personalPronounTexts,
   mount: mountPersonalPronounDeclension,
 }
