@@ -1,5 +1,10 @@
-hovn*, srát, sraní, sere, sereš, serou, seru, posra*, nasra*, nasere*, vysra*, zasra*, prdel*, prdě*, kurv*, zkurv*, píč*, pič*,
-čurá*, kokot*, kund*, mrd*, šuká*, šukat, šukal*, zmrd*, jeb*, děvk*, buzerant*, buzn*, teplouš*, negr*,
-sex*, porno*, znásiln*, znásilň*,
-sebevra*, zabi*, zabít, zabíj*, vražd*, zavražd*, vrah*, vrazi, mrtvol*, mučen*, mučil*, mučit, popravi*, popravě*, popravč*,
-oběsi*, oběše*, zastřeli*, zastřele*, podřeza*, podřízn*, upálen*, upáli*, masak*, terorist*, nacist*, hitler*
+hovn*, hoven, hovín*, srát, srala, sral, srali, sraní*, sráč*, srač*, ser, serte, sere, sereš, serou, seru, posra*, poser*, nasra*, naser*,
+vysra*, vyser*, zasra*, zaser*, prd*, uprd*, kurv*, kurev*, zkurv*, píč*, pič*, čurá*, kokot*, kunda, kundy, kundě, kundu, kundo, kundou, kundi*,
+mrd*, zmrd*, vymrd*, šuk*, ošuk*, zašuk*, jeb*, najeb*, ojeb*, pojeb*, rozjeb*, ujeb*, vyjeb*, zajeb*, zjeb*, děvk*, děvek, děvce,
+buzer*, buzn*, buzík*, teplouš*, negr, negra, negrovi, negrem, negři, negry, negrů, negrům, negrech, negersk*,
+sex*, porn*, znásil*,
+sebevra*, zabi*, zabít, zabíj*, pozabíj*, vražd*, vražed*, zavražd*, povražd*, bratrovra*, vrah*, vrazi, vrazích, mrtvol*, muč*, umuč*,
+poprav, poprava, popravy, popravě, popravu, popravo, popravou, popravám, popravách, popravami, popravi*, popraví*, popraven*, popravč*, popravova*,
+oběs*, oběš*, zastřel*, postřel*, podřez*, podřež*, podřízn*, podřízl*, upál*,
+uškrt*, uškrc*, zaškrti*, zaškrtí*, zaškrcen*, škrtit, škrtil*, škrtí*, škrcen*, rdous*, zardous*,
+masak*, teror*, nacis*, náck*, hitler*

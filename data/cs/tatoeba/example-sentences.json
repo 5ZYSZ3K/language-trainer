@@ -1126,7 +1126,6 @@
           "author": "Tereza",
           "text": "Ti vojáci na lodích by byli snadným cílem."
         },
-        { "id": 4505977, "author": "lipao", "text": "Sepiš si své cíle." },
         {
           "id": 8878398,
           "author": "Ergulis",
@@ -1163,7 +1162,12 @@
           "author": "lovermann",
           "text": "Jaký máš životní cíl?"
         },
-        { "id": 6031576, "author": "juliac", "text": "Všechno má svůj cíl." }
+        { "id": 6031576, "author": "juliac", "text": "Všechno má svůj cíl." },
+        {
+          "id": 6460854,
+          "author": "lovermann",
+          "text": "Můj cíl je naučit se francouzsky."
+        }
       ]
     },
     {
@@ -4319,11 +4323,6 @@
           "text": "Čí je tato kniha gramatiky?"
         },
         {
-          "id": 8186768,
-          "author": "Ergulis",
-          "text": "Myslím, že maďarská gramatika je těžká."
-        },
-        {
           "id": 8312365,
           "author": "Ergulis",
           "text": "Moje znalost gramatiky je bídná."
@@ -4339,19 +4338,9 @@
           "text": "Tom mi vysvětlil něco z anglické gramatiky."
         },
         {
-          "id": 10192371,
-          "author": "aldar",
-          "text": "Gramatika esperanta je velice jednoduchá."
-        },
-        {
           "id": 10358488,
           "author": "Ergulis",
           "text": "Tom mi vysvětlil nějakou anglickou gramatiku."
-        },
-        {
-          "id": 11514694,
-          "author": "aldar",
-          "text": "Německá gramatika mi dělá problémy."
         },
         {
           "id": 12845102,
@@ -5613,7 +5602,6 @@
       "prompt": "hrad",
       "sentences": [
         { "id": 3592366, "author": "nueby", "text": "Ten hrad je krásný." },
-        { "id": 4267695, "author": "lipao", "text": "Rád bych žil na hradě." },
         {
           "id": 9481579,
           "author": "Ergulis",
@@ -5651,7 +5639,16 @@
           "author": "aldar",
           "text": "Kdy byl ten hrad postavený?"
         },
-        { "id": 10854518, "author": "aldar", "text": "Král žije na hradě." }
+        {
+          "id": 11952199,
+          "author": "aldar",
+          "text": "Postavili jsme hrad z písku."
+        },
+        {
+          "id": 12714359,
+          "author": "Toburlo",
+          "text": "Španělsko je zemí hradů."
+        }
       ]
     },
     {
@@ -8422,26 +8419,6 @@
       ]
     },
     {
-      "prompt": "kořen",
-      "sentences": [
-        {
-          "id": 3542917,
-          "author": "nueby",
-          "text": "Jazyky jako ruština, polština, čeština a bulharština mají společné slovanské kořeny."
-        },
-        {
-          "id": 4418737,
-          "author": "lovermann",
-          "text": "Ihned pochopil, v čem je kořen problému."
-        },
-        {
-          "id": 9950544,
-          "author": "aldar",
-          "text": "Mrkev a tuřín jsou jedlé kořeny."
-        }
-      ]
-    },
-    {
       "prompt": "kořist",
       "sentences": [
         {
@@ -8935,7 +8912,6 @@
     {
       "prompt": "krk",
       "sentences": [
-        { "id": 1761394, "author": "Tereza", "text": "Strč prst skrz krk." },
         {
           "id": 3965472,
           "author": "lovermann",
@@ -8948,27 +8924,12 @@
           "text": "Žirafy mají velmi dlouhé krky."
         },
         {
-          "id": 3441154,
-          "author": "nueby",
-          "text": "Tom vzal Mary za krk a začal ji dusit."
-        },
-        {
-          "id": 4408032,
-          "author": "lipao",
-          "text": "Už mám těch tvých keců až po krk."
-        },
-        {
           "id": 4761935,
           "author": "aldar",
           "text": "Zdá se, že se mi v krku zasekla rybí kost."
         },
         { "id": 5090462, "author": "aldar", "text": "Ona má okolo krku šálu." },
         { "id": 7813323, "author": "SterNY", "text": "Mám žábu v krku." },
-        {
-          "id": 7936092,
-          "author": "Ergulis",
-          "text": "Tom hodil Mary za krk sníh."
-        },
         {
           "id": 7954125,
           "author": "Ergulis",
@@ -8978,7 +8939,23 @@
           "id": 8077901,
           "author": "Ergulis",
           "text": "Chvála Bohu, že už to mám z krku."
-        }
+        },
+        {
+          "id": 8121527,
+          "author": "Ergulis",
+          "text": "Už nám to všem leze krkem."
+        },
+        {
+          "id": 8438865,
+          "author": "Ergulis",
+          "text": "Tomovi zůstalo na krku pět dětí."
+        },
+        {
+          "id": 8484148,
+          "author": "lovermann",
+          "text": "Máš teplotu a bolí tě v krku?"
+        },
+        { "id": 8704658, "author": "aldar", "text": "Mám v krku knedlík." }
       ]
     },
     {
@@ -8995,19 +8972,9 @@
           "text": "V konferenční místnosti není dost křesel."
         },
         {
-          "id": 7963404,
-          "author": "aldar",
-          "text": "Tom byl popraven na elektrickém křesle."
-        },
-        {
           "id": 8978984,
           "author": "Ergulis",
           "text": "Tom není ve svém křesle."
-        },
-        {
-          "id": 8989165,
-          "author": "Ergulis",
-          "text": "Tom je jeden z mála, který přežil popravu na elektrickém křesle."
         },
         {
           "id": 12129316,
@@ -11839,11 +11806,6 @@
       "prompt": "naděje",
       "sentences": [
         {
-          "id": 1813409,
-          "author": "jose76c",
-          "text": "Naděje umírá poslední - ale umírá!"
-        },
-        {
           "id": 3526474,
           "author": "nueby",
           "text": "Je nutno neztrácet naději."
@@ -11853,46 +11815,43 @@
           "author": "aldar",
           "text": "Dívám se do budoucnosti s nadějí."
         },
+        { "id": 8092941, "author": "lovermann", "text": "To mi dává naději." },
+        { "id": 9078655, "author": "Ergulis", "text": "Co ti dává naději?" },
         {
-          "id": 2981682,
-          "author": "jose76c",
-          "text": "Klesá naděje, že uspěje."
+          "id": 10127036,
+          "author": "Ergulis",
+          "text": "Nedávejte prosím Tomovi falešnou naději."
         },
         {
-          "id": 3523302,
-          "author": "nueby",
-          "text": "Zanechte vší naděje, kdo vstupujete."
+          "id": 10171924,
+          "author": "aldar",
+          "text": "Nikdy jsme neztratili naději."
         },
         {
-          "id": 3526330,
-          "author": "nueby",
-          "text": "Strach nemůže existovat bez naděje, ani naděje beze strachu."
+          "id": 10923743,
+          "author": "Ergulis",
+          "text": "Tom je šarlatán, který dává lidem falešnou naději."
         },
         {
-          "id": 3526462,
-          "author": "nueby",
-          "text": "Neměl by ses vzdát své naděje."
-        },
-        { "id": 3526463, "author": "nueby", "text": "Nesmíš se vzdát naděje." },
-        {
-          "id": 3526483,
-          "author": "nueby",
-          "text": "Nevzdal jsem se pro nedostatek naděje."
+          "id": 11684910,
+          "author": "Ergulis",
+          "text": "Člověk nepotřebuje naději, potřebuje jen pravdu."
         },
         {
-          "id": 3526489,
-          "author": "nueby",
-          "text": "Vydali jsme se na cestu plni naděje."
+          "id": 13310515,
+          "author": "Ergulis",
+          "text": "Jsi poslední nadějí Toma."
         },
         {
-          "id": 3564243,
-          "author": "nueby",
-          "text": "Není strach bez naděje, ani naděje beze strachu."
+          "id": 13793817,
+          "author": "lalaith",
+          "text": "Upínal se k naději, že ji snad znovu uvidí."
         },
+        { "id": 13843046, "author": "Ergulis", "text": "Tom nám dal naději." },
         {
-          "id": 3899931,
-          "author": "lipao",
-          "text": "Na sjednocení obou zemí není žádná naděje."
+          "id": 14093217,
+          "author": "Ergulis",
+          "text": "Lidé odcházejí do velkých měst v naději, že tam najdou práci."
         }
       ]
     },
@@ -12392,60 +12351,24 @@
       "prompt": "neděle",
       "sentences": [
         {
-          "id": 1131723,
-          "author": "tommy390",
-          "text": "Doufám, že vás uvidím příští neděli."
-        },
-        {
           "id": 3485524,
           "author": "nueby",
           "text": "Jako dítě jsem ho často navštěvoval o nedělích."
         },
-        { "id": 3572762, "author": "nueby", "text": "Prší už od neděle." },
         {
-          "id": 13792254,
-          "author": "lalaith",
-          "text": "Pracujeme každý den kromě nedělí."
+          "id": 9274504,
+          "author": "Ergulis",
+          "text": "Tom má zaměstnání které vyžaduje, aby pracoval o nedělích."
         },
         {
-          "id": 1611021,
-          "author": "jose76c",
-          "text": "V neděli chodil často lovit ryby."
+          "id": 10462696,
+          "author": "Ergulis",
+          "text": "Jsme proti práci o nedělích."
         },
         {
-          "id": 1619502,
-          "author": "jose76c",
-          "text": "Vždyck je doma v neděli."
-        },
-        {
-          "id": 1639164,
-          "author": "jose76c",
-          "text": "Málokdy vychází v neděli."
-        },
-        {
-          "id": 1671570,
-          "author": "jose76c",
-          "text": "Dělám to každou neděli ráno."
-        },
-        {
-          "id": 2206854,
-          "author": "tommy390",
-          "text": "Můžeš přijít v neděli večer?"
-        },
-        {
-          "id": 3502054,
-          "author": "nueby",
-          "text": "Musíš se vrátit nejpozději v neděli."
-        },
-        {
-          "id": 3550697,
-          "author": "nueby",
-          "text": "Do kostela chodím v neděli."
-        },
-        {
-          "id": 3572764,
-          "author": "nueby",
-          "text": "Prší už od minulé neděle."
+          "id": 12240801,
+          "author": "aldar",
+          "text": "Se svojí dívkou se vídal jen o nedělích."
         }
       ]
     },
@@ -13236,11 +13159,6 @@
       "prompt": "obraz",
       "sentences": [
         {
-          "id": 1683471,
-          "author": "oneill",
-          "text": "Tom dokončil obraz Mary, na kterém pracoval několik měsíců."
-        },
-        {
           "id": 3513398,
           "author": "nueby",
           "text": "Potřeboval jen čas na dokončení svého obrazu."
@@ -13266,21 +13184,6 @@
           "text": "Lidé na tomto obraze jsou předkové Toma."
         },
         {
-          "id": 1683503,
-          "author": "oneill",
-          "text": "Toto je pravý Picassův obraz."
-        },
-        {
-          "id": 1745248,
-          "author": "jose76c",
-          "text": "To je obraz, který namaloval."
-        },
-        {
-          "id": 1761593,
-          "author": "Tereza",
-          "text": "Chtěl bych znova upozornit na tento obraz."
-        },
-        {
           "id": 3677708,
           "author": "JackSchpeck",
           "text": "Jaký je tvůj nejoblíbenější software pro zpracování obrazu?"
@@ -13291,9 +13194,29 @@
           "text": "Jaký je váš nejoblíbenější software pro zpracování obrazu?"
         },
         {
-          "id": 3985517,
-          "author": "lipao",
-          "text": "Vždycky pláču, když vidím tenhle obraz."
+          "id": 7935532,
+          "author": "Ergulis",
+          "text": "Nesmíte se těch obrazů dotýkat."
+        },
+        {
+          "id": 7963679,
+          "author": "aldar",
+          "text": "Jeho koníčkem je malování obrazů."
+        },
+        {
+          "id": 7963680,
+          "author": "aldar",
+          "text": "Jako koníčka má malování obrazů."
+        },
+        {
+          "id": 8090414,
+          "author": "Ergulis",
+          "text": "Obrazy byly pokryty prachem."
+        },
+        {
+          "id": 11122388,
+          "author": "Ergulis",
+          "text": "Na zdi byly tři obrazy."
         }
       ]
     },
@@ -14929,11 +14852,6 @@
           "text": "Mnoho písní je o neopětované lásce."
         },
         {
-          "id": 13685358,
-          "author": "Ergulis",
-          "text": "Text k této písni napsal Tom."
-        },
-        {
           "id": 1678291,
           "author": "jose76c",
           "text": "Chlapec, který zpívá píseň, je můj bratr."
@@ -14972,6 +14890,11 @@
           "id": 3993613,
           "author": "lipao",
           "text": "O tom bys měl napsat píseň."
+        },
+        {
+          "id": 4288850,
+          "author": "lipao",
+          "text": "Vítr ve svém hněvu teď pěje divou píseň."
         }
       ]
     },
@@ -16777,11 +16700,6 @@
       "sentences": [
         { "id": 3458480, "author": "nueby", "text": "Proč jsi s prasetem?" },
         {
-          "id": 3970337,
-          "author": "lovermann",
-          "text": "Nesahej na mě, prase!"
-        },
-        {
           "id": 7898765,
           "author": "Ergulis",
           "text": "Prasata ošklivě páchnou, ale mají dobře vyvinutý čich."
@@ -16790,26 +16708,6 @@
           "id": 12198643,
           "author": "aldar",
           "text": "Hladovém praseti se zdá o žaludech."
-        },
-        {
-          "id": 4490554,
-          "author": "lipao",
-          "text": "Ty jsi takové prase, že bys mohl hledat lanýže."
-        },
-        {
-          "id": 7530960,
-          "author": "nueby",
-          "text": "Kdysi jsem jedl jako prase."
-        },
-        {
-          "id": 8600765,
-          "author": "Ergulis",
-          "text": "Sotva vyjdu schody. Jsem tlustý, jako prase."
-        },
-        {
-          "id": 12011887,
-          "author": "aldar",
-          "text": "Spatřil v lese divoké prase."
         },
         {
           "id": 12015632,
@@ -17406,9 +17304,9 @@
           "text": "Popálil jsem si prsty."
         },
         {
-          "id": 8921600,
+          "id": 9004156,
           "author": "Ergulis",
-          "text": "Policie říká, že na vražedné zbrani byly nalezeny Tomovy otisky prstů."
+          "text": "Přišel o dva prsty na levé ruce."
         }
       ]
     },
@@ -17600,31 +17498,6 @@
           "id": 13792933,
           "author": "lalaith",
           "text": "Předseda vlády podepsal obchodní smlouvu mezi oběma státy."
-        }
-      ]
-    },
-    {
-      "prompt": "představení",
-      "sentences": [
-        {
-          "id": 2973320,
-          "author": "jose76c",
-          "text": "V kolik hodin začne představení?"
-        },
-        {
-          "id": 9101862,
-          "author": "Ergulis",
-          "text": "Tom odešel z divadla před koncem představení."
-        },
-        {
-          "id": 12072847,
-          "author": "Ergulis",
-          "text": "Tom nám slíbil, že zůstane až do konce představení."
-        },
-        {
-          "id": 12830123,
-          "author": "Ergulis",
-          "text": "Nerozumím klaunům a jejich představení mě nezajímá."
         }
       ]
     },
@@ -17989,11 +17862,6 @@
           "text": "Moje přítelkyně je dobrá tanečnice."
         },
         {
-          "id": 7041321,
-          "author": "Ergulis",
-          "text": "Detektivové řekli, že Tom uškrtil svojí přítelkyni."
-        },
-        {
           "id": 7367900,
           "author": "nueby",
           "text": "Bývaly jsme dobrými přítelkyněmi."
@@ -18002,6 +17870,11 @@
           "id": 7488879,
           "author": "Ergulis",
           "text": "Včera jsem šel s přítelkyní na večeři."
+        },
+        {
+          "id": 7920611,
+          "author": "Ergulis",
+          "text": "Nevíš, jestli má přítelkyni?"
         },
         {
           "id": 10590756,
@@ -19804,42 +19677,6 @@
       ]
     },
     {
-      "prompt": "sešit",
-      "sentences": [
-        {
-          "id": 3191767,
-          "author": "Glutexo",
-          "text": "Má ještě někdo kromě mě zvláštní sešit k zapisování vět z Tatoeby?"
-        },
-        { "id": 4409908, "author": "lovermann", "text": "Kde je můj sešit?" },
-        {
-          "id": 6811479,
-          "author": "Ergulis",
-          "text": "Na stole ležela kniha, sešit a pero."
-        },
-        {
-          "id": 8045525,
-          "author": "Ergulis",
-          "text": "Chci si koupit sešit a nějaké tužky."
-        },
-        {
-          "id": 8354528,
-          "author": "Ergulis",
-          "text": "Musím si koupit nový sešit."
-        },
-        {
-          "id": 13269983,
-          "author": "Ergulis",
-          "text": "Opět sis zapomněl sešit?"
-        },
-        {
-          "id": 13793539,
-          "author": "lalaith",
-          "text": "Tohle není tvůj sešit. Je to jeho."
-        }
-      ]
-    },
-    {
       "prompt": "schůze",
       "sentences": [
         {
@@ -21367,19 +21204,9 @@
       "prompt": "sukně",
       "sentences": [
         {
-          "id": 2219006,
-          "author": "tommy390",
-          "text": "Teď již dlouhé sukně nejsou v módě."
-        },
-        {
           "id": 4190562,
           "author": "lipao",
           "text": "Tvoje blúza se k té sukni krásně hodí."
-        },
-        {
-          "id": 7923327,
-          "author": "Ergulis",
-          "text": "Není ta sukně příliš krátká?"
         },
         {
           "id": 8099693,
@@ -21397,26 +21224,29 @@
           "text": "Moje matka mi koupila novou sukni."
         },
         {
-          "id": 8555531,
-          "author": "Ergulis",
-          "text": "Myslím, že tvá sukně je moc krátká."
-        },
-        {
-          "id": 8555533,
-          "author": "Ergulis",
-          "text": "Myslím, že tvá sukně je moc dlouhá."
-        },
-        { "id": 9987964, "author": "aldar", "text": "Která sukně se ti líbí?" },
-        {
           "id": 10170038,
           "author": "aldar",
           "text": "Měla na sobě červenou sukni."
         },
-        { "id": 10275557, "author": "aldar", "text": "Ta sukně se mi líbí." },
         {
           "id": 10710637,
           "author": "aldar",
           "text": "Vítr jí nadzvednul sukni."
+        },
+        {
+          "id": 11074723,
+          "author": "aldar",
+          "text": "Janet si koupila sukni a blůzu."
+        },
+        {
+          "id": 12451347,
+          "author": "jms",
+          "text": "Hledám hřejivou, vlněnou sukni."
+        },
+        {
+          "id": 12451348,
+          "author": "jms",
+          "text": "Sháním hřejivou, vlněnou sukni."
         }
       ]
     },
@@ -21482,22 +21312,6 @@
           "id": 10104212,
           "author": "aldar",
           "text": "V tom obchodě prodávají cukr a sůl."
-        }
-      ]
-    },
-    {
-      "prompt": "sval",
-      "sentences": [
-        {
-          "id": 10059941,
-          "author": "slampisko",
-          "text": "Masírovala jeho ztuhlé svaly."
-        },
-        { "id": 13792096, "author": "lalaith", "text": "Natáhl jsem si sval." },
-        {
-          "id": 12444480,
-          "author": "jms",
-          "text": "To cvičení je dobré pro břišní svaly."
         }
       ]
     },
@@ -21975,16 +21789,6 @@
           "text": "Její škola se nachází na vysokém kopci."
         },
         {
-          "id": 1666636,
-          "author": "jose76c",
-          "text": "Toto album mi připomíná veselé dny ve škole."
-        },
-        {
-          "id": 3781247,
-          "author": "JackSchpeck",
-          "text": "Velvyslanec se vyslovil pro zřízení dvojjazyčných škol."
-        },
-        {
           "id": 8162765,
           "author": "Ergulis",
           "text": "Na českých školách je angličtina povinným jazykem."
@@ -22013,6 +21817,16 @@
           "id": 1608622,
           "author": "jose76c",
           "text": "Chci být nezávislý na svých rodičích, když vstoupím na vysokou školu."
+        },
+        {
+          "id": 1608657,
+          "author": "jose76c",
+          "text": "Bill přišel pozdě do školy jako obvykle."
+        },
+        {
+          "id": 1610793,
+          "author": "jose76c",
+          "text": "Šla do školy navzdory bolesti v její pravé noze."
         }
       ]
     },
@@ -23733,7 +23547,6 @@
     {
       "prompt": "umělec",
       "sentences": [
-        { "id": 3009905, "author": "jose76c", "text": "Navíc má cit umělce." },
         {
           "id": 6856442,
           "author": "Ergulis",
@@ -23743,11 +23556,6 @@
           "id": 7904422,
           "author": "Ergulis",
           "text": "Tom nechtěl být umělec."
-        },
-        {
-          "id": 8358875,
-          "author": "Ergulis",
-          "text": "Zamilovala se do mladého umělce."
         },
         {
           "id": 9859871,
@@ -26702,11 +26510,6 @@
           "text": "Nebuďte krutí ke zvířatům."
         },
         {
-          "id": 3458112,
-          "author": "nueby",
-          "text": "Kráva je užitečné zvíře."
-        },
-        {
           "id": 3530168,
           "author": "nueby",
           "text": "Napsala knihu o zvířatech."
@@ -26745,6 +26548,11 @@
           "id": 3479736,
           "author": "nueby",
           "text": "Bez kyslíku by všechna zvířata dávno zmizela."
+        },
+        {
+          "id": 3489766,
+          "author": "nueby",
+          "text": "Všechny koně jsou zvířata, ale ne všechna zvířata jsou koně."
         }
       ]
     },
@@ -27975,7 +27783,6 @@
     {
       "prompt": "zubař",
       "sentences": [
-        { "id": 4139886, "author": "lipao", "text": "Tom je můj zubař." },
         {
           "id": 6692411,
           "author": "jose76c",
@@ -28002,16 +27809,10 @@
           "text": "Tom musí jít dnes odpoledne k zubaři."
         },
         {
-          "id": 11691864,
-          "author": "aldar",
-          "text": "Může mě dneska zubař vzít?"
-        },
-        {
           "id": 12024575,
           "author": "Ergulis",
           "text": "Dnes jsem byl u zubaře, a Tom tam byl také."
         },
-        { "id": 12043941, "author": "Ergulis", "text": "Tom je dobrý zubař." },
         {
           "id": 12443120,
           "author": "jms",
@@ -30217,11 +30018,6 @@
           "text": "Můj sen je nadále jen snem."
         },
         {
-          "id": 8583032,
-          "author": "aldar",
-          "text": "Ve snu jsem potkal vlka."
-        },
-        {
           "id": 9543349,
           "author": "Ergulis",
           "text": "Tom mě pronásleduje v mých snech."
@@ -30252,6 +30048,11 @@
           "id": 5172812,
           "author": "JackSchpeck",
           "text": "Prosím interpretuj mé divné sny."
+        },
+        {
+          "id": 8796907,
+          "author": "Ergulis",
+          "text": "Jejím snem je stát se zdravotní sestrou."
         }
       ]
     },
@@ -31602,7 +31403,6 @@
           "author": "Ergulis",
           "text": "V tomto bodě s vámi souhlasím."
         },
-        { "id": 9700307, "author": "Ergulis", "text": "Toto je důležitý bod." },
         {
           "id": 11842983,
           "author": "aldar",
@@ -32423,16 +32223,6 @@
       "prompt": "stroj",
       "sentences": [
         {
-          "id": 1622169,
-          "author": "jose76c",
-          "text": "Počítače jsou složité stroje."
-        },
-        {
-          "id": 1658563,
-          "author": "jose76c",
-          "text": "Jednou si koupím stroj na cukrovou vatu."
-        },
-        {
           "id": 3489752,
           "author": "nueby",
           "text": "Jakýkoliv učitel, který může být nahrazen strojem, by být měl."
@@ -32446,41 +32236,6 @@
           "id": 12456969,
           "author": "Ergulis",
           "text": "Některé náhradní díly k tomuto stroji již nejsou dostupné."
-        },
-        {
-          "id": 1688928,
-          "author": "oneill",
-          "text": "Stroje budou možná někdy myslet, ale nikdy se nebudou smát."
-        },
-        {
-          "id": 3603660,
-          "author": "JackSchpeck",
-          "text": "Míchačka je stroj, který míchá beton nebo maltu."
-        },
-        {
-          "id": 4427315,
-          "author": "lovermann",
-          "text": "Víte, kdo vynalezl tento stroj?"
-        },
-        {
-          "id": 4764368,
-          "author": "aldar",
-          "text": "Jen málo lidí má psací stroj."
-        },
-        {
-          "id": 5344939,
-          "author": "zebrozebry",
-          "text": "Kde je můj stroj času?"
-        },
-        {
-          "id": 6835792,
-          "author": "Ergulis",
-          "text": "Ten stroj zabírá hodně místa."
-        },
-        {
-          "id": 6849962,
-          "author": "Ergulis",
-          "text": "Tento stroj je teď zastaralý."
         }
       ]
     },
@@ -32849,11 +32604,6 @@
           "text": "Ok, myslím, že můžeme začít."
         },
         {
-          "id": 10497024,
-          "author": "aldar",
-          "text": "Něco se mi stalo s pravým okem."
-        },
-        {
           "id": 1610800,
           "author": "jose76c",
           "text": "Má oči vzadu na hlavě."
@@ -32862,7 +32612,8 @@
           "id": 1642430,
           "author": "jose76c",
           "text": "Pohlédl jí přímo do očí."
-        }
+        },
+        { "id": 1702083, "author": "jose76c", "text": "Proč máš červené oko?" }
       ]
     },
     {
@@ -35136,7 +34887,6 @@
           "author": "Ergulis",
           "text": "Jeho dcera byla vojáky neustále bita."
         },
-        { "id": 12161377, "author": "Ergulis", "text": "Jeho otec ho bil." },
         {
           "id": 1810045,
           "author": "jose76c",
@@ -35166,6 +34916,11 @@
           "id": 10368390,
           "author": "Ergulis",
           "text": "Přestaň bít svoji sestru."
+        },
+        {
+          "id": 10662491,
+          "author": "Ergulis",
+          "text": "Budeme se za Toma bít."
         }
       ]
     },
@@ -36713,11 +36468,6 @@
       "prompt": "jíst",
       "sentences": [
         {
-          "id": 1227513,
-          "author": "Libor",
-          "text": "Nežiji, abych jedl, ale jím, abych žil."
-        },
-        {
           "id": 1635937,
           "author": "jose76c",
           "text": "Chtěl bys s námi jíst?"
@@ -36758,12 +36508,17 @@
           "author": "nueby",
           "text": "Neměl jsem to jíst. Je mi špatně."
         },
-        { "id": 3469881, "author": "nueby", "text": "Jím tam každý večer." },
         {
-          "id": 3472344,
+          "id": 3489823,
           "author": "nueby",
-          "text": "Jím ovoce, protože mám hlad."
-        }
+          "text": "Lucy nedovede jíst hůlkami."
+        },
+        {
+          "id": 3526337,
+          "author": "nueby",
+          "text": "Dnes večer budeme hodně jíst, tak doufám, že nedržíš dietu."
+        },
+        { "id": 3530232, "author": "nueby", "text": "To jsi jíst neměl." }
       ]
     },
     {
@@ -39988,11 +39743,6 @@
       "sentences": [
         { "id": 550805, "author": "mbm", "text": "Očekávám, že mi pomůžete." },
         {
-          "id": 1497885,
-          "author": "tommy390",
-          "text": "Musí tu být něco, co mi pomůže."
-        },
-        {
           "id": 1497982,
           "author": "tommy390",
           "text": "Musím jí pomoct za každou cenu."
@@ -40002,7 +39752,6 @@
           "author": "jose76c",
           "text": "Pomohla mu utéci z vězení."
         },
-        { "id": 1671569, "author": "jose76c", "text": "Pomohl mi vzít balík." },
         { "id": 3046873, "author": "nueby", "text": "Pomůžu ti se zlepšit." },
         {
           "id": 4159470,
@@ -40025,14 +39774,24 @@
           "text": "Myslím, že by to pomohlo."
         },
         {
-          "id": 6943110,
-          "author": "Ergulis",
-          "text": "Pomůžeme Tomovi, ale ne teď."
-        },
-        {
           "id": 6964235,
           "author": "singpao",
           "text": "Zvedni se ze židle a pomoz!"
+        },
+        {
+          "id": 7972606,
+          "author": "aldar",
+          "text": "Pomozme jim vyřešit jejich problémy."
+        },
+        {
+          "id": 8171268,
+          "author": "Ergulis",
+          "text": "Pomohl jsi mě, a tak já pomůžu tobě."
+        },
+        {
+          "id": 8432443,
+          "author": "lovermann",
+          "text": "Slibuji, že ti pomohu."
         }
       ]
     },
@@ -40080,11 +39839,6 @@
           "text": "Pošlu ti zprávu o pokroku."
         },
         {
-          "id": 11388296,
-          "author": "aldar",
-          "text": "Řekl jsem jim, ať mi pošlou další lístek."
-        },
-        {
           "id": 11388900,
           "author": "Ergulis",
           "text": "Jestli jsi něco zapomněl, pošleme ti to."
@@ -40098,6 +39852,11 @@
           "id": 3525840,
           "author": "nueby",
           "text": "Nezapomeň, prosím tě, poslat ten dopis."
+        },
+        {
+          "id": 3546450,
+          "author": "nueby",
+          "text": "Koho poslali zachránit princeznu?"
         }
       ]
     },
@@ -40115,14 +39874,14 @@
           "text": "Poslouchej, protože to nebudu opakovat."
         },
         {
-          "id": 3013665,
-          "author": "jose76c",
-          "text": "Unavuje mne poslouchat její buzeraci."
-        },
-        {
           "id": 3485500,
           "author": "nueby",
           "text": "Poslouchajíc Mahlera, Lyusya vždy přemýšlela o smrti a věčném životě."
+        },
+        {
+          "id": 3502068,
+          "author": "nueby",
+          "text": "Musíš se naučit poslouchat pokyny."
         },
         {
           "id": 3545166,
@@ -41340,11 +41099,6 @@
       "prompt": "připravit",
       "sentences": [
         {
-          "id": 3044663,
-          "author": "nueby",
-          "text": "Nebudu připraven nějaký ten týden."
-        },
-        {
           "id": 3058866,
           "author": "nueby",
           "text": "Jsem si jistý, že než sem dorazíte, budeme připraveni."
@@ -41365,39 +41119,44 @@
           "text": "Letadlo je připraveno ke startu."
         },
         {
-          "id": 3054406,
-          "author": "nueby",
-          "text": "Budu připraven to udělat až v pondělí."
-        },
-        {
-          "id": 3138968,
-          "author": "Glutexo",
-          "text": "Jste připraven vydat se na cestu?"
-        },
-        {
           "id": 3138970,
           "author": "Glutexo",
           "text": "Jste připraveni vydat se na cestu?"
         },
         {
-          "id": 3328909,
-          "author": "jose76c",
-          "text": "Nevím, jestli jsem na to připraven."
-        },
-        {
-          "id": 3485967,
-          "author": "nueby",
-          "text": "Ať přijde co chce, jsem na to připraven."
-        },
-        {
-          "id": 3550887,
-          "author": "nueby",
-          "text": "Tom není připraven stát se otcem."
-        },
-        {
           "id": 3981020,
           "author": "lovermann",
           "text": "Řekla jsem, že nejsem připravena."
+        },
+        {
+          "id": 6903949,
+          "author": "Ergulis",
+          "text": "Řekněte mi, až budete připraveni."
+        },
+        {
+          "id": 7975481,
+          "author": "Ergulis",
+          "text": "Jsou studenti připraveni psát test?"
+        },
+        {
+          "id": 8104374,
+          "author": "Ergulis",
+          "text": "Íránci nechtějí válku, ale jsou na ni připraveni."
+        },
+        {
+          "id": 8119721,
+          "author": "Ergulis",
+          "text": "Mary cítila, že není připravena."
+        },
+        {
+          "id": 8145078,
+          "author": "Ergulis",
+          "text": "Ještě nejsou připraveni, že?"
+        },
+        {
+          "id": 8171273,
+          "author": "Ergulis",
+          "text": "Chci zajistit, abyste na to byli připraveni."
         }
       ]
     },
@@ -41542,7 +41301,11 @@
           "author": "nueby",
           "text": "Psala ti Marika dopisy finsky?"
         },
-        { "id": 3844387, "author": "aldar", "text": "Píši dopis své dceři." },
+        {
+          "id": 3844388,
+          "author": "aldar",
+          "text": "Právě píši Tomovi dopis."
+        },
         {
           "id": 4424236,
           "author": "lovermann",
@@ -41829,11 +41592,6 @@
       "prompt": "růst",
       "sentences": [
         {
-          "id": 1142665,
-          "author": "tommy390",
-          "text": "Roste jak houby po dešti."
-        },
-        {
           "id": 3534107,
           "author": "nueby",
           "text": "Děti rostou velmi rychle."
@@ -41849,11 +41607,6 @@
           "text": "Nájemné v posledních letech strmě rostlo."
         },
         {
-          "id": 3608174,
-          "author": "JackSchpeck",
-          "text": "Na mnoha místech leží shnilé kmeny, na kterých roste mech a kapradí."
-        },
-        {
           "id": 3675981,
           "author": "JackSchpeck",
           "text": "Jablka rostou na stromech."
@@ -41862,12 +41615,6 @@
           "id": 7942228,
           "author": "Ergulis",
           "text": "Když je teplé počasí a dostatek vláhy, rostou houby."
-        },
-        { "id": 8312795, "author": "Ergulis", "text": "Mary roste do krásy." },
-        {
-          "id": 8426015,
-          "author": "Ergulis",
-          "text": "Naše dítě den za dnem roste."
         },
         {
           "id": 8537852,
@@ -41968,11 +41715,6 @@
       "prompt": "sedět",
       "sentences": [
         {
-          "id": 1642463,
-          "author": "jose76c",
-          "text": "Sedíce ve fiakru jeden vedle druhého, oba mlčeli."
-        },
-        {
           "id": 1658567,
           "author": "jose76c",
           "text": "Každý chce sedět vedle ní."
@@ -42022,7 +41764,12 @@
           "author": "jose76c",
           "text": "Zůstanu sedět tady, když zpívá."
         },
-        { "id": 3043380, "author": "nueby", "text": "Tom seděl u okna." }
+        { "id": 3043380, "author": "nueby", "text": "Tom seděl u okna." },
+        {
+          "id": 3046891,
+          "author": "nueby",
+          "text": "Tom seděl u okna a četl knihu."
+        }
       ]
     },
     {
@@ -44596,7 +44343,6 @@
     {
       "prompt": "vážit",
       "sentences": [
-        { "id": 1131894, "author": "tommy390", "text": "Kolik váží váš kufr?" },
         {
           "id": 1717817,
           "author": "jose76c",
@@ -44622,31 +44368,36 @@
           "author": "Ergulis",
           "text": "Je mi jedno, kolik vážíte."
         },
-        { "id": 1608643, "author": "jose76c", "text": "Kolik váží tvůj kufr?" },
-        {
-          "id": 3526786,
-          "author": "nueby",
-          "text": "Zlato váží víc než železo."
-        },
-        {
-          "id": 3679636,
-          "author": "JackSchpeck",
-          "text": "Váží mnohem více než dříve."
-        },
         {
           "id": 4272328,
           "author": "lipao",
           "text": "Určitě vážím aspoň tak devadesát kilo."
         },
         {
-          "id": 4273739,
-          "author": "Tirifto",
-          "text": "Váží padesát pět kilogramů."
+          "id": 6818213,
+          "author": "Ergulis",
+          "text": "Opravdu si vážím tvé podpory."
         },
         {
-          "id": 4420414,
-          "author": "lovermann",
-          "text": "Kolik váží její kufr?"
+          "id": 7369104,
+          "author": "nueby",
+          "text": "Kdysi jsem vážil sedmdesát kilo."
+        },
+        {
+          "id": 8366228,
+          "author": "Ergulis",
+          "text": "Opravdu si vážím vašeho přístupu."
+        },
+        {
+          "id": 8574176,
+          "author": "Ergulis",
+          "text": "Vážím si Toma jako přítele."
+        },
+        { "id": 8927409, "author": "Ergulis", "text": "Vážím méně, než ty." },
+        {
+          "id": 8996517,
+          "author": "Ergulis",
+          "text": "Kdyby si Tom vážil svého zdraví, tak by přestal kouřit."
         }
       ]
     },
@@ -49146,11 +48897,6 @@
           "text": "Čemu dáváte přednost: bílému nebo červenému?"
         },
         {
-          "id": 11651073,
-          "author": "aldar",
-          "text": "Bílí holubi jsou krásní ptáci."
-        },
-        {
           "id": 3252823,
           "author": "nueby",
           "text": "Sníh je bílý, protože jeho molekuly odrážejí všechny barvy slunečních paprsků."
@@ -49171,7 +48917,8 @@
           "text": "V bílém domě bydlí Naoko."
         },
         { "id": 4795605, "author": "aldar", "text": "Můj pes je bílý." },
-        { "id": 5295862, "author": "aldar", "text": "Proč je sníh bílý?" }
+        { "id": 5295862, "author": "aldar", "text": "Proč je sníh bílý?" },
+        { "id": 7855692, "author": "Ergulis", "text": "Kdo navrhl Bílý dům?" }
       ]
     },
     {
@@ -50045,11 +49792,6 @@
           "text": "Nepoužívejte žehličku, elektrickou konvici a elektrický sporák zároveň."
         },
         {
-          "id": 7963404,
-          "author": "aldar",
-          "text": "Tom byl popraven na elektrickém křesle."
-        },
-        {
           "id": 8090316,
           "author": "Ergulis",
           "text": "Ohm je měřící jednotka elektrického odporu."
@@ -50063,11 +49805,6 @@
           "id": 10841482,
           "author": "aldar",
           "text": "Moje trouba je plynová, ale tvoje je elektrická."
-        },
-        {
-          "id": 8989165,
-          "author": "Ergulis",
-          "text": "Tom je jeden z mála, který přežil popravu na elektrickém křesle."
         },
         {
           "id": 10045674,
@@ -50535,11 +50272,6 @@
           "text": "Tom mi řekl, že všechno je hotové."
         },
         {
-          "id": 6877710,
-          "author": "Ergulis",
-          "text": "Jsem téměř hotov se psaním té zprávy."
-        },
-        {
           "id": 7014493,
           "author": "Ergulis",
           "text": "Zamýšlel jsem mít tu úlohu touto dobou hotovou."
@@ -50560,7 +50292,8 @@
           "id": 4424785,
           "author": "lipao",
           "text": "Mám takový hlad a oběd ještě není hotový."
-        }
+        },
+        { "id": 6882186, "author": "Ergulis", "text": "Je ta práce hotová?" }
       ]
     },
     {
@@ -54024,11 +53757,6 @@
           "text": "On je velmi rychlý plavec."
         },
         {
-          "id": 3486111,
-          "author": "nueby",
-          "text": "Rychlá hnědá liška klidně může jít ošukat líného psa."
-        },
-        {
           "id": 3969472,
           "author": "lovermann",
           "text": "Jak rychlé internetové připojení máš?"
@@ -54037,6 +53765,11 @@
           "id": 6895926,
           "author": "Ergulis",
           "text": "Tom se pokoušel zaujmout Mary rychlou jízdou."
+        },
+        {
+          "id": 8241470,
+          "author": "Ergulis",
+          "text": "Rychlá jízda může být přestupek."
         },
         {
           "id": 8315513,
@@ -54450,11 +54183,6 @@
           "text": "Mám rád příběhy se smutným koncem."
         },
         {
-          "id": 8487511,
-          "author": "lovermann",
-          "text": "Vím, proč jste smutní."
-        },
-        {
           "id": 8754302,
           "author": "Ergulis",
           "text": "Zapomeň na tuto smutnou událost."
@@ -54475,6 +54203,11 @@
           "id": 3504154,
           "author": "nueby",
           "text": "Neplakala, zdála se být lhostejná, ale já vím, že byla smutná."
+        },
+        {
+          "id": 3504168,
+          "author": "nueby",
+          "text": "Ten smutný příběh nás rozplakal."
         }
       ]
     },
@@ -56690,11 +56423,6 @@
       "prompt": "místní",
       "sentences": [
         {
-          "id": 1707662,
-          "author": "jose76c",
-          "text": "Naše základní skupiny působí na místní úrovni ve městech a vesnicích."
-        },
-        {
           "id": 1764851,
           "author": "jose76c",
           "text": "Máte nějaká piva z místních malých pivovarů?"
@@ -56705,45 +56433,14 @@
           "text": "Tom koupil brambory od místního farmáře."
         },
         {
-          "id": 4643158,
-          "author": "lipao",
-          "text": "Vláda zásobila místní domobranu zbraněmi."
-        },
-        {
-          "id": 6457764,
-          "author": "lovermann",
-          "text": "Odvezli ho do místní nemocnice."
-        },
-        {
           "id": 6865144,
           "author": "Ergulis",
           "text": "Nakupuje v místních potravinách."
         },
         {
-          "id": 8176055,
-          "author": "Ergulis",
-          "text": "Přijali ho na místní fakultu."
-        },
-        { "id": 11164834, "author": "aldar", "text": "Je to místní zvyk." },
-        {
           "id": 11908057,
           "author": "Ergulis",
           "text": "Tom koupil brambory od místního zemědělce."
-        },
-        {
-          "id": 11994872,
-          "author": "Ergulis",
-          "text": "Tom není místní obyvatel."
-        },
-        {
-          "id": 12104049,
-          "author": "Ergulis",
-          "text": "Tom se chtěl naučit místní jazyk."
-        },
-        {
-          "id": 12769486,
-          "author": "Ergulis",
-          "text": "Tom jedl v místní restauraci."
         }
       ]
     },
@@ -57411,11 +57108,6 @@
           "id": 4479578,
           "author": "lovermann",
           "text": "Tom má dlouhé světlé vlasy."
-        },
-        {
-          "id": 12523750,
-          "author": "Ergulis",
-          "text": "Tato místnost není světlá. Je tmavá."
         },
         {
           "id": 12523752,
@@ -59369,67 +59061,6 @@
       ]
     },
     {
-      "prompt": "jednou",
-      "sentences": [
-        {
-          "id": 1612804,
-          "author": "jose76c",
-          "text": "Jednou se vrátí do Japonska."
-        },
-        {
-          "id": 1658563,
-          "author": "jose76c",
-          "text": "Jednou si koupím stroj na cukrovou vatu."
-        },
-        {
-          "id": 1704892,
-          "author": "jose76c",
-          "text": "Jednou jsem ho navštívil."
-        },
-        {
-          "id": 1707892,
-          "author": "oneill",
-          "text": "Setkáváme se zde jednou týdně."
-        },
-        {
-          "id": 2993905,
-          "author": "jose76c",
-          "text": "Stát jednou nohou v hrobě."
-        },
-        {
-          "id": 3063224,
-          "author": "nueby",
-          "text": "Dokážeš rozbít vejce jednou rukou?"
-        },
-        {
-          "id": 3068768,
-          "author": "nueby",
-          "text": "Dvakrát měř, jednou řež."
-        },
-        { "id": 3458614, "author": "nueby", "text": "Jednou na mě zapomeneš." },
-        {
-          "id": 3520020,
-          "author": "nueby",
-          "text": "Lepší dvakrát vyhořet, než se jednou stěhovat."
-        },
-        {
-          "id": 3525873,
-          "author": "nueby",
-          "text": "Vzpomínám si, že jsem ten příběh už jednou slyšel."
-        },
-        {
-          "id": 3538507,
-          "author": "nueby",
-          "text": "Vzduch, jako i jídlo, je jednou ze základních lidských potřeb."
-        },
-        {
-          "id": 3545685,
-          "author": "nueby",
-          "text": "Už jsem tu píseň byl jednou slyšel."
-        }
-      ]
-    },
-    {
       "prompt": "jen",
       "sentences": [
         {
@@ -59538,63 +59169,6 @@
       ]
     },
     {
-      "prompt": "již",
-      "sentences": [
-        {
-          "id": 1669787,
-          "author": "jose76c",
-          "text": "Cestovat vesmírem již není sen."
-        },
-        {
-          "id": 1756734,
-          "author": "jose76c",
-          "text": "Po svém dětství jsem již nikdy nebyl nemocný."
-        },
-        {
-          "id": 1761521,
-          "author": "Tereza",
-          "text": "Je velice nemocná a leží v posteli již jeden týden."
-        },
-        {
-          "id": 2219006,
-          "author": "tommy390",
-          "text": "Teď již dlouhé sukně nejsou v módě."
-        },
-        {
-          "id": 2977840,
-          "author": "jose76c",
-          "text": "Tom to již nemůže dále zapírat."
-        },
-        {
-          "id": 2981663,
-          "author": "jose76c",
-          "text": "Ačkoliv jsi již sešel z mých očí, stále zůstáváš v mé paměti!"
-        },
-        {
-          "id": 2981686,
-          "author": "jose76c",
-          "text": "Myslím, že jsme se již opozdili."
-        },
-        { "id": 2995803, "author": "jose76c", "text": "Znám ho již dlouho." },
-        {
-          "id": 3028485,
-          "author": "jose76c",
-          "text": "Nový stadion je již naplánován."
-        },
-        {
-          "id": 3311597,
-          "author": "Glutexo",
-          "text": "V této řece již nejsou ryby."
-        },
-        {
-          "id": 3980743,
-          "author": "lovermann",
-          "text": "Tom si již nepamatuje, kam dal svůj klíč."
-        },
-        { "id": 4100614, "author": "lipao", "text": "Byl jsem již znavený." }
-      ]
-    },
-    {
       "prompt": "klidně",
       "sentences": [
         {
@@ -59606,11 +59180,6 @@
           "id": 8439447,
           "author": "lovermann",
           "text": "Musíš se chovat klidněji."
-        },
-        {
-          "id": 3486111,
-          "author": "nueby",
-          "text": "Rychlá hnědá liška klidně může jít ošukat líného psa."
         },
         {
           "id": 4270937,
@@ -59656,6 +59225,11 @@
           "id": 8999056,
           "author": "Ergulis",
           "text": "Když se budeš cítit ohrožená, klidně přijď ke mně."
+        },
+        {
+          "id": 11949553,
+          "author": "Ergulis",
+          "text": "Život na vesnici plyne klidně a rozvážně."
         }
       ]
     },
@@ -59968,67 +59542,6 @@
           "id": 13793260,
           "author": "lalaith",
           "text": "Jsi mladý. Já jsem naopak velice starý."
-        }
-      ]
-    },
-    {
-      "prompt": "napřed",
-      "sentences": [
-        {
-          "id": 1801474,
-          "author": "jose76c",
-          "text": "Vždycky je o krok nebo dva napřed před současností."
-        },
-        {
-          "id": 4139738,
-          "author": "lipao",
-          "text": "Moje hodinky jsou o pět minut napřed."
-        },
-        {
-          "id": 4139740,
-          "author": "lipao",
-          "text": "Mně jdou hodinky o pět minut napřed."
-        },
-        {
-          "id": 6859546,
-          "author": "Ergulis",
-          "text": "Radši bych mu měl napřed zavolat."
-        },
-        {
-          "id": 8080426,
-          "author": "Ergulis",
-          "text": "Napřed vyžehli tyhle košile."
-        },
-        {
-          "id": 8108151,
-          "author": "Ergulis",
-          "text": "Napřed se musí udělat nějaká práce."
-        },
-        {
-          "id": 8554362,
-          "author": "Ergulis",
-          "text": "Pojďme tu záležitost napřed probrat s Tomem."
-        },
-        {
-          "id": 8987570,
-          "author": "Ergulis",
-          "text": "Nebylo by lepší napřed požádat o povolení?"
-        },
-        {
-          "id": 9235484,
-          "author": "Ergulis",
-          "text": "Tom by se měl napřed omluvit."
-        },
-        { "id": 9357868, "author": "Ergulis", "text": "Napřed se půjdu umýt." },
-        {
-          "id": 11894184,
-          "author": "Ergulis",
-          "text": "Tom si napřed musí získat moji důvěru."
-        },
-        {
-          "id": 12064223,
-          "author": "Ergulis",
-          "text": "Tom to musí napřed chtít."
         }
       ]
     },
@@ -60853,11 +60366,6 @@
       "prompt": "rychle",
       "sentences": [
         {
-          "id": 1502522,
-          "author": "tommy390",
-          "text": "Tom jezdí příliš rychle."
-        },
-        {
           "id": 2218988,
           "author": "tommy390",
           "text": "Ken běhá rychleji než vy."
@@ -60867,32 +60375,10 @@
           "author": "nueby",
           "text": "Přijď, prosím, domů co nejrychleji."
         },
-        { "id": 1622156, "author": "jose76c", "text": "Rychle, je ještě čas." },
-        { "id": 2304457, "author": "jose76c", "text": "Tom se učí rychle." },
-        {
-          "id": 3064229,
-          "author": "nueby",
-          "text": "V teplém počasí se maso kazí rychle."
-        },
-        {
-          "id": 3338174,
-          "author": "jose76c",
-          "text": "V diskusi si člověk rychle osvojí nová slova."
-        },
         {
           "id": 3341235,
           "author": "jose76c",
           "text": "Šli jsme rychleji než obvykle."
-        },
-        {
-          "id": 3421926,
-          "author": "nueby",
-          "text": "Neměl ses udělat tak rychle."
-        },
-        {
-          "id": 3449515,
-          "author": "nueby",
-          "text": "Zamiluj a odmiluj se rychle."
         },
         {
           "id": 3457536,
@@ -60900,9 +60386,44 @@
           "text": "Kdo brzy vstává, rychleji se unaví."
         },
         {
-          "id": 3482916,
+          "id": 3523337,
           "author": "nueby",
-          "text": "Nemusel běžet tak rychle."
+          "text": "Děvčata dospívají rychleji než chlapci."
+        },
+        {
+          "id": 3534084,
+          "author": "nueby",
+          "text": "Cibule se uvaří rychleji než brambory."
+        },
+        {
+          "id": 4409812,
+          "author": "lovermann",
+          "text": "Vrať se prosím co nejrychleji."
+        },
+        {
+          "id": 4414847,
+          "author": "lovermann",
+          "text": "Jak se dá nejrychleji dostat do centra města?"
+        },
+        {
+          "id": 4419595,
+          "author": "lovermann",
+          "text": "Tohle auto může jet rychleji?"
+        },
+        {
+          "id": 6916085,
+          "author": "Ergulis",
+          "text": "Copak ta loď nejede rychleji?"
+        },
+        {
+          "id": 7703294,
+          "author": "Domingo33",
+          "text": "Ona běhá rychleji než já."
+        },
+        {
+          "id": 7934232,
+          "author": "aldar",
+          "text": "Nikdo z jeho třídy neběhá rychleji než on."
         }
       ]
     },
@@ -63114,51 +62635,6 @@
       ]
     },
     {
-      "prompt": "dopředu",
-      "sentences": [
-        {
-          "id": 3338228,
-          "author": "jose76c",
-          "text": "Sedli jsme si dopředu."
-        },
-        {
-          "id": 4420578,
-          "author": "lovermann",
-          "text": "Mary udělala krok dopředu."
-        },
-        {
-          "id": 4424396,
-          "author": "lipao",
-          "text": "Vy se posaďte dopředu, vedle řidiče."
-        },
-        {
-          "id": 7654094,
-          "author": "Ergulis",
-          "text": "Je čas plánovat dopředu."
-        },
-        {
-          "id": 9888963,
-          "author": "Ergulis",
-          "text": "Tom si posunul čas dopředu."
-        },
-        {
-          "id": 12435483,
-          "author": "Ergulis",
-          "text": "Tom přetočil kazetu dopředu."
-        },
-        {
-          "id": 12441276,
-          "author": "jms",
-          "text": "Svůj nájem bys měl platit dopředu."
-        },
-        {
-          "id": 13974732,
-          "author": "Ergulis",
-          "text": "Všechno si plánuji dopředu."
-        }
-      ]
-    },
-    {
       "prompt": "příliš",
       "sentences": [
         {
@@ -63281,41 +62757,6 @@
           "id": 3572471,
           "author": "nueby",
           "text": "Z jízdy autobusem se jí udělalo tak špatně, že začala zvracet."
-        }
-      ]
-    },
-    {
-      "prompt": "smutno",
-      "sentences": [
-        {
-          "id": 4437612,
-          "author": "lovermann",
-          "text": "Celý den mi bylo smutno."
-        },
-        {
-          "id": 6457440,
-          "author": "lovermann",
-          "text": "Tom řekl, že je mu smutno."
-        },
-        {
-          "id": 10070075,
-          "author": "Ergulis",
-          "text": "Je mi smutno při pomyšlení, že zítra to tady bude poslední den."
-        },
-        {
-          "id": 11523607,
-          "author": "aldar",
-          "text": "Je mi smutno, když to slyším."
-        },
-        {
-          "id": 11704366,
-          "author": "aldar",
-          "text": "Když jsem se probudila, bylo mi smutno."
-        },
-        {
-          "id": 11865546,
-          "author": "aldar",
-          "text": "Je mi smutno, ale nevím proč."
         }
       ]
     },

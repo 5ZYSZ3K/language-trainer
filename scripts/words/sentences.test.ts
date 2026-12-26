@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { parseList } from '../../scraper/list'
 import { wordFromSentencesContract, type ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
-import { makeSentenceWords, nativeSpeaker, readSentence } from './sentences'
+import { crudeTest, makeSentenceWords, nativeSpeaker, readSentence } from './sentences'
+import { CZECH_CRUDE_WORDS } from './files'
 import { entry } from './test-support'
 import { aspectPartnersOf, dictionaryOf, type AspectEntry, type ExportEntry } from './wiktionary'
 
@@ -73,6 +76,11 @@ describe('the sentences of a word', () => {
     expect(idsOf(['pes'], [pes], { sentences: sentences.slice(1), crudeWords: ['zatracený', 'zabi*'] })).toBe('crude')
   })
 
+  it('have no crude or grim word in the negative either', () => {
+    const sentences = [...dogs, 'Naštěstí nezabil našeho psa.', 'Pes už dávno nezabírá místo.']
+    expect(idsOf(['pes'], [pes], { sentences, crudeWords: ['zabi*'] })).toEqual([1, 2, 3, 5])
+  })
+
   it('have a form that no other word has: never praví for pravý, since it is a form of pravit too', () => {
     const entries = [entry('pravý', 'adj', { forms: ['pravá', 'pravou', 'praví'] }), entry('pravit', 'verb', { forms: ['praví'] })]
     const sentences = ['Bolí mě pravá ruka.', 'Zvedl svou pravou nohu.', 'Jak praví staré přísloví.', 'To je pravý důvod.']
@@ -85,6 +93,19 @@ describe('the sentences of a word', () => {
     const verb = entry('pes', 'verb', { forms: ['psa'] })
     const form = entry('psa', 'noun', { senses: [{ glosses: ['genitiv čísla jednotného slova pes'], form_of: [{ word: 'pes' }] }] })
     expect(idsOf(['pes'], [pes, verb, form], { sentences: dogs })).toEqual([1, 2, 3])
+  })
+
+  it('have no form that has an entry only as a form of another word: never bílí for bílý, though bílit has no entry of its own', () => {
+    const only = (word: string, glosses: string, ...of: string[]) => entry(word, 'verb', { senses: [{ glosses: [glosses], ...(of.length > 0 && { form_of: of.map((other) => ({ word: other })) }) }] })
+    const bily = entry('bílý', 'adj', { forms: ['bílá', 'bílou', 'bílí'] })
+    const sentences = ['Mám bílou košili.', 'Ta stěna je bílá.', 'Bílí holubi jsou krásní.', 'To je bílý kůň.']
+    const tagged = only('bílí', 'třetí osoba singuláru přítomného času slovesa bílit', 'bílit')
+    expect(idsOf(['bílý'], [bily, tagged], { sentences })).toEqual([1, 2, 4])
+    // Some entries say so in their definition alone.
+    expect(idsOf(['bílý'], [bily, only('bílí', 'třetí osoba jednotného čísla slovesa bílit')], { sentences })).toEqual([1, 2, 4])
+    // The export also tags a list of phrases so, and what a phrase names is no word that has the form.
+    const phrases = { ...only('bílí', 'bílí koně, Bílí', 'bílí koně', 'Bílí'), pos: 'phrase' }
+    expect(idsOf(['bílý'], [bily, phrases], { sentences })).toEqual([1, 2, 3, 4])
   })
 
   it('may have a form that only a name with a capital letter shares, unless it is written with one', () => {
@@ -113,6 +134,20 @@ describe('the sentences of a word', () => {
     expect(idsOf(['pes'], [pes], { sentences })).toEqual(expected)
     const shuffled = sentences.map((text, i) => ({ id: i + 1, author: 'autor', text })).reverse()
     expect(idsOf(['pes'], [pes], { sentences: shuffled })).toEqual(expected)
+  })
+})
+
+describe('the crude and grim words of Czech', () => {
+  const isCrude = crudeTest(parseList(readFileSync(new URL(`../../lists/${CZECH_CRUDE_WORDS}`, import.meta.url), 'utf8')))
+
+  it('have the forms of what they name', () => {
+    const words = ['popraven', 'popravu', 'popravili', 'uškrtil', 'uškrcena', 'neškrtil', 'vražedkyně', 'vrazích', 'nezastřelil', 'sráč', 'pornu']
+    expect(words.filter((word) => !isCrude(word))).toEqual([])
+  })
+
+  it('leave out words that only look like them', () => {
+    const words = ['popravdě', 'opravit', 'opravu', 'škrtnout', 'škrtat', 'vrazil', 'zabírá', 'srážka', 'podřízený', 'kundera', 'negramotný', 'seriál']
+    expect(words.filter(isCrude)).toEqual([])
   })
 })
 

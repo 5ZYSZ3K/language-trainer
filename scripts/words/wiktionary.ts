@@ -15,7 +15,7 @@ export interface ExportEntry {
   readonly word: string
   readonly lang_code: string
   readonly pos: string
-  readonly senses?: readonly (Listed & { readonly glosses?: readonly string[]; readonly form_of?: readonly unknown[] })[]
+  readonly senses?: readonly (Listed & { readonly glosses?: readonly string[]; readonly form_of?: readonly { readonly word: string }[] })[]
   readonly forms?: readonly (Listed & { readonly form: string })[]
   readonly related?: readonly (Listed & { readonly word: string })[]
   readonly synonyms?: readonly (Listed & { readonly word: string })[]
@@ -36,6 +36,30 @@ const INFLECTION =
 
 /** Whether a meaning only says which form of which word this is. */
 export const namesForm = ({ form_of = [], glosses = [] }: NonNullable<ExportEntry['senses']>[number]): boolean => form_of.length > 0 || INFLECTION.test(glosses.join(' ').trim())
+
+/** What stands before the word in a definition that is not tagged with it: `třetí osoba jednotného čísla slovesa bílit`. */
+const NAMED_AFTER = /.*\b(sloves[ao]?|substantiva?|adjektiva?|jména|slova|zájmena) /
+
+/** Entries that list phrases with the word, or say what it stands for or what it sounds like, though the export tags them as forms. */
+const NEVER_A_FORM = new Set(['phrase', 'proverb', 'abbrev', 'prefix', 'suffix', 'intj'])
+
+/**
+ * The words that `entry` is a form of, if that is all its meanings say: `bílý` and `bílit` for `bílí`. An entry with any
+ * other meaning, or with none, is a word of its own: undefined. Phrases that have the word are none of them.
+ */
+export function formOnlyOf({ pos, senses = [] }: ExportEntry): string[] | undefined {
+  if (senses.length === 0 || !senses.every(namesForm)) return undefined
+  if (NEVER_A_FORM.has(pos)) return []
+  const named = senses.flatMap(({ form_of = [], glosses = [] }) => {
+    if (form_of.length > 0) return form_of.map(({ word }) => word)
+    const gloss = glosses.join(' ').replace(/\([^)]*\)/g, ' ').trim()
+    if (!NAMED_AFTER.test(gloss)) return []
+    const [first = '', ...others] = gloss.replace(NAMED_AFTER, '').split(/ (?:a|nebo|či) |[,/]/)
+    // A note may follow the word, so only the first one is taken out of what stands there.
+    return [/^\S+( s[ei]\b)?/.exec(first)?.[0] ?? '', ...others.filter((other) => /^\S+( s[ei])?$/.test(other.trim()))]
+  })
+  return [...new Set(named.flatMap(wordsNamed))].filter((word) => !withoutParticle(word).includes(' '))
+}
 
 const DROPPED_TAGS = new Set(['obsolete', 'archaic', 'dated', 'outdated', 'rare', 'uncommon', 'dialectal', 'regional'])
 const DROPPED_LABELS = /řidčeji|řídce|zřídka|zastar|nářeč|hantec|^dříve$|^v okolí /

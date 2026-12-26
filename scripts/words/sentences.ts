@@ -5,7 +5,7 @@ import { PARTS_OF_SPEECH } from '../../src/quizzes/word/word-facts'
 import { wordFamily, writtenWordsIn } from './censor'
 import { excludedFrom, type WordChanges } from './changes'
 import { factsOf, inflectedForms, readEntriesOf } from './facts'
-import { formsIn, namesForm, partOfSpeech, type Dictionary, type ExportEntry } from './wiktionary'
+import { formOnlyOf, formsIn, partOfSpeech, type Dictionary } from './wiktionary'
 
 /** How long a sentence may be, in words; a number counts as one. */
 const FEWEST_WORDS = 4
@@ -153,30 +153,30 @@ function sentencesByWord(sentences: readonly ExampleSentence[]): (words: Readonl
 
 /**
  * The test for a form, as it is written, that a word other than `word` has too, of all Czech words in the export. Another
- * spelling is another word, so `učit se` shares its forms with `učit`; an entry that only says which form of which word
- * it is makes none. Case counts, since a surname `Hora` does not make every `hora` doubtful, but a capital letter may
- * just begin the sentence, so such a form is looked up both ways.
+ * spelling is another word, so `učit se` shares its forms with `učit`. An entry that only says which form of which word
+ * it is makes no word, but its spelling is a form of the word it names, which may have no entry that lists it. Case
+ * counts, since a surname `Hora` does not make every `hora` doubtful, but a capital letter may just begin the sentence,
+ * so such a form is looked up both ways.
  */
 function sharedForms(dictionary: Dictionary): (form: string, word: string) => boolean {
   const words = new Map<string, Set<string>>()
-  const isWord = ({ senses = [] }: ExportEntry) => senses.length === 0 || !senses.every((sense) => namesForm(sense))
+  const add = (form: string, word: string) => void (words.get(form)?.add(word) ?? words.set(form, new Set([word])))
   for (const word of dictionary.words) {
-    const entries = dictionary.entriesOf(word).filter(isWord)
-    if (entries.length === 0) continue
-    for (const form of [withoutParticle(word), ...entries.flatMap((entry) => formsIn(entry))]) {
-      const same = words.get(form)
-      if (same) same.add(word)
-      else words.set(form, new Set([word]))
+    for (const entry of dictionary.entriesOf(word)) {
+      const named = formOnlyOf(entry)
+      if (named) for (const other of named) add(withoutParticle(word), other)
+      else for (const form of [withoutParticle(word), ...formsIn(entry)]) add(form, word)
     }
   }
   return (form, word) => [form, form.toLowerCase()].some((written) => [...(words.get(written) ?? [])].some((other) => other !== word))
 }
 
-/** The test for a crude or grim word, given in lower case. */
-function crudeTest(crudeWords: readonly string[]): (word: string) => boolean {
+/** The test for a crude or grim word, given in lower case; its negative (`nezabil`) is one too. */
+export function crudeTest(crudeWords: readonly string[]): (word: string) => boolean {
   const whole = new Set(crudeWords.filter((word) => !word.endsWith('*')))
   const starts = crudeWords.filter((word) => word.endsWith('*')).map((word) => word.slice(0, -1))
-  return (word) => whole.has(word) || starts.some((start) => word.startsWith(start))
+  const isListed = (word: string) => whole.has(word) || starts.some((start) => word.startsWith(start))
+  return (word) => isListed(word) || (word.startsWith('ne') && isListed(word.slice(2)))
 }
 
 /**

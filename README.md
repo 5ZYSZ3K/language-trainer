@@ -581,12 +581,15 @@ or both; `check-data` says which.
   - **Sentences** (`scripts/words/sentences.ts`). One is used for a word if all of this holds:
     1. it has 4 to 12 words (a number or a word with a hyphen is one), and its owner declares Czech at native level (5);
     2. it has no word of `lists/cs/vocabulary/word-quiz-crude-words.txt`, a comma-separated list of crude and grim words;
-       `zabi*` stands for every word that starts so. An answer that is on it (`vražda`) loses all its sentences;
+       `zabi*` stands for every word that starts so, and a word counts in the negative too (`nezabil`). An answer that is
+       on it (`vražda`) loses all its sentences;
     3. it has a form of the word that no other word of the Wikislovník export has: never `praví` for `pravý`, since `pravit`
        has it too. Another spelling is another word, so `učit se` and `učit` share theirs, and so do a word and its variant
-       with an entry (`říct`, `říci`). Two parts of speech of one spelling are one word, and an entry that only says which form
-       of another word this is makes none. Case counts (a surname `Hora` does not take `hora` away), but a form
-       written with a capital letter, which may only begin the sentence, must be free both ways;
+       with an entry (`říct`, `říci`). Two parts of speech of one spelling are one word. An entry that only says which form of
+       which word it is makes no word, but its spelling is a form of the word it names, also when that one has no entry:
+       never `bílí` for `bílý`, since the export says that it is a form of `bílit`. Case counts (a surname `Hora` does not
+       take `hora` away), but a form written with a capital letter, which may only begin the sentence, must be free both
+       ways;
     4. for a reflexive verb, its own particle is in it;
     5. it has no other word of the word family, nor a form of the word that is out of use, which the page would not blank;
     6. it is not in `excludedSentences`.

@@ -7493,36 +7493,6 @@
       }
     },
     {
-      "prompt": "kořen",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/ko%C5%99en",
-      "partsOfSpeech": ["noun", "verb"],
-      "forms": [
-        "kořeny",
-        "kořene",
-        "kořenu",
-        "kořenů",
-        "kořeni",
-        "kořenům",
-        "kořenech",
-        "kořenem",
-        "kořenové",
-        "kořena",
-        "kořenovi"
-      ],
-      "synonyms": ["kořínek", "kořan", "kořán"],
-      "aspectPartners": [],
-      "relatedForms": {
-        "kořínek": [
-          "kořínky",
-          "kořínku",
-          "kořínků",
-          "kořínkům",
-          "koříncích",
-          "kořínkem"
-        ]
-      }
-    },
-    {
       "prompt": "kořist",
       "sourceUrl": "https://cs.wiktionary.org/wiki/ko%C5%99ist",
       "partsOfSpeech": ["noun"],
@@ -14164,31 +14134,6 @@
       "relatedForms": {}
     },
     {
-      "prompt": "představení",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/p%C5%99edstaven%C3%AD",
-      "partsOfSpeech": ["noun", "adjective"],
-      "forms": ["představením", "představeních", "představeními"],
-      "synonyms": ["vystoupení", "produkce", "prezentace"],
-      "aspectPartners": [],
-      "relatedForms": {
-        "vystoupení": ["vystoupením", "vystoupeních", "vystoupeními"],
-        "produkce": [
-          "produkcí",
-          "produkci",
-          "produkcím",
-          "produkcích",
-          "produkcemi"
-        ],
-        "prezentace": [
-          "prezentací",
-          "prezentaci",
-          "prezentacím",
-          "prezentacích",
-          "prezentacemi"
-        ]
-      }
-    },
-    {
       "prompt": "přehrada",
       "sourceUrl": "https://cs.wiktionary.org/wiki/p%C5%99ehrada",
       "partsOfSpeech": ["noun"],
@@ -15754,54 +15699,6 @@
       }
     },
     {
-      "prompt": "sešit",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/se%C5%A1it",
-      "partsOfSpeech": ["noun", "verb"],
-      "forms": [
-        "sešity",
-        "sešitu",
-        "sešitů",
-        "sešitům",
-        "sešite",
-        "sešitě",
-        "sešitech",
-        "sešitem"
-      ],
-      "synonyms": ["zápisník", "blok", "notes", "záznamník"],
-      "aspectPartners": [],
-      "relatedForms": {
-        "zápisník": [
-          "zápisníci",
-          "zápisníka",
-          "zápisníků",
-          "zápisníku",
-          "zápisníkovi",
-          "zápisníkům",
-          "zápisníky",
-          "zápisnících",
-          "zápisníkem"
-        ],
-        "blok": ["bloky", "bloku", "bloků", "blokům", "blocích", "blokem"],
-        "notes": [
-          "notesy",
-          "notesu",
-          "notesů",
-          "notesům",
-          "notese",
-          "notesech",
-          "notesem"
-        ],
-        "záznamník": [
-          "záznamníky",
-          "záznamníku",
-          "záznamníků",
-          "záznamníkům",
-          "záznamnících",
-          "záznamníkem"
-        ]
-      }
-    },
-    {
       "prompt": "schůze",
       "sourceUrl": "https://cs.wiktionary.org/wiki/sch%C5%AFze",
       "partsOfSpeech": ["noun"],
@@ -16609,23 +16506,6 @@
       "partsOfSpeech": ["noun"],
       "forms": ["soli", "solí", "solím", "solích", "solemi"],
       "synonyms": ["chlorid sodný", "kuchyňská sůl", "sůl kamenná"],
-      "aspectPartners": [],
-      "relatedForms": {}
-    },
-    {
-      "prompt": "sval",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/sval",
-      "partsOfSpeech": ["noun", "verb"],
-      "forms": [
-        "svaly",
-        "svalu",
-        "svalů",
-        "svalům",
-        "svale",
-        "svalech",
-        "svalem"
-      ],
-      "synonyms": [],
       "aspectPartners": [],
       "relatedForms": {}
     },
@@ -62070,15 +61950,6 @@
       }
     },
     {
-      "prompt": "jednou",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/jednou",
-      "partsOfSpeech": ["adverb"],
-      "forms": [],
-      "synonyms": ["raz", "jednú", "jednouch", "jednúc"],
-      "aspectPartners": [],
-      "relatedForms": {}
-    },
-    {
       "prompt": "jen",
       "sourceUrl": "https://cs.wiktionary.org/wiki/jen",
       "partsOfSpeech": ["noun", "adverb"],
@@ -62104,15 +61975,6 @@
       "partsOfSpeech": ["adverb"],
       "forms": [],
       "synonyms": ["ešče", "ješče", "echče", "jechče", "hešče", "hišče"],
-      "aspectPartners": [],
-      "relatedForms": {}
-    },
-    {
-      "prompt": "již",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/ji%C5%BE",
-      "partsOfSpeech": ["adverb"],
-      "forms": [],
-      "synonyms": ["už", "juž"],
       "aspectPartners": [],
       "relatedForms": {}
     },
@@ -62179,23 +62041,6 @@
       "partsOfSpeech": ["adverb"],
       "forms": [],
       "synonyms": ["opačně", "obráceně", "navopak"],
-      "aspectPartners": [],
-      "relatedForms": {}
-    },
-    {
-      "prompt": "napřed",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/nap%C5%99ed",
-      "partsOfSpeech": ["verb", "adverb"],
-      "forms": [],
-      "synonyms": [
-        "vepředu",
-        "vpředu",
-        "dopředu",
-        "vpřed",
-        "nejprve",
-        "předem",
-        "a priori"
-      ],
       "aspectPartners": [],
       "relatedForms": {}
     },
@@ -62949,15 +62794,6 @@
       }
     },
     {
-      "prompt": "dopředu",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/dop%C5%99edu",
-      "partsOfSpeech": ["verb", "adverb"],
-      "forms": [],
-      "synonyms": ["kupředu", "vpřed", "předem"],
-      "aspectPartners": [],
-      "relatedForms": {}
-    },
-    {
       "prompt": "příliš",
       "sourceUrl": "https://cs.wiktionary.org/wiki/p%C5%99%C3%ADli%C5%A1",
       "partsOfSpeech": ["adverb"],
@@ -62992,15 +62828,6 @@
         "obtížně": ["obtížněji", "nejobtížněji"],
         "divně": ["divněji", "nejdivněji"]
       }
-    },
-    {
-      "prompt": "smutno",
-      "sourceUrl": "https://cs.wiktionary.org/wiki/smutno",
-      "partsOfSpeech": ["adjective"],
-      "forms": [],
-      "synonyms": ["truchlivo", "kormutlivo", "neveselo"],
-      "aspectPartners": [],
-      "relatedForms": {}
     },
     {
       "prompt": "tenkrát",
