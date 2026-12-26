@@ -1,5 +1,36 @@
 import { REPOSITORY_URL } from '../config'
-import type { Source } from './source'
+import { prirucka } from './prirucka'
+import type { Credits, Source } from './source'
+
+const numeralsCredits: Credits = {
+  en: ['The numerals are made by ', { text: 'this site’s own rules', url: REPOSITORY_URL }, '.'],
+  cs: ['Číslovky jsou vytvořeny podle ', { text: 'vlastních pravidel tohoto webu', url: REPOSITORY_URL }, '.'],
+}
+
+/** The corpus that the forms of the prepositions follow (src/quizzes/sentence/prepositions.cs.corpus.ts). */
+const SYN2020 = { text: 'SYN2020', url: 'https://wiki.korpus.cz/doku.php/cnk:syn2020' }
+
+/** The Czech sentence quizzes share them: their joins read the same datasets, and their sentences follow the same rules. */
+const sentenceCredits: Credits = {
+  en: [
+    'The noun and verb forms were taken from the ',
+    { text: 'Internetová jazyková příručka', url: prirucka.url },
+    ' (ÚJČ AV ČR). The other forms and the sentences follow ',
+    { text: 'this site’s own rules', url: REPOSITORY_URL },
+    '; the forms of the prepositions also follow the ',
+    SYN2020,
+    ' corpus.',
+  ],
+  cs: [
+    'Tvary podstatných jmen a sloves byly převzaty z ',
+    { text: 'Internetové jazykové příručky', url: prirucka.url },
+    ' (ÚJČ AV ČR). Ostatní tvary a věty se řídí ',
+    { text: 'vlastními pravidly tohoto webu', url: REPOSITORY_URL },
+    '; podoby předložek vycházejí také z korpusu ',
+    SYN2020,
+    '.',
+  ],
+}
 
 /**
  * This site's own rules, written by its author and not checked against an authority: hence `unverified`, which the
@@ -13,10 +44,10 @@ export const languageTrainer: Source = {
   url: REPOSITORY_URL,
   trust: 'unverified',
   provides: [
-    { language: 'cs', quizType: 'numerals', delivery: { kind: 'bundled' }, manual: true },
-    { language: 'cs', quizType: 'adjective-noun-declension', delivery: { kind: 'joined' }, manual: true },
-    { language: 'cs', quizType: 'demonstrative-noun-declension', delivery: { kind: 'joined' }, manual: true },
-    { language: 'cs', quizType: 'personal-pronoun-declension', delivery: { kind: 'joined' }, manual: true },
-    { language: 'cs', quizType: 'possessive-noun-declension', delivery: { kind: 'joined' }, manual: true },
+    { language: 'cs', quizType: 'numerals', delivery: { kind: 'bundled' }, manual: true, credits: numeralsCredits },
+    { language: 'cs', quizType: 'adjective-noun-declension', delivery: { kind: 'joined' }, manual: true, credits: sentenceCredits },
+    { language: 'cs', quizType: 'demonstrative-noun-declension', delivery: { kind: 'joined' }, manual: true, credits: sentenceCredits },
+    { language: 'cs', quizType: 'personal-pronoun-declension', delivery: { kind: 'joined' }, manual: true, credits: sentenceCredits },
+    { language: 'cs', quizType: 'possessive-noun-declension', delivery: { kind: 'joined' }, manual: true, credits: sentenceCredits },
   ],
 }

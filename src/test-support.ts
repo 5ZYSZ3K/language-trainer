@@ -1,6 +1,6 @@
 import type { Language } from './languages'
 import type { QuizGroupId, QuizType } from './quizzes'
-import type { Source } from './sources'
+import type { Credits, Source } from './sources'
 
 // Made-up registry entries, for the tests of what is made from the registries.
 
@@ -23,11 +23,17 @@ export const testQuizType = (id: string, group: QuizGroupId = 'word-forms'): Qui
   mount: () => ({ applyTexts: () => {} }),
 })
 
+/** The credits of a made-up dataset, which name it. */
+export const testCredits = (source: string, language: string, quizType: string): Credits => {
+  const text = [`${source}/${language}/${quizType}`]
+  return { en: text, cs: text }
+}
+
 type Provides = [language: string, quizType: string]
 export const testSource = (id: string, trust: Source['trust'], provides: Provides[], name = id): Source => ({
   id,
   name,
   url: `https://${id}.example/`,
   trust,
-  provides: provides.map(([language, quizType]) => ({ language, quizType, delivery: { kind: 'bundled' } })),
+  provides: provides.map(([language, quizType]) => ({ language, quizType, delivery: { kind: 'bundled' }, credits: testCredits(id, language, quizType) })),
 })

@@ -107,6 +107,19 @@ body {
   padding-block: 1.5rem;
 }
 
+/* The footer: where the data of the open quiz comes from. */
+.credits {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: break-word;
+}
+
+.credits a {
+  color: inherit;
+}
+
 h2 {
   font-size: 1rem;
   margin: 0 0 0.5rem;

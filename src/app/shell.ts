@@ -78,13 +78,16 @@ const SHELL = `
     <p id="status" role="status"></p>
     <div id="quiz"></div>
   </div>
+
+  <footer class="credits" id="credits"></footer>
 `
 
 /**
  * The page around a quiz: the header (the menu's button, the warning for a source that is not trusted, the info and the
  * quiz type's main meter), the menu (the learned languages, the quizzes in their quiz groups, the page's language), what
  * the header's other buttons open (the notice about the source, the info, every meter of the quiz type), the status line,
- * and the container the quiz is mounted into once the pool's items are loaded. Choosing something else in the menu opens
+ * the container the quiz is mounted into once the pool's items are loaded, and the footer with the pool's credits, which
+ * knows nothing about the round. Choosing something else in the menu opens
  * that pool in place, and is remembered.
  */
 export async function mountShell(root: HTMLElement, { registries, storage, loadData }: ShellDeps): Promise<void> {
@@ -117,6 +120,7 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
     renderMenu()
     renderNotice()
     renderShortcuts()
+    renderCredits()
     quiz?.applyTexts()
   }
 
@@ -139,6 +143,21 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
         const item = document.createElement('li')
         item.textContent = line
         return item
+      }),
+    )
+  }
+
+  /** The footer: where the pool's data comes from, with links to the sources and their licences. */
+  function renderCredits(): void {
+    find('#credits').replaceChildren(
+      ...choice.quiz.credits[getUiLanguage()].map((piece) => {
+        if (typeof piece === 'string') return piece
+        const link = document.createElement('a')
+        link.href = piece.url
+        link.target = '_blank'
+        link.rel = 'noopener'
+        link.textContent = piece.text
+        return link
       }),
     )
   }

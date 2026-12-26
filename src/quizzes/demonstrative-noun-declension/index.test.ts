@@ -43,7 +43,7 @@ describe('demonstrativeNounDeclension', () => {
     const [source, ...others] = SOURCES.filter((candidate) => candidate.provides.some(({ quizType }) => quizType === demonstrativeNounDeclension.id))
     expect(others).toEqual([])
     expect(source).toMatchObject({ id: 'language-trainer', trust: 'unverified' })
-    expect(source!.provides.find(({ quizType }) => quizType === demonstrativeNounDeclension.id)).toEqual({
+    expect(source!.provides.find(({ quizType }) => quizType === demonstrativeNounDeclension.id)).toMatchObject({
       language: 'cs',
       quizType: 'demonstrative-noun-declension',
       delivery: { kind: 'joined' },

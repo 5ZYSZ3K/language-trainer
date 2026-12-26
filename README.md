@@ -557,8 +557,7 @@ definitions* under *Data*). Run the same command after an edit of it.
     `items`): if the file has changed since, `check-data` fails and says to run the command, which can tell.
   - **Licence.** [`data/cs/wiktionary/LICENSE.md`](data/cs/wiktionary/LICENSE.md) says where the text comes from, that it was
     changed, and that it is under CC BY-SA 4.0. `check-data` wants such a notice beside the datasets of every source with a
-    `license`. The page does not bundle it, and does not show the credits yet (#55): **don't publish the site before it
-    does**.
+    `license`. The page does not bundle it: its footer has the pool's credits, with the licence named and linked.
 - **Layout:** valid JSON formatted with [Prettier](https://prettier.io/) (the repository's Prettier config, if
   there is one, otherwise Prettier's defaults). The scraper formats the file as it saves it, so saving it from
   an editor that formats on save changes nothing.
@@ -572,7 +571,9 @@ definitions* under *Data*). Run the same command after an edit of it.
   quiz type is not registered, a file under `data/` is not provided by any source, a file's envelope does not match
   its location, an item violates its quiz type's contract, two items of one file have the same key (the contract's
   `keyOf`), a source with a `license` has no `LICENSE.md` beside its datasets, or no dataset holds any item. A dataset with zero items is valid; its pool shows the "nothing to practise
-  yet" status. A second step checks `source-material/`: a missing side file is fine (a fresh clone has
+  yet" status. It also fails if a pool has no credits, or none in a UI language, or if they do not link a source that has
+  a `license`, or do not name and link that licence; for a joined dataset, that goes for the sources of the datasets its
+  join reads too. A second step checks `source-material/`: a missing side file is fine (a fresh clone has
   none), but a file there that is not a side file of a scraped dataset, or a side file whose envelope does not match
   its location, that has a word which is not an item of its dataset, or (the source-material file) a line or a cell
   leading to an article id that is not a key of its `footnotes`, fails the build like a dataset does. A third step
@@ -834,7 +835,7 @@ src/
                pool), random pick, comparing sets, the record guard; knows nothing about languages, sources, quiz types or
                texts
   languages/   the languages that can be learned: characters, typing shortcuts, names (registry in index.ts)
-  sources/     the data sources and which datasets each provides (registry in index.ts)
+  sources/     the data sources, which datasets each provides and the credits of each (registry in index.ts)
   quizzes/     one folder per quiz type: contract, score meters, texts, mount (the quiz's DOM)
                (registry in index.ts), and the quiz groups (groups.ts); noun-declension also holds its filter (pure, tested; the sentence quizzes
                use it too) and the filter dialog, its remark codes with what a checked cell's answer line and the
@@ -1008,13 +1009,19 @@ typed lists; nothing is discovered dynamically.
   (`governing-verbs.<id>.ts`) or the adjectives (the adjective list) that fit it, since a category that none of them
   names changes no sentence.
 - **A source.** (Its quizzes show up in the menu; a tile names its source only where two provide the same quiz type.)
-  Add `src/sources/<id>.ts` (name, url, trust, license, attribution, `provides`) and register it
+  Add `src/sources/<id>.ts` (name, url, trust, `license` if it has one, `provides`) and register it
   in `src/sources/index.ts`. Add `scraper/sources/<id>/` with a request policy and one adapter per provided
   dataset, and register it in `scraper/harness/registry.ts`. An adapter may use `list-driven` or its own loop;
   it only has to write items that satisfy the contract. Keeping source material is up to the adapter: one that
   hands none over writes no side files. One whose source material has another shape than prirucka's needs the
   harness changed first (see *Side files* under *The scraper*).
-- **A dataset** (a source covering another language or quiz type): add the `provides` entry and the adapter, run
+  Every `provides` entry has its **credits**, which the page's footer shows: in each UI language, a text in pieces, some
+  of them links. They say what was taken from which source as it was (*taken from*, not *checked against*) and what was
+  changed, and link each source. If the source has a `license`, they link its `url` and name and link the licence, or
+  `check-data` fails. Another source whose data is used, like the English Wiktionary, is credited there the same way, but
+  `check-data` knows only the registered ones. Credit for a single item is the quiz's to show, after the check.
+- **A dataset** (a source covering another language or quiz type): add the `provides` entry with its credits (see *A source*)
+  and the adapter, run
   the scrape, and commit the file in `data/<language>/<source>/`. `npm run build` and the registry test
   (`scripts/registry.test.ts`) tell you what is missing.
 - **A learned language.** (It shows up in the menu once a source provides something for it.) Add
@@ -1046,7 +1053,7 @@ typed lists; nothing is discovered dynamically.
   a generator or a table, and for a preposition rule, for every provided pool).
 - **A UI language.** List it in `UI_LANGUAGES` (`src/i18n/index.ts`) and write the file the compiler then asks
   for in each set of texts (the shell's, `src/ui/`'s, each quiz type's, each learned language's), and each quiz
-  group's name (`src/quizzes/groups.ts`); a missing key is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
+  group's name (`src/quizzes/groups.ts`) and each pool's credits (`src/sources/`); a missing key is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
   those, but `check-data` (and so `npm run build`) refuses an explanation without a text in every UI language.
 - **The `github` delivery.** Add the loader, change a dataset's `delivery`, extend the test; the data files do
   not move.
@@ -1080,6 +1087,11 @@ prirucka's terms of reuse were reviewed in
 - **Closing.** The notice, the info and the scores open under their buttons, one at a time. Esc, the button again or a
   click outside closes them; Esc, the menu's close button or a click outside closes the menu. The focus goes back to the
   button that opened it, unless the click outside landed on a field or another button, which then has it.
+
+- **Footer.** At the bottom of the page, in line with the column, every quiz has its pool's credits: where its data comes
+  from, how it was used and under which licence, with links to the sources and the licences. They depend on the pool
+  alone, so they show while the data loads and if it fails to load too, and a check does not change them. What credits a
+  single item is part of the quiz, after the check: a word's link to its dictionary entry.
 
 ### The layout of a round
 

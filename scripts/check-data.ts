@@ -2,7 +2,7 @@
  * Usage: npm run check-data  (also the second step of `npm run build`)
  *
  * Validates the committed datasets in data/ against the registries, so that a broken or empty site is never
- * built, and therefore never published; then the side files in source-material/ against their datasets; then the inputs
+ * built, and therefore never published; then the credits of every pool, which the page shows; then the side files in source-material/ against their datasets; then the inputs
  * of every joined dataset, which has no file, and the items its join makes of them (scripts/joins), since the page runs
  * the same join and checks nothing; then the changes to the word quizzes written by hand (scripts/words/check.ts). Lists every problem, then exits 1.
  * What the check of a join only warns about (a gap, see scripts/joins/gaps.ts, or an adjective that fits no noun or names
@@ -15,7 +15,9 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { dictionariesPath } from '../scraper/harness/source-material'
 import { isRecord } from '../src/core/is-record'
+import type { Join } from '../src/datasets/join'
 import { datasetPath, POOL_FIELDS, poolKey, type Pool } from '../src/datasets/pool'
+import { UI_LANGUAGES } from '../src/i18n'
 import { QUIZ_TYPES, type QuizType } from '../src/quizzes'
 import { findById } from '../src/registry'
 import { SOURCES, type Source } from '../src/sources'
@@ -133,6 +135,34 @@ function readEnvelope(where: string, text: string, expected: Pool, problems: str
     return undefined
   }
   return { ...data, items: data.items }
+}
+
+/**
+ * Checks the credits of every pool that `sources` provide, which the page's footer shows, and gives one line per problem:
+ * a pool has no credits, or none in a UI language; or they do not link a source with a licence, or do not name and link
+ * that licence. That source is the pool's own or, for a joined dataset, one whose dataset its join (of `joins`) reads.
+ */
+export function checkCredits(sources: readonly Source[], joins: readonly Join[]): string[] {
+  return sources.flatMap((source) =>
+    source.provides.flatMap(({ language, quizType, credits }) => {
+      const where = poolKey({ language, source: source.id, quizType })
+      // The compiler asks for them too, but does not see a cast or an empty text.
+      if (!credits) return [`${where}: has no credits`]
+      const inputs = joins.filter(({ pool }) => poolKey(pool) === where).flatMap((join) => join.datasets.map((pool) => pool.source))
+      const licensed = sources.flatMap(({ id, url, license }) => (license && (id === source.id || inputs.includes(id)) ? [{ id, url, license }] : []))
+      return UI_LANGUAGES.flatMap((uiLanguage) => {
+        const pieces = credits[uiLanguage] ?? []
+        if (!pieces.some((piece) => (typeof piece === 'string' ? piece : piece.text).trim())) return [`${where}: has no credits in the UI language ${uiLanguage}`]
+        const links = pieces.filter((piece) => typeof piece !== 'string')
+        return licensed.flatMap(({ id, url, license }) => [
+          ...(links.some((link) => link.url === url) ? [] : [`${where}: the credits in the UI language ${uiLanguage} do not link ${id}, whose data is under ${license.name}`]),
+          ...(links.some((link) => link.url === license.url && link.text.includes(license.name))
+            ? []
+            : [`${where}: the credits in the UI language ${uiLanguage} do not name and link ${license.name}, the licence of ${id}`]),
+        ])
+      })
+    }),
+  )
 }
 
 export interface SourceMaterialCheck {
@@ -320,7 +350,7 @@ export interface CheckDataOptions {
 }
 
 /**
- * Runs the checks (see checkData, checkSourceMaterial, checkJoins, WordCheck) over the repository at `root`. Gives the exit
+ * Runs the checks (see checkData, checkCredits, checkSourceMaterial, checkJoins, WordCheck) over the repository at `root`. Gives the exit
  * code: 0 with `Data OK` and its counts, or 1 with every problem listed. What the joins only warn about is listed after
  * that, each distinct warning once, and never changes the exit code.
  */
@@ -329,10 +359,11 @@ export async function runCheckData({ root, registries, checks, wordChecks, log, 
   const sideFiles = await readDataFiles(join(root, 'source-material'))
   const lists = await readFilesBelow(join(root, 'lists'), checks.flatMap((entry) => entry.join.lists))
   const data = checkData(registries, files)
+  const credits = checkCredits(registries.sources, checks.map((entry) => entry.join))
   const material = checkSourceMaterial(registries, files, sideFiles)
   const joined = checkJoins(checks, { data: files, lists })
   const words = await Promise.all(wordChecks.map(async ({ lists: paths, check }) => check({ data: files, lists: await readFilesBelow(join(root, 'lists'), paths) })))
-  const problems = [...data.problems, ...material.problems, ...joined.problems, ...words.flat()]
+  const problems = [...data.problems, ...credits, ...material.problems, ...joined.problems, ...words.flat()]
   if (problems.length > 0) {
     error(`Data check failed, ${problems.length} problem(s):`)
     for (const problem of problems) error(`  - ${problem}`)
