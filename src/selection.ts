@@ -2,7 +2,7 @@ import type { Pool } from './datasets/pool'
 import type { Language } from './languages'
 import type { QuizType } from './quizzes'
 import { findById } from './registry'
-import type { Source } from './sources'
+import type { Credits, Source } from './sources'
 
 /**
  * What there is to choose from, as a pure function of the registries and a state. Order of choices: learned
@@ -28,6 +28,8 @@ export interface SelectionState {
 export interface QuizChoice {
   readonly pool: Pool
   readonly quizType: QuizType<unknown>
+  /** Where the pool's data comes from, for the page's footer. */
+  readonly credits: Credits
 }
 
 export interface SourceChoice {
@@ -62,9 +64,10 @@ export function select(registries: Registries, state: SelectionState): Selection
 
   const choice = (source: Source): SourceChoice => ({
     source,
-    quizzes: quizTypes
-      .filter((quizType) => provides(source, language).some((entry) => entry.quizType === quizType.id))
-      .map((quizType) => ({ pool: { language: language.id, source: source.id, quizType: quizType.id }, quizType })),
+    quizzes: quizTypes.flatMap((quizType) => {
+      const entry = provides(source, language).find((candidate) => candidate.quizType === quizType.id)
+      return entry ? [{ pool: { language: language.id, source: source.id, quizType: quizType.id }, quizType, credits: entry.credits }] : []
+    }),
   })
   const rank = (source: Source) => (source.trust === 'trusted' ? 0 : 1)
   const sources = allSources

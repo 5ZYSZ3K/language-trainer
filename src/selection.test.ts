@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { choose, defaultPool, select, type Registries } from './selection'
 import type { Source } from './sources'
-import { testLanguage as language, testQuizType as quiz, testSource as source } from './test-support'
+import { testLanguage as language, testCredits, testQuizType as quiz, testSource as source } from './test-support'
 
 const registries = (sources: Source[], languages = ['cs', 'de'], quizTypes = ['verbs', 'nouns']): Registries => ({
   languages: languages.map(language),
@@ -100,6 +100,15 @@ describe('select: quizzes', () => {
     expect(select(r, { language: 'cs', includeOtherSources: false }).selected?.quizzes).toEqual([
       expect.objectContaining({ pool: { language: 'cs', source: 'a', quizType: 'verbs' } }),
     ])
+  })
+})
+
+describe('the credits of a quiz', () => {
+  it('are those of its own pool: of its source, language and quiz type', () => {
+    const r = registries([source('a', 'trusted', [['de', 'nouns'], ['cs', 'verbs'], ['cs', 'nouns']]), source('b', 'trusted', [['cs', 'nouns']])])
+    expect(choose(r, { language: 'cs', source: 'a', quizType: 'nouns' })?.quiz.credits).toEqual(testCredits('a', 'cs', 'nouns'))
+    expect(choose(r, { language: 'cs', source: 'b', quizType: 'nouns' })?.quiz.credits).toEqual(testCredits('b', 'cs', 'nouns'))
+    expect(choose(r, { language: 'de' })?.quiz.credits).toEqual(testCredits('a', 'de', 'nouns'))
   })
 })
 

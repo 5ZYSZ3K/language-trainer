@@ -48,6 +48,7 @@ describe('demonstrativeNounDeclension', () => {
       quizType: 'demonstrative-noun-declension',
       delivery: { kind: 'joined' },
       manual: true,
+      credits: expect.anything(),
     })
   })
 })

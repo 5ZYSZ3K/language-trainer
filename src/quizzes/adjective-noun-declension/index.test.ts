@@ -45,6 +45,7 @@ describe('adjectiveNounDeclension', () => {
       quizType: 'adjective-noun-declension',
       delivery: { kind: 'joined' },
       manual: true,
+      credits: expect.anything(),
     })
   })
 })

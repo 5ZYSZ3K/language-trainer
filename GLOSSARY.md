@@ -49,6 +49,12 @@ _Avoid_: deck, set, exercise
 All the items of one quiz type, for one language, from one source. It has a file of its own, unless it is joined.
 _Avoid_: word list, data file
 
+**Credits**:
+What the page's footer says about a pool: the sources its data comes from, how it was used, and the licence of a source
+that has one. They are the same for every item; credit for one item, such as the link to a word's dictionary entry, is
+part of the quiz.
+_Avoid_: attribution, acknowledgements
+
 **Manual dataset**:
 A dataset that no adapter makes: one written by hand (the numerals ranges), or a joined dataset.
 

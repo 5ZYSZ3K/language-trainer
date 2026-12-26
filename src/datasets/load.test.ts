@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { Source } from '../sources'
+import { testCredits } from '../test-support'
 import type { Dataset } from './dataset'
 import type { Join } from './join'
 import { loadDataset } from './load'
@@ -12,7 +13,7 @@ const sourceWith = (delivery: Source['provides'][number]['delivery']): Source =>
   name: 'Příručka',
   url: 'https://example.test/',
   trust: 'trusted',
-  provides: [{ language: 'cs', quizType: 'verb-present-tense', delivery }],
+  provides: [{ language: 'cs', quizType: 'verb-present-tense', delivery, credits: testCredits('prirucka', 'cs', 'verb-present-tense') }],
 })
 const bundled = sourceWith({ kind: 'bundled' })
 
@@ -50,7 +51,7 @@ describe('loadDataset', () => {
 
   describe('of a joined dataset', () => {
     const words = { language: 'cs', source: 'other', quizType: 'words' }
-    const other: Source = { ...bundled, id: 'other', provides: [{ language: 'cs', quizType: 'words', delivery: { kind: 'joined' }, manual: true }] }
+    const other: Source = { ...bundled, id: 'other', provides: [{ language: 'cs', quizType: 'words', delivery: { kind: 'joined' }, manual: true, credits: testCredits('other', 'cs', 'words') }] }
     /** A made-up join: the prompts of the verb dataset that a list names, in list order. */
     const wordsJoin: Join = {
       pool: words,

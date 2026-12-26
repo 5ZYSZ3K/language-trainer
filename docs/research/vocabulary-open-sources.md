@@ -173,7 +173,7 @@ datasets.
 
 ### Proposed credit text and fields
 
-`Source` in `src/sources/source.ts` already has `license` and `attribution` for the text that applies to a whole source.
+`Source` in `src/sources/source.ts` has `license` and, for each pool, `credits`: the text that applies to all of its data.
 What is missing is credit per item.
 
 | File                 | Fields per item                                                                                                       |

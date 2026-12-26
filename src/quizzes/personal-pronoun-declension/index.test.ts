@@ -44,6 +44,7 @@ describe('personalPronounDeclension', () => {
       quizType: 'personal-pronoun-declension',
       delivery: { kind: 'joined' },
       manual: true,
+      credits: expect.anything(),
     })
   })
 })

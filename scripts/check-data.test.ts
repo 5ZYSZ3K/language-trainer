@@ -4,8 +4,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { QUIZ_TYPES, type QuizType } from '../src/quizzes'
-import { SOURCES, type Source } from '../src/sources'
-import { checkData, checkJoins, checkSourceMaterial, readDataFiles, runCheckData } from './check-data'
+import { SOURCES, type Credits, type Source } from '../src/sources'
+import { checkCredits, checkData, checkJoins, checkSourceMaterial, readDataFiles, runCheckData } from './check-data'
 import { JOIN_CHECKS } from './joins'
 import type { JoinCheck } from './joins/check'
 import { WORD_CHECKS, type WordCheck } from './words/check'
@@ -23,7 +23,16 @@ const numbers: QuizType<unknown> = {
   texts: { en: { title: '', name: '', intro: '', empty: '' }, cs: { title: '', name: '', intro: '', empty: '' } },
   mount: () => ({ applyTexts: () => {} }),
 }
-const source = (id: string, provides: Source['provides']): Source => ({ id, name: id, url: `https://${id}.test/`, trust: 'trusted', provides })
+const credits: Credits = { en: ['Made up.'], cs: ['Vymyšleno.'] }
+type Provided = Source['provides'][number]
+/** A made-up source. Its datasets have the credits above, unless they come with their own. */
+const source = (id: string, provides: readonly (Omit<Provided, 'credits'> & Partial<Pick<Provided, 'credits'>>)[]): Source => ({
+  id,
+  name: id,
+  url: `https://${id}.test/`,
+  trust: 'trusted',
+  provides: provides.map((entry) => ({ credits, ...entry })),
+})
 const bundled = { kind: 'bundled' } as const
 const registries = {
   sources: [source('alpha', [{ language: 'cs', quizType: 'numbers', delivery: bundled }])],
@@ -82,7 +91,7 @@ describe('checkData', () => {
   })
 
   it('wants the notice of a source with a licence beside its datasets, and takes it for no dataset', () => {
-    const licensed = { ...registries, sources: registries.sources.map((alpha) => ({ ...alpha, license: { name: 'CC BY-SA 4.0' } })) }
+    const licensed = { ...registries, sources: registries.sources.map((alpha) => ({ ...alpha, license: { name: 'CC BY-SA 4.0', url: 'https://licence.test/' } })) }
     const files = { [OK_PATH]: file([{ n: 1 }]), 'cs/alpha/LICENSE.md': 'where it comes from' }
     expect(run(files, licensed)).toEqual({ problems: [], items: 1 })
     expect(run({ [OK_PATH]: file([{ n: 1 }]) }, licensed).problems).toEqual(['data/cs/alpha/LICENSE.md: missing, but the data of alpha is under CC BY-SA 4.0, which asks for a notice'])
@@ -166,6 +175,70 @@ describe('checkData', () => {
     const regs = { ...registries, sources: [source('alpha', [{ language: 'cs', quizType: 'words', delivery: bundled }])] }
     const text = run({ 'cs/alpha/words.json': file([{ n: 1 }], { quizType: 'words' }) }, regs).problems.join('\n')
     expect(text).toMatch(/words\.json.*quiz type "words" is not registered/)
+  })
+})
+
+describe('checkCredits', () => {
+  /** The problems of a source `alpha` whose one dataset has these credits. */
+  const check = (given: unknown, more: Partial<Source> = {}) =>
+    checkCredits([{ ...source('alpha', [{ language: 'cs', quizType: 'numbers', delivery: bundled, credits: given as Credits }]), ...more }], [])
+
+  it('has no problems when every pool has its credits in every UI language', () => {
+    expect(check(credits)).toEqual([])
+  })
+
+  it('reports a pool without credits', () => {
+    expect(check(undefined)).toEqual(['cs/alpha/numbers: has no credits'])
+  })
+
+  it('reports a UI language that the credits lack, or have no text in', () => {
+    expect(check({ en: credits.en })).toEqual(['cs/alpha/numbers: has no credits in the UI language cs'])
+    expect(check({ en: [], cs: [' ', { text: '', url: 'https://alpha.test/' }] })).toEqual([
+      'cs/alpha/numbers: has no credits in the UI language en',
+      'cs/alpha/numbers: has no credits in the UI language cs',
+    ])
+  })
+
+  describe('of a source with a licence', () => {
+    const license = { name: 'CC BY-SA 4.0', url: 'https://licence.test/' }
+    const alpha = { text: 'Alpha', url: 'https://alpha.test/' }
+    const licence = { text: 'CC BY-SA 4.0', url: 'https://licence.test/' }
+    const full = ['From ', alpha, ', ', licence, '.']
+
+    it('has no problems when the credits link the source, and name and link its licence, in every UI language', () => {
+      expect(check({ en: full, cs: full }, { license })).toEqual([])
+    })
+
+    it('reports a licence that is not named, or named but not linked, in a UI language', () => {
+      const problem = 'cs/alpha/numbers: the credits in the UI language cs do not name and link CC BY-SA 4.0, the licence of alpha'
+      for (const cs of [['Z ', alpha], ['Z ', alpha, ', CC BY-SA 4.0'], ['Z ', alpha, ', ', { ...licence, text: 'licence' }], ['Z ', alpha, ', ', { ...licence, url: 'https://other.test/' }]]) {
+        expect(check({ en: full, cs }, { license }), JSON.stringify(cs)).toEqual([problem])
+      }
+    })
+
+    it('reports a source that is not linked in a UI language', () => {
+      expect(check({ en: ['From Alpha, ', licence], cs: full }, { license })).toEqual(['cs/alpha/numbers: the credits in the UI language en do not link alpha, whose data is under CC BY-SA 4.0'])
+    })
+
+    it('reports a source whose link has no text, so that nothing shows it', () => {
+      expect(check({ en: ['From ', { ...alpha, text: ' ' }, ', ', licence], cs: full }, { license })).toEqual([
+        'cs/alpha/numbers: the credits in the UI language en do not link alpha, whose data is under CC BY-SA 4.0',
+      ])
+    })
+
+    it('reports a joined dataset that is made from its data and does not credit it', () => {
+      const pool = { language: 'cs', source: 'beta', quizType: 'numbers' }
+      const joins = [{ pool, datasets: [{ ...pool, source: 'alpha' }], lists: [], make: () => [] }]
+      const sources = (given: Credits) => [
+        { ...source('alpha', []), license },
+        source('beta', [{ language: 'cs', quizType: 'numbers', delivery: { kind: 'joined' }, credits: given }]),
+      ]
+      expect(checkCredits(sources({ en: full, cs: full }), joins)).toEqual([])
+      expect(checkCredits(sources({ en: full, cs: credits.cs }), joins)).toEqual([
+        'cs/beta/numbers: the credits in the UI language cs do not link alpha, whose data is under CC BY-SA 4.0',
+        'cs/beta/numbers: the credits in the UI language cs do not name and link CC BY-SA 4.0, the licence of alpha',
+      ])
+    })
   })
 })
 
@@ -392,6 +465,18 @@ describe('runCheckData', () => {
         'err   - cs/beta/numbers cannot be joined: "x" is not a number',
       ],
     })
+  })
+
+  it('lists the problems of the credits, those of a joined dataset by what its join reads too', async () => {
+    await withList('[1]')
+    const { sources, quizTypes } = joined('numbers')
+    const license = { name: 'CC0', url: 'https://licence.test/' }
+    const reading: JoinCheck = { ...numbersCheck, join: { ...numbersCheck.join, datasets: [{ language: 'cs', source: 'alpha', quizType: 'numbers' }] } }
+    await repository({ 'data/cs/alpha/LICENSE.md': 'where it comes from' })
+    const { code, lines } = await run([reading], { sources: sources.map((entry) => (entry.id === 'alpha' ? { ...entry, license } : entry)), quizTypes })
+    expect(code).toBe(1)
+    expect(lines).toContain('err   - cs/alpha/numbers: the credits in the UI language en do not link alpha, whose data is under CC0')
+    expect(lines).toContain('err   - cs/beta/numbers: the credits in the UI language en do not link alpha, whose data is under CC0')
   })
 
   it('lists the problems of the checks of the word quizzes, which read the data and their own lists', async () => {

@@ -1,4 +1,36 @@
-import type { Source } from './source'
+import type { Credits, Source } from './source'
+
+const url = 'https://cs.wiktionary.org/'
+const license = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }
+const licenceLink = { text: license.name, url: license.url }
+
+/** The English Wiktionary is no source of its own: only the verbs' aspect partners come from it, under the same licence. */
+const englishUrl = 'https://en.wiktionary.org/'
+
+const definitionsCredits: Credits = {
+  en: [
+    'The definitions were taken from ',
+    { text: 'Wikislovník', url },
+    ', ',
+    licenceLink,
+    ': selected, shortened, and with words blanked. The aspect partners were taken from the ',
+    { text: 'English Wiktionary', url: englishUrl },
+    ', ',
+    licenceLink,
+    '.',
+  ],
+  cs: [
+    'Definice byly převzaty z ',
+    { text: 'Wikislovníku', url },
+    ', ',
+    licenceLink,
+    ': jsou vybrané, zkrácené a některá slova jsou v nich vynechaná. Vidové protějšky byly převzaty z ',
+    { text: 'anglického Wikislovníku', url: englishUrl },
+    ', ',
+    licenceLink,
+    '.',
+  ],
+}
 
 /**
  * The Czech Wiktionary, which anyone may edit: hence `unverified`. No adapter fetches its pages: a command makes its
@@ -7,8 +39,8 @@ import type { Source } from './source'
 export const wiktionary: Source = {
   id: 'wiktionary',
   name: 'Wikislovník',
-  url: 'https://cs.wiktionary.org/',
+  url,
   trust: 'unverified',
-  license: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-  provides: [{ language: 'cs', quizType: 'word-from-definitions', delivery: { kind: 'bundled' }, manual: true }],
+  license,
+  provides: [{ language: 'cs', quizType: 'word-from-definitions', delivery: { kind: 'bundled' }, manual: true, credits: definitionsCredits }],
 }
