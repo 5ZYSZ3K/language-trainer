@@ -909,8 +909,8 @@ src/
                (answer-line.ts), letter tiles, typing shortcuts on inputs, the line to go to a word, the
                click outside a dialog that closes it, the guard against stray double-clicks (double-click.ts), the
                element look-up and the link to another site (dom.ts)
-  app/         shell.ts: header, menu, what the header's buttons open (the notice, the info, the scores), status line
-               (thin DOM, not unit tested, as are popover.ts, which places those and returns the focus, and icons.ts);
+  app/         shell.ts: header, menu, what the header's buttons open (the notice, the info, the scores), status line,
+               the footer with the credits (thin DOM, not unit tested, as are popover.ts, which places those and returns the focus, and icons.ts);
                menu.ts: what the menu offers (pure, tested); pool-choice.ts: the saved choice of pool
   config.ts    repository coordinates
   main.ts      wiring: storage, UI language, the registries, mount
@@ -926,7 +926,7 @@ scraper/       build-time only, never shipped
                       noha, manzel and bratr with invented texts in place of the site's, the others trimmed to the
                       entry (so their footnote markers lead to articles that are not in them)
 scripts/       check-data.ts: validates data/ and source-material/ before every build, and checks the
-               inputs of every join and the items it makes; publish-pages.ts: commits dist/ to the local gh-pages branch
+               credits of every pool, the inputs of every join and the items it makes; publish-pages.ts: commits dist/ to the local gh-pages branch
                (tested against a temporary repo); registry.test.ts: checks the registries and the scraper's adapters against
                each other; report-sentences.ts: the report of the sentence quizzes (`npm run report:cs:sentences`), its three
                parts and what `--prune` makes of the adjective list (pure, tested), and the command, which with
