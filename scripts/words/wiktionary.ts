@@ -1,6 +1,6 @@
 /** What the two Wiktionary exports say, as wiktextract writes them: the parts that the word quizzes read. */
 import { isRecord } from '../../src/core/is-record'
-import { OUT_OF_USE, type OutOfUse } from '../../src/quizzes/word-from-definitions/items'
+import { OUT_OF_USE, type OutOfUse } from '../../src/quizzes/word/out-of-use'
 import { particleOf, withoutParticle } from '../../src/quizzes/word/particles.cs'
 import type { PartOfSpeech } from '../../src/quizzes/word/word-facts'
 import { soundsOf } from './word-family.cs'

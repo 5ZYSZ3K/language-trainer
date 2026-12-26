@@ -22,7 +22,7 @@ export const entry = (
 })
 
 /** A few word families, with the forms and related words their entries list. */
-export const FAMILIES: ExportEntry[] = [
+const FAMILIES: ExportEntry[] = [
   entry('hráč', 'noun', { forms: ['hráči', 'hráče'], related: ['hra', 'hrát', 'spoluhráč', 'být na tahu'] }),
   entry('hra', 'noun', { forms: ['hry', 'hru'] }),
   entry('hrát', 'verb', { forms: ['hraje', 'hrajíc[transgressive]', 'hrán[participle,passive]'] }),

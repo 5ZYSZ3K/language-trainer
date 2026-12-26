@@ -981,7 +981,7 @@ src/
                the round with its one try, the filter, and `rightAnswers` and `nearAnswer`, which a quiz overrides to
                take more than the dictionary form, or to recognise more near answers), all pure and tested, the texts both have (texts.ts, joined with the
                quiz's own), and the DOM that draws the page around the quiz's own view (word-mount.ts,
-               filter-dialog.ts)
+               filter-dialog.ts), and the ways a meaning or a form can be out of use (out-of-use.ts)
   datasets/    the pool (language, source, quiz type), the dataset file's envelope, what a join and a join file are (join.ts), the
                joins (registry in joins.ts) and the loader, which imports a dataset's file or runs its join (load.ts)
   registry.ts  findById(): how anything looks up an entry of a registry by its id
@@ -1102,8 +1102,8 @@ příručka's two datasets, named after their quizzes, are an exception and not 
     and `quizzesOf` makes the quiz's items through the check of its join;
   - `words/review.ts`: `MadeQuizzes`, the counts (`countsByQuiz`) and the quiz's part of the report (`reviewOf`);
   - `make-word-quizzes.ts`: any further list or export the quiz needs, and the words that the export has no entry of;
-  - `words/check.ts`: the files with the mark of the changes, the words that a quiz asks, and whether the items follow the
-    changes;
+  - `words/check.ts`: the files with the mark of the changes, the words that a quiz has a clue for, and whether the items follow
+    the changes;
   - `words/changes.ts`, if the quiz has exclusions or other changes of its own: `WordChanges`, what an entry must be
     (`ENTRIES`), the mark (`changesMark`) and the list of the quiz's own exclusions (`ChangedQuiz`, `EXCLUDED_ALONE`).
 - **A category** (see the glossary). Add its id to `CATEGORIES` (`src/quizzes/sentence/categories.ts`) and its row to

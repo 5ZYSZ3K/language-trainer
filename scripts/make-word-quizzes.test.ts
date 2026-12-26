@@ -147,7 +147,7 @@ describe('the command that makes the data of the word quizzes', () => {
     }
     await refused({ excludedFromSentences: ['koupiti'] }, 'excludedFromSentences: koupiti is not a word of the vocabulary')
     await refused({ excludedSentences: [99] }, 'excludedSentences: no word would have the sentence 99')
-    await refused({ synonyms: [{ word: 'být', add: ['existovat'] }] }, 'synonyms: být is not a word that a word quiz asks')
+    await refused({ synonyms: [{ word: 'být', add: ['existovat'] }] }, 'synonyms: být is not a word that a word quiz has')
 
     await put(CHANGES, '{')
     expect(await run()).toMatchObject({ code: 1, said: ['Nothing written, 1 problem(s):', `  - ${CHANGES}: not valid JSON`] })

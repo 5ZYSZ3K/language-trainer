@@ -21,7 +21,7 @@ describe('the check of words from definitions', () => {
   })
 
   it('refuses a word that has no facts, but not one with facts that has no meanings', () => {
-    expect(check({ facts: [factsOf(kout)] }).problems).toEqual([`${FACTS} has no facts of "maminka", which ${DEFINITIONS} asks`])
+    expect(check({ facts: [factsOf(kout)] }).problems).toEqual([`${FACTS} has no facts of "maminka", which ${DEFINITIONS} has`])
     expect(check({ definitions: [meaningsOf(kout)] })).toEqual({ items: [kout], problems: [], warnings: [] })
   })
 

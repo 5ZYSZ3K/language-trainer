@@ -1,7 +1,7 @@
 import { joinFileKey, type Join, type JoinFile } from '../../datasets/join'
 import type { Pool } from '../../datasets/pool'
 import type { WordFacts } from '../word/word-facts'
-import { factsByWord, factsOfAsked, WORD_FACTS } from '../word/word-facts.cs'
+import { factsByWord, factsOfWord, WORD_FACTS } from '../word/word-facts.cs'
 import type { SentenceWord } from './items'
 
 export const CZECH_WORDS_FROM_SENTENCES: Pool = { language: 'cs', source: 'tatoeba', quizType: 'word-from-sentences' }
@@ -30,7 +30,7 @@ export const czechWordsFromSentences: Join = {
     const others = new Map((inputs.datasets[joinFileKey(OTHER_FORMS)] as readonly OtherForms[]).map(({ prompt, forms }) => [prompt, forms]))
     const formsOf = (word: string) => facts.get(word)?.forms ?? others.get(word) ?? []
     return (inputs.datasets[joinFileKey(EXAMPLE_SENTENCES)] as readonly WordSentences[]).map(({ prompt, sentences }) => {
-      const word = factsOfAsked(prompt, facts)
+      const word = factsOfWord(prompt, facts)
       const known = [...word.synonyms, ...word.aspectPartners].map((other) => [other, formsOf(other)] as const).filter(([, forms]) => forms.length > 0)
       return { ...word, synonymAndPartnerForms: Object.fromEntries(known), sentences }
     })

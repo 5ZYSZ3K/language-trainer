@@ -1,11 +1,8 @@
 import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
 import { formsInText, isFormOf, wordsFound, type TextRange } from '../word/blank'
+import { OUT_OF_USE, type OutOfUse } from '../word/out-of-use'
 import { wordFactsProblems, type PartOfSpeech, type WordFacts } from '../word/word-facts'
-
-/** What a source may say of a meaning that is out of use, in the order the page shows them. The ids are neutral. */
-export const OUT_OF_USE = ['obsolete', 'archaic', 'dated', 'rare', 'dialectal', 'regional'] as const
-export type OutOfUse = (typeof OUT_OF_USE)[number]
 
 /** One meaning of a word, as the source has it. The page finds the parts that give the word away (see `blanksIn`). */
 export interface Meaning {

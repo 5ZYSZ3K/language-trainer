@@ -11,9 +11,9 @@ export const WORD_FACTS: JoinFile = { language: 'cs', source: 'wiktionary', file
 export const factsByWord = ({ datasets }: JoinInputs): ReadonlyMap<string, WordFacts> =>
   new Map((datasets[joinFileKey(WORD_FACTS)] as readonly WordFacts[]).map((facts) => [facts.prompt, facts]))
 
-/** The facts of a word that a quiz asks. */
-export function factsOfAsked(prompt: string, facts: ReadonlyMap<string, WordFacts>): WordFacts {
+/** The facts of a word that a quiz has a clue for. */
+export function factsOfWord(prompt: string, facts: ReadonlyMap<string, WordFacts>): WordFacts {
   const found = facts.get(prompt)
-  if (!found) throw new Error(`"${prompt}" is asked, but has no facts`)
+  if (!found) throw new Error(`"${prompt}" has no facts`)
   return found
 }

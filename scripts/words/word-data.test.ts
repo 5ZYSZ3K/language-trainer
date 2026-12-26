@@ -50,7 +50,7 @@ describe('the data of the word quizzes', () => {
     const { data, unmatched } = make({ changes: { synonyms } })
     expect(unmatched).toEqual([])
     expect(data.facts).toMatchObject([{ synonyms: ['roh', 'kraj'] }, { synonyms: ['auto', 'kára', 'povoz'] }, {}])
-    expect(make({ changes: { synonyms: [{ word: 'taxík', add: ['vůz'] }] } }).unmatched).toEqual(['synonyms: taxík is not a word that a word quiz asks'])
+    expect(make({ changes: { synonyms: [{ word: 'taxík', add: ['vůz'] }] } }).unmatched).toEqual(['synonyms: taxík is not a word that a word quiz has'])
   })
 
   it('reports the changes of both quizzes that match nothing, each once', () => {

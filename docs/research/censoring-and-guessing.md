@@ -9,6 +9,9 @@ guessed. This tests both, and a third option between them.
 The owner chose the recommended option on 2026-12-25: only the answer's own forms are censored, and the ten words not
 found with Forms are excluded. The rest of the note describes the state before that, at `a0a3f32`.
 
+Since #73 the page finds the blanks, no meaning is dropped for having fewer than two content words, and
+`scripts/words/censor.ts` is gone: see *Words from definitions* in the README.
+
 ## Outcome
 
 - **The suspicion is right.** 65 words of the 1,890 were not found once in nine guesses, and 62 of those were found by at
@@ -128,6 +131,9 @@ these are near misses rather than impossible: six of the ten had a near answer a
 - The definitions, forms and relations: the Czech Wiktionary export of
   [kaikki.org](https://kaikki.org/cswiktionary/raw-wiktextract-data.jsonl.gz), as of 2026-12-24.
 - Today's rule: `scripts/words/censor.ts`, `scripts/words/word-family.cs.ts` and `scripts/words/definitions.ts`, at `a0a3f32`.
+
+Since #73 the page finds the blanks, no meaning is dropped for having fewer than two content words, and
+`scripts/words/censor.ts` is gone: see *Words from definitions* in the README.
 - The rules as decided: [#52](https://github.com/5ZYSZ3K/language-trainer/issues/52).
 - The earlier blind test, on 120 words whose definitions held no relative of the answer:
   [Openly licensed sources for vocabulary quizzes](vocabulary-open-sources.md), "Do the clues point to one word?". It gave

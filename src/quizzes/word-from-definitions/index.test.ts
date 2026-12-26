@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { UI_LANGUAGES } from '../../i18n'
 import { uiTexts } from '../../ui'
 import { QUIZ_TYPES } from '../index'
+import { OUT_OF_USE } from '../word/out-of-use'
 import { wordFromDefinitions, wordFromDefinitionsContract } from './index'
-import { OUT_OF_USE } from './items'
 
 describe('wordFromDefinitions', () => {
   it('has the permanent id word-from-definitions, which names its data file and its scores', () => {

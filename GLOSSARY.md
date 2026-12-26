@@ -357,8 +357,7 @@ What a round of a word quiz shows in place of the word: its meanings, or three o
 _Avoid_: hint, prompt
 
 **Meaning**:
-One numbered sense of a word in Wikislovník, with its part of speech and the text of its definition. The data has every
-one; the quiz leaves out one that is nothing but blanks.
+One numbered sense of a word in Wikislovník, with its part of speech and the text of its definition.
 _Avoid_: sense, definition (that is the meaning's text)
 
 **Out of use**:

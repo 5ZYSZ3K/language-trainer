@@ -1,6 +1,6 @@
 import { joinFileKey, type Join, type JoinFile } from '../../datasets/join'
 import type { Pool } from '../../datasets/pool'
-import { factsByWord, factsOfAsked, WORD_FACTS } from '../word/word-facts.cs'
+import { factsByWord, factsOfWord, WORD_FACTS } from '../word/word-facts.cs'
 import { PARTS_OF_SPEECH } from '../word/word-facts'
 import { meaningsToShow, type DefinedWord } from './items'
 
@@ -25,7 +25,7 @@ export const czechWordsFromDefinitions: Join = {
   make(inputs): DefinedWord[] {
     const facts = factsByWord(inputs)
     return (inputs.datasets[joinFileKey(DEFINITIONS)] as readonly WordDefinitions[]).flatMap(({ prompt, meanings: all }) => {
-      const word = factsOfAsked(prompt, facts)
+      const word = factsOfWord(prompt, facts)
       const meanings = meaningsToShow(word, all)
       const partsOfSpeech = PARTS_OF_SPEECH.filter((part) => meanings.some(({ partOfSpeech }) => partOfSpeech === part))
       return meanings.length > 0 ? [{ ...word, partsOfSpeech, meanings }] : []

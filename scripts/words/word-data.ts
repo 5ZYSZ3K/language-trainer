@@ -43,9 +43,9 @@ export function makeWordData(sources: WordSources): WordData {
   const sentences = makeExampleSentences(sources)
 
   const vocabulary = new Set(sources.words)
-  const asked = new Set([...definitions.items, ...sentences.items].map(({ prompt }) => prompt))
+  const used = new Set([...definitions.items, ...sentences.items].map(({ prompt }) => prompt))
   const addedSynonyms = new Map(changes.synonyms.map(({ word, add }) => [word, add]))
-  const facts = [...vocabulary].filter((word) => asked.has(word)).map((word) => factsOf(word, { dictionary, aspectPartnersOf, addedSynonyms: addedSynonyms.get(word) ?? [] }))
+  const facts = [...vocabulary].filter((word) => used.has(word)).map((word) => factsOf(word, { dictionary, aspectPartnersOf, addedSynonyms: addedSynonyms.get(word) ?? [] }))
 
   return {
     facts,
@@ -55,7 +55,7 @@ export function makeWordData(sources: WordSources): WordData {
     leftOut: { definitions: definitions.leftOut, sentences: sentences.leftOut },
     unmatched: [
       ...outsideVocabulary({ excludedWords: changes.excludedWords, synonyms: [...addedSynonyms.keys()] }, vocabulary),
-      ...[...addedSynonyms.keys()].filter((word) => vocabulary.has(word) && !asked.has(word)).map((word) => `synonyms: ${word} is not a word that a word quiz asks`),
+      ...[...addedSynonyms.keys()].filter((word) => vocabulary.has(word) && !used.has(word)).map((word) => `synonyms: ${word} is not a word that a word quiz has`),
       ...definitions.unmatched,
       ...sentences.unmatched,
     ],

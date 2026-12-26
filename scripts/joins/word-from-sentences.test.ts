@@ -24,7 +24,7 @@ describe('the check of words from sentences', () => {
   })
 
   it('refuses a word with sentences that has no facts, but not one with facts that has no sentences', () => {
-    expect(check({ facts: [auto, factsOf(vůz)] }).problems).toEqual([`${FACTS} has no facts of "bát se", which data/cs/tatoeba/example-sentences.json asks`])
+    expect(check({ facts: [auto, factsOf(vůz)] }).problems).toEqual([`${FACTS} has no facts of "bát se", which data/cs/tatoeba/example-sentences.json has`])
   })
 
   it('refuses a word given twice in a file, or in the facts and the other forms, and an item without one', () => {
