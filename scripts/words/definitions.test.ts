@@ -5,7 +5,7 @@ import { makeDefinedWords } from './definitions'
 import { entry, FAMILIES } from './test-support'
 import { aspectPartnersOf, dictionaryOf, type AspectEntry, type ExportEntry } from './wiktionary'
 
-const NO_CHANGES: WordChanges = { excludedWords: [], excludedMeanings: [], excludedSentences: [], censoring: [], synonyms: [] }
+const NO_CHANGES: WordChanges = { excludedWords: [], excludedFromDefinitions: [], excludedFromSentences: [], excludedMeanings: [], excludedSentences: [], censoring: [], synonyms: [] }
 
 function make(words: string[], entries: ExportEntry[], { changes = {}, english = [] }: { changes?: Partial<WordChanges>; english?: AspectEntry[] } = {}) {
   const made = makeDefinedWords({ words, dictionary: dictionaryOf(entries), aspectPartnersOf: aspectPartnersOf(english), changes: { ...NO_CHANGES, ...changes } })
@@ -172,5 +172,17 @@ describe('the changes written by hand', () => {
       'censoring: no definition of pošta has the word dopis',
       'synonyms: matka is not a word that the quiz asks',
     ])
+  })
+
+  it('may leave out a word of this quiz alone, and one that matches nothing is reported; words from sentences has its own', () => {
+    const changes = { excludedFromDefinitions: ['kout', 'koud'], excludedFromSentences: ['pošta', 'pošda'] }
+    const { items, leftOut, unmatched } = make(['kout', 'pošta'], [...kout, entry('pošta', 'noun', { senses: ['budova se službami'] })], { changes })
+    expect(items.map(({ prompt }) => prompt)).toEqual(['pošta'])
+    expect(leftOut).toEqual([{ word: 'kout', reason: 'excluded' }])
+    expect(unmatched).toEqual(['excludedFromDefinitions: koud is not a word of the vocabulary'])
+  })
+
+  it('may give synonyms to a word of words from sentences alone', () => {
+    expect(make(['kout'], kout, { changes: { excludedFromDefinitions: ['kout'], synonyms: [{ word: 'kout', add: ['kovat'] }] } }).unmatched).toEqual([])
   })
 })

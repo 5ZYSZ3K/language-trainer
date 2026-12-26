@@ -5,7 +5,7 @@ import { CZECH_ADJECTIVE_LIST, CZECH_NOUN_LIST, CZECH_NOUNS, CZECH_VERBS } from 
 import { advokátEntry, dítěEntry, governingVerbs, sentenceInputs } from '../../src/quizzes/sentence/test-support'
 import { JOIN_CHECKS } from './index'
 
-// The checks as check-data runs them: each with its own quiz's contract and its own table or generator. What they
+// The checks of the sentence quizzes as check-data runs them: each with its own quiz's contract and its own table or generator. What they
 // share is tested with sentence.ts, and what each adds with its own module.
 
 // The Czech joins read the governing verbs from their module, not from their inputs, so the tests stand in for it.
@@ -19,7 +19,7 @@ afterEach(() => {
   module.verbs = []
 })
 
-describe.each(JOIN_CHECKS.map((entry) => ({ quizType: entry.join.pool.quizType, check: entry.check })))('the registered check of $quizType', ({ check }) => {
+describe.each(JOIN_CHECKS.filter((entry) => entry.join.lists.includes(CZECH_NOUN_LIST)).map((entry) => ({ quizType: entry.join.pool.quizType, check: entry.check })))('the registered check of $quizType', ({ check }) => {
   /** What it gives for the small inputs of the joins' tests, with this noun list and these governing verbs. */
   const run = (nounList: unknown[] = [advokátEntry, dítěEntry], verbs: readonly GoverningVerb[] = governingVerbs) => {
     module.verbs = verbs

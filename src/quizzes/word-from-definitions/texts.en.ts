@@ -8,7 +8,6 @@ export const en = {
   'clue.showAll': 'Show all',
   'clue.showFewer': 'Show fewer',
   'near.other-form': '“{word}” is the right word, but the dictionary form is wanted.',
-  'result.entry': 'Open the word’s entry',
 }
 
 export type DefinitionsTextKey = keyof typeof en

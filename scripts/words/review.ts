@@ -1,7 +1,9 @@
-/** The report for the owner's review of words from definitions: counts by reason, and random items to read. */
+/** The reports for the owner's review of the word quizzes: counts by reason, and random items to read. */
 import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
 import { withBlanks } from '../../src/quizzes/word/blank'
-import { LEFT_OUT_REASONS, type LeftOutReason, type MadeWords } from './definitions'
+import { SHOWN_SENTENCES, type SentenceWord } from '../../src/quizzes/word-from-sentences/items'
+import { LEFT_OUT_REASONS, type MadeWords } from './definitions'
+import { SENTENCES_LEFT_OUT_REASONS, type MadeSentenceWords } from './sentences'
 
 const REVIEWED = 50
 /** Fixed, so that nobody picks the items: the same data gives the same ones. */
@@ -25,15 +27,18 @@ export function drawItems<Item>(items: readonly Item[], count = REVIEWED, seed =
   return Array.from({ length: Math.min(count, left.length) }, () => left.splice(Math.floor(random() * left.length), 1)[0]!)
 }
 
-/** How many words are kept, and left out for each reason. */
-export function countLines({ items, leftOut }: MadeWords): { readonly what: string; readonly words: number }[] {
-  const reasons = Object.keys(LEFT_OUT_REASONS) as LeftOutReason[]
-  return [
-    { what: 'kept', words: items.length },
-    ...reasons.map((reason) => ({ what: `left out: ${LEFT_OUT_REASONS[reason]}`, words: leftOut.filter((word) => word.reason === reason).length })),
-    { what: 'all', words: items.length + leftOut.length },
-  ]
+/** A run's words: those kept, and those left out, each with the id of its reason. */
+interface Counted {
+  readonly items: readonly unknown[]
+  readonly leftOut: readonly { readonly reason: string }[]
 }
+
+/** How many words are kept, and left out for each of `reasons`, which says what each id means. */
+export const countsOf = ({ items, leftOut }: Counted, reasons: Readonly<Record<string, string>>): { readonly what: string; readonly words: number }[] => [
+  { what: 'kept', words: items.length },
+  ...Object.entries(reasons).map(([id, reason]) => ({ what: `left out: ${reason}`, words: leftOut.filter((word) => word.reason === id).length })),
+  { what: 'all', words: items.length + leftOut.length },
+]
 
 /** `text` as the cell of a Markdown table shows it literally, blanks and pipes included. */
 const cell = (text: string): string => text.replace(/[\\|_*`~<>[\]]/g, '\\$&')
@@ -44,19 +49,27 @@ const numbered = (meanings: readonly Meaning[], textOf: (meaning: Meaning) => st
 const row = ({ prompt, sourceUrl, meanings }: DefinedWord): string =>
   `| [${cell(prompt)}](${sourceUrl}) | ${numbered(meanings, ({ text, censored }) => withBlanks(text, censored))} | ${numbered(meanings, ({ note, text }) => (note ? `${note} ${text}` : text))} |`
 
-/** The report as Markdown: the counts, then the table of the items drawn. */
-export function reviewOf(made: MadeWords): string {
-  const drawn = drawItems(made.items)
-  return [
+/** The report on words from definitions as Markdown: the counts, then the table of the items drawn. */
+export const reviewOf = (made: MadeWords): string => report(countsOf(made, LEFT_OUT_REASONS), ['Word', 'As shown', 'In full'], drawItems(made.items).map(row))
+
+/** The report on words from sentences: the counts, then the table of the words drawn, each with three of its sentences, drawn too. */
+export function sentencesReviewOf(made: MadeSentenceWords): string {
+  const sentencesOf = ({ sentences }: SentenceWord, i: number) =>
+    drawItems(sentences, SHOWN_SENTENCES, SEED + i).map(({ id, text }) => `[${id}](https://tatoeba.org/en/sentences/show/${id}) ${cell(text)}`)
+  const rows = drawItems(made.items).map((item, i) => `| [${cell(item.prompt)}](${item.sourceUrl}) | ${sentencesOf(item, i).join('<br>')} |`)
+  return report(countsOf(made, SENTENCES_LEFT_OUT_REASONS), ['Word', 'Three of its sentences'], rows)
+}
+
+const report = (counts: ReturnType<typeof countsOf>, columns: readonly string[], rows: readonly string[]): string =>
+  [
     '| Words | |',
     '| --- | ---: |',
-    ...countLines(made).map(({ what, words }) => `| ${what} | ${words} |`),
+    ...counts.map(({ what, words }) => `| ${what} | ${words} |`),
     '',
-    `${drawn.length} random items (seed ${SEED}):`,
+    `${rows.length} random items (seed ${SEED}):`,
     '',
-    '| Word | As shown | In full |',
-    '| --- | --- | --- |',
-    ...drawn.map(row),
+    `| ${columns.join(' | ')} |`,
+    `| ${columns.map(() => '---').join(' | ')} |`,
+    ...rows,
     '',
   ].join('\n')
-}

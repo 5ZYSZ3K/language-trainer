@@ -8,6 +8,7 @@ export const en = {
 
   'input.label': 'Your answer',
   'answer.label': 'Correct word:',
+  'result.entry': 'Open the word’s entry',
   nothing: 'The current filters leave nothing to ask for.',
   next: 'Next word',
 

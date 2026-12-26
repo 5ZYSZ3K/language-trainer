@@ -1,11 +1,11 @@
 /** Makes the items of words from definitions: which words and meanings are kept, and what of each is censored. */
 import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
-import { withoutParticle } from '../../src/quizzes/word/particles.cs'
 import { PARTS_OF_SPEECH } from '../../src/quizzes/word/word-facts'
 import { censor, formsOfAnswer, wordsIn, type Corrections } from './censor'
-import { isMeaning, type WordChanges } from './changes'
+import { excludedFrom, isMeaning, type WordChanges } from './changes'
+import { factsOf, readEntriesOf } from './facts'
 import { FUNCTION_WORDS } from './word-family.cs'
-import { formsIn, isOutOfUse, isVariant, partOfSpeech, variantsIn, wordsNamed, type Dictionary, type ExportEntry } from './wiktionary'
+import { isOutOfUse, namesForm, partOfSpeech, type Dictionary, type ExportEntry } from './wiktionary'
 
 /** How many content words a meaning must have left to be a clue. */
 const ENOUGH_WORDS = 2
@@ -47,35 +47,20 @@ export function makeDefinedWords({ words, dictionary, aspectPartnersOf, changes 
       leftOut.push({ word, reason: 'excluded' })
       continue
     }
-    const entries = dictionary.entriesOf(word).filter((entry) => partOfSpeech(entry) !== undefined)
+    const entries = readEntriesOf(word, dictionary)
     const meanings = meaningsOf(word, entries, dictionary, applied)
     if (typeof meanings === 'string') {
       leftOut.push({ word, reason: meanings })
       continue
     }
-    const others = (list: readonly string[]) => [...new Set(list)].filter((other) => other !== word)
-    const plain = withoutParticle(word)
+    const partsOfSpeech = PARTS_OF_SPEECH.filter((part) => meanings.some((meaning) => meaning.partOfSpeech === part))
     items.push({
-      prompt: word,
-      sourceUrl: `https://cs.wiktionary.org/wiki/${encodeURIComponent(word.replace(/ /g, '_'))}`,
-      partsOfSpeech: PARTS_OF_SPEECH.filter((part) => meanings.some((meaning) => meaning.partOfSpeech === part)),
-      forms: others(entries.flatMap((entry) => formsIn(entry, (form) => !isOutOfUse(form) && !isVariant(form)))).filter((form) => form !== plain),
-      synonyms: others([...entries.flatMap((entry) => [...synonymsIn(entry, dictionary), ...variantsIn(entry)]), ...applied.takeSynonyms(word)]),
-      aspectPartners: others(aspectPartnersOf(word)),
+      ...factsOf(word, entries, partsOfSpeech, { dictionary, aspectPartnersOf, addedSynonyms: applied.takeSynonyms(word) }),
       meanings,
     })
   }
   return { items, leftOut, unmatched: applied.unmatched() }
 }
-
-/**
- * The synonyms an entry lists. The export breaks some phrases into words (`neříkat pravdu` under `lhát`); a piece is
- * recognised only where a verb's synonym has entries, but none as a verb.
- */
-const synonymsIn = (entry: ExportEntry, dictionary: Dictionary): string[] =>
-  (entry.synonyms ?? [])
-    .flatMap(({ word }) => wordsNamed(word))
-    .filter((word) => entry.pos !== 'verb' || word.includes(' ') || dictionary.entriesOf(word).length === 0 || dictionary.entriesOf(word).some(({ pos }) => pos === 'verb'))
 
 /** The meanings to ask `word` by, or why there are none. */
 function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, changes: AppliedChanges): Meaning[] | LeftOutReason {
@@ -92,7 +77,7 @@ function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: D
   for (const entry of entries) {
     for (const sense of entry.senses ?? []) {
       const definition = cleanDefinition(sense.glosses?.join(' ') ?? '')
-      if (!/\p{L}/u.test(definition) || (sense.form_of?.length ?? 0) > 0 || INFLECTION.test(definition)) continue
+      if (!/\p{L}/u.test(definition) || namesForm(sense)) continue
       if (isOutOfUse(sense) || LEADING_OLD_LABEL.test(definition)) {
         lost('outOfUse')
         continue
@@ -113,10 +98,6 @@ function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: D
   }
   return meanings.length > 0 ? meanings : reason
 }
-
-/** A definition that only says which form of which word this is; most of them, but not all, are tagged so. */
-const INFLECTION =
-  /^((první|druhá|třetí) osoba|nominativ|genitiv|dativ|akuzativ|vokativ|lokál|instrumentál) (singuláru|plurálu|jednotného|množného)|^(příčestí|přechodník) .*slovesa /
 
 /** A label in brackets at the start that says what a tag otherwise does. */
 const LEADING_OLD_LABEL = /^\((dříve|staročesky|zastarale|řidčeji|nářečně)\)/
@@ -175,7 +156,7 @@ class AppliedChanges {
 
   /** Whether the word is excluded. */
   takeOutWord(word: string): boolean {
-    const excluded = this.changes.excludedWords.includes(word)
+    const excluded = excludedFrom('definitions', this.changes).includes(word)
     if (excluded) this.markMatched(word)
     return excluded
   }
@@ -203,15 +184,17 @@ class AppliedChanges {
   }
 
   unmatched(): string[] {
-    const { excludedWords, excludedMeanings, censoring, synonyms } = this.changes
+    const { excludedWords, excludedFromDefinitions, excludedMeanings, censoring, synonyms } = this.changes
     const missing = (key: unknown) => !this.matched.has(key)
     return [
       ...excludedWords.filter(missing).map((word) => `excludedWords: ${word} is not a word of the vocabulary`),
+      ...excludedFromDefinitions.filter(missing).map((word) => `excludedFromDefinitions: ${word} is not a word of the vocabulary`),
       ...excludedMeanings.filter(missing).map(({ word, meaning }) => `excludedMeanings: ${word} has no meaning "${meaning}"`),
       ...censoring.flatMap(({ word, censor = [], keep = [] }) =>
         [...censor, ...keep].filter((corrected) => missing(`${word}/${corrected}`)).map((corrected) => `censoring: no definition of ${word} has the word ${corrected}`),
       ),
-      ...synonyms.filter(missing).map(({ word }) => `synonyms: ${word} is not a word that the quiz asks`),
+      // Those of a word that only this quiz leaves out are for words from sentences, whose command reports them.
+      ...synonyms.filter((entry) => missing(entry) && !excludedFromDefinitions.includes(entry.word)).map(({ word }) => `synonyms: ${word} is not a word that the quiz asks`),
     ]
   }
 

@@ -49,6 +49,7 @@ describe('registries', () => {
       numerals: 'numbers',
       'personal-pronoun-declension': 'pronouns',
       'word-from-definitions': 'words',
+      'word-from-sentences': 'words',
       'adjective-noun-declension': 'sentences',
       'demonstrative-noun-declension': 'sentences',
       'possessive-noun-declension': 'sentences',
@@ -135,6 +136,12 @@ describe('joins', () => {
     expect(keysOf((entry) => entry.delivery.kind === 'joined' && !entry.manual)).toEqual([])
     const bundled = keysOf((entry) => entry.delivery.kind === 'bundled')
     expect(JOINS.flatMap((join) => join.datasets.map(poolKey)).filter((key) => !bundled.includes(key))).toEqual([])
+  })
+
+  it('read join files of registered sources, under names that no quiz type has', () => {
+    const files = JOINS.flatMap((join) => join.files ?? [])
+    expect(files.map(({ source }) => source).filter((id) => !SOURCES.some((source) => source.id === id))).toEqual([])
+    expect(files.map(({ file }) => file).filter((name) => QUIZ_TYPES.some((quizType) => quizType.id === name))).toEqual([])
   })
 
   it('are each checked by check-data, once', () => {

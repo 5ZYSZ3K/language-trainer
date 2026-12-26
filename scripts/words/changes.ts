@@ -8,9 +8,13 @@ import { isRecord } from '../../src/core/is-record'
 export interface WordChanges {
   /** Words that no word quiz asks. */
   readonly excludedWords: readonly string[]
+  /** Words that words from definitions does not ask, though words from sentences may. */
+  readonly excludedFromDefinitions: readonly string[]
+  /** Words that words from sentences does not ask, though words from definitions may. */
+  readonly excludedFromSentences: readonly string[]
   /** Meanings that a word is asked without. `meaning` is the definition as the dataset has it, with or without its grammar note. */
   readonly excludedMeanings: readonly { readonly word: string; readonly meaning: string }[]
-  /** Example sentences that no word is asked with, by their Tatoeba ids. For words from sentences (#53); nothing reads them yet. */
+  /** Example sentences that no word is asked with, by their Tatoeba ids. */
   readonly excludedSentences: readonly number[]
   /** Corrections to censoring: words of one answer's definitions, as they stand there, to censor or to keep. */
   readonly censoring: readonly { readonly word: string; readonly censor?: readonly string[]; readonly keep?: readonly string[] }[]
@@ -28,6 +32,8 @@ const isWords = (value: unknown): boolean => Array.isArray(value) && value.lengt
 /** For each key of the file: what an entry of its list must be, as a problem says it, and what tells two entries apart. */
 const ENTRIES: Readonly<Record<keyof WordChanges, { must: string; fits: (entry: unknown) => boolean; keyOf?: (entry: never) => string }>> = {
   excludedWords: { must: 'be a word', fits: isWord },
+  excludedFromDefinitions: { must: 'be a word', fits: isWord },
+  excludedFromSentences: { must: 'be a word', fits: isWord },
   excludedMeanings: {
     must: 'be { word, meaning }',
     fits: (entry) => hasOnly(entry, ['word', 'meaning']) && isWord(entry.word) && isWord(entry.meaning),
@@ -82,15 +88,27 @@ export function parseChanges(text: string): { readonly changes: WordChanges } | 
   return problems.length > 0 ? { problems } : { changes: value as unknown as WordChanges }
 }
 
+/** The word quizzes of a language, as the changes tell them apart: words from definitions, words from sentences. */
+export type ChangedQuiz = 'definitions' | 'sentences'
+
+/** The words that this quiz does not ask: those excluded from every word quiz, and from it alone. */
+export const excludedFrom = (quiz: ChangedQuiz, { excludedWords, excludedFromDefinitions, excludedFromSentences }: WordChanges): readonly string[] => [
+  ...excludedWords,
+  ...(quiz === 'definitions' ? excludedFromDefinitions : excludedFromSentences),
+]
+
 /**
- * A short mark of the changes that a dataset of definitions is made with. The dataset keeps it, so that check-data, which
- * has no exports, can tell that the file has changed since: only a new run can say whether what is new there matches.
+ * A short mark of the changes that a quiz's data is made with. The data keeps it, so that check-data, which has no
+ * exports, can tell that the file has changed since: only a new run can say whether what is new there matches. A change
+ * for the other quiz alone leaves it as it is.
  */
-export function changesMark({ excludedWords, excludedMeanings, censoring, synonyms }: WordChanges): string {
+export function changesMark(quiz: ChangedQuiz, changes: WordChanges): string {
+  const { excludedMeanings, excludedSentences, censoring, synonyms } = changes
   const applied = [
-    excludedWords,
-    excludedMeanings.map(({ word, meaning }) => [word, meaning]),
-    censoring.map(({ word, censor = [], keep = [] }) => [word, censor, keep]),
+    excludedFrom(quiz, changes),
+    ...(quiz === 'definitions'
+      ? [excludedMeanings.map(({ word, meaning }) => [word, meaning]), censoring.map(({ word, censor = [], keep = [] }) => [word, censor, keep])]
+      : [excludedSentences]),
     synonyms.map(({ word, add }) => [word, add]),
   ]
   return createHash('sha256').update(JSON.stringify(applied)).digest('hex').slice(0, 16)

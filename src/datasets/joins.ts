@@ -1,5 +1,6 @@
 import { czechAdjectivesWithNouns, czechDemonstrativesWithNouns, czechPersonalPronouns, czechPossessivesWithNouns } from '../quizzes/sentence/joins.cs'
+import { czechWordsFromSentences } from '../quizzes/word-from-sentences/join.cs'
 import type { Join } from './join'
 
 /** The joins, one for each dataset a source provides with `joined` delivery. To add one: write its join and add it here. */
-export const JOINS: readonly Join[] = [czechAdjectivesWithNouns, czechDemonstrativesWithNouns, czechPersonalPronouns, czechPossessivesWithNouns]
+export const JOINS: readonly Join[] = [czechAdjectivesWithNouns, czechDemonstrativesWithNouns, czechPersonalPronouns, czechPossessivesWithNouns, czechWordsFromSentences]

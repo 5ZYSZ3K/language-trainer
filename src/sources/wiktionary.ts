@@ -5,7 +5,7 @@ const license = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licens
 const licenceLink = { text: license.name, url: license.url }
 
 /** The English Wiktionary is no source of its own: only the verbs' aspect partners come from it, under the same licence. */
-const englishUrl = 'https://en.wiktionary.org/'
+export const ENGLISH_WIKTIONARY_URL = 'https://en.wiktionary.org/'
 
 const definitionsCredits: Credits = {
   en: [
@@ -14,7 +14,7 @@ const definitionsCredits: Credits = {
     ', ',
     licenceLink,
     ': selected, shortened, and with words blanked. The aspect partners were taken from the ',
-    { text: 'English Wiktionary', url: englishUrl },
+    { text: 'English Wiktionary', url: ENGLISH_WIKTIONARY_URL },
     ', ',
     licenceLink,
     '.',
@@ -25,7 +25,7 @@ const definitionsCredits: Credits = {
     ', ',
     licenceLink,
     ': jsou vybrané, zkrácené a některá slova jsou v nich vynechaná. Vidové protějšky byly převzaty z ',
-    { text: 'anglického Wikislovníku', url: englishUrl },
+    { text: 'anglického Wikislovníku', url: ENGLISH_WIKTIONARY_URL },
     ', ',
     licenceLink,
     '.',
@@ -34,7 +34,8 @@ const definitionsCredits: Credits = {
 
 /**
  * The Czech Wiktionary, which anyone may edit: hence `unverified`. No adapter fetches its pages: a command makes its
- * dataset from published exports (scripts/make-word-from-definitions.ts).
+ * dataset from published exports (scripts/make-word-from-definitions.ts). Words from sentences takes its facts from here
+ * too, in a join file.
  */
 export const wiktionary: Source = {
   id: 'wiktionary',

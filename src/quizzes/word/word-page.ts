@@ -20,7 +20,7 @@ export interface WordPageDeps<Word extends WordFacts> {
 
 /**
  * The page of a word quiz without its DOM: the word drawn, the one try at it with its near answers, and the filter. The
- * clue is the quiz's own, and so is what counts as right (`rightAnswers`). word-mount.ts draws what this says, and
+ * clue is the quiz's own, and so are what counts as right (`rightAnswers`) and what is near it (`nearAnswer`). word-mount.ts draws what this says, and
  * hands it every Enter, click and changed filter.
  */
 export class WordRoundPage<Word extends WordFacts> {
@@ -29,7 +29,7 @@ export class WordRoundPage<Word extends WordFacts> {
   /** The word drawn last, still known while the filter leaves nothing to ask, so that it does not come twice in a row. */
   private previous: Word | undefined
   private result: CellState = 'open'
-  private nearAnswer: { kind: NearAnswer; typed: string } | undefined
+  private lastNear: { kind: NearAnswer; typed: string } | undefined
 
   constructor(private readonly deps: WordPageDeps<Word>) {
     // Saved settings may come from an older build: readFilter checks them.
@@ -51,7 +51,7 @@ export class WordRoundPage<Word extends WordFacts> {
 
   /** The last check's near answer, as typed, while the round is open. */
   get near(): { readonly kind: NearAnswer; readonly typed: string } | undefined {
-    return this.nearAnswer
+    return this.lastNear
   }
 
   /** True once the word is checked, and from the start when there is nothing to ask: then only a new word is left. */
@@ -70,7 +70,7 @@ export class WordRoundPage<Word extends WordFacts> {
     this.drawn = words.length > 0 ? pickNext(words, this.previous, this.deps.random) : undefined
     this.previous = this.drawn ?? this.previous
     this.result = 'open'
-    this.nearAnswer = undefined
+    this.lastNear = undefined
   }
 
   /**
@@ -80,8 +80,8 @@ export class WordRoundPage<Word extends WordFacts> {
   check(input: string): void {
     if (!this.drawn || this.complete) return
     const correct = isCorrect(input, this.rightAnswers(this.drawn))
-    const kind = correct ? undefined : nearAnswerOf(this.drawn, input)
-    this.nearAnswer = kind && { kind, typed: input.trim() }
+    const kind = correct ? undefined : this.nearAnswer(this.drawn, input)
+    this.lastNear = kind && { kind, typed: input.trim() }
     if (kind) return
     this.result = correct ? 'correct' : 'wrong'
     this.deps.record(WORD_METER, correct)
@@ -102,6 +102,11 @@ export class WordRoundPage<Word extends WordFacts> {
   /** The word of the round, for the quiz's clue; undefined when the filter leaves nothing to ask. */
   protected get word(): Word | undefined {
     return this.drawn
+  }
+
+  /** How `typed`, which is not right, is close to `word`; undefined if it is not. */
+  protected nearAnswer(word: Word, typed: string): NearAnswer | undefined {
+    return nearAnswerOf(word, typed)
   }
 
   /** What counts as right for `word`: its dictionary form, unless the quiz takes more. */

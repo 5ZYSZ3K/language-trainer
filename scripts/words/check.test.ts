@@ -5,8 +5,10 @@ import { WORD_CHECKS } from './check'
 
 const CHANGES: WordChanges = {
   excludedWords: ['být'],
+  excludedFromDefinitions: ['přání'],
+  excludedFromSentences: ['kout'],
   excludedMeanings: [{ word: 'pošta', meaning: 'velký kus látky' }],
-  excludedSentences: [],
+  excludedSentences: [7],
   censoring: [{ word: 'pošta', censor: ['dopisů'], keep: ['poskytováním'] }],
   synonyms: [{ word: 'maminka', add: ['matka'] }],
 }
@@ -27,13 +29,14 @@ const posta = item('pošta', { meanings: [{ partOfSpeech: 'noun', text, censored
 /** What the check finds with these items, made with `made`, once the file written by hand holds `changes`. */
 function check(items: DefinedWord[], { changes = CHANGES, made = changes }: { changes?: WordChanges; made?: WordChanges } = {}) {
   const lists: Record<string, string> = {
-    'cs/vocabulary/nouns.txt': 'maminka, pošta',
+    'cs/vocabulary/nouns.txt': 'maminka, pošta, přání, kout',
     'cs/vocabulary/verbs.txt': 'být',
     'cs/vocabulary/adjectives.txt': '',
     'cs/vocabulary/adverbs.txt': '',
     'cs/vocabulary/word-quiz-changes.json': JSON.stringify(changes),
+    'cs/vocabulary/word-quiz-crude-words.txt': '',
   }
-  const data = { 'cs/wiktionary/word-from-definitions.json': JSON.stringify({ items, changes: changesMark(made) }) }
+  const data = { 'cs/wiktionary/word-from-definitions.json': JSON.stringify({ items, changes: changesMark('definitions', made) }) }
   return WORD_CHECKS.flatMap((entry) => entry.check({ data, lists }))
 }
 const FILE = 'lists/cs/vocabulary/word-quiz-changes.json'
@@ -71,7 +74,45 @@ describe('the check of the changes written by hand', () => {
 
   it('reports a file that is missing or cannot be read', () => {
     const [{ check: run }] = WORD_CHECKS as [(typeof WORD_CHECKS)[number]]
-    expect(run({ data: {}, lists: {} })).toHaveLength(5)
+    expect(run({ data: {}, lists: {} })).toHaveLength(6)
     expect(check([], { changes: { ...CHANGES, synonyms: undefined as never }, made: CHANGES })).toEqual([`${FILE}: synonyms must be a list, empty if there is nothing in it`])
+  })
+})
+
+describe('the check of words from sentences', () => {
+  const SENTENCES = 'cs/tatoeba/example-sentences.json'
+  const WORDS = 'cs/wiktionary/example-sentence-words.json'
+  /** What the check finds with these items, their files made with `made`, once the file written by hand holds `changes`. */
+  function checkFiles(sentences: unknown[], words: unknown[], { changes = CHANGES, made = changes }: { changes?: WordChanges; made?: WordChanges } = {}) {
+    const lists = {
+      'cs/vocabulary/nouns.txt': 'maminka, pošta, přání, kout',
+      'cs/vocabulary/verbs.txt': 'být',
+      'cs/vocabulary/adjectives.txt': '',
+      'cs/vocabulary/adverbs.txt': '',
+      'cs/vocabulary/word-quiz-changes.json': JSON.stringify(changes),
+      'cs/vocabulary/word-quiz-crude-words.txt': '',
+    }
+    const mark = changesMark('sentences', made)
+    const data = { [SENTENCES]: JSON.stringify({ items: sentences, changes: mark }), [WORDS]: JSON.stringify({ items: words, changes: mark }) }
+    return WORD_CHECKS.flatMap((entry) => entry.check({ data, lists }))
+  }
+  const of = (prompt: string, ...ids: number[]) => ({ prompt, sentences: ids.map((id) => ({ id })) })
+
+  it('has nothing to say of data that follows the changes, a word left out of words from definitions among it', () => {
+    expect(checkFiles([of('maminka', 1), of('přání', 2)], [{ prompt: 'maminka', synonyms: ['matka'] }, { prompt: 'přání', synonyms: [] }])).toEqual([])
+  })
+
+  it('reports changes that the data was not made with, but not those for words from definitions only', () => {
+    expect(checkFiles([], [], { made: { ...CHANGES, excludedFromDefinitions: [], excludedMeanings: [], censoring: [] } })).toEqual([])
+    expect(checkFiles([], [], { made: { ...CHANGES, excludedSentences: [] } })).toEqual([SENTENCES, WORDS].map((path) => `${FILE}: has changed since data/${path} was made. Run: npm run make:cs:word-from-sentences`))
+  })
+
+  it('reports data that does not follow the changes', () => {
+    expect(checkFiles([of('být', 1), of('kout', 2), of('maminka', 7, 8)], [{ prompt: 'maminka', synonyms: [] }]).map((problem) => problem.replace(/^data\/\S+ (.*)\. Run: .*$/, '$1'))).toEqual([
+      'být is an item, but it is excluded',
+      'kout is an item, but it is excluded',
+      'maminka has the sentence 7, but it is excluded',
+      'maminka lacks the synonym matka',
+    ])
   })
 })

@@ -30,6 +30,13 @@ const PART_OF_SPEECH: Readonly<Record<string, PartOfSpeech>> = { noun: 'noun', v
 /** The word quizzes' part of speech of an entry, or undefined if it has another one. */
 export const partOfSpeech = ({ pos }: ExportEntry): PartOfSpeech | undefined => PART_OF_SPEECH[pos]
 
+/** A definition that only says which form of which word this is; most of them, but not all, are tagged so. */
+const INFLECTION =
+  /^((první|druhá|třetí) osoba|nominativ|genitiv|dativ|akuzativ|vokativ|lokál|instrumentál) (singuláru|plurálu|jednotného|množného)|^(příčestí|přechodník) .*slovesa /
+
+/** Whether a meaning only says which form of which word this is. */
+export const namesForm = ({ form_of = [], glosses = [] }: NonNullable<ExportEntry['senses']>[number]): boolean => form_of.length > 0 || INFLECTION.test(glosses.join(' ').trim())
+
 const DROPPED_TAGS = new Set(['obsolete', 'archaic', 'dated', 'outdated', 'rare', 'uncommon', 'dialectal', 'regional'])
 const DROPPED_LABELS = /řidčeji|řídce|zřídka|zastar|nářeč|hantec|^dříve$|^v okolí /
 
@@ -67,6 +74,8 @@ export interface WordForms {
 
 /** The Czech entries of the Czech export. */
 export interface Dictionary {
+  /** Every spelling that has an entry. */
+  readonly words: readonly string[]
   /** The entries of a spelling, in the export's order. */
   entriesOf(word: string): readonly ExportEntry[]
   formsOf(word: string): WordForms
@@ -94,6 +103,7 @@ export function dictionaryOf(entries: Iterable<ExportEntry>): Dictionary {
   const known = new Map<string, WordForms>()
   const entriesOf = (word: string) => bySpelling.get(word) ?? []
   return {
+    words: [...bySpelling.keys()],
     entriesOf,
     relatedTo: (word) => [...(related.get(word) ?? [])],
     formsOf(word) {

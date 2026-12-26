@@ -342,7 +342,8 @@ One numbered sense of a word in Wikislovník, with its part of speech and the te
 _Avoid_: sense, definition (that is the meaning's text)
 
 **Example sentence**:
-A sentence from Tatoeba that uses the word, shown with the word blanked. It has an author, who is always credited.
+A sentence from Tatoeba that uses the word, shown with the word blanked. It has an author, the member who owns it there,
+who is always credited.
 _Avoid_: sentence (on its own; that is what a sentence quiz shows)
 
 **Word family**:
@@ -357,8 +358,8 @@ _Avoid_: hidden, masked
 
 **Near answer**:
 An answer that is not the word but is close enough for the page to say how: a synonym, the verb's other aspect, a verb
-without its reflexive particle, or a form of the word that the round does not take. It is not scored, and the learner
-tries again.
+without its reflexive particle, or a form of the word that the round does not take. Words from sentences takes a synonym
+and the other aspect in any form. It is not scored, and the learner tries again.
 _Avoid_: almost correct, partial answer
 
 **Aspect partner**:
@@ -366,7 +367,8 @@ The verb of the other aspect with the same meaning: `kupovat` for `koupit`.
 _Avoid_: aspect pair (that is the two verbs together)
 
 **Exclusion**:
-A word, a meaning or an example sentence that the owner keeps out of the word quizzes by hand.
+A word, a meaning or an example sentence that the owner keeps out of the word quizzes by hand. A word can be kept out of
+all of them or of one.
 _Avoid_: blacklist, filter
 
 ### Building the data
