@@ -1,6 +1,6 @@
 import { REPOSITORY_URL } from '../config'
 import { prirucka } from './prirucka'
-import type { Credits, Source } from './source'
+import type { Credits, LinkedText, Source } from './source'
 
 const numeralsCredits: Credits = {
   en: ['The numerals are made by ', { text: 'this site’s own rules', url: REPOSITORY_URL }, '.'],
@@ -32,6 +32,11 @@ const sentenceCredits: Credits = {
   ],
 }
 
+const terms: LinkedText = {
+  en: [{ text: 'This site’s own rules', url: REPOSITORY_URL }, ' and lists were written for it, and are under its MIT licence, above.'],
+  cs: [{ text: 'Vlastní pravidla tohoto webu', url: REPOSITORY_URL }, ' a jeho seznamy byly napsány pro něj a jsou pod jeho licencí MIT, uvedenou výše.'],
+}
+
 /**
  * This site's own rules, written by its author and not checked against an authority: hence `unverified`, which the
  * page says wherever one of its quizzes is open. No adapter makes its datasets: the numerals ranges are written by
@@ -43,6 +48,7 @@ export const languageTrainer: Source = {
   name: 'Language trainer',
   url: REPOSITORY_URL,
   trust: 'unverified',
+  terms,
   provides: [
     { language: 'cs', quizType: 'numerals', delivery: { kind: 'bundled' }, manual: true, credits: numeralsCredits },
     { language: 'cs', quizType: 'adjective-noun-declension', delivery: { kind: 'joined' }, manual: true, credits: sentenceCredits },

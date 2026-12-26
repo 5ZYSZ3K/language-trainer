@@ -14,11 +14,13 @@ export interface TextLink {
   readonly url: string
 }
 
+/** A text in every UI language, in pieces, some of them links. */
+export type LinkedText = Readonly<Record<UiLanguage, readonly (string | TextLink)[]>>
+
 /**
- * Where the data of one pool comes from, how it was used and under which licence, in every UI language: a text in
- * pieces, some of them links. The page's footer shows it. Every source it names is linked, and so is every licence.
+ * Where the data of one pool comes from, how it was used and under which licence. The page's footer shows it. Every source it names is linked, and so is every licence.
  */
-export type Credits = Readonly<Record<UiLanguage, readonly (string | TextLink)[]>>
+export type Credits = LinkedText
 
 /** Where data comes from. Trust is a property of the source, not of a language or a quiz. */
 export interface Source {
@@ -30,6 +32,11 @@ export interface Source {
   readonly trust: 'trusted' | 'unverified'
   /** The licence of its data, if it has one, and where its text is. The credits of every pool with that data name and link it. */
   readonly license?: { readonly name: string; readonly url: string }
+  /**
+   * Under what terms its data may be reused, for the Licences page: it links the source, and names and links its licence,
+   * or says that there is none.
+   */
+  readonly terms: LinkedText
   /** The datasets this source has: at most one per (language, quiz type). */
   readonly provides: readonly {
     /** Language id. */

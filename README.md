@@ -634,7 +634,7 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
   `keyOf`), a source with a `license` has no `LICENSE.md` beside its datasets and join files, or no dataset holds any item. A dataset with zero items is valid; its pool shows the "nothing to practise
   yet" status. It also fails if a pool has no credits, or none in a UI language, or if they do not link (with a text) a source that has
   a `license`, or do not name and link that licence; for a joined dataset, that goes for the sources of the datasets and
-  the join files its join reads too. A second step checks `source-material/`: a missing side file is fine (a fresh clone has
+  the join files its join reads too. A source without a `license` may have a `NOTICE.md` there that says so. A second step checks `source-material/`: a missing side file is fine (a fresh clone has
   none), but a file there that is not a side file of a scraped dataset, or a side file whose envelope does not match
   its location, that has a word which is not an item of its dataset, or (the source-material file) a line or a cell
   leading to an article id that is not a key of its `footnotes`, fails the build like a dataset does. A third step
@@ -883,7 +883,9 @@ The tests run the same logic against a temporary git repository; they never touc
 ## Code layout
 
 ```
-index.html, vite.config.ts, tsconfig.json   the page's HTML, the Vite / Vitest and the TypeScript configuration
+index.html, licences.html             the HTML of the site's two pages: the quizzes and the licences
+vite.config.ts, tsconfig.json         the Vite / Vitest and the TypeScript configuration
+LICENSE                               the MIT licence, which the Licences page shows (see "Licence")
 lists/<language>/<quiz type>.txt      scraper input (comma-separated entries)
 lists/<language>/sentence-nouns.json  a join's input: the noun list, the nouns of the sentence quizzes with their
                                       categories, which the joins of every sentence quiz read, and so do check-data
@@ -900,6 +902,7 @@ lists/<language>/vocabulary/word-quiz-crude-words.txt   the crude and grim words
 data/<language>/<source>/<quiz type>.json   the committed datasets; a joined dataset has no file
 data/<language>/<source>/<name>.json  a join file, which only joins read, named after its contents
 data/<language>/<source>/LICENSE.md   the notice of a source with a licence
+data/cs/prirucka/NOTICE.md            the notice that příručka's data has none; the scraper's fixtures have one too
 exports/                              the exports the word quizzes are made from, ignored by Git (see "The exports")
 source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.json
                                       each dataset's side files: source material, ignored by Git and never shipped
@@ -909,7 +912,7 @@ src/
                pool), random pick, comparing sets, the record guard; knows nothing about languages, sources, quiz types or
                texts
   languages/   the languages that can be learned: characters, typing shortcuts, names (registry in index.ts)
-  sources/     the data sources, which datasets each provides and the credits of each (registry in index.ts)
+  sources/     the data sources, the terms of each, which datasets each provides and their credits (registry in index.ts)
   quizzes/     one folder per quiz type: contract, score meters, texts, mount (the quiz's DOM)
                (registry in index.ts), and the quiz groups (groups.ts); noun-declension also holds its filter (pure, tested; the sentence quizzes
                use it too) and the filter dialog, its remark codes with what a checked cell's answer line and the
@@ -990,9 +993,10 @@ src/
                element look-up and the link to another site (dom.ts)
   app/         shell.ts: header, menu, what the header's buttons open (the notice, the info, the scores), status line,
                the footer with the credits (thin DOM, not unit tested, as are popover.ts, which places those and returns the focus, and icons.ts);
-               menu.ts: what the menu offers (pure, tested); pool-choice.ts: the saved choice of pool
+               menu.ts: what the menu offers (pure, tested); pool-choice.ts: the saved choice of pool; storage.ts:
+               localStorage, or memory where there is none; licences-page.ts: the Licences page (thin DOM)
   config.ts    repository coordinates
-  main.ts      wiring: storage, UI language, the registries, mount
+  main.ts      wiring: storage, UI language, the registries, mount; licences.ts is the same for the Licences page
   style.css    the page's styles; fonts/ holds the bundled font files (Comic Relief, OFL)
 scraper/       build-time only, never shipped
   cli.ts, cli-options.ts   entry point; arguments and environment
@@ -1107,12 +1111,16 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   (`governing-verbs.<id>.ts`) or the adjectives (the adjective list) that fit it, since a category that none of them
   names changes no sentence.
 - **A source.** (Its quizzes show up in the menu; a tile names its source only where two provide the same quiz type.)
-  Add `src/sources/<id>.ts` (name, url, trust, `license` if it has one, `provides`) and register it
+  Add `src/sources/<id>.ts` (name, url, trust, `license` if it has one, `terms`, `provides`) and register it
   in `src/sources/index.ts`. Add `scraper/sources/<id>/` with a request policy and one adapter per provided
   dataset, and register it in `scraper/harness/registry.ts`. An adapter may use `list-driven` or its own loop;
   it only has to write items that satisfy the contract. Keeping source material is up to the adapter: one that
   hands none over writes no side files. One whose source material has another shape than prirucka's needs the
   harness changed first (see *Side files* under *The scraper*).
+  Its **terms** say on the Licences page, in each UI language, under what licence its data may be reused, or that there is
+  none. They link the source, and name and link its licence (a test checks that). If its data is not under the repo's MIT
+  licence, add it to the list in *Licence* too, and put a notice beside the data (`LICENSE.md`, or `NOTICE.md` if it
+  has none).
   Every `provides` entry has its **credits**, which the page's footer shows: in each UI language, a text in pieces, some
   of them links. They say what was taken from which source as it was (*taken from*, not *checked against*) and what was
   changed, and link each source. If the source has a `license`, they link its `url` and name and link the licence, or
@@ -1154,7 +1162,7 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   a generator or a table, and for a preposition rule, for every provided pool).
 - **A UI language.** List it in `UI_LANGUAGES` (`src/i18n/index.ts`) and write the file the compiler then asks
   for in each set of texts (the shell's, `src/ui/`'s, each quiz type's, each learned language's), and each quiz
-  group's name (`src/quizzes/groups.ts`) and each pool's credits (`src/sources/`); a missing key is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
+  group's name (`src/quizzes/groups.ts`) and each source's terms and each pool's credits (`src/sources/`); a missing key is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
   those, but `check-data` (and so `npm run build`) refuses an explanation without a text in every UI language.
 - **The `github` delivery.** Add the loader, change a dataset's `delivery`, extend the test; the data files do
   not move.
@@ -1194,6 +1202,11 @@ prirucka's terms of reuse were reviewed in
   alone, so they show while the data loads and if it fails to load too, and a check does not change them. What credits a
   single item is part of the quiz: the author's name beside an example sentence, there from the start. A link that would
   give the answer away waits for the check: that name's link to the sentence, and a word's to its dictionary entry.
+  On a line of its own under the credits is the link to the Licences page, the same in every quiz. It opens in a new tab,
+  so that the round stays.
+- **Licences page.** `licences.html`, a page of its own: the MIT licence of the site, the terms of every source's data, and
+  the licence of the font, which has to go with every copy of it. It is in the UI language chosen last, else the browser's,
+  but the texts of the licences stay in English. It has a link back to the quizzes, and no switch of its own.
 
 ### The layout of a round
 
@@ -1663,3 +1676,22 @@ Works as words from definitions, but for this:
 
 - Language follows the browser (Czech if it starts with `cs`, otherwise English); the EN / CZ switch in the
   menu is remembered in `localStorage` under `language`.
+
+## Licence
+
+The code and everything the owner wrote for this repo (the docs, the remarks and explanations, the categories, the lists)
+are under the [MIT licence](LICENSE), **except** what is other people's:
+
+| Part | Whose it is | Licence |
+| --- | --- | --- |
+| [`data/cs/wiktionary/`](data/cs/wiktionary/LICENSE.md) | the authors of Wikislovník and the English Wiktionary | CC BY-SA 4.0, also for the data as changed here |
+| [`data/cs/tatoeba/`](data/cs/tatoeba/LICENSE.md) | the members of Tatoeba, each named with the sentence | CC BY 2.0 FR |
+| the forms and genders in [`data/cs/prirucka/`](data/cs/prirucka/NOTICE.md) | taken from the Internetová jazyková příručka of ÚJČ AV ČR | **none**: ÚJČ has granted no licence, and this repo grants none for them |
+| [`scraper/sources/prirucka/fixtures/`](scraper/sources/prirucka/fixtures/NOTICE.md) | the same | **none**, likewise |
+| the font Comic Relief in `src/fonts/` | the Comic Relief Project Authors | [SIL Open Font License 1.1](src/fonts/Comic-Relief-OFL.txt) |
+| quotations in `docs/research/` | the sources named there | none given here |
+
+The lists in `lists/cs/vocabulary/` hold single words in their base forms, partly gathered from course material, none of
+whose text is here. The MIT licence covers the owner's own rights in them, and says nothing about anybody else's.
+
+The built site has parts of all of these, so it has a Licences page that says the same (see *Page behaviour in short*).

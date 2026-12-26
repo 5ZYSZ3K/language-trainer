@@ -11,6 +11,11 @@ export function externalLink(text: string, url: string): HTMLAnchorElement {
   return link
 }
 
+/** A text in pieces, some of them links to other sites, as nodes to put in the page. */
+export function linkedText(pieces: readonly (string | { readonly text: string; readonly url: string })[]): (string | HTMLAnchorElement)[] {
+  return pieces.map((piece) => (typeof piece === 'string' ? piece : externalLink(piece.text, piece.url)))
+}
+
 /**
  * A look-up for the elements of markup the page wrote itself: `find('#status')` is the element under `root` that the
  * selector names. The markup is fixed, so an element that is not there is a bug, and the look-up throws instead of

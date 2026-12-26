@@ -31,6 +31,7 @@ const source = (id: string, provides: readonly (Omit<Provided, 'credits'> & Part
   name: id,
   url: `https://${id}.test/`,
   trust: 'trusted',
+  terms: { en: [], cs: [] },
   provides: provides.map((entry) => ({ credits, ...entry })),
 })
 const bundled = { kind: 'bundled' } as const
@@ -97,6 +98,13 @@ describe('checkData', () => {
     expect(run({ [OK_PATH]: file([{ n: 1 }]) }, licensed).problems).toEqual(['data/cs/alpha/LICENSE.md: missing, but the data of alpha is under CC BY-SA 4.0, which asks for a notice'])
     expect(run({ ...files, 'cs/alpha/LICENSE.md': ' ' }, licensed).problems).toHaveLength(1)
     expect(run(files).problems).toEqual(['data/cs/alpha/LICENSE.md: not provided by any source'])
+  })
+
+  it('accepts beside the datasets of a source without a licence a notice that says so, and only there', () => {
+    const files = { [OK_PATH]: file([{ n: 1 }]), 'cs/alpha/NOTICE.md': 'no licence' }
+    expect(run(files)).toEqual({ problems: [], items: 1 })
+    const licensed = { ...registries, sources: registries.sources.map((alpha) => ({ ...alpha, license: { name: 'CC0', url: 'https://licence.test/' } })) }
+    expect(run({ ...files, 'cs/alpha/LICENSE.md': 'where it comes from' }, licensed).problems).toEqual(['data/cs/alpha/NOTICE.md: not provided by any source'])
   })
 
   it.each([

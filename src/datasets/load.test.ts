@@ -13,6 +13,7 @@ const sourceWith = (delivery: Source['provides'][number]['delivery']): Source =>
   name: 'Příručka',
   url: 'https://example.test/',
   trust: 'trusted',
+  terms: { en: [], cs: [] },
   provides: [{ language: 'cs', quizType: 'verb-present-tense', delivery, credits: testCredits('prirucka', 'cs', 'verb-present-tense') }],
 })
 const bundled = sourceWith({ kind: 'bundled' })
