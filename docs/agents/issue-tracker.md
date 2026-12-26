@@ -19,9 +19,12 @@ Issues and specs for this repo live as GitHub issues on
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`. The category labels
   `bug`, `enhancement` and `documentation` already exist; the state labels are in `triage-labels.md`.
 - **Close**: `gh issue close <number> --comment "..."`.
-- **Make an issue a sub-issue of a parent**: the installed `gh` (2.89) has no `--parent` / `--add-sub-issue` (they
-  arrive in 2.94), so use the API: `gh api --method POST repos/5ZYSZ3K/language-trainer/issues/<parent>/sub_issues -F sub_issue_id=<child-db-id>`,
-  where the database id comes from `gh api repos/5ZYSZ3K/language-trainer/issues/<child> --jq .id`.
+- **Make an issue a sub-issue of a parent**: `gh issue edit <child> --parent <parent>`, or `gh issue create --parent <parent>`
+  for a new one. List them with `gh issue view <parent> --json subIssues`.
+- **Attach a screenshot**: `--attach './shot.png#<alt text>'` on `gh issue` and `gh pr` `create`, `edit` and `comment`. The
+  image goes at the end of the body, or where the body already refers to the file (`![<alt text>](./shot.png)`).
+
+These flags need a recent `gh` (2.108 has them all). If one is missing, check `gh --version` and `--help` before working around it.
 
 ## Writing an issue for this repo
 
@@ -78,7 +81,7 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
   `wayfinder:prototype`, `wayfinder:grilling`, `wayfinder:task`).
 - **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
 - **Child ticket**: an issue linked to the map as a sub-issue (see **Make an issue a sub-issue of a parent**). Labels: `wayfinder:<type>`. Once claimed, the ticket is assigned to the driving dev.
-- **Blocking**: GitHub's native issue dependencies. Add an edge with `gh api --method POST repos/5ZYSZ3K/language-trainer/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`, where `<blocker-db-id>` is the blocker's numeric database id (`gh api repos/5ZYSZ3K/language-trainer/issues/<n> --jq .id`, _not_ the `#number` or `node_id`). GitHub reports `issue_dependencies_summary.blocked_by` (open blockers only, the live gate). If dependencies aren't available, fall back to a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
+- **Blocking**: GitHub's native issue dependencies. Add an edge with `gh issue edit <child> --add-blocked-by <blocker>`. GitHub reports `issue_dependencies_summary.blocked_by` (open blockers only, the live gate). If dependencies aren't available, fall back to a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
 - **Frontier query**: list the map's open sub-issues, drop any with an open blocker or an assignee; first in map order wins.
 - **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
 - **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
