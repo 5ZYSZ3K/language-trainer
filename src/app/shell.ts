@@ -202,16 +202,13 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
     find('#learned-language').replaceChildren(
       ...languages.map((language) => {
         const current = language === choice.language
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.textContent = language.texts[uiLanguage].name
-        button.setAttribute('aria-pressed', String(current))
-        button.addEventListener('click', () => {
+        const button = switchButton(language.texts[uiLanguage].name, () => {
           if (current) return
           switchTo({ language: language.id })
           // The buttons have been drawn anew, the one with the focus too.
           find('#learned-language [aria-pressed="true"]').focus()
         })
+        button.setAttribute('aria-pressed', String(current))
         return button
       }),
     )
@@ -230,6 +227,15 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
         return section
       }),
     )
+  }
+
+  /** One of the buttons side by side in a switch (`.switch`). Which one is pressed is up to the caller. */
+  function switchButton(label: string, onClick: () => void): HTMLButtonElement {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = label
+    button.addEventListener('click', onClick)
+    return button
   }
 
   /** A quiz's button in the menu. It opens the quiz, unless it is the one on the page, whose round goes on. */
@@ -267,23 +273,27 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
 
   const langGroup = find('#page-language')
   for (const uiLanguage of UI_LANGUAGES) {
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.dataset.lang = uiLanguage
-    button.textContent = uiLanguageLabel(uiLanguage)
-    button.addEventListener('click', () => {
+    const button = switchButton(uiLanguageLabel(uiLanguage), () => {
       setUiLanguage(uiLanguage, storage)
       applyTexts()
     })
+    button.dataset.lang = uiLanguage
     langGroup.append(button)
   }
 
   const menuOpenEl = find('#menu-open')
-  menuOpenEl.addEventListener('click', () => menuEl.showModal())
+  menuOpenEl.addEventListener('click', () => {
+    // Safari does not give a pressed button the focus, but the focus must come back here when the menu closes.
+    menuOpenEl.focus({ preventScroll: true })
+    menuEl.showModal()
+  })
   find('#menu-close').addEventListener('click', () => menuEl.close())
-  // A click on the backdrop lands on the dialog element itself; the panel covers everything else.
+  // A press on the backdrop lands on the dialog element itself; the panel covers everything else. A press that started
+  // in the panel and ended on the backdrop is a click on the dialog too, but does not close it.
+  let pressedBackdrop = false
+  menuEl.addEventListener('pointerdown', (event) => (pressedBackdrop = event.target === menuEl))
   menuEl.addEventListener('click', (event) => {
-    if (event.target === menuEl) menuEl.close()
+    if (event.target === menuEl && pressedBackdrop) menuEl.close()
   })
   menuEl.addEventListener('close', () => returnFocus(menuOpenEl))
 
@@ -300,7 +310,7 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
 
   // ---- pools ------------------------------------------------------------------------------------
 
-  /** (Re)builds the quiz in its container. Without items it shows no exercise. */
+  /** (Re)builds the quiz in its container. Without items it shows no round. */
   function mountQuiz(items: readonly unknown[]): void {
     const { quizType } = choice.quiz
     const key = scoreKey

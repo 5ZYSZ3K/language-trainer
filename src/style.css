@@ -207,9 +207,9 @@ button.link {
   font-variant-numeric: tabular-nums;
 }
 
-/* Room for three-digit counts, so that the header's icons stay put while the counts grow and between quizzes. */
+/* Room for four-digit counts, so that the header's icons stay put while the counts grow and between quizzes. */
 #main-meter {
-  min-width: 4.4em;
+  min-width: 5.5em;
   text-align: center;
 }
 
@@ -363,6 +363,14 @@ dialog.menu::backdrop {
   hyphens: auto;
   /* Only a word too long for a tile on a narrow screen; the others wrap whole. */
   hyphenate-limit-chars: 13;
+}
+
+/* On the narrowest screens, so that the longest words of the names fit in a tile. */
+@media (max-width: 24rem) {
+  .tile {
+    padding: 0.4rem 0.35rem;
+    font-size: 0.85rem;
+  }
 }
 
 .tile-source {

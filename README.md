@@ -948,7 +948,7 @@ unit test scans for both), and `scraper/` and `scripts/` may import types, regis
 The page never calls a source, and no parser or HTML library is in its bundle.
 
 Tests sit next to the code (`*.test.ts`) and run with `npm test`. The `test-support.ts` files hold the little
-helpers that several tests share (a run context, saved pages of the site); in `src/quizzes/sentence/` they are the
+helpers that several tests share (a run context, saved pages of the site, made-up registry entries); in `src/quizzes/sentence/` they are the
 inputs of the joins, and `test-support-items.ts` holds the items that the tests of more than one
 sentence quiz use.
 
@@ -1040,8 +1040,8 @@ typed lists; nothing is discovered dynamically.
   nominative never asks; and each of the four that language's preposition rule in `PREPOSITION_RULES` (a test asks for
   a generator or a table, and for a preposition rule, for every provided pool).
 - **A UI language.** List it in `UI_LANGUAGES` (`src/i18n/index.ts`) and write the file the compiler then asks
-  for in each set of texts (the shell's, `src/ui/`'s, each quiz type's, each learned language's); a missing key
-  is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
+  for in each set of texts (the shell's, `src/ui/`'s, each quiz type's, each learned language's), and each quiz
+  group's name (`src/quizzes/groups.ts`); a missing key is a compile error. Then write it into every noun's `explanation` in the data too: the compiler does not see
   those, but `check-data` (and so `npm run build`) refuses an explanation without a text in every UI language.
 - **The `github` delivery.** Add the loader, change a dataset's `delivery`, extend the test; the data files do
   not move.

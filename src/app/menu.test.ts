@@ -1,36 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { Language } from '../languages'
-import { QUIZ_GROUPS, type QuizGroupId, type QuizType } from '../quizzes'
+import { QUIZ_GROUPS } from '../quizzes'
 import { choose, type Registries } from '../selection'
 import type { Source } from '../sources'
+import { testLanguage as language, testQuizType as quizType, testSource as source } from '../test-support'
 import { menuOf } from './menu'
-
-const language = (id: string): Language => ({
-  id,
-  htmlLang: id,
-  specialChars: [],
-  shortcuts: {},
-  texts: { en: { name: id, shortcutHelp: [] }, cs: { name: id, shortcutHelp: [] } },
-})
-
-const noTexts = { title: '', name: '', intro: '', empty: '' }
-const quizType = (id: string, group: QuizGroupId): QuizType<unknown> => ({
-  id,
-  group,
-  contract: { validateItem: () => [], keyOf: () => '' },
-  meters: [{ id: 'answers', label: 'meter.answers' }],
-  mainMeter: 'answers',
-  texts: { en: noTexts, cs: noTexts },
-  mount: () => ({ applyTexts: () => {} }),
-})
-
-const source = (id: string, trust: Source['trust'], pools: [language: string, quizType: string][]): Source => ({
-  id,
-  name: id,
-  url: `https://${id}.example/`,
-  trust,
-  provides: pools.map(([lang, type]) => ({ language: lang, quizType: type, delivery: { kind: 'bundled' } })),
-})
 
 const registries = (sources: Source[]): Registries => ({
   languages: [language('cs'), language('de')],

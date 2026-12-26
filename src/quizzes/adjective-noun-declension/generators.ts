@@ -26,7 +26,7 @@ export interface AdjectiveDeclensionGenerator {
 
 /**
  * The adjective declension generator of each learned language, by language id. A pool of the quiz needs one for its
- * language (a test checks that every provided pool has one); without it the quiz asks nothing and shows only its help.
+ * language (a test checks that every provided pool has one); without it the quiz asks nothing.
  */
 export const ADJECTIVE_DECLENSION_GENERATORS: Readonly<Partial<Record<string, AdjectiveDeclensionGenerator>>> = {
   cs: czechAdjectiveDeclension,

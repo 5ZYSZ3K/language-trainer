@@ -15,6 +15,9 @@ export function attachPopover(button: HTMLElement, popover: HTMLElement): void {
   window.addEventListener('resize', () => {
     if (popover.matches(':popover-open')) place()
   })
+  // Safari does not give a pressed button the focus, but the focus must come back here when the popover closes. This runs
+  // before the browser opens the popover and notes where the focus was.
+  button.addEventListener('click', () => button.focus({ preventScroll: true }))
   popover.addEventListener('toggle', (event) => {
     if ((event as ToggleEvent).newState === 'closed') returnFocus(button)
   })
@@ -22,8 +25,8 @@ export function attachPopover(button: HTMLElement, popover: HTMLElement): void {
 
 /**
  * Puts the focus on `opener` after what it opened has closed, if the focus was lost with it. A click outside that landed
- * on a field or a button keeps the focus there.
+ * on a field or a button keeps the focus there. The page stays where it is, even if the button is out of view.
  */
 export function returnFocus(opener: HTMLElement): void {
-  if (document.activeElement === null || document.activeElement === document.body) opener.focus()
+  if (document.activeElement === null || document.activeElement === document.body) opener.focus({ preventScroll: true })
 }
