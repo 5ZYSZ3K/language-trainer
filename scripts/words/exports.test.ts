@@ -1,9 +1,10 @@
+import { execFileSync } from 'node:child_process'
 import { mkdtemp, readdir, readFile, rm, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ensureExports, readExport, type Export } from './exports'
+import { ensureExports, readExport, readLines, type Export } from './exports'
 
 const one: Export = { file: 'one.jsonl', url: 'https://exports.test/one.jsonl' }
 const two: Export = { file: 'two.jsonl', url: 'https://exports.test/two.jsonl' }
@@ -70,5 +71,27 @@ describe('readExport', () => {
     await expect(lines('a.jsonl.gz')).rejects.toThrow()
     await expect(lines('none.jsonl.gz')).rejects.toThrow()
     await expect(lines('none.jsonl')).rejects.toThrow()
+  })
+})
+
+describe('readLines', () => {
+  const lines = async (file: string) => {
+    const found: string[] = []
+    for await (const line of readLines(join(folder, file))) found.push(line)
+    return found
+  }
+
+  it('gives each line of a bzip2 file, and of the one file in a bzip2 archive', async () => {
+    await writeFile(join(folder, 'a.tsv'), '1\tAhoj, světe.\n2\tPes štěká.\n')
+    execFileSync('tar', ['-cjf', 'b.tar.bz2', 'a.tsv'], { cwd: folder })
+    execFileSync('bzip2', ['-k', 'a.tsv'], { cwd: folder })
+    const expected = ['1\tAhoj, světe.', '2\tPes štěká.']
+    expect([await lines('a.tsv.bz2'), await lines('b.tar.bz2')]).toEqual([expected, expected])
+  })
+
+  it('fails on a bzip2 file that is broken or missing', async () => {
+    await writeFile(join(folder, 'a.tsv.bz2'), 'no bzip2 at all')
+    await expect(lines('a.tsv.bz2')).rejects.toThrow('a.tsv.bz2')
+    await expect(lines('none.tar.bz2')).rejects.toThrow('none.tar.bz2')
   })
 })

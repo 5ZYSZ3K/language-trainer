@@ -12,7 +12,7 @@ import { entry } from './words/test-support'
 const DATASET = 'data/cs/wiktionary/word-from-definitions.json'
 const CHANGES = 'lists/cs/vocabulary/word-quiz-changes.json'
 const changes = (change: Record<string, unknown> = {}) =>
-  JSON.stringify({ excludedWords: ['být'], excludedMeanings: [], excludedSentences: [], censoring: [], synonyms: [{ word: 'maminka', add: ['matka'] }], ...change })
+  JSON.stringify({ excludedWords: ['být'], excludedFromDefinitions: [], excludedFromSentences: [], excludedMeanings: [], excludedSentences: [], censoring: [], synonyms: [{ word: 'maminka', add: ['matka'] }], ...change })
 
 const lines = (...values: unknown[]) => values.map((value) => JSON.stringify(value)).join('\n')
 const czech = lines(

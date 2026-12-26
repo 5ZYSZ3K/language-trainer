@@ -10,8 +10,13 @@ export const CZECH_VOCABULARY = ['nouns', 'verbs', 'adjectives', 'adverbs'].map(
  */
 export const CZECH_CHANGES = 'cs/vocabulary/word-quiz-changes.json'
 
+/** The crude and grim words that no example sentence may have, below lists/. Nothing bundles it either. */
+export const CZECH_CRUDE_WORDS = 'cs/vocabulary/word-quiz-crude-words.txt'
+
 /** The npm script that makes the dataset of words from definitions. */
 export const MAKE_DEFINITIONS = 'npm run make:cs:word-from-definitions'
+/** The npm script that makes the data of words from sentences. */
+export const MAKE_SENTENCES = 'npm run make:cs:word-from-sentences'
 
 /** The words of the vocabulary, each once, from the text of its files (`lists`, by path below lists/); `missing` gets the files that are not there. */
 export function vocabularyWords(lists: Readonly<Record<string, string>>, missing: string[] = []): string[] {

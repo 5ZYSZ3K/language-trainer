@@ -5,6 +5,7 @@ export const cs: Record<WordTextKey, string> = {
 
   'input.label': 'Vaše odpověď',
   'answer.label': 'Správné slovo:',
+  'result.entry': 'Otevřít slovníkové heslo',
   nothing: 'Současné filtry nenechávají nic k procvičení.',
   next: 'Další slovo',
 

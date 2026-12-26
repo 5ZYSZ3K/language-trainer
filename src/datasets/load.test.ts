@@ -91,6 +91,13 @@ describe('loadDataset', () => {
       await expect(load({ '/data/cs/prirucka/verb-present-tense.json': verbs })).rejects.toThrow(/lists\/cs\/words\.json/)
     })
 
+    it('gives the join the items of its join files too, whichever source they are of', async () => {
+      const file = { language: 'cs', source: 'third', file: 'extra' }
+      const join: Join = { ...wordsJoin, datasets: [], lists: [], files: [file], make: ({ datasets }) => [...datasets['cs/third/extra']!] }
+      expect((await load({ '/data/cs/third/extra.json': async () => ({ ...file, items: ['a'] }) }, [join])).items).toEqual(['a'])
+      await expect(load({}, [join])).rejects.toThrow(/data\/cs\/third\/extra\.json/)
+    })
+
     it('rejects a pool that no join makes', async () => {
       await expect(load({}, [])).rejects.toThrow(/cs\/other\/words/)
     })

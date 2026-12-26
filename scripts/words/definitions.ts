@@ -1,11 +1,11 @@
 /** Makes the items of words from definitions: which words and meanings are kept, and what of each is censored. */
 import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
-import { withoutParticle } from '../../src/quizzes/word/particles.cs'
 import { PARTS_OF_SPEECH } from '../../src/quizzes/word/word-facts'
 import { censor, formsOfAnswer, wordsIn, type Corrections } from './censor'
-import { isMeaning, type WordChanges } from './changes'
+import { AppliedChanges, isMeaning, type WordChanges } from './changes'
+import { factsOf, readEntriesOf } from './facts'
 import { FUNCTION_WORDS } from './word-family.cs'
-import { formsIn, isOutOfUse, isVariant, partOfSpeech, variantsIn, wordsNamed, type Dictionary, type ExportEntry } from './wiktionary'
+import { isOutOfUse, namesForm, partOfSpeech, type Dictionary, type ExportEntry } from './wiktionary'
 
 /** How many content words a meaning must have left to be a clue. */
 const ENOUGH_WORDS = 2
@@ -40,45 +40,31 @@ export interface WordSources {
 export function makeDefinedWords({ words, dictionary, aspectPartnersOf, changes }: WordSources): MadeWords {
   const items: DefinedWord[] = []
   const leftOut: { word: string; reason: LeftOutReason }[] = []
-  const applied = new AppliedChanges(changes)
+  const vocabulary = new Set(words)
+  const applied = new DefinitionChanges('definitions', changes, vocabulary)
 
-  for (const word of new Set(words)) {
-    if (applied.takeOutWord(word)) {
+  for (const word of vocabulary) {
+    if (applied.excludesWord(word)) {
       leftOut.push({ word, reason: 'excluded' })
       continue
     }
-    const entries = dictionary.entriesOf(word).filter((entry) => partOfSpeech(entry) !== undefined)
+    const entries = readEntriesOf(word, dictionary)
     const meanings = meaningsOf(word, entries, dictionary, applied)
     if (typeof meanings === 'string') {
       leftOut.push({ word, reason: meanings })
       continue
     }
-    const others = (list: readonly string[]) => [...new Set(list)].filter((other) => other !== word)
-    const plain = withoutParticle(word)
+    const partsOfSpeech = PARTS_OF_SPEECH.filter((part) => meanings.some((meaning) => meaning.partOfSpeech === part))
     items.push({
-      prompt: word,
-      sourceUrl: `https://cs.wiktionary.org/wiki/${encodeURIComponent(word.replace(/ /g, '_'))}`,
-      partsOfSpeech: PARTS_OF_SPEECH.filter((part) => meanings.some((meaning) => meaning.partOfSpeech === part)),
-      forms: others(entries.flatMap((entry) => formsIn(entry, (form) => !isOutOfUse(form) && !isVariant(form)))).filter((form) => form !== plain),
-      synonyms: others([...entries.flatMap((entry) => [...synonymsIn(entry, dictionary), ...variantsIn(entry)]), ...applied.takeSynonyms(word)]),
-      aspectPartners: others(aspectPartnersOf(word)),
+      ...factsOf(word, entries, partsOfSpeech, { dictionary, aspectPartnersOf, addedSynonyms: applied.synonymsOf(word) }),
       meanings,
     })
   }
   return { items, leftOut, unmatched: applied.unmatched() }
 }
 
-/**
- * The synonyms an entry lists. The export breaks some phrases into words (`neříkat pravdu` under `lhát`); a piece is
- * recognised only where a verb's synonym has entries, but none as a verb.
- */
-const synonymsIn = (entry: ExportEntry, dictionary: Dictionary): string[] =>
-  (entry.synonyms ?? [])
-    .flatMap(({ word }) => wordsNamed(word))
-    .filter((word) => entry.pos !== 'verb' || word.includes(' ') || dictionary.entriesOf(word).length === 0 || dictionary.entriesOf(word).some(({ pos }) => pos === 'verb'))
-
 /** The meanings to ask `word` by, or why there are none. */
-function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, changes: AppliedChanges): Meaning[] | LeftOutReason {
+function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, changes: DefinitionChanges): Meaning[] | LeftOutReason {
   if (entries.length === 0) return 'noEntry'
   const isForm = formsOfAnswer(word, dictionary)
   const { forms } = dictionary.formsOf(word)
@@ -92,7 +78,7 @@ function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: D
   for (const entry of entries) {
     for (const sense of entry.senses ?? []) {
       const definition = cleanDefinition(sense.glosses?.join(' ') ?? '')
-      if (!/\p{L}/u.test(definition) || (sense.form_of?.length ?? 0) > 0 || INFLECTION.test(definition)) continue
+      if (!/\p{L}/u.test(definition) || namesForm(sense)) continue
       if (isOutOfUse(sense) || LEADING_OLD_LABEL.test(definition)) {
         lost('outOfUse')
         continue
@@ -113,10 +99,6 @@ function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: D
   }
   return meanings.length > 0 ? meanings : reason
 }
-
-/** A definition that only says which form of which word this is; most of them, but not all, are tagged so. */
-const INFLECTION =
-  /^((první|druhá|třetí) osoba|nominativ|genitiv|dativ|akuzativ|vokativ|lokál|instrumentál) (singuláru|plurálu|jednotného|množného)|^(příčestí|přechodník) .*slovesa /
 
 /** A label in brackets at the start that says what a tag otherwise does. */
 const LEADING_OLD_LABEL = /^\((dříve|staročesky|zastarale|řidčeji|nářečně)\)/
@@ -167,23 +149,14 @@ function closingBracket(text: string): number | undefined {
   return undefined
 }
 
-/** The changes written by hand as a run applies them. Each `take` method also notes that the change has matched something. */
-class AppliedChanges {
+/** The changes as they apply to definitions. Each `take` method also notes that the change has matched something. */
+class DefinitionChanges extends AppliedChanges {
   private readonly matched = new Set<unknown>()
-
-  constructor(private readonly changes: WordChanges) {}
-
-  /** Whether the word is excluded. */
-  takeOutWord(word: string): boolean {
-    const excluded = this.changes.excludedWords.includes(word)
-    if (excluded) this.markMatched(word)
-    return excluded
-  }
 
   /** Whether the meaning is excluded. */
   takeOutMeaning(word: string, meaning: { note?: string; text: string }): boolean {
     const found = this.changes.excludedMeanings.filter((entry) => entry.word === word && isMeaning(entry.meaning, meaning))
-    for (const entry of found) this.markMatched(entry)
+    for (const entry of found) this.matched.add(entry)
     return found.length > 0
   }
 
@@ -191,31 +164,18 @@ class AppliedChanges {
   takeCorrections(word: string, text: string): Corrections {
     const { censor = [], keep = [] } = this.changes.censoring.find((entry) => entry.word === word) ?? {}
     const found = new Set(wordsIn(text))
-    for (const corrected of [...censor, ...keep]) if (found.has(corrected.toLowerCase())) this.markMatched(`${word}/${corrected}`)
+    for (const corrected of [...censor, ...keep]) if (found.has(corrected.toLowerCase())) this.matched.add(`${word}/${corrected}`)
     return { censor: censor.map((other) => other.toLowerCase()), keep: keep.map((other) => other.toLowerCase()) }
   }
 
-  /** The synonyms added to `word`, which has to be an item. */
-  takeSynonyms(word: string): readonly string[] {
-    const entry = this.changes.synonyms.find((synonym) => synonym.word === word)
-    if (entry) this.markMatched(entry)
-    return entry?.add ?? []
-  }
-
-  unmatched(): string[] {
-    const { excludedWords, excludedMeanings, censoring, synonyms } = this.changes
-    const missing = (key: unknown) => !this.matched.has(key)
+  override unmatched(): string[] {
+    const { excludedMeanings, censoring } = this.changes
     return [
-      ...excludedWords.filter(missing).map((word) => `excludedWords: ${word} is not a word of the vocabulary`),
-      ...excludedMeanings.filter(missing).map(({ word, meaning }) => `excludedMeanings: ${word} has no meaning "${meaning}"`),
+      ...super.unmatched(),
+      ...excludedMeanings.filter((entry) => !this.matched.has(entry)).map(({ word, meaning }) => `excludedMeanings: ${word} has no meaning "${meaning}"`),
       ...censoring.flatMap(({ word, censor = [], keep = [] }) =>
-        [...censor, ...keep].filter((corrected) => missing(`${word}/${corrected}`)).map((corrected) => `censoring: no definition of ${word} has the word ${corrected}`),
+        [...censor, ...keep].filter((corrected) => !this.matched.has(`${word}/${corrected}`)).map((corrected) => `censoring: no definition of ${word} has the word ${corrected}`),
       ),
-      ...synonyms.filter(missing).map(({ word }) => `synonyms: ${word} is not a word that the quiz asks`),
     ]
-  }
-
-  private markMatched(key: unknown): void {
-    this.matched.add(key)
   }
 }

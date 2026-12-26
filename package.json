@@ -14,6 +14,7 @@
     "scrape:cs:nouns": "tsx scraper/cli.ts --language cs --quiz noun-declension",
     "report:cs:sentences": "tsx scripts/report-sentences.ts cs",
     "make:cs:word-from-definitions": "tsx scripts/make-word-from-definitions.ts",
+    "make:cs:word-from-sentences": "tsx scripts/make-word-from-sentences.ts",
     "publish-pages": "tsx scripts/publish-pages.ts"
   },
   "devDependencies": {

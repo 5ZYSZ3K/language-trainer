@@ -59,13 +59,18 @@ _Avoid_: attribution, acknowledgements
 A dataset that no adapter makes: one written by hand (the numerals ranges), or a joined dataset.
 
 **Joined dataset**:
-A manual dataset with no file of its own: a join makes it from other datasets, lists and other hand-written input when
-its quiz opens. The datasets of the sentence quizzes are joined.
+A manual dataset with no file of its own: a join makes it from other datasets, join files, lists and other hand-written
+input when its quiz opens. The datasets of the sentence quizzes are joined, and that of words from sentences.
 
 **Join**:
 What makes one joined dataset from its inputs. The page runs it when the quiz opens; the build runs it too, to check
 its inputs and the items it makes. A problem stops the build; a gap is only warned about.
 _Avoid_: merge, generate
+
+**Join file**:
+A data file made for a join alone, so it is no dataset and no pool has it. It is kept under the source its data comes
+from: the example sentences under Tatoeba, the facts of the same words under Wikislovník.
+_Avoid_: partial dataset, side file (that is source material's)
 
 ### A round
 
@@ -337,7 +342,8 @@ One numbered sense of a word in Wikislovník, with its part of speech and the te
 _Avoid_: sense, definition (that is the meaning's text)
 
 **Example sentence**:
-A sentence from Tatoeba that uses the word, shown with the word blanked. It has an author, who is always credited.
+A sentence from Tatoeba that uses the word, shown with the word blanked. It has an author, the member who owns it there,
+who is always credited.
 _Avoid_: sentence (on its own; that is what a sentence quiz shows)
 
 **Word family**:
@@ -352,8 +358,8 @@ _Avoid_: hidden, masked
 
 **Near answer**:
 An answer that is not the word but is close enough for the page to say how: a synonym, the verb's other aspect, a verb
-without its reflexive particle, or a form of the word that the round does not take. It is not scored, and the learner
-tries again.
+without its reflexive particle, or a form of the word that the round does not take. Words from sentences takes a synonym
+and the other aspect in any form. It is not scored, and the learner tries again.
 _Avoid_: almost correct, partial answer
 
 **Aspect partner**:
@@ -361,7 +367,8 @@ The verb of the other aspect with the same meaning: `kupovat` for `koupit`.
 _Avoid_: aspect pair (that is the two verbs together)
 
 **Exclusion**:
-A word, a meaning or an example sentence that the owner keeps out of the word quizzes by hand.
+A word, a meaning or an example sentence that the owner keeps out of the word quizzes by hand. A word can be kept out of
+all of them or of one.
 _Avoid_: blacklist, filter
 
 ### Building the data

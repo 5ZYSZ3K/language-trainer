@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pickNext } from './pick'
+import { drawSome, pickNext } from './pick'
 
 const items = ['a', 'b', 'c', 'd']
 
@@ -21,5 +21,18 @@ describe('pickNext', () => {
 
   it('refuses to pick from nothing', () => {
     expect(() => pickNext([], undefined, () => 0.5)).toThrow()
+  })
+})
+
+describe('drawSome', () => {
+  it('draws different items, each of those left as likely as another, in the order they are drawn', () => {
+    const draws = [0.99, 0, 0.5]
+    expect(drawSome(items, 3, () => draws.shift()!)).toEqual(['d', 'a', 'c'])
+    expect(items).toEqual(['a', 'b', 'c', 'd'])
+  })
+
+  it('draws all of them if there are fewer', () => {
+    expect(drawSome(items, 9, () => 0)).toEqual(items)
+    expect(drawSome([], 3, () => 0)).toEqual([])
   })
 })

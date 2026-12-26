@@ -9,5 +9,4 @@ export const cs: Record<DefinitionsTextKey, string> = {
   'clue.showAll': 'Zobrazit všechny',
   'clue.showFewer': 'Zobrazit méně',
   'near.other-form': '„{word}“ je správné slovo, ale hledá se jeho základní tvar.',
-  'result.entry': 'Otevřít slovníkové heslo',
 }

@@ -15,7 +15,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { dictionariesPath } from '../scraper/harness/source-material'
 import { isRecord } from '../src/core/is-record'
-import type { Join } from '../src/datasets/join'
+import { JOIN_FILE_FIELDS, joinFilePath, type Join } from '../src/datasets/join'
 import { datasetPath, POOL_FIELDS, poolKey, type Pool } from '../src/datasets/pool'
 import { UI_LANGUAGES } from '../src/i18n'
 import { QUIZ_TYPES, type QuizType } from '../src/quizzes'
@@ -34,7 +34,7 @@ export interface DataRegistries {
 export interface DataCheck {
   /** One line per problem, each starting with the file it is about; empty means the data is fine. */
   readonly problems: string[]
-  /** The number of items in all dataset files together (invalid ones included). */
+  /** The number of items in all dataset files together (invalid ones included), not those of the join files. */
   readonly items: number
 }
 
@@ -42,13 +42,14 @@ export interface DataCheck {
  * Checks the contents of data/ against what the sources provide. `files` maps each file's path below data/
  * (slash-separated, e.g. `cs/prirucka/verb-present-tense.json`) to its text. A problem is reported if:
  * a dataset provided with `bundled` delivery has no file, or one with `joined` delivery has one; a dataset's quiz type is
- * not registered; a file is not provided by any source; a file's
- * envelope (language, source, quiz type) does not match its location; an item violates its quiz type's
+ * not registered; a file is not provided by any source, nor a join file of one of `joins`; a file's
+ * envelope (language, source, and quiz type or a join file's name) does not match its location; an item violates its quiz type's
  * contract, or repeats the key (`keyOf`) of an earlier item of its file; a source with a licence has no notice of it
- * beside its datasets; or no dataset holds any item at all (an
- * empty site). A dataset with zero items is valid.
+ * beside its data; or no dataset holds any item at all (an
+ * empty site). A dataset with zero items is valid. A join file that is missing, and the items of the others, are the
+ * check of its join's to report (checkJoins).
  */
-export function checkData({ sources, quizTypes }: DataRegistries, files: Readonly<Record<string, string>>): DataCheck {
+export function checkData({ sources, quizTypes }: DataRegistries, files: Readonly<Record<string, string>>, joins: readonly Join[] = []): DataCheck {
   const problems: string[] = []
 
   const provided = new Map<string, { language: string; source: Source; quizType: string; delivery: Delivery['kind'] }>()
@@ -67,9 +68,15 @@ export function checkData({ sources, quizTypes }: DataRegistries, files: Readonl
     }
   }
 
-  const notices = new Map(
-    [...provided.values()].filter(({ source, delivery }) => source.license && delivery === 'bundled').map(({ language, source }) => [noticePath(language, source), source]),
-  )
+  const joinFiles = new Map(joins.flatMap((join) => join.files ?? []).map((file) => [joinFilePath(file), file]))
+  const kept = [
+    ...[...provided.values()].filter(({ delivery }) => delivery === 'bundled'),
+    ...[...joinFiles.values()].flatMap(({ language, source: id }) => {
+      const source = findById(sources, id)
+      return source ? [{ language, source }] : []
+    }),
+  ]
+  const notices = new Map(kept.filter(({ source }) => source.license).map(({ language, source }) => [noticePath(language, source), source]))
   for (const [path, source] of notices) {
     if (!files[path]?.trim()) problems.push(`data/${path}: missing, but the data of ${source.id} is under ${source.license?.name}, which asks for a notice`)
   }
@@ -78,6 +85,12 @@ export function checkData({ sources, quizTypes }: DataRegistries, files: Readonl
   for (const path of Object.keys(files).sort()) {
     if (notices.has(path)) continue
     const where = `data/${path}`
+    const joinFile = joinFiles.get(path)
+    if (joinFile) {
+      readEnvelope(where, files[path]!, joinFile, JOIN_FILE_FIELDS, problems)
+      if (!findById(sources, joinFile.source)) problems.push(`${where}: source "${joinFile.source}" is not registered`)
+      continue
+    }
     const entry = provided.get(path)
     if (!entry) {
       problems.push(`${where}: not provided by any source`)
@@ -88,7 +101,7 @@ export function checkData({ sources, quizTypes }: DataRegistries, files: Readonl
       continue
     }
 
-    const data = readEnvelope(where, files[path]!, { language: entry.language, source: entry.source.id, quizType: entry.quizType }, problems)
+    const data = readEnvelope(where, files[path]!, { language: entry.language, source: entry.source.id, quizType: entry.quizType }, POOL_FIELDS, problems)
     if (!data) continue
     items += data.items.length
 
@@ -105,15 +118,21 @@ export function checkData({ sources, quizTypes }: DataRegistries, files: Readonl
   return { problems, items }
 }
 
-/** The notice beside a source's datasets, below data/: where the text comes from, how it was changed and its licence. */
+/** The notice beside a source's data, below data/: where the text comes from, how it was changed and its licence. */
 const noticePath = (language: string, source: Source): string => `${language}/${source.id}/LICENSE.md`
 
 /**
- * The parsed file, a dataset or a side file, once its envelope and item list have been checked: undefined, with the
+ * The parsed file, a dataset, a side file or a join file, once its envelope and item list have been checked: undefined, with the
  * reason added to `problems`, if it is not valid JSON, not an object or has no item list. An envelope field that does
  * not match the file's location (`expected`) is a problem too, but the rest of the file can still be checked.
  */
-function readEnvelope(where: string, text: string, expected: Pool, problems: string[]): (Record<string, unknown> & { items: unknown[] }) | undefined {
+function readEnvelope<Field extends string>(
+  where: string,
+  text: string,
+  expected: Readonly<Record<Field, string>>,
+  fields: readonly Field[],
+  problems: string[],
+): (Record<string, unknown> & { items: unknown[] }) | undefined {
   let data: unknown
   try {
     data = JSON.parse(text)
@@ -122,10 +141,10 @@ function readEnvelope(where: string, text: string, expected: Pool, problems: str
     return undefined
   }
   if (!isRecord(data)) {
-    problems.push(`${where}: must be a JSON object with ${POOL_FIELDS.join(', ')} and items`)
+    problems.push(`${where}: must be a JSON object with ${fields.join(', ')} and items`)
     return undefined
   }
-  for (const field of POOL_FIELDS) {
+  for (const field of fields) {
     if (data[field] !== expected[field]) {
       problems.push(`${where}: ${field} is ${JSON.stringify(data[field])} but the file location says ${JSON.stringify(expected[field])}`)
     }
@@ -140,7 +159,7 @@ function readEnvelope(where: string, text: string, expected: Pool, problems: str
 /**
  * Checks the credits of every pool that `sources` provide, which the page's footer shows, and gives one line per problem:
  * a pool has no credits, or none in a UI language; or they do not link a source with a licence, or do not name and link
- * that licence. That source is the pool's own or, for a joined dataset, one whose dataset its join (of `joins`) reads.
+ * that licence. That source is the pool's own or, for a joined dataset, one whose dataset or join file its join (of `joins`) reads.
  */
 export function checkCredits(sources: readonly Source[], joins: readonly Join[]): string[] {
   return sources.flatMap((source) =>
@@ -148,7 +167,7 @@ export function checkCredits(sources: readonly Source[], joins: readonly Join[])
       const where = poolKey({ language, source: source.id, quizType })
       // The compiler asks for them too, but does not see a cast or an empty text.
       if (!credits) return [`${where}: has no credits`]
-      const inputs = joins.filter(({ pool }) => poolKey(pool) === where).flatMap((join) => join.datasets.map((pool) => pool.source))
+      const inputs = joins.filter(({ pool }) => poolKey(pool) === where).flatMap((join) => [...join.datasets, ...(join.files ?? [])].map(({ source: input }) => input))
       const licensed = sources.flatMap(({ id, url, license }) => (license && (id === source.id || inputs.includes(id)) ? [{ id, url, license }] : []))
       return UI_LANGUAGES.flatMap((uiLanguage) => {
         const pieces = credits[uiLanguage] ?? []
@@ -207,7 +226,7 @@ export function checkSourceMaterial(
       continue
     }
 
-    const data = readEnvelope(where, sideFiles[path]!, side.pool, problems)
+    const data = readEnvelope(where, sideFiles[path]!, side.pool, POOL_FIELDS, problems)
     if (!data) continue
 
     // The source-material file's articles, by id, which it keeps under `footnotes`.
@@ -359,8 +378,9 @@ export async function runCheckData({ root, registries, checks, wordChecks, log, 
   const files = await readDataFiles(join(root, 'data'))
   const sideFiles = await readDataFiles(join(root, 'source-material'))
   const lists = await readFilesBelow(join(root, 'lists'), checks.flatMap((entry) => entry.join.lists))
-  const data = checkData(registries, files)
-  const credits = checkCredits(registries.sources, checks.map((entry) => entry.join))
+  const joins = checks.map((entry) => entry.join)
+  const data = checkData(registries, files, joins)
+  const credits = checkCredits(registries.sources, joins)
   const material = checkSourceMaterial(registries, files, sideFiles)
   const joined = checkJoins(checks, { data: files, lists })
   const words = await Promise.all(wordChecks.map(async ({ lists: paths, check }) => check({ data: files, lists: await readFilesBelow(join(root, 'lists'), paths) })))
@@ -369,7 +389,8 @@ export async function runCheckData({ root, registries, checks, wordChecks, log, 
     error(`Data check failed, ${problems.length} problem(s):`)
     for (const problem of problems) error(`  - ${problem}`)
   } else {
-    const counts = `${data.items} items in ${Object.keys(files).filter((path) => path.endsWith('.json')).length} dataset file(s), ${joined.items} items in ${checks.length} joined dataset(s)`
+    const joinFiles = new Set(joins.flatMap((join) => join.files ?? []).map(joinFilePath))
+    const counts = `${data.items} items in ${Object.keys(files).filter((path) => path.endsWith('.json') && !joinFiles.has(path)).length} dataset file(s), ${joined.items} items in ${checks.length} joined dataset(s)`
     log(`Data OK: ${counts}, ${material.files} source-material file(s).`)
   }
   for (const line of warningLines(joined.warnings)) log(line)

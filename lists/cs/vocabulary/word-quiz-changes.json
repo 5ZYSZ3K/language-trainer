@@ -1,8 +1,9 @@
 {
-  "excludedWords": [
-    "být", "mít", "moct",
+  "excludedWords": ["být", "mít", "moct"],
+  "excludedFromDefinitions": [
     "estetický", "grogy", "klučina", "křovina", "kuřecí", "množství", "péro", "přání", "šťoural", "zdravý"
   ],
+  "excludedFromSentences": [],
   "excludedMeanings": [],
   "excludedSentences": [],
   "censoring": [],

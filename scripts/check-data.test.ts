@@ -108,6 +108,28 @@ describe('checkData', () => {
     expect(text).toMatch(new RegExp(`data/cs/alpha/numbers\\.json.*${field}`))
   })
 
+  describe('of a join file, which belongs to no pool', () => {
+    const join = { pool: { language: 'cs', source: 'alpha', quizType: 'joined' }, datasets: [], files: [{ language: 'cs', source: 'beta', file: 'extra' }], lists: [], make: () => [] }
+    const license = { name: 'CC BY 2.0 FR', url: 'https://licence.test/' }
+    const regs = { ...registries, sources: [...registries.sources, { ...source('beta', []), license }] }
+    const extra = (head: Record<string, unknown> = {}) => JSON.stringify({ language: 'cs', source: 'beta', file: 'extra', items: [{}], ...head })
+    const check = (files: Record<string, string>) => checkData(regs, { [OK_PATH]: file([{ n: 1 }]), ...files }, [join])
+
+    it('takes it as the join’s, and does not count its items', () => {
+      expect(check({ 'cs/beta/extra.json': extra(), 'cs/beta/LICENSE.md': 'By others.' })).toEqual({ problems: [], items: 1 })
+    })
+
+    it('reports an envelope that does not match its place', () => {
+      expect(check({ 'cs/beta/extra.json': extra({ file: 'other' }), 'cs/beta/LICENSE.md': 'By others.' }).problems).toEqual([
+        'data/cs/beta/extra.json: file is "other" but the file location says "extra"',
+      ])
+    })
+
+    it('wants the notice of its source’s licence beside it, though that source has no dataset with a file', () => {
+      expect(check({ 'cs/beta/extra.json': extra() }).problems).toEqual(['data/cs/beta/LICENSE.md: missing, but the data of beta is under CC BY 2.0 FR, which asks for a notice'])
+    })
+  })
+
   it('reports a file that is not valid JSON', () => {
     expect(run({ [OK_PATH]: '{"language":' }).problems.join('\n')).toMatch(/numbers\.json.*not valid JSON/)
   })
@@ -521,7 +543,7 @@ describe('runCheckData, on the committed data', () => {
       log: (line) => lines.push(`out ${line}`),
       error: (line) => lines.push(`err ${line}`),
     })
-    expect(lines).toEqual([expect.stringMatching(/^out Data OK: \d+ items in \d+ dataset file\(s\), \d+ items in 4 joined dataset\(s\), \d+ source-material file\(s\)\.$/)])
+    expect(lines).toEqual([expect.stringMatching(/^out Data OK: \d+ items in \d+ dataset file\(s\), \d+ items in 5 joined dataset\(s\), \d+ source-material file\(s\)\.$/)])
     expect(code).toBe(0)
   }, 30_000)
 })

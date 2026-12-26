@@ -1,7 +1,7 @@
 import { findById } from '../registry'
 import { SOURCES, type Source } from '../sources'
 import type { Dataset } from './dataset'
-import type { Join } from './join'
+import { joinFileKey, joinFilePath, type Join } from './join'
 import { JOINS } from './joins'
 import { datasetPath, poolKey, type Pool } from './pool'
 
@@ -9,7 +9,7 @@ import { datasetPath, poolKey, type Pool } from './pool'
 export type JsonModules = Readonly<Record<string, () => Promise<unknown>>>
 
 /**
- * Every dataset file, and every list a join may read, as its own lazily loaded chunk. The build (scripts/check-data.ts)
+ * Every dataset file, every join file, and every list a join may read, as its own lazily loaded chunk. The build (scripts/check-data.ts)
  * has already validated them, and nothing is fetched at runtime: the JSON is inside the bundle.
  */
 const bundledModules: JsonModules = {
@@ -52,11 +52,12 @@ const loadFile = async (pool: Pool, modules: JsonModules): Promise<Dataset> => (
 async function joinDataset(pool: Pool, modules: JsonModules, joins: readonly Join[]): Promise<Dataset> {
   const join = joins.find((candidate) => poolKey(candidate.pool) === poolKey(pool))
   if (!join) throw new Error(`No join makes the dataset of ${poolKey(pool)}.`)
-  const [datasets, lists] = await Promise.all([
+  const [datasets, files, lists] = await Promise.all([
     Promise.all(join.datasets.map(async (input) => [poolKey(input), (await loadFile(input, modules)).items] as const)),
+    Promise.all((join.files ?? []).map(async (file) => [joinFileKey(file), ((await loadJson(`data/${joinFilePath(file)}`, modules)) as Dataset).items] as const)),
     Promise.all(join.lists.map(async (path) => [path, await loadJson(`lists/${path}`, modules)] as const)),
   ])
-  return { ...pool, items: join.make({ datasets: Object.fromEntries(datasets), lists: Object.fromEntries(lists) }) }
+  return { ...pool, items: join.make({ datasets: Object.fromEntries([...datasets, ...files]), lists: Object.fromEntries(lists) }) }
 }
 
 /** The contents of a bundled JSON file, by path from the project root. */

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { DefinedWord } from '../../src/quizzes/word-from-definitions/items'
-import { drawItems, reviewOf } from './review'
+import { vůz } from '../../src/quizzes/word-from-sentences/test-support'
+import { drawItems, reviewOf, sentencesReviewOf } from './review'
+import type { MadeSentenceWords } from './sentences'
 
 const item = (prompt: string, change: Partial<DefinedWord> = {}): DefinedWord => ({
   prompt,
@@ -40,5 +42,16 @@ describe('reviewOf', () => {
     expect(report).toContain(
       '| [pes](https://cs.wiktionary.org/wiki/pes) | 1. \\_\\_\\_ druh, \\_\\_\\_<br>2. hodně zlý člověk | 1. (pes \\| mn.) psí druh, pes<br>2. hodně zlý člověk |',
     )
+  })
+})
+
+describe('sentencesReviewOf', () => {
+  it('gives the counts by reason, and each word with three of its sentences, the same ones every time', () => {
+    const made: MadeSentenceWords = { items: [vůz], leftOut: [{ word: 'být', reason: 'excluded' }, { word: 'pravý', reason: 'shared' }], unmatched: [] }
+    const report = sentencesReviewOf(made)
+    expect(report).toContain('| kept | 1 |\n| left out: excluded by hand | 1 |\n')
+    expect(report).toContain('| left out: fewer than three with a form that no other word has | 1 |')
+    expect(report).toMatch(/\| \[vůz\]\(https:\S+\) \| (\[10\d\]\(https:\/\/tatoeba\.org\/en\/sentences\/show\/10\d\) [^|<]+(<br>)?){3} \|/)
+    expect(sentencesReviewOf(made)).toBe(report)
   })
 })

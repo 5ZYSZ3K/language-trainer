@@ -11,7 +11,7 @@ and one set of decisions at the root.
   working in:
   - *How it works* and *Everyday use*: the manual steps (scrape, build, publish) and the npm scripts.
   - *Data*: each quiz type's contract, the cell ids, the numerals ranges, and what `check-data` refuses.
-  - *The exports*: the published files the word quizzes are made from, and the command that makes their data. **They may
+  - *The exports*: the published files the word quizzes are made from, and the commands that make their data. **They may
     already be on the machine**, in `exports/` in the repo root of the main checkout (Git ignores the folder, so a worktree
     does not have it: link it). Look there first, and never download one again without a reason.
   - *The scraper* and *The prirucka adapter*: targets, incremental scrapes, exit codes, politeness, how entries are
@@ -48,7 +48,7 @@ silently.
    quiz could say. A new UI language has to be written into every one of them; `check-data` refuses a missing one,
    the compiler does not.
 7. **The data is committed.** Datasets live on `main`, and a scraped one is the only copy; a joined dataset has no file
-   (ADR 1). The exports are not committed. A list is the only thing that decides what a scrape fetches.
+   (ADR 1), though a join may read join files, each kept under the source whose licence it has (ADR 2). The exports are not committed. A list is the only thing that decides what a scrape fetches.
    `source-material/` is the exception: it holds the source's own texts, which may not be republished, so Git ignores
    it. Never commit it, nor put the source's articles or dictionary entries into a fixture
    (`docs/research/prirucka-terms-of-reuse.md`).

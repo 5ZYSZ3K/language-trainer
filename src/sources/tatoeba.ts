@@ -1,0 +1,53 @@
+import type { Credits, Source } from './source'
+import { ENGLISH_WIKTIONARY_URL, wiktionary } from './wiktionary'
+
+const url = 'https://tatoeba.org/'
+const license = { name: 'CC BY 2.0 FR', url: 'https://creativecommons.org/licenses/by/2.0/fr/' }
+const licenceLink = { text: license.name, url: license.url }
+const wiktionaryLicenceLink = { text: wiktionary.license!.name, url: wiktionary.license!.url }
+
+const sentencesCredits: Credits = {
+  en: [
+    'The sentences were taken from ',
+    { text: 'Tatoeba', url },
+    ', ',
+    licenceLink,
+    ', each credited to the member named with it, and with a word blanked. The word forms and synonyms were taken from ',
+    { text: 'Wikislovník', url: wiktionary.url },
+    ', ',
+    wiktionaryLicenceLink,
+    ', and the aspect partners from the ',
+    { text: 'English Wiktionary', url: ENGLISH_WIKTIONARY_URL },
+    ', ',
+    wiktionaryLicenceLink,
+    '.',
+  ],
+  cs: [
+    'Věty byly převzaty z ',
+    { text: 'Tatoeby', url },
+    ', ',
+    licenceLink,
+    '; u každé je uveden člen, kterému patří, a jedno slovo je v ní vynechané. Tvary slov a synonyma byly převzaty z ',
+    { text: 'Wikislovníku', url: wiktionary.url },
+    ', ',
+    wiktionaryLicenceLink,
+    ', a vidové protějšky z ',
+    { text: 'anglického Wikislovníku', url: ENGLISH_WIKTIONARY_URL },
+    ', ',
+    wiktionaryLicenceLink,
+    '.',
+  ],
+}
+
+/**
+ * Tatoeba, a collection of sentences that anyone may add to: hence `unverified`. Its dataset is joined, from its sentences
+ * and Wikislovník's facts; a command makes both files from published exports (scripts/make-word-from-sentences.ts).
+ */
+export const tatoeba: Source = {
+  id: 'tatoeba',
+  name: 'Tatoeba',
+  url,
+  trust: 'unverified',
+  license,
+  provides: [{ language: 'cs', quizType: 'word-from-sentences', delivery: { kind: 'joined' }, manual: true, credits: sentencesCredits }],
+}
