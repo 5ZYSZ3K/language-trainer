@@ -70,8 +70,8 @@ _Avoid_: merge, generate
 
 **Join file**:
 A data file that only joins read, one or several, so it is no dataset and no pool has it. It holds something a source
-says, once, is named after its contents and is kept under that source: the example sentences under Tatoeba, the facts of
-the words and their definitions under Wikislovník.
+says, once, is named after its contents and is kept under that source: the example sentences under Tatoeba, the words'
+facts and their meanings under Wikislovník.
 _Avoid_: partial dataset, side file (that is source material's)
 
 ### A round
@@ -334,6 +334,12 @@ _Avoid_: owner (that is the repository's maintainer)
 A quiz type whose round shows a clue and asks for the word: *words from definitions* or *words from sentences*. An item
 is one spelling, whatever its parts of speech (`kout` is a noun and a verb).
 _Avoid_: vocabulary quiz, sentence quiz (that is built around a governing verb)
+
+**Facts**:
+What every word quiz knows of a word, whatever its clue is: its parts of speech, its forms, its synonyms and aspect
+partners, and the address of its entry. They are Wikislovník's, but for the aspect partners, which are the English
+Wiktionary's, and the synonyms added by hand. A word's meanings and example sentences are not among them.
+_Avoid_: word data, information
 
 **Clue**:
 What a round of a word quiz shows in place of the word: its meanings, or three of its example sentences.

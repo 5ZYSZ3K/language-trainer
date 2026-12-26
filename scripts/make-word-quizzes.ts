@@ -31,10 +31,10 @@ import { readFilesBelow } from './joins/check'
 import { changesMark, parseChanges } from './words/changes'
 import { CZECH_EXPORT, ENGLISH_EXPORT, ensureExports, EXPORTS_FOLDER, readExport, readLines, SENTENCES_EXPORT, SPEAKERS_EXPORT, type Export } from './words/exports'
 import { CZECH_CHANGES, CZECH_CRUDE_WORDS, CZECH_VOCABULARY, MAKE_WORD_QUIZZES, vocabularyWords } from './words/files'
-import { countsByQuiz, reviewOf, type MadeQuizzes } from './words/review'
+import { countsByQuiz, reviewOf } from './words/review'
 import { nativeSpeaker, readSentence } from './words/sentences'
 import { aspectPartnersOf, czechEntry, dictionaryOf, type AspectEntry, type ExportEntry } from './words/wiktionary'
-import { filesOf, makeWordData, quizItems } from './words/word-data'
+import { filesOf, makeWordData, quizzesOf } from './words/word-data'
 
 export interface MakeOptions {
   /** The repository root. */
@@ -66,20 +66,18 @@ export async function runMake({ root, args, fetch, log, error }: MakeOptions): P
   await ensureExports({ folder, exports: [CZECH_EXPORT, ENGLISH_EXPORT, SENTENCES_EXPORT, SPEAKERS_EXPORT], download: options.download, fetch, log })
   const data = makeWordData({ words: vocabularyWords(lists), ...(await readExports(({ file }) => join(folder, file))), crudeWords: parseList(lists[CZECH_CRUDE_WORDS]!), changes })
   if (data.unmatched.length > 0) return refuse(data.unmatched.map((change) => `lists/${CZECH_CHANGES}: ${change}`), error)
-  const { problems, ...items } = quizItems(data)
+  const { made, problems } = quizzesOf(data)
   if (problems.length > 0) return refuse(problems, error)
 
   const mark = changesMark(changes)
   const files = filesOf(data).map(({ file, items }) => ({ path: `data/${joinFilePath(file)}`, value: { ...file, items, changes: mark } }))
   await writeJsonFiles(files.map(({ path, value }, i) => ({ file: join(root, path), tmpFile: join(root, `.word-data-${i + 1}.tmp`), value })))
 
-  const { leftOut } = data
-  const made: MadeQuizzes = { definitions: { items: items.definitions, leftOut: leftOut.definitions }, sentences: { items: items.sentences, leftOut: leftOut.sentences } }
   for (const { quiz, counts } of countsByQuiz(made)) {
     log(`${quiz}:`)
     for (const { what, words } of counts) log(`  ${what}: ${words}`)
   }
-  const lacking = new Set([...leftOut.definitions, ...leftOut.sentences].filter(({ reason }) => reason === 'noEntry').map(({ word }) => word))
+  const lacking = new Set([...made.definitions.leftOut, ...made.sentences.leftOut].filter(({ reason }) => reason === 'noEntry').map(({ word }) => word))
   if (lacking.size > 0) log(`The export has no entry of: ${[...lacking].join(', ')}`)
   log(`Wrote ${files.map(({ path }) => path).join(', ')}. Run: npm run check-data`)
   if (options.review !== undefined) {

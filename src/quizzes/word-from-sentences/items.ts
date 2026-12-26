@@ -18,17 +18,13 @@ export interface ExampleSentence {
   text: string
 }
 
-/** What the quiz knows of a word beside its sentences. */
-export interface SentenceWordFacts extends WordFacts {
-  /** The other forms of the synonyms and the aspect partners, each under its dictionary form, without a particle. A word with no known forms is left out. */
-  synonymAndPartnerForms: Record<string, string[]>
-}
-
 /** The address of a sentence's page at Tatoeba, in one of its languages. */
 export const sentenceUrl = (id: number, language: string): string => `https://tatoeba.org/${language}/sentences/show/${id}`
 
-/** A word with its example sentences. */
-export interface SentenceWord extends SentenceWordFacts {
+/** A word's facts, with the forms of its synonyms and aspect partners and its example sentences. */
+export interface SentenceWord extends WordFacts {
+  /** The other forms of the synonyms and the aspect partners, each under its dictionary form, without a particle. A word with no known forms is left out. */
+  synonymAndPartnerForms: Record<string, string[]>
   sentences: ExampleSentence[]
 }
 

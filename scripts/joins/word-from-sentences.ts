@@ -27,7 +27,7 @@ export const czechWordsFromSentencesCheck: JoinCheck = {
     for (const [word, item] of asked) problems.push(...wordFactsProblems(item).map((problem) => `${nameOf(WORD_FACTS)}: "${word}": ${problem}`))
     if (problems.length > 0) return { items: [], problems, warnings: [] }
 
-    const needed = new Set(asked.flatMap(([, item]) => [...(item as unknown as WordFacts).synonyms, ...(item as unknown as WordFacts).aspectPartners]))
+    const needed = new Set((asked.map(([, item]) => item) as unknown as WordFacts[]).flatMap(({ synonyms, aspectPartners }) => [...synonyms, ...aspectPartners]))
     for (const word of otherForms.keys()) {
       if (!needed.has(word)) problems.push(`${nameOf(OTHER_FORMS)} has "${word}", which is neither a synonym nor an aspect partner of a word with sentences`)
     }

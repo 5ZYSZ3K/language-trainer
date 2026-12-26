@@ -2,7 +2,7 @@
 import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
 import { aspectPartnersOf, dictionaryOf, type AspectEntry, type Dictionary, type ExportEntry } from './wiktionary'
-import { makeWordData, quizItems } from './word-data'
+import { makeWordData, quizzesOf } from './word-data'
 
 type Sense = NonNullable<ExportEntry['senses']>[number]
 
@@ -51,12 +51,7 @@ export interface MadeOf {
 /** Makes the data of `words`, of which the joins make the items of both quizzes; an item that breaks its contract fails the test. */
 export function makeQuizzes(words: readonly string[], entries: readonly ExportEntry[], { sentences = [], crudeWords = [], changes = {}, english = [] }: MadeOf = {}) {
   const data = makeWordData({ words, dictionary: dictionaryOf([...entries]), aspectPartnersOf: aspectPartnersOf([...english]), sentences, crudeWords, changes: { ...NO_CHANGES, ...changes } })
-  const { problems, ...items } = quizItems(data)
+  const { made, problems } = quizzesOf(data)
   if (problems.length > 0) throw new Error(problems.join('\n'))
-  return {
-    data,
-    definitions: { items: items.definitions, leftOut: data.leftOut.definitions },
-    sentences: { items: items.sentences, leftOut: data.leftOut.sentences },
-    unmatched: data.unmatched,
-  }
+  return { data, ...made, unmatched: data.unmatched }
 }

@@ -1089,8 +1089,16 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   to a form it does not take; and its mount hands the page, its translator and its view (the clue, and the result shown
   after the check) to `mountWordRounds`. Its dataset is a joined dataset (below): the facts of its words come from
   `word-facts` (word-facts.cs.ts), never from a file of its own, and only its words, with what no other quiz has of them,
-  are in a new join file. `makeWordData` (`scripts/words/word-data.ts`) makes that file with the others and gives facts to
-  the words in it, and `scripts/words/check.ts` counts them among the words that a quiz asks.
+  are in a new join file. The command that makes the data has no registry of the word quizzes: each is written out in these
+  places, all in `scripts/`, and the new one goes beside the others in each:
+  - `words/word-data.ts`: `makeWordData` makes the new file's items and gives facts to their words, `filesOf` lists the file,
+    and `quizzesOf` makes the quiz's items through the check of its join;
+  - `words/review.ts`: `MadeQuizzes`, the counts (`countsByQuiz`) and the quiz's part of the report (`reviewOf`);
+  - `make-word-quizzes.ts`: any further list or export the quiz needs, and the words that the export has no entry of;
+  - `words/check.ts`: the files with the mark of the changes, the words that a quiz asks, and whether the items follow the
+    changes;
+  - `words/changes.ts`, if the quiz has exclusions or other changes of its own: `WordChanges`, what an entry must be
+    (`ENTRIES`), the mark (`changesMark`) and the list of the quiz's own exclusions (`ChangedQuiz`, `EXCLUDED_ALONE`).
 - **A category** (see the glossary). Add its id to `CATEGORIES` (`src/quizzes/sentence/categories.ts`) and its row to
   the table in *Data*: a test compares the two. No other code and no test changes: the contracts and `check-data` then
   accept the id in a noun's `categories`, a governing verb's and an adjective's, the tests read the categories from

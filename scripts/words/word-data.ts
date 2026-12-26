@@ -14,6 +14,7 @@ import { czechWordsFromSentencesCheck } from '../joins/word-from-sentences'
 import { outsideVocabulary } from './changes'
 import { makeDefinitions, type DefinitionSources, type MadeDefinitions } from './definitions'
 import { factsOf, inflectedForms, readEntriesOf } from './facts'
+import type { MadeQuizzes } from './review'
 import { makeExampleSentences, type MadeSentences, type SentenceSources } from './sentences'
 import type { Dictionary } from './wiktionary'
 
@@ -79,14 +80,16 @@ export const filesOf = ({ facts, definitions, otherForms, sentences }: WordData)
   { file: EXAMPLE_SENTENCES, items: sentences },
 ]
 
-/** The items of each quiz as the page will make them of the data, none if there is a problem; and every problem, each once. */
-export function quizItems(data: WordData): { readonly definitions: readonly DefinedWord[]; readonly sentences: readonly SentenceWord[]; readonly problems: readonly string[] } {
+/** Each quiz with its items as the page will make them of the data, none if there is a problem, and the words it leaves out; and every problem, each once. */
+export function quizzesOf(data: WordData): { readonly made: MadeQuizzes; readonly problems: readonly string[] } {
   const inputs = { datasets: Object.fromEntries(filesOf(data).map(({ file, items }) => [joinFileKey(file), items])), lists: {} }
   const definitions = czechWordsFromDefinitionsCheck.check(inputs)
   const sentences = czechWordsFromSentencesCheck.check(inputs)
   return {
-    definitions: definitions.items as readonly DefinedWord[],
-    sentences: sentences.items as readonly SentenceWord[],
+    made: {
+      definitions: { items: definitions.items as readonly DefinedWord[], leftOut: data.leftOut.definitions },
+      sentences: { items: sentences.items as readonly SentenceWord[], leftOut: data.leftOut.sentences },
+    },
     problems: [...new Set([...definitions.problems, ...sentences.problems])],
   }
 }
