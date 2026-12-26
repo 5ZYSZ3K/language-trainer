@@ -31,7 +31,8 @@ types `verb-present-tense`, `noun-declension`, `numerals`, `adjective-noun-decle
 `demonstrative-noun-declension`, `personal-pronoun-declension`, `possessive-noun-declension`,
 `word-from-definitions`. A quiz type's id is permanent: it is part of the score key, and the data file name where its
 dataset has a file, and a removed quiz type's id is never used again. A removed source's id is never used again either.
-A dataset is one JSON file, unless it is joined ([ADR 1](docs/adr/0001-joined-datasets-have-no-file.md)); an adapter is
+A dataset is one JSON file, unless it is joined ([ADR 1](docs/adr/0001-joined-datasets-have-no-file.md)); a join file is
+data that only a join reads ([ADR 2](docs/adr/0002-join-files.md)); an adapter is
 build-time code in `scraper/`, and a join is part of the page, in `src/`.
 
 ## How it works
@@ -568,12 +569,12 @@ definitions* under *Data*). Run the same command after an edit of it.
   would otherwise start over and send the whole list to the site again).
 - **Build-time check** (`npm run check-data`, also run by `npm run build`): fails, listing every problem, if a dataset
   a source provides with `bundled` delivery has no file, one provided with `joined` delivery has a file, a dataset's
-  quiz type is not registered, a file under `data/` is not provided by any source, a file's envelope does not match
+  quiz type is not registered, a file under `data/` is neither provided by a source nor a join file, a file's envelope does not match
   its location, an item violates its quiz type's contract, two items of one file have the same key (the contract's
-  `keyOf`), a source with a `license` has no `LICENSE.md` beside its datasets, or no dataset holds any item. A dataset with zero items is valid; its pool shows the "nothing to practise
+  `keyOf`), a source with a `license` has no `LICENSE.md` beside its datasets and join files, or no dataset holds any item. A dataset with zero items is valid; its pool shows the "nothing to practise
   yet" status. It also fails if a pool has no credits, or none in a UI language, or if they do not link (with a text) a source that has
-  a `license`, or do not name and link that licence; for a joined dataset, that goes for the sources of the datasets its
-  join reads too. A second step checks `source-material/`: a missing side file is fine (a fresh clone has
+  a `license`, or do not name and link that licence; for a joined dataset, that goes for the sources of the datasets and
+  the join files its join reads too. A second step checks `source-material/`: a missing side file is fine (a fresh clone has
   none), but a file there that is not a side file of a scraped dataset, or a side file whose envelope does not match
   its location, that has a word which is not an item of its dataset, or (the source-material file) a line or a cell
   leading to an article id that is not a key of its `footnotes`, fails the build like a dataset does. A third step
@@ -586,9 +587,13 @@ definitions* under *Data*). Run the same command after an edit of it.
   things about an adjective, above) is no problem: after that line, or after the problems of a check that fails, it
   lists each distinct warning once (`<n> warning(s):`, then one line each), since the four quizzes have the same ones
   about verbs, and a warning never changes the exit code. With nothing else wrong it still says `Data OK` and exits 0.
+- **Join files.** `data/<language>/<source>/<name>.json`, data made for a join alone: no pool has it, and its name is no
+  quiz type's id. It lies under the source its data comes from, whose licence it is under, not always the joined dataset's.
+  Its envelope has `file`, its name, in place of `quizType`: `{ "language": "cs", "source": "tatoeba", "file":
+  "example-sentences", "items": [ ... ] }`. The join names the files it reads (`files`), and its check checks their items.
 - **Delivery.** How the page gets a dataset (`provides[].delivery`, `src/sources/source.ts`). `bundled`: its file is
   in the page's bundle. `joined`: its join (`JOINS`, `src/datasets/joins.ts`) makes it from bundled inputs, other
-  datasets and lists, when its quiz opens; the four sentence quizzes' are joined. The page trusts those inputs, which
+  datasets, join files and lists, when its quiz opens; the four sentence quizzes' are joined. The page trusts those inputs, which
   `check-data` has checked. A noun of the noun list or a governing verb that its dataset lacks is never skipped: the
   quiz does not open, and says that the data could not be loaded. A `github` delivery is typed but has no loader:
   `loadDataset` rejects it with a clear error, and no source uses it.
@@ -825,6 +830,7 @@ lists/<language>/vocabulary/*.txt     the vocabulary; the command that makes wor
 lists/<language>/vocabulary/word-quiz-changes.json   the changes to the word quizzes written by hand; it is a folder deeper
                                       than the lists of the joins, so it is not bundled into the page
 data/<language>/<source>/<quiz type>.json   the committed datasets; a joined dataset has no file
+data/<language>/<source>/<name>.json  a join file, which only a join reads
 data/<language>/<source>/LICENSE.md   the notice of a source with a licence
 exports/                              the exports the word quizzes are made from, ignored by Git (see "The exports")
 source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.json
@@ -897,7 +903,7 @@ src/
                dictionary form), all pure and tested, the texts both have (texts.ts, joined with the
                quiz's own), and the DOM that draws the page around the quiz's own view (word-mount.ts,
                filter-dialog.ts)
-  datasets/    the pool (language, source, quiz type), the dataset file's envelope, what a join is (join.ts), the
+  datasets/    the pool (language, source, quiz type), the dataset file's envelope, what a join and a join file are (join.ts), the
                joins (registry in joins.ts) and the loader, which imports a dataset's file or runs its join (load.ts)
   registry.ts  findById(): how anything looks up an entry of a registry by its id
   selection.ts what there is to choose from (language, source, quiz type) and `choose`: the pool to open for a saved
@@ -1034,13 +1040,14 @@ typed lists; nothing is discovered dynamically.
 - **A hand-written dataset.** Add the `provides` entry with `manual: true` and commit the file; no adapter is
   needed. The build validates it like any other.
 - **A joined dataset.** Add the `provides` entry with `joined` delivery and `manual: true` (no adapter makes it),
-  write its join in `src/` (a `Join`, `src/datasets/join.ts`: the pool it makes, the datasets and lists it reads, all
-  bundled, and a `make` that turns those inputs into items, trusting them) and add it to `JOINS` in
+  write its join in `src/` (a `Join`, `src/datasets/join.ts`: the pool it makes, the datasets, join files and lists it
+  reads, all bundled, and a `make` that turns those inputs into items, trusting them) and add it to `JOINS` in
   `src/datasets/joins.ts`. Then write its check in `scripts/joins/` (a `JoinCheck`: the join, and a `check` that runs
   it and lists every problem of its inputs and its items, without throwing; it also gives its `warnings`, what the
   owner should know that is not a mistake and stops nothing, an empty list if there is none) and add it to
   `JOIN_CHECKS` in `scripts/joins/index.ts`; the registry test asks for a join and a check for every such entry. There
-  is no file to commit and no command to run. A joined dataset for another learned language is one more `Join` and
+  is no file to commit and no command to run, unless it reads a join file: a command makes that, as it does a dataset made
+  from exports (above), and it is committed under its own source with that source's `LICENSE.md`. A joined dataset for another learned language is one more `Join` and
   `JoinCheck` the same way; for adjectives with nouns it also needs that language's governing verbs
   (`governing-verbs.<id>.ts`), its adjective list (`lists/<id>/sentence-adjectives.json`), its adjective declension
   generator in `ADJECTIVE_DECLENSION_GENERATORS` and, for the report and its `--prune`, which `check-data`'s warning

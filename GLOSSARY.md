@@ -59,13 +59,18 @@ _Avoid_: attribution, acknowledgements
 A dataset that no adapter makes: one written by hand (the numerals ranges), or a joined dataset.
 
 **Joined dataset**:
-A manual dataset with no file of its own: a join makes it from other datasets, lists and other hand-written input when
-its quiz opens. The datasets of the sentence quizzes are joined.
+A manual dataset with no file of its own: a join makes it from other datasets, join files, lists and other hand-written
+input when its quiz opens. The datasets of the sentence quizzes are joined, and that of words from sentences.
 
 **Join**:
 What makes one joined dataset from its inputs. The page runs it when the quiz opens; the build runs it too, to check
 its inputs and the items it makes. A problem stops the build; a gap is only warned about.
 _Avoid_: merge, generate
+
+**Join file**:
+A data file made for a join alone, so it is no dataset and no pool has it. It is kept under the source its data comes
+from: the example sentences under Tatoeba, the facts of the same words under Wikislovník.
+_Avoid_: partial dataset, side file (that is source material's)
 
 ### A round
 

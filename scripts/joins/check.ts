@@ -2,10 +2,10 @@ import { readFile } from 'node:fs/promises'
 import { join as joinPath } from 'node:path'
 import type { Contract } from '../../src/core/contract'
 import { isRecord } from '../../src/core/is-record'
-import type { Join, JoinInputs } from '../../src/datasets/join'
+import { joinFileKey, joinFilePath, type Join, type JoinInputs } from '../../src/datasets/join'
 import { datasetPath, poolKey, type Pool } from '../../src/datasets/pool'
 
-/** The files a join reads, as text, by path: dataset files below data/, lists below lists/. A file that is not there is absent. */
+/** The files a join reads, as text, by path: dataset files and join files below data/, lists below lists/. A file that is not there is absent. */
 export interface JoinFiles {
   readonly data: Readonly<Record<string, string>>
   readonly lists: Readonly<Record<string, string>>
@@ -49,11 +49,14 @@ export async function readFilesBelow(dir: string, paths: readonly string[]): Pro
   return files
 }
 
-/** What `join` reads, parsed; undefined, with every problem, if a file is missing, is not valid JSON or, a dataset's, has no item list. */
+/** What `join` reads, parsed; undefined, with every problem, if a file is missing, is not valid JSON or, one below data/, has no item list. */
 export function readJoinInputs(join: Join, files: JoinFiles, problems: string[]): JoinInputs | undefined {
   const before = problems.length
   const lists = Object.fromEntries(join.lists.map((path) => [path, parseInput(`lists/${path}`, files.lists[path], problems)]))
-  const datasets = Object.fromEntries(join.datasets.map((pool) => [poolKey(pool), datasetItems(pool, files.data, problems) ?? []]))
+  const datasets = Object.fromEntries([
+    ...join.datasets.map((pool) => [poolKey(pool), datasetItems(pool, files.data, problems) ?? []]),
+    ...(join.files ?? []).map((file) => [joinFileKey(file), itemsOf(joinFilePath(file), files.data, problems) ?? []]),
+  ])
   return problems.length > before ? undefined : { datasets, lists }
 }
 
@@ -71,10 +74,13 @@ export function parseInput(where: string, text: string | undefined, problems: st
  * The items of a dataset a join reads, or the report does (scripts/report-sentences.ts), from the files of data/ as text,
  * by path; undefined, with the reason, if its file is missing, is not valid JSON or has no item list.
  */
-export function datasetItems(pool: Pool, data: Readonly<Record<string, string>>, problems: string[]): readonly unknown[] | undefined {
-  const where = `data/${datasetPath(pool)}`
+export const datasetItems = (pool: Pool, data: Readonly<Record<string, string>>, problems: string[]): readonly unknown[] | undefined => itemsOf(datasetPath(pool), data, problems)
+
+/** The items of the file at `path` below data/, a dataset's or a join file. */
+function itemsOf(path: string, data: Readonly<Record<string, string>>, problems: string[]): readonly unknown[] | undefined {
+  const where = `data/${path}`
   const before = problems.length
-  const parsed = parseInput(where, data[datasetPath(pool)], problems)
+  const parsed = parseInput(where, data[path], problems)
   if (problems.length > before) return undefined
   if (isRecord(parsed) && Array.isArray(parsed.items)) return parsed.items
   return void problems.push(`${where} has no item list`)
