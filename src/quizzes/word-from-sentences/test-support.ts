@@ -9,7 +9,7 @@ const word = (prompt: string, texts: string[], facts: Partial<SentenceWord> = {}
   forms: [],
   synonyms: [],
   aspectPartners: [],
-  relatedForms: {},
+  synonymAndPartnerForms: {},
   sentences: texts.map((text, i): ExampleSentence => ({ id: 101 + i, author: `autor${i + 1}`, text })),
   ...facts,
 })
@@ -18,7 +18,7 @@ const word = (prompt: string, texts: string[], facts: Partial<SentenceWord> = {}
 export const vůz = word(
   'vůz',
   ['Vůz stojí před domem.', 'Vedle vozu stojí další vozy.', 'Přijel svým novým vozem.', 'O tom voze nic nevím.', 'Do vozů nastoupili lidé.'],
-  { forms: ['vozu', 'vozem', 'voze', 'vozy', 'vozů'], synonyms: ['auto', 'vozidlo'], relatedForms: { auto: ['auta', 'autem'] } },
+  { forms: ['vozu', 'vozem', 'voze', 'vozy', 'vozů'], synonyms: ['auto', 'vozidlo'], synonymAndPartnerForms: { auto: ['auta', 'autem'] } },
 )
 
 /** A reflexive verb, whose synonym is one too. */
@@ -26,7 +26,7 @@ export const bátSe = word('bát se', ['Pes se bojí hromu.', 'Vždycky jsem se 
   partsOfSpeech: ['verb'],
   forms: ['bojím', 'bojí', 'bál', 'bála'],
   synonyms: ['obávat se'],
-  relatedForms: { 'obávat se': ['obávám'] },
+  synonymAndPartnerForms: { 'obávat se': ['obávám'] },
 })
 
 /** A verb with an aspect partner. */
@@ -34,5 +34,5 @@ export const koupit = word('koupit', ['Chci si koupit kolo.', 'Koupil jsem nový
   partsOfSpeech: ['verb'],
   forms: ['koupil', 'koupíš', 'koupíme'],
   aspectPartners: ['kupovat'],
-  relatedForms: { kupovat: ['kupuji', 'kupoval'] },
+  synonymAndPartnerForms: { kupovat: ['kupuji', 'kupoval'] },
 })

@@ -165,7 +165,7 @@ describe('the facts of a word', () => {
         forms: ['koupil', 'koupím'],
         synonyms: ['pořídit', 'opatřit si', 'šlohnout'],
         aspectPartners: ['kupovat'],
-        relatedForms: { pořídit: ['pořídil'], 'opatřit si': ['opatřil'], kupovat: ['kupuji'] },
+        synonymAndPartnerForms: { pořídit: ['pořídil'], 'opatřit si': ['opatřil'], kupovat: ['kupuji'] },
         sentences: [
           { id: 1, author: 'autor', text: 'Musím koupit nové kolo.' },
           { id: 2, author: 'autor', text: 'Koupil jsem nový stůl.' },

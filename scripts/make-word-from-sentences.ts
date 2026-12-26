@@ -15,22 +15,36 @@
  * every such problem, writes nothing and exits 1.
  */
 import { parseList } from '../scraper/list'
-import { joinFilePath, type JoinFile } from '../src/datasets/join'
+import { joinFilePath } from '../src/datasets/join'
 import { EXAMPLE_SENTENCES, SENTENCE_WORDS } from '../src/quizzes/word-from-sentences/join.cs'
 import { wordFromSentencesContract, type ExampleSentence } from '../src/quizzes/word-from-sentences/items'
-import { contractProblems } from './joins/check'
-import { changesMark } from './words/changes'
-import { runIfStarted, runMakeCommand, type MadeData, type MakeOptions, type WordInputs } from './words/command'
+import { runIfStarted, runMakeCommand, type MakeOptions, type WordInputs } from './words/command'
 import { readLines, SENTENCES_EXPORT, SPEAKERS_EXPORT } from './words/exports'
-import { CZECH_CHANGES, CZECH_CRUDE_WORDS, MAKE_SENTENCES } from './words/files'
-import { countsOf, sentencesReviewOf } from './words/review'
-import { makeSentenceWords, nativeSpeaker, readSentence, SENTENCES_LEFT_OUT_REASONS } from './words/sentences'
+import { CZECH_CRUDE_WORDS, MAKE_SENTENCES } from './words/files'
+import { sentencesReviewOf } from './words/review'
+import { makeSentenceWords, nativeSpeaker, readSentence, SENTENCES_LEFT_OUT_REASONS, type MadeSentenceWords } from './words/sentences'
 
 /** Runs the command over the repository at `root` and gives its exit code: 0, 1 if nothing was written, 2 for bad usage. */
 export const runMake = (options: MakeOptions): Promise<number> =>
-  runMakeCommand({ script: MAKE_SENTENCES, exports: [SENTENCES_EXPORT, SPEAKERS_EXPORT], lists: [CZECH_CRUDE_WORDS], make }, options)
+  runMakeCommand(
+    {
+      script: MAKE_SENTENCES,
+      quiz: 'sentences',
+      contract: wordFromSentencesContract,
+      reasons: SENTENCES_LEFT_OUT_REASONS,
+      exports: [SENTENCES_EXPORT, SPEAKERS_EXPORT],
+      lists: [CZECH_CRUDE_WORDS],
+      make,
+      filesOf: (items) => ({
+        [joinFilePath(EXAMPLE_SENTENCES)]: { ...EXAMPLE_SENTENCES, items: items.map(({ prompt, sentences }) => ({ prompt, sentences })) },
+        [joinFilePath(SENTENCE_WORDS)]: { ...SENTENCE_WORDS, items: items.map(({ sentences: _sentences, ...facts }) => facts) },
+      }),
+      reviewOf: sentencesReviewOf,
+    },
+    options,
+  )
 
-async function make({ lists, pathOf, ...inputs }: WordInputs): Promise<MadeData> {
+async function make({ lists, pathOf, ...inputs }: WordInputs): Promise<MadeSentenceWords> {
   const natives = new Set<string>()
   for await (const line of readLines(pathOf(SPEAKERS_EXPORT))) {
     const name = nativeSpeaker(line)
@@ -42,20 +56,7 @@ async function make({ lists, pathOf, ...inputs }: WordInputs): Promise<MadeData>
     if (sentence) sentences.push(sentence)
   }
 
-  const made = makeSentenceWords({ ...inputs, sentences, crudeWords: parseList(lists[CZECH_CRUDE_WORDS]!) })
-  const unmatched = made.unmatched.map((change) => `lists/${CZECH_CHANGES}: ${change}`)
-  const changes = changesMark('sentences', inputs.changes, made.items.map(({ prompt }) => prompt))
-  const fileOf = (file: JoinFile, items: unknown[]) => ({ [joinFilePath(file)]: { ...file, items, changes } })
-  return {
-    problems: unmatched.length > 0 ? unmatched : contractProblems(wordFromSentencesContract, made.items, ({ prompt }) => prompt),
-    files: {
-      ...fileOf(EXAMPLE_SENTENCES, made.items.map(({ prompt, sentences: chosen }) => ({ prompt, sentences: chosen }))),
-      ...fileOf(SENTENCE_WORDS, made.items.map(({ sentences: _sentences, ...facts }) => facts)),
-    },
-    counts: countsOf(made, SENTENCES_LEFT_OUT_REASONS),
-    lacking: made.leftOut.filter(({ reason }) => reason === 'noEntry').map(({ word }) => word),
-    review: () => sentencesReviewOf(made),
-  }
+  return makeSentenceWords({ ...inputs, sentences, crudeWords: parseList(lists[CZECH_CRUDE_WORDS]!) })
 }
 
 await runIfStarted(import.meta.url, runMake)

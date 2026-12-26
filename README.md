@@ -575,7 +575,7 @@ or both; `check-data` says which.
     "author": "jana", "text": "…" }, …] }`, 3 to 12 sentences a word, each with its id, the member who owns it on Tatoeba and
     its unchanged text. The page finds the forms to blank.
   - `data/cs/wiktionary/example-sentence-words.json` has what the dictionaries say of the same words: the six fields that
-    every word quiz needs, as above, with every part of speech the word has an entry of, and `relatedForms`, the other forms
+    every word quiz needs, as above, with every part of speech the word has an entry of, and `synonymAndPartnerForms`, the other forms
     of its synonyms and aspect partners by word, from their own Wikislovník entries (`{ "auto": ["auta", …] }`). One
     without an entry is not in it, and counts in its dictionary form only.
   - **Words.** Those of the vocabulary with an entry of their own, as in words from definitions; a usable definition is not

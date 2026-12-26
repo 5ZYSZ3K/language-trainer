@@ -1,4 +1,5 @@
 import { isCorrect } from '../../core/matching'
+import { drawSome } from '../../core/pick'
 import { BLANK } from '../word/blank'
 import { nearAnswerOf, type NearAnswer } from '../word/near-answers'
 import { particleOf, withoutParticle } from '../word/particles.cs'
@@ -31,8 +32,7 @@ export class SentencesPage extends WordRoundPage<SentenceWord> {
 
   override start(): void {
     super.start()
-    const left = [...(this.word?.sentences ?? [])]
-    this.drawnSentences = Array.from({ length: Math.min(SHOWN_SENTENCES, left.length) }, () => left.splice(Math.floor(this.own.random() * left.length), 1)[0]!)
+    this.drawnSentences = drawSome(this.word?.sentences ?? [], SHOWN_SENTENCES, this.own.random)
   }
 
   /** The round's sentences, the same ones until the next round; none when there is nothing to ask. */
@@ -51,7 +51,7 @@ export class SentencesPage extends WordRoundPage<SentenceWord> {
 
   /** The blanks ask for inflected forms, so a synonym and the aspect partner are near answers in any form of theirs. */
   protected override nearAnswer(word: SentenceWord, typed: string): NearAnswer | undefined {
-    const isFormOf = (other: string) => isCorrect(typed, withAndWithout(other, word.relatedForms[other] ?? []))
+    const isFormOf = (other: string) => isCorrect(typed, withAndWithout(other, word.synonymAndPartnerForms[other] ?? []))
     return nearAnswerOf(word, typed) ?? (word.aspectPartners.some(isFormOf) ? 'aspect-partner' : word.synonyms.some(isFormOf) ? 'synonym' : undefined)
   }
 }

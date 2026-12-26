@@ -86,7 +86,7 @@ export function makeSentenceWords(sources: SentenceSources): MadeSentenceWords {
     }
     const partsOfSpeech = PARTS_OF_SPEECH.filter((part) => entries.some((entry) => partOfSpeech(entry) === part))
     const facts = factsOf(word, entries, partsOfSpeech, { dictionary, aspectPartnersOf, addedSynonyms: applied.synonymsOf(word) })
-    items.push({ ...facts, relatedForms: formsOfOthers(facts, dictionary), sentences: choose(sentences, facts) })
+    items.push({ ...facts, synonymAndPartnerForms: formsOfOthers(facts, dictionary), sentences: choose(sentences, facts) })
   }
   return { items, leftOut, unmatched: applied.unmatched() }
 }

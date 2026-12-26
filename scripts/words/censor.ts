@@ -1,5 +1,5 @@
 /** Censoring: which words of a definition give the answer away, and what is left of the definition without them. */
-import { JOINED_WORDS, WORD, type TextRange } from '../../src/quizzes/word/blank'
+import { JOINED_WORDS, wordsFound, type TextRange } from '../../src/quizzes/word/blank'
 import { FUNCTION_WORDS, hasStem, holdsStem, isMadeOfParticiple, startsWithStem, stemOf } from './word-family.cs'
 import type { Dictionary } from './wiktionary'
 
@@ -62,20 +62,10 @@ export interface CensoredText {
 
 /** Censors the words of `text` that `isForm` finds, apart from the owner's corrections, which win. */
 export function censor(text: string, isForm: (word: string) => boolean, corrections: Corrections = NO_CORRECTIONS): CensoredText {
-  const censored: TextRange[] = []
-  let wordsLeft = 0
   const givesAway = (word: string) => corrections.censor.includes(word) || (!corrections.keep.includes(word) && isForm(word))
-  for (const joined of text.matchAll(JOINED_WORDS)) {
-    const whole = joined[0].toLowerCase()
-    if (givesAway(whole)) {
-      censored.push([joined.index, joined.index + whole.length])
-      continue
-    }
-    for (const { 0: part, index } of whole.matchAll(WORD)) {
-      const start = joined.index + index
-      if (givesAway(part)) censored.push([start, start + part.length])
-      else if (!FUNCTION_WORDS.has(part)) wordsLeft++
-    }
+  const words = wordsFound(text, givesAway)
+  return {
+    censored: words.filter(({ isFound }) => isFound).map(({ at }) => at),
+    wordsLeft: words.filter(({ word, isFound }) => !isFound && !FUNCTION_WORDS.has(word)).length,
   }
-  return { censored, wordsLeft }
 }

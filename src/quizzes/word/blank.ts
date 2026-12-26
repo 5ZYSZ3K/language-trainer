@@ -16,16 +16,26 @@ export function withBlanks(text: string, parts: readonly TextRange[] = []): stri
 }
 
 /** A run of letters. */
-export const WORD = /[\p{L}\p{M}]+/gu
+const WORD = /[\p{L}\p{M}]+/gu
 /** Words joined by hyphens, which may be one word (`e-mail`) or several (`hudebně-literární`). */
 export const JOINED_WORDS = /[\p{L}\p{M}]+(-[\p{L}\p{M}]+)*/gu
 
-/** The parts of `text` that are a word `isHidden` finds, given in lower case. One with a hyphen is tried whole, then part by part. */
-export function partsToBlank(text: string, isHidden: (word: string) => boolean): TextRange[] {
-  return [...text.matchAll(JOINED_WORDS)].flatMap(({ 0: joined, index: start }): TextRange[] => {
-    if (isHidden(joined.toLowerCase())) return [[start, start + joined.length]]
-    return [...joined.matchAll(WORD)]
-      .filter(([part]) => isHidden(part.toLowerCase()))
-      .map(({ 0: part, index }) => [start + index, start + index + part.length])
+/** A word of a text, in lower case. */
+export interface FoundWord {
+  readonly word: string
+  readonly at: TextRange
+  readonly isFound: boolean
+}
+
+/** The words of `text` in order, each with whether `find` finds it. One with a hyphen is tried whole, then part by part. */
+export function wordsFound(text: string, find: (word: string) => boolean): FoundWord[] {
+  const found = (written: string, start: number): FoundWord => ({ word: written.toLowerCase(), at: [start, start + written.length], isFound: find(written.toLowerCase()) })
+  return [...text.matchAll(JOINED_WORDS)].flatMap(({ 0: joined, index: start }) => {
+    const whole = found(joined, start)
+    return whole.isFound ? [whole] : [...joined.matchAll(WORD)].map(({ 0: part, index }) => found(part, start + index))
   })
 }
+
+/** The parts of `text` that are a word `isBlanked` finds, given in lower case. */
+export const partsToBlank = (text: string, isBlanked: (word: string) => boolean): TextRange[] =>
+  wordsFound(text, isBlanked).filter(({ isFound }) => isFound).map(({ at }) => at)

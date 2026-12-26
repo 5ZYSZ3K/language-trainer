@@ -21,8 +21,11 @@ export interface ExampleSentence {
 /** What the quiz knows of a word beside its sentences. */
 export interface SentenceWordFacts extends WordFacts {
   /** The other forms of the synonyms and the aspect partners, each under its dictionary form, without a particle. A word with no known forms is left out. */
-  relatedForms: Record<string, string[]>
+  synonymAndPartnerForms: Record<string, string[]>
 }
+
+/** The address of a sentence's page at Tatoeba, in one of its languages. */
+export const sentenceUrl = (id: number, language: string): string => `https://tatoeba.org/${language}/sentences/show/${id}`
 
 /** A word with its example sentences. */
 export interface SentenceWord extends SentenceWordFacts {
@@ -31,8 +34,8 @@ export interface SentenceWord extends SentenceWordFacts {
 
 /** The parts of `text` that are a form of `word`, for the blanks. A reflexive verb's particle is not one of them. */
 export function formsInText({ prompt, forms }: Pick<WordFacts, 'prompt' | 'forms'>, text: string): TextRange[] {
-  const hidden = new Set([withoutParticle(prompt), ...forms].map((form) => form.toLowerCase()))
-  return partsToBlank(text, (word) => hidden.has(word))
+  const blanked = new Set([withoutParticle(prompt), ...forms].map((form) => form.toLowerCase()))
+  return partsToBlank(text, (word) => blanked.has(word))
 }
 
 /**
@@ -42,7 +45,7 @@ export function formsInText({ prompt, forms }: Pick<WordFacts, 'prompt' | 'forms
 export const wordFromSentencesContract: Contract<SentenceWord> = {
   validateItem(value) {
     if (!isRecord(value)) return ['item must be an object']
-    const problems = [...wordFactsProblems(value), ...relatedFormsProblems(value)]
+    const problems = [...wordFactsProblems(value), ...otherFormsProblems(value)]
     const { sentences } = value
     if (!Array.isArray(sentences) || sentences.length < SHOWN_SENTENCES || sentences.length > MOST_SENTENCES) {
       return [...problems, `needs ${SHOWN_SENTENCES} to ${MOST_SENTENCES} sentences`]
@@ -66,12 +69,12 @@ export const wordFromSentencesContract: Contract<SentenceWord> = {
   keyOf: (item) => item.prompt,
 }
 
-function relatedFormsProblems({ relatedForms, synonyms, aspectPartners }: Record<string, unknown>): string[] {
-  if (!isRecord(relatedForms)) return ['relatedForms must be an object of lists of forms by word']
-  const related = [synonyms, aspectPartners].flatMap((words) => (Array.isArray(words) ? (words as unknown[]) : []))
-  return Object.entries(relatedForms).flatMap(([word, forms]) => [
-    ...(related.includes(word) ? [] : [`relatedForms has ${word}, which is neither a synonym nor an aspect partner`]),
-    ...(Array.isArray(forms) && forms.length > 0 && forms.every(isText) ? [] : [`relatedForms: ${word} must have a non-empty list of forms`]),
+function otherFormsProblems({ synonymAndPartnerForms, synonyms, aspectPartners }: Record<string, unknown>): string[] {
+  if (!isRecord(synonymAndPartnerForms)) return ['synonymAndPartnerForms must be an object of lists of forms by word']
+  const known = [synonyms, aspectPartners].flatMap((words) => (Array.isArray(words) ? (words as unknown[]) : []))
+  return Object.entries(synonymAndPartnerForms).flatMap(([word, forms]) => [
+    ...(known.includes(word) ? [] : [`synonymAndPartnerForms has ${word}, which is neither a synonym nor an aspect partner`]),
+    ...(Array.isArray(forms) && forms.length > 0 && forms.every(isText) ? [] : [`synonymAndPartnerForms: ${word} must have a non-empty list of forms`]),
   ])
 }
 

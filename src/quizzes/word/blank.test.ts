@@ -13,7 +13,7 @@ describe('withBlanks', () => {
 })
 
 describe('partsToBlank', () => {
-  const blanked = (text: string, ...hidden: string[]) => withBlanks(text, partsToBlank(text, (word) => hidden.includes(word)))
+  const blanked = (text: string, ...words: string[]) => withBlanks(text, partsToBlank(text, (word) => words.includes(word)))
 
   it('finds every occurrence, whatever its case, and only as a whole word', () => {
     expect(blanked('Psi a psa, psaní.', 'psi', 'psa')).toBe('___ a ___, psaní.')

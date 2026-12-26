@@ -92,7 +92,7 @@ describe('the command that makes words from sentences', () => {
       language: 'cs',
       source: 'wiktionary',
       file: 'example-sentence-words',
-      items: [{ prompt: 'koupit', synonyms: ['pořídit'], aspectPartners: ['kupovat'], relatedForms: { kupovat: ['kupuji'] } }],
+      items: [{ prompt: 'koupit', synonyms: ['pořídit'], aspectPartners: ['kupovat'], synonymAndPartnerForms: { kupovat: ['kupuji'] } }],
     })
   })
 

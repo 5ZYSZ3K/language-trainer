@@ -33,9 +33,9 @@ describe('wordFromSentencesContract', () => {
   })
 
   it('wants the forms of its synonyms and aspect partners, and of no other word', () => {
-    expect(problems({ relatedForms: undefined })).toEqual(['relatedForms must be an object of lists of forms by word'])
-    expect(problems({ relatedForms: { kolo: ['kola'] } })).toEqual(['relatedForms has kolo, which is neither a synonym nor an aspect partner'])
-    expect(problems({ relatedForms: { auto: [] } })).toEqual(['relatedForms: auto must have a non-empty list of forms'])
+    expect(problems({ synonymAndPartnerForms: undefined })).toEqual(['synonymAndPartnerForms must be an object of lists of forms by word'])
+    expect(problems({ synonymAndPartnerForms: { kolo: ['kola'] } })).toEqual(['synonymAndPartnerForms has kolo, which is neither a synonym nor an aspect partner'])
+    expect(problems({ synonymAndPartnerForms: { auto: [] } })).toEqual(['synonymAndPartnerForms: auto must have a non-empty list of forms'])
   })
 })
 

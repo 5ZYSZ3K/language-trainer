@@ -1,7 +1,8 @@
 /** The reports for the owner's review of the word quizzes: counts by reason, and random items to read. */
+import { drawSome } from '../../src/core/pick'
 import type { DefinedWord, Meaning } from '../../src/quizzes/word-from-definitions/items'
 import { withBlanks } from '../../src/quizzes/word/blank'
-import { SHOWN_SENTENCES, type SentenceWord } from '../../src/quizzes/word-from-sentences/items'
+import { sentenceUrl, SHOWN_SENTENCES, type SentenceWord } from '../../src/quizzes/word-from-sentences/items'
 import { LEFT_OUT_REASONS, type MadeWords } from './definitions'
 import { SENTENCES_LEFT_OUT_REASONS, type MadeSentenceWords } from './sentences'
 
@@ -21,11 +22,7 @@ function randomFrom(seed: number): () => number {
 }
 
 /** `count` items drawn at random with a fixed seed, in the order they are drawn; all of them if there are fewer. */
-export function drawItems<Item>(items: readonly Item[], count = REVIEWED, seed = SEED): Item[] {
-  const random = randomFrom(seed)
-  const left = [...items]
-  return Array.from({ length: Math.min(count, left.length) }, () => left.splice(Math.floor(random() * left.length), 1)[0]!)
-}
+export const drawItems = <Item>(items: readonly Item[], count = REVIEWED, seed = SEED): Item[] => drawSome(items, count, randomFrom(seed))
 
 /** A run's words: those kept, and those left out, each with the id of its reason. */
 interface Counted {
@@ -55,7 +52,7 @@ export const reviewOf = (made: MadeWords): string => report(countsOf(made, LEFT_
 /** The report on words from sentences: the counts, then the table of the words drawn, each with three of its sentences, drawn too. */
 export function sentencesReviewOf(made: MadeSentenceWords): string {
   const sentencesOf = ({ sentences }: SentenceWord, i: number) =>
-    drawItems(sentences, SHOWN_SENTENCES, SEED + i).map(({ id, text }) => `[${id}](https://tatoeba.org/en/sentences/show/${id}) ${cell(text)}`)
+    drawItems(sentences, SHOWN_SENTENCES, SEED + i).map(({ id, text }) => `[${id}](${sentenceUrl(id, 'en')}) ${cell(text)}`)
   const rows = drawItems(made.items).map((item, i) => `| [${cell(item.prompt)}](${item.sourceUrl}) | ${sentencesOf(item, i).join('<br>')} |`)
   return report(countsOf(made, SENTENCES_LEFT_OUT_REASONS), ['Word', 'Three of its sentences'], rows)
 }

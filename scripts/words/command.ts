@@ -4,10 +4,12 @@ import { writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { writeJson } from '../../scraper/harness/data-file'
-import { readFilesBelow } from '../joins/check'
-import { parseChanges, type WordChanges } from './changes'
+import type { Contract } from '../../src/core/contract'
+import { contractProblems, readFilesBelow } from '../joins/check'
+import { changesMark, parseChanges, type ChangedQuiz, type WordChanges } from './changes'
 import { CZECH_EXPORT, ENGLISH_EXPORT, ensureExports, EXPORTS_FOLDER, readExport, type Export } from './exports'
 import { CZECH_CHANGES, CZECH_VOCABULARY, vocabularyWords } from './files'
+import { countsOf } from './review'
 import { aspectPartnersOf, czechEntry, dictionaryOf, type AspectEntry, type Dictionary, type ExportEntry } from './wiktionary'
 
 export interface MakeOptions {
@@ -33,32 +35,40 @@ export interface WordInputs {
   readonly pathOf: (of: Export) => string
 }
 
-/** What a command has made. */
-export interface MadeData {
-  /** Everything that stops it, one line each; then nothing is written. */
-  readonly problems: readonly string[]
-  /** The files, by path below data/, their envelopes first, in the order they are written. */
-  readonly files: Readonly<Record<string, unknown>>
-  /** How many words are kept and left out, one line each. */
-  readonly counts: readonly { readonly what: string; readonly words: number }[]
-  /** The words that the export has no entry of. */
-  readonly lacking: readonly string[]
-  /** The report for the owner's review, as Markdown. */
-  readonly review: () => string
+/** What a command has made of the vocabulary. */
+export interface Made<Item> {
+  /** In the order of the vocabulary. */
+  readonly items: readonly Item[]
+  /** The words left out, each with the id of its reason: `noEntry` if the export has no entry of it. */
+  readonly leftOut: readonly { readonly word: string; readonly reason: string }[]
+  /** One line for each change written by hand that matches nothing. */
+  readonly unmatched: readonly string[]
 }
 
-export interface MakeCommand {
+export interface MakeCommand<Item extends { readonly prompt: string }, Result extends Made<Item>> {
   /** Its npm script, as one types it. */
   readonly script: string
+  /** The quiz it makes the data of, as the changes tell them apart. */
+  readonly quiz: ChangedQuiz
+  readonly contract: Contract<Item>
+  /** What each reason for leaving a word out means, in the order they are counted. */
+  readonly reasons: Readonly<Record<string, string>>
   /** The exports it needs beside the two of Wiktionary. */
   readonly exports?: readonly Export[]
   /** The lists it needs beside the vocabulary and the changes, by path below lists/. */
   readonly lists?: readonly string[]
-  readonly make: (inputs: WordInputs) => MadeData | Promise<MadeData>
+  readonly make: (inputs: WordInputs) => Result | Promise<Result>
+  /** The data files, by path below data/, without the mark of the changes: their envelopes first, in the order they are written. */
+  readonly filesOf: (items: readonly Item[]) => Readonly<Record<string, Readonly<Record<string, unknown>>>>
+  /** The report for the owner's review, as Markdown. */
+  readonly reviewOf: (made: Result) => string
 }
 
 /** Runs a command over the repository at `root` and gives its exit code: 0, 1 if nothing was written, 2 for bad usage. */
-export async function runMakeCommand(command: MakeCommand, { root, args, fetch, log, error }: MakeOptions): Promise<number> {
+export async function runMakeCommand<Item extends { readonly prompt: string }, Result extends Made<Item>>(
+  command: MakeCommand<Item, Result>,
+  { root, args, fetch, log, error }: MakeOptions,
+): Promise<number> {
   const options = parseArgs(args)
   if (!options) {
     error(`Usage: ${command.script} [-- [--download] [--review <file>]]`)
@@ -96,14 +106,19 @@ export async function runMakeCommand(command: MakeCommand, { root, args, fetch, 
     lists,
     pathOf,
   })
-  if (made.problems.length > 0) return refuse(made.problems, error)
+  if (made.unmatched.length > 0) return refuse(made.unmatched.map((change) => `lists/${CZECH_CHANGES}: ${change}`), error)
+  const broken = contractProblems(command.contract, made.items, ({ prompt }) => prompt)
+  if (broken.length > 0) return refuse(broken, error)
 
-  for (const [path, data] of Object.entries(made.files)) await writeJson(join(root, 'data', path), join(root, '.word-data.tmp'), data)
-  for (const { what, words } of made.counts) log(`${what}: ${words}`)
-  if (made.lacking.length > 0) log(`The export has no entry of: ${made.lacking.join(', ')}`)
-  log(`Wrote ${Object.keys(made.files).map((path) => `data/${path}`).join(' and ')}. Run: npm run check-data`)
+  const files = command.filesOf(made.items)
+  const changes = changesMark(command.quiz, read.changes, made.items.map(({ prompt }) => prompt))
+  for (const [path, data] of Object.entries(files)) await writeJson(join(root, 'data', path), join(root, '.word-data.tmp'), { ...data, changes })
+  for (const { what, words } of countsOf(made, command.reasons)) log(`${what}: ${words}`)
+  const lacking = made.leftOut.filter(({ reason }) => reason === 'noEntry').map(({ word }) => word)
+  if (lacking.length > 0) log(`The export has no entry of: ${lacking.join(', ')}`)
+  log(`Wrote ${Object.keys(files).map((path) => `data/${path}`).join(' and ')}. Run: npm run check-data`)
   if (options.review !== undefined) {
-    await writeFile(options.review, made.review())
+    await writeFile(options.review, command.reviewOf(made))
     log(`Wrote ${options.review}`)
   }
   return 0

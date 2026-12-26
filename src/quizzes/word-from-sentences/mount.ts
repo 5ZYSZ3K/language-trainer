@@ -2,7 +2,7 @@ import { getUiLanguage } from '../../i18n'
 import { externalLink } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { mountWordRounds, type WordView } from '../word/word-mount'
-import type { SentenceWord } from './items'
+import { sentenceUrl, type SentenceWord } from './items'
 import { SentencesPage, type SentencePiece, type ShownSentence } from './page'
 import { t } from './texts'
 
@@ -34,7 +34,7 @@ function sentenceItem({ pieces, author, id }: ShownSentence, htmlLang: string): 
   text.append(...pieces.map((piece) => (piece.isAnswer && id !== undefined ? marked(piece) : piece.text)))
   const by = document.createElement('span')
   by.className = 'sentence-author'
-  by.append(id === undefined ? author : externalLink(author, `https://tatoeba.org/${getUiLanguage()}/sentences/show/${id}`))
+  by.append(id === undefined ? author : externalLink(author, sentenceUrl(id, getUiLanguage())))
   item.append(text, ' ', by)
   return item
 }

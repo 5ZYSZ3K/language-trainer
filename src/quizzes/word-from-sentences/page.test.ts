@@ -112,7 +112,7 @@ describe('a near answer', () => {
   })
 
   it('is said of the word itself first, where a form is a synonym’s too', () => {
-    expect(check({ ...vůz, relatedForms: { auto: ['voze'] } }, 'voze')).toBe('other-form')
+    expect(check({ ...vůz, synonymAndPartnerForms: { auto: ['voze'] } }, 'voze')).toBe('other-form')
   })
 })
 
