@@ -53,8 +53,8 @@ hand.
    which may not be republished ([`docs/research/prirucka-terms-of-reuse.md`](docs/research/prirucka-terms-of-reuse.md)).
    Git ignores them and the owner's machine has the only copy, so back them up outside the repo after a scrape.
 2. **Build.** `npm run build` type-checks, runs `scripts/check-data.ts` (it fails the build on an invalid dataset,
-   when no dataset holds any item, or when a sentence quiz cannot use an input of its join; what it only warns about
-   is printed and fails nothing), then Vite builds the page into `dist/`. Each dataset with a file is bundled into the
+   when no dataset holds any item, or when a join cannot use one of its inputs; what it only warns about is printed and
+   fails nothing), then Vite builds the page into `dist/`. Each dataset with a file is bundled into the
    page as its own JavaScript chunk, and so is each list a join reads; the page fetches no data file and never calls
    the source site.
 3. **Publish.** `npm run publish-pages` commits `dist/` to the local `gh-pages` branch; you push that branch yourself.
@@ -79,7 +79,7 @@ npm ci
 npm run dev               # http://localhost:5173
 npm test                  # unit tests (parser tests run against saved HTML fixtures)
 npm run typecheck
-npm run check-data        # validate data/ and the inputs of the sentence quizzes (also the second step of build)
+npm run check-data        # validate data/ and the inputs of the joins and the word quizzes (also the second step of build)
 npm run build             # typecheck + data check + production build into dist/
 npm run preview           # serve dist/ (the build uses a relative base, so it works from a sub-path)
 npm run scrape:cs:verbs   # fetch the Czech verbs that are not scraped yet (see "The scraper" below)
@@ -1082,7 +1082,8 @@ typed lists; nothing is discovered dynamically.
   of them links. They say what was taken from which source as it was (*taken from*, not *checked against*) and what was
   changed, and link each source. If the source has a `license`, they link its `url` and name and link the licence, or
   `check-data` fails. Another source whose data is used, like the English Wiktionary, is credited there the same way, but
-  `check-data` knows only the registered ones. Credit for a single item is the quiz's to show, after the check.
+  `check-data` knows only the registered ones. Credit for a single item is the quiz's to show. What gives the answer away,
+  such as a link to the item's page, waits for the check.
 - **A dataset** (a source covering another language or quiz type): add the `provides` entry with its credits (see *A source*)
   and the adapter, run
   the scrape, and commit the file in `data/<language>/<source>/`. `npm run build` and the registry test
@@ -1156,7 +1157,8 @@ prirucka's terms of reuse were reviewed in
 - **Footer.** At the bottom of the page, in line with the column, every quiz has its pool's credits: where its data comes
   from, how it was used and under which licence, with links to the sources and the licences. They depend on the pool
   alone, so they show while the data loads and if it fails to load too, and a check does not change them. What credits a
-  single item is part of the quiz, after the check: a word's link to its dictionary entry.
+  single item is part of the quiz: the author's name beside an example sentence, there from the start. A link that would
+  give the answer away waits for the check: that name's link to the sentence, and a word's to its dictionary entry.
 
 ### The layout of a round
 
