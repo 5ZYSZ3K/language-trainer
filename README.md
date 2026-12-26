@@ -841,9 +841,10 @@ src/
                explanation dialog show (pure, tested) and the explanation dialog with the ⓘ that opens it (the
                sentence quizzes of two fields use both too), and its contract's carry-over hook (pure, tested);
                numerals holds its ranges and picking, the version list rules and the numeral generator of each learned
-               language (cs.ts), all pure and tested; adjective-noun-declension is a sentence quiz (what the sentence
-               quizzes share is in sentence, below): it holds its contract (items.ts: a noun, an adjective or a
-               governing verb), the owner's Czech adjective declension generator
+               language (cs.ts), all pure and tested, and the dialog of a number's versions (versions-dialog.ts);
+               adjective-noun-declension is a sentence quiz (what the sentence quizzes share is in sentence,
+               below): it holds its contract (items.ts: a noun, an adjective or a governing verb), the owner's Czech
+               adjective declension generator
                (declension-of-adjectives_with_nouns.ts, used as it is), its adapter to the quiz's ids (cs.ts) and the
                generators by language (generators.ts), what fills its first blank, an adjective of the dataset that fits
                the round's noun (draw.ts, page.ts), and its mount (mount.ts); demonstrative-noun-declension is a
@@ -902,8 +903,10 @@ src/
                choice, falling back level by level for whatever is no longer there (pure rules)
   i18n/        the UI languages, createT() and the shell's own en / cs dictionaries (a quiz type's and ui/'s
                texts live with them)
-  ui/          shared DOM building blocks: special-character buttons, typing shortcuts on inputs, the
-               element look-up (finder)
+  ui/          shared DOM building blocks: the layout of a round and its row of buttons (round-layout.ts), which every
+               quiz type's mount fills with its own prompt and fields, the line of accepted forms under a field
+               (answer-line.ts), special-character buttons, typing shortcuts on inputs, the line to go to a word, the
+               click outside a dialog that closes it, the element look-up (finder)
   app/         shell.ts: header, menu, what the header's buttons open (the notice, the info, the scores), status line
                (thin DOM, not unit tested, as are popover.ts, which places those and returns the focus, and icons.ts);
                menu.ts: what the menu offers (pure, tested); pool-choice.ts: the saved choice of pool
@@ -961,8 +964,9 @@ typed lists; nothing is discovered dynamically.
 - **A quiz type.** Create `src/quizzes/<id>/` with its item type, `Contract` (`validateItem`, `keyOf`), quiz group
   (one of `src/quizzes/groups.ts`), meters and which of them is the main meter, texts (typed `en` / `cs` dictionaries,
   including `name`, its label in the menu, and `intro`, for the info), the notes it adds to the typing shortcuts, if any
-  (`shortcutNotes`, keys of its texts) and `mount`, and add it to `src/quizzes/index.ts`. It may reuse the type-in blocks in `src/ui/` and `src/core/` or bring a
-  different interaction. A quiz that wants to remember something between visits (a filter, say) saves it through
+  (`shortcutNotes`, keys of its texts) and `mount`, and add it to `src/quizzes/index.ts`. Its mount puts its
+  round in the layout every quiz has (`roundLayout` and `attachRoundActions`, in `src/ui/`). It may reuse the other
+  type-in blocks in `src/ui/` and `src/core/` or bring a different interaction. A quiz that wants to remember something between visits (a filter, say) saves it through
   `host.settings`, which the shell keeps per pool. If its items hold something written by hand, its contract gets a
   `carryOver` hook, so that a forced scrape keeps it. Its id is permanent. The menu, the info and the scores
   pick it up by themselves.
@@ -1075,6 +1079,28 @@ prirucka's terms of reuse were reviewed in
   click outside closes them; Esc, the menu's close button or a click outside closes the menu. The focus goes back to the
   button that opened it, unless the click outside landed on a field or another button, which then has it.
 
+### The layout of a round
+
+Every quiz type has the same one, and each section below says what it puts in it.
+
+- **Order.** The prompt or clue, the field or fields, the letter tiles (the buttons for the special characters), the
+  row of buttons, and for verbs and nouns *Go to* below it. A round shorter than the space under the header is in the
+  middle of it, and a longer one starts at the top and the page scrolls. The lines that say that a quiz is loading,
+  could not be loaded or has nothing to practise show in the same place, and so does a round whose filters leave
+  nothing to ask for.
+- **Buttons.** "Filters" on the left, where the quiz has it; "Skip" (another round, this one left unfinished) and then
+  "Check all", or "Check" in a quiz of one field, on the right. Once everything is checked, or when there is nothing to
+  ask, both are gone, and "Next …" is at the right edge in their place. "Check" / "Check all" and "Next …" are the
+  highlighted ones. On a phone narrower than about 370 px the row may wrap.
+- **Nothing moves after a check.** Every line that a check can fill is there from the start, empty and one line high.
+  If its text wraps, the page moves by that much; nothing is measured, on purpose. No answer is in the page before the
+  check.
+- **Letter tiles** take two rows on a phone and one on a wide screen. They insert into the field last typed in.
+- **Two fields** (adjectives, demonstratives and possessives with nouns) and the full stop are never split: where the
+  sentence does not fit on one line, they move together to the next, right under its start, and share its width. A
+  field is 176 px wide where there is room, 170 px on a phone 390 px wide and 135 px on one of 320 px; a longer word
+  scrolls in it. The answer lines are under the fields.
+
 ### Verbs
 
 - A random verb each round, never the same one twice in a row (unless there is only one).
@@ -1083,9 +1109,8 @@ prirucka's terms of reuse were reviewed in
   the next verb. Reflexive particles (`se`, `si`) are typed as part of the answer.
 - Each cell has its own Check button, plus "Check all". Checking locks a cell for the round: correct turns it
   green, wrong turns it red and shows all accepted variants joined by ` / `. A single check on an empty cell is
-  ignored; "Check all" counts empty cells as wrong. While any cell is still open, "Check all" is the highlighted
-  button and the other one reads "Skip" (a new verb, this one left unfinished); once every cell is checked, "Check
-  all" is disabled and the highlighted button is "Next verb".
+  ignored; "Check all" counts empty cells as wrong. Once every cell is checked, "Next verb" takes the place of "Skip"
+  and "Check all".
 - **Going to a verb.** Under the buttons, *Go to verb:* opens one particular verb: type its infinitive as the prompt
   shows it, reflexive particle included (`bát se`; `bát` finds nothing), and press Go or Enter. Case and spaces are
   forgiven as in answers, diacritics are not, and nothing is suggested. The verb opens as if it had come up at random
@@ -1121,8 +1146,8 @@ prirucka's terms of reuse were reviewed in
   the same noun again with empty fields. A cell is shown, and asked, only if its own box is ticked, the given one
   included; a random noun is only picked if at least one cell of it is asked, so a noun with no plural never comes
   up with only plural boxes ticked. A noun with nothing to ask for is still shown in the prompt, with *The current
-  filters leave nothing to ask for.* instead of the fields; it counts as done ("Next noun" highlighted, "Check all"
-  disabled, nothing scored). That is what you get after a filter change that leaves the noun nothing, for a noun
+  filters leave nothing to ask for.* instead of the fields; it counts as done (only "Next noun" is left beside
+  "Filters", nothing scored). That is what you get after a filter change that leaves the noun nothing, for a noun
   opened with *Go to noun:* that the filters leave nothing, and, for a random noun, when no noun has anything to ask
   (everything cleared, or only the given cell ticked). The choice is remembered per pool in `localStorage` under
   `settings`.
@@ -1136,14 +1161,14 @@ prirucka's terms of reuse were reviewed in
   `21 375`). Type it in words in one field; the special characters and typing shortcuts work as for verbs.
 - Enter or Check checks it once; an empty field counts as wrong (it is the way to see the answers). Every version
   the generator accepts is correct, the less common ones included; the matching rules are those of the other quizzes.
-  Until then Check is the highlighted button and the one below reads "Skip" (a new number, this one unanswered);
-  after the check, Check is disabled and the one below becomes the highlighted "Next number". Enter again, or that
-  button, gives the next number.
-- After a check: a correct answer turns green and shows your version with its remarks, then the other versions; a
-  wrong one turns red and shows all versions. Versions without remarks come first, then by number of remarks; the
-  first 10 are shown, the rest behind "Show all". Remarks are tags in the UI language (*less common*, *inverted
-  order*, *mixed order*, *masculine*, …), with the part of the number they are about in brackets (*inverted order
-  (tisíc)*), and a legend explains the ones on screen.
+  After the check, Enter again or "Next number" gives the next number.
+- After a check the field turns green or red, and the line under it shows one version with its remarks: yours if it
+  was right, otherwise the first one. On its right, *All versions (8)* opens a dialog with every version (there may be
+  several hundred, so it scrolls); with a single version there is no button. Versions without remarks come first, then
+  by number of remarks. Remarks are tags in the UI language (*less common*, *inverted order*, *mixed order*,
+  *masculine*, …), with the part of the number they are about in brackets (*inverted order (tisíc)*), and a legend at
+  the end of the dialog explains them. Its Close button, Esc or a click outside closes it, and the focus goes to the
+  field, so that Enter then goes on to the next number.
 - Scores: numbers correct / checked, per pool.
 
 ### Adjectives with nouns
@@ -1168,7 +1193,7 @@ prirucka's terms of reuse were reviewed in
   shown: knowing it is part of the drill. The sentence is the verb form, after its subject and with its preposition,
   capitalised (`To je`, `Mluvím o`), then a field for the adjective and one for the noun, then a full stop: `Pomáháme
   ___ ___.`, `Mluvím o ___ ___.`, `Dívám se na ___ ___.`, and in the vocative `___ ___!`. There is no personal pronoun.
-  On a narrow screen the sentence wraps and the fields keep their order. A sentence is as sensible as the categories
+  On a narrow screen the fields move to the next line together. A sentence is as sensible as the categories
   given to its verb and adjective, and a verb with none fits every noun (`Bojím se zajímavé aktivity`): it is a grammar
   drill.
 - **A non-syllabic or syllabic preposition** (`v`, `s`, `k`, `z`; `před`, `nad`, `pod`, `bez`, `od`, `přes`) is written
@@ -1314,11 +1339,10 @@ prirucka's terms of reuse were reviewed in
   counts as wrong, and the sentence is not fully correct.
 - Enter checks the field it is in and moves to the next open field (an empty field is not checked: Enter only moves
   on); when both are checked, Enter starts the next sentence. There is no Check button per field: "Check all" counts
-  empty fields as wrong, and "Skip" / "Next sentence" is highlighted the way the verb and noun quizzes highlight theirs.
-  A checked field turns green with a ✓ and the chips of the form typed, if it has remarks (below), or red with ✗ and its
-  answer line: the forms that make a dual
-  pair with the form the other field held, if that field decided, or every form if it decided nothing, in the order of
-  the noun's variants (the dual first for `noha`), joined by ` / `.
+  empty fields as wrong. A checked field turns green with a ✓ and the chips of the form typed, if it has remarks
+  (below), or red with ✗ and its answer line: the forms that make a dual pair with the form the other field held, if
+  that field decided, or every form if it decided nothing, in the order of the noun's variants (the dual first for
+  `noha`), joined by ` / `.
 - **Remarks.** In an answer line, each form with remarks is followed by a chip per remark, in the UI language and
   styled like the noun quiz's, then one ⓘ; after the ✓ of a right field come the chips and the ⓘ of the form typed,
   and nothing if it has no remark, whatever the other forms have. With `dobrý` and `člověk` in `To jsou ___ ___.`,
@@ -1337,7 +1361,7 @@ prirucka's terms of reuse were reviewed in
   when it is read back (anything else, such as an older build's filter of cases, ticks every form). When the filter
   leaves no noun a form to ask (nothing ticked, or only forms no noun has, such as the plural of nouns that have none,
   or only forms in cases where no governing verb fits the noun), the round shows *The current filters leave nothing to
-  ask for.* instead of the sentence: "Next sentence" is highlighted, "Check all" is disabled, and nothing is scored.
+  ask for.* instead of the sentence: only "Next sentence" is left beside "Filters", and nothing is scored.
 - Scores, per pool: adjective forms correct / checked, noun forms correct / checked, sentences fully correct /
   completed. A skipped sentence counts only the fields it checked, and is not completed.
 - The source is the site's own rules (the adjective forms are its generator's), so the unverified warning is shown, as
@@ -1419,11 +1443,11 @@ prirucka's terms of reuse were reviewed in
   case, number and gender at least one form at the start. The matching rules are the usual ones. The special-character
   buttons and the typing shortcuts work in the field.
 - Enter in the empty field does nothing; in a filled one it checks it, and once it is checked Enter starts the next
-  sentence. "Check" counts an empty field as wrong. "Skip" / "Next sentence" is highlighted as in the other sentence
-  quizzes. A checked field turns green with a ✓ and the chips of the form typed, if it has remarks, or red with ✗ and
-  every accepted form joined by ` / `, in the table's order. In that answer line each form with remarks is followed by
-  a chip per remark. The chips are in the UI language and styled like the noun quiz's: *less common*, *unstressed*
-  (only ever after the verb, because of the rule above), *IJP: animate only*. There is no ⓘ, no dialog and no legend.
+  sentence. "Check" counts an empty field as wrong. A checked field turns green with a ✓ and the chips of the form
+  typed, if it has remarks, or red with ✗ and every accepted form joined by ` / `, in the table's order. In that
+  answer line each form with remarks is followed by a chip per remark. The chips are in the UI language and styled
+  like the noun quiz's: *less common*, *unstressed* (only ever after the verb, because of the rule above), *IJP:
+  animate only*. There is no ⓘ, no dialog and no legend.
 - **Filters.** The dialog, the 12 forms and the *The current filters leave nothing to ask for.* line are those of
   demonstratives with nouns, remembered per pool.
 - Scores, per pool: pronouns correct / checked. A skipped sentence counts nothing.
@@ -1482,13 +1506,13 @@ prirucka's terms of reuse were reviewed in
      word, but the dictionary form is wanted;
   4. a synonym: it fits too, but another word is meant.
 - **There is one try.** Any other answer is wrong at once, and so is an empty field, which is the way to see the answer.
-  After the check, right or wrong, the word is shown under the field, and a link to its entry below the buttons. The
-  meanings stay where they are, above the field: their blanks are filled in and their grammar notes added. Those that
-  were not on the page (after the fifth, or of a part of speech not ticked) are behind "Show all", so that the field keeps
-  its place, but for a line that a note or a filled-in blank may add. Before the check neither the word nor the link is anywhere in the page.
-- Until the check, Check is the highlighted button and the other one reads "Skip" (another word, this one unanswered and
-  not scored). After it, Check is disabled and the highlighted one is "Next word", which Enter presses too, wherever in
-  the exercise the focus is, except on the link.
+  After the check, right or wrong, the word is shown under the field, with a link to its entry on the right of the
+  line. The meanings stay where they are, above the field: their blanks are filled in and their grammar notes added.
+  Those that were not on the page (after the fifth, or of a part of speech not ticked) are behind "Show all", so that
+  the field keeps its place, but for a line that a note or a filled-in blank may add; the line of "Show all" is there
+  without it too. Before the check neither the word nor the link is anywhere in the page.
+- "Skip" gives another word, this one unanswered and not scored. After the check, Enter gives the next word, as "Next
+  word" does, wherever in the exercise the focus is, except on the link.
 - **Filters.** The Filters button opens a dialog with four checkboxes: nouns, verbs, adjectives and adverbs, all ticked
   at first. A word is drawn if one of its parts of speech is ticked, and the clue has only the meanings of the ticked
   ones: with only nouns ticked, `kout` shows the corner and not the forging, which is behind "Show all" after the check.

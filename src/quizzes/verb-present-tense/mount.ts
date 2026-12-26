@@ -2,28 +2,25 @@ import type { Cell, Item } from '../../core/cell'
 import { pickNext } from '../../core/pick'
 import { Round } from '../../core/round'
 import { fillTexts } from '../../i18n/dom'
-import { createGoTo, enableShortcuts, fillSpecialChars, finder, syncRoundActions } from '../../ui'
+import { attachRoundActions, createGoTo, enableShortcuts, fillAnswerLine, fillSpecialChars, finder, roundLayout } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { verbPresentCellLabelKeys } from './cells'
 import { t } from './texts'
 
 // The quiz's area of the page. All visible text is filled in by applyTexts() via the data-i18n attributes.
 const AREA = `
-  <main id="exercise" hidden>
-    <p class="prompt"><span data-i18n="prompt.label"></span> <strong id="prompt"></strong></p>
-    <div id="cells" class="cells"></div>
-    <div id="chars" class="chars" role="group" data-i18n-label="chars.label"></div>
-    <div class="actions">
-      <button type="button" id="check-all" data-i18n="checkAll"></button>
-      <button type="button" id="next"></button>
-    </div>
-    <form id="go-to" class="go-to"></form>
-  </main>
+  ${roundLayout({
+    round: `
+      <p class="prompt"><span data-i18n="prompt.label"></span> <strong id="prompt"></strong></p>
+      <div id="cells" class="cells"></div>`,
+    checkKey: 'checkAll',
+    goTo: true,
+  })}
 `
 
 /**
  * The type-in grid: one random verb per round, six cells to fill in, a Check button per cell, "Check all" and
- * "Skip", which turns into "Next verb" once every cell is checked. Under them, a line to open a verb by its infinitive.
+ * "Skip", or "Next verb" once every cell is checked. Under them, a line to open a verb by its infinitive.
  * Records into the meters `cells` (per checked cell) and `items` (per completed verb).
  */
 export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Item>): QuizInstance {
@@ -34,8 +31,6 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
   const exerciseEl = find('#exercise')
   const promptEl = find('#prompt')
   const cellsEl = find('#cells')
-  const checkAllEl = find<HTMLButtonElement>('#check-all')
-  const nextEl = find<HTMLButtonElement>('#next')
   promptEl.lang = language.htmlLang
 
   let item: Item | undefined
@@ -62,12 +57,14 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
       : inputs.find((input) => !input.readOnly),
   )
 
-  checkAllEl.addEventListener('click', () => {
-    round.checkAll(inputs.map((input) => input.value))
-    cellEls.forEach((_, i) => syncCell(i))
-    syncActions()
+  const showDone = attachRoundActions(find, {
+    check() {
+      round.checkAll(inputs.map((input) => input.value))
+      cellEls.forEach((_, i) => syncCell(i))
+      syncActions()
+    },
+    next: () => startRound(),
   })
-  nextEl.addEventListener('click', () => startRound())
 
   // Enter on a finished round starts the next verb, wherever in the exercise the focus is. This listens while the event
   // is still on its way down (capture), before any field or button sees it: so the Enter that checks the last cell
@@ -144,21 +141,10 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
     row.className = 'row'
     row.append(input, button)
 
-    // Shown once the cell is checked, right or wrong: every accepted form, so a correct variant also teaches the others.
-    // Hidden by CSS (not the hidden attribute) while the cell is open, so its line stays reserved and the row doesn't grow.
+    // Filled in once the cell is checked, right or wrong, with every accepted form, so a correct variant also teaches the
+    // others. Until then it is empty, and one line high.
     const answer = document.createElement('div')
     answer.className = 'answer'
-
-    const answerLabel = document.createElement('span')
-    answerLabel.className = 'answer-label'
-    answerLabel.dataset.i18n = 'answer.label'
-    answerLabel.textContent = t('answer.label')
-
-    const answerForms = document.createElement('strong')
-    answerForms.className = 'answer-forms'
-    answerForms.lang = language.htmlLang
-
-    answer.append(answerLabel, ' ', answerForms)
     wrap.append(label, row, answer)
     return wrap
   }
@@ -178,12 +164,18 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
     wrap.dataset.state = state
     inputs[index]!.readOnly = state !== 'open'
     wrap.querySelector<HTMLButtonElement>('.check')!.disabled = state !== 'open'
-    wrap.querySelector<HTMLElement>('.answer-forms')!.textContent =
-      state === 'open' ? '' : item!.cells[index]!.acceptedForms.map((variant) => variant.value).join(' / ')
+    fillAnswerLine(wrap.querySelector<HTMLElement>('.answer')!, t('answer.label'), state === 'open' ? undefined : answerForms(index))
+  }
+
+  function answerForms(index: number): HTMLElement {
+    const forms = document.createElement('strong')
+    forms.lang = language.htmlLang
+    forms.textContent = item!.cells[index]!.acceptedForms.map((variant) => variant.value).join(' / ')
+    return forms
   }
 
   function syncActions(): void {
-    syncRoundActions(checkAllEl, nextEl, round.complete, t)
+    showDone(round.complete)
   }
 
   function focusNextOpen(from: number): void {

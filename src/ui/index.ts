@@ -1,8 +1,10 @@
-// Shared DOM building blocks (for type-in quizzes: special-character buttons, shortcuts; and the element look-up) and
+// Shared DOM building blocks (for type-in quizzes: the layout of a round, special-character buttons, shortcuts; and the element look-up) and
 // their texts. Nothing here runs at import time: every function is called by the shell or a quiz's mount.
-export { finder } from './dom'
+export { fillAnswerLine } from './answer-line'
+export { closeOnClickOutside } from './dialog'
+export { finder, type Find } from './dom'
 export { createGoTo, type GoTo, type GoToTextKey } from './go-to'
 export { enableShortcuts } from './shortcut-input'
-export { syncRoundActions } from './round-actions'
+export { attachRoundActions, roundLayout } from './round-layout'
 export { fillSpecialChars, insertAtCaret } from './special-chars'
 export { uiTexts, type UiTextKey } from './texts'

@@ -32,7 +32,7 @@ export function createGoTo<T extends Item>(
       <input id="go-to-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
       <button type="submit" data-i18n="goTo.button"></button>
     </div>
-    <p class="go-to-miss" role="status" hidden></p>
+    <p class="go-to-miss" role="status"></p>
   `
   const input = form.querySelector('input')!
   const miss = form.querySelector<HTMLElement>('.go-to-miss')!
@@ -43,7 +43,6 @@ export function createGoTo<T extends Item>(
   let missed: string | undefined
 
   function renderMiss(): void {
-    miss.hidden = missed === undefined
     if (missed === undefined) return void miss.replaceChildren()
     const [before = '', after = ''] = t('goTo.notFound').split('{word}')
     const word = document.createElement('strong')

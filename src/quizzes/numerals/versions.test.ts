@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findVersion, legendOf, parseRemark, sortVersions, type NumeralVersion } from './versions'
+import { findVersion, legendOf, parseRemark, sortVersions, versionToShow, type NumeralVersion } from './versions'
 
 const version = (value: string, ...remarks: string[]): NumeralVersion => ({ value, remarks })
 
@@ -26,6 +26,16 @@ describe('findVersion', () => {
     expect(findVersion('jednadvacet', versions)).toBe(versions[1])
     expect(findVersion('dvacet jedná', versions)).toBeUndefined()
     expect(findVersion('', versions)).toBeUndefined()
+  })
+})
+
+describe('versionToShow', () => {
+  const versions = [version('dvacet jedna'), version('jednadvacet', 'inverted-form')]
+
+  it('is the version typed, or the first one after a wrong answer', () => {
+    expect(versionToShow('jednadvacet', versions)).toEqual({ version: versions[1], correct: true })
+    expect(versionToShow('dvacet jedná', versions)).toEqual({ version: versions[0], correct: false })
+    expect(versionToShow('', versions)).toEqual({ version: versions[0], correct: false })
   })
 })
 

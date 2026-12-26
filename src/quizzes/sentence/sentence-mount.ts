@@ -1,6 +1,6 @@
 import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
-import { enableShortcuts, fillSpecialChars, finder, syncRoundActions, type UiTextKey } from '../../ui'
+import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, roundLayout, type Find, type UiTextKey } from '../../ui'
 import type { CaseId } from '../noun-declension/cells'
 import { createExplanationDialog, explainButton, type ExplanationDialog } from '../noun-declension/explanation-dialog'
 import type { QuizHost, QuizInstance } from '../quiz-type'
@@ -9,18 +9,16 @@ import type { SentenceNounItem } from './sentence-items'
 import type { AnswerPart, ExplainPart, TwoFieldSentencePage, SentenceRoundPage } from './sentence-page'
 import { fieldLabelKey, formText, remarkLabelKey, type NounRemarkTextKey, type SentenceTextKey } from './sentence-texts'
 
-/** Looks up an element of the quiz's area (see finder). */
-export type Find = ReturnType<typeof finder>
-
 /**
  * A sentence quiz's own part of its area: its round, which the shared part puts above the special characters and the
  * buttons and hides while there is nothing to ask.
  */
 export interface SentenceView {
   /**
-   * The round's HTML: what is shown above the sentence, and the sentence with a `.blank` per field, in field order,
-   * each an input and an `.answer` holding an `.answer-forms`, where its answer line goes, or the chips of a right form
-   * (see answerPartNodes). Its texts are `data-i18n` attributes, filled in with the rest of the area.
+   * The round's HTML: what is shown above the sentence, and the sentence with a `.fields`, the unit that is never split:
+   * a `.blank` per field, in field order, and the full stop that follows them. A `.blank` is an input and an
+   * `.answer` holding an `.answer-forms`, where its answer line goes, or the chips of a right form (see
+   * answerPartNodes). Its texts are `data-i18n` attributes, filled in with the rest of the area.
    */
   readonly html: string
   /**
@@ -100,16 +98,7 @@ export function answerPartNodes<Remark extends string>(
 // The quiz's area of the page. The static texts are filled in by applyTexts() via the data-i18n attributes; the round
 // is drawn by render(), the view's part of it by the view.
 const area = ({ html, checkKey, dialogs = '' }: SentenceView) => `
-  <main id="exercise" hidden>
-    <div id="round">${html}</div>
-    <p id="nothing" class="nothing" data-i18n="nothing" hidden></p>
-    <div id="chars" class="chars" role="group" data-i18n-label="chars.label"></div>
-    <div class="actions">
-      <button type="button" id="filters" data-i18n="filters.open"></button>
-      <button type="button" id="check-all" data-i18n="${checkKey}"></button>
-      <button type="button" id="next"></button>
-    </div>
-  </main>
+  ${roundLayout({ round: `<div id="round">${html}</div>`, checkKey, filters: true })}
 
   <dialog id="filter-dialog" class="filters"></dialog>${dialogs}
 `
@@ -129,7 +118,7 @@ export interface SentenceRoundsOptions<C extends CaseId> {
 /**
  * The page of any sentence quiz (see SentenceRoundPage, which decides everything this draws): the quiz's round (its
  * view), the special characters, and "Filters" (a dialog of the forms of the cases the quiz offers, a case and a number
- * each, as the noun quiz's), "Check all" (or "Check") and "Skip", which turns into "Next sentence" once every field is
+ * each, as the noun quiz's), "Check all" (or "Check") and "Skip", or "Next sentence" once every field is
  * checked. Enter checks a field and moves on to the next open one; once every field is checked, it starts the next
  * sentence. Records into the quiz's meters (per checked field, and per completed sentence if it has that meter).
  */
@@ -141,8 +130,6 @@ export function mountSentenceRounds<C extends CaseId>(container: HTMLElement, ho
   const exerciseEl = find('#exercise')
   const roundEl = find('#round')
   const nothingEl = find('#nothing')
-  const checkAllEl = find<HTMLButtonElement>('#check-all')
-  const nextEl = find<HTMLButtonElement>('#next')
   const blanks = [...container.querySelectorAll<HTMLElement>('.blank')]
   const inputs = blanks.map((blank) => blank.querySelector('input')!)
   const renderView = view.attach(find, language.htmlLang)
@@ -174,7 +161,7 @@ export function mountSentenceRounds<C extends CaseId>(container: HTMLElement, ho
       blanks[i]!.dataset.state = field.state
       inputs[i]!.readOnly = field.state !== 'open'
     })
-    syncRoundActions(checkAllEl, nextEl, page!.complete, t)
+    showDone(page!.complete)
   }
 
   /** Draws the sentence the page has just started, with empty fields, and puts the focus in the first one. */
@@ -219,11 +206,13 @@ export function mountSentenceRounds<C extends CaseId>(container: HTMLElement, ho
     })
   })
 
-  checkAllEl.addEventListener('click', () => {
-    page.checkAll(inputs.map((input) => input.value))
-    render()
+  const showDone = attachRoundActions(find, {
+    check() {
+      page.checkAll(inputs.map((input) => input.value))
+      render()
+    },
+    next: newSentence,
   })
-  nextEl.addEventListener('click', newSentence)
 
   // Enter once the sentence is done starts the next one, wherever in the exercise the focus is. This listens while the
   // event is still on its way down (capture), before any field or button sees it: so the Enter that checks the last
@@ -292,15 +281,17 @@ export function twoFieldView<Noun extends SentenceNounItem, Kind extends string,
       <p id="prompt" class="prompt sentence-prompt"><strong id="word"></strong> · <strong id="noun"></strong> — <span id="form"></span></p>
       <p id="sentence" class="sentence">
         <span id="lead" class="lead"></span>
-        <span class="cell blank" data-state="open">
-          <input id="field-word" type="text"${wordLabel === undefined ? '' : ` data-i18n-label="${wordLabel}"`} autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
-          <span class="answer"><strong class="answer-forms"></strong></span>
+        <span class="fields">
+          <span class="cell blank" data-state="open">
+            <input id="field-word" type="text"${wordLabel === undefined ? '' : ` data-i18n-label="${wordLabel}"`} autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
+            <span class="answer"><strong class="answer-forms"></strong></span>
+          </span>
+          <span class="cell blank" data-state="open">
+            <input id="field-noun" type="text" data-i18n-label="field.noun" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
+            <span class="answer"><strong class="answer-forms"></strong></span>
+          </span>
+          <span id="end" class="end"></span>
         </span>
-        <span class="cell blank" data-state="open">
-          <input id="field-noun" type="text" data-i18n-label="field.noun" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
-          <span class="answer"><strong class="answer-forms"></strong></span>
-        </span>
-        <span id="end" class="end"></span>
       </p>
     `,
     checkKey: 'checkAll',

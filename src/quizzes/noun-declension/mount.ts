@@ -1,7 +1,7 @@
 import type { Cell } from '../../core/cell'
 import { Round } from '../../core/round'
 import { fillTexts } from '../../i18n/dom'
-import { createGoTo, enableShortcuts, fillSpecialChars, finder, syncRoundActions } from '../../ui'
+import { attachRoundActions, createGoTo, enableShortcuts, fillAnswerLine, fillSpecialChars, finder, roundLayout } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { nounCaseLabelKey, nounNumberLabelKey, nounNumbers, partsOf, type GrammaticalNumber } from './cells'
 import { createExplanationDialog, explainButton, remarkChip } from './explanation-dialog'
@@ -13,18 +13,14 @@ import { t } from './texts'
 
 // The quiz's area of the page. All visible text is filled in by applyTexts() via the data-i18n attributes.
 const AREA = `
-  <main id="exercise" hidden>
-    <p class="prompt"><span data-i18n="prompt.label"></span> <strong id="prompt"></strong></p>
-    <p id="nothing" class="nothing" data-i18n="nothing" hidden></p>
-    <div id="cells" class="columns"></div>
-    <div id="chars" class="chars" role="group" data-i18n-label="chars.label"></div>
-    <div class="actions">
-      <button type="button" id="filters" data-i18n="filters.open"></button>
-      <button type="button" id="check-all" data-i18n="checkAll"></button>
-      <button type="button" id="next"></button>
-    </div>
-    <form id="go-to" class="go-to"></form>
-  </main>
+  ${roundLayout({
+    round: `
+      <p class="prompt"><span data-i18n="prompt.label"></span> <strong id="prompt"></strong></p>
+      <div id="cells" class="columns"></div>`,
+    checkKey: 'checkAll',
+    filters: true,
+    goTo: true,
+  })}
 
   <dialog id="filter-dialog" class="filters"></dialog>
   <dialog id="explanation-dialog" class="explanation"></dialog>
@@ -34,9 +30,9 @@ const NO_EVENTS = { cellChecked: () => {}, itemCompleted: () => {} }
 
 /**
  * The type-in table: one random noun per round, a field for each form the filter asks for, a Check button per field,
- * "Check all", "Filters" and "Skip", which turns into "Next noun" once every field is checked. The first form (the nominative singular, or plural for a noun without a
- * singular) is put in the table locked, as given. Records into the meters `cells` (per checked field) and `items` (per
- * completed noun). A noun the filter leaves nothing to ask for is still shown, with a message instead of fields; that
+ * "Check all", "Filters" and "Skip", or "Next noun" once every field is checked. The first form (the
+ * nominative singular, or plural for a noun without a singular) is put in the table locked, as given. Records into the
+ * meters `cells` (per checked field) and `items` (per completed noun). A noun the filter leaves nothing to ask for is still shown, with a message instead of fields; that
  * happens to a random noun only when no noun has anything to ask. Changing the filter starts the same noun again. Under
  * the buttons, a line to open a noun by its dictionary form, whatever the filter. Once a cell is checked, its answer
  * line shows every variant, each one with remarks followed by its chips and an ⓘ that opens the explanation dialog.
@@ -51,8 +47,6 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
   const cellsEl = find('#cells')
   const nothingEl = find('#nothing')
   const charsEl = find('#chars')
-  const checkAllEl = find<HTMLButtonElement>('#check-all')
-  const nextEl = find<HTMLButtonElement>('#next')
   promptEl.lang = language.htmlLang
 
   let filter: CellFilter = readFilter(host.settings.get())
@@ -89,12 +83,14 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
   )
 
   find('#filters').addEventListener('click', () => filterDialog.open(filter))
-  checkAllEl.addEventListener('click', () => {
-    round.checkAll(inputs.map((input) => input.value))
-    cellEls.forEach((_, i) => syncCell(i))
-    syncActions()
+  const showDone = attachRoundActions(find, {
+    check() {
+      round.checkAll(inputs.map((input) => input.value))
+      cellEls.forEach((_, i) => syncCell(i))
+      syncActions()
+    },
+    next: () => startRound(),
   })
-  nextEl.addEventListener('click', () => startRound())
 
   // Enter on a finished round starts the next noun, wherever in the exercise the focus is. This listens while the event
   // is still on its way down (capture), before any field or button sees it: so the Enter that checks the last cell
@@ -184,18 +180,10 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
     const row = document.createElement('div')
     row.className = 'row'
 
-    // Shown once the cell is checked, right or wrong: every accepted form, so a correct variant also teaches the others.
-    // Hidden by CSS (not the hidden attribute) while the cell is open, so its line stays reserved and the row doesn't grow.
+    // Filled in once the cell is checked, right or wrong, with every accepted form, so a correct variant also teaches the
+    // others. Until then it is empty, and one line high.
     const answer = document.createElement('div')
     answer.className = 'answer'
-    const answerLabel = document.createElement('span')
-    answerLabel.className = 'answer-label'
-    answerLabel.dataset.i18n = 'answer.label'
-    answerLabel.textContent = t('answer.label')
-    // The forms are in the learned language, their chips in the UI language: so `lang` is on each form, not on the line.
-    const answerForms = document.createElement('span')
-    answerForms.className = 'answer-forms'
-    answer.append(answerLabel, ' ', answerForms)
 
     if (given) {
       // The form the learner starts from: locked, kept out of the tab order, never checked or scored.
@@ -247,7 +235,14 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
     wrap.dataset.state = state
     inputs[index]!.readOnly = state !== 'open'
     wrap.querySelector<HTMLButtonElement>('.check')!.disabled = state !== 'open'
-    wrap.querySelector<HTMLElement>('.answer-forms')!.replaceChildren(...answerNodes(answerLine(practice.asked[index]!, state)))
+    fillAnswerLine(wrap.querySelector<HTMLElement>('.answer')!, t('answer.label'), state === 'open' ? undefined : answerForms(index))
+  }
+
+  /** The forms are in the learned language, their chips in the UI language: so `lang` is on each form, not on the line. */
+  function answerForms(index: number): HTMLElement {
+    const forms = document.createElement('span')
+    forms.append(...answerNodes(answerLine(practice.asked[index]!, round.state(index))))
+    return forms
   }
 
   /** The answer line's nodes: the forms joined by " / ", each one with remarks followed by its chips and its ⓘ. */
@@ -263,9 +258,9 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
     })
   }
 
-  /** "Check all" is only there to use while some field is still open: not with nothing to ask, nor once everything is checked. */
+  /** "Skip" and "Check all" are only there while some field is still open: not with nothing to ask, nor once everything is checked. */
   function syncActions(): void {
-    syncRoundActions(checkAllEl, nextEl, round.complete, t)
+    showDone(round.complete)
   }
 
   function focusNextOpen(from: number): void {

@@ -78,7 +78,7 @@
   box-sizing: border-box;
 }
 
-/* The hidden attribute must win over the display of a class (.chars is a flex row), or a hidden block would still show. */
+/* The hidden attribute must win over the display of a class (.chars and .fields are flex rows), or a hidden block would still show. */
 [hidden] {
   display: none !important;
 }
@@ -92,9 +92,18 @@ body {
 
 #app {
   /* 800px of content, and the padding. */
+  display: flex;
+  flex-direction: column;
   max-width: 52rem;
+  min-height: 100svh;
   margin: 0 auto;
-  padding: 1rem 1rem 3rem;
+  padding: 1rem;
+}
+
+/* The status line or the round, in the middle of the space it has; one that is taller starts at the top. */
+.stage {
+  margin-block: auto;
+  padding-block: 1.5rem;
 }
 
 h2 {
@@ -430,12 +439,12 @@ dialog.menu::backdrop {
 }
 
 #status {
-  margin: 1.5rem 0;
+  margin: 0;
 }
 
 .prompt {
   font-size: 1.1rem;
-  margin: 1.5rem 0 1rem;
+  margin: 0 0 1rem;
 }
 
 .prompt strong {
@@ -518,13 +527,41 @@ dialog.menu::backdrop {
   color: var(--bad-border);
 }
 
-.cell .answer {
+/* The line under a field, for what a check gives. It is empty and one line high until then, so that a check moves nothing
+   unless its text wraps. */
+.cell .answer,
+.reply {
   margin-top: 0.2rem;
+  min-height: 1.5em;
 }
 
-/* Keeps its line in the layout (visibility, not display) so checking a cell doesn't make the row grow. */
-.cell[data-state='open'] .answer {
-  visibility: hidden;
+/* The line of a quiz of one field: a text, and on its right a button or a link. */
+.reply {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+
+.reply > :first-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.reply > :last-child {
+  flex: none;
+}
+
+.reply a {
+  color: var(--accent);
+}
+
+.cell[data-state='correct'] .reply strong {
+  color: var(--ok-border);
+}
+
+.cell[data-state='wrong'] .reply strong {
+  color: var(--bad-border);
 }
 
 .cell .answer-label {
@@ -539,18 +576,23 @@ dialog.menu::backdrop {
   color: var(--bad-border);
 }
 
+/* The letter tiles: the 15 Czech ones take two rows on a phone. */
 .chars {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 4px;
   margin-top: 1.2rem;
 }
 
 .chars button {
-  min-width: 2.2rem;
-  padding: 0.25rem 0.4rem;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
 }
 
+/* The row of buttons: Filters on the left, Skip and Check on the right. */
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -558,13 +600,48 @@ dialog.menu::backdrop {
   margin-top: 1.2rem;
 }
 
+/* "Next …" lies at the right edge over Skip and Check, and only the ones or the other show. The hidden ones keep their
+   place, so that the row is as high after the check as before, also where it wraps. */
+.round-buttons {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.round-buttons > * {
+  grid-row: 1;
+  white-space: nowrap;
+}
+
+#skip {
+  grid-column: 1;
+}
+
+#check {
+  grid-column: 2;
+}
+
+.round-buttons > .once-done {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+
+.actions[data-done='true'] .while-open,
+.actions[data-done='false'] .once-done {
+  visibility: hidden;
+}
+
 /* The line to open one particular word, under the actions: label, field and Go as in a cell. */
 .go-to {
   margin-top: 1.2rem;
 }
 
+/* One line high while it is empty, so that a miss moves nothing either. */
 .go-to-miss {
   margin: 0.3rem 0 0;
+  min-height: 1.5em;
+  overflow-wrap: anywhere;
   color: var(--bad-border);
 }
 
@@ -604,10 +681,6 @@ dialog.menu::backdrop {
   background: var(--bg);
   border-style: dashed;
   color: var(--muted);
-}
-
-.cell[data-state='given'] .answer {
-  visibility: hidden;
 }
 
 .given-tag {
@@ -712,8 +785,7 @@ dialog.explanation::backdrop {
 }
 
 /* The sentence quizzes: the words in their base forms above the sentence, then the sentence, whose fields stand in for its
-   blanks (personal pronouns shows the sentence with its noun first). On a narrow screen it wraps, and the fields keep
-   their order. */
+   blanks (personal pronouns shows the sentence with its noun first). */
 .sentence-prompt strong {
   margin-left: 0;
 }
@@ -727,7 +799,8 @@ dialog.explanation::backdrop {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 0.4rem 0.5rem;
+  gap: 2px 0.5rem;
+  margin-bottom: 0;
 }
 
 /* On a line with the text inside the fields. */
@@ -737,15 +810,32 @@ dialog.explanation::backdrop {
   padding-top: 0.45rem;
 }
 
+/* The fields and the full stop are never split: where they do not fit beside the start of the sentence, they move to the
+   next line together, and share its width. */
+.sentence .fields {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* As wide for "." as for "!", and part of what the fields leave: 18px with the gap between them. */
 .sentence .end {
-  margin-left: -0.35rem;
+  flex: none;
+  width: 10px;
+  padding-left: 2px;
 }
 
 .sentence .blank {
   display: flex;
   flex-direction: column;
+  flex: 0 1 auto;
   width: 11rem;
-  max-width: 100%;
+  min-width: 0;
+}
+
+.sentence .blank + .blank {
+  margin-left: 8px;
 }
 
 .sentence .blank input {
@@ -755,6 +845,7 @@ dialog.explanation::backdrop {
 
 .sentence .blank .answer {
   font-size: 0.95rem;
+  overflow-wrap: break-word;
 }
 
 /* A checked field has a mark, not colour alone; a right one also shows the chips of the form typed, a wrong one every
@@ -769,32 +860,16 @@ dialog.explanation::backdrop {
   color: var(--bad-border);
 }
 
-/* The word quizzes. The line under the field keeps its place while empty, so that a reply does not push the page down. */
-.word-reply {
-  margin: 0.2rem 0 0;
-  min-height: 1.5em;
-  overflow-wrap: anywhere;
-}
-
+/* The word quizzes. */
 .cell[data-state='near'] input {
   background: var(--warn-bg);
   border-color: var(--warn-border);
 }
 
-.cell[data-state='correct'] .word-reply strong {
-  color: var(--ok-border);
-}
-
-.cell[data-state='wrong'] .word-reply strong {
-  color: var(--bad-border);
-}
-
-.word-round {
-  margin-top: 1.5rem;
-}
-
-.clue {
-  margin-bottom: 1rem;
+/* The line of "Show all" is there without it too: a check can bring it, with the meanings that the filters left out. */
+.show-all {
+  min-height: 1.5em;
+  margin: 0 0 0.4rem;
 }
 
 .meanings {
@@ -827,28 +902,36 @@ dialog.explanation::backdrop {
   height: 1.2rem;
 }
 
-/* The numerals result: the learner's own version (if it was one), then the others, each with its remarks as small tags,
-   and a legend of the remarks shown. */
-.result {
-  margin-top: 1.5rem;
+/* The dialog of a numerals round: every version with its remarks as small tags, and a legend of the remarks. */
+dialog.versions-dialog {
+  width: 100%;
+  max-width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
 }
 
-.result h2 {
-  margin: 0 0 0.4rem;
+dialog.versions-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
 }
 
-.yours {
-  margin: 0 0 1rem;
+.versions-dialog form {
+  padding: 1rem 1.2rem 0;
 }
 
-.yours strong {
-  color: var(--ok-border);
-}
-
-.remarks {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+/* The Close button stays in view while the versions scroll. */
+.versions-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.8rem 0;
+  background: var(--surface);
 }
 
 .versions {
@@ -883,10 +966,6 @@ dialog.explanation::backdrop {
   border-radius: 999px;
   padding: 0 0.5rem;
   white-space: nowrap;
-}
-
-#show-all {
-  margin-top: 0.4rem;
 }
 
 .legend {

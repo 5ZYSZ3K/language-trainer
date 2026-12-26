@@ -10,10 +10,12 @@ export const en = {
   next: 'Next number',
 
   'result.yours': 'Your version:',
-  'result.others': 'Other versions',
-  'result.all': 'All correct versions',
-  'result.showAll': 'Show all',
-  'result.showFewer': 'Show fewer',
+  'result.correct': 'Correct version:',
+
+  /** The button that opens the dialog, before the number of versions; the dialog's title, the same; and its button. */
+  'versions.open': 'All versions',
+  'versions.title': 'All correct versions',
+  'versions.close': 'Close',
 
   'legend.title': 'Remarks',
   'legend.parts': 'A word in brackets names the part of the number the remark is about.',
@@ -36,7 +38,7 @@ export const en = {
   'legend.mixed-form': 'inverted and standard order in one number (jedenadvacet tisíc tři sta sedmdesát pět)',
 
   'help.versions':
-    'Every accepted way of writing the number counts as correct. After a check, the page lists the other ways too, with remarks on what is special about them.',
+    'Every accepted way of writing the number counts as correct. After a check, “All versions” lists the other ways too, with remarks on what is special about them.',
 
   'meter.numbers': 'Numbers correct',
 }
