@@ -40,11 +40,12 @@ describe('adjectiveNounDeclension', () => {
     const [source, ...others] = SOURCES.filter((candidate) => candidate.provides.some(({ quizType }) => quizType === adjectiveNounDeclension.id))
     expect(others).toEqual([])
     expect(source).toMatchObject({ id: 'language-trainer', trust: 'unverified' })
-    expect(source!.provides.find(({ quizType }) => quizType === adjectiveNounDeclension.id)).toMatchObject({
+    expect(source!.provides.find(({ quizType }) => quizType === adjectiveNounDeclension.id)).toEqual({
       language: 'cs',
       quizType: 'adjective-noun-declension',
       delivery: { kind: 'joined' },
       manual: true,
+      credits: expect.anything(),
     })
   })
 })

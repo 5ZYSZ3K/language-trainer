@@ -39,11 +39,12 @@ describe('personalPronounDeclension', () => {
     const [source, ...others] = SOURCES.filter((candidate) => candidate.provides.some(({ quizType }) => quizType === personalPronounDeclension.id))
     expect(others).toEqual([])
     expect(source).toMatchObject({ id: 'language-trainer', trust: 'unverified' })
-    expect(source!.provides.find(({ quizType }) => quizType === personalPronounDeclension.id)).toMatchObject({
+    expect(source!.provides.find(({ quizType }) => quizType === personalPronounDeclension.id)).toEqual({
       language: 'cs',
       quizType: 'personal-pronoun-declension',
       delivery: { kind: 'joined' },
       manual: true,
+      credits: expect.anything(),
     })
   })
 })
