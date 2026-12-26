@@ -283,12 +283,15 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
   }
 
   const menuOpenEl = find('#menu-open')
+  const menuCloseEl = find('#menu-close')
   menuOpenEl.addEventListener('click', () => {
     // Safari does not give a pressed button the focus, but the focus must come back here when the menu closes.
     menuOpenEl.focus({ preventScroll: true })
     menuEl.showModal()
+    // Safari still takes the menu for hidden while it opens, and does not give the focus to anything in it.
+    menuCloseEl.focus({ preventScroll: true })
   })
-  find('#menu-close').addEventListener('click', () => menuEl.close())
+  menuCloseEl.addEventListener('click', () => menuEl.close())
   closeOnClickOutside(menuEl)
   menuEl.addEventListener('close', () => returnFocus(menuOpenEl))
 
