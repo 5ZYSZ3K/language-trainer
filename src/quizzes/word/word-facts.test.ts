@@ -6,6 +6,7 @@ const facts: WordFacts = {
   sourceUrl: 'https://cs.wiktionary.org/wiki/b%C3%A1t_se',
   partsOfSpeech: ['verb'],
   forms: ['bojím'],
+  furtherForms: ['báti'],
   synonyms: ['obávat se'],
   aspectPartners: [],
 }
@@ -28,7 +29,7 @@ describe('wordFactsProblems', () => {
   })
 
   it('refuses a list of words that is missing, holds no word, repeats one or holds the prompt', () => {
-    for (const list of ['forms', 'synonyms', 'aspectPartners']) {
+    for (const list of ['forms', 'furtherForms', 'synonyms', 'aspectPartners']) {
       expect(problems({ [list]: undefined })).toEqual([`${list} must be a list of words`])
       expect(problems({ [list]: [''] })).toEqual([`${list} must be a list of words`])
       expect(problems({ [list]: ['a', 'a'] })).toEqual([`${list} repeats a word`])

@@ -1,12 +1,12 @@
 import { withBlanks } from '../word/blank'
 import { WordRoundPage } from '../word/word-page'
-import type { DefinedWord, Meaning } from './items'
+import { blanksIn, type DefinedWord, type Meaning } from './items'
 
 /** How many meanings the page shows before "Show all". */
 const VISIBLE_MEANINGS = 5
 
-/** A meaning as the page shows it: censored and without its note until the check, in full after it. */
-export type ShownMeaning = Pick<Meaning, 'note' | 'text'>
+/** A meaning as the page shows it: censored and without its note until the check, in full after it; out of use or not from the start. */
+export type ShownMeaning = Pick<Meaning, 'note' | 'text' | 'outOfUse'>
 
 /**
  * The page of words from definitions without its DOM: the word quizzes' page (see WordRoundPage), whose clue is the
@@ -26,9 +26,14 @@ export class DefinitionsPage extends WordRoundPage<DefinedWord> {
    * notes. None when there is nothing to ask.
    */
   get meanings(): readonly ShownMeaning[] {
-    const shown = this.showsAll ? this.all : this.ticked.slice(0, VISIBLE_MEANINGS)
-    if (this.answer) return shown.map(({ note, text }) => (note === undefined ? { text } : { note, text }))
-    return shown.map(({ text, censored }) => ({ text: withBlanks(text, censored) }))
+    const { word } = this
+    if (!word) return []
+    const checked = this.answer !== undefined
+    return (this.showsAll ? this.all : this.ticked.slice(0, VISIBLE_MEANINGS)).map(({ note, text, outOfUse }) => ({
+      ...(checked && note !== undefined && { note }),
+      text: checked ? text : withBlanks(text, blanksIn(word, text)),
+      ...(outOfUse && { outOfUse }),
+    }))
   }
 
   /** How many meanings there are to show, those behind "Show all" too. */

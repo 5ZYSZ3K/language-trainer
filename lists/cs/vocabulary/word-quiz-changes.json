@@ -4,9 +4,7 @@
     "estetický", "grogy", "klučina", "křovina", "kuřecí", "množství", "péro", "přání", "šťoural", "zdravý"
   ],
   "excludedFromSentences": [],
-  "excludedMeanings": [],
   "excludedSentences": [],
-  "censoring": [],
   "synonyms": [
     { "word": "maminka", "add": ["matka"] },
     { "word": "tancovat", "add": ["tančit"] },

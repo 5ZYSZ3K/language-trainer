@@ -93,18 +93,6 @@
       ]
     },
     {
-      "prompt": "tvůrce",
-      "forms": [
-        "tvůrci",
-        "tvůrcové",
-        "tvůrců",
-        "tvůrcovi",
-        "tvůrcům",
-        "tvůrcích",
-        "tvůrcem"
-      ]
-    },
-    {
       "prompt": "babka",
       "forms": [
         "babky",
@@ -7949,20 +7937,6 @@
       "forms": ["vdavek", "vdavkám", "vdavkách", "vdavkami"]
     },
     {
-      "prompt": "veselka",
-      "forms": [
-        "veselky",
-        "veselek",
-        "veselce",
-        "veselkám",
-        "veselku",
-        "veselko",
-        "veselkách",
-        "veselkou",
-        "veselkami"
-      ]
-    },
-    {
       "prompt": "manželství",
       "forms": ["manželstvím", "manželstvích", "manželstvími"]
     },
@@ -9897,21 +9871,6 @@
         "táto",
         "tátech",
         "tátou"
-      ]
-    },
-    {
-      "prompt": "tatínek",
-      "forms": [
-        "tatínci",
-        "tatínkové",
-        "tatínka",
-        "tatínků",
-        "tatínku",
-        "tatínkovi",
-        "tatínkům",
-        "tatínky",
-        "tatíncích",
-        "tatínkem"
       ]
     },
     {
@@ -13268,29 +13227,6 @@
       ]
     },
     {
-      "prompt": "přát si",
-      "forms": [
-        "přeji",
-        "přeju",
-        "přeješ",
-        "přeje",
-        "přejeme",
-        "přejete",
-        "přejí",
-        "přejou",
-        "přej",
-        "přejme",
-        "přejte",
-        "přál",
-        "přála",
-        "přálo",
-        "přáli",
-        "přály",
-        "přejíc",
-        "přejíce"
-      ]
-    },
-    {
       "prompt": "toužit",
       "forms": [
         "toužím",
@@ -16140,31 +16076,6 @@
         "považovány",
         "považujíc",
         "považujíce"
-      ]
-    },
-    {
-      "prompt": "myslet si",
-      "forms": [
-        "myslím",
-        "myslíš",
-        "myslí",
-        "myslíme",
-        "myslíte",
-        "myslejí",
-        "mysli",
-        "mysleme",
-        "myslete",
-        "myslel",
-        "myslela",
-        "myslelo",
-        "mysleli",
-        "myslely",
-        "mysle",
-        "mysleje",
-        "myslíc",
-        "myslejíc",
-        "myslíce",
-        "myslejíce"
       ]
     },
     {
@@ -27654,5 +27565,5 @@
     },
     { "prompt": "dostatečně", "forms": ["dostatečněji", "nejdostatečněji"] }
   ],
-  "changes": "0a13afbc7b59a19b"
+  "changes": "5d7eb2e060d81606"
 }

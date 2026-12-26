@@ -341,10 +341,16 @@ is one spelling, whatever its parts of speech (`kout` is a noun and a verb).
 _Avoid_: vocabulary quiz, sentence quiz (that is built around a governing verb)
 
 **Facts**:
-What every word quiz knows of a word, whatever its clue is: its parts of speech, its forms, its synonyms and aspect
+What every word quiz knows of a word, whatever its clue is: its parts of speech, its forms, its further forms, its synonyms and aspect
 partners, and the address of its entry. They are Wikislovník's, but for the aspect partners, which are the English
 Wiktionary's, and the synonyms added by hand. A word's meanings and example sentences are not among them.
 _Avoid_: word data, information
+
+**Further forms**:
+The forms of a word that Wikislovník lists but that are no usual form of it: a variant of its dictionary form (`veliký`
+for `velký`), a form that is out of use, or one it has only as another part of speech. In a definition they are censored
+as its other forms are; no near answer goes by them.
+_Avoid_: variants (those are a cell's), other forms
 
 **Clue**:
 What a round of a word quiz shows in place of the word: its meanings, or three of its example sentences.
@@ -353,6 +359,15 @@ _Avoid_: hint, prompt
 **Meaning**:
 One numbered sense of a word in Wikislovník, with its part of speech and the text of its definition.
 _Avoid_: sense, definition (that is the meaning's text)
+
+**Out of use**:
+Said of a meaning or a form that its source marks as obsolete, archaic, dated, rare, dialectal or regional. The page shows
+such a meaning with a mark that says which.
+
+**Weak**:
+Said of a meaning that has a blank and fewer than three words outside its blanks. One without a blank is never weak. Words
+from definitions does not ask a word whose every meaning is.
+_Avoid_: thin, short
 
 **Example sentence**:
 A sentence from Tatoeba that uses the word, shown with the word blanked. It has an author, the member who owns it there,
@@ -380,7 +395,7 @@ The verb of the other aspect with the same meaning: `kupovat` for `koupit`.
 _Avoid_: aspect pair (that is the two verbs together)
 
 **Exclusion**:
-A word, a meaning or an example sentence that the owner keeps out of the word quizzes by hand. A word can be kept out of
+A word or an example sentence that the owner keeps out of the word quizzes by hand. A word can be kept out of
 all of them or of one.
 _Avoid_: blacklist, filter
 

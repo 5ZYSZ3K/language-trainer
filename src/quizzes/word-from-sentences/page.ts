@@ -1,10 +1,10 @@
 import { isCorrect } from '../../core/matching'
 import { drawSome } from '../../core/pick'
-import { BLANK } from '../word/blank'
+import { BLANK, formsInText } from '../word/blank'
 import { nearAnswerOf, type NearAnswer } from '../word/near-answers'
 import { particleOf, withoutParticle } from '../word/particles.cs'
 import { WordRoundPage, type WordPageDeps } from '../word/word-page'
-import { formsInText, SHOWN_SENTENCES, type ExampleSentence, type SentenceWord } from './items'
+import { SHOWN_SENTENCES, type ExampleSentence, type SentenceWord } from './items'
 
 /** A part of a sentence on the page. `isAnswer` says that it is the word: a blank until the check, and then the form that was there. */
 export interface SentencePiece {

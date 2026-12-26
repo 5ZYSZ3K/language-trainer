@@ -4,8 +4,8 @@
  * Makes the data of the word quizzes, the join files of words from definitions and words from sentences, from the
  * vocabulary, the files written by hand and four published exports. In data/cs/:
  *
- *   wiktionary/word-facts.json       what the dictionaries say of each word that a quiz asks, once
- *   wiktionary/definitions.json      the meanings of the words of words from definitions
+ *   wiktionary/word-facts.json       what the dictionaries say of each word that a quiz may ask, once
+ *   wiktionary/definitions.json      every meaning of the words that words from definitions may ask
  *   wiktionary/other-forms.json      the forms of the synonyms and aspect partners that words from sentences needs
  *   tatoeba/example-sentences.json   the example sentences of the words of words from sentences
  *

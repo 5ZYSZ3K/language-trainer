@@ -8,9 +8,8 @@ same word come from that entry too. The forms in `other-forms.json` come from th
 [English Wiktionary](https://en.wiktionary.org/), by its authors. Both were read from the exports of
 [kaikki.org](https://kaikki.org/).
 
-The text was changed: words and meanings were selected, notes and references to other meanings were taken out of the
-definitions or set apart, some synonyms were added by hand, and each item of `definitions.json` says which words
-of a definition the quiz shows blanked. Examples and quotations were not taken.
+The text was changed: words were selected, references to other meanings were taken out of the definitions and grammar
+notes set apart, what marks a meaning as out of use was put in the same few words, and some synonyms were added by hand. Examples and quotations were not taken.
 
 This data is available under the
 [Creative Commons Attribution-ShareAlike 4.0 International licence](https://creativecommons.org/licenses/by-sa/4.0/)

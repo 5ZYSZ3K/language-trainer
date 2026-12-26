@@ -7,6 +7,7 @@ const word = (prompt: string, facts: Partial<WordFacts> = {}): WordFacts => ({
   sourceUrl: 'https://cs.wiktionary.org/wiki/x',
   partsOfSpeech: ['noun'],
   forms: [],
+  furtherForms: [],
   synonyms: [],
   aspectPartners: [],
   ...facts,

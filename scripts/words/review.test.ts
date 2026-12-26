@@ -8,6 +8,7 @@ const item = (prompt: string, change: Partial<DefinedWord> = {}): DefinedWord =>
   sourceUrl: `https://cs.wiktionary.org/wiki/${prompt}`,
   partsOfSpeech: ['noun'],
   forms: [],
+  furtherForms: [],
   synonyms: [],
   aspectPartners: [],
   meanings: [{ partOfSpeech: 'noun', text: 'nějaká věc' }],
@@ -38,10 +39,10 @@ describe('reviewOf', () => {
 
   it('gives the counts of words from definitions by reason, and each item with its meanings as shown and in full', () => {
     const meanings: DefinedWord['meanings'] = [
-      { partOfSpeech: 'noun', note: '(pes | mn.)', text: 'psí druh, pes', censored: [[0, 3], [10, 13]] },
+      { partOfSpeech: 'noun', note: '(pes | mn.)', text: 'psí druh, pes' },
       { partOfSpeech: 'noun', text: 'hodně zlý člověk' },
     ]
-    const report = reviewOf({ ...made, definitions: { items: [item('pes', { meanings })], leftOut: [{ word: 'být', reason: 'excluded' }] } })
+    const report = reviewOf({ ...made, definitions: { items: [item('pes', { meanings, furtherForms: ['psí'] })], leftOut: [{ word: 'být', reason: 'excluded' }] } })
     expect(report).toContain('| kept | 1 |\n| left out: excluded by hand | 1 |\n')
     expect(report).toContain('| all | 2 |')
     expect(report).toContain(

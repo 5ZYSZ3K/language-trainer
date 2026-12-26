@@ -17,11 +17,13 @@ export const readEntriesOf = (word: string, dictionary: Dictionary): ExportEntry
 export function factsOf(word: string, { dictionary, aspectPartnersOf, addedSynonyms }: FactSources): WordFacts {
   const entries = readEntriesOf(word, dictionary)
   const others = (list: readonly string[]) => [...new Set(list)].filter((other) => other !== word)
+  const forms = inflectedForms(word, entries)
   return {
     prompt: word,
     sourceUrl: `https://cs.wiktionary.org/wiki/${encodeURIComponent(word.replace(/ /g, '_'))}`,
     partsOfSpeech: PARTS_OF_SPEECH.filter((part) => entries.some((entry) => partOfSpeech(entry) === part)),
-    forms: inflectedForms(word, entries),
+    forms,
+    furtherForms: ownForms(word, dictionary.entriesOf(word)).filter((form) => !forms.includes(form)),
     synonyms: others([...entries.flatMap((entry) => [...synonymsIn(entry, dictionary), ...variantsIn(entry)]), ...addedSynonyms]),
     aspectPartners: others(aspectPartnersOf(word)),
   }
@@ -29,7 +31,11 @@ export function factsOf(word: string, { dictionary, aspectPartnersOf, addedSynon
 
 /** The forms of `word` in use that `entries` list, without the dictionary form and its variants; a reflexive verb's without the particle. */
 export const inflectedForms = (word: string, entries: readonly ExportEntry[]): string[] =>
-  [...new Set(entries.flatMap((entry) => formsIn(entry, (form) => !isOutOfUse(form) && !isVariant(form))))].filter((form) => form !== word && form !== withoutParticle(word))
+  ownForms(word, entries, (form) => !isOutOfUse(form) && !isVariant(form))
+
+/** The forms that `entries` list, each once and without the particle, apart from `word` itself. */
+const ownForms = (word: string, entries: readonly ExportEntry[], keep?: Parameters<typeof formsIn>[1]): string[] =>
+  [...new Set(entries.flatMap((entry) => formsIn(entry, keep)))].filter((form) => form !== word && form !== withoutParticle(word))
 
 /**
  * The synonyms an entry lists. The export breaks some phrases into words (`neříkat pravdu` under `lhát`); a piece is

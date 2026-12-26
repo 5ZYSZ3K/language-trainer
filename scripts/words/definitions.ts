@@ -1,23 +1,21 @@
-/** Makes the definitions that words from definitions asks by: which words and meanings are kept, and what of each is censored. */
+/** Makes the definitions of the words that words from definitions may ask: every meaning that the export has of them. */
 import type { Meaning } from '../../src/quizzes/word-from-definitions/items'
 import type { WordDefinitions } from '../../src/quizzes/word-from-definitions/join.cs'
-import { censor, formsOfAnswer, wordsIn, type Corrections } from './censor'
-import { AppliedChanges, isMeaning, type WordChanges } from './changes'
+import { AppliedChanges, type WordChanges } from './changes'
 import { readEntriesOf } from './facts'
+import { outOfUseOf, partOfSpeech, type Dictionary, type ExportEntry } from './wiktionary'
+import { wordsIn } from './word-family'
 import { FUNCTION_WORDS } from './word-family.cs'
-import { isOutOfUse, namesForm, partOfSpeech, type Dictionary, type ExportEntry } from './wiktionary'
 
-/** How many content words a meaning must have left to be a clue. */
-const ENOUGH_WORDS = 2
-
-/** Why a word is left out. A word is counted under the last thing that took its meanings away, in this order. */
+/**
+ * Why a word is left out. The last reason is the quiz's own (see `meaningsToShow`): such a word is among the definitions,
+ * but the join makes no item of it.
+ */
 export const LEFT_OUT_REASONS = {
   excluded: 'excluded by hand',
   noEntry: 'no entry of its own in the export',
-  noDefinition: 'an entry without a definition, or only as a form of another word',
-  outOfUse: 'every meaning is obsolete, archaic, dated, rare, dialectal or regional',
-  meaningsExcluded: 'its last meanings are excluded by hand',
-  thin: 'no meaning has two content words left',
+  noDefinition: 'an entry without a definition',
+  weak: 'every meaning is only a blank, or has a blank and fewer than three words beside it',
 } as const
 export type LeftOutReason = keyof typeof LEFT_OUT_REASONS
 
@@ -40,62 +38,38 @@ export function makeDefinitions({ words, dictionary, changes }: DefinitionSource
   const items: WordDefinitions[] = []
   const leftOut: { word: string; reason: LeftOutReason }[] = []
   const vocabulary = new Set(words)
-  const applied = new DefinitionChanges('definitions', changes, vocabulary)
+  const applied = new AppliedChanges('definitions', changes, vocabulary)
 
   for (const word of vocabulary) {
     if (applied.excludesWord(word)) {
       leftOut.push({ word, reason: 'excluded' })
       continue
     }
-    const meanings = meaningsOf(word, readEntriesOf(word, dictionary), dictionary, applied)
-    if (typeof meanings === 'string') {
-      leftOut.push({ word, reason: meanings })
-      continue
-    }
-    items.push({ prompt: word, meanings })
+    const entries = readEntriesOf(word, dictionary)
+    const meanings = meaningsOf(word, entries, dictionary)
+    if (meanings.length > 0) items.push({ prompt: word, meanings })
+    else leftOut.push({ word, reason: entries.length === 0 ? 'noEntry' : 'noDefinition' })
   }
   return { items, leftOut, unmatched: applied.unmatched() }
 }
 
-/** The meanings to ask `word` by, or why there are none. */
-function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, changes: DefinitionChanges): Meaning[] | LeftOutReason {
-  if (entries.length === 0) return 'noEntry'
-  const isForm = formsOfAnswer(word, dictionary)
+/** Every meaning of `word`, in the order of its entries; a sense that the export has no definition of is none. */
+function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary): Meaning[] {
   const { forms } = dictionary.formsOf(word)
-
-  const meanings: Meaning[] = []
-  let reason: LeftOutReason = 'noDefinition'
-  const lost = (why: LeftOutReason) => {
-    const order = Object.keys(LEFT_OUT_REASONS)
-    if (order.indexOf(why) > order.indexOf(reason)) reason = why
-  }
-  for (const entry of entries) {
-    for (const sense of entry.senses ?? []) {
+  return entries.flatMap((entry) =>
+    (entry.senses ?? []).flatMap((sense): Meaning[] => {
       const definition = cleanDefinition(sense.glosses?.join(' ') ?? '')
-      if (!/\p{L}/u.test(definition) || namesForm(sense)) continue
-      if (isOutOfUse(sense) || LEADING_OLD_LABEL.test(definition)) {
-        lost('outOfUse')
-        continue
-      }
+      if (!/\p{L}/u.test(definition)) return []
       const { note, text } = splitNote(definition, forms)
-      const corrections = changes.takeCorrections(word, text)
-      if (changes.takeOutMeaning(word, { note, text })) {
-        lost('meaningsExcluded')
-        continue
-      }
-      const { censored, wordsLeft } = censor(text, isForm, corrections)
-      if (wordsLeft < ENOUGH_WORDS) {
-        lost('thin')
-        continue
-      }
-      meanings.push({ partOfSpeech: partOfSpeech(entry)!, ...(note && { note }), text, ...(censored.length > 0 && { censored }) })
-    }
-  }
-  return meanings.length > 0 ? meanings : reason
+      const label = LEADING_LABEL.exec(definition)?.[1]
+      const outOfUse = outOfUseOf({ tags: sense.tags, raw_tags: [...(sense.raw_tags ?? []), ...(label ? [label] : [])] })
+      return [{ partOfSpeech: partOfSpeech(entry)!, ...(note && { note }), text, ...(outOfUse.length > 0 && { outOfUse }) }]
+    }),
+  )
 }
 
-/** A label in brackets at the start that says what a tag otherwise does. */
-const LEADING_OLD_LABEL = /^\((dříve|staročesky|zastarale|řidčeji|nářečně)\)/
+/** A label in brackets at the start that says what a tag otherwise does. It stays in the text. */
+const LEADING_LABEL = /^\((dříve|staročesky|zastarale|řidčeji|nářečně)\)/
 
 /** The definition without the numbers in brackets that refer to other meanings of the page: they are not the numbers the quiz shows. */
 const cleanDefinition = (gloss: string): string =>
@@ -141,35 +115,4 @@ function closingBracket(text: string): number | undefined {
     else if (text[i] === ')' && --depth === 0) return i
   }
   return undefined
-}
-
-/** The changes as they apply to definitions. Each `take` method also notes that the change has matched something. */
-class DefinitionChanges extends AppliedChanges {
-  private readonly matched = new Set<unknown>()
-
-  /** Whether the meaning is excluded. */
-  takeOutMeaning(word: string, meaning: { note?: string; text: string }): boolean {
-    const found = this.changes.excludedMeanings.filter((entry) => entry.word === word && isMeaning(entry.meaning, meaning))
-    for (const entry of found) this.matched.add(entry)
-    return found.length > 0
-  }
-
-  /** The corrections of `word`; those that name a word of `text` have matched. */
-  takeCorrections(word: string, text: string): Corrections {
-    const { censor = [], keep = [] } = this.changes.censoring.find((entry) => entry.word === word) ?? {}
-    const found = new Set(wordsIn(text))
-    for (const corrected of [...censor, ...keep]) if (found.has(corrected.toLowerCase())) this.matched.add(`${word}/${corrected}`)
-    return { censor: censor.map((other) => other.toLowerCase()), keep: keep.map((other) => other.toLowerCase()) }
-  }
-
-  override unmatched(): string[] {
-    const { excludedMeanings, censoring } = this.changes
-    return [
-      ...super.unmatched(),
-      ...excludedMeanings.filter((entry) => !this.matched.has(entry)).map(({ word, meaning }) => `excludedMeanings: ${word} has no meaning "${meaning}"`),
-      ...censoring.flatMap(({ word, censor = [], keep = [] }) =>
-        [...censor, ...keep].filter((corrected) => !this.matched.has(`${word}/${corrected}`)).map((corrected) => `censoring: no definition of ${word} has the word ${corrected}`),
-      ),
-    ]
-  }
 }

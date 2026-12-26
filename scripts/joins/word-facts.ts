@@ -1,6 +1,7 @@
-/** What the checks of the word quizzes' joins share: the words of a join file, each once, and the facts of those a quiz asks. */
+/** What the checks of the word quizzes' joins share: the words of a join file, each once, and the facts of those a quiz has a clue for. */
 import { isRecord } from '../../src/core/is-record'
 import { joinFileKey, joinFilePath, type JoinFile, type JoinInputs } from '../../src/datasets/join'
+import { wordFactsProblems } from '../../src/quizzes/word/word-facts'
 import { WORD_FACTS } from '../../src/quizzes/word/word-facts.cs'
 
 export const nameOf = (file: JoinFile): string => `data/${joinFilePath(file)}`
@@ -17,6 +18,10 @@ export function itemsByWord(file: JoinFile, { datasets }: JoinInputs, problems: 
   return items
 }
 
-/** One line for each word that `file` asks and the facts lack. */
-export const withoutFacts = (file: JoinFile, asked: Iterable<string>, facts: ReadonlyMap<string, unknown>): string[] =>
-  [...asked].filter((word) => !facts.has(word)).map((word) => `${nameOf(WORD_FACTS)} has no facts of "${word}", which ${nameOf(file)} asks`)
+/** One line for each of `words`, those of `file`, that the facts lack. */
+export const withoutFacts = (file: JoinFile, words: Iterable<string>, facts: ReadonlyMap<string, unknown>): string[] =>
+  [...words].filter((word) => !facts.has(word)).map((word) => `${nameOf(WORD_FACTS)} has no facts of "${word}", which ${nameOf(file)} has`)
+
+/** What is wrong with the facts of the words that `isUsed` finds. A join reads their lists, so they have to be right before it runs. */
+export const factsProblems = (facts: ReadonlyMap<string, Record<string, unknown>>, isUsed: (word: string) => boolean): string[] =>
+  [...facts].filter(([word]) => isUsed(word)).flatMap(([word, item]) => wordFactsProblems(item).map((problem) => `${nameOf(WORD_FACTS)}: "${word}": ${problem}`))

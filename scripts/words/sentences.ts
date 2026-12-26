@@ -1,12 +1,13 @@
 /** Chooses the example sentences that words from sentences asks each word by, and says why a word is left out. */
-import { formsInText, MOST_SENTENCES, SHOWN_SENTENCES, type ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
+import { MOST_SENTENCES, SHOWN_SENTENCES, type ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordSentences } from '../../src/quizzes/word-from-sentences/join.cs'
+import { formsInText } from '../../src/quizzes/word/blank'
 import { particleOf, withoutParticle } from '../../src/quizzes/word/particles.cs'
 import type { WordFacts } from '../../src/quizzes/word/word-facts'
-import { wordFamily, writtenWordsIn } from './censor'
 import { AppliedChanges, type WordChanges } from './changes'
 import { inflectedForms, readEntriesOf } from './facts'
 import { formOnlyOf, formsIn, type Dictionary } from './wiktionary'
+import { wordFamily, writtenWordsIn } from './word-family'
 
 /** How long a sentence may be, in words; a number counts as one. */
 const FEWEST_WORDS = 4

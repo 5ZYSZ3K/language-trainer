@@ -1,5 +1,6 @@
 /** What the two Wiktionary exports say, as wiktextract writes them: the parts that the word quizzes read. */
 import { isRecord } from '../../src/core/is-record'
+import { OUT_OF_USE, type OutOfUse } from '../../src/quizzes/word/out-of-use'
 import { particleOf, withoutParticle } from '../../src/quizzes/word/particles.cs'
 import type { PartOfSpeech } from '../../src/quizzes/word/word-facts'
 import { soundsOf } from './word-family.cs'
@@ -61,12 +62,25 @@ export function formOnlyOf({ pos, senses = [] }: ExportEntry): string[] | undefi
   return [...new Set(named.flatMap(wordsNamed))].filter((word) => !withoutParticle(word).includes(' '))
 }
 
-const DROPPED_TAGS = new Set(['obsolete', 'archaic', 'dated', 'outdated', 'rare', 'uncommon', 'dialectal', 'regional'])
-const DROPPED_LABELS = /řidčeji|řídce|zřídka|zastar|nářeč|hantec|^dříve$|^v okolí /
+/** For each way to be out of use: the export's tags that say so, and the labels that it left untranslated. */
+const OUT_OF_USE_MARKS: Readonly<Record<OutOfUse, { readonly tags: readonly string[]; readonly label: RegExp }>> = {
+  obsolete: { tags: ['obsolete'], label: /zastar/ },
+  archaic: { tags: ['archaic'], label: /^staročesky$/ },
+  dated: { tags: ['dated', 'outdated'], label: /^dříve$/ },
+  rare: { tags: ['rare', 'uncommon'], label: /řidčeji|řídce|zřídka/ },
+  dialectal: { tags: ['dialectal'], label: /nářeč/ },
+  regional: { tags: ['regional'], label: /hantec|^v okolí / },
+}
+
+/** The ways in which a meaning or a form is marked as out of use, in the order of `OUT_OF_USE`; none if it is in use. */
+export const outOfUseOf = ({ tags = [], raw_tags = [] }: Listed): OutOfUse[] =>
+  OUT_OF_USE.filter((kind) => {
+    const marks = OUT_OF_USE_MARKS[kind]
+    return tags.some((tag) => marks.tags.includes(tag)) || raw_tags.some((label) => marks.label.test(label))
+  })
 
 /** Whether a meaning or a form is marked obsolete, archaic, dated, rare, dialectal or regional. */
-export const isOutOfUse = ({ tags = [], raw_tags = [] }: Listed): boolean =>
-  tags.some((tag) => DROPPED_TAGS.has(tag)) || raw_tags.some((label) => DROPPED_LABELS.test(label))
+export const isOutOfUse = (listed: Listed): boolean => outOfUseOf(listed).length > 0
 
 /**
  * The words that a field of an export names: `kameni / kamenu` names two, `koukat (se)` is `koukat` or `koukat se`.

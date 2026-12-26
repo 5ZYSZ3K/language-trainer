@@ -7,6 +7,13 @@ export const en = {
   'clue.title': 'Which word has these meanings?',
   'clue.showAll': 'Show all',
   'clue.showFewer': 'Show fewer',
+  /** The marks of a meaning that is out of use (`OUT_OF_USE`). */
+  'out-of-use.obsolete': 'obsolete',
+  'out-of-use.archaic': 'archaic',
+  'out-of-use.dated': 'dated',
+  'out-of-use.rare': 'rare',
+  'out-of-use.dialectal': 'dialectal',
+  'out-of-use.regional': 'regional',
   'near.other-form': '“{word}” is the right word, but the dictionary form is wanted.',
 }
 

@@ -9,6 +9,7 @@ const word = (prompt: string, partsOfSpeech: PartOfSpeech[] = ['noun'], facts: P
   sourceUrl: `https://cs.wiktionary.org/wiki/${prompt}`,
   partsOfSpeech,
   forms: [],
+  furtherForms: [],
   synonyms: [],
   aspectPartners: [],
   ...facts,

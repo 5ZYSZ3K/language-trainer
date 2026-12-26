@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { WordChanges } from './changes'
-import { entry, FAMILIES, makeQuizzes } from './test-support'
+import { entry, makeQuizzes } from './test-support'
 import type { AspectEntry, ExportEntry } from './wiktionary'
 
 function make(words: string[], entries: ExportEntry[], { changes = {}, english = [] }: { changes?: Partial<WordChanges>; english?: AspectEntry[] } = {}) {
@@ -27,6 +27,7 @@ describe('the items of words from definitions', () => {
       sourceUrl: 'https://cs.wiktionary.org/wiki/kout',
       partsOfSpeech: ['noun', 'verb'],
       forms: ['kouta', 'kouty', 'kuji'],
+      furtherForms: [],
       synonyms: ['roh', 'kovat'],
       aspectPartners: [],
       meanings: [
@@ -39,36 +40,36 @@ describe('the items of words from definitions', () => {
     expect(make(['auto', 'kout'], more).items.map(({ prompt }) => prompt)).toEqual(['auto', 'kout'])
   })
 
-  it('keep the whole text and say which parts of it are censored', () => {
-    const hrac = entry('hráč', 'noun', { senses: ['člověk hrající nějakou hru, hráč sportu'], forms: ['hráči'] })
-    expect(only(['hráč'], [hrac, ...FAMILIES]).meanings).toEqual([
-      { partOfSpeech: 'noun', text: 'člověk hrající nějakou hru, hráč sportu', censored: [[28, 32]] },
-    ])
+  it('have every meaning in the export’s order: a short one, one that is a form of the answer and one that only names a form of a word', () => {
+    const pes = entry('pes', 'noun', { senses: ['šelma', 'psa', { glosses: ['genitiv plurálu slova peso'], form_of: [{ word: 'peso' }] }, 'instrumentál singuláru substantiva pes'], forms: ['psa'] })
+    const { data, definitions } = makeQuizzes(['pes'], [pes])
+    expect(data.definitions[0]!.meanings.map(({ text }) => text)).toEqual(['šelma', 'psa', 'genitiv plurálu slova peso', 'instrumentál singuláru substantiva pes'])
+    // The quiz has rules of its own (see `meaningsToShow`), so `psa`, which is only a blank, is in the data alone.
+    expect(definitions.items[0]!.meanings).toHaveLength(3)
   })
 
-  it('leave out a meaning with fewer than two content words left, and a word with no meaning left', () => {
-    const lesni = entry('lesní', 'adj', { senses: ['část lesního', 'rostoucí v lese mezi stromy'], forms: ['lesního'], related: ['les'] })
-    const les = entry('les', 'noun', { senses: ['háj'], forms: ['lesem', 'lese'] })
-    const { items, leftOut } = make(['lesní', 'les'], [lesni, les])
-    expect(items.map(({ meanings }) => meanings.map(({ text }) => text))).toEqual([['rostoucí v lese mezi stromy']])
-    expect(leftOut).toEqual([{ word: 'les', reason: 'thin' }])
+  it('leave out a word whose every meaning is weak, though the data has it', () => {
+    const { data, definitions } = makeQuizzes(['les'], [entry('les', 'noun', { senses: ['patřící lesu'], forms: ['lesu'] })])
+    expect(data.definitions).toHaveLength(1)
+    expect(data.facts).toHaveLength(1)
+    expect(definitions).toEqual({ items: [], leftOut: [{ word: 'les', reason: 'weak' }] })
   })
 
-  it('leave out what is marked obsolete, archaic, dated, rare, dialectal or regional, in a tag or in words', () => {
-    const senses = [
-      ...['obsolete', 'archaic', 'outdated', 'rare', 'dialectal', 'regional'].map((tag) => ({ glosses: [`význam ${tag} navíc`], tags: [tag] })),
-      { glosses: ['jiný tvar věci'], raw_tags: ['řidčeji'] },
-      '(staročesky) malý kus země',
-      { glosses: ['velký kus země'], tags: ['literary', 'colloquially'] },
-    ]
-    expect(texts(['lán'], [entry('lán', 'noun', { senses })])).toEqual(['velký kus země'])
-    expect(make(['lán'], [entry('lán', 'noun', { senses: senses.slice(0, -1) })]).leftOut).toEqual([{ word: 'lán', reason: 'outOfUse' }])
+  it('leave out a word whose entry has no definition', () => {
+    expect(make(['pes'], [entry('pes', 'noun', { senses: [{ tags: ['no-gloss'] }, '(1)'] })]).leftOut).toEqual([{ word: 'pes', reason: 'noDefinition' }])
   })
 
-  it('leave out a definition that only says which form of another word this is', () => {
-    const senses = [{ glosses: ['genitiv plurálu slova peso'], form_of: [{ word: 'peso' }] }, 'instrumentál jednotného čísla podstatného jména peso', 'domácí šelma, která štěká']
-    expect(texts(['pes'], [entry('pes', 'noun', { senses })])).toEqual(['domácí šelma, která štěká'])
-    expect(make(['pes'], [entry('pes', 'noun', { senses: senses.slice(0, 2) })]).leftOut).toEqual([{ word: 'pes', reason: 'noDefinition' }])
+  it('say of a meaning that it is obsolete, archaic, dated, rare, dialectal or regional, as a tag, a label or the text has it', () => {
+    const outOfUse = (sense: Parameters<typeof entry>[2] extends { senses?: (infer Sense)[] } | undefined ? Sense : never) => only(['lán'], [entry('lán', 'noun', { senses: [sense] })]).meanings[0]!.outOfUse
+    const tagged = (...tags: string[]) => outOfUse({ glosses: ['kus země'], tags })
+    const labelled = (...raw_tags: string[]) => outOfUse({ glosses: ['kus země'], raw_tags })
+    for (const tag of ['obsolete', 'archaic', 'dated', 'rare', 'dialectal', 'regional']) expect(tagged(tag)).toEqual([tag])
+    expect([tagged('outdated'), tagged('uncommon')]).toEqual([['dated'], ['rare']])
+    expect([labelled('řidčeji'), labelled('dříve'), labelled('brněnský hantec'), labelled('v okolí Mirotic')]).toEqual([['rare'], ['dated'], ['regional'], ['regional']])
+    expect(outOfUse({ glosses: ['kus země'], tags: ['regional', 'obsolete'], raw_tags: ['řidčeji'] })).toEqual(['obsolete', 'rare', 'regional'])
+    expect(outOfUse('(zastarale) kus země')).toEqual(['obsolete'])
+    expect([tagged('literary', 'colloquially'), labelled('o rybách')]).toEqual([undefined, undefined])
+    expect(only(['lán'], [entry('lán', 'noun', { senses: ['(staročesky) kus země'] })]).meanings).toEqual([{ partOfSpeech: 'noun', text: '(staročesky) kus země', outOfUse: ['archaic'] }])
   })
 
   it('need an entry of their own: a reflexive verb is not given that of the plain one, nor a word that of a phrase', () => {
@@ -94,11 +95,11 @@ describe('the items of words from definitions', () => {
     ])
   })
 
-  it('have a variant of the dictionary form among the synonyms, censored as a form of the answer', () => {
+  it('have a variant of the dictionary form among the synonyms, and it and what is out of use among the further forms', () => {
     const velky = entry('velký', 'adj', { senses: ['veliký co do rozměrů a váhy'], forms: ['veliký[alternative]', 'velikej[alternative,dialectal]', 'velká'], synonyms: ['rozměrný'] })
-    expect(only(['velký'], [velky])).toMatchObject({ forms: ['velká'], synonyms: ['rozměrný', 'veliký'], meanings: [{ censored: [[0, 6]] }] })
+    expect(only(['velký'], [velky])).toMatchObject({ forms: ['velká'], furtherForms: ['veliký', 'velikej'], synonyms: ['rozměrný', 'veliký'] })
     const vratit = entry('vrátit se', 'verb', { senses: ['přijít znovu na totéž místo'], forms: ['vrátiti se[alternative]', 'vrátím se'] })
-    expect(only(['vrátit se'], [vratit])).toMatchObject({ forms: ['vrátím'], synonyms: ['vrátiti se'] })
+    expect(only(['vrátit se'], [vratit])).toMatchObject({ forms: ['vrátím'], furtherForms: ['vrátiti'], synonyms: ['vrátiti se'] })
   })
 
   it('have no synonym of a verb that the export knows, but not as a verb: it is a piece of a phrase', () => {
@@ -129,44 +130,14 @@ describe('the items of words from definitions', () => {
 })
 
 describe('the changes written by hand', () => {
-  const posta = entry('pošta', 'noun', { senses: ['podnik zabývající se poskytováním služeb', 'budova toho podniku'] })
-
-  it('take out a word or a meaning, correct the censoring and add synonyms, on every run', () => {
-    const changes = {
-      excludedWords: ['být'],
-      excludedMeanings: [{ word: 'kout', meaning: 'tajně něco chystat' }],
-      censoring: [{ word: 'pošta', censor: ['Služeb'], keep: ['poskytováním'] }],
-      synonyms: [{ word: 'kout', add: ['kraj', 'roh'] }],
-    }
-    const run = () => make(['být', 'kout', 'pošta'], [...kout, posta, entry('být', 'verb', { senses: ['někde právě existovat'] })], { changes })
+  it('take out a word and add synonyms, on every run, and are reported when they match nothing', () => {
+    const changes = { excludedWords: ['být', 'bít'], synonyms: [{ word: 'kout', add: ['kraj', 'roh'] }, { word: 'matka', add: ['máma'] }] }
+    const run = () => make(['být', 'kout'], [...kout, entry('být', 'verb', { senses: ['někde právě existovat'] })], { changes })
     const { items, leftOut, unmatched } = run()
     expect(leftOut).toEqual([{ word: 'být', reason: 'excluded' }])
-    expect(items[0]).toMatchObject({ synonyms: ['roh', 'kovat', 'kraj'], meanings: [{ partOfSpeech: 'noun' }, { text: 'tvarovat kov údery' }] })
-    expect(items[1]!.meanings[0]).toEqual({ partOfSpeech: 'noun', text: 'podnik zabývající se poskytováním služeb', censored: [[34, 40]] })
-    expect(unmatched).toEqual([])
+    expect(items).toMatchObject([{ prompt: 'kout', synonyms: ['roh', 'kovat', 'kraj'] }])
+    expect(unmatched).toEqual(['excludedWords: bít is not a word of the vocabulary', 'synonyms: matka is not a word of the vocabulary'])
     expect(run()).toEqual({ items, leftOut, unmatched })
-  })
-
-  it('leave out a word whose last meanings they take out, and find a meaning by its note too', () => {
-    const entries = [entry('jít', 'verb', { senses: ['(jít o + akuzativ) mít za hlavní téma'] })]
-    const excluded = (meaning: string) => make(['jít'], entries, { changes: { excludedMeanings: [{ word: 'jít', meaning }] } })
-    expect(excluded('mít za hlavní téma').leftOut).toEqual([{ word: 'jít', reason: 'meaningsExcluded' }])
-    expect(excluded('(jít o + akuzativ) mít za hlavní téma')).toMatchObject({ items: [], unmatched: [] })
-  })
-
-  it('are reported when they match nothing', () => {
-    const changes = {
-      excludedWords: ['bít'],
-      excludedMeanings: [{ word: 'kout', meaning: 'roh' }],
-      censoring: [{ word: 'pošta', censor: ['dopis'], keep: ['poskytováním'] }],
-      synonyms: [{ word: 'matka', add: ['máma'] }],
-    }
-    expect(make(['kout', 'pošta'], [...kout, posta], { changes }).unmatched).toEqual([
-      'excludedWords: bít is not a word of the vocabulary',
-      'synonyms: matka is not a word of the vocabulary',
-      'excludedMeanings: kout has no meaning "roh"',
-      'censoring: no definition of pošta has the word dopis',
-    ])
   })
 
   it('may leave out a word of this quiz alone, and one that matches nothing is reported; words from sentences may still have it', () => {

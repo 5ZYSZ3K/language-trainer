@@ -1,12 +1,12 @@
-/** The Czech rules for telling whether two words share a stem, for the word family (see censor.ts), and its words with a grammatical role only. */
+/** The Czech rules for telling whether two words share a stem, for the word family (see word-family.ts), and its words with a grammatical role only. */
 import { withoutParticle } from '../../src/quizzes/word/particles.cs'
 
 const VOWEL = /[aáeéěiíoóuúůyý]/
 const SHORTEST = 4
 
 /**
- * Words with a grammatical role only. They say little about the meaning, so they don't count towards what is left of a
- * definition, and neither the related words nor the stem puts one in a word family. `místo` is not among them: in a definition it is
+ * Words with a grammatical role only. Neither the related words nor the stem puts one in a word family, and brackets with
+ * nothing else in them are a grammar note. `místo` is not among them: in a definition it is
  * the noun far more often than the preposition.
  */
 export const FUNCTION_WORDS: ReadonlySet<string> = new Set(

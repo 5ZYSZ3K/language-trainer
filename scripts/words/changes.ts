@@ -12,19 +12,11 @@ export interface WordChanges {
   readonly excludedFromDefinitions: readonly string[]
   /** Words that words from sentences does not ask, though words from definitions may. */
   readonly excludedFromSentences: readonly string[]
-  /** Meanings that a word is asked without. `meaning` is the definition as the dataset has it, with or without its grammar note. */
-  readonly excludedMeanings: readonly { readonly word: string; readonly meaning: string }[]
   /** Example sentences that no word is asked with, by their Tatoeba ids. */
   readonly excludedSentences: readonly number[]
-  /** Corrections to censoring: words of one answer's definitions, as they stand there, to censor or to keep. */
-  readonly censoring: readonly { readonly word: string; readonly censor?: readonly string[]; readonly keep?: readonly string[] }[]
   /** Synonyms to add to a word's own, for the near answers. */
   readonly synonyms: readonly { readonly word: string; readonly add: readonly string[] }[]
 }
-
-/** Whether `excluded`, the meaning of an exclusion, is the meaning with this text and note: with its note in front or without it. */
-export const isMeaning = (excluded: string, { note, text }: { readonly note?: string; readonly text: string }): boolean =>
-  excluded === text || excluded === `${note} ${text}`
 
 const isWord = (value: unknown): value is string => typeof value === 'string' && value !== '' && value === value.trim()
 const isWords = (value: unknown): boolean => Array.isArray(value) && value.length > 0 && value.every(isWord) && new Set(value).size === value.length
@@ -34,21 +26,7 @@ const ENTRIES: Readonly<Record<keyof WordChanges, { must: string; fits: (entry: 
   excludedWords: { must: 'be a word', fits: isWord },
   excludedFromDefinitions: { must: 'be a word', fits: isWord },
   excludedFromSentences: { must: 'be a word', fits: isWord },
-  excludedMeanings: {
-    must: 'be { word, meaning }',
-    fits: (entry) => hasOnly(entry, ['word', 'meaning']) && isWord(entry.word) && isWord(entry.meaning),
-  },
   excludedSentences: { must: 'be the id of a sentence, a whole number', fits: (entry) => Number.isInteger(entry) && (entry as number) > 0 },
-  censoring: {
-    must: 'be { word, censor, keep }, with words in censor, in keep or in both, none of them in both',
-    fits: (entry) =>
-      hasOnly(entry, ['word', 'censor', 'keep']) &&
-      isWord(entry.word) &&
-      (entry.censor !== undefined || entry.keep !== undefined) &&
-      [entry.censor, entry.keep].every((words) => words === undefined || isWords(words)) &&
-      !((entry.censor ?? []) as string[]).some((word) => ((entry.keep ?? []) as string[]).includes(word)),
-    keyOf: ({ word }: { word: string }) => word,
-  },
   synonyms: {
     must: 'be { word, add }, with other words in add',
     fits: (entry) => hasOnly(entry, ['word', 'add']) && isWord(entry.word) && isWords(entry.add) && !(entry.add as string[]).includes(entry.word),
@@ -108,9 +86,7 @@ export function changesMark(changes: WordChanges): string {
     changes.excludedWords,
     changes.excludedFromDefinitions,
     changes.excludedFromSentences,
-    changes.excludedMeanings.map(({ word, meaning }) => [word, meaning]),
     changes.excludedSentences,
-    changes.censoring.map(({ word, censor = [], keep = [] }) => [word, censor, keep]),
     changes.synonyms.map(({ word, add }) => [word, add]),
   ]
   return createHash('sha256').update(JSON.stringify(entries)).digest('hex').slice(0, 16)
