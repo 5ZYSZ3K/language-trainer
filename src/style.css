@@ -78,7 +78,8 @@
   box-sizing: border-box;
 }
 
-/* The hidden attribute must win over the display of a class (.chars and .fields are flex rows), or a hidden block would still show. */
+/* The hidden attribute must win over the display of a class (.icon-button is a grid), or a hidden one would
+   still show. */
 [hidden] {
   display: none !important;
 }
@@ -692,9 +693,10 @@ dialog.menu::backdrop {
 }
 
 /* The dialogs: the filter of nouns and of the sentence quizzes (a grid with a row per case and a column per number), that
-   of the word quizzes (a list of the parts of speech) and the explanation an ⓘ opens. */
+   of the word quizzes (a list of the parts of speech), the explanation an ⓘ opens and the versions of a number. */
 dialog.filters,
-dialog.explanation {
+dialog.explanation,
+dialog.versions-dialog {
   max-width: min(32rem, calc(100vw - 2rem));
   width: 100%;
   background: var(--surface);
@@ -705,7 +707,8 @@ dialog.explanation {
 }
 
 dialog.filters::backdrop,
-dialog.explanation::backdrop {
+dialog.explanation::backdrop,
+dialog.versions-dialog::backdrop {
   background: rgba(0, 0, 0, 0.45);
 }
 
@@ -902,22 +905,13 @@ dialog.explanation::backdrop {
   height: 1.2rem;
 }
 
-/* The dialog of a numerals round: every version with its remarks as small tags, and a legend of the remarks. */
+/* The dialog of a numerals round: every version with its remarks as small tags, and a legend of the remarks. Its padding
+   is the form's, so that the Close button can stick to its edge and only a click outside lands on the dialog itself. */
 dialog.versions-dialog {
-  width: 100%;
-  max-width: min(32rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 0.6rem;
-}
-
-dialog.versions-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.45);
 }
 
 .versions-dialog form {

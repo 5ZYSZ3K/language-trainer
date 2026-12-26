@@ -10,7 +10,7 @@ import type { AnswerPart, ExplainPart, TwoFieldSentencePage, SentenceRoundPage }
 import { fieldLabelKey, formText, remarkLabelKey, type NounRemarkTextKey, type SentenceTextKey } from './sentence-texts'
 
 /**
- * A sentence quiz's own part of its area: its round, which the shared part puts above the special characters and the
+ * A sentence quiz's own part of its area: its round, which the shared part puts above the letter tiles and the
  * buttons and hides while there is nothing to ask.
  */
 export interface SentenceView {
@@ -117,7 +117,7 @@ export interface SentenceRoundsOptions<C extends CaseId> {
 
 /**
  * The page of any sentence quiz (see SentenceRoundPage, which decides everything this draws): the quiz's round (its
- * view), the special characters, and "Filters" (a dialog of the forms of the cases the quiz offers, a case and a number
+ * view), the letter tiles, and "Filters" (a dialog of the forms of the cases the quiz offers, a case and a number
  * each, as the noun quiz's), "Check all" (or "Check") and "Skip", or "Next sentence" once every field is
  * checked. Enter checks a field and moves on to the next open one; once every field is checked, it starts the next
  * sentence. Records into the quiz's meters (per checked field, and per completed sentence if it has that meter).

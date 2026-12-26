@@ -230,7 +230,7 @@ describe('the filter dialog', () => {
     expect(pageOf([advokát, pomáhat], { cells: ['voc-sg', 'dat-pl'] }).page.filter).toEqual(new Set(['dat-pl']))
   })
 
-  it('with nothing ticked, leaves nothing to ask for: no sentence, Check disabled, Next sentence highlighted, nothing scored', () => {
+  it('with nothing ticked, leaves nothing to ask for: no sentence, only Next sentence left, nothing scored', () => {
     const { page, records, saved: savedNow } = pageOf([advokát, pomáhat], saved('dat'))
     page.openFilter()
     page.filterDraft.clearAll()

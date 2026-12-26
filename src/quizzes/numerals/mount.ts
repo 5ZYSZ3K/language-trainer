@@ -1,5 +1,5 @@
 import { fillTexts } from '../../i18n/dom'
-import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, roundLayout } from '../../ui'
+import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, oneFieldCell, roundLayout } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { NUMERAL_GENERATORS } from './generators'
 import { pickNumber, type NumberRange } from './ranges'
@@ -13,16 +13,7 @@ const AREA = `
   ${roundLayout({
     round: `
       <p class="prompt"><span data-i18n="prompt.label"></span> <strong id="prompt"></strong></p>
-      <div id="cell" class="cell" data-state="open">
-        <label for="answer" data-i18n="input.label"></label>
-        <div class="row">
-          <input id="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
-        </div>
-        <div class="reply">
-          <span id="reply" role="status"></span>
-          <button type="button" id="versions-open" class="link" aria-haspopup="dialog" hidden></button>
-        </div>
-      </div>`,
+      ${oneFieldCell('<button type="button" id="versions-open" class="link" aria-haspopup="dialog" hidden></button>')}`,
     checkKey: 'check',
   })}
 

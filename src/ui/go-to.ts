@@ -7,7 +7,7 @@ import { enableShortcuts } from './shortcut-input'
 export type GoToTextKey = 'goTo.label' | 'goTo.button' | 'goTo.notFound'
 
 export interface GoTo {
-  /** The field, so the quiz can send the special-character buttons to it. */
+  /** The field, so the quiz can send the letter tiles to it. */
   readonly input: HTMLInputElement
   /** Redraws the miss message, for a new UI language. The static texts are filled in by the quiz's own fillTexts. */
   applyTexts(): void

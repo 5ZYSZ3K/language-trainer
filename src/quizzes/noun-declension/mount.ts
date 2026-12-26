@@ -87,7 +87,7 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
     check() {
       round.checkAll(inputs.map((input) => input.value))
       cellEls.forEach((_, i) => syncCell(i))
-      syncActions()
+      showDone(round.complete)
     },
     next: () => startRound(),
   })
@@ -134,7 +134,7 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
     inputs = []
     lastFocused = undefined
     cellsEl.replaceChildren(...(nothingAsked ? [] : nounNumbers.flatMap(buildColumn)))
-    syncActions()
+    showDone(round.complete)
     inputs[0]?.focus()
   }
 
@@ -225,7 +225,7 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
     // An empty check is ignored by the round; send the user back to the field instead.
     if (round.state(index) === 'open') inputs[index]!.focus()
     syncCell(index)
-    syncActions()
+    showDone(round.complete)
   }
 
   /** Mirrors the round's state for one cell into the DOM. */
@@ -235,7 +235,7 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
     wrap.dataset.state = state
     inputs[index]!.readOnly = state !== 'open'
     wrap.querySelector<HTMLButtonElement>('.check')!.disabled = state !== 'open'
-    fillAnswerLine(wrap.querySelector<HTMLElement>('.answer')!, t('answer.label'), state === 'open' ? undefined : answerForms(index))
+    fillAnswerLine(wrap.querySelector<HTMLElement>('.answer')!, t, state === 'open' ? undefined : answerForms(index))
   }
 
   /** The forms are in the learned language, their chips in the UI language: so `lang` is on each form, not on the line. */
@@ -256,11 +256,6 @@ export function mountNounDeclension(container: HTMLElement, host: QuizHost<NounI
       form.textContent = part.value
       return forms++ === 0 ? [form] : [' / ', form]
     })
-  }
-
-  /** "Skip" and "Check all" are only there while some field is still open: not with nothing to ask, nor once everything is checked. */
-  function syncActions(): void {
-    showDone(round.complete)
   }
 
   function focusNextOpen(from: number): void {

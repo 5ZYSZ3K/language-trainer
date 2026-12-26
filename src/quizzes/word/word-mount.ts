@@ -1,5 +1,5 @@
 import { fillTexts } from '../../i18n/dom'
-import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, roundLayout, type Find, type UiTextKey } from '../../ui'
+import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, oneFieldCell, roundLayout, type Find, type UiTextKey } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { createFilterDialog } from './filter-dialog'
 import type { WordTextKey } from './texts'
@@ -40,17 +40,8 @@ const area = ({ clue, result }: WordView) => `
   ${roundLayout({
     round: `
       <div id="round">
-        <div id="clue" class="clue">${clue}</div>
-        <div id="cell" class="cell" data-state="open">
-          <label for="answer" data-i18n="input.label"></label>
-          <div class="row">
-            <input id="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
-          </div>
-          <div class="reply">
-            <span id="reply" role="status"></span>
-            ${result}
-          </div>
-        </div>
+        ${clue}
+        ${oneFieldCell(result)}
       </div>`,
     checkKey: 'check',
     filters: true,
@@ -61,7 +52,7 @@ const area = ({ clue, result }: WordView) => `
 
 /**
  * The page of any word quiz (see WordRoundPage, which decides everything this draws): the quiz's clue, one field, the
- * line under it with the reply to a near answer or, once checked, the word and the quiz's result, the special characters,
+ * line under it with the reply to a near answer or, once checked, the word and the quiz's result, the letter tiles,
  * "Filters" (a dialog of the parts of speech), "Skip" and "Check", or "Next word" once the word is checked. The clue
  * stays in its place. Enter checks the field; once it is checked, it starts the next word.
  */

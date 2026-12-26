@@ -905,8 +905,9 @@ src/
                texts live with them)
   ui/          shared DOM building blocks: the layout of a round and its row of buttons (round-layout.ts), which every
                quiz type's mount fills with its own prompt and fields, the line of accepted forms under a field
-               (answer-line.ts), special-character buttons, typing shortcuts on inputs, the line to go to a word, the
-               click outside a dialog that closes it, the element look-up (finder)
+               (answer-line.ts), letter tiles, typing shortcuts on inputs, the line to go to a word, the
+               click outside a dialog that closes it, the guard against stray double-clicks (double-click.ts), the
+               element look-up (finder)
   app/         shell.ts: header, menu, what the header's buttons open (the notice, the info, the scores), status line
                (thin DOM, not unit tested, as are popover.ts, which places those and returns the focus, and icons.ts);
                menu.ts: what the menu offers (pure, tested); pool-choice.ts: the saved choice of pool
@@ -1095,6 +1096,8 @@ Every quiz type has the same one, and each section below says what it puts in it
 - **Nothing moves after a check.** Every line that a check can fill is there from the start, empty and one line high.
   If its text wraps, the page moves by that much; nothing is measured, on purpose. No answer is in the page before the
   check.
+- **Double-clicks.** A button that takes another's place under the pointer ("Next …" that of "Check", and back) ignores
+  the rest of a double-click, and so does a dialog of versions that has just opened: the result stays in view.
 - **Letter tiles** take two rows on a phone and one on a wide screen. They insert into the field last typed in.
 - **Two fields** (adjectives, demonstratives and possessives with nouns) and the full stop are never split: where the
   sentence does not fit on one line, they move together to the next, right under its start, and share its width. A
@@ -1115,11 +1118,11 @@ Every quiz type has the same one, and each section below says what it puts in it
   shows it, reflexive particle included (`bát se`; `bát` finds nothing), and press Go or Enter. Case and spaces are
   forgiven as in answers, diacritics are not, and nothing is suggested. The verb opens as if it had come up at random
   (and is scored the same); Next then goes back to random verbs. A word that is not in the list gets *No verb "…" in
-  this list.* and stays in the field, to be corrected. The special-character buttons and the typing shortcuts work
+  this list.* and stays in the field, to be corrected. The letter tiles and the typing shortcuts work
   in that field too.
 - Matching ignores case and surrounding / repeated whitespace; nothing else is forgiven, diacritics included.
 - Typing shortcuts: `'` after a vowel → `á é í ó ú ý`, `^` after a letter → `č ď ě ň ř š ť ž`, `u@` → `ů`;
-  only plain typing triggers them, not deleting or pasting. There are also buttons for the special characters.
+  only plain typing triggers them, not deleting or pasting. The letter tiles insert the special characters.
 - Scores (forms correct / checked, verbs fully correct / completed) are kept per pool in `localStorage` under
   the key `scores`; "Reset all scores" asks for confirmation and clears the scores of every pool, not only the one
   on the page.
@@ -1158,7 +1161,7 @@ Every quiz type has the same one, and each section below says what it puts in it
 ### Numerals
 
 - A random number each round (never the same one twice in a row), shown with Czech digit grouping (`2137`,
-  `21 375`). Type it in words in one field; the special characters and typing shortcuts work as for verbs.
+  `21 375`). Type it in words in one field; the letter tiles and the typing shortcuts work as for verbs.
 - Enter or Check checks it once; an empty field counts as wrong (it is the way to see the answers). Every version
   the generator accepts is correct, the less common ones included; the matching rules are those of the other quizzes.
   After the check, Enter again or "Next number" gives the next number.
@@ -1317,7 +1320,7 @@ Every quiz type has the same one, and each section below says what it puts in it
   non-syllabic preposition in its non-syllabic form and a syllabic preposition in its form without e.
 - The adjective's accepted forms come from the language's adjective declension generator (the round's case and number,
   the noun's gender, and its plural gender in the plural); the noun's are its cell's, whatever their remarks, but for
-  a form of a set phrase. The matching rules are the usual ones. The special-character buttons and the typing
+  a form of a set phrase. The matching rules are the usual ones. The letter tiles and the typing
   shortcuts work in both fields.
 - **Set phrases.** A noun's form with a `set-phrase:<preposition>` remark is accepted only in a sentence whose
   governing verb has that preposition (in its base form, so `z` covers `ze`), and the cell's other variants are right
@@ -1388,7 +1391,7 @@ Every quiz type has the same one, and each section below says what it puts in it
   `těmi nohami`, `těma rukama`. The noun's accepted forms are its cell's.
 - Enter, "Check all", "Skip" / "Next sentence", the set phrases, the dual pairs, the chips and the ⓘ in the answer
   lines and after a right field (`těma` *dual*, `lidi` *colloquial*) and the explanation dialog, the matching rules,
-  the special-character buttons and the typing shortcuts work as in adjectives with nouns.
+  the letter tiles and the typing shortcuts work as in adjectives with nouns.
 - **Filters.** The dialog is that of adjectives with nouns with the 12 forms of every case but the vocative (6 cases ×
   singular / plural), all ticked at first; a column heading switches its six. It is applied, remembered per pool and
   checked when read back the same way (of what is read back, only these 12 forms count), and a filter that leaves no
@@ -1440,8 +1443,8 @@ Every quiz type has the same one, and each section below says what it puts in it
   verb, the forms without a preposition (`Pomáhám jemu / mu.`); after a preposition, only the forms after one (`Mluvím o
   něm.`, `O něm mluvím.`); at the start, the forms without a preposition but those marked unstressed (`Jemu pomáhám.`,
   never `Mu pomáhám.`). That last rule is the quiz's, read from the table's *unstressed* remark; the table leaves every
-  case, number and gender at least one form at the start. The matching rules are the usual ones. The special-character
-  buttons and the typing shortcuts work in the field.
+  case, number and gender at least one form at the start. The matching rules are the usual ones. The letter
+  tiles and the typing shortcuts work in the field.
 - Enter in the empty field does nothing; in a filled one it checks it, and once it is checked Enter starts the next
   sentence. "Check" counts an empty field as wrong. A checked field turns green with a ✓ and the chips of the form
   typed, if it has remarks, or red with ✗ and every accepted form joined by ` / `, in the table's order. In that
@@ -1483,7 +1486,7 @@ Every quiz type has the same one, and each section below says what it puts in it
   `můj`, `tvůj` or `svůj` has a syllabic preposition's row, so a syllabic one always takes its form without e:
   `bez mého`, `od svého`, `před tvým`.
 - Enter, "Check all", "Skip" / "Next sentence", the matching rules, the filter dialog with its 12 forms (all ticked at
-  first), the *The current filters leave nothing to ask for.* line, the special-character buttons and the typing
+  first), the *The current filters leave nothing to ask for.* line, the letter tiles and the typing
   shortcuts work as in demonstratives with nouns.
 - Scores, per pool: pronoun forms correct / checked, noun forms correct / checked, sentences fully correct /
   completed. A skipped sentence counts only the fields it checked, and is not completed.
@@ -1495,7 +1498,7 @@ Every quiz type has the same one, and each section below says what it puts in it
   shows its clue: its meanings, numbered, in Wikislovník's order, with the censored parts as `___`. The first five are
   shown, the rest behind "Show all". Nothing else is said about the word: no part of speech, gender, aspect, first
   letter or length, and the grammar note some meanings begin with is left out.
-- Type the word in one field; the matching rules, the special-character buttons and the typing shortcuts work as for
+- Type the word in one field; the matching rules, the letter tiles and the typing shortcuts work as for
   verbs. A reflexive verb is typed with its particle (`bát se`). Enter or Check checks it.
 - **Near answers** are not scored and leave the round open, as many times as needed. The field turns amber and a line
   under it says what is close, with the word typed. A word that is several of these gets the first reply that fits, in

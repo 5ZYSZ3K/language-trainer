@@ -61,7 +61,7 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
     check() {
       round.checkAll(inputs.map((input) => input.value))
       cellEls.forEach((_, i) => syncCell(i))
-      syncActions()
+      showDone(round.complete)
     },
     next: () => startRound(),
   })
@@ -96,7 +96,7 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
     cellsEl.replaceChildren(...cellEls)
     inputs = cellEls.map((el) => el.querySelector('input')!)
     lastFocused = undefined
-    syncActions()
+    showDone(round.complete)
     inputs[0]?.focus()
   }
 
@@ -154,7 +154,7 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
     // An empty check is ignored by the round; send the user back to the field instead.
     if (round.state(index) === 'open') inputs[index]!.focus()
     syncCell(index)
-    syncActions()
+    showDone(round.complete)
   }
 
   /** Mirrors the round's state for one cell into the DOM. */
@@ -164,7 +164,7 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
     wrap.dataset.state = state
     inputs[index]!.readOnly = state !== 'open'
     wrap.querySelector<HTMLButtonElement>('.check')!.disabled = state !== 'open'
-    fillAnswerLine(wrap.querySelector<HTMLElement>('.answer')!, t('answer.label'), state === 'open' ? undefined : answerForms(index))
+    fillAnswerLine(wrap.querySelector<HTMLElement>('.answer')!, t, state === 'open' ? undefined : answerForms(index))
   }
 
   function answerForms(index: number): HTMLElement {
@@ -172,10 +172,6 @@ export function mountVerbPresentTense(container: HTMLElement, host: QuizHost<Ite
     forms.lang = language.htmlLang
     forms.textContent = item!.cells[index]!.acceptedForms.map((variant) => variant.value).join(' / ')
     return forms
-  }
-
-  function syncActions(): void {
-    showDone(round.complete)
   }
 
   function focusNextOpen(from: number): void {

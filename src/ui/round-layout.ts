@@ -1,4 +1,5 @@
 import type { Find } from './dom'
+import { ignoreStrayDoubleClicks } from './double-click'
 
 /** What a quiz fills the layout with. */
 export interface RoundLayoutOptions {
@@ -35,21 +36,41 @@ export const roundLayout = ({ round, checkKey, filters = false, goTo = false }: 
 `
 
 /**
+ * The field of a quiz that asks for one word or number (`#cell`, `#answer`), as HTML: its label (`input.label`, the
+ * quiz's own), and under it the line a check fills, a text (`#reply`) with `beside` on its right.
+ */
+export const oneFieldCell = (beside: string): string => `
+  <div id="cell" class="cell" data-state="open">
+    <label for="answer" data-i18n="input.label"></label>
+    <div class="row">
+      <input id="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" />
+    </div>
+    <div class="reply">
+      <span id="reply" role="status"></span>
+      ${beside}
+    </div>
+  </div>
+`
+
+/**
  * Wires the row's buttons: `check` checks what is open, `next` starts another round (Skip and "Next …" both do). Gives
  * what says whether the round is done: until then the row has Skip and Check, and from then on only "Next …", at the
- * right edge, where Check was. The style sheet hides the others (see .round-buttons).
+ * right edge, where Check was. The style sheet hides the others (see .round-buttons). A double-click on one of them does
+ * not press the one that takes its place.
  */
 export function attachRoundActions(find: Find, { check, next }: { check: () => void; next: () => void }): (done: boolean) => void {
   const row = find('#actions')
   const skipEl = find('#skip')
   const checkEl = find('#check')
   const nextEl = find('#next')
+  const forgetClicks = ignoreStrayDoubleClicks(find('#exercise'))
   checkEl.addEventListener('click', check)
   skipEl.addEventListener('click', next)
   nextEl.addEventListener('click', next)
 
   return (done) => {
     const focused = document.activeElement
+    if (row.dataset.done !== String(done)) forgetClicks()
     row.dataset.done = String(done)
     // A button that goes takes the focus with it, and Enter would no longer reach the round.
     if (done && (focused === checkEl || focused === skipEl)) nextEl.focus({ preventScroll: true })

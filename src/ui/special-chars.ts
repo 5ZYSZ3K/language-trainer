@@ -1,7 +1,7 @@
 import type { Language } from '../languages'
 
 /**
- * Fills `group` with one button per special character of the language, in its order. A click inserts the character
+ * Fills `group` with the letter tiles: one button per special character of the language, in its order. A click inserts the character
  * into the field `target()` returns (nothing happens when it returns none).
  */
 export function fillSpecialChars(
