@@ -44,6 +44,9 @@ const ENTRIES: Readonly<Record<keyof WordChanges, { must: string; fits: (entry: 
 
 const hasOnly = (value: unknown, keys: readonly string[]): value is Record<string, unknown> => isRecord(value) && Object.keys(value).every((key) => keys.includes(key))
 
+/** The genders given by hand, by word. */
+export const addedGendersOf = ({ genders }: WordChanges): ReadonlyMap<string, Gender> => new Map(genders.map(({ word, gender }) => [word, gender]))
+
 /** The file's changes, or every reason they cannot be read, each naming its entry. */
 export function parseChanges(text: string): { readonly changes: WordChanges } | { readonly problems: string[] } {
   let value: unknown

@@ -3,8 +3,8 @@ import type { Meaning } from '../../src/quizzes/word-from-definitions/items'
 import { haveDifferentGenders, type Gender } from '../../src/quizzes/word/nouns'
 import { withReferences } from '../../src/quizzes/word-from-definitions/references'
 import type { WordDefinitions } from '../../src/quizzes/word-from-definitions/join'
-import { AppliedChanges, type WordChanges } from './changes'
-import { nounOf, nounsOf, readEntriesOf } from './facts'
+import { addedGendersOf, AppliedChanges, type WordChanges } from './changes'
+import { nounWithAddedGender, distinctNouns, readEntriesOf } from './facts'
 import { partOfSpeech, type Dictionary, type ExportEntry } from './wiktionary'
 
 /**
@@ -39,7 +39,7 @@ export function makeDefinitions({ words, dictionary, changes }: DefinitionSource
   const leftOut: { word: string; reason: LeftOutReason }[] = []
   const vocabulary = new Set(words)
   const applied = new AppliedChanges('definitions', changes, vocabulary)
-  const addedGenders = new Map(changes.genders.map(({ word, gender }) => [word, gender]))
+  const addedGenders = addedGendersOf(changes)
 
   for (const word of vocabulary) {
     if (applied.excludesWord(word)) {
@@ -58,12 +58,12 @@ export function makeDefinitions({ words, dictionary, changes }: DefinitionSource
 function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, addedGender: Gender | undefined): Meaning[] {
   const forms = dictionary.formsOf(word)
   const { rules } = dictionary
-  const differ = haveDifferentGenders(nounsOf(entries, rules, addedGender))
+  const differ = haveDifferentGenders(distinctNouns(entries, rules, addedGender))
   const meanings: Meaning[] = []
   for (const entry of entries) {
     const before = meanings.length
     const own = rules.meaningsIn(entry, forms)
-    const genders = differ ? (nounOf(entry, rules, addedGender)?.genders ?? []) : []
+    const genders = differ ? (nounWithAddedGender(entry, rules, addedGender)?.genders ?? []) : []
     meanings.push(...own.map((meaning) => ({ partOfSpeech: partOfSpeech(entry)!, ...meaning, text: withReferences(meaning.text, (position) => position + before), ...(genders.length > 0 && { genders }) })))
   }
   return meanings

@@ -11,6 +11,15 @@ export function externalLink(text: string, url: string): HTMLAnchorElement {
   return link
 }
 
+/** A text of its own language and style: a mark beside a word, say, or one for screen readers alone. */
+export function textSpan(className: string, text: string, lang: string): HTMLSpanElement {
+  const span = document.createElement('span')
+  span.className = className
+  span.lang = lang
+  span.textContent = text
+  return span
+}
+
 /** A text in pieces, some of them links to other sites, as nodes to put in the page. */
 export function linkedText(pieces: readonly (string | { readonly text: string; readonly url: string })[]): (string | HTMLAnchorElement)[] {
   return pieces.map((piece) => (typeof piece === 'string' ? piece : externalLink(piece.text, piece.url)))

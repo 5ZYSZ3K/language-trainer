@@ -10,9 +10,9 @@ import type { OtherForms, WordSentences } from '../../src/quizzes/word-from-sent
 import type { WordFacts } from '../../src/quizzes/word/word-facts'
 import { definitionsCheck } from '../joins/word-from-definitions'
 import { sentencesCheck } from '../joins/word-from-sentences'
-import { outsideVocabulary, type WordChanges } from './changes'
+import { addedGendersOf, outsideVocabulary, type WordChanges } from './changes'
 import { makeDefinitions, type DefinitionSources, type MadeDefinitions } from './definitions'
-import { factsOf, inflectedForms, lacksGender, nounOf, readEntriesOf } from './facts'
+import { factsOf, inflectedForms, lacksGender, nounWithAddedGender, readEntriesOf } from './facts'
 import type { WordLanguage } from './language'
 import type { MadeQuizzes } from './review'
 import { makeExampleSentences, type MadeSentences, type SentenceSources } from './sentences'
@@ -48,7 +48,7 @@ export function makeWordData(sources: WordSources): WordData {
   const vocabulary = new Set(sources.words)
   const used = new Set([...definitions.items, ...sentences.items].map(({ prompt }) => prompt))
   const addedSynonyms = new Map(changes.synonyms.map(({ word, add }) => [word, add]))
-  const addedGenders = new Map(changes.genders.map(({ word, gender }) => [word, gender]))
+  const addedGenders = addedGendersOf(changes)
   const facts = [...vocabulary].filter((word) => used.has(word)).map((word) => factsOf(word, { dictionary, aspectPartnersOf, addedSynonyms: addedSynonyms.get(word) ?? [], addedGender: addedGenders.get(word) }))
 
   return {
@@ -71,7 +71,7 @@ export function makeWordData(sources: WordSources): WordData {
 function unmatchedGenders(words: readonly string[], vocabulary: ReadonlySet<string>, used: ReadonlySet<string>, dictionary: Dictionary): string[] {
   if (words.length > 0 && !dictionary.rules.articles) return ['genders: the language has no articles']
   const lacksOne = (word: string) => readEntriesOf(word, dictionary).some((entry) => {
-    const noun = nounOf(entry, dictionary.rules)
+    const noun = nounWithAddedGender(entry, dictionary.rules)
     return noun !== undefined && lacksGender(noun)
   })
   const asked = words.filter((word) => used.has(word))

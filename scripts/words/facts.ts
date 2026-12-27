@@ -20,7 +20,7 @@ export const readEntriesOf = (word: string, dictionary: Dictionary): ExportEntry
  * What an entry says of the word as a noun, with `added` as the gender if it names none; undefined if it is no noun's, or
  * if the language has no articles. One that has neither a gender nor no singular is kept as it is, for the check to refuse.
  */
-export function nounOf(entry: ExportEntry, { articles }: EntryRules, added?: Gender): NounFacts | undefined {
+export function nounWithAddedGender(entry: ExportEntry, { articles }: EntryRules, added?: Gender): NounFacts | undefined {
   if (!articles || partOfSpeech(entry) !== 'noun') return undefined
   const { noun = { genders: [] } } = entry
   return lacksGender(noun) && added ? { ...noun, genders: [added] } : noun
@@ -30,9 +30,9 @@ export function nounOf(entry: ExportEntry, { articles }: EntryRules, added?: Gen
 export const lacksGender = ({ genders, noSingular }: NounFacts): boolean => genders.length === 0 && !noSingular
 
 /** What the entries of a word say of it as a noun, in their order. Those that say the same, whichever gender comes first, count once. */
-export function nounsOf(entries: readonly ExportEntry[], rules: EntryRules, added?: Gender): NounFacts[] {
+export function distinctNouns(entries: readonly ExportEntry[], rules: EntryRules, added?: Gender): NounFacts[] {
   const nouns = new Map<string, NounFacts>()
-  for (const noun of entries.flatMap((entry) => nounOf(entry, rules, added) ?? [])) {
+  for (const noun of entries.flatMap((entry) => nounWithAddedGender(entry, rules, added) ?? [])) {
     const key = JSON.stringify([[...noun.genders].sort(), noun.noSingular, noun.afterDefiniteArticle])
     if (!nouns.has(key)) nouns.set(key, noun)
   }
@@ -46,7 +46,7 @@ export function factsOf(word: string, { dictionary, aspectPartnersOf, addedSynon
   const others = (list: readonly string[]) => [...new Set(list)].filter((other) => other !== word)
   const forms = inflectedForms(word, entries, rules)
   const otherWords = new Set(entries.flatMap((entry) => entry.otherWords ?? []))
-  const nouns = nounsOf(entries, rules, addedGender)
+  const nouns = distinctNouns(entries, rules, addedGender)
   const synonyms = [...entries.flatMap((entry) => [...synonymsIn(entry, dictionary).filter((synonym) => !otherWords.has(synonym)), ...variantsIn(entry, rules)]), ...addedSynonyms]
   return {
     prompt: word,

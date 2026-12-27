@@ -1,6 +1,6 @@
 import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
-import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, oneFieldCell, roundLayout, type Find, type UiTextKey } from '../../ui'
+import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, oneFieldCell, roundLayout, textSpan, type Find, type UiTextKey } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { createFilterDialog } from './filter-dialog'
 import type { WordTextKey } from './texts'
@@ -92,7 +92,8 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
   function replyNodes(): (Node | string)[] {
     if (page.answerLine) {
       const { text, noSingular } = page.answerLine
-      return [t('answer.label'), ' ', wordElement(text), ...(noSingular ? [' ', noSingularMark()] : [])]
+      // The mark is in the UI language, unlike the word before it.
+      return [t('answer.label'), ' ', wordElement(text), ...(noSingular ? [' ', textSpan('remark', t('noun.no-singular'), getUiLanguage())] : [])]
     }
     if (!page.near) return []
     const [before = '', after = ''] = t(`near.${page.near.kind}`).replace('{particles}', rules.particles).replace('{articles}', articlesNamed(rules)).split('{word}')
@@ -104,15 +105,6 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
     word.lang = language.htmlLang
     word.textContent = text
     return word
-  }
-
-  /** The mark is in the UI language, unlike the word before it. */
-  function noSingularMark(): HTMLElement {
-    const mark = document.createElement('span')
-    mark.className = 'remark'
-    mark.lang = getUiLanguage()
-    mark.textContent = t('noun.no-singular')
-    return mark
   }
 
   /** Draws the round the page has just started, with an empty field, and puts the focus there. */

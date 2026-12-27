@@ -35,13 +35,13 @@ export interface Articles {
 type NounWord = Pick<WordFacts, 'prompt' | 'partsOfSpeech' | 'nouns'>
 
 /** The nouns that `word` is, if its language has articles; none for any other word. */
-const nounsOf = ({ partsOfSpeech, nouns = [] }: NounWord, { articles }: WordRules): readonly NounFacts[] => (articles && partsOfSpeech.includes('noun') ? nouns : [])
+const nounsWithArticles = ({ partsOfSpeech, nouns = [] }: NounWord, { articles }: WordRules): readonly NounFacts[] => (articles && partsOfSpeech.includes('noun') ? nouns : [])
 
 const withArticles = (articles: Readonly<Record<Gender, string>>, genders: readonly Gender[], form: string): string[] => genders.map((gender) => `${articles[gender]} ${form}`)
 
 /** What is right for a word by its dictionary form: a noun with its definite article, if its language has one, and any other word as it is. */
 export function dictionaryAnswers(word: NounWord, rules: WordRules): string[] {
-  const nouns = nounsOf(word, rules)
+  const nouns = nounsWithArticles(word, rules)
   const { articles } = rules
   if (!articles || nouns.length === 0) return [word.prompt]
   return nouns.flatMap(({ genders, noSingular, afterDefiniteArticle }) => {
@@ -54,7 +54,7 @@ export function dictionaryAnswers(word: NounWord, rules: WordRules): string[] {
 export function lacksArticle(word: NounWord, typed: string, rules: WordRules): boolean {
   const { articles } = rules
   if (!articles) return false
-  return nounsOf(word, rules).some(({ genders, afterDefiniteArticle }) => {
+  return nounsWithArticles(word, rules).some(({ genders, afterDefiniteArticle }) => {
     const { form, genders: declined } = afterDefiniteArticle ?? { form: word.prompt, genders }
     // An adjective used as a noun has the dictionary form's ending in that form's own gender, and in the other the same as after `die`.
     const others = declined.filter((gender) => !genders.includes(gender))
@@ -75,7 +75,7 @@ export interface TypedNoun {
  * not have, which is close to nothing. The answer to a word that is no noun is left as it is.
  */
 export function readTypedNoun(word: NounWord, typed: string, rules: WordRules): TypedNoun | undefined {
-  const nouns = nounsOf(word, rules)
+  const nouns = nounsWithArticles(word, rules)
   const { articles } = rules
   const [, article = '', rest = ''] = /^\s*(\S+)\s+(.*\S)/.exec(typed) ?? []
   const isAmong = (list: readonly string[]) => isCorrect(article, list)
@@ -87,12 +87,14 @@ export function readTypedNoun(word: NounWord, typed: string, rules: WordRules): 
   return { asForm: isAmong([articles.plural, ...own]) ? rest : typed, asOtherWord: rest }
 }
 
-/** The article of a noun or of one of its meanings on its own: the main one, and the secondary ones in brackets (`der (auch das)`). */
-export function articleMark(genders: readonly Gender[], articles: Articles): string {
-  const [main, ...secondary] = genders.map((gender) => articles.definite[gender])
-  return `${main}${alsoIn(secondary, articles)}`
+/**
+ * The articles of a noun, or of one of its meanings: the main one, and the secondary ones in brackets (`der (auch das)`),
+ * with `prompt` between them if it is given (`der Monat (auch das)`).
+ */
+export function articleMark(genders: readonly Gender[], { definite, also }: Articles, prompt?: string): string {
+  const [main, ...secondary] = genders.map((gender) => definite[gender])
+  return [main, ...(prompt === undefined ? [] : [prompt]), ...(secondary.length > 0 ? [`(${also} ${secondary.join(', ')})`] : [])].join(' ')
 }
-const alsoIn = (secondary: readonly string[], { also }: Articles): string => (secondary.length > 0 ? ` (${also} ${secondary.join(', ')})` : '')
 
 /** A checked word as the page shows it under the field. */
 export interface NounLine {
@@ -104,16 +106,13 @@ export interface NounLine {
 /** A word as it is to be learned: a noun with its definite articles, if its language has them, and any other word as it is. */
 export function nounLine(word: NounWord, rules: WordRules): NounLine {
   const { prompt } = word
-  const nouns = nounsOf(word, rules)
+  const nouns = nounsWithArticles(word, rules)
   const { articles } = rules
   if (!articles || nouns.length === 0) return { text: prompt, noSingular: false }
 
   const plain = nouns.filter(({ noSingular, afterDefiniteArticle }) => !noSingular && !afterDefiniteArticle)
   const slashed = (genders: readonly Gender[]) => [...new Set(genders)].map((gender) => articles.definite[gender]).join(' / ')
-  const plainText = () => {
-    const [main, ...secondary] = plain[0]!.genders.map((gender) => articles.definite[gender])
-    return plain.length === 1 ? `${main} ${prompt}${alsoIn(secondary, articles)}` : `${slashed(plain.flatMap(({ genders }) => genders))} ${prompt}`
-  }
+  const plainText = () => (plain.length === 1 ? articleMark(plain[0]!.genders, articles, prompt) : `${slashed(plain.flatMap(({ genders }) => genders))} ${prompt}`)
   const texts = nouns.map((noun) => {
     if (noun.noSingular) return `${articles.plural} ${prompt}`
     const { afterDefiniteArticle: declined } = noun
