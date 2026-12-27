@@ -211,6 +211,19 @@ describe('the synonyms of a German word', () => {
     expect(only('Katze', ...katze)).toMatchObject({ forms: ['Katzen'], furtherForms: [], synonyms: ['Mieze', 'Beutel'] })
   })
 
+  it('have an adjective used as a noun in its form after the definite article too, whether or not a quiz asks it, but only for a noun', () => {
+    const table = (word: string, form: string): ExportEntry => ({
+      ...entry(word, 'noun', ['eine Person'], { genders: ['masculine'] }),
+      forms: [word, `der ${form}`, `ein ${word}`].map((row) => ({ form: row, tags: ['nominative', 'singular'] })),
+    })
+    const vorgesetzter = table('Vorgesetzter', 'Vorgesetzte')
+    const herr = entry('Herr', 'noun', ['ein Mann'], { synonyms: ['Vorgesetzter', 'Mann', 'Unbelegter'] })
+    expect(only('Herr', herr, vorgesetzter).synonyms).toEqual(['Vorgesetzter', 'Vorgesetzte', 'Mann', 'Unbelegter'])
+    expect(only('leiten', entry('leiten', 'verb', ['führen'], { synonyms: ['führen'] }), vorgesetzter).synonyms).toEqual(['führen'])
+    const byHand = dataOf(['Mann'], [entry('Mann', 'noun', ['ein Mensch']), vorgesetzter], [], { synonyms: [{ word: 'Mann', add: ['Vorgesetzter'] }] })
+    expect(byHand.facts[0]!.synonyms).toEqual(['Vorgesetzter', 'Vorgesetzte'])
+  })
+
   it('have a reflexive verb without its pronoun too, but not a phrase that begins with it', () => {
     expect(listing('freuen', 'verb', { synonyms: ['sich amüsieren', '(sich) ergötzen', 'sich auf den Weg machen'] }).synonyms).toEqual(['amüsieren', 'sich amüsieren', 'ergötzen', 'sich ergötzen', 'sich auf den Weg machen'])
   })

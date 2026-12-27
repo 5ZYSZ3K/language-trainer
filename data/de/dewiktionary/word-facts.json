@@ -26,7 +26,8 @@
         "Mischpoke",
         "Haushalt",
         "Hausstand",
-        "Domizil"
+        "Domizil",
+        "Gebäude"
       ],
       "aspectPartners": []
     },
@@ -105,6 +106,7 @@
         "Nachkomme",
         "Nachwuchs",
         "Nachgeborener",
+        "Nachgeborene",
         "Spross",
         "Sprössling"
       ],
@@ -744,7 +746,8 @@
         "Gevatter",
         "Landsmann",
         "Kamerad",
-        "Verbündeter"
+        "Verbündeter",
+        "Verbündete"
       ],
       "aspectPartners": []
     },
@@ -1016,6 +1019,7 @@
         "Matz",
         "Steppke",
         "Kleiner",
+        "Kleine",
         "Knabe",
         "Knirps",
         "Piepel",
@@ -1026,11 +1030,15 @@
         "Bursch",
         "Bursche",
         "Heranwachsender",
+        "Heranwachsende",
         "Halbstarker",
+        "Halbstarke",
         "Jüngling",
         "Jugendlicher",
+        "Jugendliche",
         "Jungmanne",
         "Auszubildender",
+        "Auszubildende",
         "Lehrjunge",
         "Lehrling",
         "Bauer",
@@ -1481,7 +1489,9 @@
         "König",
         "Meister",
         "Vorgesetzter",
+        "Vorgesetzte",
         "Allmächtiger",
+        "Allmächtige",
         "Gott",
         "Herrgott",
         "JHWH",
@@ -1563,6 +1573,7 @@
         "Datenbus",
         "BUS",
         "Homosexueller",
+        "Homosexuelle",
         "Homoerot",
         "Homoerotiker",
         "Homophiler",
@@ -1570,6 +1581,7 @@
         "Urning",
         "Homo",
         "Schwuler",
+        "Schwule",
         "Detlev",
         "Herbert",
         "Huhu",
@@ -1604,6 +1616,7 @@
         "Kollege von der anderen Fakultät",
         "warme Lanze",
         "Linker",
+        "Linke",
         "Loser",
         "Männertreu",
         "schwules Paket",
@@ -2929,6 +2942,7 @@
         "Gerstenkaltschale",
         "Gerstensaft",
         "Helles",
+        "Helle",
         "Hirse",
         "Hopfenblütentee",
         "Hopfentee",
@@ -3825,11 +3839,13 @@
         "Boss",
         "Natschalnik",
         "Ältester",
+        "Älteste",
         "Oberhaupt",
         "Häuptling",
         "Familienältester",
         "Familienoberhaupt",
         "Stammesältester",
+        "Stammesälteste",
         "Stammesoberhaupt"
       ],
       "aspectPartners": []
@@ -4983,6 +4999,7 @@
       "furtherForms": [],
       "synonyms": [
         "Polizeibeamter",
+        "Polizeibeamte",
         "Schutzmann",
         "Schupo",
         "das Auge des Gesetzes",
@@ -5368,6 +5385,7 @@
         "Muster",
         "Vorbild",
         "Alter",
+        "Alte",
         "Kauz",
         "Kerl",
         "Mann",
@@ -5761,8 +5779,10 @@
         "Militär",
         "Milizionär",
         "Uniformierter",
+        "Uniformierte",
         "Heer",
         "Feldgrauer",
+        "Feldgraue",
         "Flieger",
         "Frontschwein",
         "Funker",
@@ -7141,6 +7161,7 @@
         "Wind",
         "Neuer Wein",
         "Federweißer",
+        "Federweiße",
         "Federroter",
         "Angriff",
         "Attacke"
@@ -7369,6 +7390,7 @@
         "Mann",
         "Junge",
         "Dicker",
+        "Dicke",
         "Lan",
         "Boyfriend",
         "Oukie",
@@ -7607,7 +7629,7 @@
         "Mitgliedern"
       ],
       "furtherForms": [],
-      "synonyms": ["Angehöriger", "Teilnehmer"],
+      "synonyms": ["Angehöriger", "Angehörige", "Teilnehmer"],
       "aspectPartners": []
     },
     {
@@ -8200,7 +8222,12 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Arbeiters", "Arbeitern"],
       "furtherForms": [],
-      "synonyms": ["Arbeitnehmer", "Beschäftigter", "Werktätiger"],
+      "synonyms": [
+        "Arbeitnehmer",
+        "Beschäftigter",
+        "Beschäftigte",
+        "Werktätiger"
+      ],
       "aspectPartners": []
     },
     {
@@ -8536,6 +8563,7 @@
       "furtherForms": [],
       "synonyms": [
         "Angetrauter",
+        "Angetraute",
         "Ehegatte",
         "Gatte",
         "Geehelichter",
@@ -8559,7 +8587,7 @@
       ],
       "forms": ["Fremde", "Fremden", "Fremdem"],
       "furtherForms": [],
-      "synonyms": ["Unbekannter"],
+      "synonyms": ["Unbekannter", "Unbekannte"],
       "aspectPartners": []
     },
     {
@@ -11073,7 +11101,7 @@
       ],
       "forms": ["Erwachsene", "Erwachsenen", "Erwachsenem"],
       "furtherForms": [],
-      "synonyms": ["Volljähriger"],
+      "synonyms": ["Volljähriger", "Volljährige"],
       "aspectPartners": []
     },
     {
@@ -11275,9 +11303,12 @@
       "furtherForms": [],
       "synonyms": [
         "Angehöriger",
+        "Angehörige",
         "Familienangehöriger",
+        "Familienangehörige",
         "Familienmitglied",
-        "Anverwandter"
+        "Anverwandter",
+        "Anverwandte"
       ],
       "aspectPartners": []
     },
@@ -11690,7 +11721,7 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Maie", "Mais", "Maien"],
       "furtherForms": [],
-      "synonyms": ["Fünfter", "Wonnemonat", "Wonnemond"],
+      "synonyms": ["Fünfter", "Fünfte", "Wonnemonat", "Wonnemond"],
       "aspectPartners": []
     },
     {
@@ -13379,7 +13410,7 @@
       "nouns": [{ "genders": ["neuter"] }],
       "forms": ["Aussehens"],
       "furtherForms": [],
-      "synonyms": ["Anblick", "Äußeres", "Erscheinungsbild"],
+      "synonyms": ["Anblick", "Äußeres", "Äußere", "Erscheinungsbild"],
       "aspectPartners": []
     },
     {
@@ -13601,7 +13632,12 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Musikers", "Musikern"],
       "furtherForms": [],
-      "synonyms": ["Musikant", "Musikschaffender", "Musizierender"],
+      "synonyms": [
+        "Musikant",
+        "Musikschaffender",
+        "Musikschaffende",
+        "Musizierender"
+      ],
       "aspectPartners": []
     },
     {
@@ -13653,6 +13689,7 @@
       "furtherForms": [],
       "synonyms": [
         "Vierter",
+        "Vierte",
         "Launing",
         "Grasmond",
         "Ostermonat",
@@ -13798,7 +13835,7 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Mitarbeiters", "Mitarbeitern"],
       "furtherForms": [],
-      "synonyms": ["Kollege", "Mitarbeitender"],
+      "synonyms": ["Kollege", "Mitarbeitender", "Mitarbeitende"],
       "aspectPartners": []
     },
     {
@@ -13890,7 +13927,7 @@
       "nouns": [{ "genders": ["neuter"] }],
       "forms": ["Kätzchens"],
       "furtherForms": [],
-      "synonyms": ["Katzenjunges"],
+      "synonyms": ["Katzenjunges", "Katzenjunge"],
       "aspectPartners": []
     },
     {
@@ -14354,7 +14391,14 @@
       ],
       "forms": ["Tote", "Toten", "Totem"],
       "furtherForms": [],
-      "synonyms": ["Leiche", "Leichnam", "Verblichener", "Verstorbener"],
+      "synonyms": [
+        "Leiche",
+        "Leichnam",
+        "Verblichener",
+        "Verblichene",
+        "Verstorbener",
+        "Verstorbene"
+      ],
       "aspectPartners": []
     },
     {
@@ -15231,6 +15275,7 @@
         "Prätor",
         "Verhandlungsführer",
         "Vorsitzender",
+        "Vorsitzende",
         "Hakim",
         "Kadi",
         "Euer Ehren"
@@ -15349,6 +15394,7 @@
       "furtherForms": [],
       "synonyms": [
         "Achter",
+        "Achte",
         "Ährenmonat",
         "Erntemonat",
         "Ernting",
@@ -15914,6 +15960,7 @@
       "synonyms": [
         "Julei",
         "Siebter",
+        "Siebte",
         "Honigmonat",
         "Beerenmonat",
         "Heuert",
@@ -16043,6 +16090,7 @@
       "synonyms": [
         "Juno",
         "Sechster",
+        "Sechste",
         "Rosenmonat",
         "Brachet",
         "Brachmond",
@@ -16717,6 +16765,7 @@
       "furtherForms": [],
       "synonyms": [
         "Neunter",
+        "Neunte",
         "Scheiding",
         "Herbstmonat",
         "erster",
@@ -16979,6 +17028,7 @@
         "Schmerz",
         "Sorge",
         "Böses",
+        "Böse",
         "Schaden",
         "Unrecht"
       ],
@@ -19129,7 +19179,7 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Märze", "Märzes", "Märzen"],
       "furtherForms": [],
-      "synonyms": ["Dritter", "Lenzing", "Frühlingsmonat"],
+      "synonyms": ["Dritter", "Dritte", "Lenzing", "Frühlingsmonat"],
       "aspectPartners": []
     },
     {
@@ -19980,7 +20030,7 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Philosophen"],
       "furtherForms": ["Filosof"],
-      "synonyms": ["Denker", "Gelehrter"],
+      "synonyms": ["Denker", "Gelehrter", "Gelehrte"],
       "aspectPartners": []
     },
     {
@@ -20307,6 +20357,7 @@
         "vier Buchstaben",
         "fünf Buchstaben",
         "Allerwertester",
+        "Allerwerteste",
         "Hintern",
         "Hinterteil",
         "Käcker",
@@ -22711,7 +22762,8 @@
         "Anstreicher",
         "Tapezierer",
         "Tüncher",
-        "Weißer"
+        "Weißer",
+        "Weiße"
       ],
       "aspectPartners": []
     },
@@ -23285,7 +23337,7 @@
       "nouns": [{ "genders": ["neuter"] }],
       "forms": ["Bargelds", "Bargeldes", "Bargelde"],
       "furtherForms": [],
-      "synonyms": ["Bares", "Barmittel", "Cash"],
+      "synonyms": ["Bares", "Bare", "Barmittel", "Cash"],
       "aspectPartners": []
     },
     {
@@ -24651,6 +24703,7 @@
         "Baby",
         "Bébé",
         "Neugeborenes",
+        "Neugeborene",
         "Wickelkind",
         "Amateur",
         "Anfänger",
@@ -25134,8 +25187,10 @@
       "furtherForms": [],
       "synonyms": [
         "Behinderter",
+        "Behinderte",
         "Blödsinniger",
         "Schwachsinniger",
+        "Schwachsinnige",
         "Zurückgebliebener",
         "Narr",
         "Tor",
@@ -25399,6 +25454,7 @@
       "synonyms": [
         "Galan",
         "Geliebter",
+        "Geliebte",
         "Gespiele",
         "Bewerber",
         "Verehrer",
@@ -25623,6 +25679,7 @@
         "Leiter",
         "Führer",
         "Erster",
+        "Erste",
         "Spitzenreiter"
       ],
       "aspectPartners": []
@@ -27604,6 +27661,7 @@
       "synonyms": [
         "Referee",
         "Unparteiischer",
+        "Unparteiische",
         "Kampfrichter",
         "Wertungsrichter"
       ],
@@ -28570,6 +28628,7 @@
       "furtherForms": [],
       "synonyms": [
         "Essbares",
+        "Essbare",
         "Essen",
         "Esswaren",
         "Futtermittel",
@@ -29575,6 +29634,7 @@
         "Einsparung",
         "Ansparung",
         "Erspartes",
+        "Ersparte",
         "Notgroschen",
         "Rücklage",
         "Spargeld"
@@ -30465,7 +30525,7 @@
       ],
       "forms": ["Verletzte", "Verletzten", "Verletztem"],
       "furtherForms": [],
-      "synonyms": ["Verwundeter"],
+      "synonyms": ["Verwundeter", "Verwundete"],
       "aspectPartners": []
     },
     {
@@ -30651,6 +30711,7 @@
       "synonyms": [
         "Demonstrationsteilnehmer",
         "Demonstrierender",
+        "Demonstrierende",
         "Kundgebungsteilnehmer",
         "Manifestant",
         "Protestler"
@@ -30698,6 +30759,7 @@
         "Anblick",
         "Aussehen",
         "Äußeres",
+        "Äußere",
         "Charisma",
         "Erscheinungsbild",
         "Figur",
@@ -31602,7 +31664,13 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Teenagers", "Teenagern"],
       "furtherForms": [],
-      "synonyms": ["Backfisch", "Halbstarker", "Jugendlicher", "Jugendliche"],
+      "synonyms": [
+        "Backfisch",
+        "Halbstarker",
+        "Halbstarke",
+        "Jugendlicher",
+        "Jugendliche"
+      ],
       "aspectPartners": []
     },
     {
@@ -31673,7 +31741,14 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Atheisten"],
       "furtherForms": [],
-      "synonyms": ["Gottesleugner", "Gottloser", "Heide", "Ungläubiger"],
+      "synonyms": [
+        "Gottesleugner",
+        "Gottloser",
+        "Gottlose",
+        "Heide",
+        "Ungläubiger",
+        "Ungläubige"
+      ],
       "aspectPartners": []
     },
     {
@@ -32234,7 +32309,7 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Forschers", "Forschern"],
       "furtherForms": ["Forschender"],
-      "synonyms": ["Wissenschaftler", "Forschender"],
+      "synonyms": ["Wissenschaftler", "Forschender", "Forschende"],
       "aspectPartners": []
     },
     {
@@ -32736,7 +32811,8 @@
         "Amtsträger",
         "Staatsbediensteter",
         "Staatsdiener",
-        "Angestellter"
+        "Angestellter",
+        "Angestellte"
       ],
       "aspectPartners": []
     },
@@ -34028,6 +34104,7 @@
         "Ass",
         "Autorität",
         "Eingeweihter",
+        "Eingeweihte",
         "Experte",
         "Fachgröße",
         "Fachmann",
@@ -34046,7 +34123,8 @@
         "Routinier",
         "Sachkenner",
         "Sachkundiger",
-        "Sachverständiger"
+        "Sachverständiger",
+        "Sachverständige"
       ],
       "aspectPartners": []
     },
@@ -35449,7 +35527,13 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Alkoholikers", "Alkoholikern"],
       "furtherForms": [],
-      "synonyms": ["Alkoholabhängiger", "Alkoholkranker", "Säufer", "Trinker"],
+      "synonyms": [
+        "Alkoholabhängiger",
+        "Alkoholkranker",
+        "Alkoholkranke",
+        "Säufer",
+        "Trinker"
+      ],
       "aspectPartners": []
     },
     {
@@ -35594,6 +35678,7 @@
         "Tschugger",
         "Bullenschwein",
         "Kriminaler",
+        "Kriminale",
         "Kriminalist",
         "Krimineser",
         "Kiberer",
@@ -36366,6 +36451,7 @@
         "As",
         "Autorität",
         "Eingeweihter",
+        "Eingeweihte",
         "Experte",
         "Fachgröße",
         "Größe",
@@ -36384,6 +36470,7 @@
         "Sachkenner",
         "Sachkundiger",
         "Sachverständiger",
+        "Sachverständige",
         "Spezialist"
       ],
       "aspectPartners": []
@@ -36826,6 +36913,7 @@
       "synonyms": [
         "Geschäftsmann",
         "Handelsgewerbetreibender",
+        "Handelsgewerbetreibende",
         "Handeltreibender",
         "Handelstreibender"
       ],
@@ -36958,6 +37046,7 @@
         "Stimme",
         "Amt",
         "Beauftragter",
+        "Beauftragte",
         "Behörde",
         "Ministerium",
         "Person",
@@ -37896,6 +37985,7 @@
         "Schatz",
         "Allerliebster",
         "Geliebter",
+        "Geliebte",
         "Prachtstück",
         "Kleinod"
       ],
@@ -38263,7 +38353,7 @@
       "nouns": [{ "genders": ["masculine"] }],
       "forms": ["Staatsbürgers", "Staatsbürgern"],
       "furtherForms": [],
-      "synonyms": ["Staatsangehöriger"],
+      "synonyms": ["Staatsangehöriger", "Staatsangehörige"],
       "aspectPartners": []
     },
     {
@@ -39057,10 +39147,13 @@
       "synonyms": [
         "Arrestant",
         "Gefangener",
+        "Gefangene",
         "Gefängnisinsasse",
         "Inhaftierter",
+        "Inhaftierte",
         "Insasse",
         "Strafgefangener",
+        "Strafgefangene",
         "Sträfling",
         "Knacki",
         "Knastbruder",
@@ -39099,9 +39192,11 @@
         "Landarbeiter",
         "Feldarbeiter",
         "Unfreier",
+        "Unfreie",
         "Sklave",
         "Diener",
-        "Untergebener"
+        "Untergebener",
+        "Untergebene"
       ],
       "aspectPartners": []
     },
@@ -41067,9 +41162,11 @@
       "furtherForms": [],
       "synonyms": [
         "Alliierter",
+        "Alliierte",
         "Bundesgenosse",
         "Bündnispartner",
-        "Konföderierter"
+        "Konföderierter",
+        "Konföderierte"
       ],
       "aspectPartners": []
     },
@@ -41428,8 +41525,10 @@
         "Geistesarbeiter",
         "Geistesgröße",
         "Gelehrter",
+        "Gelehrte",
         "Philosoph",
-        "Weiser"
+        "Weiser",
+        "Weise"
       ],
       "aspectPartners": []
     },
@@ -117195,5 +117294,5 @@
       "aspectPartners": []
     }
   ],
-  "changes": "abd6df54cafbbd60"
+  "changes": "7b36f6c21bf8028e"
 }

@@ -47,6 +47,7 @@ export function factsOf(word: string, { dictionary, aspectPartnersOf, addedSynon
   const forms = inflectedForms(word, entries, rules)
   const otherWords = new Set(entries.flatMap((entry) => entry.otherWords ?? []))
   const nouns = nounsOf(entries, rules, addedGender)
+  const synonyms = [...entries.flatMap((entry) => [...synonymsIn(entry, dictionary).filter((synonym) => !otherWords.has(synonym)), ...variantsIn(entry, rules)]), ...addedSynonyms]
   return {
     prompt: word,
     sourceUrl: rules.entryUrl(word),
@@ -54,7 +55,7 @@ export function factsOf(word: string, { dictionary, aspectPartnersOf, addedSynon
     ...(nouns.length > 0 && { nouns }),
     forms,
     furtherForms: ownForms(word, dictionary.entriesOf(word), rules).filter((form) => !forms.includes(form)),
-    synonyms: others([...entries.flatMap((entry) => [...synonymsIn(entry, dictionary).filter((synonym) => !otherWords.has(synonym)), ...variantsIn(entry, rules)]), ...addedSynonyms]),
+    synonyms: others(nouns.length > 0 ? synonyms.flatMap((synonym) => [synonym, ...formsAfterDefiniteArticle(synonym, dictionary)]) : synonyms),
     aspectPartners: others(aspectPartnersOf(word)),
   }
 }
@@ -66,6 +67,13 @@ export const inflectedForms = (word: string, entries: readonly ExportEntry[], ru
 /** The forms that `entries` list, each once and without the particle, apart from `word` itself. */
 const ownForms = (word: string, entries: readonly ExportEntry[], rules: EntryRules, keep?: Parameters<typeof formsIn>[2]): string[] =>
   [...new Set(entries.flatMap((entry) => formsIn(entry, rules, keep)))].filter((form) => form !== word && form !== withoutParticle(word, rules))
+
+/**
+ * The forms that an adjective used as a noun has after the definite article (`Vorgesetzte` of `Vorgesetzter`), by its own
+ * entries. Among a noun's synonyms it has them too, since the learner types a synonym with an article as well.
+ */
+const formsAfterDefiniteArticle = (word: string, dictionary: Dictionary): string[] =>
+  readEntriesOf(word, dictionary).flatMap(({ noun }) => noun?.afterDefiniteArticle?.form ?? [])
 
 /**
  * The synonyms an entry lists. The export breaks some phrases into words (`neříkat pravdu` under `lhát`); a piece is

@@ -3,7 +3,7 @@
   "excludedFromDefinitions": [],
   "excludedFromSentences": [],
   "excludedSentences": [],
-  "synonyms": [],
+  "synonyms": [{ "word": "Haus", "add": ["Gebäude"] }],
   "genders": [
     { "word": "Türkisch", "gender": "neuter" },
     { "word": "Schwarz", "gender": "neuter" }

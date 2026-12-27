@@ -628,7 +628,8 @@ language's command: `check-data` fails until you do.
       on) is `regional`, unless Germany is named with it (`bundesdeutsch`). A region together with a word for rare or
       outdated gives no mark at all: `Januar` is labelled "Austrian, rare", which means rare in Austria. `veraltend` is
       `dated`. Other labels (`umgangssprachlich`, `Musik`) are not kept.
-    - **Synonyms.** `sich beeilen` counts as `beeilen` too. A verb's synonyms that the export broke out of a phrase
+    - **Synonyms.** `sich beeilen` counts as `beeilen` too, and among a noun's synonyms an adjective used as a noun has its form
+      after the definite article beside it (`Vorgesetzter` and `Vorgesetzte` for `Herr`), by its own entry in the export. A verb's synonyms that the export broke out of a phrase
       (`Schmutz`, `entfernen` under `waschen`) are dropped. A word that an entry of the word lists as its diminutive or
       as the other gender's noun is no synonym, though the source may have it as one too (`Kätzchen` for `Katze`).
   - **The changes written by hand** are in `lists/<language>/vocabulary/word-quiz-changes.json`, which every run keeps to.
@@ -648,7 +649,7 @@ language's command: `check-data` fails until you do.
     `excludedWords` are kept out of every word quiz, the next two lists out of one of them only: `přání` cannot be found from
     its definitions, but its sentences are fine. A word excluded from words from definitions is not in `definitions` at all; a single meaning
     cannot be excluded, nor its blanks corrected. `excludedSentences` holds the Tatoeba ids of sentences that no word may be asked by.
-    `synonyms` are for both quizzes. For a language without words from sentences, the two keys about sentences must stay empty.
+    `synonyms` are for both quizzes, and for the one word they are given to: `Gebäude` for `Haus` is not `Haus` for `Gebäude`. For a language without words from sentences, the two keys about sentences must stay empty.
     `genders` gives a noun its gender (`masculine`, `feminine` or `neuter`) for those of its entries that have none in the export:
     `Türkisch`, and `Schwarz` for one of its two. It must stay empty for a language without articles, such as Czech.
   - **A change that matches nothing** is reported in two places. The command holds the changes against the exports: if
@@ -1763,7 +1764,8 @@ For Czech and for German, each a pool with scores and a filter of its own. What 
   | `der Haus`, `eine Haus` | wrong: an article of a gender the noun does not have |
   | `die Teller` for `Teller`, though its plural looks like its singular | wrong |
   | `die Häuser`, `Häuser` | near answer: the dictionary form is wanted |
-  | `Wohnhaus`, `das Wohnhaus`, `ein Wohnhaus`, a synonym | near answer: another word is meant. Its article is not judged |
+  | `Gebäude`, `das Gebäude`, `ein Gebäude`, a synonym | near answer: another word is meant. Its article is not judged |
+  | `der Vorgesetzte`, `Vorgesetzter` for `Herr`, a synonym that is an adjective used as a noun | the same |
   | `das Essen` for the verb `essen` | wrong |
 
   - **Several genders:** any that the source gives is right, a secondary one too (`das Monat`), so `ein Band` and `eine Band`
