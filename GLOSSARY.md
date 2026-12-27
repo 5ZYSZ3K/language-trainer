@@ -186,8 +186,12 @@ Cases are known by name, never by number, because languages number them differen
 _Avoid_: pád, 1st case
 
 **Gender**:
-A noun's grammatical gender, worded as the source words it (`m. živ.`, `ž.`). The sentence quizzes decline the
-adjective or the pronoun by it; no other quiz uses it.
+A noun's grammatical gender. A Czech noun's is worded as the source words it (`m. živ.`, `ž.`), and the sentence quizzes
+decline the adjective or the pronoun by it. A German noun's is shown by its definite article.
+
+**Definite article**:
+German `der`, `die` or `das`, which shows a noun's gender. Czech has none.
+_Avoid_: article (on its own; that is one of a source's grammar articles)
 
 **Dual form**:
 A form left over from the old dual number, which a paired part of the body keeps in some plural cases, beside its
@@ -350,9 +354,10 @@ is one spelling, whatever its parts of speech (`kout` is a noun and a verb). Cap
 _Avoid_: vocabulary quiz, sentence quiz (that is built around a governing verb)
 
 **Facts**:
-What every word quiz knows of a word, whatever its clue is: its parts of speech, its forms, its further forms, its synonyms
-and aspect partners, and the address of its entry. They are from the Wiktionary of the learned language, but for the aspect
-partners, which are the English Wiktionary's, and the synonyms added by hand. A German word has no aspect partners. A word's meanings and example sentences are not among them.
+What every word quiz knows of a word, whatever its clue is: its parts of speech, a German noun's genders, its forms, its
+further forms, its synonyms and aspect partners, and the address of its entry. They are from the Wiktionary of the
+learned language, but for the aspect partners, which are the English Wiktionary's, and the synonyms added by hand. A
+German word has no aspect partners. A word's meanings and example sentences are not among them.
 _Avoid_: word data, information
 
 **Further forms**:
@@ -401,8 +406,10 @@ _Avoid_: hidden, masked
 
 **Near answer**:
 An answer that is not the word but is close enough for the page to say how: a synonym, the verb's other aspect, a verb
-without its reflexive particle, or a form of the word that the round does not take. Words from sentences takes a synonym
-and the other aspect in any form. It is not scored, and the learner tries again.
+without its reflexive particle, a German noun without its definite article (`Haus`, `ein Haus`), or a form of the word
+that the round does not take. A noun with an article of a gender it does not have (`der Haus`, `eine Haus`) is none: it
+is wrong. Words from sentences takes a synonym and the other aspect in any form. It is not scored, and the learner tries
+again.
 _Avoid_: almost correct, partial answer
 
 **Aspect partner**:
