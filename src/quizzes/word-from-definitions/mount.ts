@@ -1,5 +1,5 @@
 import { getUiLanguage } from '../../i18n'
-import { externalLink } from '../../ui'
+import { externalLink, textSpan } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { mountWordRounds, type WordView } from '../word/word-mount'
 import { wordRulesOf } from '../word/word-rules'
@@ -42,7 +42,7 @@ function definitionsView(page: DefinitionsPage): WordView {
   }
 }
 
-function meaningItem({ note, text, outOfUse = [], reflexive }: ShownMeaning, htmlLang: string): HTMLElement {
+function meaningItem({ note, text, outOfUse = [], reflexive, definiteArticle }: ShownMeaning, htmlLang: string): HTMLElement {
   const item = document.createElement('li')
   if (note !== undefined) {
     const noteEl = document.createElement('span')
@@ -52,20 +52,15 @@ function meaningItem({ note, text, outOfUse = [], reflexive }: ShownMeaning, htm
   }
   item.append(text)
   // The meanings are in the learned language, these marks in the UI language.
-  for (const kind of outOfUse) item.append(' ', span('remark', t(`out-of-use.${kind}`), getUiLanguage()))
+  for (const kind of outOfUse) item.append(' ', textSpan('remark', t(`out-of-use.${kind}`), getUiLanguage()))
   if (reflexive) {
     // Last, so that the check moves nothing that was there. The pronoun alone says too little when it is read out.
-    item.append(' ', span('visually-hidden', `${t(`reflexive.${reflexive.kind}`)}: `, getUiLanguage()), span('remark', reflexive.mark, htmlLang))
+    item.append(' ', textSpan('visually-hidden', `${t(`reflexive.${reflexive.kind}`)}: `, getUiLanguage()), textSpan('remark', reflexive.mark, htmlLang))
+  }
+  if (definiteArticle !== undefined) {
+    item.append(' ', textSpan('visually-hidden', `${t('noun.definite-article')}: `, getUiLanguage()), textSpan('remark', definiteArticle, htmlLang))
   }
   return item
-}
-
-function span(className: string, text: string, lang: string): HTMLElement {
-  const element = document.createElement('span')
-  element.className = className
-  element.lang = lang
-  element.textContent = text
-  return element
 }
 
 /**

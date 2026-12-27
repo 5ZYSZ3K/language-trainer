@@ -46,6 +46,17 @@ export const freuen = word(
   { partsOfSpeech: ['verb'], forms: ['freut'] },
 )
 
+/** German nouns of invented entries: two of different genders, one of which has a secondary one, and a noun of one gender. */
+export const keks = word(
+  'Keks',
+  [
+    { partOfSpeech: 'noun', text: 'ein Gebäck', genders: ['masculine', 'neuter'] },
+    { partOfSpeech: 'noun', text: 'der Kopf', genders: ['masculine'] },
+  ],
+  { nouns: [{ genders: ['masculine', 'neuter'] }, { genders: ['masculine'] }], forms: ['Kekse'] },
+)
+export const haus = word('Haus', [{ partOfSpeech: 'noun', text: 'ein Gebäude zum Wohnen' }], { nouns: [{ genders: ['neuter'] }], forms: ['Häuser'] })
+
 /** A German word whose meanings refer to each other by their positions: a noun and a verb in turn, and more than the page shows at first. */
 export const bau = word(
   'Bau',

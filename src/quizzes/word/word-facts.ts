@@ -1,4 +1,5 @@
 import { joinFileKey, type JoinFile, type JoinInputs } from '../../datasets/join'
+import { nounsProblems, type NounFacts } from './nouns'
 
 /** The parts of speech a word quiz's word can have, in the order the filter lists them. The ids are neutral. */
 export const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'adverb'] as const
@@ -15,6 +16,8 @@ export interface WordFacts {
   sourceUrl: string
   /** At least one, in the order of `PARTS_OF_SPEECH`. */
   partsOfSpeech: PartOfSpeech[]
+  /** What it is as a noun, in the source's order and without repeats; left out if it is none, or if its language has no definite article. */
+  nouns?: NounFacts[]
   /** The word's other forms. A reflexive verb's come without the particle, and its bare infinitive is not among them. */
   forms: string[]
   /**
@@ -55,6 +58,8 @@ export function wordFactsProblems(value: Record<string, unknown>): string[] {
       problems.push(`partsOfSpeech must be among ${PARTS_OF_SPEECH.join(', ')}, in that order, without repeats, found ${parts.map(String).join(', ')}`)
     }
   }
+
+  problems.push(...nounsProblems(value.nouns))
 
   for (const list of WORD_LISTS) {
     const words = value[list]

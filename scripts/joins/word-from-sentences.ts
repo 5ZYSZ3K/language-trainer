@@ -25,7 +25,7 @@ export const sentencesCheck = (join: SentencesJoin): JoinCheck => ({
       if (!Array.isArray(forms) || forms.length === 0) problems.push(`${nameOf(files.otherForms)}: "${word}" must have a non-empty list of forms`)
     }
     const asked = [...facts].filter(([word]) => sentences.has(word))
-    problems.push(...factsProblems(files.facts, facts, (word) => sentences.has(word)))
+    problems.push(...factsProblems(files.facts, facts, (word) => sentences.has(word), join.rules))
     if (problems.length > 0) return { items: [], problems, warnings: [] }
 
     const needed = new Set((asked.map(([, item]) => item) as unknown as WordFacts[]).flatMap(({ synonyms, aspectPartners }) => [...synonyms, ...aspectPartners]))

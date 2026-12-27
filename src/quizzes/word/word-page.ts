@@ -4,6 +4,7 @@ import type { CellState } from '../../core/round'
 import type { QuizSettings } from '../quiz-type'
 import { hasTickedPart, readFilter, saveFilter, type PartFilter } from './filter'
 import { nearAnswerOf, type NearAnswer } from './near-answers'
+import { dictionaryAnswers, nounLine, type NounLine } from './nouns'
 import type { WordFacts } from './word-facts'
 import type { WordRules } from './word-rules'
 
@@ -67,6 +68,11 @@ export class WordRoundPage<Word extends WordFacts> {
     return this.result === 'open' ? undefined : this.drawn
   }
 
+  /** The word as the page shows it, a noun with its definite article if its language has one: like `answer`, only once it is checked. */
+  get answerLine(): NounLine | undefined {
+    return this.answer && nounLine(this.answer, this.rules)
+  }
+
   /** A new round on a random word the filter lets through. The word on the page is left as it is, unscored if it was open. */
   start(): void {
     const words = this.deps.items.filter((item) => hasTickedPart(item, this.partFilter))
@@ -117,8 +123,8 @@ export class WordRoundPage<Word extends WordFacts> {
     return nearAnswerOf(word, typed, this.rules)
   }
 
-  /** What counts as right for `word`: its dictionary form, unless the quiz takes more. */
+  /** What counts as right for `word`: its dictionary form, a noun's with its definite article if its language has one, unless the quiz takes more. */
   protected rightAnswers(word: Word): readonly string[] {
-    return [word.prompt]
+    return dictionaryAnswers(word, this.rules)
   }
 }

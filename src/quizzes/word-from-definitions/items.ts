@@ -1,6 +1,8 @@
 import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
+import { sameSet } from '../../core/same-set'
 import { formsInText, isFormOf, wordsFound, type TextRange } from '../word/blank'
+import { areGenders, GENDERS, type Gender } from '../word/nouns'
 import { OUT_OF_USE, type OutOfUse } from '../word/out-of-use'
 import { wordFactsProblems, type PartOfSpeech, type WordFacts } from '../word/word-facts'
 import type { WordRules } from '../word/word-rules'
@@ -21,6 +23,8 @@ export interface Meaning {
   outOfUse?: OutOfUse[]
   /** Left out if the meaning is not reflexive, or if the dictionary form says so itself (Czech `bát se`). */
   reflexive?: Reflexive
+  /** The genders of the noun that the meaning is of, the main one first. Only where the word's entries have different ones (`das Band`, `der Band`). */
+  genders?: Gender[]
 }
 
 /** A word with its meanings, in the source's order. */
@@ -71,6 +75,8 @@ export const wordFromDefinitionsContract: Contract<DefinedWord> = {
     if (!Array.isArray(value.meanings) || value.meanings.length === 0) return [...problems, 'needs at least one meaning']
 
     const parts: unknown[] = Array.isArray(value.partsOfSpeech) ? value.partsOfSpeech : []
+    const nouns: unknown[] = Array.isArray(value.nouns) ? value.nouns : []
+    const gendersOfNouns = nouns.map((noun) => new Set<unknown>(isRecord(noun) && Array.isArray(noun.genders) ? noun.genders : []))
     const used = new Set<unknown>()
     const { length } = value.meanings
     value.meanings.forEach((meaning: unknown, i) => {
@@ -87,6 +93,12 @@ export const wordFromDefinitionsContract: Contract<DefinedWord> = {
       }
       if (meaning.outOfUse !== undefined && !areOutOfUse(meaning.outOfUse)) {
         problems.push(`${where}: outOfUse must be a non-empty list of ${OUT_OF_USE.join(', ')}, in that order, without repeats`)
+      }
+      if (meaning.genders !== undefined) {
+        const { genders } = meaning
+        if (meaning.partOfSpeech !== 'noun') problems.push(`${where} has genders, but is no noun’s`)
+        else if (!areGenders(genders)) problems.push(`${where}: genders must be a non-empty list of ${GENDERS.join(', ')}, without repeats`)
+        else if (!gendersOfNouns.some((own) => sameSet(own, new Set(genders)))) problems.push(`${where} has genders that no noun of the word has`)
       }
       if (meaning.reflexive !== undefined) {
         if (!(REFLEXIVE as readonly unknown[]).includes(meaning.reflexive)) problems.push(`${where}: reflexive must be ${REFLEXIVE.join(' or ')}`)

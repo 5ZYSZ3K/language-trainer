@@ -1,5 +1,6 @@
 /** How the entries of German words are read: what the German Wiktionary's say in German. */
-import { wordRulesOf } from '../../src/quizzes/word/word-rules'
+import { GENDERS, type Gender, type NounFacts } from '../../src/quizzes/word/nouns'
+import { germanArticles, germanWordRules } from '../../src/quizzes/word/word-rules.de'
 import { inflectionOf, isInflection, meaningsIn, outOfUseOf } from './definitions.de'
 import { isVariant, partOfSpeech, wordsOfForm, type EntryRules, type ExportEntry, type Sense } from './wiktionary'
 import { wordsIn } from './words-in'
@@ -9,7 +10,7 @@ type Synonym = NonNullable<ExportEntry['synonyms']>[number]
 
 /** German's way of reading the entries of the German Wiktionary. */
 export const germanEntries: EntryRules = {
-  ...wordRulesOf('de'),
+  ...germanWordRules,
   code: 'de',
   entryUrl: (word) => `https://de.wiktionary.org/wiki/${encodeURIComponent(word.replace(/ /g, '_'))}`,
   meaningsIn,
@@ -25,7 +26,7 @@ export const germanEntries: EntryRules = {
     if (senses.length > 0 && senses.every(isInflection)) return { word, lang_code, pos: partOfSpeech(entry) ? 'form' : pos, senses: namesOf(senses) }
     if (pos === 'name') return { ...entry, forms: [] }
     const otherWords = forms.filter(isOtherWord).map(({ form }) => form)
-    const read = { ...entry, forms: formsOfWord(word, forms), ...(otherWords.length > 0 && { otherWords }) }
+    const read = { ...entry, forms: formsOfWord(word, forms), ...(otherWords.length > 0 && { otherWords }), ...(pos === 'noun' && { noun: readNoun(entry) }) }
     if (pos !== 'verb') return read
     return {
       ...read,
@@ -71,6 +72,32 @@ function isForm({ form, tags = [] }: Form, word: string): boolean {
   if (isOtherGender({ form, tags })) return false
   // The export makes a dative without the final -e of a feminine noun (`Kris` for `Krise`).
   return !(tags.some((tag) => CASES.has(tag)) && tags.includes('variant'))
+}
+
+const { definite } = germanArticles
+const GENDER_OF: ReadonlyMap<string | undefined, Gender> = new Map(GENDERS.map((gender) => [definite[gender], gender]))
+/** A form that the table of inflection has with its definite article (`der Erwachsene`), in two parts. */
+const WITH_DEFINITE_ARTICLE = new RegExp(`^(${Object.values(definite).join('|')}) (.+)$`)
+
+/**
+ * What a noun's entry says of its definite articles. The export's tags name the genders in alphabetical order, so the main one is
+ * the first of the table of inflection, whose rows have a definite article each. A noun with no gender and only plurals in its
+ * table has no singular. An adjective used as a noun has another form after the definite article (`der Erwachsene`), which
+ * is its dictionary form without the ending; the feminine counts if the entry lists that same form for it, in use
+ * (`Beamte`, which is rare, does not: the woman is a `Beamtin`).
+ */
+function readNoun({ word, tags = [], forms = [] }: ExportEntry): NounFacts {
+  const nominatives = forms.filter((form) => form.tags?.includes('nominative'))
+  const singulars = nominatives.filter((form) => form.tags!.includes('singular'))
+  const named = GENDERS.filter((gender) => tags.includes(gender))
+  const inTable = singulars.flatMap(({ form, article = WITH_DEFINITE_ARTICLE.exec(form)?.[1] }) => GENDER_OF.get(article) ?? []).filter((gender) => named.includes(gender))
+  const genders = [...new Set([...inTable, ...named])]
+  if (genders.length === 0) return singulars.length === 0 && nominatives.length > 0 ? { genders, noSingular: true } : { genders }
+
+  const declined = singulars.map(({ form }) => WITH_DEFINITE_ARTICLE.exec(form)?.[2]).find((form) => form !== undefined && (word === `${form}r` || word === `${form}s`))
+  if (declined === undefined) return { genders }
+  const hasFeminine = forms.some((form) => form.form === declined && isOtherGender(form) && form.tags!.includes('feminine') && outOfUseOf(form).length === 0)
+  return { genders, afterDefiniteArticle: { form: declined, genders: hasFeminine ? [...genders, 'feminine'] : genders } }
 }
 
 /** The words that the tables of inflection write around a form: `er/sie/es freut sich`, `freuen Sie sich!`, `der Erwachsene`, `am größten`. */

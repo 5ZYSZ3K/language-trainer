@@ -22,7 +22,7 @@ export interface ShellDeps {
 
 // All visible text is filled in from the dictionaries by applyTexts() via the data-i18n attributes. `menu.*`,
 // `language.*`, `info.*`, `notice.*`, `licences.*` and `scores.*` are the shell's own texts; `title`, `name`, `intro`, the notes on
-// the typing shortcuts (and the meter labels and the `empty` status) are the quiz type's, shown here on its behalf. The
+// the intro and the typing shortcuts (and the meter labels and the `empty` status) are the quiz type's, shown here on its behalf. The
 // quiz owns everything inside #quiz.
 const SHELL = `
   <header class="top">
@@ -64,6 +64,7 @@ const SHELL = `
   <section class="popover" id="info" popover aria-labelledby="info-title">
     <h2 id="info-title" data-i18n="name"></h2>
     <p data-i18n="intro"></p>
+    <div id="info-intro-notes"></div>
     <h3 id="info-shortcuts-title" data-i18n="info.shortcuts"></h3>
     <ul id="info-shortcuts"></ul>
   </section>
@@ -122,6 +123,7 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
     })
     renderMenu()
     renderNotice()
+    renderIntroNotes()
     renderShortcuts()
     renderCredits()
     quiz?.applyTexts()
@@ -134,6 +136,18 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
     const link = find<HTMLAnchorElement>('#notice-source')
     link.href = source.url
     link.textContent = source.name
+  }
+
+  /** What the quiz type adds to its intro for the learned language. */
+  function renderIntroNotes(): void {
+    const notes = choice.quiz.quizType.introNotes?.(choice.language.id) ?? []
+    find('#info-intro-notes').replaceChildren(
+      ...notes.map((note) => {
+        const line = document.createElement('p')
+        line.textContent = text(note)
+        return line
+      }),
+    )
   }
 
   /** The learned language's typing shortcuts, then the notes the quiz type adds to them. */

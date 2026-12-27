@@ -1,5 +1,6 @@
 /** What the exports of the Wiktionaries say, as wiktextract writes them: the parts that the word quizzes read. */
 import { isRecord } from '../../src/core/is-record'
+import type { NounFacts } from '../../src/quizzes/word/nouns'
 import { OUT_OF_USE, type OutOfUse } from '../../src/quizzes/word/out-of-use'
 import type { PartOfSpeech } from '../../src/quizzes/word/word-facts'
 import { withoutParticle, type WordRules } from '../../src/quizzes/word/word-rules'
@@ -17,13 +18,18 @@ export interface ExportEntry {
   readonly word: string
   readonly lang_code: string
   readonly pos: string
+  /** The entry's own, a noun's genders among them. */
+  readonly tags?: readonly string[]
   /** `sense_index` is the number that the source gives a meaning, or a part of one (`3a`), where it writes any. */
   readonly senses?: readonly (Listed & { readonly glosses?: readonly string[]; readonly form_of?: readonly { readonly word: string }[]; readonly sense_index?: string })[]
-  readonly forms?: readonly (Listed & { readonly form: string })[]
+  /** `article` is the definite one that a table of inflection has before the form, in a cell of its own. */
+  readonly forms?: readonly (Listed & { readonly form: string; readonly article?: string })[]
   readonly related?: readonly (Listed & { readonly word: string })[]
   readonly synonyms?: readonly (Listed & { readonly word: string; readonly sense_index?: string })[]
   /** Not the export's: the listed forms that `adapt` found to be other words than this one, and so no synonyms of it either (`Kätzchen` for `Katze`). */
   readonly otherWords?: readonly string[]
+  /** Not the export's: what `adapt` found the entry to say of a noun, in a language with a definite article. Its genders are empty if it names none. */
+  readonly noun?: NounFacts
 }
 
 /** One of an entry's senses. */
@@ -36,7 +42,8 @@ export interface EntryRules extends WordRules {
   /**
    * An entry as the word quizzes are to read it, where the export's own way does not fit the language: with the part of
    * speech it counts as (`pos`, by the names the export has for those the quizzes ask) and without the listed forms that are
-   * no forms of the word at all, of which `otherWords` are to be no synonyms either. Without it every entry is read as it is.
+   * no forms of the word at all, of which `otherWords` are to be no synonyms either; and in a language with a definite article with
+   * what it says of the noun (`noun`). Without it every entry is read as it is.
    */
   adapt?(entry: ExportEntry): ExportEntry
   /** The address of the page of a word's entry. */
@@ -151,7 +158,7 @@ export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules, 
 }
 
 /** An entry with the parts that the word quizzes read. The rest, its examples above all, would take a lot of memory. */
-const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, otherWords }: ExportEntry): ExportEntry => ({
+const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, otherWords, noun }: ExportEntry): ExportEntry => ({
   word,
   lang_code,
   pos,
@@ -160,6 +167,7 @@ const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, oth
   ...(related && { related: related.map((other) => pick(other, ['word'])) }),
   ...(synonyms && { synonyms: synonyms.map((other) => pick(other, ['word', 'sense_index'])) }),
   ...(otherWords && { otherWords }),
+  ...(noun && { noun }),
 })
 
 /**

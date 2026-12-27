@@ -40,7 +40,7 @@ const FAMILIES: ExportEntry[] = [
 
 export const familyDictionary: Dictionary = dictionaryOf(FAMILIES, czechWordLanguage.entries)
 
-export const NO_CHANGES: WordChanges = { excludedWords: [], excludedFromDefinitions: [], excludedFromSentences: [], excludedSentences: [], synonyms: [] }
+export const NO_CHANGES: WordChanges = { excludedWords: [], excludedFromDefinitions: [], excludedFromSentences: [], excludedSentences: [], synonyms: [], genders: [] }
 
 export interface MadeOf {
   sentences?: readonly ExampleSentence[]

@@ -13,8 +13,8 @@ replaces it (`mu`); and possessives with nouns does what demonstratives with nou
 `tvůj` or `svůj`) in the demonstrative's place (`Mluvím o svém advokátovi.`). The last two ask for the word itself: words
 from definitions shows the meanings of a word, taken from Wikislovník (the Czech Wiktionary, *unverified* too), or for German
 from the Deutsches Wiktionary (*unverified* as well), with whatever would give the word away blanked, and words from
-sentences shows three sentences from Tatoeba (*unverified* again) with the word blanked. You type the word. The scores are
-kept in your browser.
+sentences shows three sentences from Tatoeba (*unverified* again) with the word blanked. You type the word, a German noun
+with its definite article (`das Haus`). The scores are kept in your browser.
 
 It is built to be hosted as a GitHub Pages project page from the `gh-pages` branch of
 <https://github.com/5ZYSZ3K/language-trainer> (default URL: <https://5zysz3k.github.io/language-trainer/>). The
@@ -529,13 +529,14 @@ language's command: `check-data` fails until you do.
     copies it** ([ADR 3](docs/adr/0003-data-by-source.md)). The příručka's `noun-declension.json` and
     `verb-present-tense.json` are an exception, not the pattern: they are datasets, named after their quizzes, since
     nothing in them is repeated and renaming them reaches into the scraper.
-  - **A word's facts** are the seven fields that every word quiz needs of it (`src/quizzes/word/word-facts.ts`): `{ "prompt":
+  - **A word's facts** are the fields that every word quiz needs of it (`src/quizzes/word/word-facts.ts`): `{ "prompt":
     "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms": ["kouty", …],
     "furtherForms": [], "synonyms": ["roh", …], "aspectPartners": ["vykout"] }`. `partsOfSpeech` has every one that the word
     has an entry of. A Czech reflexive verb's `forms` have no particle, and its bare infinitive is not among them.
     `furtherForms` has, written the same way, the forms that the source lists and `forms` leaves out: variants of the
     dictionary form (`veliký` for `velký`), forms that are out of use, and those of an entry as another part of speech (`tu`
-    as a pronoun). German words have no `aspectPartners`: their list is empty. Only the blanks of words from definitions go
+    as a pronoun). German words have no `aspectPartners`: their list is empty. A German noun has one field more, `nouns`
+    (see *Genders*, below), which no Czech word has. Only the blanks of words from definitions go
     by them, never a near answer or words from sentences.
   - **Each quiz has its own words**, those of `definitions` and those of `example-sentences`, so an exclusion from one does
     not touch the other. The words are in the order of the vocabulary, those of `other-forms` in the order they are needed.
@@ -546,16 +547,17 @@ language's command: `check-data` fails until you do.
   `manual: true` because no adapter makes them) is a joined dataset for each language, made of `word-facts` and
   `definitions`. An item is one spelling with the meanings of all its parts of speech:
   `{ "prompt": "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms": ["kouty", …], "furtherForms": [], "synonyms": ["roh", …], "aspectPartners": ["vykout"], "meanings": [{ "partOfSpeech": "noun", "text": "místo v rohu místnosti" }, …] }`.
-  The first seven fields are the word's facts, but `partsOfSpeech` has only those of the meanings that the quiz shows. A
+  All the fields but `meanings` are the word's facts, but `partsOfSpeech` has only those of the meanings that the quiz shows. A
   meaning's `text` is the whole definition; `note` is the grammar note that led it, brackets included; `outOfUse`, only on a
   meaning that is out of use, lists what it is: `obsolete`, `archaic`, `dated`, `rare`, `dialectal` or `regional`, in that
   order. What follows is the same for both languages where it does not name one; *What is German's own* comes after it.
-  - **Two more things a meaning may have**, today only a German one. `reflexive`, on a verb's meaning alone, is `only` if the
+  - **Three more things a meaning may have**, today only a German one. `genders`, on a noun's meaning alone, has the genders
+    of its entry, the main one first, and is there only if the word's entries have different ones (`Band`). `reflexive`, on a verb's meaning alone, is `only` if the
     verb is always reflexive in it and `optional` if it may be either (`waschen`); Czech has the particle in the prompt instead.
     `[2]` in a `text` is a reference to the word's second meaning, counted in the file's own list. The join leaves some
     meanings out, so it numbers the references anew, and removes one to a meaning it leaves out. The contract refuses a
-    reference to a meaning the word does not have, any reference in a `note`, another value of `reflexive`, and one on a
-    meaning that is no verb's.
+    reference to a meaning the word does not have, any reference in a `note`, another value of `reflexive`, one on a
+    meaning that is no verb's, and `genders` that none of the word's `nouns` has.
   - **Words.** A word needs a noun, verb, adjective or adverb entry of its own in the export: a Czech reflexive verb
     is not given the plain verb's. One that the export lacks is left out, and the command names it. That is no error.
   - **Meanings.** `definitions` has every one, in the source's order: in Czech also a short one (`centrum`: "středisko"), one
@@ -591,6 +593,19 @@ language's command: `check-data` fails until you do.
       Swiss spellings (`gross`), abbreviations, the auxiliary verb, notes, forms of several words (`habe gefreut`,
       `rufe an`) and those of a surname (`Junge`). The export lists no declined participle, so those that a verb's own
       definitions use (`schneidendes`) are added, and blanked there. Those of every verb would make the data a tenth larger.
+    - **Genders.** `nouns` in the facts lists what the word is as a noun, one object for each way in which its entries differ,
+      in the source's order: `[{ "genders": ["masculine", "neuter"] }]` for `Monat`. The ids are neutral (`masculine`,
+      `feminine`, `neuter`), and the page turns them into definite articles.
+      - An entry's genders are those of its tags, which are in alphabetical order. The main one comes first: the first definite
+        article in the entry's table of inflection.
+      - A noun with no gender and only plurals in its table has no singular: `{ "genders": [], "noSingular": true }` (`Eltern`).
+      - An adjective used as a noun has its form after the definite article, with the genders of that form:
+        `{ "genders": ["masculine"], "afterDefiniteArticle": { "form": "Erwachsene", "genders": ["masculine", "feminine"] } }`.
+        The feminine is there only if the entry lists it with the same form, in use: not for `Inneres`, nor for `Beamter`, whose
+        `Beamte` for a woman is rare. A noun whose form does not change (`die Linke`) has no such field, and neither has a
+        language, which is used in both ways (`das Deutsch`, `das Deutsche`).
+      - A noun entry with neither a gender nor "no singular" is a problem, also beside others that have one: the command
+        writes nothing, names the word and exits 1, until the word is given a gender by hand or excluded.
     - **References.** A number in the sentence (`eines unter [2] beschriebenen Gebäudes`) is found by the number that
       the source gives a meaning (`sense_index`) and kept as a reference. A raised number that belongs to a word often
       means a meaning of that other word, so it is removed, and so is a number that names no other meaning of the entry.
@@ -613,11 +628,13 @@ language's command: `check-data` fails until you do.
       on) is `regional`, unless Germany is named with it (`bundesdeutsch`). A region together with a word for rare or
       outdated gives no mark at all: `Januar` is labelled "Austrian, rare", which means rare in Austria. `veraltend` is
       `dated`. Other labels (`umgangssprachlich`, `Musik`) are not kept.
-    - **Synonyms.** `sich beeilen` counts as `beeilen` too. A verb's synonyms that the export broke out of a phrase
-      (`Schmutz`, `entfernen` under `waschen`) are dropped. A word that an entry of the word lists as its diminutive or
-      as the other gender's noun is no synonym, though the source may have it as one too (`Kätzchen` for `Katze`).
+    - **Synonyms.** `sich beeilen` counts as `beeilen` too, and among a noun's synonyms an adjective used as a noun has
+      its form after the definite article beside it (`Vorgesetzter` and `Vorgesetzte` for `Herr`), by its own entry in
+      the export. A verb's synonyms that the export broke out of a phrase (`Schmutz`, `entfernen` under `waschen`) are
+      dropped. A word that an entry of the word lists as its diminutive or as the other gender's noun is no synonym,
+      though the source may have it as one too (`Kätzchen` for `Katze`).
   - **The changes written by hand** are in `lists/<language>/vocabulary/word-quiz-changes.json`, which every run keeps to.
-    The German one is empty so far. All its keys are always there, with an empty list if there is nothing to say:
+    All its keys are always there, with an empty list if there is nothing to say:
 
     ```json
     {
@@ -625,16 +642,20 @@ language's command: `check-data` fails until you do.
       "excludedFromDefinitions": ["přání"],
       "excludedFromSentences": ["kout"],
       "excludedSentences": [338163],
-      "synonyms": [{ "word": "maminka", "add": ["matka"] }]
+      "synonyms": [{ "word": "maminka", "add": ["matka"] }],
+      "genders": [{ "word": "Türkisch", "gender": "neuter" }]
     }
     ```
 
     `excludedWords` are kept out of every word quiz, the next two lists out of one of them only: `přání` cannot be found from
     its definitions, but its sentences are fine. A word excluded from words from definitions is not in `definitions` at all; a single meaning
     cannot be excluded, nor its blanks corrected. `excludedSentences` holds the Tatoeba ids of sentences that no word may be asked by.
-    `synonyms` are for both quizzes. For a language without words from sentences, the two keys about sentences must stay empty.
+    `synonyms` are for both quizzes, and for the one word they are given to: `Gebäude` for `Haus` is not `Haus` for `Gebäude`. For a language without words from sentences, the two keys about sentences must stay empty.
+    `genders` gives a noun its gender (`masculine`, `feminine` or `neuter`) for those of its entries that have none in the export:
+    `Türkisch`, and `Schwarz` for one of its two. It must stay empty for a language without a definite article, such as Czech.
   - **A change that matches nothing** is reported in two places. The command holds the changes against the exports: if
-    one names a word the vocabulary lacks, synonyms are given to a word that neither quiz has, or no word would have an excluded sentence, it
+    one names a word the vocabulary lacks, synonyms or a gender are given to a word that neither quiz has, a gender to a word of
+    which no entry lacks one, or no word would have an excluded sentence, it
     lists them all, writes nothing and exits 1. `check-data` has no exports, so it reports what the committed files show: a
     file it cannot read, a change that names a word the vocabulary lacks, and items that don't follow the changes. For the
     rest each of the language's files keeps a mark of the changes it was made with (`changes`, beside `items`): if any of
@@ -747,7 +768,8 @@ only what the quizzes need is kept. The German command takes about 25 seconds an
   entry of. `--review <file>` also writes those counts as Markdown with 50 random items of each quiz, drawn with a fixed
   seed: each word with its meanings as shown and in full, or with three of its sentences, for the pull request.
 - **Exit codes.** `0` the data is written; `1` nothing was written, because a list is missing, a change written by hand
-  cannot be read or matches nothing, an item breaks the contract or a download failed; `2` bad usage.
+  cannot be read or matches nothing, a German noun has neither a gender nor "no singular", an item breaks the contract or a
+  download failed; `2` bad usage.
 
 ## The scraper
 
@@ -1030,8 +1052,9 @@ src/
                the sentences, the forms it takes and its wider near answers (page.ts), all pure and tested, and its mount
                (mount.ts); word is not a quiz type: it holds what the word quizzes share:
                the facts of a word and their checks (word-facts.ts), the join file that those of each learned language take them from
-               (word-facts.cs.ts, word-facts.de.ts), the near answers (near-answers.ts), the rules of each learned language, its
-               reflexive particles or its reflexive pronoun (word-rules.ts, which scripts/words uses too; word-rules.cs.ts and
+               (word-facts.cs.ts, word-facts.de.ts), the near answers (near-answers.ts), a noun's genders, how its typed
+               definite or indefinite article is read and the line that shows the word (nouns.ts), the rules of each learned language, its
+               reflexive particles or its reflexive pronoun and its definite and indefinite articles (word-rules.ts, which scripts/words uses too; word-rules.cs.ts and
                word-rules.de.ts), the filter of parts of speech
                (filter.ts), the blanks in a clue and the forms of the word to put them in place of (blank.ts, which
                scripts/words uses too) and the page without its DOM (word-page.ts: WordRoundPage,
@@ -1125,7 +1148,8 @@ příručka's two datasets, named after their quizzes, are an exception and not 
 - **A quiz type.** Create `src/quizzes/<id>/` with its item type, `Contract` (`validateItem`, `keyOf`), quiz group
   (one of `src/quizzes/groups.ts`), meters and which of them is the main meter, texts (typed `en` / `cs` dictionaries,
   including `name`, its label in the menu, and `intro`, for the info), the notes it adds to the typing shortcuts, if any
-  (`shortcutNotes`, keys of its texts) and `mount`, and add it to `src/quizzes/index.ts`. Its mount puts its
+  (`shortcutNotes`, keys of its texts), those it adds to its intro for some learned languages (`introNotes`, from
+  what a language brings, never from its id) and `mount`, and add it to `src/quizzes/index.ts`. Its mount puts its
   round in the layout every quiz has (`roundLayout` and `attachRoundActions`, in `src/ui/`). It may reuse the other
   type-in blocks in `src/ui/` and `src/core/` or bring a different interaction. A quiz that wants to remember something between visits (a filter, say) saves it through
   `host.settings`, which the shell keeps per pool. If its items hold something written by hand, its contract gets a
@@ -1206,15 +1230,17 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   `src/languages/<id>.ts` (characters, shortcuts, names) and register it in `src/languages/index.ts`. The table of shortcuts
   lists a capital only where it cannot be derived from the small letter (`S'` gives `ẞ`). Quiz types are unaffected; datasets
   for it live under `data/<id>/`, lists under `lists/<id>/`.
-- **The word quizzes of another learned language.** Nothing Czech changes, and of the shared code only the
-  registries, for a language that differs in what these cover: particles written after the verb or a pronoun before it, its
-  exports, lists and join files, which part of speech an entry counts as and which listed forms are the word's, how its
-  definitions and labels are read, and its word family. Anything else is not covered and needs a design first. German is the
-  example of a language with words from definitions alone. It brings:
-  - its rules on the page, a `WordRules` in `src/quizzes/word/word-rules.<id>.ts`, in `WORD_RULES` (word-rules.ts; a test asks
-    for them for every provided pool): the particles that end a reflexive verb's dictionary form, if it has any, or the
-    pronoun that stands before it (`pronoun`), if the word's meanings say whether they are reflexive. The joins take them
-    from there;
+- **The word quizzes of another learned language.** Nothing Czech changes, and of the shared code only the registries,
+  for a language that differs in what these cover: particles written after the verb or a pronoun before it, a definite
+  article that a noun is typed with, its exports, lists and join files, which part of speech an entry counts as and
+  which listed forms are the word's, how its definitions and labels are read, and its word family. Anything else is not
+  covered and needs a design first. German is the example of a language with words from definitions alone. It brings:
+  - its rules on the page, a `WordRules` in `src/quizzes/word/word-rules.<id>.ts`, in `WORD_RULES` (word-rules.ts; a
+    test asks for them for every provided pool): the particles that end a reflexive verb's dictionary form, if it has
+    any, or the pronoun that stands before it (`pronoun`), if the word's meanings say whether they are reflexive; and
+    its definite and indefinite articles (`articles`), if a noun is to be typed with a definite one. Then each noun
+    entry needs a `noun` from `adapt` (`EntryRules`, below); the quizzes take the typing, the shown line and the note in
+    the info from the rules. The joins take the rules from there;
   - its joins, `definitionsJoin` and, if it has the quiz, `sentencesJoin` (`join.ts` of each quiz) with its join files, in
     `JOINS`, and their checks, `definitionsCheck` and `sentencesCheck`, in `JOIN_CHECKS` (see *A joined dataset*);
   - what the command and `check-data` need, a `WordLanguage` in `scripts/words/<id>.ts` (language.ts says what each part
@@ -1726,19 +1752,44 @@ For Czech and for German, each a pool with scores and a filter of its own. What 
   the filter, "Show all" or the check has changed the list. One to a meaning that is behind "Show all" has the number it has
   there. A reference is left out if its meaning is not in the list at all, or if another meaning on the page has its number.
 - Type the word in one field; the matching rules, the letter tiles and the typing shortcuts work as for
-  verbs. Capitals are ignored, so `essen` is right for `Essen` too, and the page shows the correct spelling after the check. A
+  verbs. Capitals are ignored, so `Essen` is right for `essen` too, and the page shows the correct spelling after the check. A
   Czech reflexive verb is typed with its particle (`bát se`). A German one is asked by its plain infinitive: `freuen` is right,
   and so is `sich freuen` if any of the word's meanings is reflexive, ticked or not. Enter or Check checks it.
+- **A German noun is typed with its definite article**: `das Haus`. The info says so for the German quiz, and nothing says so
+  in a round. There is still one try and one meter. Capitals are ignored in the definite article too.
+
+  | Typed | Result |
+  | --- | --- |
+  | `das Haus` | right |
+  | `Haus`, `ein Haus` | near answer: right word, but type it with its definite article |
+  | `der Haus`, `eine Haus` | wrong: a definite or indefinite article of a gender the noun does not have |
+  | `die Teller` for `Teller`, though its plural looks like its singular | wrong |
+  | `die Häuser`, `Häuser` | near answer: the dictionary form is wanted |
+  | `Gebäude`, `das Gebäude`, `ein Gebäude`, a synonym | near answer: another word is meant. Its article, definite or indefinite, is not judged |
+  | `der Vorgesetzte`, `Vorgesetzter` for `Herr`, a synonym that is an adjective used as a noun | the same |
+  | `das Essen` for the verb `essen` | wrong |
+
+  - **Several genders:** any that the source gives is right, a secondary one too (`das Monat`), so `ein Band` and `eine Band`
+    are both near answers.
+  - **No singular** (`Eltern`): `die Eltern` is right, `Eltern` is a near answer, `ein Eltern` and `eine Eltern` are wrong.
+  - **An adjective used as a noun** (`Erwachsener`) is typed as it is after the definite article: `der Erwachsene` and
+    `die Erwachsene` are right; `Erwachsener`, `Erwachsene`, `ein Erwachsener` and `eine Erwachsene` lack the definite
+    article, a near answer; `der Erwachsener` or `ein Erwachsene` is wrong. `die` is right only where the source has
+    that feminine (`Inneres`: only `das Innere`; `Beamter`: only `der Beamte`), also if a meaning is about a man
+    (`Geliebter`).
+  - **Another form** is a near answer with no article, with `die`, or with the definite article of the noun's own gender
+    (`das Hauses`); with any other (`der Häuser`) it is wrong.
 - **German letters:** the tiles are `ä ö ü ß`, and `'` after `a`, `o`, `u` or `s` gives `ä`, `ö`, `ü` or `ß` (`S'` gives `ẞ`).
   `ae` and `ss` are wrong.
 - **Near answers** are not scored and leave the round open, as many times as needed. The field turns amber and a line
   under it says what is close, with the word typed. A word that is several of these gets the first reply that fits, in
   this order, and the right word is right whatever else it is:
   1. a Czech reflexive verb without its particle (`bát`): right verb, but the particle is missing;
-  2. a Czech verb's aspect partner: right verb, other aspect;
-  3. another form of the word (`myši`, `Erwachsene` for `Erwachsener`), a Czech reflexive verb's with or without its particle
+  2. a German noun without its definite article: right word, but type it with `der`, `die` or `das`. The reply does not say which;
+  3. a Czech verb's aspect partner: right verb, other aspect;
+  4. another form of the word (`myši`, `die Häuser` for `Haus`), a Czech reflexive verb's with or without its particle
      (`bojím se`, `bojím`): right word, but the dictionary form is wanted;
-  4. a synonym: it fits too, but another word is meant.
+  5. a synonym: it fits too, but another word is meant.
 
   A German diminutive (`Häuschen`), the other gender's noun (`Lehrer` for `Lehrerin`) and a Swiss spelling (`gross`) are no
   forms of the word, so they are wrong, with no reply.
@@ -1746,7 +1797,16 @@ For Czech and for German, each a pool with scores and a filter of its own. What 
   After the check, right or wrong, the word is shown under the field, with a link to its entry on the right of the
   line. The meanings stay where they are, above the field: their blanks are filled in and their grammar notes added.
   A German meaning that is only reflexive then has the mark `sich`, and one that may be either `(sich)`; before the check it
-  would say that the word is a verb. Those that were not on the page (after the fifth, or of a part of speech not ticked) are
+  would say that the word is a verb. For the same reason the definite article is shown only after the check:
+  - one gender: `das Haus`, on the line under the field;
+  - one entry with several: `der Monat (auch das)`, the main one first;
+  - entries of different genders: `das / der / die Band`, in the source's order, and each meaning has its own definite article
+    as a mark, `der` or `der (auch das)`. The meanings of other nouns have none;
+  - an adjective used as a noun: `Erwachsener (der / die Erwachsene)`, `Inneres (das Innere)`. If another entry is a plain
+    noun, both are shown: `Alter (der / die Alte), das Alter`;
+  - no singular: `die Eltern`, with a mark in the UI language (*plural only*, *jen množné číslo*).
+
+  Those that were not on the page (after the fifth, or of a part of speech not ticked) are
   behind "Show all", so that the field keeps its place, but for a line that a note or a filled-in blank may add; the line of
   "Show all" is there without it too. Before the check neither the word nor the link is anywhere in the page.
 - "Skip" gives another word, this one unanswered and not scored. After the check, Enter gives the next word, as "Next

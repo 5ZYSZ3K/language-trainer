@@ -1,9 +1,10 @@
 /** Makes the definitions of the words that words from definitions may ask: every meaning that the export has of them. */
 import type { Meaning } from '../../src/quizzes/word-from-definitions/items'
+import { haveDifferentGenders, type Gender } from '../../src/quizzes/word/nouns'
 import { withReferences } from '../../src/quizzes/word-from-definitions/references'
 import type { WordDefinitions } from '../../src/quizzes/word-from-definitions/join'
-import { AppliedChanges, type WordChanges } from './changes'
-import { readEntriesOf } from './facts'
+import { addedGendersOf, AppliedChanges, type WordChanges } from './changes'
+import { nounWithAddedGender, distinctNouns, readEntriesOf } from './facts'
 import { partOfSpeech, type Dictionary, type ExportEntry } from './wiktionary'
 
 /**
@@ -38,6 +39,7 @@ export function makeDefinitions({ words, dictionary, changes }: DefinitionSource
   const leftOut: { word: string; reason: LeftOutReason }[] = []
   const vocabulary = new Set(words)
   const applied = new AppliedChanges('definitions', changes, vocabulary)
+  const addedGenders = addedGendersOf(changes)
 
   for (const word of vocabulary) {
     if (applied.excludesWord(word)) {
@@ -45,21 +47,24 @@ export function makeDefinitions({ words, dictionary, changes }: DefinitionSource
       continue
     }
     const entries = readEntriesOf(word, dictionary)
-    const meanings = meaningsOf(word, entries, dictionary)
+    const meanings = meaningsOf(word, entries, dictionary, addedGenders.get(word))
     if (meanings.length > 0) items.push({ prompt: word, meanings })
     else leftOut.push({ word, reason: entries.length === 0 ? 'noEntry' : 'noDefinition' })
   }
   return { items, leftOut, unmatched: applied.unmatched() }
 }
 
-/** Every meaning of `word`, in the order of its entries. An entry's references count its own meanings, so they move on by those before it. */
-function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary): Meaning[] {
+/** Every meaning of `word`, in the order of its entries. An entry's references count its own meanings, so they move on by those before it. A noun's meanings have its genders if those of the entries differ. */
+function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary, addedGender: Gender | undefined): Meaning[] {
   const forms = dictionary.formsOf(word)
+  const { rules } = dictionary
+  const differ = haveDifferentGenders(distinctNouns(entries, rules, addedGender))
   const meanings: Meaning[] = []
   for (const entry of entries) {
     const before = meanings.length
-    const own = dictionary.rules.meaningsIn(entry, forms)
-    meanings.push(...own.map((meaning) => ({ partOfSpeech: partOfSpeech(entry)!, ...meaning, text: withReferences(meaning.text, (position) => position + before) })))
+    const own = rules.meaningsIn(entry, forms)
+    const genders = differ ? (nounWithAddedGender(entry, rules, addedGender)?.genders ?? []) : []
+    meanings.push(...own.map((meaning) => ({ partOfSpeech: partOfSpeech(entry)!, ...meaning, text: withReferences(meaning.text, (position) => position + before), ...(genders.length > 0 && { genders }) })))
   }
   return meanings
 }

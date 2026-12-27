@@ -53,6 +53,12 @@ describe('the data of the word quizzes', () => {
     expect(make({ changes: { synonyms: [{ word: 'taxík', add: ['vůz'] }] } }).unmatched).toEqual(['synonyms: taxík is not a word that a word quiz has'])
   })
 
+  it('knows no genders of a language without a definite article, and reports one given by hand', () => {
+    const { data, unmatched } = make({ changes: { genders: [{ word: 'auto', gender: 'neuter' }] } })
+    expect(unmatched).toEqual(['genders: the language has no definite article'])
+    for (const word of data.facts) expect(word).not.toHaveProperty('nouns')
+  })
+
   it('reports the changes of both quizzes that match nothing, each once', () => {
     const changes = {
       excludedWords: ['bít'],

@@ -11,5 +11,6 @@
     { "word": "ohromný", "add": ["velký"] },
     { "word": "napsaný", "add": ["psaný"] },
     { "word": "muž", "add": ["člověk"] }
-  ]
+  ],
+  "genders": []
 }
