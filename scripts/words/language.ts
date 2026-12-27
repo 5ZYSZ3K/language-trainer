@@ -8,15 +8,13 @@ import type { AspectEntry, Dictionary, EntryRules } from './wiktionary'
 export interface WordLanguage {
   /** The npm script that makes the data, as one types it. */
   readonly command: string
-  /** The vocabulary's files below lists/ whose words a word quiz asks. */
-  readonly vocabulary: readonly string[]
   /** The file written by hand, below lists/ (see changes.ts). It is not bundled into the page. */
   readonly changes: string
   /** The export of the Wiktionary in this language. */
   readonly dictionary: Export
   /** How its entries are read. */
   readonly entries: EntryRules
-  /** The one of `vocabulary` (a test checks that it is) whose words are adverbs for the word quizzes also where the dictionary calls them particles. Left out if there is none. */
+  /** The one of the vocabulary's word lists (a test checks that it is) whose words are adverbs for the word quizzes also where the dictionary calls them particles. Left out if there is none. */
   readonly particles?: string
   /** Where the aspect partners of its verbs come from. A language without them leaves it out, and every word has none. */
   readonly aspectPartners?: AspectPartnerRules
@@ -47,10 +45,12 @@ export interface SentenceRules {
   wordFamily(answer: string, dictionary: Dictionary): (word: string) => boolean
 }
 
-/** The words of a language's vocabulary, each once, from the text of its files (`lists`, by path below lists/). */
-export function vocabularyWords({ vocabulary }: WordLanguage, lists: Readonly<Record<string, string>>): string[] {
-  return [...new Set(vocabulary.flatMap((path) => parseList(lists[path] ?? '')))]
-}
+/** The words of each word list that the joins of a language's word quizzes read, by path, from the text of the files (`lists`, by path below lists/). */
+export const vocabularyOf = ({ definitions }: Pick<WordLanguage, 'definitions'>, lists: Readonly<Record<string, string>>): Record<string, string[]> =>
+  Object.fromEntries(definitions.lists.map((path) => [path, parseList(lists[path] ?? '')]))
+
+/** The words of a vocabulary, each once. */
+export const wordsOf = (vocabulary: Readonly<Record<string, readonly string[]>>): string[] => [...new Set(Object.values(vocabulary).flat())]
 
 /** Every file below lists/ that a language's word quizzes are made with. */
-export const listsOf = ({ vocabulary, changes, sentences }: WordLanguage): string[] => [...vocabulary, changes, ...(sentences ? [sentences.crudeWords] : [])]
+export const listsOf = ({ definitions, changes, sentences }: WordLanguage): string[] => [...definitions.lists, changes, ...(sentences ? [sentences.crudeWords] : [])]

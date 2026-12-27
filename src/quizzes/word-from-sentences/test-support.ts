@@ -10,6 +10,7 @@ const word = (prompt: string, texts: string[], facts: Partial<SentenceWord> = {}
   furtherForms: [],
   synonyms: [],
   aspectPartners: [],
+  commonness: 0,
   synonymAndPartnerForms: {},
   sentences: texts.map((text, i): ExampleSentence => ({ id: 101 + i, author: `autor${i + 1}`, text })),
   ...facts,

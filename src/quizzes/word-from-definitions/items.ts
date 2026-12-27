@@ -2,9 +2,10 @@ import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
 import { sameSet } from '../../core/same-set'
 import { formsInText, isFormOf, wordsFound, type TextRange } from '../word/blank'
+import { quizWordProblems, type QuizWord } from '../word/commonness'
 import { areGenders, GENDERS, type Gender } from '../word/nouns'
 import { OUT_OF_USE, type OutOfUse } from '../word/out-of-use'
-import { wordFactsProblems, type PartOfSpeech, type WordFacts } from '../word/word-facts'
+import type { PartOfSpeech, WordFacts } from '../word/word-facts'
 import type { WordRules } from '../word/word-rules'
 import { referencesIn, withReferences } from './references'
 
@@ -28,7 +29,7 @@ export interface Meaning {
 }
 
 /** A word with its meanings, in the source's order. */
-export interface DefinedWord extends WordFacts {
+export interface DefinedWord extends QuizWord {
   meanings: Meaning[]
 }
 
@@ -65,13 +66,13 @@ export function meaningsToShow(word: AllForms, meanings: readonly Meaning[], rul
 }
 
 /**
- * What the quiz needs of a word: its facts (see `wordFactsProblems`) and at least one meaning for each of its parts of
+ * What the quiz needs of a word: its facts and its commonness (see `quizWordProblems`) and at least one meaning for each of its parts of
  * speech, so that a word drawn for a ticked part of speech always has a clue. Other properties are ignored.
  */
 export const wordFromDefinitionsContract: Contract<DefinedWord> = {
   validateItem(value) {
     if (!isRecord(value)) return ['item must be an object']
-    const problems = wordFactsProblems(value)
+    const problems = quizWordProblems(value)
     if (!Array.isArray(value.meanings) || value.meanings.length === 0) return [...problems, 'needs at least one meaning']
 
     const parts: unknown[] = Array.isArray(value.partsOfSpeech) ? value.partsOfSpeech : []

@@ -3,6 +3,7 @@ import type { Source } from '../sources'
 import { testCredits } from '../test-support'
 import type { Dataset } from './dataset'
 import type { Join } from './join'
+import { JOINS } from './joins'
 import { loadDataset } from './load'
 
 const pool = { language: 'cs', source: 'prirucka', quizType: 'verb-present-tense' }
@@ -97,6 +98,10 @@ describe('loadDataset', () => {
       const join: Join = { ...wordsJoin, datasets: [], lists: [], files: [file], make: ({ datasets }) => [...datasets['cs/third/extra']!] }
       expect((await load({ '/data/cs/third/extra.json': async () => ({ ...file, items: ['a'] }) }, [join])).items).toEqual(['a'])
       await expect(load({}, [join])).rejects.toThrow(/data\/cs\/third\/extra\.json/)
+    })
+
+    it.each(JOINS.map(({ pool: joined }) => [Object.values(joined).join('/'), joined] as const))('finds every input of %s in the bundle', async (_name, joined) => {
+      expect((await loadDataset(joined)).items).not.toEqual([])
     })
 
     it('gives the join the words of a word list, in their order', async () => {

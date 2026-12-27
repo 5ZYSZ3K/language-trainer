@@ -10,6 +10,7 @@ const word = (prompt: string, meanings: Meaning[], facts: Partial<DefinedWord> =
   furtherForms: [],
   synonyms: [],
   aspectPartners: [],
+  commonness: 0,
   meanings,
   ...facts,
 })

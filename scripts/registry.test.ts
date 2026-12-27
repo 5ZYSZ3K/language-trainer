@@ -173,8 +173,8 @@ describe('the learned languages of the word quizzes', () => {
   })
 
   it('take their particles from a file of their vocabulary, if they have any', () => {
-    for (const [id, { particles, vocabulary }] of Object.entries(WORD_LANGUAGES)) {
-      if (particles !== undefined) expect(vocabulary, id).toContain(particles)
+    for (const [id, { particles, definitions }] of Object.entries(WORD_LANGUAGES)) {
+      if (particles !== undefined) expect(definitions.lists, id).toContain(particles)
     }
   })
 })

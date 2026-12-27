@@ -141,8 +141,10 @@ adjective list. Commit the list after it.
 
 The word quizzes take their words from the vocabulary: `nouns.txt`, `verbs.txt`, `adjectives.txt` and `adverbs.txt` in
 [`lists/cs/vocabulary/`](lists/cs/vocabulary/) for Czech and [`lists/de/vocabulary/`](lists/de/vocabulary/) for German
-(comma-separated, as the scraper's lists; the other Czech files there are raw material that nothing reads). Add a word to the
-file of its part of speech, then run `npm run make:cs:word-quizzes` or `npm run make:de:word-quizzes`, and commit the list and
+(comma-separated, as the scraper's lists; the other Czech files there are raw material that nothing reads). **Each of these
+files is in order of use**, the most used word first. A word's place in its file is its commonness (see *Data*), by which the
+page draws common or rare words more often if the learner wants that. So add a word to the file of its part of speech where you
+judge that it belongs: at the end of the file it counts as the rarest word there. Then run `npm run make:cs:word-quizzes` or `npm run make:de:word-quizzes`, and commit the list and
 the data. A German reflexive verb is written without its pronoun (`freuen`), and a particle that the quizzes shall ask as an
 adverb (`sehr`) goes among the adverbs. The scraper's lists are separate: a word added to one is
 not added to the other.
@@ -538,10 +540,14 @@ language's command: `check-data` fails until you do.
     as a pronoun). German words have no `aspectPartners`: their list is empty. A German noun has one field more, `nouns`
     (see *Genders*, below), which no Czech word has. Only the blanks of words from definitions go
     by them, never a near answer or words from sentences.
+  - **A word's commonness** is its place in its file of the vocabulary, from 0 for the first word, the most used, to 1 for the
+    last. It is the place in the whole file, so the words that a quiz does not ask count too. A word in several files (`kout`
+    is a noun and a verb) has one, the smallest. No data file repeats it: the joins read the four files of the vocabulary and
+    give each item its `commonness` (`src/quizzes/word/commonness.ts`). It is never compared across parts of speech.
   - **Each quiz has its own words**, those of `definitions` and those of `example-sentences`, so an exclusion from one does
     not touch the other. The words are in the order of the vocabulary, those of `other-forms` in the order they are needed.
   - **`check-data`** checks the files through the joins: no word is twice in one of them, or in both `word-facts` and
-    `other-forms`; each word with definitions or sentences has facts; `other-forms` has no word that is not needed; and every
+    `other-forms`; each word with definitions or sentences has facts, and is in one of the four files of the vocabulary; `other-forms` has no word that is not needed; and every
     item is as the contract wants it, and each of its sentences has a form of the word to blank. It also fails if `word-facts` has a word with neither definitions nor sentences.
 - **Words from definitions** (pools `cs/wiktionary/word-from-definitions` and `de/dewiktionary/word-from-definitions`,
   `manual: true` because no adapter makes them) is a joined dataset for each language, made of `word-facts` and
@@ -1053,7 +1059,7 @@ src/
                the sentences, the forms it takes and its wider near answers (page.ts), all pure and tested, and its mount
                (mount.ts); word is not a quiz type: it holds what the word quizzes share:
                the facts of a word and their checks (word-facts.ts), the join file that those of each learned language take them from
-               (word-facts.cs.ts, word-facts.de.ts), the near answers (near-answers.ts), a noun's genders, how its typed
+               (word-facts.cs.ts, word-facts.de.ts), a word's commonness and the word lists it is read from (commonness.ts), the near answers (near-answers.ts), a noun's genders, how its typed
                definite or indefinite article is read and the line that shows the word (nouns.ts), the rules of each learned language, its
                reflexive particles or its reflexive pronoun and its definite and indefinite articles (word-rules.ts, which scripts/words uses too; word-rules.cs.ts and
                word-rules.de.ts), the filter of parts of speech
@@ -1179,12 +1185,13 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   adjective list, and `warnings`, what it warns about beyond the gaps of the cases (the gaps of the positions of
   personal pronouns, the adjectives that fit no noun or name one for nothing).
 - **A word quiz** (see the glossary) is such a quiz type built from what the word quizzes share, in
-  `src/quizzes/word/`, never from another word quiz's folder. Its item extends `WordFacts` and its contract starts with
-  `wordFactsProblems` (word-facts.ts). Its page extends `WordRoundPage` with its clue and, if it takes more than the
+  `src/quizzes/word/`, never from another word quiz's folder. Its item extends `QuizWord` and its contract starts with
+  `quizWordProblems` (commonness.ts): the word's facts and its commonness. Its page extends `WordRoundPage` with its clue and, if it takes more than the
   dictionary form, `rightAnswers`, or if more is a near answer, `nearAnswer`; its texts are `wordTexts` joined with its own, which have `near.other-form`, the reply
   to a form it does not take; and its mount hands the page, its translator and its view (the clue, and the result shown
   after the check) to `mountWordRounds`. Its dataset is a joined dataset (below): the facts of its words come from
-  the language's `word-facts` (word-facts.<id>.ts), never from a file of its own, and only its words, with what no other quiz
+  the language's `word-facts` (word-facts.<id>.ts), never from a file of its own, their commonness from the vocabulary
+  (`vocabularyListsOf`), and only its words, with what no other quiz
   has of them, are in a new join file. Its join is made for any learned language (join.ts), with each language's beside it
   (join.<id>.ts). The command that makes the data has no registry of the word quizzes: each is written out in these places,
   all in `scripts/`, and the new one goes beside the others in each:
@@ -1248,8 +1255,9 @@ příručka's two datasets, named after their quizzes, are an exception and not 
     (`particles`), how its entries, definitions and labels are read (`EntryRules`, wiktionary.ts, over the same rules:
     `wordRulesOf`), and its joins. One without aspect partners leaves out `aspectPartners`, and its words have an empty list
     of them; one with only words from definitions leaves out `sentences`;
-  - the npm script it names, `tsx scripts/make-word-quizzes.ts <id>`, and its lists: the vocabulary, the changes written by
-    hand with all their keys and, for sentences, the crude and grim words.
+  - the npm script it names, `tsx scripts/make-word-quizzes.ts <id>`, and its lists: the vocabulary, that is `nouns.txt`,
+    `verbs.txt`, `adjectives.txt` and `adverbs.txt` in `lists/<id>/vocabulary/`, each in order of use and there even if it is
+    empty, the changes written by hand with all their keys and, for sentences, the crude and grim words.
 - **Data made from exports.** It is kept in join files, each named after its contents, which a joined dataset (below) reads.
   Write the command that makes them in `scripts/`, with an npm script; the word quizzes have theirs already
   (`scripts/make-word-quizzes.ts`), for every learned language. `scripts/words/exports.ts` has the looking before downloading;
