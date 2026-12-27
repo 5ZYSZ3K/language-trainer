@@ -1,4 +1,4 @@
-/** The quiz's own texts, beside those of both word quizzes. Its Czech twin is typed against these keys, so a key missing there is a compile error. */
+/** The quiz's own texts, beside those of both word quizzes. The other UI languages' are typed against these keys, so a key missing in one is a compile error. */
 export const en = {
   title: 'Word trainer: sentences',
   name: 'Words from sentences',

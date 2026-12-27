@@ -26,7 +26,7 @@ in their quiz groups, and the two learned languages.
 
 The words this README and the code use for the domain (language, UI language, source, quiz type, dataset, pool, item,
 cell, adapter and the rest) are defined in [GLOSSARY.md](GLOSSARY.md). The ids behind them: languages `cs`, `de`; UI
-languages `en`, `cs`; sources `prirucka` (trusted), `language-trainer`, the site's own rules (unverified), `wiktionary`,
+languages `en`, `cs`, `de`; sources `prirucka` (trusted), `language-trainer`, the site's own rules (unverified), `wiktionary`,
 Wikislovník (unverified, CC BY-SA 4.0), `dewiktionary`, the Deutsches Wiktionary (the same), and `tatoeba`, Tatoeba
 (unverified, CC BY 2.0 FR); quiz types `verb-present-tense`, `noun-declension`, `numerals`, `adjective-noun-declension`,
 `demonstrative-noun-declension`, `personal-pronoun-declension`, `possessive-noun-declension`, `word-from-definitions`,
@@ -180,7 +180,7 @@ language's command: `check-data` fails until you do.
   phrase's preposition, lowercase and in its base form, as the governing verbs write theirs: `{ "value": "sna",
   "remarks": ["set-phrase:z"] }` (*ze sna*); without one, the phrase has no preposition (*velkou měrou*). Its label,
   its explanation and every rule here are those of `set-phrase`.
-  A noun may have an `explanation`, `{ "en": "…", "cs": "…" }`: its own note on its special variants, as HTML, with a
+  A noun may have an `explanation`, `{ "en": "…", "cs": "…", … }`: its own note on its special variants, as HTML, with a
   non-empty text for every UI language. `{ "prompt": "manžel", "explanation": { … }, "cells": [ …, { "id": "nom-pl",
   "acceptedForms": [{ "value": "manželé" }, { "value": "manželové", "remarks": ["meaning"] }] } ] }`. An explanation
   is the one place where data holds UI texts, and on purpose: it is the owner's hand-written note on one noun, which
@@ -1067,7 +1067,7 @@ src/
   registry.ts  findById(): how anything looks up an entry of a registry by its id
   selection.ts what there is to choose from (language, source, quiz type) and `choose`: the pool to open for a saved
                choice, falling back level by level for whatever is no longer there (pure rules)
-  i18n/        the UI languages, createT() and the shell's own en / cs dictionaries (a quiz type's and ui/'s
+  i18n/        the UI languages, createT() and the shell's own dictionaries, one per UI language (a quiz type's and ui/'s
                texts live with them)
   ui/          shared DOM building blocks: the layout of a round and its row of buttons (round-layout.ts), which every
                quiz type's mount fills with its own prompt and fields, the line of accepted forms under a field
@@ -1146,7 +1146,7 @@ after its contents, and a quiz that needs it joins that file and never copies it
 příručka's two datasets, named after their quizzes, are an exception and not the pattern.
 
 - **A quiz type.** Create `src/quizzes/<id>/` with its item type, `Contract` (`validateItem`, `keyOf`), quiz group
-  (one of `src/quizzes/groups.ts`), meters and which of them is the main meter, texts (typed `en` / `cs` dictionaries,
+  (one of `src/quizzes/groups.ts`), meters and which of them is the main meter, texts (typed dictionaries, one per UI language,
   including `name`, its label in the menu, and `intro`, for the info), the notes it adds to the typing shortcuts, if any
   (`shortcutNotes`, keys of its texts), those it adds to its intro for some learned languages (`introNotes`, from
   what a language brings, never from its id) and `mount`, and add it to `src/quizzes/index.ts`. Its mount puts its
@@ -1299,7 +1299,7 @@ prirucka's terms of reuse were reviewed in
 - **Menu.** A panel that slides in from the left over the page, and back out when it closes (at once where the system
   asks for less motion), as wide as the screen on a narrow one. From the top: *Language to
   learn*, Czech or German (only once there are two), the quizzes of that language as tiles under the headings of their quiz
-  groups, and *Page language*, the EN / CZ switch. A tile of an unverified source has a small warning icon, the current one a
+  groups, and *Page language*, the EN / CZ / DE switch. A tile of an unverified source has a small warning icon, the current one a
   thicker frame, a ✓ and bold type, and where two sources provide the same quiz type, their tiles name the source. Choosing a
   tile opens the quiz and closes the menu (the current one only closes it, and the round goes on); choosing a language, of
   either kind, leaves it open. A learned language opens on its first source's first quiz. The choice is remembered in
@@ -1831,7 +1831,7 @@ Czech only, so far. Works as words from definitions, but for this:
   `večer` may be shown used as an adverb. A near answer, switching the UI language and a filter change that keeps the word
   all keep the same three.
 - **The author** is named beside each sentence from the start. After the check, the name is the link to the sentence on
-  Tatoeba, in its English or Czech version by the UI language. Before that no link is in the page: it gives the answer away.
+  Tatoeba, in its version in the UI language. Before that no link is in the page: it gives the answer away.
 - **Right** is the dictionary form, or any form that fills one of the three sentences' blanks, a reflexive verb's with or without
   its particle (`bát`, `bát se`, `bál`, `bál se`). So the reply for a missing particle does not come up.
 - **Near answers:** any other form of the word: right word, but none of the sentences has it in this form; the aspect
@@ -1841,8 +1841,8 @@ Czech only, so far. Works as words from definitions, but for this:
 
 ### All quizzes
 
-- Language follows the browser (Czech if it starts with `cs`, otherwise English); the EN / CZ switch in the
-  menu is remembered in `localStorage` under `language`.
+- The UI language follows the browser (Czech if its language starts with `cs`, German if it starts with `de`, otherwise
+  English); a choice in the menu's *Page language* is remembered in `localStorage` under `language`, and wins.
 
 ## Licence
 

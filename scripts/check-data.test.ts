@@ -20,10 +20,10 @@ const numbers: QuizType<unknown> = {
   },
   meters: [{ id: 'answers', label: 'meter.answers' }],
   mainMeter: 'answers',
-  texts: { en: { title: '', name: '', intro: '', empty: '' }, cs: { title: '', name: '', intro: '', empty: '' } },
+  texts: { en: { title: '', name: '', intro: '', empty: '' }, cs: { title: '', name: '', intro: '', empty: '' }, de: { title: '', name: '', intro: '', empty: '' } },
   mount: () => ({ applyTexts: () => {} }),
 }
-const credits: Credits = { en: ['Made up.'], cs: ['Vymyšleno.'] }
+const credits: Credits = { en: ['Made up.'], cs: ['Vymyšleno.'], de: ['Ausgedacht.'] }
 type Provided = Source['provides'][number]
 /** A made-up source. Its datasets have the credits above, unless they come with their own. */
 const source = (id: string, provides: readonly (Omit<Provided, 'credits'> & Partial<Pick<Provided, 'credits'>>)[]): Source => ({
@@ -31,7 +31,7 @@ const source = (id: string, provides: readonly (Omit<Provided, 'credits'> & Part
   name: id,
   url: `https://${id}.test/`,
   trust: 'trusted',
-  terms: { en: [], cs: [] },
+  terms: { en: [], cs: [], de: [] },
   provides: provides.map((entry) => ({ credits, ...entry })),
 })
 const bundled = { kind: 'bundled' } as const
@@ -222,8 +222,8 @@ describe('checkCredits', () => {
   })
 
   it('reports a UI language that the credits lack, or have no text in', () => {
-    expect(check({ en: credits.en })).toEqual(['cs/alpha/numbers: has no credits in the UI language cs'])
-    expect(check({ en: [], cs: [' ', { text: '', url: 'https://alpha.test/' }] })).toEqual([
+    expect(check({ en: credits.en, de: credits.de })).toEqual(['cs/alpha/numbers: has no credits in the UI language cs'])
+    expect(check({ en: [], cs: [' ', { text: '', url: 'https://alpha.test/' }], de: credits.de })).toEqual([
       'cs/alpha/numbers: has no credits in the UI language en',
       'cs/alpha/numbers: has no credits in the UI language cs',
     ])
@@ -236,22 +236,22 @@ describe('checkCredits', () => {
     const full = ['From ', alpha, ', ', licence, '.']
 
     it('has no problems when the credits link the source, and name and link its licence, in every UI language', () => {
-      expect(check({ en: full, cs: full }, { license })).toEqual([])
+      expect(check({ en: full, cs: full, de: full }, { license })).toEqual([])
     })
 
     it('reports a licence that is not named, or named but not linked, in a UI language', () => {
       const problem = 'cs/alpha/numbers: the credits in the UI language cs do not name and link CC BY-SA 4.0, the licence of alpha'
       for (const cs of [['Z ', alpha], ['Z ', alpha, ', CC BY-SA 4.0'], ['Z ', alpha, ', ', { ...licence, text: 'licence' }], ['Z ', alpha, ', ', { ...licence, url: 'https://other.test/' }]]) {
-        expect(check({ en: full, cs }, { license }), JSON.stringify(cs)).toEqual([problem])
+        expect(check({ en: full, cs, de: full }, { license }), JSON.stringify(cs)).toEqual([problem])
       }
     })
 
     it('reports a source that is not linked in a UI language', () => {
-      expect(check({ en: ['From Alpha, ', licence], cs: full }, { license })).toEqual(['cs/alpha/numbers: the credits in the UI language en do not link alpha, whose data is under CC BY-SA 4.0'])
+      expect(check({ en: ['From Alpha, ', licence], cs: full, de: full }, { license })).toEqual(['cs/alpha/numbers: the credits in the UI language en do not link alpha, whose data is under CC BY-SA 4.0'])
     })
 
     it('reports a source whose link has no text, so that nothing shows it', () => {
-      expect(check({ en: ['From ', { ...alpha, text: ' ' }, ', ', licence], cs: full }, { license })).toEqual([
+      expect(check({ en: ['From ', { ...alpha, text: ' ' }, ', ', licence], cs: full, de: full }, { license })).toEqual([
         'cs/alpha/numbers: the credits in the UI language en do not link alpha, whose data is under CC BY-SA 4.0',
       ])
     })
@@ -263,8 +263,8 @@ describe('checkCredits', () => {
         { ...source('alpha', []), license },
         source('beta', [{ language: 'cs', quizType: 'numbers', delivery: { kind: 'joined' }, credits: given }]),
       ]
-      expect(checkCredits(sources({ en: full, cs: full }), joins)).toEqual([])
-      expect(checkCredits(sources({ en: full, cs: credits.cs }), joins)).toEqual([
+      expect(checkCredits(sources({ en: full, cs: full, de: full }), joins)).toEqual([])
+      expect(checkCredits(sources({ en: full, cs: credits.cs, de: full }), joins)).toEqual([
         'cs/beta/numbers: the credits in the UI language cs do not link alpha, whose data is under CC BY-SA 4.0',
         'cs/beta/numbers: the credits in the UI language cs do not name and link CC BY-SA 4.0, the licence of alpha',
       ])

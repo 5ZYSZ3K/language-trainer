@@ -18,7 +18,7 @@ const scraped = (overrides: Partial<Record<string, string[]>> = {}, gender = 'm.
   return { prompt: 'manžel', gender, cells }
 }
 
-const explanation = { en: '<p>Manželové are husbands one after another.</p>', cs: '<p>Manželové jsou postupní manželé.</p>' }
+const explanation = { en: '<p>Manželové are husbands one after another.</p>', cs: '<p>Manželové jsou postupní manželé.</p>', de: '<p>Manželové sind Ehemänner nacheinander.</p>' }
 
 /** "manžel" as the owner left it: remarks on two variants, and the noun's explanation. */
 const written: NounItem = {

@@ -53,9 +53,10 @@ describe('adjectiveNounDeclension', () => {
 describe('the texts of adjectiveNounDeclension', () => {
   const texts = adjectiveNounDeclension.texts
 
-  it('names the quiz in the menu in both UI languages', () => {
+  it('names the quiz in the menu in every UI language', () => {
     expect(texts.en.name).toBe('Adjectives with nouns')
     expect(texts.cs.name).toBe('Přídavná jména s podstatnými jmény')
+    expect(texts.de.name).toBe('Adjektive mit Substantiven')
   })
 
   it('labels every case and every number in each UI language', () => {
@@ -80,6 +81,7 @@ describe('the texts of adjectiveNounDeclension', () => {
     }
     expect(formText((key) => texts.en[key]!, 'dat', 'sg')).toBe('3. dative, singular')
     expect(formText((key) => texts.cs[key]!, 'ins', 'pl')).toBe('7. pád – instrumentál, množné číslo')
+    expect(formText((key) => texts.de[key]!, 'dat', 'sg')).toBe('3. Dativ, Singular')
   })
 
   it('words each chip of a noun, the label of the ⓘ and the Close of its dialog as the noun quiz does, in each UI language', () => {

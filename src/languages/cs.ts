@@ -26,5 +26,13 @@ export const cs: Language = {
         'u@ dá ů',
       ],
     },
+    de: {
+      name: 'Tschechisch',
+      shortcutHelp: [
+        "' nach einem Vokal ergibt einen Akut: á é í ó ú ý",
+        '^ nach einem Buchstaben ergibt ein Hatschek: č ď ě ň ř š ť ž',
+        'u@ ergibt ů',
+      ],
+    },
   },
 }

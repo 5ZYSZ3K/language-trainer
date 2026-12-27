@@ -16,22 +16,22 @@ describe('wordFromSentences', () => {
 
   it('has one meter, the words correct', () => {
     expect(wordFromSentences.meters).toEqual([{ id: 'words', label: 'meter.words' }])
-    expect(UI_LANGUAGES.map((language) => wordFromSentences.texts[language]['meter.words'])).toEqual(['Words correct', 'Správná slova'])
+    expect(UI_LANGUAGES.map((language) => wordFromSentences.texts[language]['meter.words'])).toEqual(['Words correct', 'Správná slova', 'Richtige Wörter'])
   })
 })
 
 describe('the texts of wordFromSentences', () => {
   const texts = wordFromSentences.texts
 
-  it('title the page without naming a learned language, in both UI languages', () => {
-    expect(UI_LANGUAGES.map((language) => texts[language].title)).toEqual(['Word trainer: sentences', 'Trénink slov: věty'])
+  it('title the page without naming a learned language, in every UI language', () => {
+    expect(UI_LANGUAGES.map((language) => texts[language].title)).toEqual(['Word trainer: sentences', 'Trénink slov: věty', 'Wörter üben: Sätze'])
   })
 
-  it('name the quiz in the menu in both UI languages', () => {
-    expect(UI_LANGUAGES.map((language) => texts[language].name)).toEqual(['Words from sentences', 'Slova podle vět'])
+  it('name the quiz in the menu in every UI language', () => {
+    expect(UI_LANGUAGES.map((language) => texts[language].name)).toEqual(['Words from sentences', 'Slova podle vět', 'Wörter aus Sätzen'])
   })
 
-  it('say of each near answer, in both UI languages, what is close about the word typed', () => {
+  it('say of each near answer, in every UI language, what is close about the word typed', () => {
     for (const language of UI_LANGUAGES) {
       const replies = (['synonym', 'aspect-partner', 'missing-particle', 'other-form'] as const).map((kind) => texts[language][`near.${kind}`])
       expect(new Set(replies).size, language).toBe(4)

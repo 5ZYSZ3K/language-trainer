@@ -27,10 +27,13 @@ function memoryStorage(initial: Record<string, string> = {}) {
 }
 
 describe('detectUiLanguage', () => {
-  it('uses Czech when the browser language starts with cs, otherwise English', () => {
+  it('uses Czech when the browser language starts with cs, German when it starts with de, otherwise English', () => {
     expect(detectUiLanguage('cs', null)).toBe('cs')
     expect(detectUiLanguage('cs-CZ', null)).toBe('cs')
     expect(detectUiLanguage('CS', null)).toBe('cs')
+    expect(detectUiLanguage('de', null)).toBe('de')
+    expect(detectUiLanguage('de-AT', null)).toBe('de')
+    expect(detectUiLanguage('de-CH', null)).toBe('de')
     expect(detectUiLanguage('en-US', null)).toBe('en')
     expect(detectUiLanguage('sk', null)).toBe('en')
     expect(detectUiLanguage(undefined, null)).toBe('en')
@@ -39,10 +42,12 @@ describe('detectUiLanguage', () => {
   it('prefers a saved choice over the browser language', () => {
     expect(detectUiLanguage('cs-CZ', 'en')).toBe('en')
     expect(detectUiLanguage('en-US', 'cs')).toBe('cs')
+    expect(detectUiLanguage('en-US', 'de')).toBe('de')
+    expect(detectUiLanguage('de-DE', 'cs')).toBe('cs')
   })
 
   it('ignores a saved value that is not a known language', () => {
-    expect(detectUiLanguage('cs-CZ', 'de')).toBe('cs')
+    expect(detectUiLanguage('cs-CZ', 'sk')).toBe('cs')
     expect(detectUiLanguage('en-US', '')).toBe('en')
   })
 })
@@ -65,8 +70,8 @@ describe('t and setUiLanguage', () => {
 })
 
 describe('createT', () => {
-  const greetings = { en: { hello: 'Hello' }, cs: { hello: 'Ahoj' } }
-  const farewells = { en: { bye: 'Bye' }, cs: { bye: 'Nashledanou' } }
+  const greetings = { en: { hello: 'Hello' }, cs: { hello: 'Ahoj' }, de: { hello: 'Hallo' } }
+  const farewells = { en: { bye: 'Bye' }, cs: { bye: 'Nashledanou' }, de: { bye: 'Tschüss' } }
 
   it('translates a dictionary set into the current UI language and follows switches', () => {
     const tGreeting = createT(greetings)
@@ -91,8 +96,8 @@ describe('createT', () => {
 })
 
 describe('joinTexts', () => {
-  const greetings = { en: { hello: 'Hello' }, cs: { hello: 'Ahoj' } }
-  const farewells = { en: { bye: 'Bye' }, cs: { bye: 'Nashledanou' } }
+  const greetings = { en: { hello: 'Hello' }, cs: { hello: 'Ahoj' }, de: { hello: 'Hallo' } }
+  const farewells = { en: { bye: 'Bye' }, cs: { bye: 'Nashledanou' }, de: { bye: 'Tschüss' } }
 
   it('puts two sets side by side, so one translator serves the keys of both in every UI language', () => {
     const tBoth = createT(joinTexts(greetings, farewells))
@@ -104,17 +109,17 @@ describe('joinTexts', () => {
 
   it('leaves the sets it joined as they were', () => {
     joinTexts(greetings, farewells)
-    expect(greetings).toEqual({ en: { hello: 'Hello' }, cs: { hello: 'Ahoj' } })
-    expect(farewells).toEqual({ en: { bye: 'Bye' }, cs: { bye: 'Nashledanou' } })
+    expect(greetings).toEqual({ en: { hello: 'Hello' }, cs: { hello: 'Ahoj' }, de: { hello: 'Hallo' } })
+    expect(farewells).toEqual({ en: { bye: 'Bye' }, cs: { bye: 'Nashledanou' }, de: { bye: 'Tschüss' } })
   })
 })
 
 describe('uiLanguageLabel', () => {
   it('gives each language its own short label for the switch, independent of the current language', () => {
     setUiLanguage('en', memoryStorage())
-    expect(UI_LANGUAGES.map((l) => uiLanguageLabel(l))).toEqual(['EN', 'CZ'])
+    expect(UI_LANGUAGES.map((l) => uiLanguageLabel(l))).toEqual(['EN', 'CZ', 'DE'])
     setUiLanguage('cs', memoryStorage())
-    expect(UI_LANGUAGES.map((l) => uiLanguageLabel(l))).toEqual(['EN', 'CZ'])
+    expect(UI_LANGUAGES.map((l) => uiLanguageLabel(l))).toEqual(['EN', 'CZ', 'DE'])
   })
 })
 
@@ -186,10 +191,10 @@ const owners = [shell, typeIn, ...quizzes]
 
 describe('problemsOf', () => {
   it('reports a key one UI language lacks, and a text that is empty', () => {
-    const gap = { en: { a: 'A', b: 'B' }, cs: { a: 'Á' } }
+    const gap = { en: { a: 'A', b: 'B' }, cs: { a: 'Á' }, de: { a: 'Ä', b: 'B' } }
     expect(problemsOf(gap as unknown as Dictionaries<string>)).toEqual(['cs lacks b'])
-    expect(problemsOf({ en: { a: 'A' }, cs: { a: ' ' } })).toEqual(['cs has no text for a'])
-    expect(problemsOf({ en: { a: 'A' }, cs: { a: 'Á' } })).toEqual([])
+    expect(problemsOf({ en: { a: 'A' }, cs: { a: ' ' }, de: { a: 'Ä' } })).toEqual(['cs has no text for a'])
+    expect(problemsOf({ en: { a: 'A' }, cs: { a: 'Á' }, de: { a: 'Ä' } })).toEqual([])
   })
 })
 

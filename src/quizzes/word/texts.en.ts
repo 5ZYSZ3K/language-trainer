@@ -1,7 +1,7 @@
 /**
- * The texts both word quizzes have. A quiz joins them with its own, which also hold `near.other-form`: what it says to a
- * form of the word that it does not take. The Czech twin is typed against these keys, so a key missing there is a
- * compile error.
+ * The texts both word quizzes have. A quiz joins them with its own, which also hold `near.other-form`: what it says to
+ * a form of the word that it does not take. The other UI languages' are typed against these keys, so a key missing in
+ * one is a compile error.
  */
 export const en = {
   empty: 'There are no words to practise yet.',

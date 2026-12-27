@@ -52,14 +52,16 @@ describe('personalPronounDeclension', () => {
 describe('the texts of personalPronounDeclension', () => {
   const texts = personalPronounDeclension.texts
 
-  it('names the quiz in the menu in both UI languages', () => {
+  it('names the quiz in the menu in every UI language', () => {
     expect(texts.en.name).toBe('Personal pronouns')
     expect(texts.cs.name).toBe('Osobní zájmena')
+    expect(texts.de.name).toBe('Personalpronomen')
   })
 
   it('labels the chip of each remark', () => {
     expect(PRONOUN_REMARKS.map((code) => texts.en[remarkLabelKey(code)])).toEqual(['less common', 'unstressed', 'IJP: animate only'])
     expect(PRONOUN_REMARKS.map((code) => texts.cs[remarkLabelKey(code)])).toEqual(['méně časté', 'nepřízvučné', 'IJP: jen životné'])
+    expect(PRONOUN_REMARKS.map((code) => texts.de[remarkLabelKey(code)])).toEqual(['seltener', 'unbetont', 'IJP: nur belebt'])
   })
 
   it('names every case it offers as the noun quiz does, numbered the way Czech does, and has no vocative', () => {
@@ -74,6 +76,7 @@ describe('the texts of personalPronounDeclension', () => {
   it('words the case and number of a sentence, e.g. 3. dative, singular, from the two labels', () => {
     expect(formText((key) => texts.en[key]!, 'dat', 'sg')).toBe('3. dative, singular')
     expect(formText((key) => texts.cs[key]!, 'ins', 'pl')).toBe('7. pád – instrumentál, množné číslo')
+    expect(formText((key) => texts.de[key]!, 'dat', 'sg')).toBe('3. Dativ, Singular')
   })
 
   it('does not reuse a key of the shared type-in texts, which its area is filled in together with', () => {

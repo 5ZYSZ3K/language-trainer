@@ -4,8 +4,8 @@ import type { PossessiveRemark } from './tables'
 
 /**
  * The quiz's own texts, with every text a sentence quiz has for the cases it offers (all but the vocative) and a chip
- * label for every remark a pronoun's variant may have. Its Czech twin is typed against these keys, so a key missing there
- * is a compile error.
+ * label for every remark a pronoun's variant may have. The other UI languages' are typed against these keys, so a key
+ * missing in one is a compile error.
  */
 export const en = {
   title: 'Czech possessives with nouns',

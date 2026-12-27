@@ -5,6 +5,7 @@ import type { Credits, LinkedText, Source } from './source'
 const numeralsCredits: Credits = {
   en: ['The numerals are made by ', { text: 'this site’s own rules', url: REPOSITORY_URL }, '.'],
   cs: ['Číslovky jsou vytvořeny podle ', { text: 'vlastních pravidel tohoto webu', url: REPOSITORY_URL }, '.'],
+  de: ['Die Zahlwörter werden nach ', { text: 'eigenen Regeln dieser Website', url: REPOSITORY_URL }, ' gebildet.'],
 }
 
 /** The corpus that the forms of the prepositions follow (src/quizzes/sentence/prepositions.cs.corpus.ts). */
@@ -30,11 +31,21 @@ const sentenceCredits: Credits = {
     SYN2020,
     '.',
   ],
+  de: [
+    'Die Substantiv- und Verbformen stammen aus der ',
+    { text: 'Internetová jazyková příručka', url: prirucka.url },
+    ' (ÚJČ AV ČR). Die übrigen Formen und die Sätze folgen ',
+    { text: 'eigenen Regeln dieser Website', url: REPOSITORY_URL },
+    '; die Formen der Präpositionen richten sich auch nach dem Korpus ',
+    SYN2020,
+    '.',
+  ],
 }
 
 const terms: LinkedText = {
   en: [{ text: 'This site’s own rules', url: REPOSITORY_URL }, ' and lists were written for it, and are under its MIT licence, above.'],
   cs: [{ text: 'Vlastní pravidla tohoto webu', url: REPOSITORY_URL }, ' a jeho seznamy byly napsány pro něj a jsou pod jeho licencí MIT, uvedenou výše.'],
+  de: [{ text: 'Die eigenen Regeln dieser Website', url: REPOSITORY_URL }, ' und ihre Listen wurden für sie geschrieben und stehen unter ihrer oben genannten MIT-Lizenz.'],
 }
 
 /**

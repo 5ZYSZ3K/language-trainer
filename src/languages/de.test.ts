@@ -32,8 +32,9 @@ describe('German', () => {
     expect(["e'", "t'", 'a^', 'u@'].map(typed)).toEqual(["e'", "t'", 'a^', 'u@'])
   })
 
-  it('names itself in both UI languages and lists its one shortcut in each', () => {
+  it('names itself in every UI language and lists its one shortcut in each', () => {
     expect(de.texts.en).toEqual({ name: 'German', shortcutHelp: ["' after a, o, u or s gives ä, ö, ü or ß"] })
     expect(de.texts.cs).toEqual({ name: 'němčina', shortcutHelp: ["' po a, o, u nebo s dá ä, ö, ü nebo ß"] })
+    expect(de.texts.de).toEqual({ name: 'Deutsch', shortcutHelp: ["' nach a, o, u oder s ergibt ä, ö, ü oder ß"] })
   })
 })

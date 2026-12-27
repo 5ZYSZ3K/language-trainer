@@ -37,11 +37,27 @@ const sentencesCredits: Credits = {
     wiktionaryLicenceLink,
     '.',
   ],
+  de: [
+    'Die Sätze stammen von ',
+    { text: 'Tatoeba', url },
+    ', ',
+    licenceLink,
+    '; bei jedem ist das Mitglied genannt, dem er gehört, und ein Wort ist durch eine Lücke ersetzt. Die Wortformen und Synonyme stammen aus dem ',
+    { text: 'Wikislovník', url: wiktionary.url },
+    ', ',
+    wiktionaryLicenceLink,
+    ', und die Aspektpartner aus dem ',
+    { text: 'englischsprachigen Wiktionary', url: ENGLISH_WIKTIONARY_URL },
+    ', ',
+    wiktionaryLicenceLink,
+    '.',
+  ],
 }
 
 const terms: LinkedText = {
   en: ['The sentences were taken from ', { text: 'Tatoeba', url }, '. Each belongs to the member named with it, and is under ', licenceLink, '.'],
   cs: ['Věty byly převzaty z ', { text: 'Tatoeby', url }, '. Každá patří členovi, který je u ní uveden, a je pod licencí ', licenceLink, '.'],
+  de: ['Die Sätze stammen von ', { text: 'Tatoeba', url }, '. Jeder gehört dem Mitglied, das bei ihm genannt ist, und steht unter ', licenceLink, '.'],
 }
 
 /**

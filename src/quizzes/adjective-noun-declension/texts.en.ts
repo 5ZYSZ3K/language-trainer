@@ -1,8 +1,8 @@
 import type { NounRemarkTextKey, SentenceTextKey } from '../sentence/sentence-texts'
 
 /**
- * The quiz's own texts, with every text a sentence quiz has. Its Czech twin is typed against these keys, so a key missing
- * there is a compile error.
+ * The quiz's own texts, with every text a sentence quiz has. The other UI languages' are typed against these keys, so
+ * a key missing in one is a compile error.
  */
 export const en = {
   title: 'Czech adjectives with nouns',

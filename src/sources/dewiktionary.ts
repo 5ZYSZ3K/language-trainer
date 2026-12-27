@@ -13,6 +13,13 @@ const definitionsCredits: Credits = {
     licenceLink,
     ': jsou vybrané, zkrácené a některá slova jsou v nich vynechaná.',
   ],
+  de: [
+    'Die Definitionen stammen aus dem ',
+    { text: 'deutschsprachigen Wiktionary', url },
+    ', ',
+    licenceLink,
+    ': Sie sind ausgewählt und gekürzt, und einzelne Wörter sind durch Lücken ersetzt.',
+  ],
 }
 
 const terms: LinkedText = {
@@ -27,6 +34,13 @@ const terms: LinkedText = {
     'Definice, tvary slov a synonyma byly převzaty z ',
     { text: 'německého Wikislovníku', url },
     ', jehož autoři jsou uvedeni v historii hesel, a byly upraveny. Tato upravená data jsou pod licencí ',
+    licenceLink,
+    '.',
+  ],
+  de: [
+    'Die Definitionen, Wortformen und Synonyme stammen aus dem ',
+    { text: 'deutschsprachigen Wiktionary', url },
+    ', dessen Autoren in der Versionsgeschichte der Einträge genannt sind, und wurden bearbeitet. Die bearbeiteten Daten stehen unter ',
     licenceLink,
     '.',
   ],

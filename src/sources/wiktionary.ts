@@ -30,6 +30,17 @@ const definitionsCredits: Credits = {
     licenceLink,
     '.',
   ],
+  de: [
+    'Die Definitionen stammen aus dem ',
+    { text: 'Wikislovník', url },
+    ', ',
+    licenceLink,
+    ': Sie sind ausgewählt und gekürzt, und einzelne Wörter sind durch Lücken ersetzt. Die Aspektpartner stammen aus dem ',
+    { text: 'englischsprachigen Wiktionary', url: ENGLISH_WIKTIONARY_URL },
+    ', ',
+    licenceLink,
+    '.',
+  ],
 }
 
 const terms: LinkedText = {
@@ -48,6 +59,15 @@ const terms: LinkedText = {
     ' a vidové protějšky z ',
     { text: 'anglického Wikislovníku', url: ENGLISH_WIKTIONARY_URL },
     ', jejichž autoři jsou uvedeni v historii hesel, a byly upraveny. Tato upravená data jsou pod licencí ',
+    licenceLink,
+    '.',
+  ],
+  de: [
+    'Die Definitionen, Wortformen und Synonyme stammen aus dem ',
+    { text: 'Wikislovník', url },
+    ' und die Aspektpartner aus dem ',
+    { text: 'englischsprachigen Wiktionary', url: ENGLISH_WIKTIONARY_URL },
+    ', deren Autoren in der Versionsgeschichte der Einträge genannt sind, und wurden bearbeitet. Die bearbeiteten Daten stehen unter ',
     licenceLink,
     '.',
   ],
