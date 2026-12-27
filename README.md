@@ -1219,8 +1219,9 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   Every `provides` entry has its **credits**, which the page's footer shows: in each UI language, a text in pieces, some
   of them links. They say what was taken from which source as it was (*taken from*, not *checked against*) and what was
   changed, and link each source. If the source has a `license`, they link its `url` and name and link the licence, or
-  `check-data` fails. Another source whose data is used, like the English Wiktionary, is credited there the same way, but
-  `check-data` knows only the registered ones. Credit for a single item is the quiz's to show. What gives the answer away,
+  `check-data` fails. Another source whose data is used, like the English Wiktionary, is credited there the same way, and so
+  is SYN2020 (`src/sources/syn2020.ts`), which the sentence quizzes' prepositions and the order of the Czech word quizzes'
+  words follow, but `check-data` knows only the registered ones. Credit for a single item is the quiz's to show. What gives the answer away,
   such as a link to the item's page, waits for the check.
 - **A dataset** (a source covering another language or quiz type): add the `provides` entry with its credits (see *A source*)
   and the adapter, run
@@ -1860,7 +1861,9 @@ are under the [MIT licence](LICENSE), **except** what is other people's:
 | quotations in `docs/research/` | the sources named there | none given here |
 
 The lists in `lists/cs/vocabulary/` hold single words in their base forms, partly gathered from course material, none of
-whose text is here. Those in `lists/de/vocabulary/` were chosen by our own count of the words in Tatoeba's sentences, none of
+whose text is here. The nouns, verbs, adjectives and adverbs are in the order of their counts in the corpus SYN2020, taken on
+2026-12-27 ([how](docs/research/czech-vocabulary-order.md)); the counts are not here.
+Those in `lists/de/vocabulary/` were chosen by our own count of the words in Tatoeba's sentences, none of
 which is here either. The MIT licence covers the owner's own rights in them, and says nothing about anybody else's.
 
 The built site has parts of all of these, so it has a Licences page that says the same (see *Page behaviour in short*).

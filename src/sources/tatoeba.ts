@@ -1,4 +1,5 @@
 import type { Credits, LinkedText, Source } from './source'
+import { SYN2020 } from './syn2020'
 import { ENGLISH_WIKTIONARY_URL, wiktionary } from './wiktionary'
 
 const url = 'https://tatoeba.org/'
@@ -20,7 +21,9 @@ const sentencesCredits: Credits = {
     { text: 'English Wiktionary', url: ENGLISH_WIKTIONARY_URL },
     ', ',
     wiktionaryLicenceLink,
-    '.',
+    '. How common a word is follows the ',
+    SYN2020,
+    ' corpus.',
   ],
   cs: [
     'Věty byly převzaty z ',
@@ -35,6 +38,8 @@ const sentencesCredits: Credits = {
     { text: 'anglického Wikislovníku', url: ENGLISH_WIKTIONARY_URL },
     ', ',
     wiktionaryLicenceLink,
+    '. Četnost slov vychází z korpusu ',
+    SYN2020,
     '.',
   ],
   de: [
@@ -50,6 +55,8 @@ const sentencesCredits: Credits = {
     { text: 'englischsprachigen Wiktionary', url: ENGLISH_WIKTIONARY_URL },
     ', ',
     wiktionaryLicenceLink,
+    '. Wie häufig ein Wort ist, richtet sich nach dem Korpus ',
+    SYN2020,
     '.',
   ],
 }
