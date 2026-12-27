@@ -1,5 +1,6 @@
 /** Makes the definitions of the words that words from definitions may ask: every meaning that the export has of them. */
 import type { Meaning } from '../../src/quizzes/word-from-definitions/items'
+import { withReferences } from '../../src/quizzes/word-from-definitions/references'
 import type { WordDefinitions } from '../../src/quizzes/word-from-definitions/join'
 import { AppliedChanges, type WordChanges } from './changes'
 import { readEntriesOf } from './facts'
@@ -51,8 +52,14 @@ export function makeDefinitions({ words, dictionary, changes }: DefinitionSource
   return { items, leftOut, unmatched: applied.unmatched() }
 }
 
-/** Every meaning of `word`, in the order of its entries. */
+/** Every meaning of `word`, in the order of its entries. An entry's references count its own meanings, so they move on by those before it. */
 function meaningsOf(word: string, entries: readonly ExportEntry[], dictionary: Dictionary): Meaning[] {
   const forms = dictionary.formsOf(word)
-  return entries.flatMap((entry) => dictionary.rules.meaningsIn(entry, forms).map((meaning) => ({ partOfSpeech: partOfSpeech(entry)!, ...meaning })))
+  const meanings: Meaning[] = []
+  for (const entry of entries) {
+    const before = meanings.length
+    const own = dictionary.rules.meaningsIn(entry, forms)
+    meanings.push(...own.map((meaning) => ({ partOfSpeech: partOfSpeech(entry)!, ...meaning, text: withReferences(meaning.text, (position) => position + before) })))
+  }
+  return meanings
 }

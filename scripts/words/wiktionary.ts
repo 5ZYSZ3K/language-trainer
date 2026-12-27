@@ -16,10 +16,11 @@ export interface ExportEntry {
   readonly word: string
   readonly lang_code: string
   readonly pos: string
-  readonly senses?: readonly (Listed & { readonly glosses?: readonly string[]; readonly form_of?: readonly { readonly word: string }[] })[]
+  /** `sense_index` is the number that the source gives a meaning, or a part of one (`3a`), where it writes any. */
+  readonly senses?: readonly (Listed & { readonly glosses?: readonly string[]; readonly form_of?: readonly { readonly word: string }[]; readonly sense_index?: string })[]
   readonly forms?: readonly (Listed & { readonly form: string })[]
   readonly related?: readonly (Listed & { readonly word: string })[]
-  readonly synonyms?: readonly (Listed & { readonly word: string })[]
+  readonly synonyms?: readonly (Listed & { readonly word: string; readonly sense_index?: string })[]
 }
 
 /** How the entries of a learned language's words are read, where it depends on the language that they are of and are written in. */
@@ -36,7 +37,8 @@ export interface EntryRules extends WordRules {
   entryUrl(word: string): string
   /**
    * What the senses of `entry` mean, in their order, each with its text as the quiz shows it; one that says nothing is left
-   * out. `forms` are those of the word, in lower case.
+   * out. `forms` are those of the word, in lower case. An entry knows nothing of the word's others, so `[2]` in a text
+   * refers to the second of the meanings returned here; who puts the entries together counts on from there.
    */
   meaningsIn(entry: ExportEntry, forms: ReadonlySet<string>): Omit<Meaning, 'partOfSpeech'>[]
   /**
@@ -53,6 +55,9 @@ export interface EntryRules extends WordRules {
 /** A line of an export, or undefined if it is no entry of the language with this code. Some lines are redirects, which have no language. */
 export const entryOf = (value: unknown, code: string): ExportEntry | undefined =>
   isRecord(value) && value.lang_code === code && typeof value.word === 'string' ? (value as unknown as ExportEntry) : undefined
+
+/** Whether a line of an export, not yet parsed, may be an entry of the language with this code. */
+export const mayHaveCode = (line: string, code: string): boolean => line.includes(`"lang_code": "${code}"`) || line.includes(`"lang_code":"${code}"`)
 
 const PART_OF_SPEECH: Readonly<Record<string, PartOfSpeech>> = { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb' }
 
@@ -129,29 +134,54 @@ export interface Dictionary {
   relatedTo(word: string): readonly string[]
 }
 
-export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules): Dictionary {
+export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules, particles?: ReadonlySet<string>): Dictionary {
+  const { add, dictionary } = openDictionary(rules, particles)
+  for (const entry of entries) add(entry)
+  return dictionary
+}
+
+/** An entry with the parts that the word quizzes read. The rest, its examples above all, would take a lot of memory. */
+const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms }: ExportEntry): ExportEntry => ({
+  word,
+  lang_code,
+  pos,
+  ...(senses && { senses: senses.map((sense) => pick(sense, ['glosses', 'form_of', 'sense_index', 'tags', 'raw_tags'])) }),
+  ...(forms && { forms: forms.map((form) => pick(form, ['form', 'tags', 'raw_tags'])) }),
+  ...(related && { related: related.map((other) => pick(other, ['word'])) }),
+  ...(synonyms && { synonyms: synonyms.map((other) => pick(other, ['word', 'sense_index'])) }),
+})
+
+/**
+ * A dictionary that takes its entries one by one, for an export with more of them than fit into memory as they are: it
+ * keeps each as its language reads it (see `adapt`). It is complete once all are added.
+ * `particles` are the words whose entry as a particle counts as one of an adverb.
+ */
+export function openDictionary(rules: EntryRules, particles: ReadonlySet<string> = new Set()): { add(entry: ExportEntry): void; readonly dictionary: Dictionary } {
   const bySpelling = new Map<string, ExportEntry[]>()
   const related = new Map<string, Set<string>>()
-  const add = <Value>(map: Map<string, Set<Value>>, key: string, value: Value) => void (map.get(key)?.add(value) ?? map.set(key, new Set([value])))
+  const addTo = <Value>(map: Map<string, Set<Value>>, key: string, value: Value) => void (map.get(key)?.add(value) ?? map.set(key, new Set([value])))
 
-  for (const listed of entries) {
-    const entry = rules.adapt?.(listed) ?? listed
+  const add = (listed: ExportEntry) => {
+    const counted = listed.pos === 'particle' && particles.has(listed.word) ? { ...listed, pos: 'adv' } : listed
+    const entry = readParts(rules.adapt?.(counted) ?? counted)
     const same = bySpelling.get(entry.word)
     if (same) same.push(entry)
     else bySpelling.set(entry.word, [entry])
-    if (partOfSpeech(entry) === undefined) continue
+    if (partOfSpeech(entry) === undefined) return
     for (const { word } of entry.related ?? []) {
       if (!isOneWord(withoutParticle(word, rules))) continue
-      add(related, entry.word, word)
-      add(related, word, entry.word)
+      addTo(related, entry.word, word)
+      addTo(related, word, entry.word)
     }
   }
 
   const known = new Map<string, ReadonlySet<string>>()
   const entriesOf = (word: string) => bySpelling.get(word) ?? []
-  return {
+  const dictionary: Dictionary = {
     rules,
-    words: [...bySpelling.keys()],
+    get words() {
+      return [...bySpelling.keys()]
+    },
     entriesOf,
     relatedTo: (word) => [...(related.get(word) ?? [])],
     formsOf(word) {
@@ -160,7 +190,12 @@ export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules):
       return found
     },
   }
+  return { add, dictionary }
 }
+
+/** Some of an object's properties, without those it does not have. */
+export const pick = <Whole extends object, Key extends keyof Whole>(whole: Whole, keys: readonly Key[]): Pick<Whole, Key> =>
+  Object.fromEntries(keys.filter((key) => whole[key] !== undefined).map((key) => [key, whole[key]])) as Pick<Whole, Key>
 
 const isOneWord = (word: string): boolean => /^\p{L}[\p{L}\p{M}]+$/u.test(word)
 

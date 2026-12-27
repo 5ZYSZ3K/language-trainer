@@ -37,7 +37,7 @@ import { listsOf, vocabularyWords, type SentenceRules, type WordLanguage } from 
 import { WORD_LANGUAGES } from './words/languages'
 import { countsByQuiz, reviewOf } from './words/review'
 import { nativeSpeaker, readSentence } from './words/sentences'
-import { dictionaryOf, entryOf, type AspectEntry, type ExportEntry } from './words/wiktionary'
+import { entryOf, mayHaveCode, openDictionary, pick, type AspectEntry, type Dictionary } from './words/wiktionary'
 import { filesOf, makeWordData, quizzesOf } from './words/word-data'
 
 export interface MakeOptions {
@@ -80,7 +80,7 @@ export async function runMake({ root, args: [id, ...args], languages, fetch, log
   const pathOf = ({ file }: Export) => join(folder, file)
   const data = makeWordData({
     words: vocabularyWords(language, lists),
-    dictionary: dictionaryOf(await readEntries(pathOf(language.dictionary), language), language.entries),
+    dictionary: await readDictionary(pathOf(language.dictionary), language, lists),
     ...(aspectPartners && { aspectPartnersOf: aspectPartners.partnersOf(await readVerbs(pathOf(aspectPartners.export), language)) }),
     ...(rules && { forSentences: { rules, sentences: await readSentences(pathOf, rules), crudeWords: parseList(lists[rules.crudeWords]!) } }),
     changes,
@@ -107,15 +107,14 @@ export async function runMake({ root, args: [id, ...args], languages, fetch, log
   return 0
 }
 
-/** The language's entries in its Wiktionary. */
-async function readEntries(path: string, { entries: { code } }: WordLanguage): Promise<ExportEntry[]> {
-  const entries: ExportEntry[] = []
-  for await (const line of readExport(path)) {
-    const entry = entryOf(line, code)
-    // Only these fields are read: keeping the rest of 70,000 entries would take a lot of memory.
-    if (entry) entries.push(pick(entry, ['word', 'lang_code', 'pos', 'senses', 'forms', 'related', 'synonyms']))
+/** The language's entries in its Wiktionary, each read as it comes: the German edition has a million. */
+async function readDictionary(path: string, { entries: rules, particles }: WordLanguage, lists: Readonly<Record<string, string>>): Promise<Dictionary> {
+  const { add, dictionary } = openDictionary(rules, new Set(particles === undefined ? [] : parseList(lists[particles]!)))
+  for await (const line of readExport(path, (text) => mayHaveCode(text, rules.code))) {
+    const entry = entryOf(line, rules.code)
+    if (entry) add(entry)
   }
-  return entries
+  return dictionary
 }
 
 /** The language's verbs in the export that has their aspect partners. */
@@ -142,9 +141,6 @@ async function readSentences(pathOf: (of: Export) => string, { export: sentences
   }
   return sentences
 }
-
-const pick = <Entry, Key extends keyof Entry>(entry: Entry, keys: readonly Key[]): Pick<Entry, Key> =>
-  Object.fromEntries(keys.filter((key) => entry[key] !== undefined).map((key) => [key, entry[key]])) as Pick<Entry, Key>
 
 function refuse(problems: readonly string[], error: (line: string) => void): number {
   error(`Nothing written, ${problems.length} problem(s):`)
