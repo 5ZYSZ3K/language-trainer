@@ -1,12 +1,12 @@
 import { sameSet } from '../../core/same-set'
-import { allParts, type PartFilter } from './filter'
+import { readSettings, type WordSettings } from './filter'
 import { leanLine, STRONGEST_LEAN } from './lean'
 import type { WordTextKey } from './texts'
 import { PARTS_OF_SPEECH, type PartOfSpeech } from './word-facts'
 
 export interface FilterDialog {
-  /** Opens the dialog on `filter` and `lean`. When it closes, `onClose` gets both as the learner left them, if either has changed. */
-  open(filter: PartFilter, lean: number): void
+  /** Opens the dialog on `settings`. When it closes, `onClose` gets them as the learner left them, if the filter or the lean has changed. */
+  open(settings: WordSettings): void
 }
 
 /**
@@ -16,8 +16,8 @@ export interface FilterDialog {
  * changed. Its texts are `data-i18n` attributes, filled in with the rest of the quiz's area, but for the slider's line, which
  * `t` translates.
  */
-export function createFilterDialog(dialog: HTMLDialogElement, t: (key: WordTextKey) => string, onClose: (filter: PartFilter, lean: number) => void): FilterDialog {
-  let before: { filter: PartFilter; lean: number } = { filter: allParts(), lean: 0 }
+export function createFilterDialog(dialog: HTMLDialogElement, t: (key: WordTextKey) => string, onClose: (settings: WordSettings) => void): FilterDialog {
+  let before = readSettings(undefined)
 
   dialog.innerHTML = `
     <form method="dialog" class="filters-form">
@@ -57,14 +57,14 @@ export function createFilterDialog(dialog: HTMLDialogElement, t: (key: WordTextK
   dialog.addEventListener('close', () => {
     const ticked = new Set(boxes.filter((box) => box.checked).map((box) => box.value as PartOfSpeech))
     const lean = slider.valueAsNumber
-    if (!sameSet(before.filter, ticked) || before.lean !== lean) onClose(ticked, lean)
+    if (!sameSet(before.filter, ticked) || before.lean !== lean) onClose({ filter: ticked, lean })
   })
 
   return {
-    open(filter, lean) {
-      before = { filter: new Set(filter), lean }
+    open(settings) {
+      before = settings
       for (const box of boxes) box.checked = before.filter.has(box.value as PartOfSpeech)
-      slider.value = String(lean)
+      slider.value = String(before.lean)
       showLean()
       dialog.showModal()
     },

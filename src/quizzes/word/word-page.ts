@@ -3,7 +3,7 @@ import { pickNext } from '../../core/pick'
 import type { CellState } from '../../core/round'
 import type { QuizSettings } from '../quiz-type'
 import type { QuizWord } from './commonness'
-import { hasTickedPart, readFilter, readLean, saveSettings, type PartFilter } from './filter'
+import { hasTickedPart, readSettings, saveSettings, type WordSettings } from './filter'
 import { chanceOf } from './lean'
 import { nearAnswerOf, type NearAnswer } from './near-answers'
 import { dictionaryAnswers, nounLine, type NounLine } from './nouns'
@@ -29,8 +29,7 @@ export interface WordPageDeps<Word extends QuizWord> {
  * hands it every Enter, click and changed filter or lean.
  */
 export class WordRoundPage<Word extends QuizWord> {
-  private partFilter: PartFilter
-  private currentLean: number
+  private currentSettings: WordSettings
   private drawn: Word | undefined
   /** The word drawn last, still known while the filter leaves nothing to ask, so that it does not come twice in a row. */
   private previous: Word | undefined
@@ -38,19 +37,13 @@ export class WordRoundPage<Word extends QuizWord> {
   private lastNear: { kind: NearAnswer; typed: string } | undefined
 
   constructor(private readonly deps: WordPageDeps<Word>) {
-    // Saved settings may come from an older build: readFilter and readLean check them.
-    const saved = deps.settings.get()
-    this.partFilter = readFilter(saved)
-    this.currentLean = readLean(saved)
+    // Saved settings may come from an older build: readSettings checks them.
+    this.currentSettings = readSettings(deps.settings.get())
   }
 
-  get filter(): PartFilter {
-    return this.partFilter
-  }
-
-  /** How strongly the draw prefers common words, or rare ones below 0 (see lean.ts). */
-  get lean(): number {
-    return this.currentLean
+  /** The filter and the lean that the page goes by. */
+  get settings(): WordSettings {
+    return this.currentSettings
   }
 
   /** Whether there is a word to ask for; false when the filter leaves none. */
@@ -84,8 +77,9 @@ export class WordRoundPage<Word extends QuizWord> {
 
   /** A new round on a random word the filter lets through, common or rare ones more often as the lean says. The word on the page is left as it is, unscored if it was open. */
   start(): void {
-    const words = this.deps.items.filter((item) => hasTickedPart(item, this.partFilter))
-    this.drawn = words.length > 0 ? pickNext(words, this.previous, this.deps.random, ({ commonness }) => chanceOf(commonness, this.currentLean)) : undefined
+    const { filter, lean } = this.currentSettings
+    const words = this.deps.items.filter((item) => hasTickedPart(item, filter))
+    this.drawn = words.length > 0 ? pickNext(words, this.previous, this.deps.random, ({ commonness }) => chanceOf(commonness, lean)) : undefined
     this.previous = this.drawn ?? this.previous
     this.result = 'open'
     this.lastNear = undefined
@@ -109,11 +103,10 @@ export class WordRoundPage<Word extends QuizWord> {
    * Applies and saves a changed filter or lean. The round goes on if the word on the page is still let through, whatever
    * the lean, which counts from the next word; otherwise another word is drawn. Says whether a new round was started.
    */
-  applyFilter(filter: PartFilter, lean = this.currentLean): boolean {
-    this.partFilter = filter
-    this.currentLean = lean
-    this.deps.settings.set(saveSettings(filter, lean))
-    if (this.drawn && hasTickedPart(this.drawn, filter)) return false
+  applySettings(settings: WordSettings): boolean {
+    this.currentSettings = settings
+    this.deps.settings.set(saveSettings(settings))
+    if (this.drawn && hasTickedPart(this.drawn, settings.filter)) return false
     this.start()
     return true
   }

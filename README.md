@@ -1063,7 +1063,7 @@ src/
                definite or indefinite article is read and the line that shows the word (nouns.ts), the rules of each learned language, its
                reflexive particles or its reflexive pronoun and its definite and indefinite articles (word-rules.ts, which scripts/words uses too; word-rules.cs.ts and
                word-rules.de.ts), the filter of parts of speech
-               and what is saved of it and of the lean (filter.ts), the lean, with what it makes of a word's commonness in the
+               and the settings, it and the lean, with how they are saved and read back (filter.ts: WordSettings), the lean, with what it makes of a word's commonness in the
                draw and the line that says what it means (lean.ts), the blanks in a clue and the forms of the word to put them in place of (blank.ts, which
                scripts/words uses too) and the page without its DOM (word-page.ts: WordRoundPage,
                the round with its one try, the filter, the lean, and `rightAnswers` and `nearAnswer`, which a quiz overrides to

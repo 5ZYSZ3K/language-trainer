@@ -109,6 +109,6 @@ export class DefinitionsPage extends WordRoundPage<DefinedWord> {
   }
 
   private get ticked(): readonly Meaning[] {
-    return (this.word?.meanings ?? []).filter(({ partOfSpeech }) => this.filter.has(partOfSpeech))
+    return (this.word?.meanings ?? []).filter(({ partOfSpeech }) => this.settings.filter.has(partOfSpeech))
   }
 }

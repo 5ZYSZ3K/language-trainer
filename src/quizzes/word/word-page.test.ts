@@ -194,20 +194,20 @@ describe('the filter', () => {
 
   it('is read from the settings, and only words with a ticked part of speech are drawn', () => {
     const { page } = pageOf([maminka, malý, kout], { partsOfSpeech: ['verb'] })
-    expect([...page.filter]).toEqual(['verb'])
+    expect([...page.settings.filter]).toEqual(['verb'])
     page.check('')
     expect(page.answer).toBe(kout)
   })
 
   it('is saved when it changes', () => {
     const { page, saved } = pageOf([maminka, kout])
-    page.applyFilter(verbs)
+    page.applySettings({ ...page.settings, filter: verbs })
     expect(saved()).toEqual({ partsOfSpeech: ['verb'], lean: 0 })
   })
 
   it('draws another word if the change leaves out the one on the page', () => {
     const { page, records } = pageOf([maminka, kout])
-    expect(page.applyFilter(verbs)).toBe(true)
+    expect(page.applySettings({ ...page.settings, filter: verbs })).toBe(true)
     page.check('kout')
     expect(page.state).toBe('correct')
     expect(records).toHaveLength(1)
@@ -216,13 +216,13 @@ describe('the filter', () => {
   it('keeps the round if the word on the page stays in', () => {
     const { page } = pageOf([kout, maminka])
     page.check('')
-    expect(page.applyFilter(nouns)).toBe(false)
+    expect(page.applySettings({ ...page.settings, filter: nouns })).toBe(false)
     expect(page).toMatchObject({ state: 'wrong', answer: kout })
   })
 
   it('leaves nothing to ask when nothing is ticked: nothing to check, and the choice is remembered', () => {
     const { page, records, saved } = pageOf([maminka, kout])
-    expect(page.applyFilter(new Set())).toBe(true)
+    expect(page.applySettings({ ...page.settings, filter: new Set() })).toBe(true)
     expect(page).toMatchObject({ asking: false, complete: true, state: 'open', answer: undefined })
     page.check('maminka')
     page.start()
@@ -233,8 +233,8 @@ describe('the filter', () => {
 
   it('asks again once something is ticked, and not the word from before', () => {
     const { page } = pageOf([maminka, kout])
-    page.applyFilter(new Set())
-    expect(page.applyFilter(nouns)).toBe(true)
+    page.applySettings({ ...page.settings, filter: new Set() })
+    expect(page.applySettings({ ...page.settings, filter: nouns })).toBe(true)
     page.check('kout')
     expect(page).toMatchObject({ asking: true, state: 'correct' })
   })
@@ -250,16 +250,16 @@ describe('the lean', () => {
   const both = new Set<PartOfSpeech>(['noun', 'verb'])
 
   it('is in the middle at first, and is read from the settings', () => {
-    expect(pageOf([být]).page.lean).toBe(0)
-    expect(pageOf([být], { partsOfSpeech: ['verb'], lean: -3 }).page.lean).toBe(-3)
+    expect(pageOf([být]).page.settings.lean).toBe(0)
+    expect(pageOf([být], { partsOfSpeech: ['verb'], lean: -3 }).page.settings.lean).toBe(-3)
   })
 
   it('keeps the word on the page when it alone changes, is saved, and applies from the next word', () => {
     const { page, saved } = pageOf([maminka, být, žold], undefined, () => 0.4)
     page.check('')
     const { answer } = page
-    expect(page.applyFilter(both, -8)).toBe(false)
-    expect(page).toMatchObject({ answer, state: 'wrong', lean: -8 })
+    expect(page.applySettings({ filter: both, lean: -8 })).toBe(false)
+    expect(page).toMatchObject({ answer, state: 'wrong', settings: { lean: -8 } })
     expect(saved()).toEqual({ partsOfSpeech: ['noun', 'verb'], lean: -8 })
     // Of two equally likely words, 0.4 gives the first, maminka.
     page.start()
@@ -270,15 +270,15 @@ describe('the lean', () => {
   it('applies at once to the word that a changed filter draws', () => {
     const { page } = pageOf([být, maminka, žold], undefined, () => 0.4)
     expect(page.answer).toBeUndefined()
-    page.applyFilter(new Set(['verb']))
-    expect(page.applyFilter(new Set(['noun']), -8)).toBe(true)
+    page.applySettings({ ...page.settings, filter: new Set(['verb']) })
+    expect(page.applySettings({ filter: new Set(['noun']), lean: -8 })).toBe(true)
     page.check('')
     expect(page.answer).toBe(žold)
   })
 
   it('stays as it is when only the filter changes', () => {
     const { page, saved } = pageOf([být, žold], { partsOfSpeech: ['noun', 'verb'], lean: 5 })
-    page.applyFilter(new Set(['noun']))
+    page.applySettings({ ...page.settings, filter: new Set(['noun']) })
     expect(saved()).toEqual({ partsOfSpeech: ['noun'], lean: 5 })
   })
 })

@@ -127,11 +127,11 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
 
   // ---- static controls --------------------------------------------------------------------------
 
-  const filterDialog = createFilterDialog(find<HTMLDialogElement>('#filter-dialog'), t, (filter, lean) => {
-    if (page.applyFilter(filter, lean)) showNewWord()
+  const filterDialog = createFilterDialog(find<HTMLDialogElement>('#filter-dialog'), t, (settings) => {
+    if (page.applySettings(settings)) showNewWord()
     else render()
   })
-  find('#filters').addEventListener('click', () => filterDialog.open(page.filter, page.lean))
+  find('#filters').addEventListener('click', () => filterDialog.open(page.settings))
 
   fillSpecialChars(find('#chars'), language, () => (inputEl.readOnly ? undefined : inputEl))
   enableShortcuts(inputEl, language.shortcuts)
