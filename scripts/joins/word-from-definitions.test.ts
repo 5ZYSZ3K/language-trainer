@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { czechWordsFromDefinitions } from '../../src/quizzes/word-from-definitions/join.cs'
+import { germanWordsFromDefinitions } from '../../src/quizzes/word-from-definitions/join.de'
 import { kout, maminka } from '../../src/quizzes/word-from-definitions/test-support'
 import { definitionsCheck } from './word-from-definitions'
 
@@ -24,6 +25,15 @@ describe('the check of words from definitions', () => {
   it('refuses a word that has no facts, but not one with facts that has no meanings', () => {
     expect(check({ facts: [factsOf(kout)] }).problems).toEqual([`${FACTS} has no facts of "maminka", which ${DEFINITIONS} has`])
     expect(check({ definitions: [meaningsOf(kout)] })).toEqual({ items: [kout], problems: [], warnings: [] })
+  })
+
+  it('refuses a noun without its genders if the language has articles, and any word with them if it has none', () => {
+    const noun = { ...factsOf(maminka), prompt: 'Haus', sourceUrl: 'https://de.wiktionary.org/wiki/Haus' }
+    const german = (facts: unknown) =>
+      definitionsCheck(germanWordsFromDefinitions).check({ datasets: { 'de/dewiktionary/definitions': [{ prompt: 'Haus', meanings: maminka.meanings }], 'de/dewiktionary/word-facts': [facts] }, lists: {} }).problems
+    expect(german({ ...noun, nouns: [{ genders: ['neuter'] }] })).toEqual([])
+    expect(german(noun)).toEqual(['data/de/dewiktionary/word-facts.json: "Haus": a noun must have nouns, with its genders'])
+    expect(check({ facts: [factsOf(kout), { ...factsOf(maminka), nouns: [{ genders: ['feminine'] }] }] }).problems).toEqual([`${FACTS}: "maminka": nouns are for a noun of a language with articles`])
   })
 
   it('refuses a word given twice, and an item without one', () => {

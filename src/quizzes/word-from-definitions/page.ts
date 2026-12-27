@@ -1,4 +1,5 @@
 import { withBlanks } from '../word/blank'
+import { articleMark } from '../word/nouns'
 import { WordRoundPage } from '../word/word-page'
 import { withPronoun } from '../word/word-rules'
 import { blanksIn, type DefinedWord, type Meaning, type Reflexive } from './items'
@@ -14,11 +15,13 @@ export interface ReflexiveMark {
 }
 
 /**
- * A meaning as the page shows it: censored and without its note and its reflexive mark until the check, in full after it;
+ * A meaning as the page shows it: censored and without its note and its marks until the check, in full after it;
  * out of use or not from the start.
  */
 export interface ShownMeaning extends Pick<Meaning, 'note' | 'text' | 'outOfUse'> {
   readonly reflexive?: ReflexiveMark
+  /** The definite article of a noun's meaning (`der`, `der (auch das)`), where the word's entries have different genders. */
+  readonly article?: string
 }
 
 /**
@@ -36,21 +39,23 @@ export class DefinitionsPage extends WordRoundPage<DefinedWord> {
   /**
    * The meanings on the page, in the word's order: the first five of the ticked parts of speech until "Show all". The
    * check changes none of that, so that nothing on the page moves; it only fills in the censored parts and adds the
-   * notes and the marks of reflexive meanings, which say that the word is a verb. None when there is nothing to ask.
+   * notes, the marks of reflexive meanings and the articles, which say that the word is a verb or a noun. None when there is nothing to ask.
    */
   get meanings(): readonly ShownMeaning[] {
     const { word } = this
     if (!word) return []
     const checked = this.answer !== undefined
     const list = this.showsAll ? this.all : this.ticked.slice(0, VISIBLE_MEANINGS)
-    return list.map(({ note, text: written, outOfUse, reflexive }) => {
+    return list.map(({ note, text: written, outOfUse, reflexive, genders }) => {
       const text = withReferences(written, (position) => this.numberIn(list, word.meanings[position - 1]))
       const mark = checked && reflexive && this.markOf(reflexive)
+      const { articles } = this.rules
       return {
         ...(checked && note !== undefined && { note }),
         text: checked ? text : withBlanks(text, blanksIn(word, text, this.rules)),
         ...(outOfUse && { outOfUse }),
         ...(mark && { reflexive: mark }),
+        ...(checked && articles && genders && { article: articleMark(genders, articles) }),
       }
     })
   }
@@ -72,10 +77,11 @@ export class DefinitionsPage extends WordRoundPage<DefinedWord> {
     return pronoun === undefined ? undefined : { kind, mark: kind === 'only' ? pronoun : `(${pronoun})` }
   }
 
-  /** The dictionary form, and with the reflexive pronoun before it too if any meaning of the word is reflexive, ticked or not. */
+  /** What every word quiz takes, and with the reflexive pronoun before it too if any meaning of the word is reflexive, ticked or not. */
   protected override rightAnswers(word: DefinedWord): readonly string[] {
     const isReflexive = word.meanings.some(({ reflexive }) => reflexive !== undefined)
-    return isReflexive ? [word.prompt, withPronoun(word.prompt, this.rules)] : [word.prompt]
+    const answers = super.rightAnswers(word)
+    return isReflexive ? [...answers, withPronoun(word.prompt, this.rules)] : answers
   }
 
   /** How many meanings there are to show, those behind "Show all" too. */

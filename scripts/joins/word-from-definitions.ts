@@ -22,7 +22,7 @@ export const definitionsCheck = (join: DefinitionsJoin): JoinCheck => ({
         problems.push(`${nameOf(files.definitions)}: "${word}" must have a non-empty list of meanings, each with a text`)
       }
     }
-    problems.push(...factsProblems(files.facts, facts, (word) => definitions.has(word)))
+    problems.push(...factsProblems(files.facts, facts, (word) => definitions.has(word), join.rules))
     if (problems.length > 0) return { items: [], problems, warnings: [] }
 
     const items = join.make(inputs) as DefinedWord[]

@@ -2,6 +2,7 @@
 import { isRecord } from '../../src/core/is-record'
 import { joinFileKey, joinFilePath, type JoinFile, type JoinInputs } from '../../src/datasets/join'
 import { wordFactsProblems } from '../../src/quizzes/word/word-facts'
+import type { WordRules } from '../../src/quizzes/word/word-rules'
 
 export const nameOf = (file: JoinFile): string => `data/${joinFilePath(file)}`
 
@@ -21,6 +22,17 @@ export function itemsByWord(file: JoinFile, { datasets }: JoinInputs, problems: 
 export const withoutFacts = (file: JoinFile, words: Iterable<string>, factsFile: JoinFile, facts: ReadonlyMap<string, unknown>): string[] =>
   [...words].filter((word) => !facts.has(word)).map((word) => `${nameOf(factsFile)} has no facts of "${word}", which ${nameOf(file)} has`)
 
-/** What is wrong with the facts, the items of `factsFile`, of the words that `isUsed` finds. A join reads their lists, so they have to be right before it runs. */
-export const factsProblems = (factsFile: JoinFile, facts: ReadonlyMap<string, Record<string, unknown>>, isUsed: (word: string) => boolean): string[] =>
-  [...facts].filter(([word]) => isUsed(word)).flatMap(([word, item]) => wordFactsProblems(item).map((problem) => `${nameOf(factsFile)}: "${word}": ${problem}`))
+/**
+ * What is wrong with the facts, the items of `factsFile`, of the words that `isUsed` finds. A join reads their lists, so they
+ * have to be right before it runs. Whether a noun needs its genders is the language's to say (`rules`).
+ */
+export const factsProblems = (factsFile: JoinFile, facts: ReadonlyMap<string, Record<string, unknown>>, isUsed: (word: string) => boolean, rules: WordRules): string[] =>
+  [...facts]
+    .filter(([word]) => isUsed(word))
+    .flatMap(([word, item]) => [...wordFactsProblems(item), ...missingNouns(item, rules)].map((problem) => `${nameOf(factsFile)}: "${word}": ${problem}`))
+
+function missingNouns({ partsOfSpeech, nouns }: Record<string, unknown>, { articles }: WordRules): string[] {
+  const isNoun = articles !== undefined && Array.isArray(partsOfSpeech) && partsOfSpeech.includes('noun')
+  if (isNoun && nouns === undefined) return ['a noun must have nouns, with its genders']
+  return !isNoun && nouns !== undefined ? ['nouns are for a noun of a language with articles'] : []
+}

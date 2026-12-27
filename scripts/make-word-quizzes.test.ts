@@ -119,14 +119,39 @@ describe('the command that makes the data of the word quizzes', () => {
   it('makes only the two files of words from definitions of German, from its one export, with the listed particles as adverbs', async () => {
     for (const [part, words] of Object.entries({ nouns: 'Haus', verbs: '', adjectives: '', adverbs: 'sehr' })) await put(`lists/de/vocabulary/${part}.txt`, words)
     await put('lists/de/vocabulary/word-quiz-changes.json', JSON.stringify(NO_CHANGES))
-    const german = [entry('Haus', 'noun', { senses: ['ein Gebäude zum Wohnen'] }), entry('sehr', 'particle', { senses: ['in hohem Maße'] })]
+    const german = [{ ...entry('Haus', 'noun', { senses: ['ein Gebäude zum Wohnen'] }), tags: ['neuter'] }, entry('sehr', 'particle', { senses: ['in hohem Maße'] })]
     await put('exports/dewiktionary-raw-wiktextract-data.jsonl.gz', gzipSync(german.map((value) => JSON.stringify({ ...value, lang_code: 'de' })).join('\n')))
 
     expect(await runFor('de')).toMatchObject({ code: 0, asked: 0 })
     expect(await readdir(join(root, 'data'), { recursive: true })).toHaveLength(4)
     const [facts, definitions] = await Promise.all(['word-facts', 'definitions'].map(async (file) => JSON.parse(await read(`data/de/dewiktionary/${file}.json`)) as { items: unknown[] }))
-    expect(facts!.items).toMatchObject([{ prompt: 'Haus', partsOfSpeech: ['noun'] }, { prompt: 'sehr', partsOfSpeech: ['adverb'] }])
+    expect(facts!.items).toMatchObject([{ prompt: 'Haus', partsOfSpeech: ['noun'], nouns: [{ genders: ['neuter'] }] }, { prompt: 'sehr', partsOfSpeech: ['adverb'] }])
     expect(definitions!.items).toMatchObject([{ prompt: 'Haus' }, { prompt: 'sehr', meanings: [{ partOfSpeech: 'adverb', text: 'in hohem Maße' }] }])
+  })
+
+  it('writes nothing and names the words while a German noun has neither a gender nor no singular, until it is given one by hand', async () => {
+    for (const [part, words] of Object.entries({ nouns: 'Haus, Türkisch, Schwarz', verbs: '', adjectives: '', adverbs: '' })) await put(`lists/de/vocabulary/${part}.txt`, words)
+    const senses = ['eine Sache für sich']
+    const german = [{ ...entry('Haus', 'noun', { senses }), tags: ['neuter'] }, entry('Türkisch', 'noun', { senses }), { ...entry('Schwarz', 'noun', { senses }), tags: ['neuter'] }, entry('Schwarz', 'noun', { senses })]
+    await put('exports/dewiktionary-raw-wiktextract-data.jsonl.gz', gzipSync(german.map((value) => JSON.stringify({ ...value, lang_code: 'de' })).join('\n')))
+    const given = (genders: unknown[]) => put('lists/de/vocabulary/word-quiz-changes.json', JSON.stringify({ ...NO_CHANGES, genders }))
+
+    await given([])
+    expect(await runFor('de')).toMatchObject({
+      code: 1,
+      said: expect.arrayContaining([
+        'Nothing written, 2 problem(s):',
+        '  - data/de/dewiktionary/word-facts.json: "Türkisch": noun 1 must have either a gender or no singular',
+        '  - data/de/dewiktionary/word-facts.json: "Schwarz": noun 2 must have either a gender or no singular',
+      ]),
+    })
+    expect(await readdir(root)).not.toContain('data')
+
+    await given(['Türkisch', 'Schwarz'].map((word) => ({ word, gender: 'neuter' })))
+    expect((await runFor('de')).code).toBe(0)
+    expect((JSON.parse(await read('data/de/dewiktionary/word-facts.json')) as { items: unknown[] }).items).toMatchObject(
+      ['Haus', 'Türkisch', 'Schwarz'].map((prompt) => ({ prompt, nouns: [{ genders: ['neuter'] }] })),
+    )
   })
 
   it('reports what each quiz keeps and leaves out', async () => {

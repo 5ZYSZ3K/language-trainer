@@ -5,7 +5,7 @@ import { czechWordRules } from '../word/word-rules.cs'
 import { germanWordRules } from '../word/word-rules.de'
 import type { DefinedWord } from './items'
 import { DefinitionsPage } from './page'
-import { bau, freuen, hlava, kout, maminka } from './test-support'
+import { bau, freuen, haus, hlava, keks, kout, maminka } from './test-support'
 
 /** A page over `items`, started, on the first word the filter lets through. */
 const pageOf = (items: readonly DefinedWord[], ...ticked: PartOfSpeech[]) => pageBy(czechWordRules, items, ticked)
@@ -173,5 +173,28 @@ describe('a reflexive verb whose pronoun stands before it', () => {
     expect(page.meanings.map(({ reflexive }) => reflexive)).toEqual([undefined, undefined, undefined])
     page.check('freuen')
     expect(page.meanings.map(({ reflexive }) => reflexive)).toEqual([{ kind: 'only', mark: 'sich' }, { kind: 'optional', mark: '(sich)' }, undefined])
+  })
+})
+
+describe('a German noun', () => {
+  it('is typed with its article, and shown with it', () => {
+    const page = germanPageOf([haus])
+    page.check('Haus')
+    expect(page).toMatchObject({ state: 'open', near: { kind: 'missing-article', typed: 'Haus' }, answerLine: undefined })
+    page.check('das Haus')
+    expect(page).toMatchObject({ state: 'correct', answerLine: { text: 'das Haus' } })
+  })
+
+  it('has its meanings marked with their articles only after the check, and only if its entries have different genders', () => {
+    const page = germanPageOf([keks])
+    expect(page.meanings.map(({ article }) => article)).toEqual([undefined, undefined])
+    page.check('ein Keks')
+    expect(page.meanings.map(({ article }) => article)).toEqual([undefined, undefined])
+    page.check('die Keks')
+    expect(page.meanings.map(({ article }) => article)).toEqual(['der (auch das)', 'der'])
+
+    const single = germanPageOf([haus])
+    single.check('')
+    expect(single.meanings).toEqual([{ text: 'ein Gebäude zum Wohnen' }])
   })
 })

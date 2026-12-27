@@ -4,6 +4,7 @@
  */
 import { createHash } from 'node:crypto'
 import { isRecord } from '../../src/core/is-record'
+import { GENDERS, type Gender } from '../../src/quizzes/word/nouns'
 
 export interface WordChanges {
   /** Words that no word quiz asks. */
@@ -16,6 +17,8 @@ export interface WordChanges {
   readonly excludedSentences: readonly number[]
   /** Synonyms to add to a word's own, for the near answers. */
   readonly synonyms: readonly { readonly word: string; readonly add: readonly string[] }[]
+  /** The gender of a noun of which the export gives none, in a language whose nouns are typed with an article. */
+  readonly genders: readonly { readonly word: string; readonly gender: Gender }[]
 }
 
 const isWord = (value: unknown): value is string => typeof value === 'string' && value !== '' && value === value.trim()
@@ -30,6 +33,11 @@ const ENTRIES: Readonly<Record<keyof WordChanges, { must: string; fits: (entry: 
   synonyms: {
     must: 'be { word, add }, with other words in add',
     fits: (entry) => hasOnly(entry, ['word', 'add']) && isWord(entry.word) && isWords(entry.add) && !(entry.add as string[]).includes(entry.word),
+    keyOf: ({ word }: { word: string }) => word,
+  },
+  genders: {
+    must: `be { word, gender }, with ${GENDERS.join(', ')} as the gender`,
+    fits: (entry) => hasOnly(entry, ['word', 'gender']) && isWord(entry.word) && (GENDERS as readonly unknown[]).includes(entry.gender),
     keyOf: ({ word }: { word: string }) => word,
   },
 }
@@ -88,6 +96,8 @@ export function changesMark(changes: WordChanges): string {
     changes.excludedFromSentences,
     changes.excludedSentences,
     changes.synonyms.map(({ word, add }) => [word, add]),
+    // Only if there are any, so that the mark of a language without them is the one its files have had from before.
+    ...(changes.genders.length > 0 ? [changes.genders.map(({ word, gender }) => [word, gender])] : []),
   ]
   return createHash('sha256').update(JSON.stringify(entries)).digest('hex').slice(0, 16)
 }

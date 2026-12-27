@@ -6,11 +6,14 @@ import { wordFromDefinitionsTexts, type WordFromDefinitionsTextKey } from './tex
 
 export { wordFromDefinitionsContract, type DefinedWord, type Meaning } from './items'
 
+/** The learned languages whose nouns are typed with an article. */
+const introNotes: Readonly<Record<string, readonly WordFromDefinitionsTextKey[]>> = { de: ['intro.article'] }
+
 const meters: readonly Meter<WordFromDefinitionsTextKey>[] = [{ id: WORD_METER, label: 'meter.words' }]
 
 /**
  * Type the word whose meanings are shown, in the learned language, with the words that would give it away blanked. One
- * try, but a near answer (a synonym, the other aspect, a missing particle, another form) does not end it.
+ * try, but a near answer (a synonym, the other aspect, a missing particle or article, another form) does not end it.
  */
 export const wordFromDefinitions: QuizType<DefinedWord> = {
   id: 'word-from-definitions',
@@ -18,6 +21,7 @@ export const wordFromDefinitions: QuizType<DefinedWord> = {
   contract: wordFromDefinitionsContract,
   meters,
   mainMeter: WORD_METER,
+  introNotes,
   texts: wordFromDefinitionsTexts,
   mount: mountWordFromDefinitions,
 }

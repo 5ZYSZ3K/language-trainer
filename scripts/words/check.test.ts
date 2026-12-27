@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { changesMark, type WordChanges } from './changes'
 import { wordCheckOf } from './check'
 import { czechWordLanguage } from './cs'
+import { germanWordLanguage } from './de'
 import { NO_CHANGES } from './test-support'
 
 const CHANGES: WordChanges = {
@@ -10,6 +11,7 @@ const CHANGES: WordChanges = {
   excludedFromSentences: ['kout'],
   excludedSentences: [7],
   synonyms: [{ word: 'maminka', add: ['matka'] }],
+  genders: [],
 }
 
 const FACTS = 'cs/wiktionary/word-facts.json'
@@ -101,6 +103,18 @@ describe('the check of the word quizzes', () => {
   it('leaves data that is missing or cannot be read to the checks of the joins', () => {
     for (const path of Object.keys(DATA)) expect(check({ data: { [path]: undefined } }), path).toEqual([])
     for (const path of Object.keys(DATA)) expect(check({ data: { [path]: [...DATA[path]!, null, { prompt: 'přání' }] } }), path).toEqual([])
+  })
+
+  it('reports a noun without the gender it is given by hand', () => {
+    const changes: WordChanges = { ...NO_CHANGES, genders: [{ word: 'Schwarz', gender: 'neuter' }] }
+    const checkGerman = (gender: string) => {
+      const file = (items: unknown[]) => JSON.stringify({ items, changes: changesMark(changes) })
+      const data = { 'de/dewiktionary/word-facts.json': file([{ ...facts('Schwarz'), nouns: [{ genders: [gender] }] }]), 'de/dewiktionary/definitions.json': file([defined('Schwarz')]) }
+      const lists = Object.fromEntries(wordCheckOf(germanWordLanguage).lists.map((path) => [path, path === germanWordLanguage.changes ? JSON.stringify(changes) : 'Schwarz']))
+      return wordCheckOf(germanWordLanguage).check({ data, lists })
+    }
+    expect(checkGerman('neuter')).toEqual([])
+    expect(checkGerman('masculine')).toEqual(['data/de/dewiktionary/word-facts.json: Schwarz lacks the gender neuter. Run: npm run make:de:word-quizzes'])
   })
 
   it('reports a file written by hand that is missing or cannot be read', () => {

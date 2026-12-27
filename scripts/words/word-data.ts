@@ -12,7 +12,7 @@ import { definitionsCheck } from '../joins/word-from-definitions'
 import { sentencesCheck } from '../joins/word-from-sentences'
 import { outsideVocabulary, type WordChanges } from './changes'
 import { makeDefinitions, type DefinitionSources, type MadeDefinitions } from './definitions'
-import { factsOf, inflectedForms, readEntriesOf } from './facts'
+import { factsOf, inflectedForms, lacksGender, nounOf, readEntriesOf } from './facts'
 import type { WordLanguage } from './language'
 import type { MadeQuizzes } from './review'
 import { makeExampleSentences, type MadeSentences, type SentenceSources } from './sentences'
@@ -48,7 +48,8 @@ export function makeWordData(sources: WordSources): WordData {
   const vocabulary = new Set(sources.words)
   const used = new Set([...definitions.items, ...sentences.items].map(({ prompt }) => prompt))
   const addedSynonyms = new Map(changes.synonyms.map(({ word, add }) => [word, add]))
-  const facts = [...vocabulary].filter((word) => used.has(word)).map((word) => factsOf(word, { dictionary, aspectPartnersOf, addedSynonyms: addedSynonyms.get(word) ?? [] }))
+  const addedGenders = new Map(changes.genders.map(({ word, gender }) => [word, gender]))
+  const facts = [...vocabulary].filter((word) => used.has(word)).map((word) => factsOf(word, { dictionary, aspectPartnersOf, addedSynonyms: addedSynonyms.get(word) ?? [], addedGender: addedGenders.get(word) }))
 
   return {
     facts,
@@ -59,10 +60,26 @@ export function makeWordData(sources: WordSources): WordData {
     unmatched: [
       ...outsideVocabulary({ excludedWords: changes.excludedWords, synonyms: [...addedSynonyms.keys()] }, vocabulary),
       ...[...addedSynonyms.keys()].filter((word) => vocabulary.has(word) && !used.has(word)).map((word) => `synonyms: ${word} is not a word that a word quiz has`),
+      ...unmatchedGenders([...addedGenders.keys()], vocabulary, used, dictionary),
       ...definitions.unmatched,
       ...sentences.unmatched,
     ],
   }
+}
+
+/** One line for each of `words`, which are given a gender by hand, that has no use for it. */
+function unmatchedGenders(words: readonly string[], vocabulary: ReadonlySet<string>, used: ReadonlySet<string>, dictionary: Dictionary): string[] {
+  if (words.length > 0 && !dictionary.rules.articles) return ['genders: the language has no articles']
+  const lacksOne = (word: string) => readEntriesOf(word, dictionary).some((entry) => {
+    const noun = nounOf(entry, dictionary.rules)
+    return noun !== undefined && lacksGender(noun)
+  })
+  const asked = words.filter((word) => used.has(word))
+  return [
+    ...outsideVocabulary({ genders: words }, vocabulary),
+    ...words.filter((word) => vocabulary.has(word) && !used.has(word)).map((word) => `genders: ${word} is not a word that a word quiz has`),
+    ...asked.filter((word) => !lacksOne(word)).map((word) => `genders: ${word} has no noun that lacks a gender`),
+  ]
 }
 
 /** For a language without words from sentences: no sentences, and the changes for that quiz match nothing. */

@@ -68,35 +68,54 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Zeitraum zwischen Sonnenaufgang und Sonnenuntergang"
+          "text": "Zeitraum zwischen Sonnenaufgang und Sonnenuntergang",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Zeitspanne von 24 Stunden" },
         {
           "partOfSpeech": "noun",
-          "text": "Zeitraum, den jemand durchlebt oder erlebt"
+          "text": "Zeitspanne von 24 Stunden",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Menstruation" },
-        { "partOfSpeech": "noun", "text": "die Erdoberfläche" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Zeitraum, den jemand durchlebt oder erlebt",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Menstruation",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "die Erdoberfläche",
+          "genders": ["masculine"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "Versammlung, Tagung; heute nur in Wortverbindungen (Reichstag, Bundestag, Landtag, Kreistag, Kirchentag, Katholikentag, Parteitag, Gewerkschaftstag, Sudetendeutscher Tag, Tag der Oberschlesier)",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "sichtbares Zeichen zur Daten- oder Textstrukturierung in Auszeichnungssprachen wie HTML"
+          "text": "sichtbares Zeichen zur Daten- oder Textstrukturierung in Auszeichnungssprachen wie HTML",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "elektronisch lesbares Kennzeichen an Objekten zwecks Inventarisierung oder zur Unterstützung der Beförderung (meist als so genannten RFID-Tag)"
+          "text": "elektronisch lesbares Kennzeichen an Objekten zwecks Inventarisierung oder zur Unterstützung der Beförderung (meist als so genannten RFID-Tag)",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein mit Graffiti speziell gestalteter Namensschriftzug"
+          "text": "ein mit Graffiti speziell gestalteter Namensschriftzug",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "angehängter Schluss bei Jazzstücken"
+          "text": "angehängter Schluss bei Jazzstücken",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -211,13 +230,19 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Lebewesen; Spezies, der Klasse der Säugetiere angehörend, die sich durch folgende besondere Eigenschaften auszeichnet: aufrechter Gang, Sprache, Erfindertum, Vorausdenken und Nachahmung"
+          "text": "Lebewesen; Spezies, der Klasse der Säugetiere angehörend, die sich durch folgende besondere Eigenschaften auszeichnet: aufrechter Gang, Sprache, Erfindertum, Vorausdenken und Nachahmung",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "[1] als einzelnes Individuum" },
+        {
+          "partOfSpeech": "noun",
+          "text": "[1] als einzelnes Individuum",
+          "genders": ["masculine"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "junge Frau, Magd oder Jungfrau",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
         }
       ]
     },
@@ -1148,26 +1173,46 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "anregendes schwarzes Aufgussgetränk"
+          "text": "anregendes schwarzes Aufgussgetränk",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "der Kaffeestrauch" },
-        { "partOfSpeech": "noun", "text": "Gattungsname des Kaffeestrauchs" },
-        { "partOfSpeech": "noun", "text": "Kaffeebohne" },
-        { "partOfSpeech": "noun", "text": "Röstkaffee, Kaffeepulver" },
+        {
+          "partOfSpeech": "noun",
+          "text": "der Kaffeestrauch",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Gattungsname des Kaffeestrauchs",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Kaffeebohne",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Röstkaffee, Kaffeepulver",
+          "genders": ["masculine"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "eine zumeist nachmittägliche Zwischenmahlzeit",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "das erste oder zweite Frühstück",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Gaststätte, in der – zumeist neben einer gewissen Auswahl an Gebäckwaren – Kaffee angeboten wird",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         }
       ]
     },
@@ -1348,18 +1393,30 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Tageszeit zwischen Nacht und Vormittag"
-        },
-        { "partOfSpeech": "noun", "text": "Osten", "outOfUse": ["dated"] },
-        {
-          "partOfSpeech": "noun",
-          "text": "historisches Flächenmaß, variierte je nach Zeitabschnitt und Landstrich in seiner Größe"
+          "text": "Tageszeit zwischen Nacht und Vormittag",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "die morgendliche Begrüßung „Guten Morgen!“"
+          "text": "Osten",
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "das Zukünftige, Morgige" }
+        {
+          "partOfSpeech": "noun",
+          "text": "historisches Flächenmaß, variierte je nach Zeitabschnitt und Landstrich in seiner Größe",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "die morgendliche Begrüßung „Guten Morgen!“",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "das Zukünftige, Morgige",
+          "genders": ["neuter"]
+        }
       ]
     },
     {
@@ -1560,25 +1617,38 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Gegenstand, dessen Eigenschaften nicht näher bezeichnet sind"
+          "text": "Gegenstand, dessen Eigenschaften nicht näher bezeichnet sind",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gegenstand, dessen Eigenschaften nicht näher bezeichnet sind: ein Gegenstand, dessen Name nicht angegeben werden kann, weil er unbekannt ist oder weil es um mehrere verschiedene Dinge geht"
+          "text": "Gegenstand, dessen Eigenschaften nicht näher bezeichnet sind: ein Gegenstand, dessen Name nicht angegeben werden kann, weil er unbekannt ist oder weil es um mehrere verschiedene Dinge geht",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gegenstand, dessen Eigenschaften nicht näher bezeichnet sind: ein Gegenstand, dessen Name zwar bekannt ist, jedoch aus stilistischen oder herabschätzenden Gründen durch Ding ersetzt wird"
-        },
-        { "partOfSpeech": "noun", "text": "Angelegenheit" },
-        { "partOfSpeech": "noun", "text": "junges Mädchen" },
-        {
-          "partOfSpeech": "noun",
-          "text": "fragwürdiges oder normwidriges Verhalten"
+          "text": "Gegenstand, dessen Eigenschaften nicht näher bezeichnet sind: ein Gegenstand, dessen Name zwar bekannt ist, jedoch aus stilistischen oder herabschätzenden Gründen durch Ding ersetzt wird",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "germanische Volks- und Gerichtsversammlung"
+          "text": "Angelegenheit",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "junges Mädchen",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "fragwürdiges oder normwidriges Verhalten",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "germanische Volks- und Gerichtsversammlung",
+          "genders": ["neuter", "masculine"]
         }
       ]
     },
@@ -1587,23 +1657,28 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "als Verkehrsmittel im öffentlichen Personennahverkehr eingesetztes vielsitziges, großes Kraftfahrzeug zur Beförderung einer größeren Anzahl von Personen"
+          "text": "als Verkehrsmittel im öffentlichen Personennahverkehr eingesetztes vielsitziges, großes Kraftfahrzeug zur Beförderung einer größeren Anzahl von Personen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "als Verkehrsmittel im öffentlichen Personennahverkehr eingesetztes vielsitziges, großes Kraftfahrzeug zur Beförderung einer größeren Anzahl von Personen"
+          "text": "als Verkehrsmittel im öffentlichen Personennahverkehr eingesetztes vielsitziges, großes Kraftfahrzeug zur Beförderung einer größeren Anzahl von Personen",
+          "genders": ["feminine", "masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "über eine Oberleitung angetriebenes, als elektrisches Verkehrsmittel im öffentlichen Personennahverkehr eingesetztes vielsitziges, großes Kraftfahrzeug zur Beförderung einer größeren Anzahl von Personen"
+          "text": "über eine Oberleitung angetriebenes, als elektrisches Verkehrsmittel im öffentlichen Personennahverkehr eingesetztes vielsitziges, großes Kraftfahrzeug zur Beförderung einer größeren Anzahl von Personen",
+          "genders": ["feminine", "masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "technisches Leitungssystem mit zugehörigen Steuerungskomponenten"
+          "text": "technisches Leitungssystem mit zugehörigen Steuerungskomponenten",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "besonders männliche Person, die homosexuell veranlagt ist"
+          "text": "besonders männliche Person, die homosexuell veranlagt ist",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -2157,29 +2232,43 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Abwärtsbewegung aufgrund der Schwerkraft; das Fallen"
-        },
-        { "partOfSpeech": "noun", "text": "das Eintreten eines Zustandes" },
-        {
-          "partOfSpeech": "noun",
-          "text": "deutsche Bezeichnung für lateinisch casus"
+          "text": "Abwärtsbewegung aufgrund der Schwerkraft; das Fallen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "die Art und Weise des Herabhängens von Stoffen oder Ähnlichem"
+          "text": "das Eintreten eines Zustandes",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Neigung eines Mastes in Längsschiffrichtung"
-        },
-        { "partOfSpeech": "noun", "text": "Untersuchungsgegenstand" },
-        {
-          "partOfSpeech": "noun",
-          "text": "gesellschaftlicher Vorgang der Veränderung der Lebensumstände hin zum Schlechteren"
+          "text": "deutsche Bezeichnung für lateinisch casus",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein Tau zum Hissen und Bergen eines Segels"
+          "text": "die Art und Weise des Herabhängens von Stoffen oder Ähnlichem",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Neigung eines Mastes in Längsschiffrichtung",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Untersuchungsgegenstand",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "gesellschaftlicher Vorgang der Veränderung der Lebensumstände hin zum Schlechteren",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "ein Tau zum Hissen und Bergen eines Segels",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -2247,20 +2336,28 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Teedroge oder der fertige Teeaufguss aus den getrockneten oder mehr oder weniger fermentierten getrockneten Laubblättern des Teestrauchs"
+          "text": "Teedroge oder der fertige Teeaufguss aus den getrockneten oder mehr oder weniger fermentierten getrockneten Laubblättern des Teestrauchs",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Teeaufguss aus unterschiedlichen Teedrogen (unterschiedlichen Pflanzenarten, -sorten oder -teilen)"
-        },
-        { "partOfSpeech": "noun", "text": "gesellige Stunde am Nachmittag" },
-        {
-          "partOfSpeech": "noun",
-          "text": "kleiner Stift, auf den der abzuschlagende Golfball gesetzt wird"
+          "text": "Teeaufguss aus unterschiedlichen Teedrogen (unterschiedlichen Pflanzenarten, -sorten oder -teilen)",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ebene Fläche, von der der Golfball abgeschlagen wird"
+          "text": "gesellige Stunde am Nachmittag",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "kleiner Stift, auf den der abzuschlagende Golfball gesetzt wird",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "ebene Fläche, von der der Golfball abgeschlagen wird",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -2532,13 +2629,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "aktueller Zustand der Atmosphäre an einem bestimmten Ort und zu einer bestimmten Zeit"
+          "text": "aktueller Zustand der Atmosphäre an einem bestimmten Ort und zu einer bestimmten Zeit",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "die Luft in einem Bergwerk" },
-        { "partOfSpeech": "noun", "text": "Unwetter, Gewitter" },
         {
           "partOfSpeech": "noun",
-          "text": "jemand, der wettet; Person, die eine Wette abschließt"
+          "text": "die Luft in einem Bergwerk",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Unwetter, Gewitter",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "jemand, der wettet; Person, die eine Wette abschließt",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -3352,15 +3459,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "an die Kopfform angepasste Kopfbedeckung"
+          "text": "an die Kopfform angepasste Kopfbedeckung",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "oberster Teil eines Ständerpilzes und mancher Schlauchpilze"
+          "text": "oberster Teil eines Ständerpilzes und mancher Schlauchpilze",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "veraltet, nur noch redensartlich für Wache, Wacht oder auch Obhut"
+          "text": "veraltet, nur noch redensartlich für Wache, Wacht oder auch Obhut",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -3383,9 +3493,14 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "mit Hilfe eines Fotoapparates erzeugtes Bild – Kurzform für Fotografie"
+          "text": "mit Hilfe eines Fotoapparates erzeugtes Bild – Kurzform für Fotografie",
+          "genders": ["neuter", "feminine"]
         },
-        { "partOfSpeech": "noun", "text": "Fotoapparat" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Fotoapparat",
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -3407,16 +3522,34 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "ein Element, Stück oder Teilmenge eines Ganzen"
+          "text": "ein Element, Stück oder Teilmenge eines Ganzen",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "ein Kleidungsstück" },
-        { "partOfSpeech": "noun", "text": "ein beliebiger Gegenstand" },
-        { "partOfSpeech": "noun", "text": "ein Element, Stück des Ganzen" },
         {
           "partOfSpeech": "noun",
-          "text": "ein Element im Größenverhältnis zum Ganzen"
+          "text": "ein Kleidungsstück",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "einige davon" }
+        {
+          "partOfSpeech": "noun",
+          "text": "ein beliebiger Gegenstand",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "ein Element, Stück des Ganzen",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "ein Element im Größenverhältnis zum Ganzen",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "einige davon",
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -3575,25 +3708,49 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "lokalisierbarer, begrenzter Platz, definierte Stelle (punktförmig oder ausgedehnt) auf einer Fläche oder im Raum"
-        },
-        { "partOfSpeech": "noun", "text": "geografisch definierte Siedlung" },
-        { "partOfSpeech": "noun", "text": "die Bevölkerung von [2]" },
-        {
-          "partOfSpeech": "noun",
-          "text": "Stadtstaat, Land, der beziehungsweise das der Alten Eidgenossenschaft angehörte oder aber mit dieser verbündet war"
+          "text": "lokalisierbarer, begrenzter Platz, definierte Stelle (punktförmig oder ausgedehnt) auf einer Fläche oder im Raum",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Ortgang, die giebelseitige Begrenzung eines Daches"
+          "text": "geografisch definierte Siedlung",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Spitze einer Blankwaffe" },
-        { "partOfSpeech": "noun", "text": "Ahle, Pfriem" },
         {
           "partOfSpeech": "noun",
-          "text": "Bezeichnung der Stelle eines Gestirns am Firmament"
+          "text": "die Bevölkerung von [2]",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Punktmenge" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Stadtstaat, Land, der beziehungsweise das der Alten Eidgenossenschaft angehörte oder aber mit dieser verbündet war",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Ortgang, die giebelseitige Begrenzung eines Daches",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Spitze einer Blankwaffe",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Ahle, Pfriem",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Bezeichnung der Stelle eines Gestirns am Firmament",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Punktmenge",
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -3928,16 +4085,34 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Geschäft, also Räumlichkeit, in der Waren oder Dienstleistungen zum Verkauf angeboten werden"
+          "text": "Geschäft, also Räumlichkeit, in der Waren oder Dienstleistungen zum Verkauf angeboten werden",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Fensterverschluss" },
-        { "partOfSpeech": "noun", "text": "Sache, Angelegenheit" },
-        { "partOfSpeech": "noun", "text": "das Munition in eine Waffe Geben" },
         {
           "partOfSpeech": "noun",
-          "text": "Kurzform von Beladen oder Aufladen"
+          "text": "Fensterverschluss",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Aufladen von Akkumulatoren" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Sache, Angelegenheit",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "das Munition in eine Waffe Geben",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Kurzform von Beladen oder Aufladen",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Aufladen von Akkumulatoren",
+          "genders": ["neuter"]
+        }
       ]
     },
     {
@@ -4033,19 +4208,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Öffnung im unteren Teil des (hauptsächlich menschlichen) Gesichtes, hauptsächlich zur Nahrungsaufnahme und zur Lautbildung genutzt"
+          "text": "Öffnung im unteren Teil des (hauptsächlich menschlichen) Gesichtes, hauptsächlich zur Nahrungsaufnahme und zur Lautbildung genutzt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Äußerungen einer Person oder diese Person selbst"
+          "text": "Äußerungen einer Person oder diese Person selbst",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine Öffnung (der Erde zum Beispiel)"
+          "text": "eine Öffnung (der Erde zum Beispiel)",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gewalt über die mit dem Hausoberhaupt in einer Gemeinschaft lebenden und von ihm zu schützenden Personen"
+          "text": "Gewalt über die mit dem Hausoberhaupt in einer Gemeinschaft lebenden und von ihm zu schützenden Personen",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -4196,27 +4375,40 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "überwiegend aus Stickstoff und Sauerstoff bestehendes Gasgemisch, das Lebewesen zum Atmen benötigen"
+          "text": "überwiegend aus Stickstoff und Sauerstoff bestehendes Gasgemisch, das Lebewesen zum Atmen benötigen",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Raum, Bereich oberhalb der Erdoberfläche"
-        },
-        { "partOfSpeech": "noun", "text": "leichter Wind" },
-        { "partOfSpeech": "noun", "text": "Atemluft" },
-        { "partOfSpeech": "noun", "text": "charakteristische Atmosphäre" },
-        {
-          "partOfSpeech": "noun",
-          "text": "Platz, im Sinne von Raum für Bewegungsmöglichkeiten"
+          "text": "Raum, Bereich oberhalb der Erdoberfläche",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Ausdruck für etwas, das nicht vorhanden ist, oft in festen Redewendungen, wie zum Beispiel jemand ist für jemanden Luft"
+          "text": "leichter Wind",
+          "genders": ["feminine"]
+        },
+        { "partOfSpeech": "noun", "text": "Atemluft", "genders": ["feminine"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "charakteristische Atmosphäre",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Platz, im Sinne von Raum für Bewegungsmöglichkeiten",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Ausdruck für etwas, das nicht vorhanden ist, oft in festen Redewendungen, wie zum Beispiel jemand ist für jemanden Luft",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "eine gerichtete Luftbewegung in der Atmosphäre",
-          "outOfUse": ["dialectal", "regional"]
+          "outOfUse": ["dialectal", "regional"],
+          "genders": ["masculine"]
         }
       ]
     },
@@ -4434,17 +4626,24 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "stehendes Gewässer, das von Land umgeben ist"
+          "text": "stehendes Gewässer, das von Land umgeben ist",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Sammelbegriff für alle sehr großen, zusammenhängenden, nicht fließenden Gewässer, Meere und Randmeere"
+          "text": "Sammelbegriff für alle sehr großen, zusammenhängenden, nicht fließenden Gewässer, Meere und Randmeere",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Bewegung der Oberfläche eines Meeres oder Sees"
+          "text": "Bewegung der Oberfläche eines Meeres oder Sees",
+          "genders": ["feminine"]
         },
-        { "partOfSpeech": "noun", "text": "hohe Welle" }
+        {
+          "partOfSpeech": "noun",
+          "text": "hohe Welle",
+          "genders": ["feminine"]
+        }
       ]
     },
     {
@@ -4665,22 +4864,30 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Tageszeit um den Sonnenhöchststand (in der Regel ab circa 12.00 bis 14.00 Uhr), Mitte des Tages, Mitte der Zeit mit Tageslicht; dem Mittag geht der Vormittag voran und ihm folgt der Nachmittag"
+          "text": "Tageszeit um den Sonnenhöchststand (in der Regel ab circa 12.00 bis 14.00 Uhr), Mitte des Tages, Mitte der Zeit mit Tageslicht; dem Mittag geht der Vormittag voran und ihm folgt der Nachmittag",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "die Himmelsrichtung Süden, da die Sonne um 12 Uhr im Süden steht",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Nachmittag",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Mittagspause" },
         {
           "partOfSpeech": "noun",
-          "text": "Mittagessen, Hauptmahlzeit des Tages"
+          "text": "Mittagspause",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Mittagessen, Hauptmahlzeit des Tages",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -4825,15 +5032,29 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Schneidewerkzeug mit Griff und Klinge"
+          "text": "Schneidewerkzeug mit Griff und Klinge",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Stichwaffe mit Griff und Klinge" },
         {
           "partOfSpeech": "noun",
-          "text": "schneidende Klinge in Maschinen, wie zum Beispiel einem Rasenmäher"
+          "text": "Stichwaffe mit Griff und Klinge",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "der messende Mensch" },
-        { "partOfSpeech": "noun", "text": "das Gerät zur Messung" }
+        {
+          "partOfSpeech": "noun",
+          "text": "schneidende Klinge in Maschinen, wie zum Beispiel einem Rasenmäher",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "der messende Mensch",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "das Gerät zur Messung",
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -5510,21 +5731,32 @@
     {
       "prompt": "Dame",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Frau" },
+        { "partOfSpeech": "noun", "text": "Frau", "genders": ["feminine"] },
         {
           "partOfSpeech": "noun",
-          "text": "Spielkarte in verschiedenen Kartenspielen"
-        },
-        { "partOfSpeech": "noun", "text": "die mächtigste Schachfigur" },
-        {
-          "partOfSpeech": "noun",
-          "text": "durch Aufeinanderlegen von zwei Spielsteinen gebildete Spielfigur beim Damespiel"
+          "text": "Spielkarte in verschiedenen Kartenspielen",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Bezeichnung des weiblichen Partners"
+          "text": "die mächtigste Schachfigur",
+          "genders": ["feminine"]
         },
-        { "partOfSpeech": "noun", "text": "Brettspiel (auf einem Schachbrett)" }
+        {
+          "partOfSpeech": "noun",
+          "text": "durch Aufeinanderlegen von zwei Spielsteinen gebildete Spielfigur beim Damespiel",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Bezeichnung des weiblichen Partners",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Brettspiel (auf einem Schachbrett)",
+          "genders": ["neuter"]
+        }
       ]
     },
     {
@@ -5784,23 +6016,42 @@
     {
       "prompt": "Kiste",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "massiver Behälter, meist aus Holz" },
-        { "partOfSpeech": "noun", "text": "Bett" },
         {
           "partOfSpeech": "noun",
-          "text": "ein altes, verbrauchtes oder kleines Auto"
+          "text": "massiver Behälter, meist aus Holz",
+          "genders": ["feminine"]
+        },
+        { "partOfSpeech": "noun", "text": "Bett", "genders": ["feminine"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "ein altes, verbrauchtes oder kleines Auto",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein elektronisches Gerät, zum Beispiel ein Computer"
+          "text": "ein elektronisches Gerät, zum Beispiel ein Computer",
+          "genders": ["feminine"]
         },
-        { "partOfSpeech": "noun", "text": "Sache, Angelegenheit, Sendung" },
-        { "partOfSpeech": "noun", "text": "Gesäß, Hintern" },
-        { "partOfSpeech": "noun", "text": "Sarg" },
-        { "partOfSpeech": "noun", "text": "Behältnis für Getränkeflaschen" },
         {
           "partOfSpeech": "noun",
-          "text": "Angehöriger des kaukasischen Volks der Kisten"
+          "text": "Sache, Angelegenheit, Sendung",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Gesäß, Hintern",
+          "genders": ["feminine"]
+        },
+        { "partOfSpeech": "noun", "text": "Sarg", "genders": ["feminine"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "Behältnis für Getränkeflaschen",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Angehöriger des kaukasischen Volks der Kisten",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -6158,34 +6409,64 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Stelle in einer homogenen Masse, an der Substanz fehlt"
+          "text": "Stelle in einer homogenen Masse, an der Substanz fehlt",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Stelle in einer homogenen Masse, an der Substanz fehlt: Defektelektron"
+          "text": "Stelle in einer homogenen Masse, an der Substanz fehlt: Defektelektron",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "kleiner, dunkler Wohnraum oder Wohnung"
-        },
-        { "partOfSpeech": "noun", "text": "Justizvollzugsanstalt, Gefängnis" },
-        { "partOfSpeech": "noun", "text": "für After, Mund oder auch Vagina" },
-        { "partOfSpeech": "noun", "text": "Bett, Kinderbett" },
-        { "partOfSpeech": "noun", "text": "Tür, Fenster" },
-        { "partOfSpeech": "noun", "text": "das Ziel beim Golfspiel" },
-        {
-          "partOfSpeech": "noun",
-          "text": "eine Situation mit höheren Ausgaben als Einnahmen; ein nicht gedeckter Fehlbetrag; ein Defizit"
+          "text": "kleiner, dunkler Wohnraum oder Wohnung",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "etwas Fehlendes, was eigentlich da sein sollte, beispielsweise eine fehlende oder nicht vorhandene Erinnerung"
+          "text": "Justizvollzugsanstalt, Gefängnis",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Wald- oder auch Feuchtgebiet innerhalb von Flurnamen"
+          "text": "für After, Mund oder auch Vagina",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "See in Schottland oder Irland" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Bett, Kinderbett",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Tür, Fenster",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "das Ziel beim Golfspiel",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "eine Situation mit höheren Ausgaben als Einnahmen; ein nicht gedeckter Fehlbetrag; ein Defizit",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "etwas Fehlendes, was eigentlich da sein sollte, beispielsweise eine fehlende oder nicht vorhandene Erinnerung",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Wald- oder auch Feuchtgebiet innerhalb von Flurnamen",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "See in Schottland oder Irland",
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -6284,39 +6565,48 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "süße, kleine, flache (trockene) Backware"
+          "text": "süße, kleine, flache (trockene) Backware",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Stück der unter [1] beschriebenen Backware"
+          "text": "Stück der unter [1] beschriebenen Backware",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Dienstgradabzeichen eines Offiziers in Form eines (stilisierten) Sternes"
+          "text": "Dienstgradabzeichen eines Offiziers in Form eines (stilisierten) Sternes",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "(durch den Hals mit dem Torso verbundener) oberster Körperteil eines Menschen"
+          "text": "(durch den Hals mit dem Torso verbundener) oberster Körperteil eines Menschen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "jemand, der nicht recht bei Verstand ist, der unsinnige Gedanken, Vorstellungen hat, äußerst; jemand, der durch seine (vor allem als skurril, sonderbar, spleenig empfundene) Art und Verhaltensweise auffällt"
+          "text": "jemand, der nicht recht bei Verstand ist, der unsinnige Gedanken, Vorstellungen hat, äußerst; jemand, der durch seine (vor allem als skurril, sonderbar, spleenig empfundene) Art und Verhaltensweise auffällt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "unsinniges (und als lästig empfundenes) Gerede"
+          "text": "unsinniges (und als lästig empfundenes) Gerede",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "entweder vom Webserver an den Browser gesendeter oder im Browser von einem Skript (JavaScript) erzeugter Datensatz, der im Browser auf dem Endgerät des Benutzers zu einer besuchten Webseite gespeichert werden kann"
+          "text": "entweder vom Webserver an den Browser gesendeter oder im Browser von einem Skript (JavaScript) erzeugter Datensatz, der im Browser auf dem Endgerät des Benutzers zu einer besuchten Webseite gespeichert werden kann",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Unteroffizier auf Zeit, der sich im 3. Diensthalbjahr befindet"
+          "text": "Unteroffizier auf Zeit, der sich im 3. Diensthalbjahr befindet",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "aus Metall, Sperrholz oder ähnlichem Material hergestelltes Idol für den unter [8] beschriebenen Soldaten, das die Aufschrift »KEKS« trägt"
+          "text": "aus Metall, Sperrholz oder ähnlichem Material hergestelltes Idol für den unter [8] beschriebenen Soldaten, das die Aufschrift »KEKS« trägt",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -6808,21 +7098,30 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "großer Zugang, großer Durchgang; bewegliches Bauteil, mit dem dieser Zugang geöffnet und geschlossen werden kann; Bauwerk, das einen Durchgang umschließt, meist als Bestandteil eines Eigennamens"
+          "text": "großer Zugang, großer Durchgang; bewegliches Bauteil, mit dem dieser Zugang geöffnet und geschlossen werden kann; Bauwerk, das einen Durchgang umschließt, meist als Bestandteil eines Eigennamens",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Trefferzone bei vielen Ballspielarten"
+          "text": "Trefferzone bei vielen Ballspielarten",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "durch den Schiedsrichter bestätigte Tatsache, dass ein Spieler das Spielgerät (Ball, Scheibe, Ring) regelkonform über die Torlinie des unter [2] genannten Tores untergebracht hat"
+          "text": "durch den Schiedsrichter bestätigte Tatsache, dass ein Spieler das Spielgerät (Ball, Scheibe, Ring) regelkonform über die Torlinie des unter [2] genannten Tores untergebracht hat",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein durch eingesteckte Stangen markierten Durchgang"
+          "text": "ein durch eingesteckte Stangen markierten Durchgang",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Narr", "outOfUse": ["dated"] }
+        {
+          "partOfSpeech": "noun",
+          "text": "Narr",
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -6830,38 +7129,46 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Infrastruktur, mit deren Hilfe Informationen oder Gegenstände befördert werden"
+          "text": "Infrastruktur, mit deren Hilfe Informationen oder Gegenstände befördert werden",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Logistikunternehmen (oder früher -Behörden), welche die Post-Infrastruktur betreiben"
+          "text": "Logistikunternehmen (oder früher -Behörden), welche die Post-Infrastruktur betreiben",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "von einem der Unternehmen Zugestelltes oder Befördertes"
+          "text": "von einem der Unternehmen Zugestelltes oder Befördertes",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "per digitaler Datenübertragung gesendete oder erhaltene Mitteilung(en) oder Daten"
+          "text": "per digitaler Datenübertragung gesendete oder erhaltene Mitteilung(en) oder Daten",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Postkutsche",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
         },
-        { "partOfSpeech": "noun", "text": "Postamt" },
+        { "partOfSpeech": "noun", "text": "Postamt", "genders": ["feminine"] },
         {
           "partOfSpeech": "noun",
           "text": "Posten, Teil einer Rechnung",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Beitrag in einer Newsgroup oder anderen sozialen Medien im Internet"
+          "text": "Beitrag in einer Newsgroup oder anderen sozialen Medien im Internet",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "in der Mitte des Spielfelds stehender, die Mannschaft im Angriff führender Spieler"
+          "text": "in der Mitte des Spielfelds stehender, die Mannschaft im Angriff führender Spieler",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -7431,33 +7738,51 @@
     {
       "prompt": "Alter",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "alter Mann" },
         {
           "partOfSpeech": "noun",
-          "text": "alte Person unbestimmten Geschlechts"
+          "text": "alter Mann",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "für den Vater" },
         {
           "partOfSpeech": "noun",
-          "text": "für den Ehemann oder Lebensgefährten"
+          "text": "alte Person unbestimmten Geschlechts",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "für den Vorgesetzten" },
         {
           "partOfSpeech": "noun",
-          "text": "Anrede für einen männlichen Gleichaltrigen"
+          "text": "für den Vater",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "für den Ehemann oder Lebensgefährten",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "für den Vorgesetzten",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Anrede für einen männlichen Gleichaltrigen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "fester Freund (altersunabhängig)",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Dauer der gezählten, gemessenen oder ermittelten Zeitspanne, während welcher eine Sache, ein Gegenstand oder ein Lebewesen existiert"
+          "text": "Dauer der gezählten, gemessenen oder ermittelten Zeitspanne, während welcher eine Sache, ein Gegenstand oder ein Lebewesen existiert",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Bezeichnung für den letzten erreichbaren Lebensabschnitt eines Menschen"
+          "text": "Bezeichnung für den letzten erreichbaren Lebensabschnitt eines Menschen",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -7678,19 +8003,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Gras, das bis 30 Halme mit rispigen Blütenständen bildet, die je 80 bis 100 einblütige Ährchen tragen"
+          "text": "Gras, das bis 30 Halme mit rispigen Blütenständen bildet, die je 80 bis 100 einblütige Ährchen tragen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gattung oder gleichnamige Art dieser Gattung in der Familie Süssgräser"
+          "text": "Gattung oder gleichnamige Art dieser Gattung in der Familie Süssgräser",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "reife getrocknete Samen als Grundnahrungsmittel in vielen Sorten, meist ganze Körner in Wasser gekocht oder in Eintopfgerichten"
+          "text": "reife getrocknete Samen als Grundnahrungsmittel in vielen Sorten, meist ganze Körner in Wasser gekocht oder in Eintopfgerichten",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "junger, leicht beweglicher Zweig eines Baumes oder Strauchs"
+          "text": "junger, leicht beweglicher Zweig eines Baumes oder Strauchs",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -7828,73 +8157,90 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel"
+          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: mit einer Rille versehene Scheibe zum Umlenken eines Seiles"
+          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: mit einer Rille versehene Scheibe zum Umlenken eines Seiles",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: etwas walzenförmig Zusammengerolltes oder -gewickeltes"
+          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: etwas walzenförmig Zusammengerolltes oder -gewickeltes",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: Mangel, eine Maschine, die aus zwei parallelen Walzen im geringen Abstand besteht, von der zumindest eine angetrieben wird; mit Hilfe einer Mangel kann ein Werkstoff gestreckt werden"
+          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: Mangel, eine Maschine, die aus zwei parallelen Walzen im geringen Abstand besteht, von der zumindest eine angetrieben wird; mit Hilfe einer Mangel kann ein Werkstoff gestreckt werden",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: Rad, das weder angetrieben wird, noch Drehmomente überträgt"
+          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: Rad, das weder angetrieben wird, noch Drehmomente überträgt",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: walzenförmiger Anhänger eines Traktors"
+          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: walzenförmiger Anhänger eines Traktors",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: Vorrichtung, auf der die Angelschnur aufgewickelt wird"
+          "text": "drehbares, kreisförmiges Rad oder Walze, zum Beispiel: Vorrichtung, auf der die Angelschnur aufgewickelt wird",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Figur in einem Drama oder der dazugehörige Text"
+          "text": "Figur in einem Drama oder der dazugehörige Text",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "entscheidender oder einflussreicher Faktor, bedeutende Funktion"
+          "text": "entscheidender oder einflussreicher Faktor, bedeutende Funktion",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Menge der Erwartungen an eine Person in einem System (zum Beispiel in der Gesellschaft, der Familie, dem Unternehmen)"
+          "text": "Menge der Erwartungen an eine Person in einem System (zum Beispiel in der Gesellschaft, der Familie, dem Unternehmen)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Übung beim Turnen, bei welcher der Körper um die eigene Quer- oder Längsachse gedreht wird"
+          "text": "Übung beim Turnen, bei welcher der Körper um die eigene Quer- oder Längsachse gedreht wird",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "schachtartige Verbindung von einer höher gelegenen Strecke zu einer daruntergelegenen, durch welche Material von oben nach unten geschüttet werden kann"
+          "text": "schachtartige Verbindung von einer höher gelegenen Strecke zu einer daruntergelegenen, durch welche Material von oben nach unten geschüttet werden kann",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Kunstflugfigur, bei der das Flugzeug sich um die Längsachse dreht"
+          "text": "Kunstflugfigur, bei der das Flugzeug sich um die Längsachse dreht",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Eigenschaft, insbesondere Berechtigungen, eines Benutzers in der IT-Infrastruktur einer Firma (englisch user role)"
+          "text": "Eigenschaft, insbesondere Berechtigungen, eines Benutzers in der IT-Infrastruktur einer Firma (englisch user role)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "festgelegte Aufgabenverteilung der Besatzungsangehörigen eines Schiffes bei bestimmten Tätigkeiten (zum Beispiel Manöverrollen, Notrollen)"
+          "text": "festgelegte Aufgabenverteilung der Besatzungsangehörigen eines Schiffes bei bestimmten Tätigkeiten (zum Beispiel Manöverrollen, Notrollen)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "männliche Hauskatze",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "ein Wässerchen, Pipi",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
         }
       ]
     },
@@ -7977,21 +8323,25 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "jemand, der bei einem bestimmten Geschäft einkauft; der Käufer einer Ware; derjenige, der eine Dienstleistung in Anspruch nimmt; jeder, der für etwas zahlt (auch wenn die Leistung an einen Dritten geht)"
+          "text": "jemand, der bei einem bestimmten Geschäft einkauft; der Käufer einer Ware; derjenige, der eine Dienstleistung in Anspruch nimmt; jeder, der für etwas zahlt (auch wenn die Leistung an einen Dritten geht)",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "eine meist mündliche Botschaft oder Nachricht",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Wissen/Kundschaft über etwas (heute im Sinne von Lehrfach zu einem dazu angegebenen Wissensgebiet)"
+          "text": "Wissen/Kundschaft über etwas (heute im Sinne von Lehrfach zu einem dazu angegebenen Wissensgebiet)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Kreis an Käufern/Abnehmern",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -8106,108 +8456,179 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "künstlich hergestellter länglicher, meist zylindrischer Körper aus Metall oder Holz, oft mit einer Spitze, der vielfachen Verwendungsmöglichkeiten dient"
+          "text": "künstlich hergestellter länglicher, meist zylindrischer Körper aus Metall oder Holz, oft mit einer Spitze, der vielfachen Verwendungsmöglichkeiten dient",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "(dünner) Nagel, (speziell) Nagel ohne Kopf"
+          "text": "(dünner) Nagel, (speziell) Nagel ohne Kopf",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "länglicher, zum Teil spitzer Körper ohne besondere Differenzierung – oft aus Metall"
+          "text": "länglicher, zum Teil spitzer Körper ohne besondere Differenzierung – oft aus Metall",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "dünner, länglicher, spitzer Körper zum Befestigen eines künstlichen Zahnes in einer Zahnwurzel"
+          "text": "dünner, länglicher, spitzer Körper zum Befestigen eines künstlichen Zahnes in einer Zahnwurzel",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Maschinenelement zum Verbinden von Teilen und zum Sichern gegen deren willkürliches Lösen"
+          "text": "Maschinenelement zum Verbinden von Teilen und zum Sichern gegen deren willkürliches Lösen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "länglicher, spitzer Gegenstand natürlichen Ursprungs"
+          "text": "länglicher, spitzer Gegenstand natürlichen Ursprungs",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Stängel von Pflanzen" },
-        { "partOfSpeech": "noun", "text": "Dorn der Pflanzen" },
         {
           "partOfSpeech": "noun",
-          "text": "Stachel eines Tiers, steifes Haar, Zahnstumpf"
+          "text": "Stängel von Pflanzen",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Pfahl, Stamm eines Baumes" },
-        { "partOfSpeech": "noun", "text": "Schreibgerät" },
         {
           "partOfSpeech": "noun",
-          "text": "etwas kleines Geringwertiges, Unbedeutendes"
+          "text": "Dorn der Pflanzen",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Penis" },
-        { "partOfSpeech": "noun", "text": "Junge von kleinem Wuchs" },
-        { "partOfSpeech": "noun", "text": "Kind", "outOfUse": ["regional"] },
-        { "partOfSpeech": "noun", "text": "junger Mann" },
-        { "partOfSpeech": "noun", "text": "Sohn" },
-        { "partOfSpeech": "noun", "text": "(jüngster) Lehrling" },
-        { "partOfSpeech": "noun", "text": "Rekrut" },
-        { "partOfSpeech": "noun", "text": "Unterstufenschüler; Schulanfänger" },
-        { "partOfSpeech": "noun", "text": "Nachhilfeschüler" },
-        { "partOfSpeech": "noun", "text": "Studienreferendar" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Stachel eines Tiers, steifes Haar, Zahnstumpf",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Pfahl, Stamm eines Baumes",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Schreibgerät",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "etwas kleines Geringwertiges, Unbedeutendes",
+          "genders": ["masculine"]
+        },
+        { "partOfSpeech": "noun", "text": "Penis", "genders": ["masculine"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "Junge von kleinem Wuchs",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Kind",
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "junger Mann",
+          "genders": ["masculine"]
+        },
+        { "partOfSpeech": "noun", "text": "Sohn", "genders": ["masculine"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "(jüngster) Lehrling",
+          "genders": ["masculine"]
+        },
+        { "partOfSpeech": "noun", "text": "Rekrut", "genders": ["masculine"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "Unterstufenschüler; Schulanfänger",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Nachhilfeschüler",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Studienreferendar",
+          "genders": ["masculine"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "Einrichtung, Festsetzung, Gründung, Anordnung",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine mit Grundvermögen oder Kapitalien ausgestattete autonome Anstalt, ursprünglich religiösen Charakters, jünger auch für weltliche Gründungen gemeinnütziger Art mit den dazu gehörigen Personen, Gebäuden und Gütern"
+          "text": "eine mit Grundvermögen oder Kapitalien ausgestattete autonome Anstalt, ursprünglich religiösen Charakters, jünger auch für weltliche Gründungen gemeinnütziger Art mit den dazu gehörigen Personen, Gebäuden und Gütern",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "mit gestiftetem Grundbesitz und Vermögen ausgestattete, einem geistlichen Kollegium gehörende, kirchlichen Zwecken dienende Anstalt"
+          "text": "mit gestiftetem Grundbesitz und Vermögen ausgestattete, einem geistlichen Kollegium gehörende, kirchlichen Zwecken dienende Anstalt",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "als \"kirchliche Einrichtung, geistliche Stiftung\") eine geistliche Korporation, ein Kloster, eine Domkirche, Kollegiatkirche, dann auch für ein Bistum oder Erzbistum (Hochstift) allgemein als Verwaltungskörper mit allem Zubehör"
+          "text": "als \"kirchliche Einrichtung, geistliche Stiftung\") eine geistliche Korporation, ein Kloster, eine Domkirche, Kollegiatkirche, dann auch für ein Bistum oder Erzbistum (Hochstift) allgemein als Verwaltungskörper mit allem Zubehör",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Stiftsgebäude, Stiftskirche" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Stiftsgebäude, Stiftskirche",
+          "genders": ["neuter"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "auf eine Stiftung zurückgehende, den Zwecken der Wohltätigkeit dienende (kirchliche) Anstalt für a) den Unterricht, die Erziehung (Stiftsschule) oder b) für die Betreuung notleidender, meist alter Menschen",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gebiet, Landbesitz, der zu einem Bistum oder Erzbistum gehört"
+          "text": "Gebiet, Landbesitz, der zu einem Bistum oder Erzbistum gehört",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Kollegium der Stiftsherren einer Kollegiatkirche, eines Bistums (Domkapitel), Erzbistums"
+          "text": "Kollegium der Stiftsherren einer Kollegiatkirche, eines Bistums (Domkapitel), Erzbistums",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "die Pfründe eines Stifts, besonders der Kanoniker"
+          "text": "die Pfründe eines Stifts, besonders der Kanoniker",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Kanonissinnenstift, freie adlige Damenstift"
+          "text": "Kanonissinnenstift, freie adlige Damenstift",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Bund, Vertrag zwischen zwei Parteien"
+          "text": "Bund, Vertrag zwischen zwei Parteien",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "rechtlicher Fachbegriff in verschiedener Anwendung"
+          "text": "rechtlicher Fachbegriff in verschiedener Anwendung",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Verfügungsrecht der Grundherrschaft über die Besetzung der Güter mit Grundholden, ebenso das Recht, diese abzusetzen; (häufig auch allgemeiner) rechtliches Verhältnis der Partner, das durch solche Verfügung entsteht"
+          "text": "Verfügungsrecht der Grundherrschaft über die Besetzung der Güter mit Grundholden, ebenso das Recht, diese abzusetzen; (häufig auch allgemeiner) rechtliches Verhältnis der Partner, das durch solche Verfügung entsteht",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "der sich aus diesem Rechtsverhältnis ergebende Pachtzins, die Steuer"
+          "text": "der sich aus diesem Rechtsverhältnis ergebende Pachtzins, die Steuer",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Versammlung der Zinsbauern zur Ordnung dieses Verhältnisses und Leistung der Abgaben"
+          "text": "Versammlung der Zinsbauern zur Ordnung dieses Verhältnisses und Leistung der Abgaben",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -8321,14 +8742,20 @@
     {
       "prompt": "Boot",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "kleines Wasserfahrzeug" },
         {
           "partOfSpeech": "noun",
-          "text": "seegehende Einheit einer bestimmten Größenordnung bei der Marine"
+          "text": "kleines Wasserfahrzeug",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "über die Knöchel reichender Lederstiefel"
+          "text": "seegehende Einheit einer bestimmten Größenordnung bei der Marine",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "über die Knöchel reichender Lederstiefel",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -8763,9 +9190,14 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Währung der Europäischen Währungsunion"
+          "text": "Währung der Europäischen Währungsunion",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Europameisterschaft" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Europameisterschaft",
+          "genders": ["feminine"]
+        }
       ]
     },
     {
@@ -8856,15 +9288,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Vorrichtung zum Lenken eines Fahrzeuges"
+          "text": "Vorrichtung zum Lenken eines Fahrzeuges",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "nicht zweckgebundene Abgabe an den Staat"
+          "text": "nicht zweckgebundene Abgabe an den Staat",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Kurzwort für Steuerbehörde, Steuerfahndung"
+          "text": "Kurzwort für Steuerbehörde, Steuerfahndung",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -9288,24 +9723,40 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "jemand, der Ackerbau oder Viehhaltung betreibt"
+          "text": "jemand, der Ackerbau oder Viehhaltung betreibt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "in Ständegesellschaften Angehöriger des Bauernstandes"
+          "text": "in Ständegesellschaften Angehöriger des Bauernstandes",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Mensch mit schlechten Manieren" },
-        { "partOfSpeech": "noun", "text": "schwächste der Schachfiguren" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Mensch mit schlechten Manieren",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "schwächste der Schachfiguren",
+          "genders": ["masculine"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "der Bube oder Unter in verschiedenen Kartenspielen",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Person, die etwas errichtet/baut/herstellt"
+          "text": "Person, die etwas errichtet/baut/herstellt",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Vogelkäfig" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Vogelkäfig",
+          "genders": ["neuter", "masculine"]
+        }
       ]
     },
     {
@@ -9351,15 +9802,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Person mit außergewöhnlichen geistig schöpferischen Fähigkeiten"
+          "text": "Person mit außergewöhnlichen geistig schöpferischen Fähigkeiten",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "außergewöhnliche geistig schöpferische Fähigkeit"
+          "text": "außergewöhnliche geistig schöpferische Fähigkeit",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "die Waffengattung der Ingenieure, das militärische Ingenieurwesen"
+          "text": "die Waffengattung der Ingenieure, das militärische Ingenieurwesen",
+          "genders": ["feminine", "neuter"]
         }
       ]
     },
@@ -9520,12 +9974,14 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "aus Milch (vor allem Kuhmilch) gewonnenes weißes bis gelbliches, streichfähiges Speisefett bestehend aus mindestens 80 % Milchfett und höchstens 16 % Wasser, dem weitere Inhaltsstoffe (zum Beispiel: Kochsalz, amtlich zugelassene [pflanzliche] Farbstoffe) zugesetzt sein können, und das besonders als Brotaufstrich verwendet wird"
+          "text": "aus Milch (vor allem Kuhmilch) gewonnenes weißes bis gelbliches, streichfähiges Speisefett bestehend aus mindestens 80 % Milchfett und höchstens 16 % Wasser, dem weitere Inhaltsstoffe (zum Beispiel: Kochsalz, amtlich zugelassene [pflanzliche] Farbstoffe) zugesetzt sein können, und das besonders als Brotaufstrich verwendet wird",
+          "genders": ["feminine", "masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Scheibe Brot, die (unter anderem) mit einer Schicht Butter bestrichen ist",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
         }
       ]
     },
@@ -9987,15 +10443,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "großer Einschnitt des Meeres ins Festland, Bucht"
+          "text": "großer Einschnitt des Meeres ins Festland, Bucht",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "verschiedene Automodelle der Volkswagen AG"
+          "text": "verschiedene Automodelle der Volkswagen AG",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein Ballspiel auf Rasen, Schlag- und Zielspiel, bei dem es Ziel ist, den Golfball mit einem Schläger auf abgegrenzten Bahnen oder Spielfeldern mit verschiedenen Hindernissen durch möglichst wenig Schläge ins Zielloch zu schlagen"
+          "text": "ein Ballspiel auf Rasen, Schlag- und Zielspiel, bei dem es Ziel ist, den Golfball mit einem Schläger auf abgegrenzten Bahnen oder Spielfeldern mit verschiedenen Hindernissen durch möglichst wenig Schläge ins Zielloch zu schlagen",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -10354,108 +10813,141 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "dasjenige, was verbindet oder verknüpft"
+          "text": "dasjenige, was verbindet oder verknüpft",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "zumeist aus einem bestimmten Gewebe/Stoff bestehendes längeres, schmales, streifenartiges Stück, das verwendet wird als Schmuck/Zierde, zur Verstärkung, zum Zusammenhalten und dergleichen Zwecke"
-        },
-        { "partOfSpeech": "noun", "text": "intime Freundin" },
-        {
-          "partOfSpeech": "noun",
-          "text": "der unter [2] beschriebene Gewebe-/Stoff-Streifen als genormter Gegenstand, auf dem sich eine Einteilung in Zentimetern und Millimetern zum Messen von Längen befindet"
+          "text": "zumeist aus einem bestimmten Gewebe/Stoff bestehendes längeres, schmales, streifenartiges Stück, das verwendet wird als Schmuck/Zierde, zur Verstärkung, zum Zusammenhalten und dergleichen Zwecke",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Baumwolle, Nylon oder Seide bestehender und mit einem bestimmten Farbstoff getränkter Streifen, der in Schreibmaschinen eingelegt zur Anwendung kommt"
+          "text": "intime Freundin",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "der unter [2] beschriebene Gewebe-/Stoff-Streifen (zumeist von weißer Farbe), der über einer Ziellinie gespannt wird"
+          "text": "der unter [2] beschriebene Gewebe-/Stoff-Streifen als genormter Gegenstand, auf dem sich eine Einteilung in Zentimetern und Millimetern zum Messen von Längen befindet",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender Streifen mit magnetisierbarer Beschichtung, auf dem Informationen magnetisch aufgezeichnet und infolgedessen gespeichert werden können"
+          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Baumwolle, Nylon oder Seide bestehender und mit einem bestimmten Farbstoff getränkter Streifen, der in Schreibmaschinen eingelegt zur Anwendung kommt",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender Streifen mit magnetisierbarer Beschichtung, auf dem Informationen magnetisch aufgezeichnet und infolgedessen gespeichert werden können: der (auf einer schmalen Spule aufgewickelte) unter [7] beschriebene Kunststoffstreifen, mithilfe dessen elektroakustische Medien (Schallwellen vor allem in Form von Musik oder Sprache) magnetisch aufgezeichnet und infolgedessen gespeichert werden können"
+          "text": "der unter [2] beschriebene Gewebe-/Stoff-Streifen (zumeist von weißer Farbe), der über einer Ziellinie gespannt wird",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender Streifen mit magnetisierbarer Beschichtung, auf dem Informationen magnetisch aufgezeichnet und infolgedessen gespeichert werden können: der (auf einer schmalen Spule aufgewickelte) unter [7] beschriebene Kunststoffstreifen, mithilfe dessen audiovisuelle Medien (Fernsehsendungen, Filme oder dergleichen) magnetisch aufgezeichnet und infolgedessen gespeichert werden können"
+          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender Streifen mit magnetisierbarer Beschichtung, auf dem Informationen magnetisch aufgezeichnet und infolgedessen gespeichert werden können",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender, endloser, mechanisch bewegter, dickerer Streifen, auf dem Güter befördert werden"
+          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender Streifen mit magnetisierbarer Beschichtung, auf dem Informationen magnetisch aufgezeichnet und infolgedessen gespeichert werden können: der (auf einer schmalen Spule aufgewickelte) unter [7] beschriebene Kunststoffstreifen, mithilfe dessen elektroakustische Medien (Schallwellen vor allem in Form von Musik oder Sprache) magnetisch aufgezeichnet und infolgedessen gespeichert werden können",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender, mechanisch bewegter, dickerer Streifen, auf dem – während der Fließarbeit – bestimmte Werkstücke von einem Arbeitsplatz zum anderen befördert werden"
+          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender Streifen mit magnetisierbarer Beschichtung, auf dem Informationen magnetisch aufgezeichnet und infolgedessen gespeichert werden können: der (auf einer schmalen Spule aufgewickelte) unter [7] beschriebene Kunststoffstreifen, mithilfe dessen audiovisuelle Medien (Fernsehsendungen, Filme oder dergleichen) magnetisch aufgezeichnet und infolgedessen gespeichert werden können",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "dehnbarer Strang des Bindegewebes, der, der Funktion einer Sehne ähnelnd, die beweglichen Teile des Knochensystems verbindet"
+          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender, endloser, mechanisch bewegter, dickerer Streifen, auf dem Güter befördert werden",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eines der Sägeblätter einer Bandsäge"
+          "text": "ein dem unter [2] beschriebenen Gewebe-/Stoff-Streifen ähnelnder, aus Kunststoff bestehender, mechanisch bewegter, dickerer Streifen, auf dem – während der Fließarbeit – bestimmte Werkstücke von einem Arbeitsplatz zum anderen befördert werden",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "(an einer Tür-, Fensterangel oder einem Scharnier) zwei Teile in gleicher Weise fest und beweglich verbindender metallener Beschlag oder Streifen"
+          "text": "dehnbarer Strang des Bindegewebes, der, der Funktion einer Sehne ähnelnd, die beweglichen Teile des Knochensystems verbindet",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "metallener Streifen, der etwas (beispielsweise Baumwollballen, Balken) befestigt und zusammenhält"
+          "text": "eines der Sägeblätter einer Bandsäge",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "kürzerer Verbindungsbalken, Verstrebung"
+          "text": "(an einer Tür-, Fensterangel oder einem Scharnier) zwei Teile in gleicher Weise fest und beweglich verbindender metallener Beschlag oder Streifen",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "hölzerner oder metallener, dünner und breiter Reifen, der das Fass zusammenhält, indem er straff um die Dauben gelegt wird"
+          "text": "metallener Streifen, der etwas (beispielsweise Baumwollballen, Balken) befestigt und zusammenhält",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "über einen Felsstreifen führende Kletterroute"
+          "text": "kürzerer Verbindungsbalken, Verstrebung",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "festgelegter, abgegrenzter Frequenzbereich"
+          "text": "hölzerner oder metallener, dünner und breiter Reifen, der das Fass zusammenhält, indem er straff um die Dauben gelegt wird",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "dasjenige, was festbindet" },
+        {
+          "partOfSpeech": "noun",
+          "text": "über einen Felsstreifen führende Kletterroute",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "festgelegter, abgegrenzter Frequenzbereich",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "dasjenige, was festbindet",
+          "genders": ["neuter"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "zumeist kettenartiges, bandförmiges Gerät, mit dem man jemanden oder etwas festbindet und verschnürt",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
           "text": "aufgezwungene Unfreiheit",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "bindende, enge Beziehung; innere Verbundenheit"
+          "text": "bindende, enge Beziehung; innere Verbundenheit",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "(zumeist größeres) gebundenes Buch"
+          "text": "(zumeist größeres) gebundenes Buch",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "einzelnes Buch, das Teil einer Buchreihe oder eines größeren Werks (Gesamtausgabe) oder gar einer Bibliothekssammlung ist"
+          "text": "einzelnes Buch, das Teil einer Buchreihe oder eines größeren Werks (Gesamtausgabe) oder gar einer Bibliothekssammlung ist",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gruppe von Musikern (besonders im Bereich des Jazz und der Rockmusik)"
+          "text": "Gruppe von Musikern (besonders im Bereich des Jazz und der Rockmusik)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "(zumeist luftgefüllter) Gummischlauch samt Mantel, der als Teil eines Fahrzeugrades die Felge umgibt",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
         }
       ]
     },
@@ -11010,34 +11502,49 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "das Ausmaß, das Viel oder Wenig einer Eigenschaft oder eines Zustandes"
+          "text": "das Ausmaß, das Viel oder Wenig einer Eigenschaft oder eines Zustandes",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Rang" },
+        { "partOfSpeech": "noun", "text": "Rang", "genders": ["masculine"] },
         {
           "partOfSpeech": "noun",
-          "text": "höchste Potenz einer Variablen (im Allgemeinen x), die in einer Gleichung beziehungsweise Funktion auftritt"
-        },
-        {
-          "partOfSpeech": "noun",
-          "text": "traditionelle Maßeinheit für den Größenwert eines ebenen Winkels"
-        },
-        { "partOfSpeech": "noun", "text": "Breiten- oder Längengrad" },
-        { "partOfSpeech": "noun", "text": "akademischer Titel" },
-        {
-          "partOfSpeech": "noun",
-          "text": "allgemeine Maßeinheit für bestimmte Skalen (Kardinalskalen), an der eine physikalische, mathematische oder sonstige Größe, eine messbare Eigenschaft oder ein Zustand bestimmt und mit einem Urmaß, der Einheit, verglichen wird"
+          "text": "höchste Potenz einer Variablen (im Allgemeinen x), die in einer Gleichung beziehungsweise Funktion auftritt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Maßeinheit der Temperatur, zusammen mit einer Messwertskala wie Celsius oder Fahrenheit"
+          "text": "traditionelle Maßeinheit für den Größenwert eines ebenen Winkels",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Maßeinheit für die Winkelmessung; Altgrad"
+          "text": "Breiten- oder Längengrad",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Deutscher Härtegrad, eine Maßeinheit für die Wasserhärte"
+          "text": "akademischer Titel",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "allgemeine Maßeinheit für bestimmte Skalen (Kardinalskalen), an der eine physikalische, mathematische oder sonstige Größe, eine messbare Eigenschaft oder ein Zustand bestimmt und mit einem Urmaß, der Einheit, verglichen wird",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Maßeinheit der Temperatur, zusammen mit einer Messwertskala wie Celsius oder Fahrenheit",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Maßeinheit für die Winkelmessung; Altgrad",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Deutscher Härtegrad, eine Maßeinheit für die Wasserhärte",
+          "genders": ["masculine", "neuter"]
         }
       ]
     },
@@ -11427,17 +11934,24 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "etwas (eine Maßnahme, Gegenstand, Stoff und so weiter) mit einem bestimmten Zweck/einer gewissen Funktion, um etwas zu erreichen oder zu erzielen"
+          "text": "etwas (eine Maßnahme, Gegenstand, Stoff und so weiter) mit einem bestimmten Zweck/einer gewissen Funktion, um etwas zu erreichen oder zu erzielen",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Geldmittel oder andere Werte" },
         {
           "partOfSpeech": "noun",
-          "text": "in der Mitte, im Durchschnitt liegender Wert"
+          "text": "Geldmittel oder andere Werte",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "in der Mitte, im Durchschnitt liegender Wert",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Schriftgrad mit 14 Punkt",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -11959,11 +12473,13 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Handlung oder Unterlassung, mit der man jemand anderem uneigennützig einen Dienst erweist; etwas, was man nur einem anderen zuliebe tut, um ihn zu unterstützen"
+          "text": "Handlung oder Unterlassung, mit der man jemand anderem uneigennützig einen Dienst erweist; etwas, was man nur einem anderen zuliebe tut, um ihn zu unterstützen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "von Zuneigung und Sympathie oder von Billigung getragene positive Einstellung jemandem oder etwas gegenüber"
+          "text": "von Zuneigung und Sympathie oder von Billigung getragene positive Einstellung jemandem oder etwas gegenüber",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -12147,25 +12663,30 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Person, die etwas leitet beziehungsweise als verantwortlicher Vorgesetzter in leitender Position steht"
+          "text": "Person, die etwas leitet beziehungsweise als verantwortlicher Vorgesetzter in leitender Position steht",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "eine Jugend- und Sportgruppe leitende, jedoch (pädagogisch) nicht zwingend professionell geschulte Person",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Stoff, der Energie (zumeist in Form von elektrischen Strom, Wärme, Licht, Schall) leitet, durchlässt, weiterführt"
+          "text": "Stoff, der Energie (zumeist in Form von elektrischen Strom, Wärme, Licht, Schall) leitet, durchlässt, weiterführt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "aus zwei über Sprossen oder Stufen verbundenen Längsstangen (Holmen) bestehendes Gerät, mit Hilfe dessen eine Person zu etwas hinauf- beziehungsweise von etwas hinabsteigen kann"
+          "text": "aus zwei über Sprossen oder Stufen verbundenen Längsstangen (Holmen) bestehendes Gerät, mit Hilfe dessen eine Person zu etwas hinauf- beziehungsweise von etwas hinabsteigen kann",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Deutschland Masche an gestrickten oder gewirkten textilen Waren, vor allem Strümpfen, die sich gelöst hat und die Reihen abwärts- oder aufwärtsgleitet",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -12291,16 +12812,19 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "süßliche, orangefarbene Zitrusfrucht (Citrus sinensis)"
+          "text": "süßliche, orangefarbene Zitrusfrucht (Citrus sinensis)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "bittere, aus Pampelmuse und Mandarine hybridisierte Zitrusfrucht (Citrus × aurantium)",
-          "outOfUse": ["rare"]
+          "outOfUse": ["rare"],
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Name eines Abschnitts (zwischen Rot und Gelb) im sichtbaren Bereich (Licht) des Spektrums der elektromagnetischen Wellen, Malfarbe, Streichfarbe"
+          "text": "Name eines Abschnitts (zwischen Rot und Gelb) im sichtbaren Bereich (Licht) des Spektrums der elektromagnetischen Wellen, Malfarbe, Streichfarbe",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -12358,58 +12882,86 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Art und Weise eines Menschen oder Tieres zu gehen"
+          "text": "Art und Weise eines Menschen oder Tieres zu gehen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Zurücklegen eines (bestimmten) Weges"
+          "text": "Zurücklegen eines (bestimmten) Weges",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Erledigung einer bestimmten Besorgung, für die ein Weg zurückgelegt werden muss"
+          "text": "Erledigung einer bestimmten Besorgung, für die ein Weg zurückgelegt werden muss",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "lang gezogener Verbindungsraum in Gebäuden, in Tierbehausungen oder im Bergbau"
+          "text": "lang gezogener Verbindungsraum in Gebäuden, in Tierbehausungen oder im Bergbau",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "freier Raum zwischen Sitzreihen (in Kirche, Kino, Stadion, Theater, Zug)"
+          "text": "freier Raum zwischen Sitzreihen (in Kirche, Kino, Stadion, Theater, Zug)",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Hausflur",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "enge Gasse",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "beständiges Laufen, Betrieb einer Maschine oder eines Apparates"
+          "text": "beständiges Laufen, Betrieb einer Maschine oder eines Apparates",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Ablauf oder Verlauf einer Handlung"
-        },
-        { "partOfSpeech": "noun", "text": "Schaltstufe eines Getriebes" },
-        {
-          "partOfSpeech": "noun",
-          "text": "einzelnes Gericht einer Speisenfolge"
+          "text": "Ablauf oder Verlauf einer Handlung",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Abschnitt eines mehrteiligen Duells oder Zweikampfes"
+          "text": "Schaltstufe eines Getriebes",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Verbindung zwischen Organen" },
         {
           "partOfSpeech": "noun",
-          "text": "Füllung einer Spalte innerhalb eines Gesteinskörpers"
+          "text": "einzelnes Gericht einer Speisenfolge",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "eine kriminelle Vereinigung" },
-        { "partOfSpeech": "noun", "text": "Gruppe von Hafenarbeitern" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Abschnitt eines mehrteiligen Duells oder Zweikampfes",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Verbindung zwischen Organen",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Füllung einer Spalte innerhalb eines Gesteinskörpers",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "eine kriminelle Vereinigung",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Gruppe von Hafenarbeitern",
+          "genders": ["feminine"]
+        }
       ]
     },
     {
@@ -12524,22 +13076,34 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Einheit, in der etwas gemessen wird"
+          "text": "Einheit, in der etwas gemessen wird",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "genormter Gegenstand, mit oder an dem etwas gemessen wird; auch eine Norm im übertragenen Sinne, zum Beispiel für Moral"
+          "text": "genormter Gegenstand, mit oder an dem etwas gemessen wird; auch eine Norm im übertragenen Sinne, zum Beispiel für Moral",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "gemessene Größe; auch in übertragenem Sinne für die Kurven einer Frau"
+          "text": "gemessene Größe; auch in übertragenem Sinne für die Kurven einer Frau",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Abstufung einer Intensität" },
-        { "partOfSpeech": "noun", "text": "ein Liter Flüssigkeit" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Abstufung einer Intensität",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "ein Liter Flüssigkeit",
+          "genders": ["feminine"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "ein Liter frisch gezapftes bayerisches Bier im Glaskrug oder Steinkrug (ohne Angabe des Inhalts)",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -12592,12 +13156,14 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Berufsbezeichnung für eine (männliche) Person, die Speisen zubereitet"
+          "text": "Berufsbezeichnung für eine (männliche) Person, die Speisen zubereitet",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "zu Brei Gekochtes",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
         }
       ]
     },
@@ -13040,23 +13606,28 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "unzureichende Menge oder unzureichendes Ausmaß von etwas"
+          "text": "unzureichende Menge oder unzureichendes Ausmaß von etwas",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Fehler, Unvollkommenheit bei einer Sache"
+          "text": "Fehler, Unvollkommenheit bei einer Sache",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Fehler beziehungsweise das Fehlen von zugesicherten Eigenschaften einer Sache oder eines Rechts"
+          "text": "Fehler beziehungsweise das Fehlen von zugesicherten Eigenschaften einer Sache oder eines Rechts",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gerät mit zwei oder mehr Rollen zum Flachwalzen von etwas, zum Auswringen nasser Wäsche"
+          "text": "Gerät mit zwei oder mehr Rollen zum Flachwalzen von etwas, zum Auswringen nasser Wäsche",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Maschine mit einer Rolle und einer Anpressmulde zum thermischen Glätten"
+          "text": "Maschine mit einer Rolle und einer Anpressmulde zum thermischen Glätten",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -13349,18 +13920,25 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "zum leichten Aufstellen und Abbauen gedachte Konstruktion aus stabilen Stangen und Stoff- oder Kunststoffbahnen als vorübergehende Behausung"
+          "text": "zum leichten Aufstellen und Abbauen gedachte Konstruktion aus stabilen Stangen und Stoff- oder Kunststoffbahnen als vorübergehende Behausung",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Himmelszelt" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Himmelszelt",
+          "genders": ["neuter"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "Passgang (vor allem bei Pferden)",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "flacher Kuchen",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
         }
       ]
     },
@@ -13494,51 +14072,78 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "frühzeitliche/mittelalterliche Platte zum Schutz des eigenen Körpers im Kampf (oft versehen mit dem Erkennungswappen des jeweiligen Schildträgers; hieraus ist die Bedeutung des \"Schild(e)s als Informationsträger\" (siehe unten) entstanden)"
-        },
-        { "partOfSpeech": "noun", "text": "Schutzplatte an Geschützen" },
-        {
-          "partOfSpeech": "noun",
-          "text": "Energiebarriere, häufig Bestandteil von Science-Fiction"
+          "text": "frühzeitliche/mittelalterliche Platte zum Schutz des eigenen Körpers im Kampf (oft versehen mit dem Erkennungswappen des jeweiligen Schildträgers; hieraus ist die Bedeutung des \"Schild(e)s als Informationsträger\" (siehe unten) entstanden)",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "zentraler – manchmal auch einziger – Teil eines Wappens"
+          "text": "Schutzplatte an Geschützen",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "großes, tektonisch stabiles Gebiet innerhalb eines Kontinents"
+          "text": "Energiebarriere, häufig Bestandteil von Science-Fiction",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "das Sternbild Scutum in der Nähe des Himmelsäquators"
+          "text": "zentraler – manchmal auch einziger – Teil eines Wappens",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "länglicher Schirm an manchen Kappen oder Mützen"
+          "text": "großes, tektonisch stabiles Gebiet innerhalb eines Kontinents",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "rundes, mit Hartmetallzähnen ausgerüstetes Schneidwerkzeug, das an der Tunnelbrust vorwärts geschoben wird und einen Tunnel in den Berg fräst"
-        },
-        { "partOfSpeech": "noun", "text": "Räumgerät eines Schneepflugs" },
-        {
-          "partOfSpeech": "noun",
-          "text": "Panzerplatte an Krebsen, Insekten und Schildkröten"
-        },
-        { "partOfSpeech": "noun", "text": "die Schulter bei Rind und Schwein" },
-        {
-          "partOfSpeech": "noun",
-          "text": "das auffällige Brustgefieder am männlichen Auerhahn und Birkhahn und die Hinterbrust der männlichen Feldhühner"
-        },
-        { "partOfSpeech": "noun", "text": "das verdickte Blatt des Keilers" },
-        {
-          "partOfSpeech": "noun",
-          "text": "eine Schutzmaßnahme, siehe Apologetik"
+          "text": "das Sternbild Scutum in der Nähe des Himmelsäquators",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "beschriftete Platte zu Informationszwecken; Hinweis"
+          "text": "länglicher Schirm an manchen Kappen oder Mützen",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "rundes, mit Hartmetallzähnen ausgerüstetes Schneidwerkzeug, das an der Tunnelbrust vorwärts geschoben wird und einen Tunnel in den Berg fräst",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Räumgerät eines Schneepflugs",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Panzerplatte an Krebsen, Insekten und Schildkröten",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "die Schulter bei Rind und Schwein",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "das auffällige Brustgefieder am männlichen Auerhahn und Birkhahn und die Hinterbrust der männlichen Feldhühner",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "das verdickte Blatt des Keilers",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "eine Schutzmaßnahme, siehe Apologetik",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "beschriftete Platte zu Informationszwecken; Hinweis",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -13629,14 +14234,27 @@
     {
       "prompt": "Bord",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Bücherbrett" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Bücherbrett",
+          "genders": ["neuter"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "Abhang, Rand",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "[Schiffs-]Rand" },
-        { "partOfSpeech": "noun", "text": "Schiff, Luftfahrzeug" }
+        {
+          "partOfSpeech": "noun",
+          "text": "[Schiffs-]Rand",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Schiff, Luftfahrzeug",
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -13683,13 +14301,19 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "gepflegte, meist kurz geschorene Grasfläche"
+          "text": "gepflegte, meist kurz geschorene Grasfläche",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Schutzzone in der Video- beziehungsweise Tontechnik"
+          "text": "Schutzzone in der Video- beziehungsweise Tontechnik",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "sehr schnelles Fahren" }
+        {
+          "partOfSpeech": "noun",
+          "text": "sehr schnelles Fahren",
+          "genders": ["neuter"]
+        }
       ]
     },
     {
@@ -13767,15 +14391,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Menge einer bestimmten Substanz in einem Gemisch"
+          "text": "Menge einer bestimmten Substanz in einem Gemisch",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "der ideelle Wert, der geistige beziehungsweise gedankliche Inhalt eines kreativen Werkes"
+          "text": "der ideelle Wert, der geistige beziehungsweise gedankliche Inhalt eines kreativen Werkes",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Geldbetrag, welcher auf Grund von Anwesenheit und verrichteter Dienste regelmäßig an Beamte oder Angestellte bezahlt wird"
+          "text": "Geldbetrag, welcher auf Grund von Anwesenheit und verrichteter Dienste regelmäßig an Beamte oder Angestellte bezahlt wird",
+          "genders": ["neuter", "masculine"]
         }
       ]
     },
@@ -13991,18 +14618,25 @@
     {
       "prompt": "Mode",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Brauch, Gewohnheit, Sitte" },
         {
           "partOfSpeech": "noun",
-          "text": "Lebensstil, der von einem Großteil der Mitmenschen in einem eng abgegrenzten Zeitraum als vorbildlich, schick oder „in“ empfunden wird und einem ständigen Wandlungsprozess unterliegt"
+          "text": "Brauch, Gewohnheit, Sitte",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Art und Weise, sich zu kleiden oder sich zu frisieren, die einem gerade vorherrschenden bevorzugten Geschmack oder den vorherrschenden Überzeugungen entspricht (vergleiche [2])"
+          "text": "Lebensstil, der von einem Großteil der Mitmenschen in einem eng abgegrenzten Zeitraum als vorbildlich, schick oder „in“ empfunden wird und einem ständigen Wandlungsprozess unterliegt",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Beschreibung bestimmter zeitlich stationärer Eigenschaften einer Welle"
+          "text": "Art und Weise, sich zu kleiden oder sich zu frisieren, die einem gerade vorherrschenden bevorzugten Geschmack oder den vorherrschenden Überzeugungen entspricht (vergleiche [2])",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Beschreibung bestimmter zeitlich stationärer Eigenschaften einer Welle",
+          "genders": ["masculine", "feminine"]
         }
       ]
     },
@@ -14287,19 +14921,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "härtester, aus Kohlenstoff bestehender Kristall mit starker Lichtbrechung, Mineral, Edelstein, Heilstein"
+          "text": "härtester, aus Kohlenstoff bestehender Kristall mit starker Lichtbrechung, Mineral, Edelstein, Heilstein",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Markierung auf den Banden eines Billardtisches (Poolbillard, Carambolage), die das Bandenspiel erleichtern"
+          "text": "Markierung auf den Banden eines Billardtisches (Poolbillard, Carambolage), die das Bandenspiel erleichtern",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Nadel zum Abtasten von etwas, die mit einer diamantenen Spitze versehen ist"
+          "text": "Nadel zum Abtasten von etwas, die mit einer diamantenen Spitze versehen ist",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Schriftgrad mit einer Kegelhöhe von vier Didot-Punkten"
+          "text": "Schriftgrad mit einer Kegelhöhe von vier Didot-Punkten",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -14365,13 +15003,19 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "ein Teil von etwas durch vier geteiltem; 25 Prozent (%) von etwas"
+          "text": "ein Teil von etwas durch vier geteiltem; 25 Prozent (%) von etwas",
+          "genders": ["neuter", "masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine Wohngegend, ein Quartier; ein Häuserblock"
+          "text": "eine Wohngegend, ein Quartier; ein Häuserblock",
+          "genders": ["neuter", "masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Viertelnote" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Viertelnote",
+          "genders": ["feminine"]
+        }
       ]
     },
     {
@@ -15371,16 +16015,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "geordnete Menge der in einer Schriftsprache verwendeten Buchstaben"
+          "text": "geordnete Menge der in einer Schriftsprache verwendeten Buchstaben",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine endliche, nichtleere Menge von unterscheidbaren Symbolen (Zeichen) als Voraussetzung einer formalen Sprache"
+          "text": "eine endliche, nichtleere Menge von unterscheidbaren Symbolen (Zeichen) als Voraussetzung einer formalen Sprache",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "eine Folge von 23 Druckbogen" },
         {
           "partOfSpeech": "noun",
-          "text": "(männliche) Person, die lesen und schreiben kann"
+          "text": "eine Folge von 23 Druckbogen",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "(männliche) Person, die lesen und schreiben kann",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -16112,17 +16763,20 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "das Reinigen (von Geschirr) mit Wasser sowie meist mit Reinigungsmitteln"
+          "text": "das Reinigen (von Geschirr) mit Wasser sowie meist mit Reinigungsmitteln",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Geschirr, das zu spülen ist beziehungsweise bereits gespült wurde",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Becken (in einer Spüle), in dem das Geschirr gespült wird",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -17006,45 +17660,66 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "hohes, rundes Gefäß, zumeist in Form eines Zylinders oder Kegelstumpfes, das mit einem beweglichen Henkel versehen ist und zur Aufbewahrung und/oder zum Transport, besonders von Flüssigkeiten, dient"
+          "text": "hohes, rundes Gefäß, zumeist in Form eines Zylinders oder Kegelstumpfes, das mit einem beweglichen Henkel versehen ist und zur Aufbewahrung und/oder zum Transport, besonders von Flüssigkeiten, dient",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Volumenmaß für Flüssigkeiten von unterschiedlicher Größe, das zumeist als Schankmaß vor allem für Wein verwendet wurde",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine der Vorrichtungen zum Schürfen (Schürfkübel), die sich an einem Eimerbagger befindet"
+          "text": "eine der Vorrichtungen zum Schürfen (Schürfkübel), die sich an einem Eimerbagger befindet",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Filzhut oder eine ähnliche Kopfbedeckung, der senkrecht über den Kopf gestülpt ist"
+          "text": "Filzhut oder eine ähnliche Kopfbedeckung, der senkrecht über den Kopf gestülpt ist",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Stiefel" },
-        { "partOfSpeech": "noun", "text": "Bierkrug, der einen Liter fasst" },
+        { "partOfSpeech": "noun", "text": "Stiefel", "genders": ["masculine"] },
         {
           "partOfSpeech": "noun",
-          "text": "kelchartiges Trinkgefäß mit Fuß (und Deckel); 0,5-Liter-Glas"
+          "text": "Bierkrug, der einen Liter fasst",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "(altes oder nicht zuverlässiges) Fahrzeug (Auto, Flugzeug, Schiff oder dergleichen)"
+          "text": "kelchartiges Trinkgefäß mit Fuß (und Deckel); 0,5-Liter-Glas",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Aborttrichter; Abort" },
         {
           "partOfSpeech": "noun",
-          "text": "dumme, einfältige (bisweilen auch sonderliche) Person"
+          "text": "(altes oder nicht zuverlässiges) Fahrzeug (Auto, Flugzeug, Schiff oder dergleichen)",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "hässliches Mädchen" },
         {
           "partOfSpeech": "noun",
-          "text": "Unternehmung oder dergleichen, die (unerwarteterweise) enttäuschend, negativ, schlecht ausgeht"
+          "text": "Aborttrichter; Abort",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "dumme, einfältige (bisweilen auch sonderliche) Person",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "hässliches Mädchen",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Unternehmung oder dergleichen, die (unerwarteterweise) enttäuschend, negativ, schlecht ausgeht",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "feine, leicht verfliegende Asche, die noch glüht",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -17220,15 +17895,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Anerkennung von Leistungen oder Verhaltensweisen durch sprachliche oder körpersprachliche Ausdrucksmittel"
+          "text": "Anerkennung von Leistungen oder Verhaltensweisen durch sprachliche oder körpersprachliche Ausdrucksmittel",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Ball, der hoch über einen Gegenspieler, der nahe am Netz ist, gespielt wird"
+          "text": "Ball, der hoch über einen Gegenspieler, der nahe am Netz ist, gespielt wird",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Schmetterball, der nur angetäuscht ist"
+          "text": "Schmetterball, der nur angetäuscht ist",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -18491,13 +19169,20 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "gesundheitsschädliche oder potenziell tödliche Substanz"
+          "text": "gesundheitsschädliche oder potenziell tödliche Substanz",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Geschenk", "outOfUse": ["dated"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "Geschenk",
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "ein meist durch Ärger mit einer anderen Person verursachtes negatives Gefühl",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         }
       ]
     },
@@ -18810,28 +19495,34 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "plötzliche, massive, seelische oder nervliche Erschütterung"
+          "text": "plötzliche, massive, seelische oder nervliche Erschütterung",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "akutes Versagen des Kreislaufsystems"
+          "text": "akutes Versagen des Kreislaufsystems",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "abrupte, sich fortpflanzende Änderung von Zustandsgrößen"
+          "text": "abrupte, sich fortpflanzende Änderung von Zustandsgrößen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine exogen erzeugte Veränderung von Größen"
+          "text": "eine exogen erzeugte Veränderung von Größen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein altes Zählmaß, das 60 Stück entsprach"
+          "text": "ein altes Zählmaß, das 60 Stück entsprach",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
           "text": "eine große Zahl",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         }
       ]
     },
@@ -19783,8 +20474,16 @@
     {
       "prompt": "Laster",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "eine schlechte Angewohnheit" },
-        { "partOfSpeech": "noun", "text": "Lastkraftwagen" }
+        {
+          "partOfSpeech": "noun",
+          "text": "eine schlechte Angewohnheit",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Lastkraftwagen",
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -20348,17 +21047,20 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Raum zwischen Hauseingang und Treppenhaus oder zwischen Haustür und Wohnbereich"
+          "text": "Raum zwischen Hauseingang und Treppenhaus oder zwischen Haustür und Wohnbereich",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "langer Gang in öffentlichen Gebäuden, von denen die einzelnen Dienstzimmer abgehen"
+          "text": "langer Gang in öffentlichen Gebäuden, von denen die einzelnen Dienstzimmer abgehen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Fläche, die landwirtschaftlich genutzt wird"
+          "text": "Fläche, die landwirtschaftlich genutzt wird",
+          "genders": ["feminine"]
         },
-        { "partOfSpeech": "noun", "text": "Feldmark" }
+        { "partOfSpeech": "noun", "text": "Feldmark", "genders": ["feminine"] }
       ]
     },
     {
@@ -20869,9 +21571,14 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "in Fakultäten gegliederte, wissenschaftliche Bildungsstätte und Forschungseinrichtung"
+          "text": "in Fakultäten gegliederte, wissenschaftliche Bildungsstätte und Forschungseinrichtung",
+          "genders": ["feminine"]
         },
-        { "partOfSpeech": "noun", "text": "einheitliche Färbung" }
+        {
+          "partOfSpeech": "noun",
+          "text": "einheitliche Färbung",
+          "genders": ["neuter"]
+        }
       ]
     },
     {
@@ -20892,27 +21599,33 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "eine von mehreren Möglichkeiten oder eine Ausweichsmöglichkeit (siehe auch ausweichen)"
+          "text": "eine von mehreren Möglichkeiten oder eine Ausweichsmöglichkeit (siehe auch ausweichen)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Wahlmöglichkeit zwischen zwei einander ausschließenden Optionen (ursprüngliche Bedeutung; nur so im zugrunde liegenden lateinischen Wort alter)"
+          "text": "Wahlmöglichkeit zwischen zwei einander ausschließenden Optionen (ursprüngliche Bedeutung; nur so im zugrunde liegenden lateinischen Wort alter)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Aussage, bei der zwei Aussagesätze durch ein inklusives oder verbunden sind und die genau dann wahr ist, wenn zumindest einer davon wahr ist"
+          "text": "Aussage, bei der zwei Aussagesätze durch ein inklusives oder verbunden sind und die genau dann wahr ist, wenn zumindest einer davon wahr ist",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gruppierung mit einem politischen Ziel jenseits der etablierten bürgerlichen Parteien mit ökologischem und bürgerrechtlichem Schwerpunkt, z. B. GAL"
+          "text": "Gruppierung mit einem politischen Ziel jenseits der etablierten bürgerlichen Parteien mit ökologischem und bürgerrechtlichem Schwerpunkt, z. B. GAL",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "weibliche Person, die nicht den herkömmlichen Weg geht, sondern einen alternativen Lebensplan verfolgt, der alternativen Szene zugehört"
+          "text": "weibliche Person, die nicht den herkömmlichen Weg geht, sondern einen alternativen Lebensplan verfolgt, der alternativen Szene zugehört",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Sammelbezeichnung für Musikgruppen und Musikformen abseits des Mainstreams"
+          "text": "Sammelbezeichnung für Musikgruppen und Musikformen abseits des Mainstreams",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -22136,15 +22849,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Maßeinheit für den Druck; 1 bar = 10⁵ N/m² = 10⁵ Pa"
+          "text": "Maßeinheit für den Druck; 1 bar = 10⁵ N/m² = 10⁵ Pa",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Räumlichkeit zum Ausschank und zur Einnahme von Getränken, der Ausschanktisch"
+          "text": "Räumlichkeit zum Ausschank und zur Einnahme von Getränken, der Ausschanktisch",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Schrank oder ein schrankartiges Möbelstück zur Aufbewahrung von Getränken, Gläsern und Zubehör zum Getränkeausschank und Mixen von Getränken"
+          "text": "Schrank oder ein schrankartiges Möbelstück zur Aufbewahrung von Getränken, Gläsern und Zubehör zum Getränkeausschank und Mixen von Getränken",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -22459,33 +23175,43 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Sohn der Schwester oder des Bruders, im weiteren Sinne auch des Schwagers oder der Schwägerin"
+          "text": "Sohn der Schwester oder des Bruders, im weiteren Sinne auch des Schwagers oder der Schwägerin",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Sohn der Cousine oder des Cousins" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Sohn der Cousine oder des Cousins",
+          "genders": ["masculine"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "Sohn des Bruders eines Elternteils oder der Schwester eines Elternteils",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Tochter des Bruders oder der Schwester sowie des Schwagers oder der Schwägerin",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Tochter des Sohnes oder der Tochter",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "ein kleines, schädliches Insekt, das sich von Pflanzensaft ernährt",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Pflanzenkrankheit, bei der Pilze die befallene Pflanzenteile (Blätter, Stängel, Knospen und Früchte) mit einem zumeist weißen Belag bedecken",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -22865,20 +23591,28 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "die ganze (und je nach Definition natürliche) Zahl vor der Eins; die Kardinalität der leeren Menge"
+          "text": "die ganze (und je nach Definition natürliche) Zahl vor der Eins; die Kardinalität der leeren Menge",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "die Ziffer Null (0 – in Fremdsprachen auch: ٠, 零, 〇)"
+          "text": "die Ziffer Null (0 – in Fremdsprachen auch: ٠, 零, 〇)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "kurz für Nullpunkt (etwa bei einem Thermometer)"
+          "text": "kurz für Nullpunkt (etwa bei einem Thermometer)",
+          "genders": ["feminine"]
         },
-        { "partOfSpeech": "noun", "text": "eine inkompetente Person" },
         {
           "partOfSpeech": "noun",
-          "text": "Spiel, bei dem man keine Punkte machen darf"
+          "text": "eine inkompetente Person",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Spiel, bei dem man keine Punkte machen darf",
+          "genders": ["masculine", "neuter"]
         }
       ]
     },
@@ -23064,11 +23798,13 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "meist gegen Zahlung von Zinsen zur Verfügung gestelltes fremdes Kapital"
+          "text": "meist gegen Zahlung von Zinsen zur Verfügung gestelltes fremdes Kapital",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Konto- oder Habenseite, auf der das Guthaben verzeichnet ist"
+          "text": "Konto- oder Habenseite, auf der das Guthaben verzeichnet ist",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -24120,11 +24856,13 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "eine Erkältungskrankheit, wo man oft kräftig husten muss"
+          "text": "eine Erkältungskrankheit, wo man oft kräftig husten muss",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "wiederkehrendes ruckartiges Ausstoßen von Luft aus der Lunge"
+          "text": "wiederkehrendes ruckartiges Ausstoßen von Luft aus der Lunge",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -24298,17 +25036,20 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "einjähriges Gras mit ährigem Blütenstand, der mehrblütige Ährchen trägt"
+          "text": "einjähriges Gras mit ährigem Blütenstand, der mehrblütige Ährchen trägt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine Gattung oder eine umgangssprachlich gleichnamige Unterart dieser Gattung in der Familie Süßgräser"
+          "text": "eine Gattung oder eine umgangssprachlich gleichnamige Unterart dieser Gattung in der Familie Süßgräser",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "reife trockene Samen der Unterart, meist zu Mehl vermahlen, vor allem für Backwaren"
+          "text": "reife trockene Samen der Unterart, meist zu Mehl vermahlen, vor allem für Backwaren",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Weizenbier" }
+        { "partOfSpeech": "noun", "text": "Weizenbier", "genders": ["neuter"] }
       ]
     },
     {
@@ -24663,15 +25404,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Freizeithose aus blauem Baumwollstoff mit Nieten, saloppe Hose; Bluejeans"
+          "text": "Freizeithose aus blauem Baumwollstoff mit Nieten, saloppe Hose; Bluejeans",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "strapazierfähiges und haltbares Gewebe aus Baumwolle in Köperbindung, das zu Jeansbekleidung verarbeitet wird"
+          "text": "strapazierfähiges und haltbares Gewebe aus Baumwolle in Köperbindung, das zu Jeansbekleidung verarbeitet wird",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "verwaschenes Blau, das dem Farbton der Bluejeans entspricht"
+          "text": "verwaschenes Blau, das dem Farbton der Bluejeans entspricht",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -24832,16 +25576,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Besitz eines Verstorbenen, der an eine lebende Person übertragen werden kann"
-        },
-        { "partOfSpeech": "noun", "text": "Nachwirkungen einer Epoche" },
-        {
-          "partOfSpeech": "noun",
-          "text": "vom Abgelösten hinterlassene Situation, mit der sich ein Nachfolger befassen muss"
+          "text": "Besitz eines Verstorbenen, der an eine lebende Person übertragen werden kann",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Person, der die Güter von Verstorbenen zufallen"
+          "text": "Nachwirkungen einer Epoche",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "vom Abgelösten hinterlassene Situation, mit der sich ein Nachfolger befassen muss",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Person, der die Güter von Verstorbenen zufallen",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -25164,14 +25915,20 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "kleine, kompakte Menge Flüssigkeit; flüssiger Körper mit geschlossener Phasengrenzfläche"
+          "text": "kleine, kompakte Menge Flüssigkeit; flüssiger Körper mit geschlossener Phasengrenzfläche",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "flüssige Medizin, die zur Anwendung auf die zu behandelnde Stelle geträufelt wird"
+          "text": "flüssige Medizin, die zur Anwendung auf die zu behandelnde Stelle geträufelt wird",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Wein" },
-        { "partOfSpeech": "noun", "text": "das Fallen von Tropfen" }
+        { "partOfSpeech": "noun", "text": "Wein", "genders": ["masculine"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "das Fallen von Tropfen",
+          "genders": ["neuter"]
+        }
       ]
     },
     {
@@ -25319,19 +26076,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "an den Schlagadern (Arterien) fühlbare Druckwelle, welche in der Systole durch die Auswurfarbeit des Herzens entsteht"
+          "text": "an den Schlagadern (Arterien) fühlbare Druckwelle, welche in der Systole durch die Auswurfarbeit des Herzens entsteht",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Stelle am Handgelenk, wo man die Druckwelle des Herzschlags fühlen kann"
+          "text": "Stelle am Handgelenk, wo man die Druckwelle des Herzschlags fühlen kann",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine periodische Folge von Impulsen"
+          "text": "eine periodische Folge von Impulsen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Brei aus Getreide, der im alten Rom als Grundnahrungsmittel diente"
+          "text": "Brei aus Getreide, der im alten Rom als Grundnahrungsmittel diente",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -26115,32 +26876,51 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "längliches Gerät für den Fischfang"
+          "text": "längliches Gerät für den Fischfang",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "zumeist metallener Stift, der, in einen Griffpunkt gelegt, eine stabile Drehbewegung ermöglicht"
+          "text": "zumeist metallener Stift, der, in einen Griffpunkt gelegt, eine stabile Drehbewegung ermöglicht",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Bezeichnung für die durch das Heft gehende Verlängerung der Klinge der meisten Handwerkzeuge und vieler Blankwaffen"
+          "text": "Bezeichnung für die durch das Heft gehende Verlängerung der Klinge der meisten Handwerkzeuge und vieler Blankwaffen",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "der Stachel von Insekten, insbesondere Bienen, Wespen und Hornissen"
+          "text": "der Stachel von Insekten, insbesondere Bienen, Wespen und Hornissen",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Angelrute", "outOfUse": ["dated"] },
-        { "partOfSpeech": "noun", "text": "Türangel", "outOfUse": ["dated"] }
+        {
+          "partOfSpeech": "noun",
+          "text": "Angelrute",
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Türangel",
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
+        }
       ]
     },
     {
       "prompt": "Tun",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Tat oder Tätigkeit" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Tat oder Tätigkeit",
+          "genders": ["neuter"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "großer und schneller, als Speisefisch beliebter Meeresfisch; Thunnus",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
         }
       ]
     },
@@ -27655,22 +28435,30 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Gruppierung von Beteiligungen am gleichen Objekt, die verschiedenen Eigentümern gehören"
+          "text": "Gruppierung von Beteiligungen am gleichen Objekt, die verschiedenen Eigentümern gehören",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Kartell zur Verteilung von Gewinnen"
+          "text": "Kartell zur Verteilung von Gewinnen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "den Preis und Verkehr betreffende Vereinbarungen zwischen Verkehrsgesellschaften"
+          "text": "den Preis und Verkehr betreffende Vereinbarungen zwischen Verkehrsgesellschaften",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Zusammenschluss, Vereinigung" },
         {
           "partOfSpeech": "noun",
-          "text": "ein mit meist klarem und mit Chlor versetzten Wasser gefülltes Becken, welches dazu gedacht ist darin zu schwimmen"
+          "text": "Zusammenschluss, Vereinigung",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Poolbillard" }
+        {
+          "partOfSpeech": "noun",
+          "text": "ein mit meist klarem und mit Chlor versetzten Wasser gefülltes Becken, welches dazu gedacht ist darin zu schwimmen",
+          "genders": ["masculine"]
+        },
+        { "partOfSpeech": "noun", "text": "Poolbillard", "genders": ["neuter"] }
       ]
     },
     {
@@ -27897,19 +28685,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "eine Feststellung, die jemand auf Grund seiner Erfahrung trifft; eine Beurteilung, Bewertung"
+          "text": "eine Feststellung, die jemand auf Grund seiner Erfahrung trifft; eine Beurteilung, Bewertung",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "das Abbild von Gegenständen und Sachverhalten im Bewusstsein; das durch Erkenntnisgewinnung entstandene Wissen; bei Kant das synthetisch-analytische Urteil"
+          "text": "das Abbild von Gegenständen und Sachverhalten im Bewusstsein; das durch Erkenntnisgewinnung entstandene Wissen; bei Kant das synthetisch-analytische Urteil",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "von Gott dem Menschen offenbartes Wissen; absolutes göttliches Wissen"
+          "text": "von Gott dem Menschen offenbartes Wissen; absolutes göttliches Wissen",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "verwaltungs- und höchstrichterliches Urteil; Gerichtsbescheid"
+          "text": "verwaltungs- und höchstrichterliches Urteil; Gerichtsbescheid",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -28008,12 +28800,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Viereck mit einheitlicher Kantenlänge und rechten Winkeln; ein Parallelogramm mit vier rechten Winkeln und vier gleichlangen Seiten"
+          "text": "Viereck mit einheitlicher Kantenlänge und rechten Winkeln; ein Parallelogramm mit vier rechten Winkeln und vier gleichlangen Seiten",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "die zweite Potenz (·²)" },
         {
           "partOfSpeech": "noun",
-          "text": "ein längeres, rechteckiges, nicht druckendes Stück Blei, das zum Auffüllen von Zeilen im Schriftsatz verwendet wird"
+          "text": "die zweite Potenz (·²)",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "ein längeres, rechteckiges, nicht druckendes Stück Blei, das zum Auffüllen von Zeilen im Schriftsatz verwendet wird",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -28870,32 +29668,42 @@
     {
       "prompt": "Korn",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Getreide" },
+        { "partOfSpeech": "noun", "text": "Getreide", "genders": ["neuter"] },
         {
           "partOfSpeech": "noun",
-          "text": "einzelner, sehr stärkehaltiger Samen verschiedener Getreidesorten"
+          "text": "einzelner, sehr stärkehaltiger Samen verschiedener Getreidesorten",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "kleines, festes, annähernd rundes Objekt"
+          "text": "kleines, festes, annähernd rundes Objekt",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "winzige Menge von etwas, auch im übertragenen Sinne"
+          "text": "winzige Menge von etwas, auch im übertragenen Sinne",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Einrichtung zum Zielen über den Lauf bei Schusswaffen"
+          "text": "Einrichtung zum Zielen über den Lauf bei Schusswaffen",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Auflösungsvermögen von Fotopapier" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Auflösungsvermögen von Fotopapier",
+          "genders": ["neuter"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "Masse des in einer Legierung enthaltenen Edelmetalls einer Münze oder von Schmuck",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "alkoholisches Getränk, klar und hochprozentig"
+          "text": "alkoholisches Getränk, klar und hochprozentig",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -29638,39 +30446,55 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "wirbelloses, bilateral-symmetrisches, langgestrecktes Tier"
+          "text": "wirbelloses, bilateral-symmetrisches, langgestrecktes Tier",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "volkstümliche Bezeichnung von Krankheiten, die man durch Ausschneiden eines Nervs, den man für den Wurm hielt, zu bessern suchte",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein Parasit der Haustiere oder der Menschen"
-        },
-        { "partOfSpeech": "noun", "text": "armseliges, hilfloses Wesen" },
-        {
-          "partOfSpeech": "noun",
-          "text": "kurz für: Computerwurm (ein sich selbständig verbreitender Schadcode oder Spionagecode)"
-        },
-        { "partOfSpeech": "noun", "text": "Kerngebiet des Kleinhirns" },
-        {
-          "partOfSpeech": "noun",
-          "text": "lange Ausführung eines Schalwagens"
+          "text": "ein Parasit der Haustiere oder der Menschen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "kurz für: (1785) Wurm, ein Asteroid"
+          "text": "armseliges, hilfloses Wesen",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "kurz für: Computerwurm (ein sich selbständig verbreitender Schadcode oder Spionagecode)",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Kerngebiet des Kleinhirns",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "lange Ausführung eines Schalwagens",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "kurz für: (1785) Wurm, ein Asteroid",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Erdnussflips",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "kleines, hilfsbedürftiges; auch krankes, schwächliches Kind"
+          "text": "kleines, hilfsbedürftiges; auch krankes, schwächliches Kind",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -30122,43 +30946,64 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Pflanze, die für medizinische Zwecke verwendet wird"
+          "text": "Pflanze, die für medizinische Zwecke verwendet wird",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Pflanze, die zum Würzen verwendet wird"
-        },
-        { "partOfSpeech": "noun", "text": "Pflanze ohne holzige Teile" },
-        {
-          "partOfSpeech": "noun",
-          "text": "die nach einmaligem Blühen und Fruchten abstirbt"
+          "text": "Pflanze, die zum Würzen verwendet wird",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "der grüne Teil von Gemüsen, der nicht gegessen wird"
+          "text": "Pflanze ohne holzige Teile",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Kohl", "outOfUse": ["regional"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "die nach einmaligem Blühen und Fruchten abstirbt",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "der grüne Teil von Gemüsen, der nicht gegessen wird",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Kohl",
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "Sauerkraut",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
           "text": "dicker Sirup",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Tabak" },
+        { "partOfSpeech": "noun", "text": "Tabak", "genders": ["neuter"] },
         {
           "partOfSpeech": "noun",
           "text": "Schießpulver",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Deutscher" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Deutscher",
+          "genders": ["masculine"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "Sammelbezeichnung für Garnelen und Krabben",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         }
       ]
     },
@@ -30622,20 +31467,28 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Mensch, der ohne feste Beziehung zu einer anderen Person und ohne minderjähriges Kind im Haushalt lebt; jemand, der alleinstehend ist"
+          "text": "Mensch, der ohne feste Beziehung zu einer anderen Person und ohne minderjähriges Kind im Haushalt lebt; jemand, der alleinstehend ist",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Tonträger auf dem nur ein oder wenige Stücke eines Interpreten zu finden ist"
+          "text": "Tonträger auf dem nur ein oder wenige Stücke eines Interpreten zu finden ist",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Spiel, bei dem ein einzelner Spieler gegen einen anderen einzelnen Spieler antritt"
+          "text": "Spiel, bei dem ein einzelner Spieler gegen einen anderen einzelnen Spieler antritt",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Zweierspiel" },
         {
           "partOfSpeech": "noun",
-          "text": "Gewinn eines Wettbewerbe (von mehreren möglichen) einer Sportmannschaft in einer Spielsaison"
+          "text": "Zweierspiel",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Gewinn eines Wettbewerbe (von mehreren möglichen) einer Sportmannschaft in einer Spielsaison",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -30738,25 +31591,34 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "historische Gewichts- bzw. Masseneinheit, die ab dem 11. Jahrhundert das Pfund als Edelmetall- und Münzgewicht verdrängte. Die Mark ist traditionell ein halbes Pfund und wurde üblicherweise in 8 Unzen oder 16 Lot eingeteilt"
+          "text": "historische Gewichts- bzw. Masseneinheit, die ab dem 11. Jahrhundert das Pfund als Edelmetall- und Münzgewicht verdrängte. Die Mark ist traditionell ein halbes Pfund und wurde üblicherweise in 8 Unzen oder 16 Lot eingeteilt",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "kurz für die historischen Währungsbezeichnungen Reichsmark, Deutsche Mark, Mark der Deutschen Notenbank und DDR-Mark, abgeleitet von [1]"
+          "text": "kurz für die historischen Währungsbezeichnungen Reichsmark, Deutsche Mark, Mark der Deutschen Notenbank und DDR-Mark, abgeleitet von [1]",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein Gebiet an den historischen Grenzen des Frankenreiches oder des Heiligen Römischen Reiches Deutscher Nation (Grenzmark)"
+          "text": "ein Gebiet an den historischen Grenzen des Frankenreiches oder des Heiligen Römischen Reiches Deutscher Nation (Grenzmark)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "vor allem in Norddeutschland früher das freie (Weide-)Land außerhalb der Dörfer, das im gemeinsamen Besitz der Bauern war"
+          "text": "vor allem in Norddeutschland früher das freie (Weide-)Land außerhalb der Dörfer, das im gemeinsamen Besitz der Bauern war",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "weiche Substanz im Kern von Knochen, Stängel oder Früchten"
+          "text": "weiche Substanz im Kern von Knochen, Stängel oder Früchten",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "Püree meist aus Gemüse oder Obst" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Püree meist aus Gemüse oder Obst",
+          "genders": ["neuter"]
+        }
       ]
     },
     {
@@ -31697,30 +32559,36 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Vertreter einer Gattung aus der Familie der Echte Bienen mit plumpem, rundlichem Körper und einem pelzigen, häufig bunten Haarkleid (Bombus)"
+          "text": "Vertreter einer Gattung aus der Familie der Echte Bienen mit plumpem, rundlichem Körper und einem pelzigen, häufig bunten Haarkleid (Bombus)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "weibliche Person (vor allem [kleines] Mädchen), die ausgelassen, lebhaft, ungestüm, voller Temperament beziehungsweise übermütig ist"
+          "text": "weibliche Person (vor allem [kleines] Mädchen), die ausgelassen, lebhaft, ungestüm, voller Temperament beziehungsweise übermütig ist",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "zu den Bordunzithern gehörendes Zupfinstrument"
+          "text": "zu den Bordunzithern gehörendes Zupfinstrument",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Stier, der zur Zucht verwendet wird",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "flacher Boden in einer Mälzerei, auf dem das Grünmalz in sogenannten Haufen ausgebreitet wird",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Ort innerhalb eines Bauernhofs, an dem Kartoffeln und Rüben aufbewahrt werden",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -32176,17 +33044,28 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "willentliche und wissentliche Herbeiführung einer Rechtsgutsverletzung oder billigende Inkaufnahme einer Rechtsgutsverletzung"
+          "text": "willentliche und wissentliche Herbeiführung einer Rechtsgutsverletzung oder billigende Inkaufnahme einer Rechtsgutsverletzung",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "etwas, das man sich vorgenommen hat"
+          "text": "etwas, das man sich vorgenommen hat",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "etwas vor einer Sache" },
-        { "partOfSpeech": "noun", "text": "der vorherige Satz" },
         {
           "partOfSpeech": "noun",
-          "text": "Blatt Papier, das den Buchblock mit dem Einband verbindet"
+          "text": "etwas vor einer Sache",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "der vorherige Satz",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Blatt Papier, das den Buchblock mit dem Einband verbindet",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -32348,22 +33227,30 @@
     {
       "prompt": "Graben",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "länglicher Erdaushub" },
         {
           "partOfSpeech": "noun",
-          "text": "Wassergraben, Hindernis beim Pferderennen"
+          "text": "länglicher Erdaushub",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Schützengraben, befestigte Stellung an der Front"
+          "text": "Wassergraben, Hindernis beim Pferderennen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "das, was zwei Positionen voneinander trennt"
+          "text": "Schützengraben, befestigte Stellung an der Front",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Handlung, etwas zu graben, das Ausheben einer Vertiefung"
+          "text": "das, was zwei Positionen voneinander trennt",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Handlung, etwas zu graben, das Ausheben einer Vertiefung",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -33234,15 +34121,6 @@
       ]
     },
     {
-      "prompt": "Gassi",
-      "meanings": [
-        {
-          "partOfSpeech": "noun",
-          "text": "ins Freie zwecks Entleerung des Darms und der Blase"
-        }
-      ]
-    },
-    {
       "prompt": "Gurke",
       "meanings": [
         {
@@ -33357,13 +34235,19 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Fische der Gattungen Salmo, Salmothymus und Oncorhynchus aus der Familie der Forellenfische (Salmonidae) innerhalb der Ordnung der Lachsartigen"
+          "text": "Fische der Gattungen Salmo, Salmothymus und Oncorhynchus aus der Familie der Forellenfische (Salmonidae) innerhalb der Ordnung der Lachsartigen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Muskelstrang (Kernmuskel, langer Rückenstrecker, Musculus longissimus dorsi) des Rückens von Schlachttieren, besonders von Schweinen (Schweinelachs oder Lachsfleisch), Kälbern (Kalbslachs) und Lämmern (Lammlachs); Bestandteil des Rippenstücks oder Kotelettstrangs."
+          "text": "Muskelstrang (Kernmuskel, langer Rückenstrecker, Musculus longissimus dorsi) des Rückens von Schlachttieren, besonders von Schweinen (Schweinelachs oder Lachsfleisch), Kälbern (Kalbslachs) und Lämmern (Lammlachs); Bestandteil des Rippenstücks oder Kotelettstrangs.",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "ein gelbliches Rosa" }
+        {
+          "partOfSpeech": "noun",
+          "text": "ein gelbliches Rosa",
+          "genders": ["neuter"]
+        }
       ]
     },
     {
@@ -33745,9 +34629,14 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "hoher Beamter im kaiserlichen China"
+          "text": "hoher Beamter im kaiserlichen China",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "die chinesische Amtssprache" }
+        {
+          "partOfSpeech": "noun",
+          "text": "die chinesische Amtssprache",
+          "genders": ["neuter"]
+        }
       ]
     },
     {
@@ -33775,19 +34664,30 @@
     {
       "prompt": "Moment",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "sehr kurz andauernde Zeitspanne" },
-        { "partOfSpeech": "noun", "text": "Zeitpunkt" },
         {
           "partOfSpeech": "noun",
-          "text": "ein Umstand oder ein Ereignis, das eine Handlung hervorruft oder entscheidend beeinflusst"
+          "text": "sehr kurz andauernde Zeitspanne",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "tangential um einen Kreismittelpunkt wirkende Kraft multipliziert mit der Länge des Hebelarms"
+          "text": "Zeitpunkt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "charakteristische Eigenschaft einer Zufallsvariablen und deren Verteilung"
+          "text": "ein Umstand oder ein Ereignis, das eine Handlung hervorruft oder entscheidend beeinflusst",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "tangential um einen Kreismittelpunkt wirkende Kraft multipliziert mit der Länge des Hebelarms",
+          "genders": ["neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "charakteristische Eigenschaft einer Zufallsvariablen und deren Verteilung",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -34035,12 +34935,21 @@
     {
       "prompt": "Koma",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "tiefe Bewusstlosigkeit" },
         {
           "partOfSpeech": "noun",
-          "text": "gasförmige Hülle um den Kern eines Kometen"
+          "text": "tiefe Bewusstlosigkeit",
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "ein Abbildungsfehler" }
+        {
+          "partOfSpeech": "noun",
+          "text": "gasförmige Hülle um den Kern eines Kometen",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "ein Abbildungsfehler",
+          "genders": ["feminine"]
+        }
       ]
     },
     {
@@ -34336,14 +35245,20 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "silbernes, leicht verformbares, toxisch wirkendes Metall"
+          "text": "silbernes, leicht verformbares, toxisch wirkendes Metall",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Geschoss oder Geschosse von Handfeuerwaffen",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         },
-        { "partOfSpeech": "noun", "text": "ein Karpfenfisch" }
+        {
+          "partOfSpeech": "noun",
+          "text": "ein Karpfenfisch",
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -34475,14 +35390,20 @@
     {
       "prompt": "Braten",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "gebratenes Stück Fleisch" },
         {
           "partOfSpeech": "noun",
-          "text": "Stück Fleisch, das sich zum Braten eignet"
+          "text": "gebratenes Stück Fleisch",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Vorgang, bei dem etwas gebraten wird"
+          "text": "Stück Fleisch, das sich zum Braten eignet",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Vorgang, bei dem etwas gebraten wird",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -34638,43 +35559,60 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Ensemble von Sängern, das gemeinsam Chorwerke vorträgt"
+          "text": "Ensemble von Sängern, das gemeinsam Chorwerke vorträgt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gruppe ähnlicher oder gleicher Musikinstrumente und ihrer Spieler"
+          "text": "Gruppe ähnlicher oder gleicher Musikinstrumente und ihrer Spieler",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Musikstück, das von einem Chor (siehe [1]) dargeboten wird"
+          "text": "Musikstück, das von einem Chor (siehe [1]) dargeboten wird",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "gemeinsamer Gesang von mehreren Sängerinnen und Sängern"
-        },
-        { "partOfSpeech": "noun", "text": "Saiten, die gleich gestimmt sind" },
-        {
-          "partOfSpeech": "noun",
-          "text": "(bei den gemischten Stimmen der Orgel) die zu einer Taste gehörenden Pfeifen"
+          "text": "gemeinsamer Gesang von mehreren Sängerinnen und Sängern",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Schauspielergruppe, die das Geschehen auf der Bühne kommentiert"
+          "text": "Saiten, die gleich gestimmt sind",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Altarraum in Kirchen" },
         {
           "partOfSpeech": "noun",
-          "text": "Platz für die Sänger auf der Orgelempore"
+          "text": "(bei den gemischten Stimmen der Orgel) die zu einer Taste gehörenden Pfeifen",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Schauspielergruppe, die das Geschehen auf der Bühne kommentiert",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Altarraum in Kirchen",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Platz für die Sänger auf der Orgelempore",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Gesindel, Pack",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
           "text": "allgemein ein Kreis, ein Reigen, eine Menge",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["neuter"]
         }
       ]
     },
@@ -34842,18 +35780,25 @@
     {
       "prompt": "Plastik",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Gattung der Bildhauerei" },
         {
           "partOfSpeech": "noun",
-          "text": "dreidimensionales Kunstwerk, das durch ein additives Verfahren geschaffen wurde"
+          "text": "Gattung der Bildhauerei",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "chirurgische Nachbildung oder Umformung eines Körperteils"
+          "text": "dreidimensionales Kunstwerk, das durch ein additives Verfahren geschaffen wurde",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "künstlich und chemisch hergestelltes Material, organisches Polymer"
+          "text": "chirurgische Nachbildung oder Umformung eines Körperteils",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "künstlich und chemisch hergestelltes Material, organisches Polymer",
+          "genders": ["neuter", "masculine"]
         }
       ]
     },
@@ -34889,24 +35834,29 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "jemand, der (auf einem Pferd, Esel, Kamel oder Ähnliches) reitet"
+          "text": "jemand, der (auf einem Pferd, Esel, Kamel oder Ähnliches) reitet",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "aufgesetztes, leichtes Laufgewicht bei feinen Präzisionswaagen"
+          "text": "aufgesetztes, leichtes Laufgewicht bei feinen Präzisionswaagen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "aufklemmbare, meist farbige Markierung zur Kennzeichnung von Karten in einer Kartei"
+          "text": "aufklemmbare, meist farbige Markierung zur Kennzeichnung von Karten in einer Kartei",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "überstehender Abschnitt in grafischen Benutzeroberflächen, der wie [3] fungiert"
+          "text": "überstehender Abschnitt in grafischen Benutzeroberflächen, der wie [3] fungiert",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Gerätschaft zum Sieben von (vor allem) Getreide oder Sand",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -35230,19 +36180,30 @@
     {
       "prompt": "Service",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Dienstleistung" },
         {
           "partOfSpeech": "noun",
-          "text": "ausführende Tätigkeit an Kunden durch eine gastronomische Fachkraft"
-        },
-        { "partOfSpeech": "noun", "text": "Kundendienst" },
-        {
-          "partOfSpeech": "noun",
-          "text": "in mehreren Ballsportarten der Aufschlag"
+          "text": "Dienstleistung",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "zusammengehöriges, mehrteiliges Essgeschirr"
+          "text": "ausführende Tätigkeit an Kunden durch eine gastronomische Fachkraft",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Kundendienst",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "in mehreren Ballsportarten der Aufschlag",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "zusammengehöriges, mehrteiliges Essgeschirr",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -35688,26 +36649,39 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "langes, vierkantiges Holz, dünner als ein Balken, dicker als eine Leiste und schmaler als ein Brett"
-        },
-        { "partOfSpeech": "noun", "text": "waagerechter Teil eines Tores" },
-        {
-          "partOfSpeech": "noun",
-          "text": "der Vorgang, wenn der Ball von der Torumrahmung abprallt, anstatt ins Tor zu gehen"
+          "text": "langes, vierkantiges Holz, dünner als ein Balken, dicker als eine Leiste und schmaler als ein Brett",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "derb umgangssprachlich für (einen großen) erigierten Penis"
+          "text": "waagerechter Teil eines Tores",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "ein Stab, der übersprungen werden muss; ein Ziel, das erreicht werden soll"
+          "text": "der Vorgang, wenn der Ball von der Torumrahmung abprallt, anstatt ins Tor zu gehen",
+          "genders": ["feminine"]
         },
-        { "partOfSpeech": "noun", "text": "viel" },
-        { "partOfSpeech": "noun", "text": "langer Mensch" },
         {
           "partOfSpeech": "noun",
-          "text": "Latte macchiato, eine Kaffeespezialität"
+          "text": "derb umgangssprachlich für (einen großen) erigierten Penis",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "ein Stab, der übersprungen werden muss; ein Ziel, das erreicht werden soll",
+          "genders": ["feminine"]
+        },
+        { "partOfSpeech": "noun", "text": "viel", "genders": ["feminine"] },
+        {
+          "partOfSpeech": "noun",
+          "text": "langer Mensch",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Latte macchiato, eine Kaffeespezialität",
+          "genders": ["masculine", "feminine"]
         }
       ]
     },
@@ -36151,21 +37125,36 @@
     {
       "prompt": "Riese",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "großes menschenähnliches Wesen" },
-        { "partOfSpeech": "noun", "text": "sehr großer Mensch" },
-        { "partOfSpeech": "noun", "text": "großer Stern" },
         {
           "partOfSpeech": "noun",
-          "text": "in der Redewendung „nach Adam Riese“"
+          "text": "großes menschenähnliches Wesen",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "größter in einer Währung verfügbarer Geldschein"
+          "text": "sehr großer Mensch",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "großer Stern",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "in der Redewendung „nach Adam Riese“",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "größter in einer Währung verfügbarer Geldschein",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Holzrutsche, in der das geschlagene Holz ins Tal transportiert wird",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -36400,39 +37389,48 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "männliches Hausrind, das geschlechtsreif ist"
+          "text": "männliches Hausrind, das geschlechtsreif ist",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "geschlechtsreifes Männchen verschiedener Arten des Großwilds, vor allem der Antilopen, Elche, Elefanten, Hirsche, Giraffen, Nashörner, Robben, Seekühe, Wale"
+          "text": "geschlechtsreifes Männchen verschiedener Arten des Großwilds, vor allem der Antilopen, Elche, Elefanten, Hirsche, Giraffen, Nashörner, Robben, Seekühe, Wale",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Mann, der eine hervorstechend kräftige, jedoch plump und ungeschlacht wirkende Statur besitzt"
+          "text": "Mann, der eine hervorstechend kräftige, jedoch plump und ungeschlacht wirkende Statur besitzt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Beamter der Polizei, insbesondere der Kriminalpolizei"
+          "text": "Beamter der Polizei, insbesondere der Kriminalpolizei",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Person, die einen einträglichen, führenden Posten innehat"
+          "text": "Person, die einen einträglichen, führenden Posten innehat",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Börsenspekulant, dessen Handeln, hinsichtlich der weiteren Marktentwicklung, durch die optimistische Annahme einer erwarteten Hausse gekennzeichnet ist"
+          "text": "Börsenspekulant, dessen Handeln, hinsichtlich der weiteren Marktentwicklung, durch die optimistische Annahme einer erwarteten Hausse gekennzeichnet ist",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "besonders im Mittelalter gebräuchliches, kreisrundes metallenes Siegel oder Siegelkapsel (zumeist aus Blei, Gold, Silber)"
+          "text": "besonders im Mittelalter gebräuchliches, kreisrundes metallenes Siegel oder Siegelkapsel (zumeist aus Blei, Gold, Silber)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "mittelalterliche Urkunde, die ein oder mehrere metallene Siegel besitzt"
+          "text": "mittelalterliche Urkunde, die ein oder mehrere metallene Siegel besitzt",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "mit einem an einer Schnur liegendem Bleisiegel versehener, auf Lateinisch abgefasster, weihevoller päpstlicher Erlass"
+          "text": "mit einem an einer Schnur liegendem Bleisiegel versehener, auf Lateinisch abgefasster, weihevoller päpstlicher Erlass",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -36631,14 +37629,20 @@
     {
       "prompt": "Haft",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Zustand des Verhaftetseins" },
         {
           "partOfSpeech": "noun",
-          "text": "in Freiheitsentzug bestehende Strafe"
+          "text": "Zustand des Verhaftetseins",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Insekt aus der Ordnung der Netzflügler"
+          "text": "in Freiheitsentzug bestehende Strafe",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Insekt aus der Ordnung der Netzflügler",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -38089,11 +39093,13 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "eine über das Mobilfunknetz durch den gleichnamigen Dienst versandte Kurznachricht"
+          "text": "eine über das Mobilfunknetz durch den gleichnamigen Dienst versandte Kurznachricht",
+          "genders": ["feminine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Telekommunikationsdienst zur Übermittlung kurzer Textnachrichten"
+          "text": "Telekommunikationsdienst zur Übermittlung kurzer Textnachrichten",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -38386,15 +39392,21 @@
     {
       "prompt": "Ex",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Kurzform für Exfreund oder Exmann" },
         {
           "partOfSpeech": "noun",
-          "text": "Kurzform für Exfreundin oder Exfrau"
+          "text": "Kurzform für Exfreund oder Exmann",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Kurzform für Exfreundin oder Exfrau",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
           "text": "eine Stegreifaufgabe",
-          "outOfUse": ["regional"]
+          "outOfUse": ["regional"],
+          "genders": ["feminine"]
         }
       ]
     },
@@ -38420,14 +39432,31 @@
     {
       "prompt": "Finne",
       "meanings": [
-        { "partOfSpeech": "noun", "text": "Einwohner Finnlands" },
         {
           "partOfSpeech": "noun",
-          "text": "die geschlechtslose Jugendform (das zweite Larvenstadium) von Bandwürmern"
+          "text": "Einwohner Finnlands",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "Pickel (bei Akne)" },
-        { "partOfSpeech": "noun", "text": "Rückenflosse eines Hais oder Wals" },
-        { "partOfSpeech": "noun", "text": "spitze Seite des Hammers" }
+        {
+          "partOfSpeech": "noun",
+          "text": "die geschlechtslose Jugendform (das zweite Larvenstadium) von Bandwürmern",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Pickel (bei Akne)",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Rückenflosse eines Hais oder Wals",
+          "genders": ["feminine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "spitze Seite des Hammers",
+          "genders": ["feminine"]
+        }
       ]
     },
     {
@@ -38580,13 +39609,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "geschliffener und damit veredelter Edelstein"
+          "text": "geschliffener und damit veredelter Edelstein",
+          "genders": ["masculine", "neuter"]
         },
-        { "partOfSpeech": "noun", "text": "(wertvolles) Schmuckstück" },
-        { "partOfSpeech": "noun", "text": "eine Rebsorte" },
         {
           "partOfSpeech": "noun",
-          "text": "von jemandem besonders geschätzte Person oder auch Sache"
+          "text": "(wertvolles) Schmuckstück",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "eine Rebsorte",
+          "genders": ["masculine", "neuter"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "von jemandem besonders geschätzte Person oder auch Sache",
+          "genders": ["neuter"]
         }
       ]
     },
@@ -38823,28 +39862,38 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Trennungsspalt, der durch das Zerreißen eines materiellen Gegenstandes entsteht"
+          "text": "Trennungsspalt, der durch das Zerreißen eines materiellen Gegenstandes entsteht",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "schmerzende Trennung im psychischen Bereich"
+          "text": "schmerzende Trennung im psychischen Bereich",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine Verletzung, bei der ein Gewebe gewaltsam zerreißt"
+          "text": "eine Verletzung, bei der ein Gewebe gewaltsam zerreißt",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "die zeichnerische Planung oder Erfassung eines dreidimensionalen Gegenstandes oder eines Gebäudes auf einer horizontalen oder vertikalen Bildebene"
+          "text": "die zeichnerische Planung oder Erfassung eines dreidimensionalen Gegenstandes oder eines Gebäudes auf einer horizontalen oder vertikalen Bildebene",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine natürliche Furche oder ein (Gelände-)Einschnitt"
+          "text": "eine natürliche Furche oder ein (Gelände-)Einschnitt",
+          "genders": ["masculine"]
         },
-        { "partOfSpeech": "noun", "text": "die durch Raubtiere erlegte Beute" },
         {
           "partOfSpeech": "noun",
-          "text": "Ähnliche Wörter (Deutsch): Anagramme: Sirs"
+          "text": "die durch Raubtiere erlegte Beute",
+          "genders": ["masculine"]
+        },
+        {
+          "partOfSpeech": "noun",
+          "text": "Ähnliche Wörter (Deutsch): Anagramme: Sirs",
+          "genders": ["feminine"]
         }
       ]
     },
@@ -39964,13 +41013,19 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "plötzlich eintretender Schaden; Nichtfunktionieren von Technik, insbesondere Fahrzeugtechnik"
+          "text": "plötzlich eintretender Schaden; Nichtfunktionieren von Technik, insbesondere Fahrzeugtechnik",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "durch Unachtsamkeit verursachter Fehler, Missgeschick"
+          "text": "durch Unachtsamkeit verursachter Fehler, Missgeschick",
+          "genders": ["feminine"]
         },
-        { "partOfSpeech": "noun", "text": "Samt mit gepresstem Flor" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Samt mit gepresstem Flor",
+          "genders": ["masculine"]
+        }
       ]
     },
     {
@@ -40438,15 +41493,18 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Fotomodell, Person, die für Werbezwecke abgebildet wird"
+          "text": "Fotomodell, Person, die für Werbezwecke abgebildet wird",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Person, die bei Modeschauen Kleidung vorführt"
+          "text": "Person, die bei Modeschauen Kleidung vorführt",
+          "genders": ["neuter"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Negativform, Hohlform für Backwaren (Bildgebäck wie Spekulatius und Springerle) sowie Gusserzeugnisse"
+          "text": "Negativform, Hohlform für Backwaren (Bildgebäck wie Spekulatius und Springerle) sowie Gusserzeugnisse",
+          "genders": ["masculine"]
         }
       ]
     },
@@ -41031,19 +42089,23 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "immergrüner Baum mit bis 1 m dicken Stämmen und oft verhältnismäßig langen Nadeln"
+          "text": "immergrüner Baum mit bis 1 m dicken Stämmen und oft verhältnismäßig langen Nadeln",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gattung der Familie Kieferngewächse"
+          "text": "Gattung der Familie Kieferngewächse",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Holz, in Europa meist aus den Stämmen der Art Wald-Kiefer für den Innenbau, Möbel, Fußböden, als Konstruktionsholz, für Holzwerkstoffe oder als Rohstoff für die Papier- und Zellstoff-Herstellung und für die energetische Nutzung (meist Abfälle)"
+          "text": "Holz, in Europa meist aus den Stämmen der Art Wald-Kiefer für den Innenbau, Möbel, Fußböden, als Konstruktionsholz, für Holzwerkstoffe oder als Rohstoff für die Papier- und Zellstoff-Herstellung und für die energetische Nutzung (meist Abfälle)",
+          "genders": ["feminine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "zum Kauen dienender knöcherner Teil des Gesichtschädels, Träger der Zähne"
+          "text": "zum Kauen dienender knöcherner Teil des Gesichtschädels, Träger der Zähne",
+          "genders": ["masculine", "neuter"]
         }
       ]
     },
@@ -41516,24 +42578,29 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "Abgabe oder Steuer für bzw. auf die Einfuhr beziehungsweise Ausfuhr von Waren in ein abgegrenztes, hoheitliches Gebiet Gegenleistung, Preis, Lehrgeld"
+          "text": "Abgabe oder Steuer für bzw. auf die Einfuhr beziehungsweise Ausfuhr von Waren in ein abgegrenztes, hoheitliches Gebiet Gegenleistung, Preis, Lehrgeld",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Abgabe für die Benutzung von Wegen und Brücken"
+          "text": "Abgabe für die Benutzung von Wegen und Brücken",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Behörde, die für die Einnahme des Zolles zuständig ist"
+          "text": "Behörde, die für die Einnahme des Zolles zuständig ist",
+          "genders": ["masculine"]
         },
         {
           "partOfSpeech": "noun",
-          "text": "Inch; Längeneinheit, die 2,54 cm entspricht"
+          "text": "Inch; Längeneinheit, die 2,54 cm entspricht",
+          "genders": ["masculine", "neuter"]
         },
         {
           "partOfSpeech": "noun",
           "text": "Maßeinheit für die Länge, die je nach Gegend 2 bis 3 cm entsprach",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "genders": ["masculine", "neuter"]
         }
       ]
     },
@@ -84995,5 +86062,5 @@
       ]
     }
   ],
-  "changes": "be8a1bbaee025d55"
+  "changes": "abd6df54cafbbd60"
 }

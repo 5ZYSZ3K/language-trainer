@@ -1,3 +1,4 @@
+import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
 import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, oneFieldCell, roundLayout, type Find, type UiTextKey } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
@@ -5,7 +6,7 @@ import { createFilterDialog } from './filter-dialog'
 import type { WordTextKey } from './texts'
 import type { WordFacts } from './word-facts'
 import type { WordRoundPage } from './word-page'
-import { wordRulesOf } from './word-rules'
+import { articlesNamed, wordRulesOf } from './word-rules'
 
 /** A word quiz's own parts of its area: its clue, and what it shows beside the word once the round is checked. */
 export interface WordView {
@@ -53,13 +54,14 @@ const area = ({ clue, result }: WordView) => `
 
 /**
  * The page of any word quiz (see WordRoundPage, which decides everything this draws): the quiz's clue, one field, the
- * line under it with the reply to a near answer or, once checked, the word and the quiz's result, the letter tiles,
+ * line under it with the reply to a near answer or, once checked, the word (a noun with its article, if its language has
+ * one) and the quiz's result, the letter tiles,
  * "Filters" (a dialog of the parts of speech), "Skip" and "Check", or "Next word" once the word is checked. The clue
  * stays in its place. Enter checks the field; once it is checked, it starts the next word.
  */
 export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>, { page, t, view }: WordRoundsOptions): QuizInstance {
   const { items, language } = host
-  const { particles } = wordRulesOf(language.id)
+  const rules = wordRulesOf(language.id)
   container.innerHTML = area(view)
   const find = finder(container)
 
@@ -88,9 +90,12 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
 
   /** Under the field: the reply to a near answer, or the word once it is checked; nothing before that. */
   function replyNodes(): (Node | string)[] {
-    if (page.answer) return [t('answer.label'), ' ', wordElement(page.answer.prompt)]
+    if (page.answerLine) {
+      const { text, noSingular } = page.answerLine
+      return [t('answer.label'), ' ', wordElement(text), ...(noSingular ? [' ', noSingularMark()] : [])]
+    }
     if (!page.near) return []
-    const [before = '', after = ''] = t(`near.${page.near.kind}`).replace('{particles}', particles).split('{word}')
+    const [before = '', after = ''] = t(`near.${page.near.kind}`).replace('{particles}', rules.particles).replace('{articles}', articlesNamed(rules)).split('{word}')
     return [before, wordElement(page.near.typed), after]
   }
 
@@ -99,6 +104,15 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
     word.lang = language.htmlLang
     word.textContent = text
     return word
+  }
+
+  /** The mark is in the UI language, unlike the word before it. */
+  function noSingularMark(): HTMLElement {
+    const mark = document.createElement('span')
+    mark.className = 'remark'
+    mark.lang = getUiLanguage()
+    mark.textContent = t('noun.no-singular')
+    return mark
   }
 
   /** Draws the round the page has just started, with an empty field, and puts the focus there. */

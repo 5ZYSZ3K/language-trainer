@@ -66,6 +66,15 @@ describe('registries', () => {
     }
   })
 
+  it('give every note a quiz type adds to its intro for a learned language that is provided a text in each UI language', () => {
+    for (const { id, introNotes = {}, texts } of QUIZ_TYPES) {
+      for (const [language, notes] of Object.entries(introNotes)) {
+        expect(SOURCES.some(({ provides }) => provides.some((provided) => provided.language === language && provided.quizType === id)), `${id} ${language}`).toBe(true)
+        for (const note of notes) for (const uiLanguage of UI_LANGUAGES) expect(texts[uiLanguage][note], `${id} ${uiLanguage} ${note}`).toBeTruthy()
+      }
+    }
+  })
+
   it('have every provides entry name an existing language and quiz type', () => {
     const languageIds = new Set(LANGUAGES.map((l) => l.id))
     const quizTypeIds = new Set(QUIZ_TYPES.map((q) => q.id))

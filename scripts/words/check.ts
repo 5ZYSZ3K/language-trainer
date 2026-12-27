@@ -74,7 +74,7 @@ export function wordCheckOf(language: WordLanguage): WordCheck {
       ...[
         ...ignoredByDefinitions(changes, defined).map((problem) => `data/${definitionsPath}: ${problem}`),
         ...ignoredBySentences(changes, asked).map((problem) => `data/${sentencesPath}: ${problem}`),
-        ...lackedSynonyms(changes, [...defined, ...asked]).map((problem) => `data/${factsPath}: ${problem}`),
+        ...[...lackedSynonyms(changes, [...defined, ...asked]), ...lackedGenders(changes, [...defined, ...asked])].map((problem) => `data/${factsPath}: ${problem}`),
       ].map((problem) => `${problem}. Run: ${command}`),
     ]
   }
@@ -103,6 +103,7 @@ const wordsNamedBy = (changes: WordChanges): Record<string, readonly string[]> =
   excludedFromDefinitions: changes.excludedFromDefinitions,
   excludedFromSentences: changes.excludedFromSentences,
   synonyms: changes.synonyms.map(({ word }) => word),
+  genders: changes.genders.map(({ word }) => word),
 })
 
 /** The changes that the items of words from definitions don't follow, as after an edit of the data by hand. */
@@ -126,6 +127,15 @@ function lackedSynonyms(changes: WordChanges, items: readonly WordFacts[]): stri
   return changes.synonyms.flatMap(({ word, add }) => {
     const item = byPrompt.get(word)
     return item ? add.filter((synonym) => !item.synonyms.includes(synonym)).map((synonym) => `${word} lacks the synonym ${synonym}`) : []
+  })
+}
+
+/** The genders given by hand that no noun of their word has, by the items of both quizzes. */
+function lackedGenders(changes: WordChanges, items: readonly WordFacts[]): string[] {
+  const byPrompt = new Map(items.map((item) => [item.prompt, item]))
+  return changes.genders.flatMap(({ word, gender }) => {
+    const item = byPrompt.get(word)
+    return item && !item.nouns?.some(({ genders }) => genders.includes(gender)) ? [`${word} lacks the gender ${gender}`] : []
   })
 }
 

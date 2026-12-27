@@ -45,6 +45,15 @@ describe('wordFromDefinitionsContract', () => {
     expect(problems({ meanings: [{ ...kout.meanings[0], reflexive: 'only' }, kout.meanings[1]] })).toEqual(['meaning 1 is reflexive, but no verb'])
   })
 
+  it('takes the genders of a noun’s meaning, if one of the word’s nouns has them', () => {
+    const noun = (genders: unknown, nouns: unknown = [{ genders: ['masculine', 'neuter'] }, { genders: ['feminine'] }]) =>
+      problems({ partsOfSpeech: ['noun'], nouns: nouns ?? undefined, meanings: [{ partOfSpeech: 'noun', text: 'pruh', genders }] })
+    expect([noun(['masculine', 'neuter']), noun(['feminine'])]).toEqual([[], []])
+    for (const genders of [[], ['der'], 'feminine']) expect(noun(genders)).toEqual(['meaning 1: genders must be a non-empty list of masculine, feminine, neuter, without repeats'])
+    expect([noun(['neuter']), noun(['feminine'], null)]).toEqual([['meaning 1 has genders that no noun of the word has'], ['meaning 1 has genders that no noun of the word has']])
+    expect(problems({ nouns: [{ genders: ['feminine'] }], meanings: [kout.meanings[0], { ...kout.meanings[1], genders: ['feminine'] }] })).toEqual(['meaning 2 has genders, but is no noun’s'])
+  })
+
   it('refuses a reference to a meaning that the word does not have, and any in a note', () => {
     const [noun, verb] = kout.meanings
     expect(problems({ meanings: [{ ...noun, text: 'jako [2]' }, verb] })).toEqual([])

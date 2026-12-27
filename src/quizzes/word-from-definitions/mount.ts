@@ -42,7 +42,7 @@ function definitionsView(page: DefinitionsPage): WordView {
   }
 }
 
-function meaningItem({ note, text, outOfUse = [], reflexive }: ShownMeaning, htmlLang: string): HTMLElement {
+function meaningItem({ note, text, outOfUse = [], reflexive, article }: ShownMeaning, htmlLang: string): HTMLElement {
   const item = document.createElement('li')
   if (note !== undefined) {
     const noteEl = document.createElement('span')
@@ -56,6 +56,9 @@ function meaningItem({ note, text, outOfUse = [], reflexive }: ShownMeaning, htm
   if (reflexive) {
     // Last, so that the check moves nothing that was there. The pronoun alone says too little when it is read out.
     item.append(' ', span('visually-hidden', `${t(`reflexive.${reflexive.kind}`)}: `, getUiLanguage()), span('remark', reflexive.mark, htmlLang))
+  }
+  if (article !== undefined) {
+    item.append(' ', span('visually-hidden', `${t('noun.article')}: `, getUiLanguage()), span('remark', article, htmlLang))
   }
   return item
 }

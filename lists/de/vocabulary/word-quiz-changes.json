@@ -1,7 +1,11 @@
 {
-  "excludedWords": [],
+  "excludedWords": ["Gassi"],
   "excludedFromDefinitions": [],
   "excludedFromSentences": [],
   "excludedSentences": [],
-  "synonyms": []
+  "synonyms": [],
+  "genders": [
+    { "word": "Türkisch", "gender": "neuter" },
+    { "word": "Schwarz", "gender": "neuter" }
+  ]
 }
