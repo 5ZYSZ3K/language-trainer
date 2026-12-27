@@ -1,5 +1,5 @@
 /** What a learned language brings to the command that makes the data of its word quizzes, and to what check-data checks of them. */
-import { parseList } from '../../scraper/list'
+import { parseList } from '../../src/core/word-list'
 import type { DefinitionsJoin } from '../../src/quizzes/word-from-definitions/join'
 import type { SentencesJoin } from '../../src/quizzes/word-from-sentences/join'
 import type { Export } from './exports'
@@ -10,10 +10,7 @@ export interface WordLanguage {
   readonly command: string
   /** The vocabulary's files below lists/ whose words a word quiz asks. */
   readonly vocabulary: readonly string[]
-  /**
-   * The file written by hand, below lists/ (see changes.ts). It is a folder deeper than the lists that a join reads, which
-   * are bundled into the page.
-   */
+  /** The file written by hand, below lists/ (see changes.ts). It is not bundled into the page. */
   readonly changes: string
   /** The export of the Wiktionary in this language. */
   readonly dictionary: Export

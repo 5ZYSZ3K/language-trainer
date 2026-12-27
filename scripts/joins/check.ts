@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises'
 import { join as joinPath } from 'node:path'
 import type { Contract } from '../../src/core/contract'
 import { isRecord } from '../../src/core/is-record'
-import { joinFileKey, joinFilePath, type Join, type JoinInputs } from '../../src/datasets/join'
+import { parseList } from '../../src/core/word-list'
+import { isWordList, joinFileKey, joinFilePath, type Join, type JoinInputs } from '../../src/datasets/join'
 import { datasetPath, poolKey, type Pool } from '../../src/datasets/pool'
 
 /** The files a join reads, as text, by path: dataset files and join files below data/, lists below lists/. A file that is not there is absent. */
@@ -49,10 +50,10 @@ export async function readFilesBelow(dir: string, paths: readonly string[]): Pro
   return files
 }
 
-/** What `join` reads, parsed; undefined, with every problem, if a file is missing, is not valid JSON or, one below data/, has no item list. */
+/** What `join` reads, parsed; undefined, with every problem, if a file is missing, is not valid JSON (a word list need not be) or, one below data/, has no item list. */
 export function readJoinInputs(join: Join, files: JoinFiles, problems: string[]): JoinInputs | undefined {
   const before = problems.length
-  const lists = Object.fromEntries(join.lists.map((path) => [path, parseInput(`lists/${path}`, files.lists[path], problems)]))
+  const lists = Object.fromEntries(join.lists.map((path) => [path, parseInput(`lists/${path}`, files.lists[path], problems, isWordList(path) ? parseList : JSON.parse)]))
   const datasets = Object.fromEntries([
     ...join.datasets.map((pool) => [poolKey(pool), datasetItems(pool, files.data, problems) ?? []]),
     ...(join.files ?? []).map((file) => [joinFileKey(file), itemsOf(joinFilePath(file), files.data, problems) ?? []]),
@@ -61,10 +62,10 @@ export function readJoinInputs(join: Join, files: JoinFiles, problems: string[])
 }
 
 /** Parses an input, or adds the reason it cannot be read to `problems`. */
-export function parseInput(where: string, text: string | undefined, problems: string[]): unknown {
+export function parseInput(where: string, text: string | undefined, problems: string[], parse: (text: string) => unknown = JSON.parse): unknown {
   if (text === undefined) return void problems.push(`${where} is missing`)
   try {
-    return JSON.parse(text)
+    return parse(text)
   } catch {
     return void problems.push(`${where} is not valid JSON`)
   }

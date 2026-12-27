@@ -973,11 +973,12 @@ lists/<language>/sentence-nouns.json  a join's input: the noun list, the nouns o
 lists/<language>/sentence-adjectives.json   a join's input: the adjective list, the adjectives of adjectives with
                                       nouns with the categories they fit and the nouns they name, which its join,
                                       check-data and the report read, and the report's `--prune` rewrites; both are
-                                      bundled into the page, as inputs of its joins, and no other list is
-lists/<language>/vocabulary/*.txt     the vocabulary; the command that makes the word quizzes' data reads its nouns, verbs,
-                                      adjectives and adverbs
-lists/<language>/vocabulary/word-quiz-changes.json   the changes to the word quizzes written by hand; it is a folder deeper
-                                      than the lists of the joins, so it is not bundled into the page
+                                      bundled into the page, as inputs of its joins
+lists/<language>/vocabulary/*.txt     the vocabulary. nouns.txt, verbs.txt, adjectives.txt and adverbs.txt are read by the
+                                      command that makes the word quizzes' data, and are bundled into the page, so that joins
+                                      can read them; no other list there is
+lists/<language>/vocabulary/word-quiz-changes.json   the changes to the word quizzes written by hand, which the
+                                      page does not have
 lists/<language>/vocabulary/word-quiz-crude-words.txt   the crude and grim words that no example sentence may have
 data/<language>/<source>/<quiz type>.json   the committed datasets; a joined dataset has no file
 data/<language>/<source>/<name>.json  a join file, which only joins read, named after its contents
@@ -989,7 +990,7 @@ source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.j
 public/                               .nojekyll only
 src/
   core/        pure, tested logic: matching, typing shortcuts, Round, Scores, Settings (what a quiz remembers per
-               pool), random pick, comparing sets, the record guard; knows nothing about languages, sources, quiz types or
+               pool), random pick, the word-list reader (word-list.ts), comparing sets, the record guard; knows nothing about languages, sources, quiz types or
                texts
   languages/   the languages that can be learned: characters, typing shortcuts, names (registry in index.ts)
   sources/     the data sources, the terms of each, which datasets each provides and their credits (registry in index.ts)
@@ -1085,7 +1086,6 @@ scraper/       build-time only, never shipped
   cli.ts, cli-options.ts   entry point; arguments and environment
   harness/     lock, atomic data file, the side files (source-material.ts: their format, reading and writing),
                polite requests, run context, target selection, adapter registry
-  list.ts          the word-list reader (comma-separated entries)
   list-driven.ts   the loop over a word list: fetch, parse, carry over, validate, save after every item
   sources/prirucka/   request policy, adapters, the verb and noun parsers and what they share (page.ts);
                       fixtures/ holds pages from prirucka.ujc.cas.cz that the parser tests run against: moct,
@@ -1259,7 +1259,8 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   needed. The build validates it like any other.
 - **A joined dataset.** Add the `provides` entry with `joined` delivery and `manual: true` (no adapter makes it),
   write its join in `src/` (a `Join`, `src/datasets/join.ts`: the pool it makes, the datasets, join files and lists it
-  reads, all bundled, and a `make` that turns those inputs into items, trusting them) and add it to `JOINS` in
+  reads, all bundled: of the lists, the JSON files directly below `lists/<language>/` and the four word lists of the
+  vocabulary that `src/datasets/load.ts` names; and a `make` that turns those inputs into items, trusting them) and add it to `JOINS` in
   `src/datasets/joins.ts`. Then write its check in `scripts/joins/` (a `JoinCheck`: the join, and a `check` that runs
   it and lists every problem of its inputs and its items, without throwing; it also gives its `warnings`, what the
   owner should know that is not a mistake and stops nothing, an empty list if there is none) and add it to

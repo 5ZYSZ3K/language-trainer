@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { parseList } from '../../scraper/list'
+import { parseList } from '../../src/core/word-list'
 import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
 import { crudeTest, nativeSpeaker, readSentence } from './sentences'

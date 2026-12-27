@@ -99,6 +99,12 @@ describe('loadDataset', () => {
       await expect(load({}, [join])).rejects.toThrow(/data\/cs\/third\/extra\.json/)
     })
 
+    it('gives the join the words of a word list, in their order', async () => {
+      const join: Join = { ...wordsJoin, datasets: [], lists: ['cs/vocabulary/verbs.txt'], make: ({ lists }) => [...(lists['cs/vocabulary/verbs.txt'] as string[])] }
+      expect((await load({ '/lists/cs/vocabulary/verbs.txt': async () => 'mít, bát  se,\nbýt\n' }, [join])).items).toEqual(['mít', 'bát se', 'být'])
+      await expect(load({}, [join])).rejects.toThrow(/lists\/cs\/vocabulary\/verbs\.txt/)
+    })
+
     it('rejects a pool that no join makes', async () => {
       await expect(load({}, [])).rejects.toThrow(/cs\/other\/words/)
     })

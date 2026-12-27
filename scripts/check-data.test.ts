@@ -439,6 +439,16 @@ describe('checkJoins', () => {
     })
   })
 
+  it('gives a join the words of a word list, in their order, and reports one that is missing', () => {
+    const path = 'cs/vocabulary/verbs.txt'
+    const reading: JoinCheck = {
+      join: { ...numbersCheck.join, lists: [path] },
+      check: ({ lists }) => ({ items: lists[path] as string[], problems: [], warnings: lists[path] as string[] }),
+    }
+    expect(checkJoins([reading], { data: {}, lists: { [path]: 'mít, bát  se,\nbýt\n' } })).toEqual({ problems: [], warnings: ['mít', 'bát se', 'být'], items: 3 })
+    expect(checkJoins([reading], { data: {}, lists: {} }).problems).toEqual([`cs/beta/numbers cannot be joined: lists/${path} is missing`])
+  })
+
   it('gives what the checks only warn about, as it is and each distinct warning once, and no problem for it', () => {
     expect(checkJoins([numbersCheck, twinsCheck], { data: {}, lists: { 'cs/numbers.json': '[1, -2, -3]' } })).toEqual({
       problems: [],
