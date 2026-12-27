@@ -1,0 +1,140 @@
+/** How the German Wiktionary writes its definitions: what of one the quiz shows, and what its labels say of it. */
+import type { Reflexive } from '../../src/quizzes/word-from-definitions/items'
+import { withReferences } from '../../src/quizzes/word-from-definitions/references'
+import { outOfUseBy, partOfSpeech, type EntryRules, type ExportEntry, type Listed } from './wiktionary'
+
+type Sense = NonNullable<ExportEntry['senses']>[number]
+
+/** The labels that the export left untranslated, each on its own: it keeps `übertragen, veraltet` as one. */
+const labelsOf = ({ raw_tags = [] }: Listed): string[] => raw_tags.flatMap((label) => label.split(/[;,]/)).map((label) => label.trim())
+
+const REGION_TAGS: ReadonlySet<string> = new Set([
+  'Austrian German', 'Vienna', 'Swiss Standard German', 'Alemannic', 'Swabian', 'Bavarian', 'South German', 'South-German',
+  'North German', 'Northwestern Germany', 'Central German', 'Erzgebirgisch',
+])
+/**
+ * A label that names a part of the German-speaking world. `Österreichisches Strafrecht` is a subject, and with `auch` or `außer`, or as
+ * `in der Schweiz selten`, it says something else.
+ */
+const REGION =
+  /(süd|nord|ost|west|mittel|ober|nieder)\S*deutsch|österr|schweiz|ba[iy]e?ri?sch|bayern|schwäbisch|alemannisch|fränkisch|pfälzisch|hessisch|sächsisch|thüringisch|berlin|rheinland|tirol|namibia|südafrika|luxemburg|ostbelgien/i
+const NO_REGION = /recht|armee|hilfsverb|\bauch\b|außer|schriftdeutsch|^in [^,;]* (selten|veraltet)$/i
+
+const hasRegion = ({ tags = [], raw_tags = [] }: Listed): boolean => tags.some((tag) => REGION_TAGS.has(tag)) || raw_tags.some((label) => REGION.test(label) && !NO_REGION.test(label))
+/** Used all over Germany: such a meaning is no regional one, though Austria may be named with it. */
+const isGerman = ({ tags = [], raw_tags = [] }: Listed): boolean => tags.includes('Germany') || raw_tags.some((label) => /\bDeutschland\b/.test(label))
+
+const byLabel = outOfUseBy({
+  obsolete: /^heute ungebräuchlich$/,
+  archaic: /^altertümlich$/,
+  dated: /^(stark )?veralte(t|te|nd)\b(?!.*\bauch\b)|^früher$/,
+  rare: /^((eher |sehr )?selten|seltener gebraucht)$/,
+  dialectal: /^(dialektal|mundartlich)$/,
+  regional: /^(teilweise )?(landschaftlich|regional)\b(?!.*\bauch\b)/,
+})
+
+/**
+ * The ways to be out of use. One named with a region (`österreichisch, selten`) is so in that region alone, and in use
+ * elsewhere, so there is nothing to mark. The export calls `veraltend` archaic, though it says that a word is going out of use.
+ */
+export const outOfUseOf: EntryRules['outOfUseOf'] = (listed) => {
+  const tags = (listed.tags ?? []).map((tag) => (tag === 'archaic' ? 'dated' : tag))
+  const found = byLabel({ tags, raw_tags: labelsOf(listed) })
+  const inRegion = hasRegion(listed)
+  if ((inRegion || isGerman(listed)) && found.some((kind) => kind !== 'dialectal' && kind !== 'regional')) return []
+  return inRegion && !isGerman(listed) && !found.includes('regional') ? [...found, 'regional'] : found
+}
+
+/**
+ * Labels that make a reflexive meaning one that need not be: the verb has it without the pronoun too. `Transitiv` says so,
+ * but `intransitiv` only that the verb has no other object (`beeilen`).
+ */
+const OPTIONALLY = /^(auch|oder)$|\b(auch|oft|meist|häufig|gewöhnlich|teilweise) reflexiv|reflexiv.* auch$|(^|[^\p{L}])transitiv/iu
+
+/** How a sense of the verb `word` is reflexive: by its tag, by a label, or by one that shows the verb in use (`sich bei jemandem melden`). */
+function reflexiveOf(word: string, { tags = [], raw_tags = [] }: Sense): Reflexive | undefined {
+  const isShown = raw_tags.some((label) => /^sich [^,]+$/.test(label) && label.endsWith(` ${word}`))
+  if (!tags.includes('reflexive') && !isShown && !raw_tags.some((label) => /\breflexiv/i.test(label))) return undefined
+  const isOptional = tags.includes('transitive') || raw_tags.some((label) => OPTIONALLY.test(label))
+  return isOptional ? 'optional' : 'only'
+}
+
+/** A definition that only says which form of which word this is; most of them, but not all, are tagged so. */
+const INFLECTION =
+  /^(?:\[\d+\] )?(?:(?:Nominativ|Genitiv|Dativ|Akkusativ|Alle Kasus) (?:Singular|Plural)|Variante für den Dativ|[123]\. Person (?:Singular|Plural)|Partizip (?:Perfekt|Präsens|I|II)) (?:.* )?(?:des|vom) (?:Substantivs?|Verbs?|Adjektivs?|Adverbs?|Partizips?|Possessivpronomens?)(?: (.+))?$/
+
+export const inflectionOf: EntryRules['inflectionOf'] = (definition) => {
+  const found = INFLECTION.exec(definition)
+  return found ? (found[1] === undefined ? [] : [found[1]]) : undefined
+}
+
+/** Whether a sense only names a form of another word. */
+export const isInflection = ({ form_of = [], tags = [], glosses = [] }: Sense): boolean =>
+  form_of.length > 0 || tags.includes('form-of') || inflectionOf(glosses.join(' ').trim()) !== undefined
+
+/** A line that heads the meanings after it (`mit Plural:`), which the source gives no number. */
+const isHeading = ({ sense_index, glosses = [] }: Sense): boolean => sense_index === undefined && /:\s*$/.test(glosses.join(' '))
+
+/** One or more numbers of meanings in brackets: `[2]`, `[3a]`, `[1, 2]`, `[1–3]`. */
+const NUMBERS = /\[(\d+[a-z]?(?:\s*(?:[,;–-]|und)\s*\d+[a-z]?)*)\]/
+const RAISED = String.raw`[\^_]\((?:${NUMBERS.source}(?:, | und )?)+\)`
+/** Raised numbers right after a word are a footnote: they mean a meaning of that word, which is mostly another one. */
+const FOOTNOTE = new RegExp(String.raw`(?<=[^\s(])${RAISED}`, 'g')
+const OWN_REFERENCE = new RegExp(RAISED, 'g')
+
+/** A definition without the wiki's own marks: raised signs (`männliche^☆`) and links to other wikis (`^(→ en)`), and with a list in one line. */
+const withoutMarks = (gloss: string): string =>
+  gloss
+    .replace(/:\s*\n[\s:*#]*(\[\d+[a-z]?\])?/g, ': ')
+    .replace(/\s*\n[\s:*#]*\[\d+[a-z]?\]/g, ';')
+    .replace(FOOTNOTE, '')
+    .replace(OWN_REFERENCE, (raised) => raised.slice(2, -1))
+    .replace(/\s*\^(\([→?[][^)]*\)|[☆®])/g, '')
+
+/** The numbers of the source's meanings that a reference names; `1–3` is all three. */
+const numbersIn = (reference: string): string[] =>
+  reference.split(/\s*(?:[,;]|und)\s*/).flatMap((part) => {
+    const [from, to] = part.split(/\s*[–-]\s*/)
+    if (to === undefined) return [part]
+    return Array.from({ length: Math.max(0, Number.parseInt(to) - Number.parseInt(from!) + 1) }, (_, i) => String(Number.parseInt(from!) + i))
+  })
+
+/** What stands before a colon at the start of a definition may be a label (`regional: Anstreicher`). It stays in the text. */
+const LEADING_LABEL = /^([^:.]{1,40}): /
+
+/**
+ * The meanings of an entry. A sense that only names a form of another word, that heads others or has no definition is none. A
+ * reference to another one goes by the source's number, which is unique in an entry only, and a number of several parts
+ * (`2a`, `2b`) stands for all of them; one that names none, or the meaning itself, is removed.
+ */
+export const meaningsIn: EntryRules['meaningsIn'] = (entry) => {
+  const senses = (entry.senses ?? []).filter((sense) => !isInflection(sense) && !isHeading(sense) && /\p{L}/u.test(sense.glosses?.join('') ?? ''))
+  const positionsOf = (number: string): number[] => {
+    const own = senses.findIndex(({ sense_index }) => sense_index === number)
+    if (own >= 0) return [own + 1]
+    return senses.flatMap(({ sense_index = '' }, i) => (/^\d+$/.test(number) && sense_index.replace(/[a-z]+$/, '') === number ? [i + 1] : []))
+  }
+  return senses.map((sense, i) => {
+    const text = withoutMarks(sense.glosses!.join(' ')).replace(new RegExp(NUMBERS, 'g'), (_, reference: string) => {
+      const positions = [...new Set(numbersIn(reference).flatMap(positionsOf))].filter((position) => position !== i + 1)
+      return positions.length > 0 ? positions.map((position) => `[${position}]`).join(', ') : '[0]'
+    })
+    const shown = tidy(withReferences(text, (position) => position || undefined))
+    const label = LEADING_LABEL.exec(shown)?.[1]
+    const labelled = label === undefined ? sense : { ...sense, raw_tags: [...(sense.raw_tags ?? []), label] }
+    const outOfUse = outOfUseOf(labelled)
+    const reflexive = partOfSpeech(entry) === 'verb' ? reflexiveOf(entry.word, labelled) : undefined
+    return {
+      text: shown,
+      ...(outOfUse.length > 0 && { outOfUse }),
+      ...(reflexive && { reflexive }),
+    }
+  })
+}
+
+const tidy = (text: string): string =>
+  text
+    .replace(/\s+/g, ' ')
+    .replace(/(?<=\() | (?=[,;:)]|\.(?!\.))/g, '')
+    .replace(/[\s,;:]+$/, '')
+    .trim()
