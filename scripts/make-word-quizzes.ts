@@ -28,13 +28,13 @@ import { writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { writeJsonFiles } from '../scraper/harness/data-file'
-import { parseList } from '../scraper/list'
+import { parseList } from '../src/core/word-list'
 import { joinFilePath } from '../src/datasets/join'
 import type { ExampleSentence } from '../src/quizzes/word-from-sentences/items'
 import { readFilesBelow } from './joins/check'
 import { changesMark, parseChanges } from './words/changes'
 import { ensureExports, EXPORTS_FOLDER, readExport, readLines, SPEAKERS_EXPORT, type Export } from './words/exports'
-import { listsOf, vocabularyWords, type SentenceRules, type WordLanguage } from './words/language'
+import { listsOf, vocabularyOf, wordsOf, type SentenceRules, type WordLanguage } from './words/language'
 import { WORD_LANGUAGES } from './words/languages'
 import { pick } from './words/pick'
 import { countsByQuiz, reviewOf } from './words/review'
@@ -80,15 +80,16 @@ export async function runMake({ root, args: [id, ...args], languages, fetch, log
   const exports = [language.dictionary, ...(aspectPartners ? [aspectPartners.export] : []), ...(rules ? [rules.export, SPEAKERS_EXPORT] : [])]
   await ensureExports({ folder, exports, download: options.download, fetch, log })
   const pathOf = ({ file }: Export) => join(folder, file)
+  const vocabulary = vocabularyOf(language, lists)
   const data = makeWordData({
-    words: vocabularyWords(language, lists),
+    words: wordsOf(vocabulary),
     dictionary: await readDictionary(pathOf(language.dictionary), language, lists),
     ...(aspectPartners && { aspectPartnersOf: aspectPartners.partnersOf(await readVerbs(pathOf(aspectPartners.export), language)) }),
     ...(rules && { forSentences: { rules, sentences: await readSentences(pathOf, rules), crudeWords: parseList(lists[rules.crudeWords]!) } }),
     changes,
   })
   if (data.unmatched.length > 0) return refuse(data.unmatched.map((change) => `lists/${language.changes}: ${change}`), error)
-  const { made, problems } = quizzesOf(data, language)
+  const { made, problems } = quizzesOf(data, language, vocabulary)
   if (problems.length > 0) return refuse(problems, error)
 
   const mark = changesMark(changes)

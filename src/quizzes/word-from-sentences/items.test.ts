@@ -12,8 +12,9 @@ describe('wordFromSentencesContract', () => {
     expect(wordFromSentencesContract.keyOf(vůz)).toBe('vůz')
   })
 
-  it('checks the facts every word quiz needs', () => {
+  it('checks the facts and the commonness every word quiz needs', () => {
     expect(problems({ sourceUrl: undefined })).toEqual(['sourceUrl must be an https address'])
+    expect(problems({ commonness: undefined })).toEqual(['commonness must be a number from 0 to 1'])
   })
 
   it('wants 3 to 12 sentences', () => {

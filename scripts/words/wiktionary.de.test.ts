@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { definitionsJoin } from '../../src/quizzes/word-from-definitions/join'
 import type { WordChanges } from './changes'
 import { germanWordLanguage } from './de'
+import { vocabularyOf } from './language'
 import { NO_CHANGES } from './test-support'
 import { dictionaryOf, formOnlyOf, type ExportEntry } from './wiktionary'
 import { makeWordData, quizzesOf } from './word-data'
@@ -29,9 +30,12 @@ const formOf = (word: string, pos: string, of: string, forms: string[] = []) =>
 const dataOf = (words: string[], entries: ExportEntry[], particles: string[] = [], changes: Partial<WordChanges> = {}) =>
   makeWordData({ words, dictionary: dictionaryOf(entries, germanWordLanguage.entries, new Set(particles)), changes: { ...NO_CHANGES, ...changes } })
 
+/** The vocabulary with these words as its nouns. */
+const vocabularyOfWords = (nouns: string[]) => ({ ...vocabularyOf(german, {}), 'de/vocabulary/nouns.txt': nouns })
+
 function make(words: string[], entries: ExportEntry[], particles: string[] = []) {
   const data = dataOf(words, entries, particles)
-  const { made, problems } = quizzesOf(data, german)
+  const { made, problems } = quizzesOf(data, german, vocabularyOfWords(words))
   expect(problems).toEqual([])
   return made.definitions
 }
@@ -170,7 +174,7 @@ describe('what a German word is as a noun', () => {
     expect(data.unmatched).toEqual([])
     expect(data.facts[0]!.nouns).toEqual([{ genders: ['neuter'] }])
     expect(data.definitions[0]!.meanings.map((meaning) => meaning.genders)).toEqual([undefined, undefined])
-    expect(quizzesOf(dataOf(['Schwarz'], schwarz), german).problems).toEqual(['data/de/dewiktionary/word-facts.json: "Schwarz": noun 2 must have either a gender or no singular'])
+    expect(quizzesOf(dataOf(['Schwarz'], schwarz), german, vocabularyOfWords(['Schwarz'])).problems).toEqual(['data/de/dewiktionary/word-facts.json: "Schwarz": noun 2 must have either a gender or no singular'])
   })
 
   it('has a gender given by hand reported if it matches nothing', () => {

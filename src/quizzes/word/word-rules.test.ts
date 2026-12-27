@@ -24,7 +24,7 @@ const inputs = {
     'qq/made-up/other-forms': [{ prompt: 'rompi ka', forms: ['rompas'] }],
     'qq/made-up/example-sentences': [{ prompt: 'lomi ka', sentences: ['Li lomas ka.', 'Mi volas lomi ka.', 'Lomas ka ŝi.'].map((text, i) => ({ id: i + 1, author: 'a', text })) }],
   },
-  lists: {},
+  lists: { 'qq/vocabulary/nouns.txt': [], 'qq/vocabulary/verbs.txt': ['lomi ka'], 'qq/vocabulary/adjectives.txt': [], 'qq/vocabulary/adverbs.txt': [] },
 }
 const deps = { settings: { get: () => undefined, set: () => {} }, record: () => {}, random: () => 0, rules: madeUpRules }
 

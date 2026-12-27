@@ -2,6 +2,7 @@
 import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
 import { czechWordLanguage } from './cs'
+import { vocabularyOf } from './language'
 import { dictionaryOf, type AspectEntry, type Dictionary, type ExportEntry } from './wiktionary'
 import { makeWordData, quizzesOf } from './word-data'
 
@@ -58,7 +59,7 @@ export function makeQuizzes(words: readonly string[], entries: readonly ExportEn
     forSentences: { rules: czechWordLanguage.sentences!, sentences, crudeWords },
     changes: { ...NO_CHANGES, ...changes },
   })
-  const { made, problems } = quizzesOf(data, czechWordLanguage)
+  const { made, problems } = quizzesOf(data, czechWordLanguage, { ...vocabularyOf(czechWordLanguage, {}), 'cs/vocabulary/nouns.txt': words })
   if (problems.length > 0) throw new Error(problems.join('\n'))
   return { data, definitions: made.definitions, sentences: made.sentences!, unmatched: data.unmatched }
 }

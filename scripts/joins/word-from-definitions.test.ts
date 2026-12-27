@@ -4,17 +4,37 @@ import { germanWordsFromDefinitions } from '../../src/quizzes/word-from-definiti
 import { kout, maminka } from '../../src/quizzes/word-from-definitions/test-support'
 import { definitionsCheck } from './word-from-definitions'
 
-const factsOf = ({ meanings: _meanings, ...facts }: typeof kout) => facts
+const factsOf = ({ meanings: _meanings, commonness: _commonness, ...facts }: typeof kout) => facts
 const meaningsOf = ({ prompt, meanings }: typeof kout) => ({ prompt, meanings })
 
 const FACTS = 'data/cs/wiktionary/word-facts.json'
 const DEFINITIONS = 'data/cs/wiktionary/definitions.json'
-const check = ({ definitions = [kout, maminka].map(meaningsOf), facts = [maminka, kout].map(factsOf) }: { definitions?: unknown[]; facts?: unknown[] } = {}) =>
-  definitionsCheck(czechWordsFromDefinitions).check({ datasets: { 'cs/wiktionary/definitions': definitions, 'cs/wiktionary/word-facts': facts }, lists: {} })
+/** The four lists of a vocabulary, each empty unless it is given. */
+const vocabulary = (language: string, words: { nouns?: string[]; verbs?: string[]; adjectives?: string[]; adverbs?: string[] }) =>
+  Object.fromEntries((['nouns', 'verbs', 'adjectives', 'adverbs'] as const).map((part) => [`${language}/vocabulary/${part}.txt`, words[part] ?? []]))
+const WORDS = { nouns: ['kout', 'maminka'], verbs: ['být', 'kout'] }
+const check = ({ definitions = [kout, maminka].map(meaningsOf), facts = [maminka, kout].map(factsOf), words = WORDS }: { definitions?: unknown[]; facts?: unknown[]; words?: Parameters<typeof vocabulary>[1] } = {}) =>
+  definitionsCheck(czechWordsFromDefinitions).check({ datasets: { 'cs/wiktionary/definitions': definitions, 'cs/wiktionary/word-facts': facts }, lists: vocabulary('cs', words) })
 
 describe('the check of words from definitions', () => {
   it('gives each word its facts and its meanings, in the order of the definitions', () => {
-    expect(check()).toEqual({ items: [kout, maminka], problems: [], warnings: [] })
+    expect(check()).toEqual({ items: [kout, { ...maminka, commonness: 1 }], problems: [], warnings: [] })
+  })
+
+  const commonnessIn = (words: Parameters<typeof vocabulary>[1]) => (check({ words }).items as (typeof kout)[]).map(({ prompt, commonness }) => [prompt, commonness])
+
+  it('gives each word its place in the whole file of its part of speech, from 0 to 1, with the words that the quiz does not ask', () => {
+    expect(commonnessIn({ nouns: ['čas', 'kout', 'rok', 'maminka', 'zub'] })).toEqual([['kout', 0.25], ['maminka', 0.75]])
+    expect(commonnessIn({ nouns: ['kout'], adverbs: ['maminka'] })).toEqual([['kout', 0], ['maminka', 0]])
+  })
+
+  it('gives a word that is in several files the most common of its places', () => {
+    expect(commonnessIn({ nouns: ['čas', 'maminka', 'kout'], verbs: ['být', 'jít', 'mít', 'kout', 'vykat'] })).toEqual([['kout', 0.75], ['maminka', 0.5]])
+    expect(commonnessIn({ nouns: ['čas', 'kout', 'maminka'], verbs: ['být', 'jít', 'mít', 'kout', 'vykat'] })).toEqual([['kout', 0.5], ['maminka', 1]])
+  })
+
+  it('refuses a word that no file of the vocabulary has', () => {
+    expect(check({ words: { nouns: ['maminka'] } }).problems).toEqual([`none of lists/cs/vocabulary/nouns.txt, lists/cs/vocabulary/verbs.txt, lists/cs/vocabulary/adjectives.txt, lists/cs/vocabulary/adverbs.txt has "kout", which ${DEFINITIONS} has`])
   })
 
   it('gives a word the parts of speech of its meanings only, though its facts have more', () => {
@@ -30,7 +50,7 @@ describe('the check of words from definitions', () => {
   it('refuses a noun without its genders if the language has definite articles, and any word with them if it has none', () => {
     const noun = { ...factsOf(maminka), prompt: 'Haus', sourceUrl: 'https://de.wiktionary.org/wiki/Haus' }
     const german = (facts: unknown) =>
-      definitionsCheck(germanWordsFromDefinitions).check({ datasets: { 'de/dewiktionary/definitions': [{ prompt: 'Haus', meanings: maminka.meanings }], 'de/dewiktionary/word-facts': [facts] }, lists: {} }).problems
+      definitionsCheck(germanWordsFromDefinitions).check({ datasets: { 'de/dewiktionary/definitions': [{ prompt: 'Haus', meanings: maminka.meanings }], 'de/dewiktionary/word-facts': [facts] }, lists: vocabulary('de', { nouns: ['Haus'] }) }).problems
     expect(german({ ...noun, nouns: [{ genders: ['neuter'] }] })).toEqual([])
     expect(german(noun)).toEqual(['data/de/dewiktionary/word-facts.json: "Haus": a noun must have nouns, with its genders'])
     expect(check({ facts: [factsOf(kout), { ...factsOf(maminka), nouns: [{ genders: ['feminine'] }] }] }).problems).toEqual([`${FACTS}: "maminka": nouns are for a noun of a language with a definite article`])
@@ -44,7 +64,7 @@ describe('the check of words from definitions', () => {
 
   it('has no item, and no problem, of a word whose every meaning is weak', () => {
     const weak = { prompt: 'kout', meanings: [{ partOfSpeech: 'noun', text: 'druh koutu' }] }
-    expect(check({ definitions: [weak, meaningsOf(maminka)] })).toEqual({ items: [maminka], problems: [], warnings: [] })
+    expect(check({ definitions: [weak, meaningsOf(maminka)] })).toEqual({ items: [{ ...maminka, commonness: 1 }], problems: [], warnings: [] })
   })
 
   it('refuses meanings and facts that cannot be read, and an item that breaks the contract', () => {

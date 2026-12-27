@@ -782,7 +782,7 @@ dialog.menu::backdrop {
 }
 
 /* The dialogs: the filter of nouns and of the sentence quizzes (a grid with a row per case and a column per number), that
-   of the word quizzes (a list of the parts of speech), the explanation an ⓘ opens and the versions of a number. */
+   of the word quizzes (a list of the parts of speech and a slider), the explanation an ⓘ opens and the versions of a number. */
 dialog.filters,
 dialog.explanation,
 dialog.versions-dialog {
@@ -1006,6 +1006,11 @@ dialog.versions-dialog::backdrop {
   color: var(--accent);
 }
 
+.filters-form h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.2rem;
+}
+
 .filter-list {
   display: grid;
   gap: 0.5rem;
@@ -1020,6 +1025,43 @@ dialog.versions-dialog::backdrop {
 .filter-list input {
   width: 1.2rem;
   height: 1.2rem;
+}
+
+/* The slider of the lean, with what its ends mean under them and what it is set to in a line of its own. */
+.lean {
+  margin-top: 1.4rem;
+}
+
+.lean input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.lean-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.lean-ends span:last-child {
+  text-align: right;
+}
+
+.lean p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Where the line may wrap, it keeps the room of two lines, so that the slider does not move while it is dragged. */
+@media (max-width: 32rem) {
+  .lean p {
+    min-height: 2lh;
+  }
 }
 
 /* The dialog of a numerals round: every version with its remarks as small tags, and a legend of the remarks. Its padding

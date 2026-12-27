@@ -1,6 +1,6 @@
 import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
-import { wordFactsProblems, type WordFacts } from '../word/word-facts'
+import { quizWordProblems, type QuizWord } from '../word/commonness'
 
 /** How many example sentences a round shows, so a word needs as many. */
 export const SHOWN_SENTENCES = 3
@@ -19,22 +19,22 @@ export interface ExampleSentence {
 /** The address of a sentence's page at Tatoeba, in one of its languages. */
 export const sentenceUrl = (id: number, language: string): string => `https://tatoeba.org/${language}/sentences/show/${id}`
 
-/** A word's facts, with the forms of its synonyms and aspect partners and its example sentences. */
-export interface SentenceWord extends WordFacts {
+/** A word's facts and its commonness, with the forms of its synonyms and aspect partners and its example sentences. */
+export interface SentenceWord extends QuizWord {
   /** The other forms of the synonyms and the aspect partners, each under its dictionary form, without a particle. A word with no known forms is left out. */
   synonymAndPartnerForms: Record<string, string[]>
   sentences: ExampleSentence[]
 }
 
 /**
- * What the quiz needs of a word: its facts (see `wordFactsProblems`), forms only of its synonyms and aspect partners, and
+ * What the quiz needs of a word: its facts and its commonness (see `quizWordProblems`), forms only of its synonyms and aspect partners, and
  * 3 to 12 different sentences, each with its id, its author and its text. Other properties are ignored. That each sentence
  * has a form of the word to blank goes by the learned language's rules, so the check of the join sees to it.
  */
 export const wordFromSentencesContract: Contract<SentenceWord> = {
   validateItem(value) {
     if (!isRecord(value)) return ['item must be an object']
-    const problems = [...wordFactsProblems(value), ...otherFormsProblems(value)]
+    const problems = [...quizWordProblems(value), ...otherFormsProblems(value)]
     const { sentences } = value
     if (!Array.isArray(sentences) || sentences.length < SHOWN_SENTENCES || sentences.length > MOST_SENTENCES) {
       return [...problems, `needs ${SHOWN_SENTENCES} to ${MOST_SENTENCES} sentences`]

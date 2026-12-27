@@ -26,9 +26,17 @@ export const en = {
   'near.missing-definite-article': '“{word}” is the right word, but type it with its definite article ({definite-articles}).',
 
   'filters.open': 'Filters',
-  'filters.title': 'Parts of speech to practise',
+  'filters.title': 'Filters',
+  'filters.parts': 'Parts of speech to practise',
   'filters.hint': 'You will be asked for a word if one of its parts of speech is ticked.',
   'filters.done': 'Done',
+  // The slider of the lean: its accessible name, its two ends, and the line under it, where `{share}` stands for a number of percent.
+  'lean.label': 'Rare or common words',
+  'lean.rarer': 'rarer words',
+  'lean.more-common': 'more common words',
+  'lean.equal': 'All words come up equally often',
+  'lean.most-common': 'Half the words come from the most common {share}%',
+  'lean.rarest': 'Half the words come from the rarest {share}%',
   'part.noun': 'Nouns',
   'part.verb': 'Verbs',
   'part.adjective': 'Adjectives',

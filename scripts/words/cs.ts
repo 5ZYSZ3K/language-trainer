@@ -7,7 +7,6 @@ import { negatedBy, wordFamily } from './word-family.cs'
 
 export const czechWordLanguage: WordLanguage = {
   command: 'npm run make:cs:word-quizzes',
-  vocabulary: ['nouns', 'verbs', 'adjectives', 'adverbs'].map((part) => `cs/vocabulary/${part}.txt`),
   changes: 'cs/vocabulary/word-quiz-changes.json',
   /** Wikislovník: the entries of the Czech edition, of every language. */
   dictionary: { file: 'raw-wiktextract-data.jsonl.gz', url: 'https://kaikki.org/cswiktionary/raw-wiktextract-data.jsonl.gz' },

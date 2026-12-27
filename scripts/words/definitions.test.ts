@@ -30,6 +30,7 @@ describe('the items of words from definitions', () => {
       furtherForms: [],
       synonyms: ['roh', 'kovat'],
       aspectPartners: [],
+      commonness: 0,
       meanings: [
         { partOfSpeech: 'noun', text: 'místo v rohu místnosti' },
         { partOfSpeech: 'verb', text: 'tvarovat kov údery' },

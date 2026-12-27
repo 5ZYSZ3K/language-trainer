@@ -11,6 +11,7 @@ const kout: DefinedWord = {
   furtherForms: [],
   synonyms: [],
   aspectPartners: [],
+  commonness: 0.5,
   meanings: [
     { partOfSpeech: 'noun', text: 'místo, kde se stýkají dvě stěny' },
     { partOfSpeech: 'verb', note: '(kout + akuzativ)', text: 'tvarovat kov kováním', outOfUse: ['archaic', 'regional'] },
@@ -26,6 +27,11 @@ describe('wordFromDefinitionsContract', () => {
 
   it('checks the facts every word quiz needs', () => {
     expect(problems({ sourceUrl: undefined })).toEqual(['sourceUrl must be an https address'])
+  })
+
+  it('wants the word’s commonness, from 0 for the most used to 1 for the least used', () => {
+    for (const commonness of [0, 1]) expect(problems({ commonness })).toEqual([])
+    for (const commonness of [undefined, -0.1, 1.1, Number.NaN, '0']) expect(problems({ commonness })).toEqual(['commonness must be a number from 0 to 1'])
   })
 
   it('refuses a word without meanings, or a part of speech without one', () => {
