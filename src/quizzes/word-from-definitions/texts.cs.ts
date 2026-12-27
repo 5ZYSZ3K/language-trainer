@@ -1,7 +1,7 @@
 import type { DefinitionsTextKey } from './texts.en'
 
 export const cs: Record<DefinitionsTextKey, string> = {
-  title: 'Trénink českých slov: definice',
+  title: 'Trénink slov: definice',
   name: 'Slova podle definic',
   intro: 'Přečtěte si významy slova a potom slovo napište. Mezera (___) zakrývá hledané slovo v některém z jeho tvarů.',
 

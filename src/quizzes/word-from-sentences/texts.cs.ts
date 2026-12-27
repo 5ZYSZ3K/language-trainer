@@ -1,7 +1,7 @@
 import type { SentencesTextKey } from './texts.en'
 
 export const cs: Record<SentencesTextKey, string> = {
-  title: 'Trénink českých slov: věty',
+  title: 'Trénink slov: věty',
   name: 'Slova podle vět',
   intro:
     'Přečtěte si tři věty, ve kterých chybí stejné slovo, a potom slovo napište. Mezera (___) ho zakrývá ve tvaru, který věta potřebuje. Správně je základní tvar i každý tvar, který patří do některé z mezer.',

@@ -24,6 +24,10 @@ describe('wordFromDefinitions', () => {
 describe('the texts of wordFromDefinitions', () => {
   const texts = wordFromDefinitions.texts
 
+  it('title the page without naming a learned language, in both UI languages', () => {
+    expect(UI_LANGUAGES.map((language) => texts[language].title)).toEqual(['Word trainer: definitions', 'Trénink slov: definice'])
+  })
+
   it('name the quiz in the menu in both UI languages', () => {
     expect(UI_LANGUAGES.map((language) => texts[language].name)).toEqual(['Words from definitions', 'Slova podle definic'])
   })
