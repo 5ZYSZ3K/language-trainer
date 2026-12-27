@@ -170,7 +170,13 @@ is only drawn if one of its own is ticked.
 ### Grammar
 
 **Reflexive particle**:
-`se` or `si`. It is part of a verb's prompt and part of every form the learner types.
+Czech `se` or `si`. It is part of a verb's prompt and part of every form the learner types. German has none: see
+*reflexive pronoun*.
+
+**Reflexive pronoun**:
+German `sich`, which changes with the person (`mich`, `dich`, `uns`). It is not part of a verb's prompt: `freuen` is one item
+with its reflexive meanings and its others, and `sich freuen` is as right as `freuen` if any of its meanings is reflexive.
+_Avoid_: reflexive particle (that is Czech's)
 
 **Case**:
 One of the seven Czech cases, nominative to instrumental, vocative included, in which nouns and adjectives decline.
@@ -337,7 +343,8 @@ _Avoid_: owner (that is the repository's maintainer)
 
 **Word quiz**:
 A quiz type whose round shows a clue and asks for the word: *words from definitions* or *words from sentences*. An item
-is one spelling, whatever its parts of speech (`kout` is a noun and a verb).
+is one spelling, whatever its parts of speech (`kout` is a noun and a verb). Capitals are part of the spelling, so German
+`Essen` and `essen` are two items, though the matching rules take either for the other.
 _Avoid_: vocabulary quiz, sentence quiz (that is built around a governing verb)
 
 **Facts**:
@@ -412,7 +419,8 @@ once.
 _Avoid_: vocabulary, word bank
 
 **Vocabulary**:
-The words the owner has collected, one file per part of speech. The word quizzes take their words from its nouns, verbs,
+The words the owner has collected or chosen, one file per part of speech. A German particle of degree or focus (`sehr`,
+`nur`, `sogar`) is among the adverbs. The word quizzes take their words from its nouns, verbs,
 adjectives and adverbs; the rest is raw material that nothing reads.
 
 **Export**:
