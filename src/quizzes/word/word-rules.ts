@@ -1,4 +1,5 @@
 import type { Articles } from './nouns'
+import type { WordTextKey } from './texts'
 import { czechWordRules } from './word-rules.cs'
 import { germanWordRules } from './word-rules.de'
 
@@ -33,6 +34,9 @@ export const withPronoun = (prompt: string, { pronoun }: WordRules): string => (
 
 /** The definite articles as the reply to a noun typed without its own names them (`der / die / das`); an empty text if the language has none. */
 export const articlesNamed = ({ articles }: WordRules): string => Object.values(articles?.definite ?? {}).join(' / ')
+
+/** What the info of a word quiz adds to its intro for a learned language with these rules, as keys of the texts of both word quizzes: how a noun is typed, if it is with an article. */
+export const introNotesBy = ({ articles }: Partial<WordRules>): readonly WordTextKey[] => (articles ? ['intro.article'] : [])
 
 /** The rules of each learned language, by language id. A pool of a word quiz needs those of its language (a test checks that every provided pool has them). */
 export const WORD_RULES: Readonly<Partial<Record<string, WordRules>>> = {

@@ -1,13 +1,11 @@
 import type { Meter, QuizType } from '../quiz-type'
 import { WORD_METER } from '../word/word-page'
+import { introNotesBy, WORD_RULES } from '../word/word-rules'
 import { wordFromDefinitionsContract, type DefinedWord } from './items'
 import { mountWordFromDefinitions } from './mount'
 import { wordFromDefinitionsTexts, type WordFromDefinitionsTextKey } from './texts'
 
 export { wordFromDefinitionsContract, type DefinedWord, type Meaning } from './items'
-
-/** The learned languages whose nouns are typed with an article. */
-const introNotes: Readonly<Record<string, readonly WordFromDefinitionsTextKey[]>> = { de: ['intro.article'] }
 
 const meters: readonly Meter<WordFromDefinitionsTextKey>[] = [{ id: WORD_METER, label: 'meter.words' }]
 
@@ -21,7 +19,7 @@ export const wordFromDefinitions: QuizType<DefinedWord> = {
   contract: wordFromDefinitionsContract,
   meters,
   mainMeter: WORD_METER,
-  introNotes,
+  introNotes: (language) => introNotesBy(WORD_RULES[language] ?? {}),
   texts: wordFromDefinitionsTexts,
   mount: mountWordFromDefinitions,
 }

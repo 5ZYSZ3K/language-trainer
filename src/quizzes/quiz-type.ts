@@ -70,8 +70,8 @@ export interface QuizType<Item> {
   readonly mainMeter: string
   /** The keys, in its texts, of the notes it adds to the learned language's typing shortcuts; none if it has none. */
   readonly shortcutNotes?: readonly string[]
-  /** The keys, in its texts, of what the info adds to its intro for one learned language alone, by the language's id; none if it has none. */
-  readonly introNotes?: Readonly<Record<string, readonly string[]>>
+  /** The keys, in its texts, of what the info adds to its intro for one learned language, given its id; left out if it never adds any. */
+  readonly introNotes?: (language: string) => readonly string[]
   /** Every text of the quiz, per UI language. A quiz type writes them as typed dictionaries, so a missing key is a compile error. */
   readonly texts: Record<UiLanguage, QuizTexts>
   /**

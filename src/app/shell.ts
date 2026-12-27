@@ -140,7 +140,7 @@ export async function mountShell(root: HTMLElement, { registries, storage, loadD
 
   /** What the quiz type adds to its intro for the learned language. */
   function renderIntroNotes(): void {
-    const notes = choice.quiz.quizType.introNotes?.[choice.language.id] ?? []
+    const notes = choice.quiz.quizType.introNotes?.(choice.language.id) ?? []
     find('#info-intro-notes').replaceChildren(
       ...notes.map((note) => {
         const line = document.createElement('p')

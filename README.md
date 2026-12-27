@@ -1147,8 +1147,8 @@ příručka's two datasets, named after their quizzes, are an exception and not 
 - **A quiz type.** Create `src/quizzes/<id>/` with its item type, `Contract` (`validateItem`, `keyOf`), quiz group
   (one of `src/quizzes/groups.ts`), meters and which of them is the main meter, texts (typed `en` / `cs` dictionaries,
   including `name`, its label in the menu, and `intro`, for the info), the notes it adds to the typing shortcuts, if any
-  (`shortcutNotes`, keys of its texts), those it adds to its intro for one learned language alone (`introNotes`, by the
-  language's id) and `mount`, and add it to `src/quizzes/index.ts`. Its mount puts its
+  (`shortcutNotes`, keys of its texts), those it adds to its intro for some learned languages (`introNotes`, from
+  what a language brings, never from its id) and `mount`, and add it to `src/quizzes/index.ts`. Its mount puts its
   round in the layout every quiz has (`roundLayout` and `attachRoundActions`, in `src/ui/`). It may reuse the other
   type-in blocks in `src/ui/` and `src/core/` or bring a different interaction. A quiz that wants to remember something between visits (a filter, say) saves it through
   `host.settings`, which the shell keeps per pool. If its items hold something written by hand, its contract gets a
@@ -1239,7 +1239,7 @@ příručka's two datasets, named after their quizzes, are an exception and not 
     for them for every provided pool): the particles that end a reflexive verb's dictionary form, if it has any, or the
     pronoun that stands before it (`pronoun`), if the word's meanings say whether they are reflexive; and its
     articles (`articles`), if a noun is to be typed with one. Then each noun entry needs a `noun` from `adapt` (`EntryRules`,
-    below) and each quiz an `introNotes` for the language. The joins take the rules from there;
+    below); the quizzes take the typing, the shown line and the note in the info from the rules. The joins take the rules from there;
   - its joins, `definitionsJoin` and, if it has the quiz, `sentencesJoin` (`join.ts` of each quiz) with its join files, in
     `JOINS`, and their checks, `definitionsCheck` and `sentencesCheck`, in `JOIN_CHECKS` (see *A joined dataset*);
   - what the command and `check-data` need, a `WordLanguage` in `scripts/words/<id>.ts` (language.ts says what each part

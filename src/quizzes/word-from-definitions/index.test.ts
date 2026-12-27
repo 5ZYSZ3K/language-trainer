@@ -56,7 +56,7 @@ describe('the texts of wordFromDefinitions', () => {
   })
 
   it('say in the info of the German quiz alone, in both UI languages, that a noun is typed with its article', () => {
-    expect(wordFromDefinitions.introNotes).toEqual({ de: ['intro.article'] })
+    expect(['de', 'cs', 'qq'].map((language) => wordFromDefinitions.introNotes?.(language))).toEqual([['intro.article'], [], []])
     expect(UI_LANGUAGES.map((language) => texts[language]['intro.article'])).toEqual([
       'Type a noun with its definite article.',
       'Podstatné jméno pište s jeho určitým členem.',

@@ -9,7 +9,7 @@ import { sentencesJoin } from '../word-from-sentences/join'
 import type { SentenceWord } from '../word-from-sentences/items'
 import { madeUpRules } from './test-support'
 import { wordTexts } from './texts'
-import { articlesNamed, WORD_RULES, wordRulesOf } from './word-rules'
+import { articlesNamed, introNotesBy, WORD_RULES, wordRulesOf } from './word-rules'
 
 const file = (name: string) => ({ language: 'qq', source: 'made-up', file: name })
 const facts = file('word-facts')
@@ -63,6 +63,11 @@ describe('the rules of the learned languages', () => {
   it('name the particles that the reply to a missing one leaves room for, in every UI language', () => {
     expect(WORD_RULES.cs!.particles).toBe('se / si')
     for (const language of UI_LANGUAGES) expect(wordTexts[language]['near.missing-particle'], language).toContain('({particles})')
+  })
+
+  it('add the note on the article to the intro of any learned language that has articles, and of no other', () => {
+    expect(introNotesBy(madeUpRules)).toEqual([])
+    expect(introNotesBy({ ...madeUpRules, articles: WORD_RULES.de!.articles! })).toEqual(['intro.article'])
   })
 
   it('name the definite articles that the reply to a missing one leaves room for, in every UI language', () => {
