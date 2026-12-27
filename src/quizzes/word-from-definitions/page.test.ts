@@ -177,21 +177,21 @@ describe('a reflexive verb whose pronoun stands before it', () => {
 })
 
 describe('a German noun', () => {
-  it('is typed with its article, and shown with it', () => {
+  it('is typed with its definite article, and shown with it', () => {
     const page = germanPageOf([haus])
     page.check('Haus')
-    expect(page).toMatchObject({ state: 'open', near: { kind: 'missing-article', typed: 'Haus' }, answerLine: undefined })
+    expect(page).toMatchObject({ state: 'open', near: { kind: 'missing-definite-article', typed: 'Haus' }, answerLine: undefined })
     page.check('das Haus')
     expect(page).toMatchObject({ state: 'correct', answerLine: { text: 'das Haus' } })
   })
 
-  it('has its meanings marked with their articles only after the check, and only if its entries have different genders', () => {
+  it('has its meanings marked with their definite articles only after the check, and only if its entries have different genders', () => {
     const page = germanPageOf([keks])
-    expect(page.meanings.map(({ article }) => article)).toEqual([undefined, undefined])
+    expect(page.meanings.map(({ definiteArticle }) => definiteArticle)).toEqual([undefined, undefined])
     page.check('ein Keks')
-    expect(page.meanings.map(({ article }) => article)).toEqual([undefined, undefined])
+    expect(page.meanings.map(({ definiteArticle }) => definiteArticle)).toEqual([undefined, undefined])
     page.check('die Keks')
-    expect(page.meanings.map(({ article }) => article)).toEqual(['der (auch das)', 'der'])
+    expect(page.meanings.map(({ definiteArticle }) => definiteArticle)).toEqual(['der (auch das)', 'der'])
 
     const single = germanPageOf([haus])
     single.check('')

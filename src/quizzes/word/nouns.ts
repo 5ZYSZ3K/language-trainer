@@ -1,11 +1,11 @@
-/** What a noun is with an article, in a language that has them: which ones it takes, how a typed one is read, and how the page shows the noun. */
+/** What a noun is with a definite or an indefinite article, in a language that has them: which ones it takes, how a typed one is read, and how the page shows the noun. */
 import { isCorrect } from '../../core/matching'
 import { isRecord } from '../../core/is-record'
 import { sameSet } from '../../core/same-set'
 import type { WordFacts } from './word-facts'
 import type { WordRules } from './word-rules'
 
-/** The genders that a noun can have. The ids are neutral: a language's rules have the article of each (`Articles`). */
+/** The genders that a noun can have. The ids are neutral: a language's rules have the definite and the indefinite article of each (`Articles`). */
 export const GENDERS = ['masculine', 'feminine', 'neuter'] as const
 export type Gender = (typeof GENDERS)[number]
 
@@ -22,26 +22,26 @@ export interface NounFacts {
   afterDefiniteArticle?: { form: string; genders: Gender[] }
 }
 
-/** The articles of a learned language, in the nominative. */
+/** The definite and the indefinite articles of a learned language, in the nominative. */
 export interface Articles {
   readonly definite: Readonly<Record<Gender, string>>
   readonly indefinite: Readonly<Record<Gender, string>>
   /** The definite article of the plural. */
   readonly plural: string
-  /** The word before the secondary articles of a noun with several genders (`der Monat (auch das)`). */
+  /** The word before the secondary definite articles of a noun with several genders (`der Monat (auch das)`). */
   readonly also: string
 }
 
 type NounWord = Pick<WordFacts, 'prompt' | 'partsOfSpeech' | 'nouns'>
 
-/** The nouns that `word` is, if its language has articles; none for any other word. */
-const nounsWithArticles = ({ partsOfSpeech, nouns = [] }: NounWord, { articles }: WordRules): readonly NounFacts[] => (articles && partsOfSpeech.includes('noun') ? nouns : [])
+/** The nouns that `word` is, if its language has a definite article; none for any other word. */
+const nounsWithDefiniteArticle = ({ partsOfSpeech, nouns = [] }: NounWord, { articles }: WordRules): readonly NounFacts[] => (articles && partsOfSpeech.includes('noun') ? nouns : [])
 
 const withArticles = (articles: Readonly<Record<Gender, string>>, genders: readonly Gender[], form: string): string[] => genders.map((gender) => `${articles[gender]} ${form}`)
 
 /** What is right for a word by its dictionary form: a noun with its definite article, if its language has one, and any other word as it is. */
 export function dictionaryAnswers(word: NounWord, rules: WordRules): string[] {
-  const nouns = nounsWithArticles(word, rules)
+  const nouns = nounsWithDefiniteArticle(word, rules)
   const { articles } = rules
   if (!articles || nouns.length === 0) return [word.prompt]
   return nouns.flatMap(({ genders, noSingular, afterDefiniteArticle }) => {
@@ -51,10 +51,10 @@ export function dictionaryAnswers(word: NounWord, rules: WordRules): string[] {
 }
 
 /** Whether `typed` is a noun without its definite article: with none, or with an indefinite one that fits a gender of the noun. */
-export function lacksArticle(word: NounWord, typed: string, rules: WordRules): boolean {
+export function lacksDefiniteArticle(word: NounWord, typed: string, rules: WordRules): boolean {
   const { articles } = rules
   if (!articles) return false
-  return nounsWithArticles(word, rules).some(({ genders, afterDefiniteArticle }) => {
+  return nounsWithDefiniteArticle(word, rules).some(({ genders, afterDefiniteArticle }) => {
     const { form, genders: declined } = afterDefiniteArticle ?? { form: word.prompt, genders }
     // An adjective used as a noun has the dictionary form's ending in that form's own gender, and in the other the same as after `die`.
     const others = declined.filter((gender) => !genders.includes(gender))
@@ -62,20 +62,20 @@ export function lacksArticle(word: NounWord, typed: string, rules: WordRules): b
   })
 }
 
-/** What `typed` is without its article, for each thing an answer to a noun may be near to. */
+/** What `typed` is without its definite or indefinite article, for each thing an answer to a noun may be near to. */
 export interface TypedNoun {
-  /** To compare with the noun's other forms: only an article that one of them may have is taken off, the plural's or one of the noun's. */
+  /** To compare with the noun's other forms: only a definite article that one of them may have is taken off, the plural's or one of the noun's. */
   readonly asForm: string
-  /** To compare with other words, whose articles nobody judges: any article is taken off. */
+  /** To compare with other words, whose articles nobody judges: any, definite or indefinite, is taken off. */
   readonly asOtherWord: string
 }
 
 /**
- * Reads an answer that is neither right nor without its article. Undefined if it is the noun with an article that it does
+ * Reads an answer that is neither right nor without its definite article. Undefined if it is the noun with an article, definite or indefinite, that it does
  * not have, which is close to nothing. The answer to a word that is no noun is left as it is.
  */
 export function readTypedNoun(word: NounWord, typed: string, rules: WordRules): TypedNoun | undefined {
-  const nouns = nounsWithArticles(word, rules)
+  const nouns = nounsWithDefiniteArticle(word, rules)
   const { articles } = rules
   const [, article = '', rest = ''] = /^\s*(\S+)\s+(.*\S)/.exec(typed) ?? []
   const isAmong = (list: readonly string[]) => isCorrect(article, list)
@@ -88,10 +88,10 @@ export function readTypedNoun(word: NounWord, typed: string, rules: WordRules): 
 }
 
 /**
- * The articles of a noun, or of one of its meanings: the main one, and the secondary ones in brackets (`der (auch das)`),
+ * The definite articles of a noun, or of one of its meanings: the main one, and the secondary ones in brackets (`der (auch das)`),
  * with `prompt` between them if it is given (`der Monat (auch das)`).
  */
-export function articleMark(genders: readonly Gender[], { definite, also }: Articles, prompt?: string): string {
+export function definiteArticleMark(genders: readonly Gender[], { definite, also }: Articles, prompt?: string): string {
   const [main, ...secondary] = genders.map((gender) => definite[gender])
   return [main, ...(prompt === undefined ? [] : [prompt]), ...(secondary.length > 0 ? [`(${also} ${secondary.join(', ')})`] : [])].join(' ')
 }
@@ -106,13 +106,13 @@ export interface NounLine {
 /** A word as it is to be learned: a noun with its definite articles, if its language has them, and any other word as it is. */
 export function nounLine(word: NounWord, rules: WordRules): NounLine {
   const { prompt } = word
-  const nouns = nounsWithArticles(word, rules)
+  const nouns = nounsWithDefiniteArticle(word, rules)
   const { articles } = rules
   if (!articles || nouns.length === 0) return { text: prompt, noSingular: false }
 
   const plain = nouns.filter(({ noSingular, afterDefiniteArticle }) => !noSingular && !afterDefiniteArticle)
   const slashed = (genders: readonly Gender[]) => [...new Set(genders)].map((gender) => articles.definite[gender]).join(' / ')
-  const plainText = () => (plain.length === 1 ? articleMark(plain[0]!.genders, articles, prompt) : `${slashed(plain.flatMap(({ genders }) => genders))} ${prompt}`)
+  const plainText = () => (plain.length === 1 ? definiteArticleMark(plain[0]!.genders, articles, prompt) : `${slashed(plain.flatMap(({ genders }) => genders))} ${prompt}`)
   const texts = nouns.map((noun) => {
     if (noun.noSingular) return `${articles.plural} ${prompt}`
     const { afterDefiniteArticle: declined } = noun

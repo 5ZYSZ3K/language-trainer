@@ -19,7 +19,7 @@
  * also writes a Markdown report for the pull request: for each quiz those counts and 50 random items, drawn with a fixed
  * seed.
  *
- * If a change written by hand cannot be read or matches nothing, a noun of a language with articles has neither a gender nor
+ * If a change written by hand cannot be read or matches nothing, a noun of a language with a definite article has neither a gender nor
  * "no singular", or an item that the joins make breaks its quiz type's
  * contract, it lists every such problem, writes none of the files and exits 1.
  */

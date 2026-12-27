@@ -27,13 +27,13 @@ describe('the check of words from definitions', () => {
     expect(check({ definitions: [meaningsOf(kout)] })).toEqual({ items: [kout], problems: [], warnings: [] })
   })
 
-  it('refuses a noun without its genders if the language has articles, and any word with them if it has none', () => {
+  it('refuses a noun without its genders if the language has definite articles, and any word with them if it has none', () => {
     const noun = { ...factsOf(maminka), prompt: 'Haus', sourceUrl: 'https://de.wiktionary.org/wiki/Haus' }
     const german = (facts: unknown) =>
       definitionsCheck(germanWordsFromDefinitions).check({ datasets: { 'de/dewiktionary/definitions': [{ prompt: 'Haus', meanings: maminka.meanings }], 'de/dewiktionary/word-facts': [facts] }, lists: {} }).problems
     expect(german({ ...noun, nouns: [{ genders: ['neuter'] }] })).toEqual([])
     expect(german(noun)).toEqual(['data/de/dewiktionary/word-facts.json: "Haus": a noun must have nouns, with its genders'])
-    expect(check({ facts: [factsOf(kout), { ...factsOf(maminka), nouns: [{ genders: ['feminine'] }] }] }).problems).toEqual([`${FACTS}: "maminka": nouns are for a noun of a language with articles`])
+    expect(check({ facts: [factsOf(kout), { ...factsOf(maminka), nouns: [{ genders: ['feminine'] }] }] }).problems).toEqual([`${FACTS}: "maminka": nouns are for a noun of a language with a definite article`])
   })
 
   it('refuses a word given twice, and an item without one', () => {

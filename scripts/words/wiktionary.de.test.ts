@@ -109,7 +109,7 @@ describe('the forms of a German word', () => {
 })
 
 describe('what a German word is as a noun', () => {
-  /** A noun's entry with its table of inflection: each row `der Monat` as the export has it, or `=der Erwachsene` for one with the article in the form. */
+  /** A noun's entry with its table of inflection: each row `der Monat` as the export has it, or `=der Erwachsene` for one with the definite article in the form. */
   const nounEntry = (word: string, tags: string[], table: string[], forms: string[] = []): ExportEntry => {
     const read = entry(word, 'noun', [`ein Sinn von ${tags.join()}`], { genders: tags, forms })
     const rows = table.map((row) => {

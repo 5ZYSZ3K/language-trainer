@@ -68,7 +68,7 @@ export class WordRoundPage<Word extends WordFacts> {
     return this.result === 'open' ? undefined : this.drawn
   }
 
-  /** The word as the page shows it, a noun with its article if its language has one: like `answer`, only once it is checked. */
+  /** The word as the page shows it, a noun with its definite article if its language has one: like `answer`, only once it is checked. */
   get answerLine(): NounLine | undefined {
     return this.answer && nounLine(this.answer, this.rules)
   }

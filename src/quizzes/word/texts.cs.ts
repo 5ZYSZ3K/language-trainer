@@ -9,14 +9,14 @@ export const cs: Record<WordTextKey, string> = {
   nothing: 'Současné filtry nenechávají nic k procvičení.',
   next: 'Další slovo',
 
-  'intro.article': 'Podstatné jméno pište s jeho určitým členem.',
+  'intro.definite-article': 'Podstatné jméno pište s jeho určitým členem.',
   'noun.no-singular': 'jen množné číslo',
-  'noun.article': 'určitý člen',
+  'noun.definite-article': 'určitý člen',
 
   'near.synonym': '„{word}“ se také hodí, ale hledá se jiné slovo.',
   'near.aspect-partner': '„{word}“ je správné sloveso, ale hledá se druhý vid.',
   'near.missing-particle': '„{word}“ je správné sloveso, ale chybí u něj částice ({particles}).',
-  'near.missing-article': '„{word}“ je správné slovo, ale napište ho s určitým členem ({articles}).',
+  'near.missing-definite-article': '„{word}“ je správné slovo, ale napište ho s určitým členem ({definite-articles}).',
 
   'filters.open': 'Filtry',
   'filters.title': 'Slovní druhy k procvičování',

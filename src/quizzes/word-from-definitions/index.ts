@@ -11,7 +11,7 @@ const meters: readonly Meter<WordFromDefinitionsTextKey>[] = [{ id: WORD_METER, 
 
 /**
  * Type the word whose meanings are shown, in the learned language, with the words that would give it away blanked. One
- * try, but a near answer (a synonym, the other aspect, a missing particle or article, another form) does not end it.
+ * try, but a near answer (a synonym, the other aspect, a missing particle or definite article, another form) does not end it.
  */
 export const wordFromDefinitions: QuizType<DefinedWord> = {
   id: 'word-from-definitions',

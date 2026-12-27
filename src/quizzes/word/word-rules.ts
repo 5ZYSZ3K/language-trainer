@@ -4,7 +4,7 @@ import { czechWordRules } from './word-rules.cs'
 import { germanWordRules } from './word-rules.de'
 
 /**
- * A learned language's own rules for the word quizzes: how it writes a reflexive verb, and its articles. One language has a particle after
+ * A learned language's own rules for the word quizzes: how it writes a reflexive verb, and its definite and indefinite articles. One language has a particle after
  * the verb, as part of its dictionary form (Czech `bát se`); the data has such a verb's other forms without it. Another has
  * a pronoun before the verb, which no dictionary form in the data has (German `sich freuen`, whose prompt is `freuen`):
  * the word's meanings say whether they are reflexive.
@@ -16,7 +16,7 @@ export interface WordRules {
   particleOf(prompt: string): string
   /** The pronoun that stands before a reflexive verb's dictionary form; left out if the language has none. */
   readonly pronoun?: string
-  /** The articles of its nouns, which are typed and shown with the definite one; left out if the language has none. */
+  /** The definite and indefinite articles of its nouns, which are typed and shown with the definite one; left out if the language has none. */
   readonly articles?: Articles
 }
 
@@ -33,10 +33,10 @@ export function withAndWithoutParticle(prompt: string, forms: readonly string[],
 export const withPronoun = (prompt: string, { pronoun }: WordRules): string => (pronoun === undefined ? prompt : `${pronoun} ${prompt}`)
 
 /** The definite articles as the reply to a noun typed without its own names them (`der / die / das`); an empty text if the language has none. */
-export const articlesNamed = ({ articles }: WordRules): string => Object.values(articles?.definite ?? {}).join(' / ')
+export const definiteArticlesNamed = ({ articles }: WordRules): string => Object.values(articles?.definite ?? {}).join(' / ')
 
-/** What the info of a word quiz adds to its intro for a learned language with these rules, as keys of the texts of both word quizzes: how a noun is typed, if it is with an article. */
-export const introNotesBy = ({ articles }: Partial<WordRules>): readonly WordTextKey[] => (articles ? ['intro.article'] : [])
+/** What the info of a word quiz adds to its intro for a learned language with these rules, as keys of the texts of both word quizzes: how a noun is typed, if it is with a definite article. */
+export const introNotesBy = ({ articles }: Partial<WordRules>): readonly WordTextKey[] => (articles ? ['intro.definite-article'] : [])
 
 /** The rules of each learned language, by language id. A pool of a word quiz needs those of its language (a test checks that every provided pool has them). */
 export const WORD_RULES: Readonly<Partial<Record<string, WordRules>>> = {

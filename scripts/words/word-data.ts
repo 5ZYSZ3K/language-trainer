@@ -69,7 +69,7 @@ export function makeWordData(sources: WordSources): WordData {
 
 /** One line for each of `words`, which are given a gender by hand, that has no use for it. */
 function unmatchedGenders(words: readonly string[], vocabulary: ReadonlySet<string>, used: ReadonlySet<string>, dictionary: Dictionary): string[] {
-  if (words.length > 0 && !dictionary.rules.articles) return ['genders: the language has no articles']
+  if (words.length > 0 && !dictionary.rules.articles) return ['genders: the language has no definite article']
   const lacksOne = (word: string) => readEntriesOf(word, dictionary).some((entry) => {
     const noun = nounWithAddedGender(entry, dictionary.rules)
     return noun !== undefined && lacksGender(noun)

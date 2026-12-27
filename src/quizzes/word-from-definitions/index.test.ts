@@ -35,7 +35,7 @@ describe('the texts of wordFromDefinitions', () => {
 
   it('say of each near answer, in both UI languages, what is close about the word typed', () => {
     for (const language of UI_LANGUAGES) {
-      const replies = (['synonym', 'aspect-partner', 'missing-particle', 'missing-article', 'other-form'] as const).map((kind) => texts[language][`near.${kind}`])
+      const replies = (['synonym', 'aspect-partner', 'missing-particle', 'missing-definite-article', 'other-form'] as const).map((kind) => texts[language][`near.${kind}`])
       expect(new Set(replies).size, language).toBe(5)
       for (const reply of replies) expect(reply, language).toContain('{word}')
     }
@@ -55,9 +55,9 @@ describe('the texts of wordFromDefinitions', () => {
     ])
   })
 
-  it('say in the info of the German quiz alone, in both UI languages, that a noun is typed with its article', () => {
-    expect(['de', 'cs', 'qq'].map((language) => wordFromDefinitions.introNotes?.(language))).toEqual([['intro.article'], [], []])
-    expect(UI_LANGUAGES.map((language) => texts[language]['intro.article'])).toEqual([
+  it('say in the info of the German quiz alone, in both UI languages, that a noun is typed with its definite article', () => {
+    expect(['de', 'cs', 'qq'].map((language) => wordFromDefinitions.introNotes?.(language))).toEqual([['intro.definite-article'], [], []])
+    expect(UI_LANGUAGES.map((language) => texts[language]['intro.definite-article'])).toEqual([
       'Type a noun with its definite article.',
       'Podstatné jméno pište s jeho určitým členem.',
     ])

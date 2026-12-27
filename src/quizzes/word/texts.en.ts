@@ -12,18 +12,18 @@ export const en = {
   nothing: 'The current filters leave nothing to ask for.',
   next: 'Next word',
 
-  // What the info adds to a quiz's intro for a learned language whose nouns are typed with an article.
-  'intro.article': 'Type a noun with its definite article.',
+  // What the info adds to a quiz's intro for a learned language whose nouns are typed with a definite article.
+  'intro.definite-article': 'Type a noun with its definite article.',
   // What the mark beside a checked noun, or beside one of its meanings, says.
   'noun.no-singular': 'plural only',
-  'noun.article': 'definite article',
+  'noun.definite-article': 'definite article',
 
   // The reply to each near answer (NearAnswer in ./near-answers); `{word}` stands for the word typed, `{particles}` for
-  // the reflexive particles of the learned language and `{articles}` for its definite articles.
+  // the reflexive particles of the learned language and `{definite-articles}` for its definite articles.
   'near.synonym': '“{word}” fits too, but another word is meant.',
   'near.aspect-partner': '“{word}” is the right verb, but the other aspect is meant.',
   'near.missing-particle': '“{word}” is the right verb, but its particle ({particles}) is missing.',
-  'near.missing-article': '“{word}” is the right word, but type it with its definite article ({articles}).',
+  'near.missing-definite-article': '“{word}” is the right word, but type it with its definite article ({definite-articles}).',
 
   'filters.open': 'Filters',
   'filters.title': 'Parts of speech to practise',

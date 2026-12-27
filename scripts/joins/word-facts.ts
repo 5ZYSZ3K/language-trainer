@@ -34,5 +34,5 @@ export const factsProblems = (factsFile: JoinFile, facts: ReadonlyMap<string, Re
 function missingNouns({ partsOfSpeech, nouns }: Record<string, unknown>, { articles }: WordRules): string[] {
   const isNoun = articles !== undefined && Array.isArray(partsOfSpeech) && partsOfSpeech.includes('noun')
   if (isNoun && nouns === undefined) return ['a noun must have nouns, with its genders']
-  return !isNoun && nouns !== undefined ? ['nouns are for a noun of a language with articles'] : []
+  return !isNoun && nouns !== undefined ? ['nouns are for a noun of a language with a definite article'] : []
 }

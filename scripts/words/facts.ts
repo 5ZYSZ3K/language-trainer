@@ -18,7 +18,7 @@ export const readEntriesOf = (word: string, dictionary: Dictionary): ExportEntry
 
 /**
  * What an entry says of the word as a noun, with `added` as the gender if it names none; undefined if it is no noun's, or
- * if the language has no articles. One that has neither a gender nor no singular is kept as it is, for the check to refuse.
+ * if the language has no definite article. One that has neither a gender nor no singular is kept as it is, for the check to refuse.
  */
 export function nounWithAddedGender(entry: ExportEntry, { articles }: EntryRules, added?: Gender): NounFacts | undefined {
   if (!articles || partOfSpeech(entry) !== 'noun') return undefined
@@ -26,7 +26,7 @@ export function nounWithAddedGender(entry: ExportEntry, { articles }: EntryRules
   return lacksGender(noun) && added ? { ...noun, genders: [added] } : noun
 }
 
-/** Whether nothing says which article a noun has. */
+/** Whether nothing says which definite article a noun has. */
 export const lacksGender = ({ genders, noSingular }: NounFacts): boolean => genders.length === 0 && !noSingular
 
 /** What the entries of a word say of it as a noun, in their order. Those that say the same, whichever gender comes first, count once. */
@@ -70,7 +70,7 @@ const ownForms = (word: string, entries: readonly ExportEntry[], rules: EntryRul
 
 /**
  * The forms that an adjective used as a noun has after the definite article (`Vorgesetzte` of `Vorgesetzter`), by its own
- * entries. Among a noun's synonyms it has them too, since the learner types a synonym with an article as well.
+ * entries. Among a noun's synonyms it has them too, since the learner types a synonym with a definite article as well.
  */
 const formsAfterDefiniteArticle = (word: string, dictionary: Dictionary): string[] =>
   readEntriesOf(word, dictionary).flatMap(({ noun }) => noun?.afterDefiniteArticle?.form ?? [])

@@ -17,7 +17,7 @@ export interface WordChanges {
   readonly excludedSentences: readonly number[]
   /** Synonyms to add to a word's own, for the near answers. */
   readonly synonyms: readonly { readonly word: string; readonly add: readonly string[] }[]
-  /** The gender of a noun of which the export gives none, in a language whose nouns are typed with an article. */
+  /** The gender of a noun of which the export gives none, in a language whose nouns are typed with a definite article. */
   readonly genders: readonly { readonly word: string; readonly gender: Gender }[]
 }
 

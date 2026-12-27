@@ -193,6 +193,11 @@ decline the adjective or the pronoun by it. A German noun's is shown by its defi
 German `der`, `die` or `das`, which shows a noun's gender. Czech has none.
 _Avoid_: article (on its own; that is one of a source's grammar articles)
 
+**Indefinite article**:
+German `ein` or `eine`. It shows a noun's gender only in part, since `ein` is both masculine and neuter, so a noun is not
+learned with it. Czech has none.
+_Avoid_: article (on its own; that is one of a source's grammar articles)
+
 **Dual form**:
 A form left over from the old dual number, which a paired part of the body keeps in some plural cases, beside its
 plain plural form or instead of it (`nohama`, `rukou`, `ramenou`). In the instrumental plural a word that agrees with a
@@ -407,9 +412,9 @@ _Avoid_: hidden, masked
 **Near answer**:
 An answer that is not the word but is close enough for the page to say how: a synonym, the verb's other aspect, a verb
 without its reflexive particle, a German noun without its definite article (`Haus`, `ein Haus`), or a form of the word
-that the round does not take. A noun with an article of a gender it does not have (`der Haus`, `eine Haus`) is none: it
-is wrong. Words from sentences takes a synonym and the other aspect in any form. It is not scored, and the learner tries
-again.
+that the round does not take. A noun with a definite or indefinite article of a gender it does not have (`der Haus`,
+`eine Haus`) is none: it is wrong. Words from sentences takes a synonym and the other aspect in any form. It is not
+scored, and the learner tries again.
 _Avoid_: almost correct, partial answer
 
 **Aspect partner**:

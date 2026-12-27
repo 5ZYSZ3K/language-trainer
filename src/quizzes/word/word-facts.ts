@@ -16,7 +16,7 @@ export interface WordFacts {
   sourceUrl: string
   /** At least one, in the order of `PARTS_OF_SPEECH`. */
   partsOfSpeech: PartOfSpeech[]
-  /** What it is as a noun, in the source's order and without repeats; left out if it is none, or if its language has no articles. */
+  /** What it is as a noun, in the source's order and without repeats; left out if it is none, or if its language has no definite article. */
   nouns?: NounFacts[]
   /** The word's other forms. A reflexive verb's come without the particle, and its bare infinitive is not among them. */
   forms: string[]

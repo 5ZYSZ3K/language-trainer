@@ -1,5 +1,5 @@
 import { withBlanks } from '../word/blank'
-import { articleMark } from '../word/nouns'
+import { definiteArticleMark } from '../word/nouns'
 import { WordRoundPage } from '../word/word-page'
 import { withPronoun } from '../word/word-rules'
 import { blanksIn, type DefinedWord, type Meaning, type Reflexive } from './items'
@@ -21,7 +21,7 @@ export interface ReflexiveMark {
 export interface ShownMeaning extends Pick<Meaning, 'note' | 'text' | 'outOfUse'> {
   readonly reflexive?: ReflexiveMark
   /** The definite article of a noun's meaning (`der`, `der (auch das)`), where the word's entries have different genders. */
-  readonly article?: string
+  readonly definiteArticle?: string
 }
 
 /**
@@ -39,7 +39,7 @@ export class DefinitionsPage extends WordRoundPage<DefinedWord> {
   /**
    * The meanings on the page, in the word's order: the first five of the ticked parts of speech until "Show all". The
    * check changes none of that, so that nothing on the page moves; it only fills in the censored parts and adds the
-   * notes, the marks of reflexive meanings and the articles, which say that the word is a verb or a noun. None when there is nothing to ask.
+   * notes, the marks of reflexive meanings and the definite articles, which say that the word is a verb or a noun. None when there is nothing to ask.
    */
   get meanings(): readonly ShownMeaning[] {
     const { word } = this
@@ -55,7 +55,7 @@ export class DefinitionsPage extends WordRoundPage<DefinedWord> {
         text: checked ? text : withBlanks(text, blanksIn(word, text, this.rules)),
         ...(outOfUse && { outOfUse }),
         ...(mark && { reflexive: mark }),
-        ...(checked && articles && genders && { article: articleMark(genders, articles) }),
+        ...(checked && articles && genders && { definiteArticle: definiteArticleMark(genders, articles) }),
       }
     })
   }
