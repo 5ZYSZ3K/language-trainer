@@ -533,7 +533,7 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
     not touch the other. The words are in the order of the vocabulary, those of `other-forms` in the order they are needed.
   - **`check-data`** checks the files through the joins: no word is twice in one of them, or in both `word-facts` and
     `other-forms`; each word with definitions or sentences has facts; `other-forms` has no word that is not needed; and every
-    item is as the contract wants it. It also fails if `word-facts` has a word with neither definitions nor sentences.
+    item is as the contract wants it, and each of its sentences has a form of the word to blank. It also fails if `word-facts` has a word with neither definitions nor sentences.
 - **Words from definitions** (pool `cs/wiktionary/word-from-definitions`, `manual: true` because no adapter makes it) is a
   joined dataset, made of `word-facts` and `definitions`. An item is one spelling with the meanings of all its parts of speech:
   `{ "prompt": "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms":
@@ -555,7 +555,7 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
     censored (`koš určený pro odpadky`), `forms` and `furtherForms` alike. A word with a hyphen is censored whole if it is a form (`e-mailem`), and otherwise part by part.
     The rest of the word family stays readable (`příslušník finského národa` for `Fin`): a test with blind guessers found
     that many a clue cannot be solved without it (`docs/research/censoring-and-guessing.md`). The word family
-    (`wordFamily` in `scripts/words/word-family.ts`, with the Czech rules in `word-family.cs.ts`) is what words from sentences passes over a sentence by.
+    (`wordFamily` in `scripts/words/word-family.cs.ts`, by the stems of `stems.cs.ts`) is what words from sentences passes over a sentence by.
   - **What the quiz leaves out** is the join's to say (`meaningsToShow`), not the data's. A meaning that is nothing but blanks is not
     shown (`taky`: "také"). A word is not asked if every meaning it has left is **weak**: with a blank, and fewer than three
     words outside its blanks, words of any kind (`dědečkův`: "patřící ___"). A meaning without a blank is never weak, not
@@ -969,13 +969,13 @@ src/
                twoFieldView, with the noun quiz's explanation dialog, answerLineNodes, which draws what a checked field
                shows for that view and for personal pronouns', and formExplainButton, the ⓘ after a form's chips;
                filter-dialog.ts); word-from-definitions is a word quiz: its contract, what it blanks and which meanings it
-               shows (items.ts), its join (join.cs.ts), its page without the DOM, which makes the clue of the word's meanings (page.ts), all pure and tested, and its mount with its view
-               of the clue and the result (mount.ts); word-from-sentences is a word quiz too: its contract (items.ts), its join (join.cs.ts), its page without the DOM, with the draw of
+               shows (items.ts), the join of any learned language (join.ts) and the Czech one (join.cs.ts), its page without the DOM, which makes the clue of the word's meanings (page.ts), all pure and tested, and its mount with its view
+               of the clue and the result (mount.ts); word-from-sentences is a word quiz too: its contract (items.ts), its joins (join.ts and join.cs.ts), its page without the DOM, with the draw of
                the sentences, the forms it takes and its wider near answers (page.ts), all pure and tested, and its mount
                (mount.ts); word is not a quiz type: it holds what the word quizzes share:
                the facts of a word and their checks (word-facts.ts), the join file that the Czech ones take them from
-               (word-facts.cs.ts), the near answers (near-answers.ts), the reflexive
-               particles of Czech verbs (particles.cs.ts, which scripts/words uses too), the filter of parts of speech
+               (word-facts.cs.ts), the near answers (near-answers.ts), the rules of each learned language, its
+               reflexive particles (word-rules.ts, which scripts/words uses too; Czech's are word-rules.cs.ts), the filter of parts of speech
                (filter.ts), the blanks in a clue and the forms of the word to put them in place of (blank.ts, which
                scripts/words uses too) and the page without its DOM (word-page.ts: WordRoundPage,
                the round with its one try, the filter, and `rightAnswers` and `nearAnswer`, which a quiz overrides to
@@ -1017,14 +1017,18 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                each other; report-sentences.ts: the report of the sentence quizzes (`npm run report:cs:sentences`), its three
                parts and what `--prune` makes of the adjective list (pure, tested), and the command, which with
                `--prune` rewrites that list (tested against a temporary repo)
-  make-word-quizzes.ts   the command that makes the four files of the word quizzes (`npm run make:cs:word-quizzes`,
-               tested against a temporary repo with exports of a few lines)
-  words/       what the data of the word quizzes is made with: what goes into each file (word-data.ts), the exports, looked for before they are downloaded, and
-               their reading (exports.ts), what their entries say (wiktionary.ts), the stems, alternating sounds and
-               grammatical words of Czech (word-family.cs.ts), the word family (word-family.ts), the facts of a word (facts.ts), the words of each quiz with their
-               meanings (definitions.ts) or their sentences (sentences.ts), the file
-               written by hand (changes.ts) and what check-data checks of it and of the data made with it (check.ts), the report for the review
-               (review.ts) and the committed files they read (files.ts); all tested
+  make-word-quizzes.ts   the command that makes the files of the word quizzes of a learned language (Czech's four:
+               `npm run make:cs:word-quizzes`), tested against a temporary repo with exports of a few lines
+  words/       what the data of the word quizzes is made with. For every learned language: what goes into each file
+               (word-data.ts), the exports, looked for before they are downloaded, and their reading (exports.ts), what
+               their entries say (wiktionary.ts), how a text is read as words (words-in.ts), the facts of a word
+               (facts.ts), the words of each quiz with their meanings (definitions.ts) or their sentences (sentences.ts),
+               the file written by hand (changes.ts), what check-data checks of it and of the data made with it
+               (check.ts) and the report for the review (review.ts). What a learned language brings to them is a
+               `WordLanguage` (language.ts), and languages.ts is their registry. Czech's is cs.ts, with its exports and
+               its lists, how it reads the entries and aspect partners (wiktionary.cs.ts) and the definitions
+               (definitions.cs.ts), its word family (word-family.cs.ts) and its stems, alternating sounds and grammatical
+               words (stems.cs.ts); all tested, and a made-up second language too (second-language.test.ts)
   joins/       what check-data checks of the joins (index.ts: `JOIN_CHECKS`, one check per join): what a check is, and
                how it reads the files of its join (check.ts), what the checks of the sentence quizzes share (sentence.ts),
                how they and the report walk the entries of the noun list and the adjective list (list-entries.ts), the
@@ -1095,13 +1099,16 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   dictionary form, `rightAnswers`, or if more is a near answer, `nearAnswer`; its texts are `wordTexts` joined with its own, which have `near.other-form`, the reply
   to a form it does not take; and its mount hands the page, its translator and its view (the clue, and the result shown
   after the check) to `mountWordRounds`. Its dataset is a joined dataset (below): the facts of its words come from
-  `word-facts` (word-facts.cs.ts), never from a file of its own, and only its words, with what no other quiz has of them,
-  are in a new join file. The command that makes the data has no registry of the word quizzes: each is written out in these
+  the language's `word-facts` (word-facts.cs.ts for Czech), never from a file of its own, and only its words, with what no other quiz has of them,
+  are in a new join file. Its join is made for any learned language (join.ts), with Czech's
+  beside it (join.cs.ts). The command that makes the data has no registry of the word quizzes: each is written out in these
   places, all in `scripts/`, and the new one goes beside the others in each:
+  - `words/language.ts`: what the quiz needs of a learned language (`WordLanguage`), left out for one without the quiz, and
+    any further list (`listsOf`);
   - `words/word-data.ts`: `makeWordData` makes the new file's items and gives facts to their words, `filesOf` lists the file,
     and `quizzesOf` makes the quiz's items through the check of its join;
   - `words/review.ts`: `MadeQuizzes`, the counts (`countsByQuiz`) and the quiz's part of the report (`reviewOf`);
-  - `make-word-quizzes.ts`: any further list or export the quiz needs, and the words that the export has no entry of;
+  - `make-word-quizzes.ts`: any further export the quiz needs, and the words that the export has no entry of;
   - `words/check.ts`: the files with the mark of the changes, the words that a quiz has a clue for, and whether the items follow
     the changes;
   - `words/changes.ts`, if the quiz has exclusions or other changes of its own: `WordChanges`, what an entry must be
@@ -1137,9 +1144,24 @@ příručka's two datasets, named after their quizzes, are an exception and not 
 - **A learned language.** (It shows up in the menu once a source provides something for it.) Add
   `src/languages/<id>.ts` (characters, shortcuts, names) and register it in `src/languages/index.ts`. Quiz types are unaffected; datasets for it live under `data/<id>/`, lists under
   `lists/<id>/`.
+- **The word quizzes of another learned language.** Nothing Czech changes, and of the shared code only the
+  registries, for a language that differs in what these cover: particles written after the verb, its exports, lists and join
+  files, which part of speech an entry counts as and which listed forms are the word's, how its definitions and labels are
+  read, and its word family. Anything else is not covered and needs a design first, such as a pronoun before the verb
+  (German `sich freuen`), which also needs new data in the items (#77). It brings:
+  - its rules on the page, a `WordRules` in `src/quizzes/word/word-rules.<id>.ts`, in `WORD_RULES` (word-rules.ts; a test asks
+    for them for every provided pool): the particles that end a reflexive verb's dictionary form, if it has any. The joins take them from there;
+  - its joins, `definitionsJoin` and, if it has the quiz, `sentencesJoin` (`join.ts` of each quiz) with its join files, in
+    `JOINS`, and their checks, `definitionsCheck` and `sentencesCheck`, in `JOIN_CHECKS` (see *A joined dataset*);
+  - what the command and `check-data` need, a `WordLanguage` in `scripts/words/<id>.ts` (language.ts says what each part
+    is), in `WORD_LANGUAGES` (languages.ts): its npm script, lists and exports, how its entries, definitions and labels
+    are read (`EntryRules`, wiktionary.ts, over the same rules: `wordRulesOf`), and its joins. One without aspect partners leaves out `aspectPartners`, and its words have an empty list of
+    them; one with only words from definitions leaves out `sentences`;
+  - the npm script it names, `tsx scripts/make-word-quizzes.ts <id>`, and its lists: the vocabulary, the changes written by
+    hand with all their keys and, for sentences, the crude and grim words.
 - **Data made from exports.** It is kept in join files, each named after its contents, which a joined dataset (below) reads.
   Write the command that makes them in `scripts/`, with an npm script; the word quizzes have theirs already
-  (`scripts/make-word-quizzes.ts`). `scripts/words/exports.ts` has the looking before downloading;
+  (`scripts/make-word-quizzes.ts`), for every learned language. `scripts/words/exports.ts` has the looking before downloading;
   an export of another source is one more `Export`. If the source has a `license`, write its `LICENSE.md` beside the
   files.
 - **A hand-written dataset.** Add the `provides` entry with `manual: true` and commit the file; no adapter is
@@ -1181,6 +1203,8 @@ prirucka's terms of reuse were reviewed in
 - **Header.** One row at every width, in line with the page's one column (800 px of content at most): the menu's button
   on the left; on the right the place of the warning, the info and the main meter. The place of the warning is kept when
   it is empty. No title is shown: the quiz type's `title` is the document's, and a heading for screen readers only.
+  A word quiz's names no learned language (*Word trainer: definitions*, *Trénink slov: definice*), since a quiz type is not
+  tied to one; the other quizzes' titles still name Czech.
 - **Menu.** A panel that slides in from the left over the page, and back out when it closes (at once where the system
   asks for less motion), as wide as the screen on a narrow one. From the top: *Language to
   learn* (only once there are two), the quizzes of that language as tiles under the headings of their quiz groups, and

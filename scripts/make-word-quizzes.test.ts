@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { runMake } from './make-word-quizzes'
 import { changesMark } from './words/changes'
-import { MAKE_WORD_QUIZZES } from './words/files'
+import { WORD_LANGUAGES } from './words/languages'
 import { entry, NO_CHANGES } from './words/test-support'
 
 const FACTS = 'data/cs/wiktionary/word-facts.json'
@@ -65,7 +65,7 @@ describe('the command that makes the data of the word quizzes', () => {
   const run = async (...args: string[]) => {
     const said: string[] = []
     const fetch = vi.fn(() => Promise.reject(new Error('no test touches the network')))
-    const code = await runMake({ root, args, fetch, log: (text) => said.push(text), error: (text) => said.push(text) })
+    const code = await runMake({ root, args: ['cs', ...args], languages: WORD_LANGUAGES, fetch, log: (text) => said.push(text), error: (text) => said.push(text) })
     return { code, said, asked: fetch.mock.calls.length }
   }
 
@@ -166,8 +166,8 @@ describe('the command that makes the data of the word quizzes', () => {
     expect((await run('--force')).code).toBe(2)
   })
 
-  it('is run by the npm script that check-data names', async () => {
+  it('is run by the npm script that check-data names, for each learned language', async () => {
     const { scripts } = JSON.parse(await readFile(join(dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8')) as { scripts: Record<string, string> }
-    expect(scripts[MAKE_WORD_QUIZZES.replace('npm run ', '')]).toBe('tsx scripts/make-word-quizzes.ts')
+    for (const [id, { command }] of Object.entries(WORD_LANGUAGES)) expect(scripts[command.replace('npm run ', '')]).toBe(`tsx scripts/make-word-quizzes.ts ${id}`)
   })
 })

@@ -3,6 +3,7 @@ import { isRecord } from '../../core/is-record'
 import { formsInText, isFormOf, wordsFound, type TextRange } from '../word/blank'
 import { OUT_OF_USE, type OutOfUse } from '../word/out-of-use'
 import { wordFactsProblems, type PartOfSpeech, type WordFacts } from '../word/word-facts'
+import type { WordRules } from '../word/word-rules'
 
 /** One meaning of a word, as the source has it. The page finds the parts that give the word away (see `blanksIn`). */
 export interface Meaning {
@@ -25,7 +26,7 @@ type AllForms = Pick<WordFacts, 'prompt' | 'forms' | 'furtherForms'>
 const allForms = ({ prompt, forms, furtherForms }: AllForms) => ({ prompt, forms: [...forms, ...furtherForms] })
 
 /** The parts of a definition of `word` to blank before the check. */
-export const blanksIn = (word: AllForms, text: string): TextRange[] => formsInText(allForms(word), text)
+export const blanksIn = (word: AllForms, text: string, rules: WordRules): TextRange[] => formsInText(allForms(word), text, rules)
 
 /** How many words, of any kind, a meaning with a blank must have outside its blanks not to be weak. */
 const ENOUGH_WORDS = 3
@@ -34,8 +35,8 @@ const ENOUGH_WORDS = 3
  * The meanings that the quiz shows of `word`, in their order: all but those that are nothing but blanks. None if the word
  * is not to be asked: every meaning left is weak, which one without a blank never is, however short.
  */
-export function meaningsToShow(word: AllForms, meanings: readonly Meaning[]): Meaning[] {
-  const isForm = isFormOf(allForms(word))
+export function meaningsToShow(word: AllForms, meanings: readonly Meaning[], rules: WordRules): Meaning[] {
+  const isForm = isFormOf(allForms(word), rules)
   const read = meanings.map((meaning) => {
     const words = wordsFound(meaning.text, isForm)
     const wordsLeft = words.filter(({ isFound }) => !isFound).length

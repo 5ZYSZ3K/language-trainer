@@ -5,6 +5,7 @@ import type { QuizSettings } from '../quiz-type'
 import { hasTickedPart, readFilter, saveFilter, type PartFilter } from './filter'
 import { nearAnswerOf, type NearAnswer } from './near-answers'
 import type { WordFacts } from './word-facts'
+import type { WordRules } from './word-rules'
 
 /** The one meter of a word quiz: words correct of words checked. */
 export const WORD_METER = 'words'
@@ -16,6 +17,8 @@ export interface WordPageDeps<Word extends WordFacts> {
   record(meterId: string, correct: boolean): void
   /** Returns [0, 1), like Math.random. */
   readonly random: () => number
+  /** The learned language's rules. */
+  readonly rules: WordRules
 }
 
 /**
@@ -99,6 +102,11 @@ export class WordRoundPage<Word extends WordFacts> {
     return true
   }
 
+  /** The learned language's rules. */
+  protected get rules(): WordRules {
+    return this.deps.rules
+  }
+
   /** The word of the round, for the quiz's clue; undefined when the filter leaves nothing to ask. */
   protected get word(): Word | undefined {
     return this.drawn
@@ -106,7 +114,7 @@ export class WordRoundPage<Word extends WordFacts> {
 
   /** How `typed`, which is not right, is close to `word`; undefined if it is not. */
   protected nearAnswer(word: Word, typed: string): NearAnswer | undefined {
-    return nearAnswerOf(word, typed)
+    return nearAnswerOf(word, typed, this.rules)
   }
 
   /** What counts as right for `word`: its dictionary form, unless the quiz takes more. */

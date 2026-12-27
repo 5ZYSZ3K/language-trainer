@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { PartOfSpeech } from '../word/word-facts'
+import { czechWordRules } from '../word/word-rules.cs'
 import type { SentenceWord } from './items'
 import { SentencesPage } from './page'
 import { bátSe, koupit, vůz } from './test-support'
@@ -7,7 +8,7 @@ import { bátSe, koupit, vůz } from './test-support'
 /** A page over `items`, started on the first one, with its first three sentences unless `random` says otherwise. */
 function pageOf(items: readonly SentenceWord[], random = () => 0) {
   const records: boolean[] = []
-  const page = new SentencesPage({ items, settings: { get: () => undefined, set: () => {} }, record: (_meter, correct) => void records.push(correct), random })
+  const page = new SentencesPage({ items, settings: { get: () => undefined, set: () => {} }, record: (_meter, correct) => void records.push(correct), random, rules: czechWordRules })
   page.start()
   return { page, records }
 }

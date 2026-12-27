@@ -1,6 +1,5 @@
 import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
-import { formsInText } from '../word/blank'
 import { wordFactsProblems, type WordFacts } from '../word/word-facts'
 
 /** How many example sentences a round shows, so a word needs as many. */
@@ -29,7 +28,8 @@ export interface SentenceWord extends WordFacts {
 
 /**
  * What the quiz needs of a word: its facts (see `wordFactsProblems`), forms only of its synonyms and aspect partners, and
- * 3 to 12 different sentences, each with its id, its author and a form of the word to blank. Other properties are ignored.
+ * 3 to 12 different sentences, each with its id, its author and its text. Other properties are ignored. That each sentence
+ * has a form of the word to blank goes by the learned language's rules, so the check of the join sees to it.
  */
 export const wordFromSentencesContract: Contract<SentenceWord> = {
   validateItem(value) {
@@ -39,8 +39,6 @@ export const wordFromSentencesContract: Contract<SentenceWord> = {
     if (!Array.isArray(sentences) || sentences.length < SHOWN_SENTENCES || sentences.length > MOST_SENTENCES) {
       return [...problems, `needs ${SHOWN_SENTENCES} to ${MOST_SENTENCES} sentences`]
     }
-    // Without valid facts there are no forms to look for.
-    const word = problems.length === 0 ? (value as unknown as SentenceWord) : undefined
     const ids = new Set<unknown>()
     sentences.forEach((sentence: unknown, i) => {
       const where = `sentence ${i + 1}`
@@ -50,7 +48,6 @@ export const wordFromSentencesContract: Contract<SentenceWord> = {
       ids.add(sentence.id)
       if (!isText(sentence.author)) problems.push(`${where} has no author`)
       if (!isText(sentence.text)) problems.push(`${where} has no text`)
-      else if (word && formsInText(word, sentence.text).length === 0) problems.push(`${where} has no form of the word to blank`)
     })
     return problems
   },

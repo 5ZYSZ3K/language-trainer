@@ -1,13 +1,14 @@
 /** Chooses the example sentences that words from sentences asks each word by, and says why a word is left out. */
 import { MOST_SENTENCES, SHOWN_SENTENCES, type ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
-import type { WordSentences } from '../../src/quizzes/word-from-sentences/join.cs'
+import type { WordSentences } from '../../src/quizzes/word-from-sentences/join'
 import { formsInText } from '../../src/quizzes/word/blank'
-import { particleOf, withoutParticle } from '../../src/quizzes/word/particles.cs'
 import type { WordFacts } from '../../src/quizzes/word/word-facts'
+import { withoutParticle, type WordRules } from '../../src/quizzes/word/word-rules'
 import { AppliedChanges, type WordChanges } from './changes'
 import { inflectedForms, readEntriesOf } from './facts'
+import type { SentenceRules } from './language'
 import { formOnlyOf, formsIn, type Dictionary } from './wiktionary'
-import { wordFamily, writtenWordsIn } from './word-family'
+import { writtenWordsIn } from './words-in'
 
 /** How long a sentence may be, in words; a number counts as one. */
 const FEWEST_WORDS = 4
@@ -45,13 +46,15 @@ export interface SentenceSources {
   readonly sentences: readonly ExampleSentence[]
   /** The crude and grim words, in lower case. One that ends in `*` stands for every word that starts so. */
   readonly crudeWords: readonly string[]
+  /** The learned language's. */
+  readonly rules: SentenceRules
   readonly changes: WordChanges
 }
 
-/** The name of the member that a line of Tatoeba's `user_languages.csv` says is a native speaker of Czech, or undefined. */
-export function nativeSpeaker(line: string): string | undefined {
+/** The name of the member that a line of Tatoeba's `user_languages.csv` says is a native speaker of the language with this code there, or undefined. */
+export function nativeSpeaker(line: string, code: string): string | undefined {
   const [language, level, name] = line.split('\t')
-  return language === 'ces' && level === NATIVE ? name : undefined
+  return language === code && level === NATIVE ? name : undefined
 }
 
 /** The sentence of a line of Tatoeba's sentences, or undefined unless it is 4 to 12 words long and one of `natives` owns it. */
@@ -80,13 +83,13 @@ export function makeExampleSentences(sources: SentenceSources): MadeSentences {
       leftOut.push({ word, reason: 'noEntry' })
       continue
     }
-    const forms = inflectedForms(word, entries)
+    const forms = inflectedForms(word, entries, dictionary.rules)
     const sentences = sentencesOf(word, forms)
     if (typeof sentences === 'string') {
       leftOut.push({ word, reason: sentences })
       continue
     }
-    items.push({ prompt: word, sentences: choose(sentences, { prompt: word, forms }) })
+    items.push({ prompt: word, sentences: choose(sentences, { prompt: word, forms }, dictionary.rules) })
   }
   return { items, leftOut, unmatched: applied.unmatched() }
 }
@@ -110,17 +113,17 @@ class SentenceChanges extends AppliedChanges {
 
 /** Finds every sentence that a word with these forms may be asked by, or the reason that fewer than three are left. */
 function sentenceFinder(
-  { dictionary, sentences, crudeWords }: SentenceSources,
+  { dictionary, sentences, crudeWords, rules }: SentenceSources,
   changes: SentenceChanges,
 ): (word: string, forms: readonly string[]) => ExampleSentence[] | SentencesLeftOutReason {
   const find = sentencesByWord(sentences)
   const isShared = sharedForms(dictionary)
-  const isCrude = crudeTest(crudeWords)
+  const isCrude = crudeTest(crudeWords, rules)
 
   return (word, forms) => {
-    const own = new Set([withoutParticle(word), ...forms].map((form) => form.toLowerCase()))
-    const particle = particleOf(word).trim()
-    const inFamily = wordFamily(word, dictionary)
+    const own = new Set([withoutParticle(word, dictionary.rules), ...forms].map((form) => form.toLowerCase()))
+    const particle = dictionary.rules.particleOf(word).trim()
+    const inFamily = rules.wordFamily(word, dictionary)
 
     let left = find(own)
     let reason: SentencesLeftOutReason | undefined = left.length < SHOWN_SENTENCES ? 'few' : undefined
@@ -161,42 +164,43 @@ function sentencesByWord(sentences: readonly ExampleSentence[]): (words: Readonl
 }
 
 /**
- * The test for a form, as it is written, that a word other than `word` has too, of all Czech words in the export. Another
+ * The test for a form, as it is written, that a word other than `word` has too, of all words of the language in the export. Another
  * spelling is another word, so `učit se` shares its forms with `učit`. An entry that only says which form of which word
  * it is makes no word, but its spelling is a form of the word it names, which may have no entry that lists it. Case
  * counts, since a surname `Hora` does not make every `hora` doubtful, but a capital letter may just begin the sentence,
  * so such a form is looked up both ways.
  */
 function sharedForms(dictionary: Dictionary): (form: string, word: string) => boolean {
+  const { rules } = dictionary
   const words = new Map<string, Set<string>>()
   const add = (form: string, word: string) => void (words.get(form)?.add(word) ?? words.set(form, new Set([word])))
   for (const word of dictionary.words) {
     for (const entry of dictionary.entriesOf(word)) {
-      const named = formOnlyOf(entry)
-      if (named) for (const other of named) add(withoutParticle(word), other)
-      else for (const form of [withoutParticle(word), ...formsIn(entry)]) add(form, word)
+      const named = formOnlyOf(entry, rules)
+      if (named) for (const other of named) add(withoutParticle(word, rules), other)
+      else for (const form of [withoutParticle(word, rules), ...formsIn(entry, rules)]) add(form, word)
     }
   }
   return (form, word) => [form, form.toLowerCase()].some((written) => [...(words.get(written) ?? [])].some((other) => other !== word))
 }
 
-/** The test for a crude or grim word, given in lower case; its negative (`nezabil`) is one too. */
-export function crudeTest(crudeWords: readonly string[]): (word: string) => boolean {
+/** The test for a crude or grim word, given in lower case; its negative (`nezabil`) is one too, where the language has one. */
+export function crudeTest(crudeWords: readonly string[], { negatedBy }: Pick<SentenceRules, 'negatedBy'>): (word: string) => boolean {
   const whole = new Set(crudeWords.filter((word) => !word.endsWith('*')))
   const starts = crudeWords.filter((word) => word.endsWith('*')).map((word) => word.slice(0, -1))
   const isListed = (word: string) => whole.has(word) || starts.some((start) => word.startsWith(start))
-  return (word) => isListed(word) || (word.startsWith('ne') && isListed(word.slice(2)))
+  return (word) => [word, negatedBy?.(word)].some((form) => form !== undefined && isListed(form))
 }
 
 /**
  * The sentences a word is asked by, at most twelve, in a fixed order: by their ids, first each one that has a form of the
  * word that none before it has, then the others.
  */
-function choose(sentences: readonly ExampleSentence[], word: Pick<WordFacts, 'prompt' | 'forms'>): ExampleSentence[] {
+function choose(sentences: readonly ExampleSentence[], word: Pick<WordFacts, 'prompt' | 'forms'>, rules: WordRules): ExampleSentence[] {
   const seen = new Set<string>()
   const [fresh, others]: [ExampleSentence[], ExampleSentence[]] = [[], []]
   for (const sentence of [...sentences].sort((a, b) => a.id - b.id)) {
-    const forms = formsInText(word, sentence.text).map(([start, end]) => sentence.text.slice(start, end).toLowerCase())
+    const forms = formsInText(word, sentence.text, rules).map(([start, end]) => sentence.text.slice(start, end).toLowerCase())
     ;(forms.some((form) => !seen.has(form)) ? fresh : others).push(sentence)
     for (const form of forms) seen.add(form)
   }

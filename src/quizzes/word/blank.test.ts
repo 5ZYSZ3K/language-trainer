@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { formsInText, partsToBlank, withBlanks } from './blank'
+import { czechWordRules } from './word-rules.cs'
 
 describe('withBlanks', () => {
   it('puts a blank in place of each part, whatever its length, and leaves the rest as it is', () => {
@@ -26,7 +27,7 @@ describe('partsToBlank', () => {
 })
 
 describe('formsInText', () => {
-  const blanked = (prompt: string, forms: string[], text: string) => withBlanks(text, formsInText({ prompt, forms }, text))
+  const blanked = (prompt: string, forms: string[], text: string) => withBlanks(text, formsInText({ prompt, forms }, text, czechWordRules))
 
   it('finds the word and all of its forms, whatever their case', () => {
     expect(blanked('Srb', ['Srbové', 'Srba'], 'Srb a srbové, srbský')).toBe('___ a ___, srbský')

@@ -5,6 +5,7 @@ import { createFilterDialog } from './filter-dialog'
 import type { WordTextKey } from './texts'
 import type { WordFacts } from './word-facts'
 import type { WordRoundPage } from './word-page'
+import { wordRulesOf } from './word-rules'
 
 /** A word quiz's own parts of its area: its clue, and what it shows beside the word once the round is checked. */
 export interface WordView {
@@ -58,6 +59,7 @@ const area = ({ clue, result }: WordView) => `
  */
 export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>, { page, t, view }: WordRoundsOptions): QuizInstance {
   const { items, language } = host
+  const { particles } = wordRulesOf(language.id)
   container.innerHTML = area(view)
   const find = finder(container)
 
@@ -88,7 +90,7 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
   function replyNodes(): (Node | string)[] {
     if (page.answer) return [t('answer.label'), ' ', wordElement(page.answer.prompt)]
     if (!page.near) return []
-    const [before = '', after = ''] = t(`near.${page.near.kind}`).split('{word}')
+    const [before = '', after = ''] = t(`near.${page.near.kind}`).replace('{particles}', particles).split('{word}')
     return [before, wordElement(page.near.typed), after]
   }
 

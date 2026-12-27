@@ -23,6 +23,10 @@ describe('wordFromSentences', () => {
 describe('the texts of wordFromSentences', () => {
   const texts = wordFromSentences.texts
 
+  it('title the page without naming a learned language, in both UI languages', () => {
+    expect(UI_LANGUAGES.map((language) => texts[language].title)).toEqual(['Word trainer: sentences', 'Trénink slov: věty'])
+  })
+
   it('name the quiz in the menu in both UI languages', () => {
     expect(UI_LANGUAGES.map((language) => texts[language].name)).toEqual(['Words from sentences', 'Slova podle vět'])
   })

@@ -14,7 +14,7 @@
     "scrape:cs:verbs": "tsx scraper/cli.ts --language cs --quiz verb-present-tense",
     "scrape:cs:nouns": "tsx scraper/cli.ts --language cs --quiz noun-declension",
     "report:cs:sentences": "tsx scripts/report-sentences.ts cs",
-    "make:cs:word-quizzes": "tsx scripts/make-word-quizzes.ts",
+    "make:cs:word-quizzes": "tsx scripts/make-word-quizzes.ts cs",
     "publish-pages": "tsx scripts/publish-pages.ts"
   },
   "devDependencies": {

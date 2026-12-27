@@ -1,25 +1,28 @@
 /**
- * Makes the data of the Czech word quizzes, one list for each file: the facts of every word that a quiz may ask, once,
+ * Makes the data of the word quizzes of a learned language, one list for each file: the facts of every word that a quiz may ask, once,
  * and what only one of the quizzes needs. The joins make each quiz's items of them.
  */
 import { joinFileKey, type JoinFile } from '../../src/datasets/join'
 import type { DefinedWord } from '../../src/quizzes/word-from-definitions/items'
-import { DEFINITIONS, type WordDefinitions } from '../../src/quizzes/word-from-definitions/join.cs'
+import type { WordDefinitions } from '../../src/quizzes/word-from-definitions/join'
 import type { SentenceWord } from '../../src/quizzes/word-from-sentences/items'
-import { EXAMPLE_SENTENCES, OTHER_FORMS, type OtherForms, type WordSentences } from '../../src/quizzes/word-from-sentences/join.cs'
+import type { OtherForms, WordSentences } from '../../src/quizzes/word-from-sentences/join'
 import type { WordFacts } from '../../src/quizzes/word/word-facts'
-import { WORD_FACTS } from '../../src/quizzes/word/word-facts.cs'
-import { czechWordsFromDefinitionsCheck } from '../joins/word-from-definitions'
-import { czechWordsFromSentencesCheck } from '../joins/word-from-sentences'
-import { outsideVocabulary } from './changes'
+import { definitionsCheck } from '../joins/word-from-definitions'
+import { sentencesCheck } from '../joins/word-from-sentences'
+import { outsideVocabulary, type WordChanges } from './changes'
 import { makeDefinitions, type DefinitionSources, type MadeDefinitions } from './definitions'
 import { factsOf, inflectedForms, readEntriesOf } from './facts'
+import type { WordLanguage } from './language'
 import type { MadeQuizzes } from './review'
 import { makeExampleSentences, type MadeSentences, type SentenceSources } from './sentences'
 import type { Dictionary } from './wiktionary'
 
-export interface WordSources extends DefinitionSources, SentenceSources {
-  readonly aspectPartnersOf: (verb: string) => readonly string[]
+export interface WordSources extends DefinitionSources {
+  /** None for a language without aspect partners. */
+  readonly aspectPartnersOf?: (verb: string) => readonly string[]
+  /** What words from sentences is made from besides; none for a language without that quiz. */
+  readonly forSentences?: Omit<SentenceSources, keyof DefinitionSources>
 }
 
 export interface WordData {
@@ -27,7 +30,7 @@ export interface WordData {
   readonly facts: readonly WordFacts[]
   /** The words that words from definitions may ask, in the same order. */
   readonly definitions: readonly WordDefinitions[]
-  /** The words of words from sentences, in the same order. */
+  /** The words of words from sentences, in the same order; none for a language without that quiz. */
   readonly sentences: readonly WordSentences[]
   /** The synonyms and aspect partners of the words of words from sentences that have known forms and are not in the facts. */
   readonly otherForms: readonly OtherForms[]
@@ -38,9 +41,9 @@ export interface WordData {
 }
 
 export function makeWordData(sources: WordSources): WordData {
-  const { dictionary, aspectPartnersOf, changes } = sources
+  const { dictionary, aspectPartnersOf = () => [], forSentences, changes } = sources
   const definitions = makeDefinitions(sources)
-  const sentences = makeExampleSentences(sources)
+  const sentences = forSentences ? makeExampleSentences({ ...sources, ...forSentences }) : withoutSentences(changes)
 
   const vocabulary = new Set(sources.words)
   const used = new Set([...definitions.items, ...sentences.items].map(({ prompt }) => prompt))
@@ -62,37 +65,55 @@ export function makeWordData(sources: WordSources): WordData {
   }
 }
 
+/** For a language without words from sentences: no sentences, and the changes for that quiz match nothing. */
+const withoutSentences = ({ excludedFromSentences, excludedSentences }: WordChanges): MadeSentences => ({
+  items: [],
+  leftOut: [],
+  unmatched: Object.entries({ excludedFromSentences, excludedSentences }).filter(([, entries]) => entries.length > 0).map(([key]) => `${key}: the language has no words from sentences`),
+})
+
 /** The forms of the synonyms and aspect partners of `words` that have no facts, from their own entries. */
 function otherFormsOf(words: ReadonlySet<string>, facts: readonly WordFacts[], dictionary: Dictionary): OtherForms[] {
   const withFacts = new Set(facts.map(({ prompt }) => prompt))
   const others = new Set(facts.filter(({ prompt }) => words.has(prompt)).flatMap(({ synonyms, aspectPartners }) => [...synonyms, ...aspectPartners]))
   return [...others]
     .filter((other) => !withFacts.has(other))
-    .map((other) => ({ prompt: other, forms: inflectedForms(other, readEntriesOf(other, dictionary)) }))
+    .map((other) => ({ prompt: other, forms: inflectedForms(other, readEntriesOf(other, dictionary), dictionary.rules) }))
     .filter(({ forms }) => forms.length > 0)
 }
 
 /** Each file of the data with its items, in the order they are written. */
-export const filesOf = ({ facts, definitions, otherForms, sentences }: WordData): readonly { readonly file: JoinFile; readonly items: readonly unknown[] }[] => [
-  { file: WORD_FACTS, items: facts },
-  { file: DEFINITIONS, items: definitions },
-  { file: OTHER_FORMS, items: otherForms },
-  { file: EXAMPLE_SENTENCES, items: sentences },
-]
+export const filesOf = (
+  { facts, definitions, otherForms, sentences }: WordData,
+  language: Pick<WordLanguage, 'definitions' | 'sentences'>,
+): readonly { readonly file: JoinFile; readonly items: readonly unknown[] }[] => {
+  const { parts } = language.definitions
+  const ofSentences = language.sentences?.join.parts
+  return [
+    { file: parts.facts, items: facts },
+    { file: parts.definitions, items: definitions },
+    ...(ofSentences
+      ? [
+          { file: ofSentences.otherForms, items: otherForms },
+          { file: ofSentences.sentences, items: sentences },
+        ]
+      : []),
+  ]
+}
 
-/** Each quiz with its items as the page will make them of the data, none if there is a problem, and the words it leaves out; and every problem, each once. */
-export function quizzesOf(data: WordData): { readonly made: MadeQuizzes; readonly problems: readonly string[] } {
-  const inputs = { datasets: Object.fromEntries(filesOf(data).map(({ file, items }) => [joinFileKey(file), items])), lists: {} }
-  const definitions = czechWordsFromDefinitionsCheck.check(inputs)
-  const sentences = czechWordsFromSentencesCheck.check(inputs)
+/** Each quiz of the language with its items as the page will make them of the data, none if there is a problem, and the words it leaves out; and every problem, each once. */
+export function quizzesOf(data: WordData, language: Pick<WordLanguage, 'definitions' | 'sentences'>): { readonly made: MadeQuizzes; readonly problems: readonly string[] } {
+  const inputs = { datasets: Object.fromEntries(filesOf(data, language).map(({ file, items }) => [joinFileKey(file), items])), lists: {} }
+  const definitions = definitionsCheck(language.definitions).check(inputs)
+  const sentences = language.sentences && sentencesCheck(language.sentences.join).check(inputs)
   const items = definitions.items as readonly DefinedWord[]
   const asked = new Set(items.map(({ prompt }) => prompt))
   const weak = data.definitions.filter(({ prompt }) => !asked.has(prompt)).map(({ prompt }) => ({ word: prompt, reason: 'weak' as const }))
   return {
     made: {
       definitions: { items, leftOut: [...data.leftOut.definitions, ...weak] },
-      sentences: { items: sentences.items as readonly SentenceWord[], leftOut: data.leftOut.sentences },
+      ...(sentences && { sentences: { items: sentences.items as readonly SentenceWord[], leftOut: data.leftOut.sentences } }),
     },
-    problems: [...new Set([...definitions.problems, ...sentences.problems])],
+    problems: [...new Set([...definitions.problems, ...(sentences?.problems ?? [])])],
   }
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { czechWordsFromDefinitions } from '../../src/quizzes/word-from-definitions/join.cs'
 import { kout, maminka } from '../../src/quizzes/word-from-definitions/test-support'
-import { czechWordsFromDefinitionsCheck } from './word-from-definitions'
+import { definitionsCheck } from './word-from-definitions'
 
 const factsOf = ({ meanings: _meanings, ...facts }: typeof kout) => facts
 const meaningsOf = ({ prompt, meanings }: typeof kout) => ({ prompt, meanings })
@@ -8,7 +9,7 @@ const meaningsOf = ({ prompt, meanings }: typeof kout) => ({ prompt, meanings })
 const FACTS = 'data/cs/wiktionary/word-facts.json'
 const DEFINITIONS = 'data/cs/wiktionary/definitions.json'
 const check = ({ definitions = [kout, maminka].map(meaningsOf), facts = [maminka, kout].map(factsOf) }: { definitions?: unknown[]; facts?: unknown[] } = {}) =>
-  czechWordsFromDefinitionsCheck.check({ datasets: { 'cs/wiktionary/definitions': definitions, 'cs/wiktionary/word-facts': facts }, lists: {} })
+  definitionsCheck(czechWordsFromDefinitions).check({ datasets: { 'cs/wiktionary/definitions': definitions, 'cs/wiktionary/word-facts': facts }, lists: {} })
 
 describe('the check of words from definitions', () => {
   it('gives each word its facts and its meanings, in the order of the definitions', () => {

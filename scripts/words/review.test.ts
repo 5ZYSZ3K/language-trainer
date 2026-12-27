@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { DefinedWord } from '../../src/quizzes/word-from-definitions/items'
 import { vůz } from '../../src/quizzes/word-from-sentences/test-support'
-import { drawItems, reviewOf, type MadeQuizzes } from './review'
+import { czechWordRules } from '../../src/quizzes/word/word-rules.cs'
+import { drawItems, reviewOf as reviewBy, type MadeQuizzes } from './review'
+
+const reviewOf = (made: MadeQuizzes) => reviewBy(made, czechWordRules)
 
 const item = (prompt: string, change: Partial<DefinedWord> = {}): DefinedWord => ({
   prompt,

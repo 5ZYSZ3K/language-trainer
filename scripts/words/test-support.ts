@@ -1,7 +1,8 @@
 /** Entries as the exports write them, cut down to what the tests need, and what the word quizzes ask once their data is made of them. */
 import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
-import { aspectPartnersOf, dictionaryOf, type AspectEntry, type Dictionary, type ExportEntry } from './wiktionary'
+import { czechWordLanguage } from './cs'
+import { dictionaryOf, type AspectEntry, type Dictionary, type ExportEntry } from './wiktionary'
 import { makeWordData, quizzesOf } from './word-data'
 
 type Sense = NonNullable<ExportEntry['senses']>[number]
@@ -37,7 +38,7 @@ const FAMILIES: ExportEntry[] = [
   entry('tah', 'noun', { forms: ['tahu'] }),
 ]
 
-export const familyDictionary: Dictionary = dictionaryOf(FAMILIES)
+export const familyDictionary: Dictionary = dictionaryOf(FAMILIES, czechWordLanguage.entries)
 
 export const NO_CHANGES: WordChanges = { excludedWords: [], excludedFromDefinitions: [], excludedFromSentences: [], excludedSentences: [], synonyms: [] }
 
@@ -48,10 +49,16 @@ export interface MadeOf {
   english?: readonly AspectEntry[]
 }
 
-/** Makes the data of `words`, of which the joins make the items of both quizzes; an item that breaks its contract fails the test. */
+/** Makes the Czech data of `words`, of which the joins make the items of both quizzes; an item that breaks its contract fails the test. */
 export function makeQuizzes(words: readonly string[], entries: readonly ExportEntry[], { sentences = [], crudeWords = [], changes = {}, english = [] }: MadeOf = {}) {
-  const data = makeWordData({ words, dictionary: dictionaryOf([...entries]), aspectPartnersOf: aspectPartnersOf([...english]), sentences, crudeWords, changes: { ...NO_CHANGES, ...changes } })
-  const { made, problems } = quizzesOf(data)
+  const data = makeWordData({
+    words,
+    dictionary: dictionaryOf(entries, czechWordLanguage.entries),
+    aspectPartnersOf: czechWordLanguage.aspectPartners!.partnersOf(english),
+    forSentences: { rules: czechWordLanguage.sentences!, sentences, crudeWords },
+    changes: { ...NO_CHANGES, ...changes },
+  })
+  const { made, problems } = quizzesOf(data, czechWordLanguage)
   if (problems.length > 0) throw new Error(problems.join('\n'))
-  return { data, ...made, unmatched: data.unmatched }
+  return { data, definitions: made.definitions, sentences: made.sentences!, unmatched: data.unmatched }
 }

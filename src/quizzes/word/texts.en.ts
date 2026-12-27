@@ -12,10 +12,11 @@ export const en = {
   nothing: 'The current filters leave nothing to ask for.',
   next: 'Next word',
 
-  // The reply to each near answer (NearAnswer in ./near-answers); `{word}` stands for the word typed.
+  // The reply to each near answer (NearAnswer in ./near-answers); `{word}` stands for the word typed, and
+  // `{particles}` for the reflexive particles of the learned language.
   'near.synonym': '“{word}” fits too, but another word is meant.',
   'near.aspect-partner': '“{word}” is the right verb, but the other aspect is meant.',
-  'near.missing-particle': '“{word}” is the right verb, but its particle (se / si) is missing.',
+  'near.missing-particle': '“{word}” is the right verb, but its particle ({particles}) is missing.',
 
   'filters.open': 'Filters',
   'filters.title': 'Parts of speech to practise',

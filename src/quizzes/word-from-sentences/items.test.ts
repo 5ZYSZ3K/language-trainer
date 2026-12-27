@@ -23,12 +23,11 @@ describe('wordFromSentencesContract', () => {
     for (const wrong of [undefined, many(2), many(13)]) expect(problems({ sentences: wrong })).toEqual(['needs 3 to 12 sentences'])
   })
 
-  it('wants an id, an author, a text and a form to blank in each sentence, and no sentence twice', () => {
+  it('wants an id, an author and a text in each sentence, and no sentence twice', () => {
     expect(withSentence({ id: undefined })).toEqual(['sentence 1 has no id'])
     expect(withSentence({ id: 102 })).toEqual(['sentence 2 repeats the id 102'])
     expect(withSentence({ author: '' })).toEqual(['sentence 1 has no author'])
     expect(withSentence({ text: ' ' })).toEqual(['sentence 1 has no text'])
-    expect(withSentence({ text: 'Nic tu není.' })).toEqual(['sentence 1 has no form of the word to blank'])
   })
 
   it('wants the forms of its synonyms and aspect partners, and of no other word', () => {

@@ -1,5 +1,5 @@
-import { withoutParticle } from './particles.cs'
 import type { WordFacts } from './word-facts'
+import { withoutParticle, type WordRules } from './word-rules'
 
 /** What stands in a clue for a part that gives the word away. */
 export const BLANK = '___'
@@ -44,10 +44,10 @@ export const partsToBlank = (text: string, isBlanked: (word: string) => boolean)
   wordsFound(text, isBlanked).filter(({ isFound }) => isFound).map(({ at }) => at)
 
 /** The test for a form of `word`, given in lower case. A reflexive verb's particle is not one of them. */
-export function isFormOf({ prompt, forms }: Pick<WordFacts, 'prompt' | 'forms'>): (word: string) => boolean {
-  const own = new Set([withoutParticle(prompt), ...forms].map((form) => form.toLowerCase()))
+export function isFormOf({ prompt, forms }: Pick<WordFacts, 'prompt' | 'forms'>, rules: WordRules): (word: string) => boolean {
+  const own = new Set([withoutParticle(prompt, rules), ...forms].map((form) => form.toLowerCase()))
   return (word) => own.has(word)
 }
 
 /** The parts of `text` that are a form of `word`, for the blanks. */
-export const formsInText = (word: Pick<WordFacts, 'prompt' | 'forms'>, text: string): TextRange[] => partsToBlank(text, isFormOf(word))
+export const formsInText = (word: Pick<WordFacts, 'prompt' | 'forms'>, text: string, rules: WordRules): TextRange[] => partsToBlank(text, isFormOf(word, rules))
