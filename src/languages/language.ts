@@ -9,7 +9,7 @@ export interface Language {
   readonly htmlLang: string
   /** Buttons for characters the keyboard may lack, in display order. */
   readonly specialChars: readonly string[]
-  /** Typed trigger -> preceding letter -> replacement (lower case). */
+  /** Typed trigger -> preceding letter -> replacement (lower case; a capital is listed only if it cannot be derived). */
   readonly shortcuts: ShortcutTable
   readonly texts: Record<UiLanguage, { name: string; shortcutHelp: readonly string[] }>
 }

@@ -3,7 +3,10 @@ export interface Edit {
   caret: number
 }
 
-/** Typed trigger character -> letter before it -> replacement (lower case; upper case is derived). A language owns its table. */
+/**
+ * Typed trigger character -> letter before it -> replacement. Lower case is enough: a capital's replacement is derived,
+ * unless the table lists the capital too (`ß` has no upper case of one letter to derive). A language owns its table.
+ */
 export type ShortcutTable = Readonly<Record<string, Readonly<Record<string, string>>>>
 
 /**
@@ -13,8 +16,8 @@ export type ShortcutTable = Readonly<Record<string, Readonly<Record<string, stri
 export function applyShortcut(value: string, caret: number, table: ShortcutTable): Edit {
   const typed = value[caret - 1]
   const previous = value[caret - 2]
-  const lower = typed && previous ? table[typed]?.[previous.toLowerCase()] : undefined
-  if (!lower) return { value, caret }
-  const replacement = previous === previous!.toUpperCase() ? lower.toUpperCase() : lower
+  const row = typed ? table[typed] : undefined
+  const replacement = previous ? (row?.[previous] ?? row?.[previous.toLowerCase()]?.toUpperCase()) : undefined
+  if (!replacement) return { value, caret }
   return { value: value.slice(0, caret - 2) + replacement + value.slice(caret), caret: caret - 1 }
 }
