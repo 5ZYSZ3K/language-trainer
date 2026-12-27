@@ -99,6 +99,9 @@ const numbersIn = (reference: string): string[] =>
     return Array.from({ length: Math.max(0, Number.parseInt(to) - Number.parseInt(from!) + 1) }, (_, i) => String(Number.parseInt(from!) + i))
   })
 
+/** A sense's definition. The source divides some (`3a`, `3b`): then it is the whole's, which leads the part's in. */
+const definitionOf = ({ glosses = [] }: Sense): string => glosses.reduce((whole, part) => (/[:;,.]\s*$/.test(whole) ? `${whole} ${part}` : `${whole}: ${part}`))
+
 /** What stands before a colon at the start of a definition may be a label (`regional: Anstreicher`). It stays in the text. */
 const LEADING_LABEL = /^([^:.]{1,40}): /
 
@@ -115,7 +118,7 @@ export const meaningsIn: EntryRules['meaningsIn'] = (entry) => {
     return senses.flatMap(({ sense_index = '' }, i) => (/^\d+$/.test(number) && sense_index.replace(/[a-z]+$/, '') === number ? [i + 1] : []))
   }
   return senses.map((sense, i) => {
-    const text = withoutMarks(sense.glosses!.join(' ')).replace(new RegExp(NUMBERS, 'g'), (_, reference: string) => {
+    const text = withoutMarks(definitionOf(sense)).replace(new RegExp(NUMBERS, 'g'), (_, reference: string) => {
       const positions = [...new Set(numbersIn(reference).flatMap(positionsOf))].filter((position) => position !== i + 1)
       return positions.length > 0 ? positions.map((position) => `[${position}]`).join(', ') : '[0]'
     })

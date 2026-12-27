@@ -13,12 +13,19 @@ describe('the meanings of a German entry', () => {
   it('are those with a definition, but not a line that heads others or a sense that only names a form of a word', () => {
     const senses: Sense[] = [
       { glosses: ['mit Plural:'] },
-      { sense_index: '1', glosses: ['ein Gebäude', 'aus Holz'] },
+      { sense_index: '1', glosses: ['ein Gebäude aus Holz'] },
       { sense_index: '2', tags: ['no-gloss'] },
       { glosses: ['Genitiv Singular des Substantivs Hau'], form_of: [{ word: 'Hau' }], tags: ['form-of'] },
       { glosses: ['[1] Partizip Perfekt des Verbs verlieben'] },
     ]
     expect(of(senses)).toEqual([{ text: 'ein Gebäude aus Holz' }])
+  })
+
+  it.each([
+    [['etwas der Struktur Nachgebildetes', 'kreisfreier Graph'], 'etwas der Struktur Nachgebildetes: kreisfreier Graph'],
+    [['ein Insekt;', 'speziell die Honigbiene'], 'ein Insekt; speziell die Honigbiene'],
+  ])('lead the part of a divided meaning in with the whole', (glosses, shown) => {
+    expect(of([{ sense_index: '1a', glosses }])).toEqual([{ text: shown }])
   })
 
   it('refer to one another by their positions, whatever the source’s numbers are', () => {
