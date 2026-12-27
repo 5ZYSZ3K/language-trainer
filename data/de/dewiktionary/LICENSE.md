@@ -5,12 +5,13 @@ The forms, synonyms and parts of speech in `word-facts.json` and the definitions
 `word-facts.json` is the page of its entry, whose history lists them; the definitions of the same word come from that entry
 too. They were read from the export of [kaikki.org](https://kaikki.org/).
 
-The text was changed: words were selected, and particles such as `sehr` were made adverbs. In the definitions, numbers that
-refer to other meanings were written anew or taken out, raised numbers on words and signs were taken out, and where the source divides a
-meaning, the definition of the whole was put before that of each part. What marks a meaning as reflexive or as out of use was
-put in the same few words. Of the forms listed, those that are none of the word, such as abbreviations, diminutives, the other
-gender's nouns and Swiss spellings, were left out, and so were pieces of phrases among the verbs' synonyms. Examples and
-quotations were not taken.
+The text was changed: words were selected, and particles such as `sehr` were made adverbs. In the definitions, numbers
+that refer to other meanings were written anew or taken out, raised numbers on words and signs were taken out, and where
+the source divides a meaning, the definition of the whole was put before that of each part. What marks a meaning as
+reflexive or as out of use was put in the same few words. Of the forms listed, those that are none of the word, such as
+abbreviations, diminutives, the other gender's nouns and Swiss spellings, were left out, and so were pieces of phrases
+among the verbs' synonyms, and diminutives and the other gender's nouns among all synonyms. The declined participles
+that a verb's definitions use were added to its forms. Examples and quotations were not taken.
 
 This data is available under the
 [Creative Commons Attribution-ShareAlike 4.0 International licence](https://creativecommons.org/licenses/by-sa/4.0/)

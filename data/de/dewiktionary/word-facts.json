@@ -441,7 +441,6 @@
         "Mutti",
         "Muttl",
         "Muttel",
-        "Muttchen",
         "Ma",
         "Muttertier",
         "Tiermutter",
@@ -882,7 +881,6 @@
         "Kieze",
         "Geldbeutel",
         "Vulva",
-        "Kätzchen",
         "Möse",
         "Muffe",
         "Pflaume",
@@ -976,7 +974,6 @@
         "Stropp",
         "Bürschchen",
         "Burschi",
-        "Jüngelchen",
         "Bursch",
         "Bursche",
         "Heranwachsender",
@@ -3883,7 +3880,6 @@
         "Stratosphäre",
         "Zug",
         "Brise",
-        "Lüftchen",
         "Windhauch",
         "Odem",
         "Puste",
@@ -4147,14 +4143,7 @@
       "partsOfSpeech": ["noun"],
       "forms": ["Sterne", "Sterns", "Sternes", "Sternen"],
       "furtherForms": [],
-      "synonyms": [
-        "Fixstern",
-        "Sonne",
-        "Gestirn",
-        "Star",
-        "Asterisk",
-        "Sternchen"
-      ],
+      "synonyms": ["Fixstern", "Sonne", "Gestirn", "Star", "Asterisk"],
       "aspectPartners": []
     },
     {
@@ -5074,15 +5063,7 @@
       "partsOfSpeech": ["noun"],
       "forms": ["Großmütter", "Großmüttern"],
       "furtherForms": [],
-      "synonyms": [
-        "Großmama",
-        "Oma",
-        "Omi",
-        "Omama",
-        "Omchen",
-        "Omilein",
-        "Großmütterchen"
-      ],
+      "synonyms": ["Großmama", "Oma", "Omi", "Omama", "Omchen", "Omilein"],
       "aspectPartners": []
     },
     {
@@ -8258,14 +8239,7 @@
       "partsOfSpeech": ["noun"],
       "forms": ["Räder", "Rads", "Rades", "Rade", "Rädern"],
       "furtherForms": [],
-      "synonyms": [
-        "Radl",
-        "Fahrrad",
-        "Velo",
-        "Veloziped",
-        "Richtrad",
-        "Radschlag"
-      ],
+      "synonyms": ["Fahrrad", "Velo", "Veloziped", "Richtrad", "Radschlag"],
       "aspectPartners": []
     },
     {
@@ -10783,7 +10757,6 @@
         "Packen",
         "Stapel",
         "Stoß",
-        "Päckchen",
         "Frachtgut",
         "Gütersendung",
         "Postgut",
@@ -13851,7 +13824,6 @@
       "forms": ["Körbe", "Korbes", "Korbs", "Korbe", "Körben"],
       "furtherForms": [],
       "synonyms": [
-        "Körbchen",
         "Kopf",
         "Köpfchen",
         "Beförderungskorb",
@@ -20164,7 +20136,6 @@
         "Nift",
         "Niftel",
         "Sobrinje",
-        "Neffin",
         "Enkelin",
         "Enkeltochter",
         "Näta",
@@ -23848,7 +23819,7 @@
       "partsOfSpeech": ["noun"],
       "forms": ["Perlen"],
       "furtherForms": [],
-      "synonyms": ["Juwel", "Kleinod", "Perlchen", "Tropfen", "Tröpfchen"],
+      "synonyms": ["Juwel", "Kleinod", "Tropfen", "Tröpfchen"],
       "aspectPartners": []
     },
     {
@@ -35440,7 +35411,7 @@
       "partsOfSpeech": ["noun"],
       "forms": ["Spatzen", "Spatzes"],
       "furtherForms": [],
-      "synonyms": ["Sperling", "Spätzle", "Knöpfle"],
+      "synonyms": ["Sperling", "Knöpfle"],
       "aspectPartners": []
     },
     {
@@ -45219,7 +45190,8 @@
         "schnittest",
         "schnittst",
         "schnitten",
-        "schnittet"
+        "schnittet",
+        "schneidendes"
       ],
       "furtherForms": [],
       "synonyms": ["abschneiden", "zerschneiden", "kleinschneiden", "sehen"],
@@ -51146,7 +51118,8 @@
         "packet",
         "packtest",
         "packten",
-        "packtet"
+        "packtet",
+        "gepackte"
       ],
       "furtherForms": [],
       "synonyms": [
@@ -52973,7 +52946,8 @@
         "beschäftiget",
         "beschäftigtest",
         "beschäftigten",
-        "beschäftigtet"
+        "beschäftigtet",
+        "beschäftigenden"
       ],
       "furtherForms": [
         "beschäftigete",
@@ -54018,7 +53992,8 @@
         "stächen",
         "stacht",
         "stächet",
-        "stächt"
+        "stächt",
+        "stechenden"
       ],
       "furtherForms": [],
       "synonyms": ["piken", "piksen"],
@@ -76454,7 +76429,8 @@
         "komplizieret",
         "kompliziertest",
         "komplizierten",
-        "kompliziertet"
+        "kompliziertet",
+        "komplizierter"
       ],
       "furtherForms": [],
       "synonyms": [],
@@ -83179,7 +83155,8 @@
         "sögen",
         "sogt",
         "söget",
-        "sögt"
+        "sögt",
+        "saugendes"
       ],
       "furtherForms": [],
       "synonyms": ["lutschen", "nuckeln", "schlürfen", "ziehen"],
@@ -85572,7 +85549,8 @@
         "wicklet",
         "wickeltest",
         "wickelten",
-        "wickeltet"
+        "wickeltet",
+        "gewickeltem"
       ],
       "furtherForms": [],
       "synonyms": [],

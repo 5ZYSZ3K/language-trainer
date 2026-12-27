@@ -103,7 +103,32 @@ describe('the forms of a German word', () => {
   })
 })
 
+describe('a German verb', () => {
+  const reflexive = (senses: Parameters<typeof entry>[2], forms: string[]) => only('schämen', entry('schämen', 'verb', senses, { forms })).meanings.map((meaning) => meaning.reflexive)
+
+  it('is reflexive in every meaning if its tables have no form without the pronoun and no meaning says so', () => {
+    expect(reflexive(['Scham empfinden'], ['schäme', 'ich schäme mich', 'er/sie/es schämt sich'])).toEqual(['only'])
+    expect(reflexive(['Scham empfinden'], ['ich schäme', 'ich schäme mich'])).toEqual([undefined])
+    expect(reflexive(['Scham empfinden'], ['schäme'])).toEqual([undefined])
+    expect(reflexive([{ glosses: ['Freude empfinden'], tags: ['reflexive'] }, 'jemandem Freude bereiten'], ['ich schäme mich'])).toEqual(['only', undefined])
+  })
+
+  it('has the declined participles that its definitions use among its forms, so that they are blanked', () => {
+    const forms = ['schneidet', 'schneidend[participle,present]', 'geschnitten[participle,perfect]', 'zu schneidender[participle,gerundive]']
+    const item = only('schneiden', entry('schneiden', 'verb', ['ein schneidendes Werkzeug verwenden', 'Geschnittenes im geschnittenen Zustand'], { forms }))
+    expect(item.forms).toEqual(['schneidet', 'schneidend', 'geschnitten', 'schneidendes', 'geschnittenen', 'geschnittenes'])
+  })
+})
+
 describe('the synonyms of a German word', () => {
+  it('have no diminutive and no noun of the other gender that one of its entries lists', () => {
+    const katze = [
+      entry('Katze', 'noun', ['ein Haustier'], { forms: ['Kätzchen[diminutive]'], synonyms: ['Kätzchen', 'Mieze', 'Katz'] }),
+      entry('Katze', 'noun', ['ein Beutel'], { forms: ['Katz[archaic,masculine]', 'Katzen[plural]'], synonyms: ['Beutel'] }),
+    ]
+    expect(only('Katze', ...katze)).toMatchObject({ forms: ['Katzen'], furtherForms: [], synonyms: ['Mieze', 'Beutel'] })
+  })
+
   it('have a reflexive verb without its pronoun too, but not a phrase that begins with it', () => {
     expect(listing('freuen', 'verb', { synonyms: ['sich amüsieren', '(sich) ergötzen', 'sich auf den Weg machen'] }).synonyms).toEqual(['amüsieren', 'sich amüsieren', 'ergötzen', 'sich ergötzen', 'sich auf den Weg machen'])
   })

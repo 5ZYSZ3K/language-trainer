@@ -2,6 +2,7 @@
 import { wordRulesOf } from '../../src/quizzes/word/word-rules'
 import { inflectionOf, isInflection, meaningsIn, outOfUseOf } from './definitions.de'
 import { isVariant, partOfSpeech, wordsOfForm, type EntryRules, type ExportEntry, type Sense } from './wiktionary'
+import { wordsIn } from './words-in'
 
 type Form = NonNullable<ExportEntry['forms']>[number]
 type Synonym = NonNullable<ExportEntry['synonyms']>[number]
@@ -23,7 +24,15 @@ export const germanEntries: EntryRules = {
     const { word, lang_code, pos, senses = [], forms = [], synonyms = [] } = entry
     if (senses.length > 0 && senses.every(isInflection)) return { word, lang_code, pos: partOfSpeech(entry) ? 'form' : pos, senses: namesOf(senses) }
     if (pos === 'name') return { ...entry, forms: [] }
-    return { ...entry, forms: formsOfWord(word, forms), synonyms: pos === 'verb' ? withoutPhrasePieces(synonyms) : synonyms }
+    const otherWords = forms.filter(isOtherWord).map(({ form }) => form)
+    const read = { ...entry, forms: formsOfWord(word, forms), ...(otherWords.length > 0 && { otherWords }) }
+    if (pos !== 'verb') return read
+    return {
+      ...read,
+      senses: isAlwaysReflexive(entry) ? senses.map((sense) => ({ ...sense, tags: [...(sense.tags ?? []), 'reflexive'] })) : senses,
+      forms: [...read.forms, ...declinedParticiples(entry)],
+      synonyms: withoutPhrasePieces(synonyms),
+    }
   },
 
   /** `sich beeilen` is also `beeilen`, by which the vocabulary and the dictionary know it, and so is `(sich) beeilen`. */
@@ -45,6 +54,12 @@ const NO_FORM: ReadonlySet<string> = new Set(['diminutive', 'affective', 'abbrev
 const TABLE_HEAD = 'Höflichkeitsform'
 const CASES: ReadonlySet<string> = new Set(['nominative', 'genitive', 'dative', 'accusative'])
 
+/** Whether a listed form is the other gender's noun (`Lehrer` for `Lehrerin`): it has no case, as a form of an adjective or of `Erwachsener` has. */
+const isOtherGender = ({ tags = [] }: Form): boolean => !tags.some((tag) => CASES.has(tag)) && (tags.includes('masculine') || tags.includes('feminine'))
+
+/** Whether a listed form is a word of its own with another meaning: a diminutive or the other gender's noun. */
+const isOtherWord = (form: Form): boolean => form.tags?.includes('diminutive') || isOtherGender(form)
+
 /** Whether a listed form is one of the word at all. */
 function isForm({ form, tags = [] }: Form, word: string): boolean {
   if (tags.some((tag) => NO_FORM.has(tag))) return false
@@ -53,11 +68,9 @@ function isForm({ form, tags = [] }: Form, word: string): boolean {
   if (tags.includes('auxiliary') && (form === 'haben' || form === 'sein')) return false
   // The Swiss spelling (`gross`), which is not always tagged as one.
   if ((tags.includes('Switzerland') && isVariant({ tags })) || (word.includes('ß') && form === word.replaceAll('ß', 'ss'))) return false
-  const hasCase = tags.some((tag) => CASES.has(tag))
-  // The other gender's noun (`Lehrer` for `Lehrerin`) has no case; a form of an adjective or of `Erwachsener` has.
-  if (!hasCase && (tags.includes('masculine') || tags.includes('feminine'))) return false
+  if (isOtherGender({ form, tags })) return false
   // The export makes a dative without the final -e of a feminine noun (`Kris` for `Krise`).
-  return !(hasCase && tags.includes('variant'))
+  return !(tags.some((tag) => CASES.has(tag)) && tags.includes('variant'))
 }
 
 /** The words that the tables of inflection write around a form: `er/sie/es freut sich`, `freuen Sie sich!`, `der Erwachsene`, `am größten`. */
@@ -93,6 +106,23 @@ function formsOfWord(word: string, forms: readonly Form[]): Form[] {
 function tagsOf({ form, tags = [], raw_tags = [] }: Form): readonly string[] {
   if (!tags.includes('variant') || raw_tags.some((label) => /\b(Singular|Plural)\b/.test(label)) || /^ge\S+(t|en)$/.test(form)) return tags
   return [...tags.filter((tag) => tag !== 'variant'), 'alternative']
+}
+
+/** Whether a verb is reflexive though none of its meanings says so (`schämen`): its tables have it with the pronoun alone (`ich schäme mich`). */
+function isAlwaysReflexive({ senses = [], forms = [] }: ExportEntry): boolean {
+  if (senses.some(({ tags }) => tags?.includes('reflexive'))) return false
+  const conjugated = forms.filter(({ form }) => /^(ich|er\/sie\/es) /.test(form))
+  return conjugated.length > 0 && conjugated.every(({ form }) => new RegExp(` ${PRONOUN}(?!\\p{L})`, 'u').test(form))
+}
+
+/**
+ * The declined participles (`schneidendes`) that a verb's definitions have. The export does not list them, but they are
+ * forms of the word and would give it away; all of every verb would make the data a tenth larger.
+ */
+function declinedParticiples({ senses = [], forms = [] }: ExportEntry): Form[] {
+  const participles = new Set(forms.filter(({ form, tags }) => tags?.includes('participle') && !form.includes(' ')).map(({ form }) => form))
+  const words = new Set(senses.flatMap(({ glosses = [] }) => glosses.flatMap(wordsIn)))
+  return [...participles].flatMap((participle) => ['e', 'em', 'en', 'er', 'es'].map((ending) => participle + ending)).filter((form) => words.has(form)).map((form) => ({ form }))
 }
 
 /** What a verb's synonym of one word looks like. */

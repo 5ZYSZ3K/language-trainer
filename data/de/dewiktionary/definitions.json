@@ -1166,7 +1166,7 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gaststätte, in der – zumeist neben einer gewissen Auswahl an Gebäckwaren – Kaffee¹ angeboten wird",
+          "text": "Gaststätte, in der – zumeist neben einer gewissen Auswahl an Gebäckwaren – Kaffee angeboten wird",
           "outOfUse": ["dated"]
         }
       ]
@@ -1371,7 +1371,7 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "eine Straße [1], inklusive der dort befindlichen Gehwege und Gebäude"
+          "text": "eine Straße, inklusive der dort befindlichen Gehwege und Gebäude"
         },
         { "partOfSpeech": "noun", "text": "Meerenge" },
         {
@@ -1780,7 +1780,7 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "um einen Tisch [1] versammelte Gesellschaft"
+          "text": "um einen Tisch versammelte Gesellschaft"
         },
         { "partOfSpeech": "noun", "text": "Mahlzeit" }
       ]
@@ -2603,7 +2603,7 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "Gesamtheit der Angestellten eines Büros [1]"
+          "text": "Gesamtheit der Angestellten eines Büros"
         },
         { "partOfSpeech": "noun", "text": "Arbeitszimmer in einer Wohnung" }
       ]
@@ -7146,7 +7146,7 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "vermeintliche, sich auf eine oder mehrere Personen beziehende Folge des Schicksals [1]"
+          "text": "vermeintliche, sich auf eine oder mehrere Personen beziehende Folge des Schicksals"
         }
       ]
     },
@@ -7200,7 +7200,7 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "Serielle Verschaltung mehrerer Bauelemente [1]"
+          "text": "Serielle Verschaltung mehrerer Bauelemente"
         },
         {
           "partOfSpeech": "noun",
@@ -7486,7 +7486,7 @@
         { "partOfSpeech": "noun", "text": "Zeitabschnitt, der zurückliegt" },
         {
           "partOfSpeech": "noun",
-          "text": "Tempus, das anzeigt, dass die Handlung in der Vergangenheit [1] stattgefunden hat"
+          "text": "Tempus, das anzeigt, dass die Handlung in der Vergangenheit stattgefunden hat"
         },
         {
           "partOfSpeech": "noun",
@@ -7948,7 +7948,7 @@
           "text": "Stelle, an der zwei Straßen zusammentreffen: Straßenecke"
         },
         { "partOfSpeech": "noun", "text": "kleines Stück von etwas" },
-        { "partOfSpeech": "noun", "text": "etwas in der Form einer Ecke [1]" },
+        { "partOfSpeech": "noun", "text": "etwas in der Form einer Ecke" },
         {
           "partOfSpeech": "noun",
           "text": "Teil eines Gebietes, Ortes, Gartens: Gegend"
@@ -8687,7 +8687,7 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "Rolle, die einen besonders ausgeprägten Charakter [2] aufweist"
+          "text": "Rolle, die einen besonders ausgeprägten Charakter aufweist"
         },
         {
           "partOfSpeech": "noun",
@@ -9790,7 +9790,7 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "Kuscheltier in Gestalt eines Bären [1]"
+          "text": "Kuscheltier in Gestalt eines Bären"
         },
         { "partOfSpeech": "noun", "text": "Sternbild des Nordhimmels" },
         { "partOfSpeech": "noun", "text": "Schambehaarung der Frau" },
@@ -10878,7 +10878,7 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "durch Gefühle oder Fieber hervorgerufene Wärme im Körper¹ oder in einem Körperteil"
+          "text": "durch Gefühle oder Fieber hervorgerufene Wärme im Körper oder in einem Körperteil"
         },
         {
           "partOfSpeech": "noun",
@@ -11903,7 +11903,8 @@
         },
         {
           "partOfSpeech": "noun",
-          "text": "alte Bezeichnung für eine Höhle, in der Mehrzahl „Öfen“ für eine Klamm"
+          "text": "alte Bezeichnung für eine Höhle, in der Mehrzahl „Öfen“ für eine Klamm",
+          "outOfUse": ["regional"]
         },
         {
           "partOfSpeech": "noun",
@@ -16111,8 +16112,7 @@
       "meanings": [
         {
           "partOfSpeech": "noun",
-          "text": "das Reinigen (von Geschirr) mit Wasser sowie meist mit Reinigungsmitteln",
-          "outOfUse": ["regional"]
+          "text": "das Reinigen (von Geschirr) mit Wasser sowie meist mit Reinigungsmitteln"
         },
         {
           "partOfSpeech": "noun",
@@ -31215,7 +31215,11 @@
           "partOfSpeech": "noun",
           "text": "der hohle Stängel oder Stamm von Pflanzen"
         },
-        { "partOfSpeech": "noun", "text": "Schilfrohr, Reet" },
+        {
+          "partOfSpeech": "noun",
+          "text": "Schilfrohr, Reet",
+          "outOfUse": ["regional"]
+        },
         { "partOfSpeech": "noun", "text": "erigiertes männliches Glied" },
         {
           "partOfSpeech": "noun",
@@ -31373,7 +31377,11 @@
           "partOfSpeech": "noun",
           "text": "alberner, verspielter, einfältiger Mensch"
         },
-        { "partOfSpeech": "noun", "text": "großer, schlaksiger Hund" },
+        {
+          "partOfSpeech": "noun",
+          "text": "großer, schlaksiger Hund",
+          "outOfUse": ["regional"]
+        },
         {
           "partOfSpeech": "noun",
           "text": "Veraltete Form des Namens der Stadt Calw im Schwarzwald."
@@ -35746,7 +35754,11 @@
           "partOfSpeech": "noun",
           "text": "männliches Fortpflanzungsorgan; Penis"
         },
-        { "partOfSpeech": "noun", "text": "Kartoffel" }
+        {
+          "partOfSpeech": "noun",
+          "text": "Kartoffel",
+          "outOfUse": ["regional"]
+        }
       ]
     },
     {
@@ -44941,7 +44953,7 @@
         {
           "partOfSpeech": "verb",
           "text": "sich fangen: seine Fassung wieder gewinnen",
-          "reflexive": "optional"
+          "reflexive": "only"
         },
         {
           "partOfSpeech": "verb",
@@ -45483,7 +45495,8 @@
         },
         {
           "partOfSpeech": "verb",
-          "text": "es gibt ein Ergebnis (eine Entscheidung) bei etwas"
+          "text": "es gibt ein Ergebnis (eine Entscheidung) bei etwas",
+          "reflexive": "only"
         },
         {
           "partOfSpeech": "verb",
@@ -45871,11 +45884,12 @@
         },
         {
           "partOfSpeech": "verb",
-          "text": "etwas gehört zu etwas²: Teil von etwas sein"
+          "text": "etwas gehört zu etwas: Teil von etwas sein"
         },
         {
           "partOfSpeech": "verb",
-          "text": "etwas gehört sich: etwas ist Teil der guten Manieren / anerkannter Regeln"
+          "text": "etwas gehört sich: etwas ist Teil der guten Manieren / anerkannter Regeln",
+          "reflexive": "only"
         },
         {
           "partOfSpeech": "verb",
@@ -46320,7 +46334,7 @@
         },
         {
           "partOfSpeech": "verb",
-          "text": "sich im Laufe des Wachsens¹ entwickeln; an einer bestimmten Stelle vorkommen und gedeihen"
+          "text": "sich im Laufe des Wachsens entwickeln; an einer bestimmten Stelle vorkommen und gedeihen"
         },
         {
           "partOfSpeech": "verb",
@@ -46506,7 +46520,11 @@
           "partOfSpeech": "verb",
           "text": "von etwas erzählen, sich um etwas drehen"
         },
-        { "partOfSpeech": "verb", "text": "es gibt/ es ist" },
+        {
+          "partOfSpeech": "verb",
+          "text": "es gibt/ es ist",
+          "reflexive": "only"
+        },
         { "partOfSpeech": "verb", "text": "um etwas feilschen" },
         {
           "partOfSpeech": "verb",
@@ -49393,7 +49411,11 @@
           "text": "jemandem (aufmerksam) zuhören; jemandem (vor allem vor Gericht) Gehör schenken"
         },
         { "partOfSpeech": "verb", "text": "etwas an jemandes Stimme erkennen" },
-        { "partOfSpeech": "verb", "text": "(gut, schlecht) klingen" }
+        {
+          "partOfSpeech": "verb",
+          "text": "(gut, schlecht) klingen",
+          "reflexive": "only"
+        }
       ]
     },
     {
@@ -50295,7 +50317,13 @@
     },
     {
       "prompt": "schämen",
-      "meanings": [{ "partOfSpeech": "verb", "text": "Scham empfinden" }]
+      "meanings": [
+        {
+          "partOfSpeech": "verb",
+          "text": "Scham empfinden",
+          "reflexive": "only"
+        }
+      ]
     },
     {
       "prompt": "angreifen",
@@ -50583,7 +50611,8 @@
         },
         {
           "partOfSpeech": "verb",
-          "text": "reflexiv, schnell verschwinden, sich wegbegeben, sich entfernen, fliehen, flüchten; zusehen, dass man weg kommt"
+          "text": "reflexiv, schnell verschwinden, sich wegbegeben, sich entfernen, fliehen, flüchten; zusehen, dass man weg kommt",
+          "reflexive": "only"
         },
         { "partOfSpeech": "verb", "text": "transitiv, etwas zustande bringen" }
       ]
@@ -51749,7 +51778,7 @@
         {
           "partOfSpeech": "verb",
           "text": "sich drehen, die andere Seite zeigen",
-          "reflexive": "optional"
+          "reflexive": "only"
         },
         {
           "partOfSpeech": "verb",
@@ -52807,7 +52836,8 @@
         },
         {
           "partOfSpeech": "verb",
-          "text": "eine Versicherung abschließen; mit jemandem (in der Regel mit einer Versicherung) einen Vertrag schließen; gegen regelmäßige Geldzahlungen trägt die Versicherung die Kosten bei einem Schaden"
+          "text": "eine Versicherung abschließen; mit jemandem (in der Regel mit einer Versicherung) einen Vertrag schließen; gegen regelmäßige Geldzahlungen trägt die Versicherung die Kosten bei einem Schaden",
+          "reflexive": "optional"
         },
         {
           "partOfSpeech": "verb",
@@ -52819,12 +52849,14 @@
         },
         {
           "partOfSpeech": "verb",
-          "text": "sich Gewissheit verschaffen, sich vergewissern"
+          "text": "sich Gewissheit verschaffen, sich vergewissern",
+          "reflexive": "only"
         },
         {
           "partOfSpeech": "verb",
           "text": "etwas an sich nehmen, sich etwas bemächtigen",
-          "outOfUse": ["dated"]
+          "outOfUse": ["dated"],
+          "reflexive": "only"
         },
         {
           "partOfSpeech": "verb",
@@ -61091,7 +61123,11 @@
     {
       "prompt": "umschauen",
       "meanings": [
-        { "partOfSpeech": "verb", "text": "mit Blicken einen Ort inspizieren" }
+        {
+          "partOfSpeech": "verb",
+          "text": "mit Blicken einen Ort inspizieren",
+          "reflexive": "only"
+        }
       ]
     },
     {
@@ -64888,7 +64924,8 @@
       "meanings": [
         {
           "partOfSpeech": "verb",
-          "text": "die Geschwindigkeit erhöhen, schneller werden lassen; schneller werden; ein bestimmtes Beschleunigungsvermögen haben"
+          "text": "die Geschwindigkeit erhöhen, schneller werden lassen; schneller werden; ein bestimmtes Beschleunigungsvermögen haben",
+          "reflexive": "optional"
         },
         {
           "partOfSpeech": "verb",
@@ -65032,7 +65069,7 @@
         {
           "partOfSpeech": "verb",
           "text": "etwas oder sich größer, stärker, intensiver oder höher machen oder dazu bringen, es zu werden",
-          "reflexive": "only"
+          "reflexive": "optional"
         },
         {
           "partOfSpeech": "verb",
@@ -75595,7 +75632,7 @@
           "partOfSpeech": "adjective",
           "text": "Haarfarbe: gelblich, goldfarben"
         },
-        { "partOfSpeech": "adjective", "text": "blonde¹ Haare habend" },
+        { "partOfSpeech": "adjective", "text": "blonde Haare habend" },
         {
           "partOfSpeech": "adjective",
           "text": "umgangssprachlich: von heller, goldener Farbe"

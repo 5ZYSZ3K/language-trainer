@@ -371,7 +371,8 @@ _Avoid_: sense, definition (that is the meaning's text)
 
 **Reference**:
 A number in brackets in a German meaning, which stands for another meaning of the same word: `[2]` in `Haus`. It is
-the number that meaning has in the list on the page, not in the source.
+the number that meaning has in the list on the page, not in the source. A raised number that belongs to a word of the
+source's text (`Filme^([3])`) is none: it means a meaning of that word.
 _Avoid_: footnote (that leads to an article), link
 
 **Out of use**:

@@ -22,6 +22,8 @@ export interface ExportEntry {
   readonly forms?: readonly (Listed & { readonly form: string })[]
   readonly related?: readonly (Listed & { readonly word: string })[]
   readonly synonyms?: readonly (Listed & { readonly word: string; readonly sense_index?: string })[]
+  /** Not the export's: the listed forms that `adapt` found to be other words than this one, and so no synonyms of it either (`Kätzchen` for `Katze`). */
+  readonly otherWords?: readonly string[]
 }
 
 /** One of an entry's senses. */
@@ -34,7 +36,7 @@ export interface EntryRules extends WordRules {
   /**
    * An entry as the word quizzes are to read it, where the export's own way does not fit the language: with the part of
    * speech it counts as (`pos`, by the names the export has for those the quizzes ask) and without the listed forms that are
-   * no forms of the word at all. Without it every entry is read as it is.
+   * no forms of the word at all, of which `otherWords` are to be no synonyms either. Without it every entry is read as it is.
    */
   adapt?(entry: ExportEntry): ExportEntry
   /** The address of the page of a word's entry. */
@@ -149,7 +151,7 @@ export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules, 
 }
 
 /** An entry with the parts that the word quizzes read. The rest, its examples above all, would take a lot of memory. */
-const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms }: ExportEntry): ExportEntry => ({
+const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, otherWords }: ExportEntry): ExportEntry => ({
   word,
   lang_code,
   pos,
@@ -157,6 +159,7 @@ const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms }: E
   ...(forms && { forms: forms.map((form) => pick(form, ['form', 'tags', 'raw_tags'])) }),
   ...(related && { related: related.map((other) => pick(other, ['word'])) }),
   ...(synonyms && { synonyms: synonyms.map((other) => pick(other, ['word', 'sense_index'])) }),
+  ...(otherWords && { otherWords }),
 })
 
 /**

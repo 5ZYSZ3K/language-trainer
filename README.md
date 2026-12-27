@@ -589,21 +589,33 @@ language's command: `check-data` fails until you do.
     - **The forms** are the listed ones without the words around them (`freut` from `er/sie/es freut sich`, `Erwachsene` from
       `der Erwachsene`). Not forms of the word are diminutives (`Häuschen`), the other gender's noun (`Lehrer` for `Lehrerin`),
       Swiss spellings (`gross`), abbreviations, the auxiliary verb, notes, forms of several words (`habe gefreut`,
-      `rufe an`) and those of a surname (`Junge`).
-    - **References.** A number in the sentence (`eines unter [2] beschriebenen Gebäudes`) is found by the number that the
-      source gives a meaning (`sense_index`) and kept as a reference. A raised one right after a word (`Filme^([3])`) often
-      means a meaning of that other word, so it is removed, and so is a number that names no other
-      meaning of the entry.
+      `rufe an`) and those of a surname (`Junge`). The export lists no declined participle, so those that a verb's own
+      definitions use (`schneidendes`) are added, and blanked there. Those of every verb would make the data a tenth larger.
+    - **References.** A number in the sentence (`eines unter [2] beschriebenen Gebäudes`) is found by the number that
+      the source gives a meaning (`sense_index`) and kept as a reference. A raised number that belongs to a word often
+      means a meaning of that other word, so it is removed, and so is a number that names no other meaning of the entry.
+      It belongs to the word it is written on (`Filme^([3])`, `Körper¹`), and after a space to the noun before it, if
+      that is a form of the entry's word (`um einen Tisch ^([1]) versammelte`) or the phrase ends there (`mehrerer
+      Bauelemente ^([1])`). Any other stands for a noun or says which one is meant, and is a reference: `der ^([1])
+      betreibt`, `ein Werk der Gattung ^([1])`, where the noun has the definite article. The raised digit of a unit, a
+      number or a formula (`m²`, `10⁵`) stays.
     - **A meaning that the source divides** (`3a`, `3b`) has the definition of the whole and then its own:
       `etwas der Struktur von [1] Nachgebildetes: kreisfreier, zusammenhängender Graph`. A line that only heads others
       (`mit Plural:`) is no meaning.
-    - **Reflexive** is a meaning by the export's tag or by a label. It is `optional` if a label says `auch`, `oder` or
-      `transitiv`, or the tag `transitive` stands beside it, and otherwise `only`.
-    - **Out of use.** A meaning of a part of the German-speaking world (Austrian, Swiss, northern, southern and so on) is
-      `regional`. A region together with a word for rare or outdated gives no mark at all: `Januar` is labelled "Austrian, rare",
-      which means rare in Austria. `veraltend` is `dated`. Other labels (`umgangssprachlich`, `Musik`) are not kept.
-    - **Synonyms.** `sich beeilen` counts as `beeilen` too. A verb's synonyms that the export broke out of a phrase (`Schmutz`,
-      `entfernen` under `waschen`) are dropped.
+    - **Reflexive** is a meaning by the export's tag, by a label that says so, or by one that shows the verb with its
+      pronoun (`sich bei jemandem melden`, `etwas entscheidet sich`), but not with a preposition (`in sich begreifen`)
+      or for another verb (`es sich gutgehen lassen`). A verb of which no meaning says so is reflexive in all of them if
+      its tables have it with the pronoun alone (`schämen`). It is `optional` if a label says `auch`, `oder` or
+      `transitiv`, has the pronoun as one object of several (`sich/etwas/jemanden versichern`) or as an addition
+      (`beschleunigen + sich`), or if the tag `transitive` stands beside it and no label shows the verb with its
+      pronoun. Otherwise it is `only`.
+    - **Out of use.** A meaning of a part of the German-speaking world (Austrian, Swiss, northern, `meißnisch` and so
+      on) is `regional`, unless Germany is named with it (`bundesdeutsch`). A region together with a word for rare or
+      outdated gives no mark at all: `Januar` is labelled "Austrian, rare", which means rare in Austria. `veraltend` is
+      `dated`. Other labels (`umgangssprachlich`, `Musik`) are not kept.
+    - **Synonyms.** `sich beeilen` counts as `beeilen` too. A verb's synonyms that the export broke out of a phrase
+      (`Schmutz`, `entfernen` under `waschen`) are dropped. A word that an entry of the word lists as its diminutive or
+      as the other gender's noun is no synonym, though the source may have it as one too (`Kätzchen` for `Katze`).
   - **The changes written by hand** are in `lists/<language>/vocabulary/word-quiz-changes.json`, which every run keeps to.
     The German one is empty so far. All its keys are always there, with an empty list if there is nothing to say:
 
