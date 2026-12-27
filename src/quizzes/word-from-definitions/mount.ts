@@ -25,7 +25,7 @@ function definitionsView(page: DefinitionsPage): WordView {
       clueEl.lang = htmlLang
 
       function render(): void {
-        clueEl.replaceChildren(...page.meanings.map(meaningItem))
+        clueEl.replaceChildren(...page.meanings.map((meaning) => meaningItem(meaning, htmlLang)))
         toggle.hidden = !page.hasMore
         toggle.textContent = page.expanded ? t('clue.showFewer') : `${t('clue.showAll')} (${page.meaningCount})`
         toggle.setAttribute('aria-expanded', String(page.expanded))
@@ -42,7 +42,7 @@ function definitionsView(page: DefinitionsPage): WordView {
   }
 }
 
-function meaningItem({ note, text, outOfUse = [] }: ShownMeaning): HTMLElement {
+function meaningItem({ note, text, outOfUse = [], reflexive }: ShownMeaning, htmlLang: string): HTMLElement {
   const item = document.createElement('li')
   if (note !== undefined) {
     const noteEl = document.createElement('span')
@@ -51,15 +51,21 @@ function meaningItem({ note, text, outOfUse = [] }: ShownMeaning): HTMLElement {
     item.append(noteEl, ' ')
   }
   item.append(text)
-  for (const kind of outOfUse) {
-    const mark = document.createElement('span')
-    mark.className = 'remark'
-    // The meanings are in the learned language, the mark in the UI language.
-    mark.lang = getUiLanguage()
-    mark.textContent = t(`out-of-use.${kind}`)
-    item.append(' ', mark)
+  // The meanings are in the learned language, these marks in the UI language.
+  for (const kind of outOfUse) item.append(' ', span('remark', t(`out-of-use.${kind}`), getUiLanguage()))
+  if (reflexive) {
+    // Last, so that the check moves nothing that was there. The pronoun alone says too little when it is read out.
+    item.append(' ', span('visually-hidden', `${t(`reflexive.${reflexive.kind}`)}: `, getUiLanguage()), span('remark', reflexive.mark, htmlLang))
   }
   return item
+}
+
+function span(className: string, text: string, lang: string): HTMLElement {
+  const element = document.createElement('span')
+  element.className = className
+  element.lang = lang
+  element.textContent = text
+  return element
 }
 
 /**

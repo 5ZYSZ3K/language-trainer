@@ -1,4 +1,4 @@
-import type { DefinedWord, Meaning } from './items'
+import type { DefinedWord, Meaning, Reflexive } from './items'
 
 /** The items the tests of this quiz use. Their definitions are invented. */
 
@@ -32,3 +32,31 @@ export const hlava = word(
 )
 
 export const maminka = word('maminka', [{ partOfSpeech: 'noun', text: 'žena, která má dítě' }], { forms: ['maminky'], synonyms: ['matka'] })
+
+/** A German verb with a meaning of each kind: only reflexive, reflexive or not, and not reflexive. */
+export const freuen = word(
+  'freuen',
+  (
+    [
+      ['Freude empfinden', 'only'],
+      ['froh sein oder jemanden froh machen', 'optional'],
+      ['jemandem gefallen, wie man sich freut', undefined],
+    ] satisfies [string, Reflexive | undefined][]
+  ).map(([text, reflexive]) => ({ partOfSpeech: 'verb', text, ...(reflexive && { reflexive }) })),
+  { partsOfSpeech: ['verb'], forms: ['freut'] },
+)
+
+/** A German word whose meanings refer to each other by their positions: a noun and a verb in turn, and more than the page shows at first. */
+export const bau = word(
+  'Bau',
+  [
+    { partOfSpeech: 'verb', text: 'etwas errichten' },
+    { partOfSpeech: 'noun', text: 'Ergebnis von [1], ein Bau wie [3]' },
+    { partOfSpeech: 'noun', text: 'Teil des unter [2] beschriebenen Baus' },
+    { partOfSpeech: 'noun', text: 'Höhle eines Tiers' },
+    { partOfSpeech: 'noun', text: 'Gegenstück zu [7]' },
+    { partOfSpeech: 'noun', text: 'Haft in der Kaserne' },
+    { partOfSpeech: 'noun', text: 'Art, wie [2] gemacht ist' },
+  ],
+  { partsOfSpeech: ['noun', 'verb'], forms: ['Baus'] },
+)

@@ -1068,8 +1068,8 @@ dialog.versions-dialog {
   font-weight: 600;
 }
 
-/* A remark's tag: on a numerals version, and on a noun variant in a checked cell's answer line and its dialog. The mark of
-   a meaning that is out of use looks the same. */
+/* A remark's tag: on a numerals version, and on a noun variant in a checked cell's answer line and its dialog. The marks of
+   a meaning that is out of use or reflexive look the same. */
 .remark {
   font-weight: normal;
   color: var(--muted);

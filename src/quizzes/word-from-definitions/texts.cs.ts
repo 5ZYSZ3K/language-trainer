@@ -14,5 +14,7 @@ export const cs: Record<DefinitionsTextKey, string> = {
   'out-of-use.rare': 'řídké',
   'out-of-use.dialectal': 'nářeční',
   'out-of-use.regional': 'oblastní',
+  'reflexive.only': 'jen zvratné',
+  'reflexive.optional': 'zvratné i nezvratné',
   'near.other-form': '„{word}“ je správné slovo, ale hledá se jeho základní tvar.',
 }

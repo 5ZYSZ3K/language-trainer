@@ -14,6 +14,9 @@ export const en = {
   'out-of-use.rare': 'rare',
   'out-of-use.dialectal': 'dialectal',
   'out-of-use.regional': 'regional',
+  /** What the mark of a reflexive meaning, the learned language's pronoun, stands for (`REFLEXIVE`), for screen readers. */
+  'reflexive.only': 'only reflexive',
+  'reflexive.optional': 'reflexive or not',
   'near.other-form': '“{word}” is the right word, but the dictionary form is wanted.',
 }
 
