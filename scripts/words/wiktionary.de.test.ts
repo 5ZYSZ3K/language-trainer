@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { definitionsJoin } from '../../src/quizzes/word-from-definitions/join'
-import { germanWords } from './de'
+import { germanWordLanguage } from './de'
 import { NO_CHANGES } from './test-support'
 import { dictionaryOf, formOnlyOf, type ExportEntry } from './wiktionary'
 import { makeWordData, quizzesOf } from './word-data'
@@ -25,7 +25,7 @@ const formOf = (word: string, pos: string, of: string, forms: string[] = []) =>
   entry(word, pos, [{ glosses: [`Genitiv Singular des Substantivs ${of}`], tags: ['form-of'], form_of: [{ word: of }] }], { forms })
 
 function make(words: string[], entries: ExportEntry[], particles: string[] = []) {
-  const data = makeWordData({ words, dictionary: dictionaryOf(entries, germanWords.entries, new Set(particles)), changes: NO_CHANGES })
+  const data = makeWordData({ words, dictionary: dictionaryOf(entries, germanWordLanguage.entries, new Set(particles)), changes: NO_CHANGES })
   const { made, problems } = quizzesOf(data, german)
   expect(problems).toEqual([])
   return made.definitions
@@ -62,7 +62,7 @@ describe('a German word', () => {
 })
 
 describe('the entries that only name a form', () => {
-  const named = (entry: ExportEntry) => formOnlyOf(dictionaryOf([entry], germanWords.entries).entriesOf(entry.word)[0]!, germanWords.entries)
+  const named = (entry: ExportEntry) => formOnlyOf(dictionaryOf([entry], germanWordLanguage.entries).entriesOf(entry.word)[0]!, germanWordLanguage.entries)
 
   it('still say of which words, each once', () => {
     const senses = ['Nominativ', 'Dativ'].map((name) => ({ glosses: [`${name} Plural des Substantivs Haus`], form_of: [{ word: 'Haus' }] }))

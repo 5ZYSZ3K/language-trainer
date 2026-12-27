@@ -62,10 +62,11 @@ describe('the command that makes the data of the word quizzes', () => {
   }
   const read = (path: string) => readFile(join(root, path), 'utf8')
   const readAll = () => Promise.all(FILES.map(read))
-  const run = async (...args: string[]) => {
+  const run = (...args: string[]) => runFor('cs', ...args)
+  const runFor = async (...args: string[]) => {
     const said: string[] = []
     const fetch = vi.fn(() => Promise.reject(new Error('no test touches the network')))
-    const code = await runMake({ root, args: ['cs', ...args], languages: WORD_LANGUAGES, fetch, log: (text) => said.push(text), error: (text) => said.push(text) })
+    const code = await runMake({ root, args, languages: WORD_LANGUAGES, fetch, log: (text) => said.push(text), error: (text) => said.push(text) })
     return { code, said, asked: fetch.mock.calls.length }
   }
 
@@ -113,6 +114,19 @@ describe('the command that makes the data of the word quizzes', () => {
       ],
       ...mark,
     })
+  })
+
+  it('makes only the two files of words from definitions of German, from its one export, with the listed particles as adverbs', async () => {
+    for (const [part, words] of Object.entries({ nouns: 'Haus', verbs: '', adjectives: '', adverbs: 'sehr' })) await put(`lists/de/vocabulary/${part}.txt`, words)
+    await put('lists/de/vocabulary/word-quiz-changes.json', JSON.stringify(NO_CHANGES))
+    const german = [entry('Haus', 'noun', { senses: ['ein Gebäude zum Wohnen'] }), entry('sehr', 'particle', { senses: ['in hohem Maße'] })]
+    await put('exports/dewiktionary-raw-wiktextract-data.jsonl.gz', gzipSync(german.map((value) => JSON.stringify({ ...value, lang_code: 'de' })).join('\n')))
+
+    expect(await runFor('de')).toMatchObject({ code: 0, asked: 0 })
+    expect(await readdir(join(root, 'data'), { recursive: true })).toHaveLength(4)
+    const [facts, definitions] = await Promise.all(['word-facts', 'definitions'].map(async (file) => JSON.parse(await read(`data/de/dewiktionary/${file}.json`)) as { items: unknown[] }))
+    expect(facts!.items).toMatchObject([{ prompt: 'Haus', partsOfSpeech: ['noun'] }, { prompt: 'sehr', partsOfSpeech: ['adverb'] }])
+    expect(definitions!.items).toMatchObject([{ prompt: 'Haus' }, { prompt: 'sehr', meanings: [{ partOfSpeech: 'adverb', text: 'in hohem Maße' }] }])
   })
 
   it('reports what each quiz keeps and leaves out', async () => {
