@@ -5,7 +5,6 @@ import { germanEntries } from './wiktionary.de'
 
 export const germanWordLanguage: WordLanguage = {
   command: 'npm run make:de:word-quizzes',
-  vocabulary: ['nouns', 'verbs', 'adjectives', 'adverbs'].map((part) => `de/vocabulary/${part}.txt`),
   particles: 'de/vocabulary/adverbs.txt',
   changes: 'de/vocabulary/word-quiz-changes.json',
   /** The German edition: its entries of every language. It is kept under another name than the published one, which the Czech edition's has too. */

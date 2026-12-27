@@ -2,7 +2,7 @@
  * Makes the data of the word quizzes of a learned language, one list for each file: the facts of every word that a quiz may ask, once,
  * and what only one of the quizzes needs. The joins make each quiz's items of them.
  */
-import { joinFileKey, type JoinFile } from '../../src/datasets/join'
+import { joinFileKey, type JoinFile, type JoinInputs } from '../../src/datasets/join'
 import type { DefinedWord } from '../../src/quizzes/word-from-definitions/items'
 import type { WordDefinitions } from '../../src/quizzes/word-from-definitions/join'
 import type { SentenceWord } from '../../src/quizzes/word-from-sentences/items'
@@ -118,9 +118,9 @@ export const filesOf = (
   ]
 }
 
-/** Each quiz of the language with its items as the page will make them of the data, none if there is a problem, and the words it leaves out; and every problem, each once. */
-export function quizzesOf(data: WordData, language: Pick<WordLanguage, 'definitions' | 'sentences'>): { readonly made: MadeQuizzes; readonly problems: readonly string[] } {
-  const inputs = { datasets: Object.fromEntries(filesOf(data, language).map(({ file, items }) => [joinFileKey(file), items])), lists: {} }
+/** Each quiz of the language with its items as the page will make them of the data and the `vocabulary`, the words of each word list by path, none if there is a problem, and the words it leaves out; and every problem, each once. */
+export function quizzesOf(data: WordData, language: Pick<WordLanguage, 'definitions' | 'sentences'>, vocabulary: JoinInputs['lists']): { readonly made: MadeQuizzes; readonly problems: readonly string[] } {
+  const inputs = { datasets: Object.fromEntries(filesOf(data, language).map(({ file, items }) => [joinFileKey(file), items])), lists: vocabulary }
   const definitions = definitionsCheck(language.definitions).check(inputs)
   const sentences = language.sentences && sentencesCheck(language.sentences.join).check(inputs)
   const items = definitions.items as readonly DefinedWord[]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseList } from './list'
+import { parseList } from './word-list'
 
 describe('parseList', () => {
   it('reads comma-separated infinitives, reflexives included, in order', () => {

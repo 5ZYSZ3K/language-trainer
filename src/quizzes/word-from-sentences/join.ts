@@ -1,4 +1,5 @@
 import { joinFileKey, type Join, type JoinFile } from '../../datasets/join'
+import { vocabularyListsOf, withCommonness } from '../word/commonness'
 import { factsByWord, factsOfWord, type WordFacts } from '../word/word-facts'
 import { wordRulesOf, type WordRules } from '../word/word-rules'
 import type { SentenceWord } from './items'
@@ -28,7 +29,7 @@ export interface SentencesJoin extends Join {
 }
 
 /**
- * The dataset of words from sentences: each word's facts with its sentences, and with the forms of its synonyms and
+ * The dataset of words from sentences: each word's facts and its commonness, by the vocabulary, among the words with sentences, with its sentences, and with the forms of its synonyms and
  * aspect partners, from the facts or from the other forms. One without known forms is left out.
  * `rules` is an argument so that a language can be tested without the registry.
  */
@@ -38,15 +39,16 @@ export const sentencesJoin = (parts: SentencesJoinParts, rules: WordRules = word
   pool: { language: parts.language, source: parts.source, quizType: 'word-from-sentences' },
   datasets: [],
   files: [parts.facts, parts.otherForms, parts.sentences],
-  lists: [],
+  lists: vocabularyListsOf(parts.language),
   make(inputs): SentenceWord[] {
     const facts = factsByWord(inputs, parts.facts)
     const others = new Map((inputs.datasets[joinFileKey(parts.otherForms)] as readonly OtherForms[]).map(({ prompt, forms }) => [prompt, forms]))
     const formsOf = (word: string) => facts.get(word)?.forms ?? others.get(word) ?? []
-    return (inputs.datasets[joinFileKey(parts.sentences)] as readonly WordSentences[]).map(({ prompt, sentences }) => {
+    const words = (inputs.datasets[joinFileKey(parts.sentences)] as readonly WordSentences[]).map(({ prompt, sentences }) => {
       const word = factsOfWord(prompt, facts)
       const known = [...word.synonyms, ...word.aspectPartners].map((other) => [other, formsOf(other)] as const).filter(([, forms]) => forms.length > 0)
       return { ...word, synonymAndPartnerForms: Object.fromEntries(known), sentences }
     })
+    return withCommonness(words, inputs, vocabularyListsOf(parts.language))
   },
 })

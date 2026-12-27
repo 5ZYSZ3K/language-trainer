@@ -17,7 +17,7 @@ import { readJoinInputs, type JoinCheck } from '../joins/check'
 import { definitionsCheck } from '../joins/word-from-definitions'
 import { sentencesCheck } from '../joins/word-from-sentences'
 import { changesMark, excludedFrom, outsideVocabulary, parseChanges, type WordChanges } from './changes'
-import { listsOf, vocabularyWords, type WordLanguage } from './language'
+import { listsOf, vocabularyOf, wordsOf, type WordLanguage } from './language'
 import { WORD_LANGUAGES } from './languages'
 
 /** The files a check of the word quizzes reads: every file below data/, and its own lists by path below lists/. */
@@ -50,7 +50,7 @@ export function wordCheckOf(language: WordLanguage): WordCheck {
   const where = `lists/${language.changes}`
 
   function check({ data, lists }: WordCheckFiles): string[] {
-    const vocabulary = new Set(vocabularyWords(language, lists))
+    const vocabulary = new Set(wordsOf(vocabularyOf(language, lists)))
     const missing = listsOf(language).filter((path) => lists[path] === undefined)
     if (missing.length > 0) return missing.map((path) => `lists/${path}: missing`)
 
@@ -67,8 +67,8 @@ export function wordCheckOf(language: WordLanguage): WordCheck {
     })
     if (stale.length > 0) return [...problems, ...stale.map((path) => `${where}: has changed since data/${path} was made. Run: ${command}`)]
 
-    const defined = itemsOf<DefinedWord>(ofDefinitions, data)
-    const asked = ofSentences ? itemsOf<SentenceWord>(ofSentences, data) : []
+    const defined = itemsOf<DefinedWord>(ofDefinitions, data, lists)
+    const asked = ofSentences ? itemsOf<SentenceWord>(ofSentences, data, lists) : []
     return [
       ...problems,
       ...[
@@ -92,8 +92,8 @@ export function wordCheckOf(language: WordLanguage): WordCheck {
 }
 
 /** The items of a quiz, as the page makes them; none if its join has a problem, which its check reports. */
-function itemsOf<Item>({ join, check }: JoinCheck, data: WordCheckFiles['data']): readonly Item[] {
-  const inputs = readJoinInputs(join, { data, lists: {} }, [])
+function itemsOf<Item>({ join, check }: JoinCheck, data: WordCheckFiles['data'], lists: WordCheckFiles['lists']): readonly Item[] {
+  const inputs = readJoinInputs(join, { data, lists }, [])
   return inputs ? (check(inputs).items as readonly Item[]) : []
 }
 

@@ -22,7 +22,6 @@ const facts = file('word-facts')
 /** The language with words from definitions only: no aspect partners, no sentences. */
 const definitionsOnly: WordLanguage = {
   command: 'npm run make:qq:word-quizzes',
-  vocabulary: ['qq/vocabulary/words.txt'],
   changes: 'qq/vocabulary/changes.json',
   dictionary: { file: 'qq-entries.jsonl', url: 'https://exports.test/qq-entries.jsonl' },
   entries: {
@@ -43,7 +42,7 @@ const definitionsOnly: WordLanguage = {
     spellingsOf: (text) => [text],
     outOfUseOf: outOfUseBy({ archaic: /^malnova$/ }),
   },
-  particles: 'qq/vocabulary/words.txt',
+  particles: 'qq/vocabulary/adverbs.txt',
   definitions: definitionsJoin({ language: 'qq', source: 'made-up', facts, definitions: file('definitions') }, madeUpRules),
 }
 
@@ -78,7 +77,7 @@ describe('a second learned language', () => {
   let root: string
   beforeEach(async () => {
     root = await mkdtemp(join(tmpdir(), 'second-language-'))
-    await put('lists/qq/vocabulary/words.txt', 'lomi ka, tre, manko')
+    for (const [part, words] of Object.entries({ nouns: '', verbs: 'lomi ka', adjectives: '', adverbs: 'lomi ka, tre, manko' })) await put(`lists/qq/vocabulary/${part}.txt`, words)
     await put('lists/qq/vocabulary/changes.json', JSON.stringify(NO_CHANGES))
     await put('exports/qq-entries.jsonl', entries.map((entry, i) => (i % 2 ? JSON.stringify(entry) : JSON.stringify(entry).replaceAll('":', '": '))).join('\n'))
   })

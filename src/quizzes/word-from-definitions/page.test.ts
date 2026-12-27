@@ -45,7 +45,7 @@ describe('the clue', () => {
 
   it('follows a filter change that keeps the word, in the same round', () => {
     const page = pageOf([kout, maminka])
-    expect(page.applyFilter(new Set(['verb']))).toBe(false)
+    expect(page.applySettings({ ...page.settings, filter: new Set(['verb']) })).toBe(false)
     expect(textsOf(page)).toEqual(['tvarovat žhavý kov ___'])
     page.check('kout')
     expect(page.state).toBe('correct')

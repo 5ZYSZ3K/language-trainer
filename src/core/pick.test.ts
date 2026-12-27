@@ -19,6 +19,13 @@ describe('pickNext', () => {
     expect(pickNext(['only'], 'only', () => 0.5)).toBe('only')
   })
 
+  it('picks each item in proportion to its weight, the previous one left out', () => {
+    const weights: Record<string, number> = { a: 1, b: 5, c: 2, d: 1 }
+    const pick = (previous: string | undefined, r: number) => pickNext(items, previous, () => r, (item) => weights[item]!)
+    expect([0, 0.1, 0.12, 0.66, 0.67, 0.88, 0.89, 0.999].map((r) => pick(undefined, r))).toEqual(['a', 'a', 'b', 'b', 'c', 'c', 'd', 'd'])
+    expect([0, 0.24, 0.26, 0.74, 0.76, 0.999].map((r) => pick('b', r))).toEqual(['a', 'a', 'c', 'c', 'd', 'd'])
+  })
+
   it('refuses to pick from nothing', () => {
     expect(() => pickNext([], undefined, () => 0.5)).toThrow()
   })

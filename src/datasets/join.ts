@@ -23,11 +23,14 @@ export const joinFileKey = ({ language, source, file }: JoinFile): string => `${
 /** Where it lies under data/, e.g. `cs/tatoeba/example-sentences.json`. */
 export const joinFilePath = (file: JoinFile): string => `${joinFileKey(file)}.json`
 
+/** Whether a list, by its path, is a word list (see parseList) and not a JSON file. */
+export const isWordList = (path: string): boolean => path.endsWith('.txt')
+
 /** What a join reads, as parsed: neither kind is checked here (check-data has checked both). */
 export interface JoinInputs {
   /** The items of each dataset it names, by pool key, and of each join file, by its key. */
   readonly datasets: Readonly<Record<string, readonly unknown[]>>
-  /** Each list it names, by path below lists/. */
+  /** Each list it names, by path below lists/: a word list as its words, in their order. */
   readonly lists: Readonly<Record<string, unknown>>
 }
 
@@ -42,7 +45,7 @@ export interface Join {
   readonly datasets: readonly Pool[]
   /** The join files it reads, if any. */
   readonly files?: readonly JoinFile[]
-  /** The lists it reads, JSON files by path below lists/. */
+  /** The lists it reads, JSON files and word lists, by path below lists/. The page bundles only some of those there (see load.ts). */
   readonly lists: readonly string[]
   /** The dataset's items. It trusts its inputs, and throws if one lacks something it names. */
   make(inputs: JoinInputs): unknown[]

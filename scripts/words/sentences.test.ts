@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { parseList } from '../../scraper/list'
+import { parseList } from '../../src/core/word-list'
 import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
 import { crudeTest, nativeSpeaker, readSentence } from './sentences'
@@ -158,6 +158,7 @@ describe('the facts of a word', () => {
         furtherForms: [],
         synonyms: ['pořídit', 'opatřit si', 'šlohnout'],
         aspectPartners: ['kupovat'],
+        commonness: 0,
         synonymAndPartnerForms: { pořídit: ['pořídil'], 'opatřit si': ['opatřil'], kupovat: ['kupuji'] },
         sentences: [
           { id: 1, author: 'autor', text: 'Musím koupit nové kolo.' },

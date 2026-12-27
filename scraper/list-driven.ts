@@ -18,7 +18,7 @@ import {
   type WordMaterial,
 } from './harness/source-material'
 import { ParseError, type HttpGet } from './harness/types'
-import { parseList } from './list'
+import { parseList } from '../src/core/word-list'
 
 /** What an adapter makes of one entry's page. */
 export interface Scraped<Item> {

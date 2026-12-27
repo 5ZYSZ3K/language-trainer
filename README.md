@@ -141,8 +141,10 @@ adjective list. Commit the list after it.
 
 The word quizzes take their words from the vocabulary: `nouns.txt`, `verbs.txt`, `adjectives.txt` and `adverbs.txt` in
 [`lists/cs/vocabulary/`](lists/cs/vocabulary/) for Czech and [`lists/de/vocabulary/`](lists/de/vocabulary/) for German
-(comma-separated, as the scraper's lists; the other Czech files there are raw material that nothing reads). Add a word to the
-file of its part of speech, then run `npm run make:cs:word-quizzes` or `npm run make:de:word-quizzes`, and commit the list and
+(comma-separated, as the scraper's lists; the other Czech files there are raw material that nothing reads). **Each of these
+files is in order of use**, the most used word first. A quiz takes a word's commonness from its place there (see *Data*), and
+draws common or rare words more often by it if the learner wants that. So add a word to the file of its part of speech where you
+judge that it belongs: at the end of the file it counts as the rarest word there. Then run `npm run make:cs:word-quizzes` or `npm run make:de:word-quizzes`, and commit the list and
 the data. A German reflexive verb is written without its pronoun (`freuen`), and a particle that the quizzes shall ask as an
 adverb (`sehr`) goes among the adverbs. The scraper's lists are separate: a word added to one is
 not added to the other.
@@ -538,10 +540,16 @@ language's command: `check-data` fails until you do.
     as a pronoun). German words have no `aspectPartners`: their list is empty. A German noun has one field more, `nouns`
     (see *Genders*, below), which no Czech word has. Only the blanks of words from definitions go
     by them, never a near answer or words from sentences.
+  - **A word's commonness** is its place among the words of its file of the vocabulary that the quiz asks, from 0 for the
+    first, the most used, to 1 for the last. The other words of the file do not count, so a word may have another commonness in
+    each quiz: words from sentences asks few rare words, and by the whole file the lean would not mean there what the page says
+    it does, and would change how often each part of speech comes up. A word in several files (`kout` is a noun and a verb)
+    has one, the smallest. No data file repeats it: the joins read the four files of the vocabulary and
+    give each item its `commonness` (`src/quizzes/word/commonness.ts`). It is never compared across parts of speech.
   - **Each quiz has its own words**, those of `definitions` and those of `example-sentences`, so an exclusion from one does
     not touch the other. The words are in the order of the vocabulary, those of `other-forms` in the order they are needed.
   - **`check-data`** checks the files through the joins: no word is twice in one of them, or in both `word-facts` and
-    `other-forms`; each word with definitions or sentences has facts; `other-forms` has no word that is not needed; and every
+    `other-forms`; each word with definitions or sentences has facts, and is in one of the four files of the vocabulary; `other-forms` has no word that is not needed; and every
     item is as the contract wants it, and each of its sentences has a form of the word to blank. It also fails if `word-facts` has a word with neither definitions nor sentences.
 - **Words from definitions** (pools `cs/wiktionary/word-from-definitions` and `de/dewiktionary/word-from-definitions`,
   `manual: true` because no adapter makes them) is a joined dataset for each language, made of `word-facts` and
@@ -973,11 +981,12 @@ lists/<language>/sentence-nouns.json  a join's input: the noun list, the nouns o
 lists/<language>/sentence-adjectives.json   a join's input: the adjective list, the adjectives of adjectives with
                                       nouns with the categories they fit and the nouns they name, which its join,
                                       check-data and the report read, and the report's `--prune` rewrites; both are
-                                      bundled into the page, as inputs of its joins, and no other list is
-lists/<language>/vocabulary/*.txt     the vocabulary; the command that makes the word quizzes' data reads its nouns, verbs,
-                                      adjectives and adverbs
-lists/<language>/vocabulary/word-quiz-changes.json   the changes to the word quizzes written by hand; it is a folder deeper
-                                      than the lists of the joins, so it is not bundled into the page
+                                      bundled into the page, as inputs of its joins
+lists/<language>/vocabulary/*.txt     the vocabulary. nouns.txt, verbs.txt, adjectives.txt and adverbs.txt are read by the
+                                      command that makes the word quizzes' data, and are bundled into the page, so that joins
+                                      can read them; no other list there is
+lists/<language>/vocabulary/word-quiz-changes.json   the changes to the word quizzes written by hand, which the
+                                      page does not have
 lists/<language>/vocabulary/word-quiz-crude-words.txt   the crude and grim words that no example sentence may have
 data/<language>/<source>/<quiz type>.json   the committed datasets; a joined dataset has no file
 data/<language>/<source>/<name>.json  a join file, which only joins read, named after its contents
@@ -989,7 +998,7 @@ source-material/<language>/<source>/<quiz type>.json, <quiz type>.dictionaries.j
 public/                               .nojekyll only
 src/
   core/        pure, tested logic: matching, typing shortcuts, Round, Scores, Settings (what a quiz remembers per
-               pool), random pick, comparing sets, the record guard; knows nothing about languages, sources, quiz types or
+               pool), random pick, the word-list reader (word-list.ts), comparing sets, the record guard; knows nothing about languages, sources, quiz types or
                texts
   languages/   the languages that can be learned: characters, typing shortcuts, names (registry in index.ts)
   sources/     the data sources, the terms of each, which datasets each provides and their credits (registry in index.ts)
@@ -1052,13 +1061,14 @@ src/
                the sentences, the forms it takes and its wider near answers (page.ts), all pure and tested, and its mount
                (mount.ts); word is not a quiz type: it holds what the word quizzes share:
                the facts of a word and their checks (word-facts.ts), the join file that those of each learned language take them from
-               (word-facts.cs.ts, word-facts.de.ts), the near answers (near-answers.ts), a noun's genders, how its typed
+               (word-facts.cs.ts, word-facts.de.ts), a word's commonness and the word lists it is read from (commonness.ts), the near answers (near-answers.ts), a noun's genders, how its typed
                definite or indefinite article is read and the line that shows the word (nouns.ts), the rules of each learned language, its
                reflexive particles or its reflexive pronoun and its definite and indefinite articles (word-rules.ts, which scripts/words uses too; word-rules.cs.ts and
                word-rules.de.ts), the filter of parts of speech
-               (filter.ts), the blanks in a clue and the forms of the word to put them in place of (blank.ts, which
+               and the settings, it and the lean, with how they are saved and read back (filter.ts: WordSettings), the lean, with what it makes of a word's commonness in the
+               draw and the line that says what it means (lean.ts), the blanks in a clue and the forms of the word to put them in place of (blank.ts, which
                scripts/words uses too) and the page without its DOM (word-page.ts: WordRoundPage,
-               the round with its one try, the filter, and `rightAnswers` and `nearAnswer`, which a quiz overrides to
+               the round with its one try, the filter, the lean, and `rightAnswers` and `nearAnswer`, which a quiz overrides to
                take more than the dictionary form, or to recognise more near answers), all pure and tested, the texts both have (texts.ts, joined with the
                quiz's own), and the DOM that draws the page around the quiz's own view (word-mount.ts,
                filter-dialog.ts), and the ways a meaning or a form can be out of use (out-of-use.ts)
@@ -1085,7 +1095,6 @@ scraper/       build-time only, never shipped
   cli.ts, cli-options.ts   entry point; arguments and environment
   harness/     lock, atomic data file, the side files (source-material.ts: their format, reading and writing),
                polite requests, run context, target selection, adapter registry
-  list.ts          the word-list reader (comma-separated entries)
   list-driven.ts   the loop over a word list: fetch, parse, carry over, validate, save after every item
   sources/prirucka/   request policy, adapters, the verb and noun parsers and what they share (page.ts);
                       fixtures/ holds pages from prirucka.ujc.cas.cz that the parser tests run against: moct,
@@ -1179,12 +1188,13 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   adjective list, and `warnings`, what it warns about beyond the gaps of the cases (the gaps of the positions of
   personal pronouns, the adjectives that fit no noun or name one for nothing).
 - **A word quiz** (see the glossary) is such a quiz type built from what the word quizzes share, in
-  `src/quizzes/word/`, never from another word quiz's folder. Its item extends `WordFacts` and its contract starts with
-  `wordFactsProblems` (word-facts.ts). Its page extends `WordRoundPage` with its clue and, if it takes more than the
+  `src/quizzes/word/`, never from another word quiz's folder. Its item extends `QuizWord` and its contract starts with
+  `quizWordProblems` (commonness.ts): the word's facts and its commonness. Its page extends `WordRoundPage` with its clue and, if it takes more than the
   dictionary form, `rightAnswers`, or if more is a near answer, `nearAnswer`; its texts are `wordTexts` joined with its own, which have `near.other-form`, the reply
   to a form it does not take; and its mount hands the page, its translator and its view (the clue, and the result shown
   after the check) to `mountWordRounds`. Its dataset is a joined dataset (below): the facts of its words come from
-  the language's `word-facts` (word-facts.<id>.ts), never from a file of its own, and only its words, with what no other quiz
+  the language's `word-facts` (word-facts.<id>.ts), never from a file of its own, their commonness from the vocabulary
+  (`vocabularyListsOf`, `withCommonness`), and only its words, with what no other quiz
   has of them, are in a new join file. Its join is made for any learned language (join.ts), with each language's beside it
   (join.<id>.ts). The command that makes the data has no registry of the word quizzes: each is written out in these places,
   all in `scripts/`, and the new one goes beside the others in each:
@@ -1219,8 +1229,9 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   Every `provides` entry has its **credits**, which the page's footer shows: in each UI language, a text in pieces, some
   of them links. They say what was taken from which source as it was (*taken from*, not *checked against*) and what was
   changed, and link each source. If the source has a `license`, they link its `url` and name and link the licence, or
-  `check-data` fails. Another source whose data is used, like the English Wiktionary, is credited there the same way, but
-  `check-data` knows only the registered ones. Credit for a single item is the quiz's to show. What gives the answer away,
+  `check-data` fails. Another source whose data is used, like the English Wiktionary, is credited there the same way, and so
+  is SYN2020 (`src/sources/syn2020.ts`), which the sentence quizzes' prepositions and the order of the Czech word quizzes'
+  words follow, but `check-data` knows only the registered ones. Credit for a single item is the quiz's to show. What gives the answer away,
   such as a link to the item's page, waits for the check.
 - **A dataset** (a source covering another language or quiz type): add the `provides` entry with its credits (see *A source*)
   and the adapter, run
@@ -1248,8 +1259,9 @@ příručka's two datasets, named after their quizzes, are an exception and not 
     (`particles`), how its entries, definitions and labels are read (`EntryRules`, wiktionary.ts, over the same rules:
     `wordRulesOf`), and its joins. One without aspect partners leaves out `aspectPartners`, and its words have an empty list
     of them; one with only words from definitions leaves out `sentences`;
-  - the npm script it names, `tsx scripts/make-word-quizzes.ts <id>`, and its lists: the vocabulary, the changes written by
-    hand with all their keys and, for sentences, the crude and grim words.
+  - the npm script it names, `tsx scripts/make-word-quizzes.ts <id>`, and its lists: the vocabulary, that is `nouns.txt`,
+    `verbs.txt`, `adjectives.txt` and `adverbs.txt` in `lists/<id>/vocabulary/`, each in order of use and there even if it is
+    empty, the changes written by hand with all their keys and, for sentences, the crude and grim words.
 - **Data made from exports.** It is kept in join files, each named after its contents, which a joined dataset (below) reads.
   Write the command that makes them in `scripts/`, with an npm script; the word quizzes have theirs already
   (`scripts/make-word-quizzes.ts`), for every learned language. `scripts/words/exports.ts` has the looking before downloading;
@@ -1259,7 +1271,8 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   needed. The build validates it like any other.
 - **A joined dataset.** Add the `provides` entry with `joined` delivery and `manual: true` (no adapter makes it),
   write its join in `src/` (a `Join`, `src/datasets/join.ts`: the pool it makes, the datasets, join files and lists it
-  reads, all bundled, and a `make` that turns those inputs into items, trusting them) and add it to `JOINS` in
+  reads, all bundled: of the lists, the JSON files directly below `lists/<language>/` and the four word lists of the
+  vocabulary that `src/datasets/load.ts` names; and a `make` that turns those inputs into items, trusting them) and add it to `JOINS` in
   `src/datasets/joins.ts`. Then write its check in `scripts/joins/` (a `JoinCheck`: the join, and a `check` that runs
   it and lists every problem of its inputs and its items, without throwing; it also gives its `warnings`, what the
   owner should know that is not a mistake and stops nothing, an empty list if there is none) and add it to
@@ -1741,9 +1754,10 @@ Every quiz type has the same one, and each section below says what it puts in it
 
 ### Words from definitions
 
-For Czech and for German, each a pool with scores and a filter of its own. What only one of them has is said where it matters.
+For Czech and for German, each a pool with scores, a filter and a lean of its own. What only one of them has is said where it matters.
 
-- A random word each round, never the same one twice in a row (unless there is only one). In place of the word the page
+- A random word each round, never the same one twice in a row (unless there is only one), each as likely as another unless the
+  slider under *Filters* (below) leans to common or rare ones. In place of the word the page
   shows its clue: its meanings, numbered, in the source's order, with the censored parts as `___`. The first five are
   shown, the rest behind "Show all". One that is out of use has a small mark after it, before the check too, that says
   what it is, in the UI language (*archaic*, *archaické*). Nothing else is said about the word: no part of speech, gender, aspect, first
@@ -1811,13 +1825,32 @@ For Czech and for German, each a pool with scores and a filter of its own. What 
   "Show all" is there without it too. Before the check neither the word nor the link is anywhere in the page.
 - "Skip" gives another word, this one unanswered and not scored. After the check, Enter gives the next word, as "Next
   word" does, wherever in the exercise the focus is, except on the link.
-- **Filters.** The Filters button opens a dialog with four checkboxes: nouns, verbs, adjectives and adverbs, all ticked
-  at first. A word is drawn if one of its parts of speech is ticked, and the clue has only the meanings of the ticked
+- **Filters.** The Filters button opens a dialog, *Filters*, with four checkboxes under *Parts of speech to practise*: nouns,
+  verbs, adjectives and adverbs, all ticked at first. A word is drawn if one of its parts of speech is ticked, and the clue has only the meanings of the ticked
   ones: with only nouns ticked, `kout` shows the corner and not the forging, which is behind "Show all" after the check.
   Closing the dialog (Done, Esc, a click outside) applies the choice, if anything changed: if the word on the page is
-  left out, another one is drawn; otherwise the round goes on, with its clue brought up to date. With nothing ticked the
+  left out, another one is drawn; otherwise the round goes on, with its clue brought up to date. A changed slider alone leaves
+  the word on the page, and counts from the next one. With nothing ticked the
   page says *The current filters leave nothing to ask for.* The choice is remembered per pool in `localStorage` under
-  `settings`.
+  `settings`, the slider with it, as `{ "partsOfSpeech": ["noun", "verb"], "lean": 4 }`. Settings without a `lean`, as older
+  builds saved them, or with one that is not a whole number from -8 to 8, stand for the middle, and their parts of speech are
+  kept.
+- **Common and rare words.** Under the checkboxes a slider goes from *rarer words* to *more common words* in 17 steps, the
+  lean `k` from -8 to 8. It starts in the middle, 0. A word's chance to be drawn is in proportion to `e^(-k·x)`, where `x` is its
+  commonness (see *Data*): 0 for the most used of the quiz's words of its part of speech, 1 for the least used. So in the middle all words
+  are equally likely, and the two sides mirror each other. There is one draw, over all the words that the checkboxes let
+  through: each part of speech keeps about its share of the rounds, and no word is ever left out. The line under the slider
+  says what it is set to: *All words come up equally often*, or *Half the words come from the most common 17%* (*the rarest 17%* on the other
+  side), by `-ln(1 - (1 - e^(-|k|)) / 2) / |k|`, which takes the quiz's words to be spread evenly, as they are but for the few that are in several files:
+
+  | `k` | Half the words come from the most common | Rounds from the rarest tenth |
+  | --- | --- | --- |
+  | 0 | 50% | 10% |
+  | 2 | 28% | 3.5% |
+  | 4 | 17% | 0.9% |
+  | 6 | 12% | 0.2% |
+  | 8 | 9% | 0.04% |
+
 - There is no *Go to*: it would mean typing the answer.
 - Switching the UI language keeps the round, and what is typed.
 - Scores: words correct / checked, per pool.
@@ -1860,7 +1893,9 @@ are under the [MIT licence](LICENSE), **except** what is other people's:
 | quotations in `docs/research/` | the sources named there | none given here |
 
 The lists in `lists/cs/vocabulary/` hold single words in their base forms, partly gathered from course material, none of
-whose text is here. Those in `lists/de/vocabulary/` were chosen by our own count of the words in Tatoeba's sentences, none of
+whose text is here. The nouns, verbs, adjectives and adverbs are in the order of their counts in the corpus SYN2020, taken on
+2026-12-27 ([how](docs/research/czech-vocabulary-order.md)); the counts are not here.
+Those in `lists/de/vocabulary/` were chosen by our own count of the words in Tatoeba's sentences, none of
 which is here either. The MIT licence covers the owner's own rights in them, and says nothing about anybody else's.
 
 The built site has parts of all of these, so it has a Licences page that says the same (see *Page behaviour in short*).

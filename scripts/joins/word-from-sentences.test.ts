@@ -3,7 +3,7 @@ import { czechWordsFromSentences } from '../../src/quizzes/word-from-sentences/j
 import { bátSe, vůz } from '../../src/quizzes/word-from-sentences/test-support'
 import { sentencesCheck } from './word-from-sentences'
 
-const factsOf = ({ sentences: _sentences, synonymAndPartnerForms: _forms, ...facts }: typeof vůz) => facts
+const factsOf = ({ sentences: _sentences, synonymAndPartnerForms: _forms, commonness: _commonness, ...facts }: typeof vůz) => facts
 const sentencesOf = ({ prompt, sentences }: typeof vůz) => ({ prompt, sentences })
 /** The facts of a word that no sentence asks for here, as words from definitions may. */
 const auto = { ...factsOf(vůz), prompt: 'auto', forms: ['auta', 'autem'], synonyms: [] }
@@ -11,12 +11,20 @@ const obávatSe = { prompt: 'obávat se', forms: ['obávám'] }
 
 const FACTS = 'data/cs/wiktionary/word-facts.json'
 const OTHER_FORMS = 'data/cs/wiktionary/other-forms.json'
-const check = ({ sentences = [vůz, bátSe].map(sentencesOf), facts = [auto, factsOf(bátSe), factsOf(vůz)], otherForms = [obávatSe] }: { sentences?: unknown[]; facts?: unknown[]; otherForms?: unknown[] } = {}) =>
-  sentencesCheck(czechWordsFromSentences).check({ datasets: { 'cs/tatoeba/example-sentences': sentences, 'cs/wiktionary/word-facts': facts, 'cs/wiktionary/other-forms': otherForms }, lists: {} })
+const LISTS = { 'cs/vocabulary/nouns.txt': ['vůz'], 'cs/vocabulary/verbs.txt': ['bát se'], 'cs/vocabulary/adjectives.txt': [], 'cs/vocabulary/adverbs.txt': [] }
+const check = ({ sentences = [vůz, bátSe].map(sentencesOf), facts = [auto, factsOf(bátSe), factsOf(vůz)], otherForms = [obávatSe], lists = LISTS }: { sentences?: unknown[]; facts?: unknown[]; otherForms?: unknown[]; lists?: Record<string, string[]> } = {}) =>
+  sentencesCheck(czechWordsFromSentences).check({ datasets: { 'cs/tatoeba/example-sentences': sentences, 'cs/wiktionary/word-facts': facts, 'cs/wiktionary/other-forms': otherForms }, lists })
 
 describe('the check of words from sentences', () => {
   it('gives each word its facts and its sentences, with the forms of its synonyms from the facts or the other forms', () => {
     expect(check()).toEqual({ items: [vůz, bátSe], problems: [], warnings: [] })
+  })
+
+  it('gives each word its commonness among the words with sentences, and refuses one that is not there', () => {
+    const lists = { ...LISTS, 'cs/vocabulary/nouns.txt': ['čas', 'auto', 'bát se', 'vůz', 'zub'] }
+    // Neither `čas` nor `auto` has a sentence here, though `auto` has facts.
+    expect(check({ lists }).items).toEqual([{ ...vůz, commonness: 1 }, bátSe])
+    expect(check({ lists: { ...LISTS, 'cs/vocabulary/nouns.txt': [] } }).problems).toEqual(['none of lists/cs/vocabulary/nouns.txt, lists/cs/vocabulary/verbs.txt, lists/cs/vocabulary/adjectives.txt, lists/cs/vocabulary/adverbs.txt has "vůz", which data/cs/tatoeba/example-sentences.json has'])
   })
 
   it('leaves out a synonym or an aspect partner without forms, wherever it is', () => {

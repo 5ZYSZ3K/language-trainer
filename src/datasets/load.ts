@@ -1,20 +1,23 @@
+import { parseList } from '../core/word-list'
 import { findById } from '../registry'
 import { SOURCES, type Source } from '../sources'
 import type { Dataset } from './dataset'
-import { joinFileKey, joinFilePath, type Join } from './join'
+import { isWordList, joinFileKey, joinFilePath, type Join } from './join'
 import { JOINS } from './joins'
 import { datasetPath, poolKey, type Pool } from './pool'
 
-/** Lazy importers of JSON files, by absolute path from the project root: the shape `import.meta.glob` returns. */
-export type JsonModules = Readonly<Record<string, () => Promise<unknown>>>
+/** Lazy importers of JSON files, parsed, and of word lists, as text, by absolute path from the project root: the shape `import.meta.glob` returns. */
+export type DataModules = Readonly<Record<string, () => Promise<unknown>>>
 
 /**
  * Every dataset file, every join file, and every list a join may read, as its own lazily loaded chunk. The build (scripts/check-data.ts)
- * has already validated them, and nothing is fetched at runtime: the JSON is inside the bundle.
+ * has already validated them, and nothing is fetched at runtime: they are inside the bundle. Of a language's vocabulary, only
+ * the four files that the word quizzes take their words from are in it.
  */
-const bundledModules: JsonModules = {
+const bundledModules: DataModules = {
   ...import.meta.glob('/data/*/*/*.json', { import: 'default' }),
   ...import.meta.glob('/lists/*/*.json', { import: 'default' }),
+  ...import.meta.glob('/lists/*/vocabulary/{nouns,verbs,adjectives,adverbs}.txt', { query: '?raw', import: 'default' }),
 }
 
 /**
@@ -26,7 +29,7 @@ const bundledModules: JsonModules = {
  */
 export async function loadDataset(
   pool: Pool,
-  modules: JsonModules = bundledModules,
+  modules: DataModules = bundledModules,
   sources: readonly Source[] = SOURCES,
   joins: readonly Join[] = JOINS,
 ): Promise<Dataset> {
@@ -46,22 +49,28 @@ export async function loadDataset(
 }
 
 /** The dataset file of a pool. */
-const loadFile = async (pool: Pool, modules: JsonModules): Promise<Dataset> => (await loadJson(`data/${datasetPath(pool)}`, modules)) as Dataset
+const loadFile = async (pool: Pool, modules: DataModules): Promise<Dataset> => (await loadContents(`data/${datasetPath(pool)}`, modules)) as Dataset
 
 /** The joined dataset of a pool, made from its join's inputs, which are loaded side by side. */
-async function joinDataset(pool: Pool, modules: JsonModules, joins: readonly Join[]): Promise<Dataset> {
+async function joinDataset(pool: Pool, modules: DataModules, joins: readonly Join[]): Promise<Dataset> {
   const join = joins.find((candidate) => poolKey(candidate.pool) === poolKey(pool))
   if (!join) throw new Error(`No join makes the dataset of ${poolKey(pool)}.`)
   const [datasets, files, lists] = await Promise.all([
     Promise.all(join.datasets.map(async (input) => [poolKey(input), (await loadFile(input, modules)).items] as const)),
-    Promise.all((join.files ?? []).map(async (file) => [joinFileKey(file), ((await loadJson(`data/${joinFilePath(file)}`, modules)) as Dataset).items] as const)),
-    Promise.all(join.lists.map(async (path) => [path, await loadJson(`lists/${path}`, modules)] as const)),
+    Promise.all((join.files ?? []).map(async (file) => [joinFileKey(file), ((await loadContents(`data/${joinFilePath(file)}`, modules)) as Dataset).items] as const)),
+    Promise.all(join.lists.map(async (path) => [path, await loadList(path, modules)] as const)),
   ])
   return { ...pool, items: join.make({ datasets: Object.fromEntries([...datasets, ...files]), lists: Object.fromEntries(lists) }) }
 }
 
-/** The contents of a bundled JSON file, by path from the project root. */
-async function loadJson(file: string, modules: JsonModules): Promise<unknown> {
+/** A list, by path below lists/, as a join gets it. */
+async function loadList(path: string, modules: DataModules): Promise<unknown> {
+  const contents = await loadContents(`lists/${path}`, modules)
+  return isWordList(path) ? parseList(contents as string) : contents
+}
+
+/** The contents of a bundled file, by path from the project root. */
+async function loadContents(file: string, modules: DataModules): Promise<unknown> {
   const load = modules[`/${file}`]
   if (!load) throw new Error(`The bundle has no file ${file}.`)
   return load()

@@ -1,4 +1,5 @@
 import type { Credits, LinkedText, Source } from './source'
+import { SYN2020 } from './syn2020'
 
 const url = 'https://cs.wiktionary.org/'
 const license = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }
@@ -17,7 +18,9 @@ const definitionsCredits: Credits = {
     { text: 'English Wiktionary', url: ENGLISH_WIKTIONARY_URL },
     ', ',
     licenceLink,
-    '.',
+    '. How common a word is follows the ',
+    SYN2020,
+    ' corpus.',
   ],
   cs: [
     'Definice byly převzaty z ',
@@ -28,6 +31,8 @@ const definitionsCredits: Credits = {
     { text: 'anglického Wikislovníku', url: ENGLISH_WIKTIONARY_URL },
     ', ',
     licenceLink,
+    '. Četnost slov vychází z korpusu ',
+    SYN2020,
     '.',
   ],
   de: [
@@ -39,6 +44,8 @@ const definitionsCredits: Credits = {
     { text: 'englischsprachigen Wiktionary', url: ENGLISH_WIKTIONARY_URL },
     ', ',
     licenceLink,
+    '. Wie häufig ein Wort ist, richtet sich nach dem Korpus ',
+    SYN2020,
     '.',
   ],
 }

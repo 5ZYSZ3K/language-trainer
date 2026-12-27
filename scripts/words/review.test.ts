@@ -14,6 +14,7 @@ const item = (prompt: string, change: Partial<DefinedWord> = {}): DefinedWord =>
   furtherForms: [],
   synonyms: [],
   aspectPartners: [],
+  commonness: 0,
   meanings: [{ partOfSpeech: 'noun', text: 'nějaká věc' }],
   ...change,
 })

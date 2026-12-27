@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import type { PartOfSpeech, WordFacts } from './word-facts'
+import type { QuizWord } from './commonness'
+import type { PartOfSpeech } from './word-facts'
 import { WordRoundPage } from './word-page'
 import { czechWordRules } from './word-rules.cs'
 
 // The round without its DOM: the shared mount draws what this model says and hands it every key press and click.
 
-const word = (prompt: string, partsOfSpeech: PartOfSpeech[] = ['noun'], facts: Partial<WordFacts> = {}): WordFacts => ({
+const word = (prompt: string, partsOfSpeech: PartOfSpeech[] = ['noun'], facts: Partial<QuizWord> = {}): QuizWord => ({
   prompt,
   sourceUrl: `https://cs.wiktionary.org/wiki/${prompt}`,
   partsOfSpeech,
@@ -13,6 +14,7 @@ const word = (prompt: string, partsOfSpeech: PartOfSpeech[] = ['noun'], facts: P
   furtherForms: [],
   synonyms: [],
   aspectPartners: [],
+  commonness: 0,
   ...facts,
 })
 const maminka = word('maminka', ['noun'], { forms: ['maminky'], synonyms: ['matka'] })
@@ -20,7 +22,7 @@ const kout = word('kout', ['noun', 'verb'])
 const malý = word('malý', ['adjective'])
 
 /** A page over `items`, started; `random` is 0 unless given, so each draw takes the first word it may. */
-function pageOf(items: readonly WordFacts[], saved?: unknown, random = () => 0) {
+function pageOf(items: readonly QuizWord[], saved?: unknown, random = () => 0) {
   const records: [string, boolean][] = []
   let settings = saved
   const page = new WordRoundPage({
@@ -90,8 +92,8 @@ describe('a round', () => {
   })
 
   it('is the quiz’s to say what is right: a form it takes is not a near answer', () => {
-    class AnyForm extends WordRoundPage<WordFacts> {
-      protected override rightAnswers({ prompt, forms }: WordFacts): readonly string[] {
+    class AnyForm extends WordRoundPage<QuizWord> {
+      protected override rightAnswers({ prompt, forms }: QuizWord): readonly string[] {
         return [prompt, ...forms]
       }
     }
@@ -123,26 +125,89 @@ describe('the next word', () => {
   })
 })
 
+describe('the draw', () => {
+  /** 1001 nouns, evenly spread from the most common to the rarest, named by their place, and as many verbs. */
+  const places = Array.from({ length: 1001 }, (_, i) => i / 1000)
+  const nouns = places.map((commonness) => word(`n${commonness}`, ['noun'], { commonness }))
+  const verbs = places.map((commonness) => word(`v${commonness}`, ['verb'], { commonness }))
+
+  /** The words of 10,000 first rounds, which `random` spreads evenly over all it may give. */
+  function drawnBy(lean: number, items: readonly QuizWord[] = nouns, partsOfSpeech: PartOfSpeech[] = ['noun', 'verb']): QuizWord[] {
+    let round = 0
+    return Array.from({ length: 10_000 }, () => {
+      const first = pageOf(items, { partsOfSpeech, lean }, () => (round++ + 0.5) / 10_000).page
+      first.check('')
+      return first.answer!
+    })
+  }
+  /** Which part of the rounds, in percent, has a word that `is` finds. */
+  const percent = (rounds: readonly QuizWord[], is: (word: QuizWord) => boolean) => (rounds.filter(is).length / rounds.length) * 100
+
+  it('gives every word the same chance in the middle', () => {
+    const rounds = drawnBy(0, nouns.slice(0, 100))
+    for (const { prompt } of nouns.slice(0, 100)) expect(rounds.filter((drawn) => drawn.prompt === prompt)).toHaveLength(100)
+  })
+
+  // Half the words come from the most common share, and the rarest tenth gets this part of the rounds (the table of #80).
+  it.each([
+    [2, 28, 3.5],
+    [4, 17, 0.9],
+    [6, 11, 0.2],
+    [8, 9, 0.04],
+  ])('at %i gives half the rounds to the most common %i in 100 words and %d in 100 rounds to the rarest tenth, and the mirror image below 0', (lean, share, rarest) => {
+    const digits = rarest < 0.1 ? 2 : 1
+    const common = drawnBy(lean)
+    expect(Math.abs(percent(common, ({ commonness }) => commonness <= share / 100) - 50)).toBeLessThan(2)
+    expect(percent(common, ({ commonness }) => commonness > 0.9)).toBeCloseTo(rarest, digits)
+    const rare = drawnBy(-lean)
+    expect(Math.abs(percent(rare, ({ commonness }) => commonness >= 1 - share / 100) - 50)).toBeLessThan(2)
+    expect(percent(rare, ({ commonness }) => commonness < 0.1)).toBeCloseTo(rarest, digits)
+  })
+
+  it('leaves each part of speech its share of the rounds, whatever the lean', () => {
+    const few = verbs.filter((_, i) => i % 4 === 0)
+    for (const lean of [-8, 0, 8]) expect(Math.abs(percent(drawnBy(lean, [...nouns, ...few]), ({ partsOfSpeech }) => partsOfSpeech.includes('verb')) - 20)).toBeLessThan(1)
+  })
+
+  it('leans among the words that the filter lets through, and draws no other', () => {
+    const rounds = drawnBy(4, [...nouns, ...verbs], ['verb'])
+    expect(percent(rounds, ({ partsOfSpeech }) => partsOfSpeech.includes('verb'))).toBe(100)
+    expect(Math.abs(percent(rounds, ({ commonness }) => commonness <= 0.17) - 50)).toBeLessThan(2)
+  })
+
+  it('still never gives the same word twice in a row, unless there is no other', () => {
+    const [common, rare] = [word('být', ['verb']), word('žold', ['noun'], { commonness: 1 })]
+    const { page } = pageOf([common, rare], { lean: 8 })
+    const answers = [1, 2, 3].map(() => {
+      page.check('')
+      const { prompt } = page.answer!
+      page.start()
+      return prompt
+    })
+    expect(answers).toEqual(['být', 'žold', 'být'])
+  })
+})
+
 describe('the filter', () => {
   const nouns = new Set<PartOfSpeech>(['noun'])
   const verbs = new Set<PartOfSpeech>(['verb'])
 
   it('is read from the settings, and only words with a ticked part of speech are drawn', () => {
     const { page } = pageOf([maminka, malý, kout], { partsOfSpeech: ['verb'] })
-    expect([...page.filter]).toEqual(['verb'])
+    expect([...page.settings.filter]).toEqual(['verb'])
     page.check('')
     expect(page.answer).toBe(kout)
   })
 
   it('is saved when it changes', () => {
     const { page, saved } = pageOf([maminka, kout])
-    page.applyFilter(verbs)
-    expect(saved()).toEqual({ partsOfSpeech: ['verb'] })
+    page.applySettings({ ...page.settings, filter: verbs })
+    expect(saved()).toEqual({ partsOfSpeech: ['verb'], lean: 0 })
   })
 
   it('draws another word if the change leaves out the one on the page', () => {
     const { page, records } = pageOf([maminka, kout])
-    expect(page.applyFilter(verbs)).toBe(true)
+    expect(page.applySettings({ ...page.settings, filter: verbs })).toBe(true)
     page.check('kout')
     expect(page.state).toBe('correct')
     expect(records).toHaveLength(1)
@@ -151,30 +216,69 @@ describe('the filter', () => {
   it('keeps the round if the word on the page stays in', () => {
     const { page } = pageOf([kout, maminka])
     page.check('')
-    expect(page.applyFilter(nouns)).toBe(false)
+    expect(page.applySettings({ ...page.settings, filter: nouns })).toBe(false)
     expect(page).toMatchObject({ state: 'wrong', answer: kout })
   })
 
   it('leaves nothing to ask when nothing is ticked: nothing to check, and the choice is remembered', () => {
     const { page, records, saved } = pageOf([maminka, kout])
-    expect(page.applyFilter(new Set())).toBe(true)
+    expect(page.applySettings({ ...page.settings, filter: new Set() })).toBe(true)
     expect(page).toMatchObject({ asking: false, complete: true, state: 'open', answer: undefined })
     page.check('maminka')
     page.start()
     expect(records).toEqual([])
     expect(page.asking).toBe(false)
-    expect(saved()).toEqual({ partsOfSpeech: [] })
+    expect(saved()).toEqual({ partsOfSpeech: [], lean: 0 })
   })
 
   it('asks again once something is ticked, and not the word from before', () => {
     const { page } = pageOf([maminka, kout])
-    page.applyFilter(new Set())
-    expect(page.applyFilter(nouns)).toBe(true)
+    page.applySettings({ ...page.settings, filter: new Set() })
+    expect(page.applySettings({ ...page.settings, filter: nouns })).toBe(true)
     page.check('kout')
     expect(page).toMatchObject({ asking: true, state: 'correct' })
   })
 
   it('leaves nothing to ask when no word has a ticked part of speech', () => {
     expect(pageOf([maminka], { partsOfSpeech: ['adverb'] }).page.asking).toBe(false)
+  })
+})
+
+describe('the lean', () => {
+  const být = word('být', ['verb'])
+  const žold = word('žold', ['noun'], { commonness: 1 })
+  const both = new Set<PartOfSpeech>(['noun', 'verb'])
+
+  it('is in the middle at first, and is read from the settings', () => {
+    expect(pageOf([být]).page.settings.lean).toBe(0)
+    expect(pageOf([být], { partsOfSpeech: ['verb'], lean: -3 }).page.settings.lean).toBe(-3)
+  })
+
+  it('keeps the word on the page when it alone changes, is saved, and applies from the next word', () => {
+    const { page, saved } = pageOf([maminka, být, žold], undefined, () => 0.4)
+    page.check('')
+    const { answer } = page
+    expect(page.applySettings({ filter: both, lean: -8 })).toBe(false)
+    expect(page).toMatchObject({ answer, state: 'wrong', settings: { lean: -8 } })
+    expect(saved()).toEqual({ partsOfSpeech: ['noun', 'verb'], lean: -8 })
+    // Of two equally likely words, 0.4 gives the first, maminka.
+    page.start()
+    page.check('')
+    expect(page.answer).toBe(žold)
+  })
+
+  it('applies at once to the word that a changed filter draws', () => {
+    const { page } = pageOf([být, maminka, žold], undefined, () => 0.4)
+    expect(page.answer).toBeUndefined()
+    page.applySettings({ ...page.settings, filter: new Set(['verb']) })
+    expect(page.applySettings({ filter: new Set(['noun']), lean: -8 })).toBe(true)
+    page.check('')
+    expect(page.answer).toBe(žold)
+  })
+
+  it('stays as it is when only the filter changes', () => {
+    const { page, saved } = pageOf([být, žold], { partsOfSpeech: ['noun', 'verb'], lean: 5 })
+    page.applySettings({ ...page.settings, filter: new Set(['noun']) })
+    expect(saved()).toEqual({ partsOfSpeech: ['noun'], lean: 5 })
   })
 })

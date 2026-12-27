@@ -45,18 +45,18 @@ describe('the clue', () => {
 
   it('stays the same while the round goes on: read again, after a near answer, and after a filter change that keeps the word', () => {
     const { page } = pageOf([vůz, koupit], Math.random)
-    page.applyFilter(new Set<PartOfSpeech>(['noun']))
+    page.applySettings({ ...page.settings, filter: new Set<PartOfSpeech>(['noun']) })
     const before = shown(page)
     page.check('auto')
-    page.applyFilter(new Set<PartOfSpeech>(['noun', 'verb']))
+    page.applySettings({ ...page.settings, filter: new Set<PartOfSpeech>(['noun', 'verb']) })
     expect(shown(page)).toEqual(before)
   })
 
   it('is new when the filter draws another word, and empty when it leaves none', () => {
     const { page } = pageOf([vůz, koupit])
-    page.applyFilter(new Set<PartOfSpeech>(['verb']))
+    page.applySettings({ ...page.settings, filter: new Set<PartOfSpeech>(['verb']) })
     expect(shown(page)[0]).toBe('Chci si [___] kolo.')
-    page.applyFilter(new Set())
+    page.applySettings({ ...page.settings, filter: new Set() })
     expect(page.sentences).toEqual([])
   })
 

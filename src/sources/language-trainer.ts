@@ -1,15 +1,13 @@
 import { REPOSITORY_URL } from '../config'
 import { prirucka } from './prirucka'
 import type { Credits, LinkedText, Source } from './source'
+import { SYN2020 } from './syn2020'
 
 const numeralsCredits: Credits = {
   en: ['The numerals are made by ', { text: 'this site’s own rules', url: REPOSITORY_URL }, '.'],
   cs: ['Číslovky jsou vytvořeny podle ', { text: 'vlastních pravidel tohoto webu', url: REPOSITORY_URL }, '.'],
   de: ['Die Zahlwörter werden nach ', { text: 'eigenen Regeln dieser Website', url: REPOSITORY_URL }, ' gebildet.'],
 }
-
-/** The corpus that the forms of the prepositions follow (src/quizzes/sentence/prepositions.cs.corpus.ts). */
-const SYN2020 = { text: 'SYN2020', url: 'https://wiki.korpus.cz/doku.php/cnk:syn2020' }
 
 /** The Czech sentence quizzes share them: their joins read the same datasets, and their sentences follow the same rules. */
 const sentenceCredits: Credits = {

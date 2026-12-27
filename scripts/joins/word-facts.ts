@@ -22,6 +22,12 @@ export function itemsByWord(file: JoinFile, { datasets }: JoinInputs, problems: 
 export const withoutFacts = (file: JoinFile, words: Iterable<string>, factsFile: JoinFile, facts: ReadonlyMap<string, unknown>): string[] =>
   [...words].filter((word) => !facts.has(word)).map((word) => `${nameOf(factsFile)} has no facts of "${word}", which ${nameOf(file)} has`)
 
+/** One line for each of `words`, those of `file`, that none of the word lists `lists` of the vocabulary has. */
+export function outsideLists(file: JoinFile, words: Iterable<string>, inputs: Pick<JoinInputs, 'lists'>, lists: readonly string[]): string[] {
+  const listed = new Set(lists.flatMap((path) => inputs.lists[path] as readonly string[]))
+  return [...words].filter((word) => !listed.has(word)).map((word) => `none of ${lists.map((path) => `lists/${path}`).join(', ')} has "${word}", which ${nameOf(file)} has`)
+}
+
 /**
  * What is wrong with the facts, the items of `factsFile`, of the words that `isUsed` finds. A join reads their lists, so they
  * have to be right before it runs. Whether a noun needs its genders is the language's to say (`rules`).
