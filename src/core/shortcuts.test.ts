@@ -41,6 +41,11 @@ describe('applyShortcut', () => {
     expect(applyShortcut('U@', 2).value).toBe('Ů')
   })
 
+  it('takes a capital from the table if it is listed there, for a letter whose upper case is not one letter', () => {
+    expect(apply("S'", 2, { "'": { s: 'ß', S: 'ẞ' } })).toEqual({ value: 'ẞ', caret: 1 })
+    expect(apply("s'", 2, { "'": { s: 'ß', S: 'ẞ' } })).toEqual({ value: 'ß', caret: 1 })
+  })
+
   it('leaves the typed character alone when no shortcut applies', () => {
     expect(applyShortcut("b'", 2)).toEqual({ value: "b'", caret: 2 })
     expect(applyShortcut('a^', 2)).toEqual({ value: 'a^', caret: 2 })

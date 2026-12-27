@@ -4,16 +4,23 @@ import { formsInText, isFormOf, wordsFound, type TextRange } from '../word/blank
 import { OUT_OF_USE, type OutOfUse } from '../word/out-of-use'
 import { wordFactsProblems, type PartOfSpeech, type WordFacts } from '../word/word-facts'
 import type { WordRules } from '../word/word-rules'
+import { referencesIn, withReferences } from './references'
+
+/** How a verb's meaning may be reflexive, in a language whose dictionary form does not say so: always, or with the pronoun and without it. */
+export const REFLEXIVE = ['only', 'optional'] as const
+export type Reflexive = (typeof REFLEXIVE)[number]
 
 /** One meaning of a word, as the source has it. The page finds the parts that give the word away (see `blanksIn`). */
 export interface Meaning {
   partOfSpeech: PartOfSpeech
   /** The grammar note that leads the definition, brackets included (`(těšit se na + akuzativ)`). Shown only after the check. */
   note?: string
-  /** The definition without its note, never censored. */
+  /** The definition without its note, never censored. `[2]` in it refers to the word's second meaning (see references.ts). */
   text: string
   /** Why the meaning is out of use, in the order of `OUT_OF_USE`. Left out if it is in use. */
   outOfUse?: OutOfUse[]
+  /** Left out if the meaning is not reflexive, or if the dictionary form says so itself (Czech `bát se`). */
+  reflexive?: Reflexive
 }
 
 /** A word with its meanings, in the source's order. */
@@ -32,18 +39,25 @@ export const blanksIn = (word: AllForms, text: string, rules: WordRules): TextRa
 const ENOUGH_WORDS = 3
 
 /**
- * The meanings that the quiz shows of `word`, in their order: all but those that are nothing but blanks. None if the word
- * is not to be asked: every meaning left is weak, which one without a blank never is, however short.
+ * The meanings that the quiz shows of `word`, in their order: all but those that are nothing but blanks or references.
+ * None if the word is not to be asked: every meaning left is weak, which one without a blank never is, however short.
+ * The references are numbered by the meanings shown. One to a meaning that `meanings` never had stays, for the contract to refuse.
  */
 export function meaningsToShow(word: AllForms, meanings: readonly Meaning[], rules: WordRules): Meaning[] {
   const isForm = isFormOf(allForms(word), rules)
-  const read = meanings.map((meaning) => {
+  const read = meanings.filter(({ text }) => withReferences(text, () => undefined) !== '').map((meaning) => {
     const words = wordsFound(meaning.text, isForm)
     const wordsLeft = words.filter(({ isFound }) => !isFound).length
     return { meaning, hasBlank: wordsLeft < words.length, wordsLeft }
   })
   const shown = read.filter(({ hasBlank, wordsLeft }) => !hasBlank || wordsLeft > 0)
-  return shown.every(({ hasBlank, wordsLeft }) => hasBlank && wordsLeft < ENOUGH_WORDS) ? [] : shown.map(({ meaning }) => meaning)
+  if (shown.every(({ hasBlank, wordsLeft }) => hasBlank && wordsLeft < ENOUGH_WORDS)) return []
+  const numbers = new Map(shown.map(({ meaning }, i) => [meaning, i + 1]))
+  const numberOf = (position: number) => {
+    const meaning = meanings[position - 1]
+    return meaning ? numbers.get(meaning) : position
+  }
+  return shown.map(({ meaning }) => ({ ...meaning, text: withReferences(meaning.text, numberOf) }))
 }
 
 /**
@@ -58,15 +72,25 @@ export const wordFromDefinitionsContract: Contract<DefinedWord> = {
 
     const parts: unknown[] = Array.isArray(value.partsOfSpeech) ? value.partsOfSpeech : []
     const used = new Set<unknown>()
+    const { length } = value.meanings
     value.meanings.forEach((meaning: unknown, i) => {
       const where = `meaning ${i + 1}`
       if (!isRecord(meaning)) return void problems.push(`${where} must be an object`)
       used.add(meaning.partOfSpeech)
       if (!parts.includes(meaning.partOfSpeech)) problems.push(`${where} has the part of speech ${String(meaning.partOfSpeech)}, which the word does not have`)
       if (meaning.note !== undefined && (typeof meaning.note !== 'string' || meaning.note.trim() === '')) problems.push(`${where}: note must be text`)
+      else if (meaning.note !== undefined && referencesIn(meaning.note).length > 0) problems.push(`${where}: note must not refer to a meaning`)
       if (typeof meaning.text !== 'string' || meaning.text.trim() === '') problems.push(`${where} has no text`)
+      else {
+        const unknown = referencesIn(meaning.text).filter((position) => position < 1 || position > length)
+        problems.push(...unknown.map((position) => `${where} refers to meaning ${position}, which the word does not have`))
+      }
       if (meaning.outOfUse !== undefined && !areOutOfUse(meaning.outOfUse)) {
         problems.push(`${where}: outOfUse must be a non-empty list of ${OUT_OF_USE.join(', ')}, in that order, without repeats`)
+      }
+      if (meaning.reflexive !== undefined) {
+        if (!(REFLEXIVE as readonly unknown[]).includes(meaning.reflexive)) problems.push(`${where}: reflexive must be ${REFLEXIVE.join(' or ')}`)
+        if (meaning.partOfSpeech !== 'verb') problems.push(`${where} is reflexive, but no verb`)
       }
     })
     for (const part of parts) if (!used.has(part)) problems.push(`no meaning for the part of speech ${String(part)}`)

@@ -1,41 +1,41 @@
 # Language trainer
 
-A small, backendless website for practising how words inflect in a foreign language. Today it has nine quizzes,
-all for Czech. Two have data from the [Internetová jazyková příručka](https://prirucka.ujc.cas.cz/): present-tense
-verb conjugation and noun declension; each round shows one random word, you type its forms and check them cell by
-cell (or all at once). Five follow the site's own rules (an *unverified* source, and the page says so):
-numerals asks you to write a random number in words and accepts every version those rules allow; adjectives with
-nouns shows a sentence such as `Pomáháme ___ ___.` with an adjective and a noun in their base forms, which you type
-together in the case the verb asks for; demonstratives with nouns does the same with the demonstrative pronoun
-(`ten`, `ta`, `to`) in the adjective's place (`Mluvím o tom advokátovi.`); personal pronouns shows a sentence with
-a noun, `Pomáhám advokátovi.`, then the same sentence with a field in the noun's place, `Pomáhám ___.`, for the
-personal pronoun that replaces it (`mu`); and possessives with nouns does what demonstratives with nouns does with
-a possessive pronoun (`můj`, `tvůj` or `svůj`) in the demonstrative's place (`Mluvím o svém advokátovi.`). The
-last two ask for the word itself: words from definitions shows the meanings of a word, taken from Wikislovník (the
-Czech Wiktionary, *unverified* too), with whatever would give the word away blanked, and words from sentences shows
-three sentences from Tatoeba (*unverified* as well) with the word blanked. You type the word. The scores are kept in your
-browser.
+A small, backendless website for practising the words of a foreign language and how they inflect. Today it has nine quizzes
+for Czech, and one of them, words from definitions, for German too. Two have data from the [Internetová jazyková
+příručka](https://prirucka.ujc.cas.cz/): present-tense verb conjugation and noun declension; each round shows one random
+word, you type its forms and check them cell by cell (or all at once). Five follow the site's own rules (an *unverified*
+source, and the page says so): numerals asks you to write a random number in words and accepts every version those rules
+allow; adjectives with nouns shows a sentence such as `Pomáháme ___ ___.` with an adjective and a noun in their base forms,
+which you type together in the case the verb asks for; demonstratives with nouns does the same with the demonstrative pronoun
+(`ten`, `ta`, `to`) in the adjective's place (`Mluvím o tom advokátovi.`); personal pronouns shows a sentence with a noun,
+`Pomáhám advokátovi.`, then the same sentence with a field in the noun's place, `Pomáhám ___.`, for the personal pronoun that
+replaces it (`mu`); and possessives with nouns does what demonstratives with nouns does with a possessive pronoun (`můj`,
+`tvůj` or `svůj`) in the demonstrative's place (`Mluvím o svém advokátovi.`). The last two ask for the word itself: words
+from definitions shows the meanings of a word, taken from Wikislovník (the Czech Wiktionary, *unverified* too), or for German
+from the Deutsches Wiktionary (*unverified* as well), with whatever would give the word away blanked, and words from
+sentences shows three sentences from Tatoeba (*unverified* again) with the word blanked. You type the word. The scores are
+kept in your browser.
 
 It is built to be hosted as a GitHub Pages project page from the `gh-pages` branch of
 <https://github.com/5ZYSZ3K/language-trainer> (default URL: <https://5zysz3k.github.io/language-trainer/>). The
 architecture lets other quiz types, other learned languages and other data sources be added without touching
 what exists (see *Adding things later*). The page's menu offers whatever there is a choice of: today the nine quizzes
-in their quiz groups, and the learned languages as soon as a second one exists.
+in their quiz groups, and the two learned languages.
 
 ## Words used in this repository
 
 The words this README and the code use for the domain (language, UI language, source, quiz type, dataset, pool, item,
-cell, adapter and the rest) are defined in [GLOSSARY.md](GLOSSARY.md). The ids behind them: languages `cs`; UI
-languages `en`, `cs`; sources `prirucka` (trusted), `language-trainer`, the site's own rules (unverified),
-`wiktionary`, Wikislovník (unverified, CC BY-SA 4.0), and `tatoeba`, Tatoeba (unverified, CC BY 2.0 FR); quiz
-types `verb-present-tense`, `noun-declension`, `numerals`, `adjective-noun-declension`,
-`demonstrative-noun-declension`, `personal-pronoun-declension`, `possessive-noun-declension`,
-`word-from-definitions`, `word-from-sentences`. A quiz type's id is permanent: it is part of the score key, and the data file name where its
-dataset has a file, and a removed quiz type's id is never used again. A removed source's id is never used again either.
-A dataset is one JSON file, unless it is joined ([ADR 1](docs/adr/0001-joined-datasets-have-no-file.md)); a join file is
-data that only joins read ([ADR 2](docs/adr/0002-join-files.md)), and what a source says is in one of them once, however
-many quizzes need it ([ADR 3](docs/adr/0003-data-by-source.md)); an adapter is
-build-time code in `scraper/`, and a join is part of the page, in `src/`.
+cell, adapter and the rest) are defined in [GLOSSARY.md](GLOSSARY.md). The ids behind them: languages `cs`, `de`; UI
+languages `en`, `cs`; sources `prirucka` (trusted), `language-trainer`, the site's own rules (unverified), `wiktionary`,
+Wikislovník (unverified, CC BY-SA 4.0), `dewiktionary`, the Deutsches Wiktionary (the same), and `tatoeba`, Tatoeba
+(unverified, CC BY 2.0 FR); quiz types `verb-present-tense`, `noun-declension`, `numerals`, `adjective-noun-declension`,
+`demonstrative-noun-declension`, `personal-pronoun-declension`, `possessive-noun-declension`, `word-from-definitions`,
+`word-from-sentences`. A quiz type's id is permanent: it is part of the score key, and the data file name where its dataset
+has a file, and a removed quiz type's id is never used again. A removed source's id is never used again either. A dataset is
+one JSON file, unless it is joined ([ADR 1](docs/adr/0001-joined-datasets-have-no-file.md)); a join file is data that only
+joins read ([ADR 2](docs/adr/0002-join-files.md)), and what a source says is in one of them once, however many quizzes need
+it ([ADR 3](docs/adr/0003-data-by-source.md)); an adapter is build-time code in `scraper/`, and a join is part of the page,
+in `src/`.
 
 ## How it works
 
@@ -60,9 +60,9 @@ hand.
    the source site.
 3. **Publish.** `npm run publish-pages` commits `dist/` to the local `gh-pages` branch; you push that branch yourself.
 
-The data of the word quizzes is not scraped: `npm run make:cs:word-quizzes` makes it from published exports (see *The
-exports*), and it is committed like the rest. It is four join files, of which the page makes the dataset of each word quiz
-when that quiz opens.
+The data of the word quizzes is not scraped: `npm run make:cs:word-quizzes` and `npm run make:de:word-quizzes` make it from
+published exports (see *The exports*), and it is committed like the rest. It is four join files for Czech and two for German,
+of which the page makes the dataset of each word quiz when that quiz opens.
 
 The datasets of the four sentence quizzes have no file and no step of their own: the page makes each one when its quiz
 opens, from the noun dataset, the verb dataset, the noun list
@@ -85,7 +85,8 @@ npm run build             # typecheck + data check + production build into dist/
 npm run preview           # serve dist/ (the build uses a relative base, so it works from a sub-path)
 npm run scrape:cs:verbs   # fetch the Czech verbs that are not scraped yet (see "The scraper" below)
 npm run scrape:cs:nouns   # the same for the Czech nouns
-npm run make:cs:word-quizzes   # make the data of the word quizzes from the exports and the vocabulary (see "The exports")
+npm run make:cs:word-quizzes   # make the data of the Czech word quizzes from the exports and the vocabulary (see "The exports")
+npm run make:de:word-quizzes   # the same for the German one
 npm run report:cs:sentences   # what the noun list, the adjective list and the governing verbs give (see "Data" below)
 npm run report:cs:sentences -- --prune   # drop from the adjective list the nouns an adjective's categories already fit
 ```
@@ -139,15 +140,18 @@ adjective list. Commit the list after it.
 ### Adding words to the word quizzes
 
 The word quizzes take their words from the vocabulary: `nouns.txt`, `verbs.txt`, `adjectives.txt` and `adverbs.txt` in
-[`lists/cs/vocabulary/`](lists/cs/vocabulary/) (comma-separated, as the scraper's lists; the other files there are raw
-material that nothing reads). Add a word to the file of its part of speech, then run
-`npm run make:cs:word-quizzes`, and commit the list and the data. The scraper's lists are separate: a word added to one is
+[`lists/cs/vocabulary/`](lists/cs/vocabulary/) for Czech and [`lists/de/vocabulary/`](lists/de/vocabulary/) for German
+(comma-separated, as the scraper's lists; the other Czech files there are raw material that nothing reads). Add a word to the
+file of its part of speech, then run `npm run make:cs:word-quizzes` or `npm run make:de:word-quizzes`, and commit the list and
+the data. A German reflexive verb is written without its pronoun (`freuen`), and a particle that the quizzes shall ask as an
+adverb (`sehr`) goes among the adverbs. The scraper's lists are separate: a word added to one is
 not added to the other.
 
 What the owner changes by hand is in
-[`lists/cs/vocabulary/word-quiz-changes.json`](lists/cs/vocabulary/word-quiz-changes.json) (see *Words from
-definitions* and *Words from sentences* under *Data*). After any edit of it, run the same command:
-`check-data` fails until you do.
+[`lists/cs/vocabulary/word-quiz-changes.json`](lists/cs/vocabulary/word-quiz-changes.json) and
+[`lists/de/vocabulary/word-quiz-changes.json`](lists/de/vocabulary/word-quiz-changes.json) (see *Words from definitions* and
+*Words from sentences* under *Data*). So a German word that is made wrongly is excluded there. After any edit of one, run the
+language's command: `check-data` fails until you do.
 
 ## Data
 
@@ -508,8 +512,9 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
   a name, with the name of an earlier one, whose `categories` or `nouns` are not what an adjective may have, or that
   names a noun that is not in the noun list. `check-data` refuses every such entry too, and says what is wrong with
   it.
-- **The data of the word quizzes** is kept by source, in four join files that `npm run make:cs:word-quizzes` makes together.
-  Both quizzes are joined datasets:
+- **The data of the word quizzes** is kept by source, in join files that one command for each learned language makes together:
+  four for Czech (`npm run make:cs:word-quizzes`) and two for German (`npm run make:de:word-quizzes`), which has no words
+  from sentences yet (#78). Both quizzes are joined datasets:
 
   | File | Holds | Read by |
   | --- | --- | --- |
@@ -517,6 +522,8 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
   | `data/cs/wiktionary/definitions.json` | the `prompt` and the `meanings`, every one Wikislovník has, of each word that words from definitions may ask | words from definitions |
   | `data/cs/wiktionary/other-forms.json` | the `prompt` and the `forms` of the synonyms and aspect partners that words from sentences needs, only of words that are not in `word-facts` | words from sentences |
   | `data/cs/tatoeba/example-sentences.json` | the `prompt` and the `sentences` of each word that words from sentences asks | words from sentences |
+  | `data/de/dewiktionary/word-facts.json` | the facts of each German word that a word quiz may ask, once | words from definitions |
+  | `data/de/dewiktionary/definitions.json` | the `prompt` and the `meanings`, every one the Deutsches Wiktionary has, of the same words | words from definitions |
 
   - **What a source says is kept once, in a file named after its contents. A quiz that needs it joins that file and never
     copies it** ([ADR 3](docs/adr/0003-data-by-source.md)). The příručka's `noun-declension.json` and
@@ -525,50 +532,92 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
   - **A word's facts** are the seven fields that every word quiz needs of it (`src/quizzes/word/word-facts.ts`): `{ "prompt":
     "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms": ["kouty", …],
     "furtherForms": [], "synonyms": ["roh", …], "aspectPartners": ["vykout"] }`. `partsOfSpeech` has every one that the word
-    has an entry of. A reflexive verb's `forms` have no particle, and its bare infinitive is not among them.
-    `furtherForms` has, written the same way, the forms that Wikislovník lists and `forms` leaves out: variants of the
+    has an entry of. A Czech reflexive verb's `forms` have no particle, and its bare infinitive is not among them.
+    `furtherForms` has, written the same way, the forms that the source lists and `forms` leaves out: variants of the
     dictionary form (`veliký` for `velký`), forms that are out of use, and those of an entry as another part of speech (`tu`
-    as a pronoun). Only the blanks of words from definitions go by them, never a near answer or words from sentences.
+    as a pronoun). German words have no `aspectPartners`: their list is empty. Only the blanks of words from definitions go
+    by them, never a near answer or words from sentences.
   - **Each quiz has its own words**, those of `definitions` and those of `example-sentences`, so an exclusion from one does
     not touch the other. The words are in the order of the vocabulary, those of `other-forms` in the order they are needed.
   - **`check-data`** checks the files through the joins: no word is twice in one of them, or in both `word-facts` and
     `other-forms`; each word with definitions or sentences has facts; `other-forms` has no word that is not needed; and every
     item is as the contract wants it, and each of its sentences has a form of the word to blank. It also fails if `word-facts` has a word with neither definitions nor sentences.
-- **Words from definitions** (pool `cs/wiktionary/word-from-definitions`, `manual: true` because no adapter makes it) is a
-  joined dataset, made of `word-facts` and `definitions`. An item is one spelling with the meanings of all its parts of speech:
-  `{ "prompt": "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms":
-  ["kouty", …], "furtherForms": [], "synonyms": ["roh", …], "aspectPartners": ["vykout"], "meanings": [{ "partOfSpeech":
-  "noun", "text": "místo v rohu místnosti" }, …] }`. The first seven fields are the word's facts, but `partsOfSpeech` has
-  only those of the meanings that the quiz shows. A meaning's `text` is the whole definition; `note` is the
-  grammar note that led it, brackets included; `outOfUse`, only on a meaning that is out of use, lists what it is:
-  `obsolete`, `archaic`, `dated`, `rare`, `dialectal` or `regional`, in that order.
-  - **Words.** A word needs a noun, verb, adjective or adverb entry of its own in the Wikislovník export: a reflexive verb
+- **Words from definitions** (pools `cs/wiktionary/word-from-definitions` and `de/dewiktionary/word-from-definitions`,
+  `manual: true` because no adapter makes them) is a joined dataset for each language, made of `word-facts` and
+  `definitions`. An item is one spelling with the meanings of all its parts of speech:
+  `{ "prompt": "kout", "sourceUrl": "https://cs.wiktionary.org/wiki/kout", "partsOfSpeech": ["noun", "verb"], "forms": ["kouty", …], "furtherForms": [], "synonyms": ["roh", …], "aspectPartners": ["vykout"], "meanings": [{ "partOfSpeech": "noun", "text": "místo v rohu místnosti" }, …] }`.
+  The first seven fields are the word's facts, but `partsOfSpeech` has only those of the meanings that the quiz shows. A
+  meaning's `text` is the whole definition; `note` is the grammar note that led it, brackets included; `outOfUse`, only on a
+  meaning that is out of use, lists what it is: `obsolete`, `archaic`, `dated`, `rare`, `dialectal` or `regional`, in that
+  order. What follows is the same for both languages where it does not name one; *What is German's own* comes after it.
+  - **Two more things a meaning may have**, today only a German one. `reflexive`, on a verb's meaning alone, is `only` if the
+    verb is always reflexive in it and `optional` if it may be either (`waschen`); Czech has the particle in the prompt instead.
+    `[2]` in a `text` is a reference to the word's second meaning, counted in the file's own list. The join leaves some
+    meanings out, so it numbers the references anew, and removes one to a meaning it leaves out. The contract refuses a
+    reference to a meaning the word does not have, any reference in a `note`, another value of `reflexive`, and one on a
+    meaning that is no verb's.
+  - **Words.** A word needs a noun, verb, adjective or adverb entry of its own in the export: a Czech reflexive verb
     is not given the plain verb's. One that the export lacks is left out, and the command names it. That is no error.
-  - **Meanings.** `definitions` has every one, in Wikislovník's order: also a short one (`centrum`: "středisko"), one that only
-    says which form of another word this is (`brk`: "genitiv plurálu substantiva brko") and one that is out of use, by a tag or
-    a label of the export or a label in brackets at the start (`(staročesky)`, which stays in the text). Nothing is left out
-    but a sense without a definition. Numbers that refer to other meanings of the page (`samec psa (1)`) are taken out. Brackets at the start go into the `note` if they hold a `+`, a form of the word
-    or a term of grammar, or only words such as `něco`, all of them if there are several; others (`(o rybách)`) stay in
-    the text.
+  - **Meanings.** `definitions` has every one, in the source's order: in Czech also a short one (`centrum`: "středisko"), one
+    that only says which form of another word this is (`brk`: "genitiv plurálu substantiva brko") and one that is out of use,
+    by a tag or a label of the export or a label in brackets at the start (`(staročesky)`, which stays in the text). Nothing
+    is left out but a sense without a definition. Numbers that refer to other meanings of a Czech page (`samec psa (1)`) are
+    taken out. Brackets at the start go into the `note` if they hold a `+`, a form of the word or a term of grammar, or only
+    words such as `něco`, all of them if there are several; others (`(o rybách)`) stay in the text.
   - **Censoring.** No file says what to blank: the page finds it when it shows a round (`blanksIn`, `items.ts` of the quiz), with the
     code that both word quizzes share (`formsInText`, `src/quizzes/word/blank.ts`). Only the forms of the answer are
     censored (`koš určený pro odpadky`), `forms` and `furtherForms` alike. A word with a hyphen is censored whole if it is a form (`e-mailem`), and otherwise part by part.
     The rest of the word family stays readable (`příslušník finského národa` for `Fin`): a test with blind guessers found
     that many a clue cannot be solved without it (`docs/research/censoring-and-guessing.md`). The word family
     (`wordFamily` in `scripts/words/word-family.cs.ts`, by the stems of `stems.cs.ts`) is what words from sentences passes over a sentence by.
-  - **What the quiz leaves out** is the join's to say (`meaningsToShow`), not the data's. A meaning that is nothing but blanks is not
-    shown (`taky`: "také"). A word is not asked if every meaning it has left is **weak**: with a blank, and fewer than three
-    words outside its blanks, words of any kind (`dědečkův`: "patřící ___"). A meaning without a blank is never weak, not
-    even one of a single word (`máma`: "matka"). Such a word stays in the vocabulary and the files, and words from sentences
-    may ask it. The command counts it among those left out.
-  - **Synonyms** are Wikislovník's and those written by hand, and the variants of the dictionary form that Wikislovník lists
+  - **What the quiz leaves out** is the join's to say (`meaningsToShow`), not the data's. A meaning that is nothing but
+    blanks or references is not shown (`taky`: "také"). A word is not asked if every meaning it has left is **weak**: with a
+    blank, and fewer than three words outside its blanks, words of any kind (`dědečkův`: "patřící ___"). A meaning without a
+    blank is never weak, not even one of a single word (`máma`: "matka"). Such a word stays in the vocabulary and the files,
+    and words from sentences may ask it. The command counts it among those left out.
+  - **Synonyms** are the source's and those written by hand, and the variants of the dictionary form that the source lists
     (`veliký` for `velký`, `říci` for `říct`): such a variant is a dictionary form itself, so it is not among the `forms`,
     but among the `furtherForms`. The export breaks some phrases in the synonyms into words (`neříkat pravdu`). A piece is
     dropped if a verb has it and the export knows it, but not as a verb; the others can't be told from synonyms and stay
     (`krychlový` for `litr`). **Aspect partners** come from the English Wiktionary only,
     which keeps a reflexive verb under the plain one, so `dívat se` gets the partner of `dívat` with its particle.
-  - **The changes written by hand** are in `lists/cs/vocabulary/word-quiz-changes.json`, which every run keeps to. All its
-    keys are always there, with an empty list if there is nothing to say:
+  - **What is German's own** (`scripts/words/wiktionary.de.ts` and `definitions.de.ts`):
+    - **An item is one spelling, capitals included**: `Essen` and `essen` are two, each with its own meanings. An entry that
+      only names a form of another word (`Haus`, the genitive of `Hau`) is no entry of the word, and neither its meanings nor
+      its part of speech count. A particle that the list has among the adverbs (`sehr`) counts as an adverb (`particles`,
+      scripts/words/language.ts).
+    - **The forms** are the listed ones without the words around them (`freut` from `er/sie/es freut sich`, `Erwachsene` from
+      `der Erwachsene`). Not forms of the word are diminutives (`Häuschen`), the other gender's noun (`Lehrer` for `Lehrerin`),
+      Swiss spellings (`gross`), abbreviations, the auxiliary verb, notes, forms of several words (`habe gefreut`,
+      `rufe an`) and those of a surname (`Junge`). The export lists no declined participle, so those that a verb's own
+      definitions use (`schneidendes`) are added, and blanked there. Those of every verb would make the data a tenth larger.
+    - **References.** A number in the sentence (`eines unter [2] beschriebenen Gebäudes`) is found by the number that
+      the source gives a meaning (`sense_index`) and kept as a reference. A raised number that belongs to a word often
+      means a meaning of that other word, so it is removed, and so is a number that names no other meaning of the entry.
+      It belongs to the word it is written on (`Filme^([3])`, `Körper¹`), and after a space to the noun before it, if
+      that is a form of the entry's word (`um einen Tisch ^([1]) versammelte`) or the phrase ends there (`mehrerer
+      Bauelemente ^([1])`). Any other stands for a noun or says which one is meant, and is a reference: `der ^([1])
+      betreibt`, `ein Werk der Gattung ^([1])`, where the noun has the definite article. The raised digit of a unit, a
+      number or a formula (`m²`, `10⁵`) stays.
+    - **A meaning that the source divides** (`3a`, `3b`) has the definition of the whole and then its own:
+      `etwas der Struktur von [1] Nachgebildetes: kreisfreier, zusammenhängender Graph`. A line that only heads others
+      (`mit Plural:`) is no meaning.
+    - **Reflexive** is a meaning by the export's tag, by a label that says so, or by one that shows the verb with its
+      pronoun (`sich bei jemandem melden`, `etwas entscheidet sich`), but not with a preposition (`in sich begreifen`)
+      or for another verb (`es sich gutgehen lassen`). A verb of which no meaning says so is reflexive in all of them if
+      its tables have it with the pronoun alone (`schämen`). It is `optional` if a label says `auch`, `oder` or
+      `transitiv`, has the pronoun as one object of several (`sich/etwas/jemanden versichern`) or as an addition
+      (`beschleunigen + sich`), or if the tag `transitive` stands beside it and no label shows the verb with its
+      pronoun. Otherwise it is `only`.
+    - **Out of use.** A meaning of a part of the German-speaking world (Austrian, Swiss, northern, `meißnisch` and so
+      on) is `regional`, unless Germany is named with it (`bundesdeutsch`). A region together with a word for rare or
+      outdated gives no mark at all: `Januar` is labelled "Austrian, rare", which means rare in Austria. `veraltend` is
+      `dated`. Other labels (`umgangssprachlich`, `Musik`) are not kept.
+    - **Synonyms.** `sich beeilen` counts as `beeilen` too. A verb's synonyms that the export broke out of a phrase
+      (`Schmutz`, `entfernen` under `waschen`) are dropped. A word that an entry of the word lists as its diminutive or
+      as the other gender's noun is no synonym, though the source may have it as one too (`Kätzchen` for `Katze`).
+  - **The changes written by hand** are in `lists/<language>/vocabulary/word-quiz-changes.json`, which every run keeps to.
+    The German one is empty so far. All its keys are always there, with an empty list if there is nothing to say:
 
     ```json
     {
@@ -583,14 +632,15 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
     `excludedWords` are kept out of every word quiz, the next two lists out of one of them only: `přání` cannot be found from
     its definitions, but its sentences are fine. A word excluded from words from definitions is not in `definitions` at all; a single meaning
     cannot be excluded, nor its blanks corrected. `excludedSentences` holds the Tatoeba ids of sentences that no word may be asked by.
-    `synonyms` are for both quizzes.
+    `synonyms` are for both quizzes. For a language without words from sentences, the two keys about sentences must stay empty.
   - **A change that matches nothing** is reported in two places. The command holds the changes against the exports: if
     one names a word the vocabulary lacks, synonyms are given to a word that neither quiz has, or no word would have an excluded sentence, it
     lists them all, writes nothing and exits 1. `check-data` has no exports, so it reports what the committed files show: a
     file it cannot read, a change that names a word the vocabulary lacks, and items that don't follow the changes. For the
-    rest each of the four files keeps a mark of the changes it was made with (`changes`, beside `items`): if any of them has
-    changed since, whichever quiz it is for, `check-data` fails and says to run the command, which can tell.
-  - **Licence.** [`data/cs/wiktionary/LICENSE.md`](data/cs/wiktionary/LICENSE.md) says where the text comes from, that it was
+    rest each of the language's files keeps a mark of the changes it was made with (`changes`, beside `items`): if any of
+    them has changed since, whichever quiz it is for, `check-data` fails and says to run the command, which can tell.
+  - **Licence.** [`data/cs/wiktionary/LICENSE.md`](data/cs/wiktionary/LICENSE.md) and
+    [`data/de/dewiktionary/LICENSE.md`](data/de/dewiktionary/LICENSE.md) say where the text comes from, that it was
     changed, and that it is under CC BY-SA 4.0. `check-data` wants such a notice beside the data of every source with a
     `license`. The page does not bundle it: its footer has the pool's credits, with the licence named and linked.
 - **Words from sentences** (pool `cs/tatoeba/word-from-sentences`) is a joined dataset too, made of `word-facts`,
@@ -668,6 +718,7 @@ definitions* and *Words from sentences* under *Data*). After any edit of it, run
 
 ```
 npm run make:cs:word-quizzes [-- [--download] [--review <file>]]
+npm run make:de:word-quizzes [-- [--download] [--review <file>]]
 ```
 
 The word quizzes are not scraped. Their data is made from exports, files that a source publishes for download, kept in
@@ -675,17 +726,20 @@ The word quizzes are not scraped. Their data is made from exports, files that a 
 
 | File in `exports/` | From | For |
 | --- | --- | --- |
-| `raw-wiktextract-data.jsonl.gz` (38 MB) | <https://kaikki.org/cswiktionary/raw-wiktextract-data.jsonl.gz> | everything but aspect partners |
+| `dewiktionary-raw-wiktextract-data.jsonl.gz` (314 MB) | <https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz> | everything German |
+| `raw-wiktextract-data.jsonl.gz` (38 MB) | <https://kaikki.org/cswiktionary/raw-wiktextract-data.jsonl.gz> | everything Czech but aspect partners and sentences |
 | `kaikki.org-dictionary-Czech.jsonl` (235 MB) | <https://kaikki.org/dictionary/Czech/kaikki.org-dictionary-Czech.jsonl> | aspect partners |
 | `ces_sentences_detailed.tsv.bz2` (2 MB) | <https://downloads.tatoeba.org/exports/per_language/ces/ces_sentences_detailed.tsv.bz2> | the sentences, with their ids and owners |
 | `user_languages.tar.bz2` (1 MB) | <https://downloads.tatoeba.org/exports/user_languages.tar.bz2> | who declares Czech as a native language |
 
-The command reads each of them once and makes the four files of the word quizzes, or none if there is a problem. The
-last two are unpacked by the system's `bzip2` and `tar`, since Node has no bzip2.
+Each command reads those of its language once and makes all the files of its word quizzes, or none if there is a problem. The
+last two are unpacked by the system's `bzip2` and `tar`, since Node has no bzip2. The German export has the same published name
+as the Czech one, so it is kept under another. It has over a million German entries: it is read as a stream, and of each entry
+only what the quizzes need is kept. The German command takes about 25 seconds and 1.2 GB of memory.
 
 - **Look before downloading.** They may already be on the machine. The command uses an export that is in the folder and
-  says so, with the file's date, and downloads only a missing one. `--download` downloads all four again; use it only for
-  a reason, such as wanting newer data. A new git worktree has no `exports/`: link the main checkout's folder there
+  says so, with the file's date, and downloads only a missing one. `--download` downloads all of the language's again; use it
+  only for a reason, such as wanting newer data. A new git worktree has no `exports/`: link the main checkout's folder there
   instead of downloading.
 - **A broken download is never taken for an export.** A file has the ending `.part` until it is complete.
 - **The same exports, vocabulary and changes give the same files**, byte for byte.
@@ -969,13 +1023,16 @@ src/
                twoFieldView, with the noun quiz's explanation dialog, answerLineNodes, which draws what a checked field
                shows for that view and for personal pronouns', and formExplainButton, the ⓘ after a form's chips;
                filter-dialog.ts); word-from-definitions is a word quiz: its contract, what it blanks and which meanings it
-               shows (items.ts), the join of any learned language (join.ts) and the Czech one (join.cs.ts), its page without the DOM, which makes the clue of the word's meanings (page.ts), all pure and tested, and its mount with its view
+               shows (items.ts), the references between its meanings (references.ts), the join of any learned language
+               (join.ts), the Czech one (join.cs.ts) and the German one (join.de.ts), its page without the DOM, which makes
+               the clue of the word's meanings (page.ts), all pure and tested, and its mount with its view
                of the clue and the result (mount.ts); word-from-sentences is a word quiz too: its contract (items.ts), its joins (join.ts and join.cs.ts), its page without the DOM, with the draw of
                the sentences, the forms it takes and its wider near answers (page.ts), all pure and tested, and its mount
                (mount.ts); word is not a quiz type: it holds what the word quizzes share:
-               the facts of a word and their checks (word-facts.ts), the join file that the Czech ones take them from
-               (word-facts.cs.ts), the near answers (near-answers.ts), the rules of each learned language, its
-               reflexive particles (word-rules.ts, which scripts/words uses too; Czech's are word-rules.cs.ts), the filter of parts of speech
+               the facts of a word and their checks (word-facts.ts), the join file that those of each learned language take them from
+               (word-facts.cs.ts, word-facts.de.ts), the near answers (near-answers.ts), the rules of each learned language, its
+               reflexive particles or its reflexive pronoun (word-rules.ts, which scripts/words uses too; word-rules.cs.ts and
+               word-rules.de.ts), the filter of parts of speech
                (filter.ts), the blanks in a clue and the forms of the word to put them in place of (blank.ts, which
                scripts/words uses too) and the page without its DOM (word-page.ts: WordRoundPage,
                the round with its one try, the filter, and `rightAnswers` and `nearAnswer`, which a quiz overrides to
@@ -1018,17 +1075,21 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                parts and what `--prune` makes of the adjective list (pure, tested), and the command, which with
                `--prune` rewrites that list (tested against a temporary repo)
   make-word-quizzes.ts   the command that makes the files of the word quizzes of a learned language (Czech's four:
-               `npm run make:cs:word-quizzes`), tested against a temporary repo with exports of a few lines
+               `npm run make:cs:word-quizzes`, German's two: `npm run make:de:word-quizzes`), tested against a temporary repo
+               with exports of a few lines
   words/       what the data of the word quizzes is made with. For every learned language: what goes into each file
                (word-data.ts), the exports, looked for before they are downloaded, and their reading (exports.ts), what
-               their entries say (wiktionary.ts), how a text is read as words (words-in.ts), the facts of a word
-               (facts.ts), the words of each quiz with their meanings (definitions.ts) or their sentences (sentences.ts),
+               their entries say (wiktionary.ts), how a text is read as words (words-in.ts), some of an object's
+               properties (pick.ts), the facts of a word (facts.ts), the words of each quiz with their meanings (definitions.ts)
+               or their sentences (sentences.ts),
                the file written by hand (changes.ts), what check-data checks of it and of the data made with it
                (check.ts) and the report for the review (review.ts). What a learned language brings to them is a
                `WordLanguage` (language.ts), and languages.ts is their registry. Czech's is cs.ts, with its exports and
                its lists, how it reads the entries and aspect partners (wiktionary.cs.ts) and the definitions
                (definitions.cs.ts), its word family (word-family.cs.ts) and its stems, alternating sounds and grammatical
-               words (stems.cs.ts); all tested, and a made-up second language too (second-language.test.ts)
+               words (stems.cs.ts); German's is de.ts, with its export and its lists, how it reads the entries and forms
+               (wiktionary.de.ts) and the definitions, their labels and references (definitions.de.ts); all tested, and a
+               made-up second language too (second-language.test.ts)
   joins/       what check-data checks of the joins (index.ts: `JOIN_CHECKS`, one check per join): what a check is, and
                how it reads the files of its join (check.ts), what the checks of the sentence quizzes share (sentence.ts),
                how they and the report walk the entries of the noun list and the adjective list (list-entries.ts), the
@@ -1099,10 +1160,10 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   dictionary form, `rightAnswers`, or if more is a near answer, `nearAnswer`; its texts are `wordTexts` joined with its own, which have `near.other-form`, the reply
   to a form it does not take; and its mount hands the page, its translator and its view (the clue, and the result shown
   after the check) to `mountWordRounds`. Its dataset is a joined dataset (below): the facts of its words come from
-  the language's `word-facts` (word-facts.cs.ts for Czech), never from a file of its own, and only its words, with what no other quiz has of them,
-  are in a new join file. Its join is made for any learned language (join.ts), with Czech's
-  beside it (join.cs.ts). The command that makes the data has no registry of the word quizzes: each is written out in these
-  places, all in `scripts/`, and the new one goes beside the others in each:
+  the language's `word-facts` (word-facts.<id>.ts), never from a file of its own, and only its words, with what no other quiz
+  has of them, are in a new join file. Its join is made for any learned language (join.ts), with each language's beside it
+  (join.<id>.ts). The command that makes the data has no registry of the word quizzes: each is written out in these places,
+  all in `scripts/`, and the new one goes beside the others in each:
   - `words/language.ts`: what the quiz needs of a learned language (`WordLanguage`), left out for one without the quiz, and
     any further list (`listsOf`);
   - `words/word-data.ts`: `makeWordData` makes the new file's items and gives facts to their words, `filesOf` lists the file,
@@ -1142,21 +1203,25 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   the scrape, and commit the file in `data/<language>/<source>/`. `npm run build` and the registry test
   (`scripts/registry.test.ts`) tell you what is missing.
 - **A learned language.** (It shows up in the menu once a source provides something for it.) Add
-  `src/languages/<id>.ts` (characters, shortcuts, names) and register it in `src/languages/index.ts`. Quiz types are unaffected; datasets for it live under `data/<id>/`, lists under
-  `lists/<id>/`.
+  `src/languages/<id>.ts` (characters, shortcuts, names) and register it in `src/languages/index.ts`. The table of shortcuts
+  lists a capital only where it cannot be derived from the small letter (`S'` gives `ẞ`). Quiz types are unaffected; datasets
+  for it live under `data/<id>/`, lists under `lists/<id>/`.
 - **The word quizzes of another learned language.** Nothing Czech changes, and of the shared code only the
-  registries, for a language that differs in what these cover: particles written after the verb, its exports, lists and join
-  files, which part of speech an entry counts as and which listed forms are the word's, how its definitions and labels are
-  read, and its word family. Anything else is not covered and needs a design first, such as a pronoun before the verb
-  (German `sich freuen`), which also needs new data in the items (#77). It brings:
+  registries, for a language that differs in what these cover: particles written after the verb or a pronoun before it, its
+  exports, lists and join files, which part of speech an entry counts as and which listed forms are the word's, how its
+  definitions and labels are read, and its word family. Anything else is not covered and needs a design first. German is the
+  example of a language with words from definitions alone. It brings:
   - its rules on the page, a `WordRules` in `src/quizzes/word/word-rules.<id>.ts`, in `WORD_RULES` (word-rules.ts; a test asks
-    for them for every provided pool): the particles that end a reflexive verb's dictionary form, if it has any. The joins take them from there;
+    for them for every provided pool): the particles that end a reflexive verb's dictionary form, if it has any, or the
+    pronoun that stands before it (`pronoun`), if the word's meanings say whether they are reflexive. The joins take them
+    from there;
   - its joins, `definitionsJoin` and, if it has the quiz, `sentencesJoin` (`join.ts` of each quiz) with its join files, in
     `JOINS`, and their checks, `definitionsCheck` and `sentencesCheck`, in `JOIN_CHECKS` (see *A joined dataset*);
   - what the command and `check-data` need, a `WordLanguage` in `scripts/words/<id>.ts` (language.ts says what each part
-    is), in `WORD_LANGUAGES` (languages.ts): its npm script, lists and exports, how its entries, definitions and labels
-    are read (`EntryRules`, wiktionary.ts, over the same rules: `wordRulesOf`), and its joins. One without aspect partners leaves out `aspectPartners`, and its words have an empty list of
-    them; one with only words from definitions leaves out `sentences`;
+    is), in `WORD_LANGUAGES` (languages.ts): its npm script, lists and exports, the list whose particles count as adverbs
+    (`particles`), how its entries, definitions and labels are read (`EntryRules`, wiktionary.ts, over the same rules:
+    `wordRulesOf`), and its joins. One without aspect partners leaves out `aspectPartners`, and its words have an empty list
+    of them; one with only words from definitions leaves out `sentences`;
   - the npm script it names, `tsx scripts/make-word-quizzes.ts <id>`, and its lists: the vocabulary, the changes written by
     hand with all their keys and, for sentences, the crude and grim words.
 - **Data made from exports.** It is kept in join files, each named after its contents, which a joined dataset (below) reads.
@@ -1207,12 +1272,13 @@ prirucka's terms of reuse were reviewed in
   tied to one; the other quizzes' titles still name Czech.
 - **Menu.** A panel that slides in from the left over the page, and back out when it closes (at once where the system
   asks for less motion), as wide as the screen on a narrow one. From the top: *Language to
-  learn* (only once there are two), the quizzes of that language as tiles under the headings of their quiz groups, and
-  *Page language*, the EN / CZ switch. A tile of an unverified source has a small warning icon, the current one a
-  thicker frame, a ✓ and bold type, and where two sources provide the same quiz type, their tiles name the source.
-  Choosing a tile opens the quiz and closes the menu (the current one only closes it, and the round goes on); choosing a
-  language, of either kind, leaves it open. The choice is remembered in `localStorage` under `pool`; a remembered choice
-  that no longer exists falls back to the default (the first language, its first trusted source, that source's first quiz).
+  learn*, Czech or German (only once there are two), the quizzes of that language as tiles under the headings of their quiz
+  groups, and *Page language*, the EN / CZ switch. A tile of an unverified source has a small warning icon, the current one a
+  thicker frame, a ✓ and bold type, and where two sources provide the same quiz type, their tiles name the source. Choosing a
+  tile opens the quiz and closes the menu (the current one only closes it, and the round goes on); choosing a language, of
+  either kind, leaves it open. A learned language opens on its first source's first quiz. The choice is remembered in
+  `localStorage` under `pool`; a remembered choice that no longer exists falls back to the default (the first language, its
+  first source, a trusted one before the others, that source's first quiz).
 - **Info.** The quiz's name, what to do, and the typing shortcuts, with the notes the quiz adds to them (verbs: the
   reflexive particle; numerals: every accepted version counts).
 - **Unverified sources.** While a quiz of an unverified source is open, the header has a warning icon. It opens a notice
@@ -1649,27 +1715,40 @@ Every quiz type has the same one, and each section below says what it puts in it
 
 ### Words from definitions
 
+For Czech and for German, each a pool with scores and a filter of its own. What only one of them has is said where it matters.
+
 - A random word each round, never the same one twice in a row (unless there is only one). In place of the word the page
-  shows its clue: its meanings, numbered, in Wikislovník's order, with the censored parts as `___`. The first five are
+  shows its clue: its meanings, numbered, in the source's order, with the censored parts as `___`. The first five are
   shown, the rest behind "Show all". One that is out of use has a small mark after it, before the check too, that says
   what it is, in the UI language (*archaic*, *archaické*). Nothing else is said about the word: no part of speech, gender, aspect, first
   letter or length, and the grammar note some meanings begin with is left out.
+- **References.** `[2]` in a German meaning is the number that the meaning it refers to has in the list on the page, also after
+  the filter, "Show all" or the check has changed the list. One to a meaning that is behind "Show all" has the number it has
+  there. A reference is left out if its meaning is not in the list at all, or if another meaning on the page has its number.
 - Type the word in one field; the matching rules, the letter tiles and the typing shortcuts work as for
-  verbs. A reflexive verb is typed with its particle (`bát se`). Enter or Check checks it.
+  verbs. Capitals are ignored, so `essen` is right for `Essen` too, and the page shows the correct spelling after the check. A
+  Czech reflexive verb is typed with its particle (`bát se`). A German one is asked by its plain infinitive: `freuen` is right,
+  and so is `sich freuen` if any of the word's meanings is reflexive, ticked or not. Enter or Check checks it.
+- **German letters:** the tiles are `ä ö ü ß`, and `'` after `a`, `o`, `u` or `s` gives `ä`, `ö`, `ü` or `ß` (`S'` gives `ẞ`).
+  `ae` and `ss` are wrong.
 - **Near answers** are not scored and leave the round open, as many times as needed. The field turns amber and a line
   under it says what is close, with the word typed. A word that is several of these gets the first reply that fits, in
   this order, and the right word is right whatever else it is:
-  1. a reflexive verb without its particle (`bát`): right verb, but the particle is missing;
-  2. the verb's aspect partner: right verb, other aspect;
-  3. another form of the word (`myši`), a reflexive verb's with or without its particle (`bojím se`, `bojím`): right
-     word, but the dictionary form is wanted;
+  1. a Czech reflexive verb without its particle (`bát`): right verb, but the particle is missing;
+  2. a Czech verb's aspect partner: right verb, other aspect;
+  3. another form of the word (`myši`, `Erwachsene` for `Erwachsener`), a Czech reflexive verb's with or without its particle
+     (`bojím se`, `bojím`): right word, but the dictionary form is wanted;
   4. a synonym: it fits too, but another word is meant.
+
+  A German diminutive (`Häuschen`), the other gender's noun (`Lehrer` for `Lehrerin`) and a Swiss spelling (`gross`) are no
+  forms of the word, so they are wrong, with no reply.
 - **There is one try.** Any other answer is wrong at once, and so is an empty field, which is the way to see the answer.
   After the check, right or wrong, the word is shown under the field, with a link to its entry on the right of the
   line. The meanings stay where they are, above the field: their blanks are filled in and their grammar notes added.
-  Those that were not on the page (after the fifth, or of a part of speech not ticked) are behind "Show all", so that
-  the field keeps its place, but for a line that a note or a filled-in blank may add; the line of "Show all" is there
-  without it too. Before the check neither the word nor the link is anywhere in the page.
+  A German meaning that is only reflexive then has the mark `sich`, and one that may be either `(sich)`; before the check it
+  would say that the word is a verb. Those that were not on the page (after the fifth, or of a part of speech not ticked) are
+  behind "Show all", so that the field keeps its place, but for a line that a note or a filled-in blank may add; the line of
+  "Show all" is there without it too. Before the check neither the word nor the link is anywhere in the page.
 - "Skip" gives another word, this one unanswered and not scored. After the check, Enter gives the next word, as "Next
   word" does, wherever in the exercise the focus is, except on the link.
 - **Filters.** The Filters button opens a dialog with four checkboxes: nouns, verbs, adjectives and adverbs, all ticked
@@ -1685,7 +1764,7 @@ Every quiz type has the same one, and each section below says what it puts in it
 
 ### Words from sentences
 
-Works as words from definitions, but for this:
+Czech only, so far. Works as words from definitions, but for this:
 
 - **The clue** is three of the word's example sentences, drawn at random each round, with every form of the word as `___`. A
   reflexive verb's particle stays in view. A sentence is not sorted by part of speech: with only nouns ticked, a word such as
@@ -1713,6 +1792,7 @@ are under the [MIT licence](LICENSE), **except** what is other people's:
 | Part | Whose it is | Licence |
 | --- | --- | --- |
 | [`data/cs/wiktionary/`](data/cs/wiktionary/LICENSE.md) | the authors of Wikislovník and the English Wiktionary | CC BY-SA 4.0, also for the data as changed here |
+| [`data/de/dewiktionary/`](data/de/dewiktionary/LICENSE.md) | the authors of the Deutsches Wiktionary | CC BY-SA 4.0, likewise |
 | [`data/cs/tatoeba/`](data/cs/tatoeba/LICENSE.md) | the members of Tatoeba, each named with the sentence | CC BY 2.0 FR |
 | the forms and genders in [`data/cs/prirucka/`](data/cs/prirucka/NOTICE.md) | taken from the Internetová jazyková příručka of ÚJČ AV ČR | **none**: ÚJČ has granted no licence, and this repo grants none for them |
 | [`scraper/sources/prirucka/fixtures/`](scraper/sources/prirucka/fixtures/NOTICE.md) | the same | **none**, likewise |
@@ -1720,6 +1800,7 @@ are under the [MIT licence](LICENSE), **except** what is other people's:
 | quotations in `docs/research/` | the sources named there | none given here |
 
 The lists in `lists/cs/vocabulary/` hold single words in their base forms, partly gathered from course material, none of
-whose text is here. The MIT licence covers the owner's own rights in them, and says nothing about anybody else's.
+whose text is here. Those in `lists/de/vocabulary/` were chosen by our own count of the words in Tatoeba's sentences, none of
+which is here either. The MIT licence covers the owner's own rights in them, and says nothing about anybody else's.
 
 The built site has parts of all of these, so it has a Licences page that says the same (see *Page behaviour in short*).

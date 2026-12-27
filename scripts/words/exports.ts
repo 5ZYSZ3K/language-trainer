@@ -68,9 +68,9 @@ async function dateOf(path: string): Promise<string | undefined> {
   }
 }
 
-/** Every line of an export of JSON lines, parsed. */
-export async function* readExport(path: string): AsyncGenerator<unknown> {
-  for await (const line of readLines(path)) yield JSON.parse(line)
+/** Every line of an export of JSON lines that `mayBeRead` lets through, parsed: a glance at the text of a line costs far less than reading it. */
+export async function* readExport(path: string, mayBeRead: (line: string) => boolean = () => true): AsyncGenerator<unknown> {
+  for await (const line of readLines(path)) if (mayBeRead(line)) yield JSON.parse(line)
 }
 
 /**

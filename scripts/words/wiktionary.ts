@@ -4,6 +4,7 @@ import { OUT_OF_USE, type OutOfUse } from '../../src/quizzes/word/out-of-use'
 import type { PartOfSpeech } from '../../src/quizzes/word/word-facts'
 import { withoutParticle, type WordRules } from '../../src/quizzes/word/word-rules'
 import type { Meaning } from '../../src/quizzes/word-from-definitions/items'
+import { pick } from './pick'
 
 /** A word that an entry lists, or one of its forms, with the export's tags; `raw_tags` are those it could not translate. */
 export interface Listed {
@@ -16,11 +17,17 @@ export interface ExportEntry {
   readonly word: string
   readonly lang_code: string
   readonly pos: string
-  readonly senses?: readonly (Listed & { readonly glosses?: readonly string[]; readonly form_of?: readonly { readonly word: string }[] })[]
+  /** `sense_index` is the number that the source gives a meaning, or a part of one (`3a`), where it writes any. */
+  readonly senses?: readonly (Listed & { readonly glosses?: readonly string[]; readonly form_of?: readonly { readonly word: string }[]; readonly sense_index?: string })[]
   readonly forms?: readonly (Listed & { readonly form: string })[]
   readonly related?: readonly (Listed & { readonly word: string })[]
-  readonly synonyms?: readonly (Listed & { readonly word: string })[]
+  readonly synonyms?: readonly (Listed & { readonly word: string; readonly sense_index?: string })[]
+  /** Not the export's: the listed forms that `adapt` found to be other words than this one, and so no synonyms of it either (`Kätzchen` for `Katze`). */
+  readonly otherWords?: readonly string[]
 }
+
+/** One of an entry's senses. */
+export type Sense = NonNullable<ExportEntry['senses']>[number]
 
 /** How the entries of a learned language's words are read, where it depends on the language that they are of and are written in. */
 export interface EntryRules extends WordRules {
@@ -29,14 +36,15 @@ export interface EntryRules extends WordRules {
   /**
    * An entry as the word quizzes are to read it, where the export's own way does not fit the language: with the part of
    * speech it counts as (`pos`, by the names the export has for those the quizzes ask) and without the listed forms that are
-   * no forms of the word at all. Without it every entry is read as it is.
+   * no forms of the word at all, of which `otherWords` are to be no synonyms either. Without it every entry is read as it is.
    */
   adapt?(entry: ExportEntry): ExportEntry
   /** The address of the page of a word's entry. */
   entryUrl(word: string): string
   /**
    * What the senses of `entry` mean, in their order, each with its text as the quiz shows it; one that says nothing is left
-   * out. `forms` are those of the word, in lower case.
+   * out. `forms` are those of the word, in lower case. An entry knows nothing of the word's others, so `[2]` in a text
+   * refers to the second of the meanings returned here; who puts the entries together counts on from there.
    */
   meaningsIn(entry: ExportEntry, forms: ReadonlySet<string>): Omit<Meaning, 'partOfSpeech'>[]
   /**
@@ -54,10 +62,17 @@ export interface EntryRules extends WordRules {
 export const entryOf = (value: unknown, code: string): ExportEntry | undefined =>
   isRecord(value) && value.lang_code === code && typeof value.word === 'string' ? (value as unknown as ExportEntry) : undefined
 
+/** Whether a line of an export, not yet parsed, may be an entry of the language with this code. */
+export const mayHaveCode = (line: string, code: string): boolean => line.includes(`"lang_code": "${code}"`) || line.includes(`"lang_code":"${code}"`)
+
 const PART_OF_SPEECH: Readonly<Record<string, PartOfSpeech>> = { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb' }
 
 /** The word quizzes' part of speech of an entry, or undefined if it has another one. */
 export const partOfSpeech = ({ pos }: ExportEntry): PartOfSpeech | undefined => PART_OF_SPEECH[pos]
+
+/** The words that a sense says this is a form of, by the export or by its definition; undefined if it means anything else. */
+export const wordsOfForm = ({ form_of = [], glosses = [] }: Sense, inflectionOf: EntryRules['inflectionOf']): string[] | undefined =>
+  form_of.length > 0 ? form_of.map(({ word }) => word) : inflectionOf(glosses.join(' ').trim())
 
 /** Entries that list phrases with the word, or say what it stands for or what it sounds like, though the export tags them as forms. */
 const NEVER_A_FORM = new Set(['phrase', 'proverb', 'abbrev', 'prefix', 'suffix', 'intj'])
@@ -67,7 +82,7 @@ const NEVER_A_FORM = new Set(['phrase', 'proverb', 'abbrev', 'prefix', 'suffix',
  * other meaning, or with none, is a word of its own: undefined. Phrases that have the word are none of them.
  */
 export function formOnlyOf({ pos, senses = [] }: ExportEntry, rules: EntryRules): string[] | undefined {
-  const named = senses.map(({ form_of = [], glosses = [] }) => (form_of.length > 0 ? form_of.map(({ word }) => word) : rules.inflectionOf(glosses.join(' ').trim())))
+  const named = senses.map((sense) => wordsOfForm(sense, rules.inflectionOf))
   if (named.length === 0 || named.includes(undefined)) return undefined
   if (NEVER_A_FORM.has(pos)) return []
   return [...new Set(named.flatMap((words) => words!.flatMap((word) => wordsNamed(word, rules))))].filter((word) => !withoutParticle(word, rules).includes(' '))
@@ -94,7 +109,7 @@ export const isOutOfUse = (listed: Listed, rules: EntryRules): boolean => rules.
 
 /**
  * The words that a field of an export names: `kameni / kamenu` names two, and one may stand for several (see `spellingsOf`).
- * Footnote marks are taken off, and what is no word (a sign, an abbreviation, a note, half a word such as `staro-`) is left out.
+ * The signs of a note (`*`, `^`, `†`) are taken off, and what is no word (a sign, an abbreviation, a note, half a word such as `staro-`) is left out.
  */
 export function wordsNamed(text: string, rules: EntryRules): string[] {
   return text
@@ -129,29 +144,55 @@ export interface Dictionary {
   relatedTo(word: string): readonly string[]
 }
 
-export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules): Dictionary {
+export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules, particles?: ReadonlySet<string>): Dictionary {
+  const { add, dictionary } = openDictionary(rules, particles)
+  for (const entry of entries) add(entry)
+  return dictionary
+}
+
+/** An entry with the parts that the word quizzes read. The rest, its examples above all, would take a lot of memory. */
+const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, otherWords }: ExportEntry): ExportEntry => ({
+  word,
+  lang_code,
+  pos,
+  ...(senses && { senses: senses.map((sense) => pick(sense, ['glosses', 'form_of', 'sense_index', 'tags', 'raw_tags'])) }),
+  ...(forms && { forms: forms.map((form) => pick(form, ['form', 'tags', 'raw_tags'])) }),
+  ...(related && { related: related.map((other) => pick(other, ['word'])) }),
+  ...(synonyms && { synonyms: synonyms.map((other) => pick(other, ['word', 'sense_index'])) }),
+  ...(otherWords && { otherWords }),
+})
+
+/**
+ * A dictionary that takes its entries one by one, for an export with more of them than fit into memory as they are: it
+ * keeps each as its language reads it (see `adapt`). It is complete once all are added.
+ * `particles` are the words whose entry as a particle counts as one of an adverb.
+ */
+export function openDictionary(rules: EntryRules, particles: ReadonlySet<string> = new Set()): { add(entry: ExportEntry): void; readonly dictionary: Dictionary } {
   const bySpelling = new Map<string, ExportEntry[]>()
   const related = new Map<string, Set<string>>()
-  const add = <Value>(map: Map<string, Set<Value>>, key: string, value: Value) => void (map.get(key)?.add(value) ?? map.set(key, new Set([value])))
+  const addTo = <Value>(map: Map<string, Set<Value>>, key: string, value: Value) => void (map.get(key)?.add(value) ?? map.set(key, new Set([value])))
 
-  for (const listed of entries) {
-    const entry = rules.adapt?.(listed) ?? listed
+  const add = (listed: ExportEntry) => {
+    const counted = listed.pos === 'particle' && particles.has(listed.word) ? { ...listed, pos: 'adv' } : listed
+    const entry = readParts(rules.adapt?.(counted) ?? counted)
     const same = bySpelling.get(entry.word)
     if (same) same.push(entry)
     else bySpelling.set(entry.word, [entry])
-    if (partOfSpeech(entry) === undefined) continue
+    if (partOfSpeech(entry) === undefined) return
     for (const { word } of entry.related ?? []) {
       if (!isOneWord(withoutParticle(word, rules))) continue
-      add(related, entry.word, word)
-      add(related, word, entry.word)
+      addTo(related, entry.word, word)
+      addTo(related, word, entry.word)
     }
   }
 
   const known = new Map<string, ReadonlySet<string>>()
   const entriesOf = (word: string) => bySpelling.get(word) ?? []
-  return {
+  const dictionary: Dictionary = {
     rules,
-    words: [...bySpelling.keys()],
+    get words() {
+      return [...bySpelling.keys()]
+    },
     entriesOf,
     relatedTo: (word) => [...(related.get(word) ?? [])],
     formsOf(word) {
@@ -160,6 +201,7 @@ export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules):
       return found
     },
   }
+  return { add, dictionary }
 }
 
 const isOneWord = (word: string): boolean => /^\p{L}[\p{L}\p{M}]+$/u.test(word)

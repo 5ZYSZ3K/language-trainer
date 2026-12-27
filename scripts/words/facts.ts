@@ -19,13 +19,14 @@ export function factsOf(word: string, { dictionary, aspectPartnersOf, addedSynon
   const entries = readEntriesOf(word, dictionary)
   const others = (list: readonly string[]) => [...new Set(list)].filter((other) => other !== word)
   const forms = inflectedForms(word, entries, rules)
+  const otherWords = new Set(entries.flatMap((entry) => entry.otherWords ?? []))
   return {
     prompt: word,
     sourceUrl: rules.entryUrl(word),
     partsOfSpeech: PARTS_OF_SPEECH.filter((part) => entries.some((entry) => partOfSpeech(entry) === part)),
     forms,
     furtherForms: ownForms(word, dictionary.entriesOf(word), rules).filter((form) => !forms.includes(form)),
-    synonyms: others([...entries.flatMap((entry) => [...synonymsIn(entry, dictionary), ...variantsIn(entry, rules)]), ...addedSynonyms]),
+    synonyms: others([...entries.flatMap((entry) => [...synonymsIn(entry, dictionary).filter((synonym) => !otherWords.has(synonym)), ...variantsIn(entry, rules)]), ...addedSynonyms]),
     aspectPartners: others(aspectPartnersOf(word)),
   }
 }

@@ -4,6 +4,7 @@ import { uiTexts } from '../../ui'
 import { QUIZ_TYPES } from '../index'
 import { OUT_OF_USE } from '../word/out-of-use'
 import { wordFromDefinitions, wordFromDefinitionsContract } from './index'
+import { REFLEXIVE } from './items'
 
 describe('wordFromDefinitions', () => {
   it('has the permanent id word-from-definitions, which names its data file and its scores', () => {
@@ -45,6 +46,13 @@ describe('the texts of wordFromDefinitions', () => {
       expect(new Set(OUT_OF_USE.map((kind) => texts[language][`out-of-use.${kind}`])).size, language).toBe(OUT_OF_USE.length)
     }
     expect(texts.en['out-of-use.archaic']).toBe('archaic')
+  })
+
+  it('say of each mark of a reflexive meaning what it stands for, in both UI languages', () => {
+    expect(UI_LANGUAGES.map((language) => REFLEXIVE.map((kind) => texts[language][`reflexive.${kind}`]))).toEqual([
+      ['only reflexive', 'reflexive or not'],
+      ['jen zvratné', 'zvratné i nezvratné'],
+    ])
   })
 
   it('do not reuse a key of the shared type-in texts, which the area is filled in together with', () => {

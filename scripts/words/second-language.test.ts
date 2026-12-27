@@ -28,10 +28,9 @@ const definitionsOnly: WordLanguage = {
   entries: {
     ...madeUpRules,
     code: 'qq',
-    // Its particles count as adverbs, and a diminutive, or a form with `eks-`, is no form of the word.
+    // A diminutive, or a form with `eks-`, is no form of the word.
     adapt: (entry) => ({
       ...entry,
-      pos: entry.pos === 'particle' ? 'adv' : entry.pos,
       forms: entry.forms?.filter(({ form, tags = [] }) => !tags.includes('diminutive') && !form.startsWith('eks-')),
     }),
     entryUrl: (word) => `https://words.test/${word.replace(' ', '_')}`,
@@ -44,6 +43,7 @@ const definitionsOnly: WordLanguage = {
     spellingsOf: (text) => [text],
     outOfUseOf: outOfUseBy({ archaic: /^malnova$/ }),
   },
+  particles: 'qq/vocabulary/words.txt',
   definitions: definitionsJoin({ language: 'qq', source: 'made-up', facts, definitions: file('definitions') }, madeUpRules),
 }
 
@@ -60,6 +60,7 @@ const withSentences: WordLanguage = {
 
 const entries = [
   { word: 'lomi ka', lang_code: 'qq', pos: 'verb', senses: [{ glosses: ['lomi ion en du partojn'] }, { glosses: ['malaperi de tie'], raw_tags: ['malnova'] }], forms: [{ form: 'lomas ka' }, { form: 'lometi', tags: ['diminutive'] }, { form: 'eks-lomu' }, { form: 'lomis ka', tags: ['archaic'] }], synonyms: [{ word: 'rompi ka' }] },
+  { word: 'lomi ka', lang_code: 'qq', pos: 'particle', senses: [{ glosses: ['[1] kiel partiklo'] }] },
   { word: 'lomi ka', lang_code: 'cs', pos: 'noun', senses: [{ glosses: ['alia lingvo'] }] },
   { word: 'rompi ka', lang_code: 'qq', pos: 'verb', forms: [{ form: 'rompas ka' }] },
   { word: 'tre', lang_code: 'qq', pos: 'particle', senses: [{ glosses: ['en alta grado'] }] },
@@ -79,7 +80,7 @@ describe('a second learned language', () => {
     root = await mkdtemp(join(tmpdir(), 'second-language-'))
     await put('lists/qq/vocabulary/words.txt', 'lomi ka, tre, manko')
     await put('lists/qq/vocabulary/changes.json', JSON.stringify(NO_CHANGES))
-    await put('exports/qq-entries.jsonl', entries.map((entry) => JSON.stringify(entry)).join('\n'))
+    await put('exports/qq-entries.jsonl', entries.map((entry, i) => (i % 2 ? JSON.stringify(entry) : JSON.stringify(entry).replaceAll('":', '": '))).join('\n'))
   })
   afterEach(() => rm(root, { recursive: true }))
 
@@ -106,11 +107,11 @@ describe('a second learned language', () => {
     expect(await readFile(join(root, 'review.md'), 'utf8')).not.toContain('sentences')
     expect((await readdir(join(root, 'data/qq/made-up'))).sort()).toEqual(['definitions.json', 'word-facts.json'])
     expect(await itemsOf('made-up/word-facts.json')).toEqual([
-      { prompt: 'lomi ka', sourceUrl: 'https://words.test/lomi_ka', partsOfSpeech: ['verb'], forms: ['lomas'], furtherForms: ['lomis'], synonyms: ['rompi ka'], aspectPartners: [] },
+      { prompt: 'lomi ka', sourceUrl: 'https://words.test/lomi_ka', partsOfSpeech: ['verb', 'adverb'], forms: ['lomas'], furtherForms: ['lomis'], synonyms: ['rompi ka'], aspectPartners: [] },
       { prompt: 'tre', sourceUrl: 'https://words.test/tre', partsOfSpeech: ['adverb'], forms: [], furtherForms: [], synonyms: [], aspectPartners: [] },
     ])
     expect(await itemsOf('made-up/definitions.json')).toEqual([
-      { prompt: 'lomi ka', meanings: [{ partOfSpeech: 'verb', text: 'lomi ion en du partojn' }, { partOfSpeech: 'verb', text: 'malaperi de tie', outOfUse: ['archaic'] }] },
+      { prompt: 'lomi ka', meanings: [{ partOfSpeech: 'verb', text: 'lomi ion en du partojn' }, { partOfSpeech: 'verb', text: 'malaperi de tie', outOfUse: ['archaic'] }, { partOfSpeech: 'adverb', text: '[3] kiel partiklo' }] },
       { prompt: 'tre', meanings: [{ partOfSpeech: 'adverb', text: 'en alta grado' }] },
     ])
     expect(await check(definitionsOnly)).toEqual([])

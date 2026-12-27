@@ -1,5 +1,6 @@
 import { czechAdjectivesWithNouns, czechDemonstrativesWithNouns, czechPersonalPronouns, czechPossessivesWithNouns } from '../quizzes/sentence/joins.cs'
 import { czechWordsFromDefinitions } from '../quizzes/word-from-definitions/join.cs'
+import { germanWordsFromDefinitions } from '../quizzes/word-from-definitions/join.de'
 import { czechWordsFromSentences } from '../quizzes/word-from-sentences/join.cs'
 import type { Join } from './join'
 
@@ -11,4 +12,5 @@ export const JOINS: readonly Join[] = [
   czechPossessivesWithNouns,
   czechWordsFromDefinitions,
   czechWordsFromSentences,
+  germanWordsFromDefinitions,
 ]

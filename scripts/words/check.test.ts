@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { changesMark, type WordChanges } from './changes'
-import { WORD_CHECKS } from './check'
+import { wordCheckOf } from './check'
+import { czechWordLanguage } from './cs'
 import { NO_CHANGES } from './test-support'
 
 const CHANGES: WordChanges = {
@@ -49,7 +50,7 @@ function check({ data, changes = CHANGES, made = {} }: Given = {}) {
   }
   const files = Object.entries({ ...DATA, ...data }).filter(([, items]) => items !== undefined)
   const texts = files.map(([path, items]) => [path, JSON.stringify({ items, changes: path in made ? made[path] && changesMark(made[path]) : changesMark(changes) })])
-  return WORD_CHECKS.flatMap((entry) => entry.check({ data: Object.fromEntries(texts) as Record<string, string>, lists }))
+  return wordCheckOf(czechWordLanguage).check({ data: Object.fromEntries(texts) as Record<string, string>, lists })
 }
 
 describe('the check of the word quizzes', () => {
@@ -103,8 +104,7 @@ describe('the check of the word quizzes', () => {
   })
 
   it('reports a file written by hand that is missing or cannot be read', () => {
-    const [{ check: run }] = WORD_CHECKS as [(typeof WORD_CHECKS)[number]]
-    expect(run({ data: {}, lists: {} })).toHaveLength(6)
+    expect(wordCheckOf(czechWordLanguage).check({ data: {}, lists: {} })).toHaveLength(6)
     expect(check({ changes: { ...CHANGES, synonyms: undefined as never }, made: Object.fromEntries(Object.keys(DATA).map((path) => [path, CHANGES])) })).toEqual([`${FILE}: synonyms must be a list, empty if there is nothing in it`])
   })
 })

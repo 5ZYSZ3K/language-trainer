@@ -1,15 +1,15 @@
 # Language trainer
 
-A backendless website for practising how words inflect in a foreign language: a quiz shows a word (or a number), the
-learner types its forms and checks them. Today everything is Czech; the data is scraped ahead of time and shipped
-with the page.
+A backendless website for practising the words of a foreign language and how they inflect: a quiz shows a word, a number, a
+sentence or a clue, the learner types what it asks for and checks it. Today the languages are Czech and, for words from
+definitions alone, German; the data is made ahead of time and shipped with the page.
 
 ## Language
 
 ### What is practised
 
 **Language**:
-The language being learned (Czech today). It defines the special characters and the typing shortcuts. Say *learned
+The language being learned (Czech or German today). It defines the special characters and the typing shortcuts. Say *learned
 language* wherever it could be mistaken for the UI language.
 _Avoid_: target language, locale
 
@@ -31,8 +31,8 @@ The quiz types that practise the same kind of thing, shown together in the page'
 _Avoid_: category (that is a noun's), section
 
 **Source**:
-Where data comes from: the Internetová jazyková příručka, Wikislovník (the Czech Wiktionary), Tatoeba, or the site's own
-rules. Every source has a trust level. Its id is permanent: a source that is removed, such as `handouts`, leaves its id
+Where data comes from: the Internetová jazyková příručka, Wikislovník (the Czech Wiktionary), the Deutsches Wiktionary (the
+German one), Tatoeba, or the site's own rules. Every source has a trust level. Its id is permanent: a source that is removed, such as `handouts`, leaves its id
 unused for good.
 _Avoid_: provider, dictionary
 
@@ -76,7 +76,7 @@ _Avoid_: merge, generate
 **Join file**:
 A data file that only joins read, one or several, so it is no dataset and no pool has it. It holds something a source
 says, once, is named after its contents and is kept under that source: the example sentences under Tatoeba, the words'
-facts and their meanings under Wikislovník.
+facts and their meanings under the Wiktionary of their language.
 _Avoid_: partial dataset, side file (that is source material's)
 
 ### A round
@@ -140,8 +140,8 @@ Opening one particular item by typing its prompt, instead of waiting for it to c
 matched by the matching rules.
 
 **Typing shortcut**:
-A key sequence that the page turns into a special character of the learned language as it is typed (`'` after a vowel
-gives `á`).
+A key sequence that the page turns into a special character of the learned language as it is typed: `'` after `a` gives `á`
+in Czech and `ä` in German.
 
 **Meter**:
 One score counter of a quiz type, e.g. forms correct of forms checked, or words fully correct of words completed.
@@ -176,6 +176,8 @@ Czech `se` or `si`. It is part of a verb's prompt and part of every form the lea
 **Reflexive pronoun**:
 German `sich`, which changes with the person (`mich`, `dich`, `uns`). It is not part of a verb's prompt: `freuen` is one item
 with its reflexive meanings and its others, and `sich freuen` is as right as `freuen` if any of its meanings is reflexive.
+Once a round is checked, a meaning in which the verb is always reflexive has the mark `sich`, and one in which it may be
+either has `(sich)`.
 _Avoid_: reflexive particle (that is Czech's)
 
 **Case**:
@@ -348,13 +350,13 @@ is one spelling, whatever its parts of speech (`kout` is a noun and a verb). Cap
 _Avoid_: vocabulary quiz, sentence quiz (that is built around a governing verb)
 
 **Facts**:
-What every word quiz knows of a word, whatever its clue is: its parts of speech, its forms, its further forms, its synonyms and aspect
-partners, and the address of its entry. They are Wikislovník's, but for the aspect partners, which are the English
-Wiktionary's, and the synonyms added by hand. A word's meanings and example sentences are not among them.
+What every word quiz knows of a word, whatever its clue is: its parts of speech, its forms, its further forms, its synonyms
+and aspect partners, and the address of its entry. They are from the Wiktionary of the learned language, but for the aspect
+partners, which are the English Wiktionary's, and the synonyms added by hand. A German word has no aspect partners. A word's meanings and example sentences are not among them.
 _Avoid_: word data, information
 
 **Further forms**:
-The forms of a word that Wikislovník lists but that are no usual form of it: a variant of its dictionary form (`veliký`
+The forms of a word that its source lists but that are no usual form of it: a variant of its dictionary form (`veliký`
 for `velký`), a form that is out of use, or one it has only as another part of speech. In a definition they are censored
 as its other forms are; no near answer goes by them.
 _Avoid_: variants (those are a cell's), other forms
@@ -364,8 +366,14 @@ What a round of a word quiz shows in place of the word: its meanings, or three o
 _Avoid_: hint, prompt
 
 **Meaning**:
-One numbered sense of a word in Wikislovník, with its part of speech and the text of its definition.
+One numbered sense of a word in its source, with its part of speech and the text of its definition.
 _Avoid_: sense, definition (that is the meaning's text)
+
+**Reference**:
+A number in brackets in a German meaning, which stands for another meaning of the same word: `[2]` in `Haus`. It is
+the number that meaning has in the list on the page, not in the source. A raised number that belongs to a word of the
+source's text (`Filme^([3])`) is none: it means a meaning of that word.
+_Avoid_: footnote (that leads to an article), link
 
 **Out of use**:
 Said of a meaning or a form that its source marks as obsolete, archaic, dated, rare, dialectal or regional. The page shows
@@ -382,7 +390,7 @@ who is always credited.
 _Avoid_: sentence (on its own; that is what a sentence quiz shows)
 
 **Word family**:
-The words that show the answer's root: its own forms, the words Wikislovník relates to it with their forms, and
+The words that show the answer's root: its own forms, the words its source relates to it with their forms, and
 words with the same stem (`zub`, `zuby` and `zubní` for `zubař`).
 _Avoid_: related words, stem (that is only one of the tests)
 
@@ -462,7 +470,7 @@ _Avoid_: notes file, metadata file
 **Footnote**:
 A marker in an entry that leads to one of the source's grammar articles, by the article's global id: the same id is
 the same article on every entry.
-_Avoid_: reference, link
+_Avoid_: reference (that is a meaning's), link
 
 **Article**:
 One of the source's grammar articles, which a footnote leads to. It is known by its global id, the same on every

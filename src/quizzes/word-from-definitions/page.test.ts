@@ -1,18 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import type { PartOfSpeech } from '../word/word-facts'
+import type { WordRules } from '../word/word-rules'
 import { czechWordRules } from '../word/word-rules.cs'
+import { germanWordRules } from '../word/word-rules.de'
 import type { DefinedWord } from './items'
 import { DefinitionsPage } from './page'
-import { hlava, kout, maminka } from './test-support'
+import { bau, freuen, hlava, kout, maminka } from './test-support'
 
 /** A page over `items`, started, on the first word the filter lets through. */
-function pageOf(items: readonly DefinedWord[], ...ticked: PartOfSpeech[]) {
+const pageOf = (items: readonly DefinedWord[], ...ticked: PartOfSpeech[]) => pageBy(czechWordRules, items, ticked)
+const germanPageOf = (items: readonly DefinedWord[], ...ticked: PartOfSpeech[]) => pageBy(germanWordRules, items, ticked)
+
+function pageBy(rules: WordRules, items: readonly DefinedWord[], ticked: readonly PartOfSpeech[]) {
   const page = new DefinitionsPage({
     items,
     settings: { get: () => (ticked.length > 0 ? { partsOfSpeech: ticked } : undefined), set: () => {} },
     record: () => {},
     random: () => 0,
-    rules: czechWordRules,
+    rules,
   })
   page.start()
   return page
@@ -109,5 +114,64 @@ describe('the check', () => {
     expect(page).toMatchObject({ meaningCount: 3, hasMore: true })
     page.toggleAll()
     expect(textsOf(page)).toEqual(['místo, kde se stýkají dvě stěny', 'tvarovat žhavý kov kováním', 'odlehlá krajina'])
+  })
+})
+
+describe('the references between meanings', () => {
+  it('have the numbers of the list on the page, and one to a meaning not in it is removed', () => {
+    expect(textsOf(germanPageOf([bau], 'noun'))).toEqual([
+      'Ergebnis von, ein ___ wie [2]',
+      'Teil des unter [1] beschriebenen ___',
+      'Höhle eines Tiers',
+      'Gegenstück zu [6]',
+      'Haft in der Kaserne',
+    ])
+  })
+
+  it('to a meaning behind "Show all" keep the number it has there', () => {
+    const page = germanPageOf([bau])
+    expect(textsOf(page)).toContain('Gegenstück zu [7]')
+    page.toggleAll()
+    expect(textsOf(page)).toContain('Gegenstück zu [7]')
+    expect(textsOf(page)).toContain('Art, wie [2] gemacht ist')
+  })
+
+  it('follow the list after the check, which has the meanings of every part of speech behind "Show all"', () => {
+    const page = germanPageOf([bau], 'noun')
+    page.check('Bau')
+    // [1] would be read as the first meaning on the page, not as the verb's behind "Show all".
+    expect(textsOf(page).slice(0, 4)).toEqual(['Ergebnis von, ein Bau wie [2]', 'Teil des unter [1] beschriebenen Baus', 'Höhle eines Tiers', 'Gegenstück zu [7]'])
+    page.toggleAll()
+    expect(textsOf(page)).toEqual(bau.meanings.map(({ text }) => text))
+  })
+})
+
+describe('a reflexive verb whose pronoun stands before it', () => {
+  const checked = (typed: string, word = freuen, ...ticked: PartOfSpeech[]) => {
+    const page = germanPageOf([word], ...ticked)
+    page.check(typed)
+    return page.near?.kind ?? page.state
+  }
+
+  it('is right with its pronoun and without it', () => {
+    expect(['freuen', 'sich freuen', ' Sich  Freuen'].map((typed) => checked(typed))).toEqual(['correct', 'correct', 'correct'])
+    expect(['mich freuen', 'freuen sich', 'sich'].map((typed) => checked(typed))).toEqual(['wrong', 'wrong', 'wrong'])
+    expect(checked('freut')).toBe('other-form')
+  })
+
+  it('is right with its pronoun if only a meaning that is not ticked is reflexive', () => {
+    const both: DefinedWord = { ...freuen, partsOfSpeech: ['noun', 'verb'], meanings: [{ partOfSpeech: 'noun', text: 'das Lachen' }, ...freuen.meanings] }
+    expect(checked('sich freuen', both, 'noun')).toBe('correct')
+  })
+
+  it('is wrong with the pronoun, with no reply, if no meaning is reflexive', () => {
+    expect(checked('sich freuen', { ...freuen, meanings: freuen.meanings.slice(2) })).toBe('wrong')
+  })
+
+  it('has its reflexive meanings marked only after the check, since the mark says that it is a verb', () => {
+    const page = germanPageOf([freuen])
+    expect(page.meanings.map(({ reflexive }) => reflexive)).toEqual([undefined, undefined, undefined])
+    page.check('freuen')
+    expect(page.meanings.map(({ reflexive }) => reflexive)).toEqual([{ kind: 'only', mark: 'sich' }, { kind: 'optional', mark: '(sich)' }, undefined])
   })
 })

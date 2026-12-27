@@ -9,7 +9,7 @@ export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number]
  * answers. One spelling is one word, with the facts of all its parts of speech together.
  */
 export interface WordFacts {
-  /** The dictionary form, with its particle if it is a reflexive verb (`bát se`). */
+  /** The dictionary form, with its particle if it is a reflexive verb whose language has one (`bát se`, but `freuen`). */
   prompt: string
   /** The page of the word's entry. A credit needs it, and it gives the answer away. */
   sourceUrl: string

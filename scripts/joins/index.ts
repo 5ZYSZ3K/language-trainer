@@ -1,4 +1,5 @@
 import { czechWordsFromDefinitions } from '../../src/quizzes/word-from-definitions/join.cs'
+import { germanWordsFromDefinitions } from '../../src/quizzes/word-from-definitions/join.de'
 import { czechWordsFromSentences } from '../../src/quizzes/word-from-sentences/join.cs'
 import { czechAdjectivesCheck } from './adjective-noun-declension'
 import type { JoinCheck } from './check'
@@ -16,4 +17,5 @@ export const JOIN_CHECKS: readonly JoinCheck[] = [
   czechPossessivesCheck,
   definitionsCheck(czechWordsFromDefinitions),
   sentencesCheck(czechWordsFromSentences),
+  definitionsCheck(germanWordsFromDefinitions),
 ]
