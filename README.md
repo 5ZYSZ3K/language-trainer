@@ -1144,14 +1144,18 @@ příručka's two datasets, named after their quizzes, are an exception and not 
 - **A learned language.** (It shows up in the menu once a source provides something for it.) Add
   `src/languages/<id>.ts` (characters, shortcuts, names) and register it in `src/languages/index.ts`. Quiz types are unaffected; datasets for it live under `data/<id>/`, lists under
   `lists/<id>/`.
-- **The word quizzes of another learned language.** Nothing Czech and nothing shared changes but the registries:
+- **The word quizzes of another learned language.** Nothing Czech changes, and of the shared code only the
+  registries, for a language that differs in what these cover: particles written after the verb, its exports, lists and join
+  files, which part of speech an entry counts as and which listed forms are the word's, how its definitions and labels are
+  read, and its word family. Anything else is not covered and needs a design first, such as a pronoun before the verb
+  (German `sich freuen`), which also needs new data in the items (#77). It brings:
   - its rules on the page, a `WordRules` in `src/quizzes/word/word-rules.<id>.ts`, in `WORD_RULES` (word-rules.ts; a test asks
-    for them for every provided pool): the particles that end a reflexive verb's dictionary form, if it has any;
+    for them for every provided pool): the particles that end a reflexive verb's dictionary form, if it has any. The joins take them from there;
   - its joins, `definitionsJoin` and, if it has the quiz, `sentencesJoin` (`join.ts` of each quiz) with its join files, in
     `JOINS`, and their checks, `definitionsCheck` and `sentencesCheck`, in `JOIN_CHECKS` (see *A joined dataset*);
   - what the command and `check-data` need, a `WordLanguage` in `scripts/words/<id>.ts` (language.ts says what each part
     is), in `WORD_LANGUAGES` (languages.ts): its npm script, lists and exports, how its entries, definitions and labels
-    are read, and its joins. One without aspect partners leaves out `aspectPartners`, and its words have an empty list of
+    are read (`EntryRules`, wiktionary.ts, over the same rules: `wordRulesOf`), and its joins. One without aspect partners leaves out `aspectPartners`, and its words have an empty list of
     them; one with only words from definitions leaves out `sentences`;
   - the npm script it names, `tsx scripts/make-word-quizzes.ts <id>`, and its lists: the vocabulary, the changes written by
     hand with all their keys and, for sentences, the crude and grim words.
@@ -1199,6 +1203,8 @@ prirucka's terms of reuse were reviewed in
 - **Header.** One row at every width, in line with the page's one column (800 px of content at most): the menu's button
   on the left; on the right the place of the warning, the info and the main meter. The place of the warning is kept when
   it is empty. No title is shown: the quiz type's `title` is the document's, and a heading for screen readers only.
+  A word quiz's names no learned language (*Word trainer: definitions*, *Trénink slov: definice*), since a quiz type is not
+  tied to one; the other quizzes' titles still name Czech.
 - **Menu.** A panel that slides in from the left over the page, and back out when it closes (at once where the system
   asks for less motion), as wide as the screen on a narrow one. From the top: *Language to
   learn* (only once there are two), the quizzes of that language as tiles under the headings of their quiz groups, and

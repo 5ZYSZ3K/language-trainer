@@ -29,7 +29,9 @@ export function wordFamily(answer: string, dictionary: Dictionary): (word: strin
     if (own.has(lower)) return true
     if (FUNCTION_WORDS.has(lower)) return false
     if (lower.includes('-')) return isForm(lower) || (stem !== undefined && stem.sounds[0].includes('-') && hasStem(lower, stem))
-    const negated = /^ne(...+)$/.exec(lower)?.[1]
+    const rest = negatedBy(lower)
+    // With less than three letters left, `ne` is more often the word's own than a negative (`nebe`, `není`).
+    const negated = rest !== undefined && rest.length >= 3 ? rest : undefined
     if ([lower, negated].some((form) => form !== undefined && (isForm(form) || all.some(({ participles }) => isMadeOfParticiple(form, participles))))) return true
     return holdsStem(answer, lower) || (stem !== undefined && hasStem(lower, stem)) || relatedStems.some((other) => startsWithStem(lower, other!))
   }

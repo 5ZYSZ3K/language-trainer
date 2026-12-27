@@ -28,6 +28,12 @@ const definitionsOnly: WordLanguage = {
   entries: {
     ...madeUpRules,
     code: 'qq',
+    // Its particles count as adverbs, and a diminutive, or a form with `eks-`, is no form of the word.
+    adapt: (entry) => ({
+      ...entry,
+      pos: entry.pos === 'particle' ? 'adv' : entry.pos,
+      forms: entry.forms?.filter(({ form, tags = [] }) => !tags.includes('diminutive') && !form.startsWith('eks-')),
+    }),
     entryUrl: (word) => `https://words.test/${word.replace(' ', '_')}`,
     meaningsIn: ({ senses = [] }) =>
       senses.map((sense) => {
@@ -38,13 +44,13 @@ const definitionsOnly: WordLanguage = {
     spellingsOf: (text) => [text],
     outOfUseOf: outOfUseBy({ archaic: /^malnova$/ }),
   },
-  definitions: definitionsJoin({ language: 'qq', source: 'made-up', facts, definitions: file('definitions'), rules: madeUpRules }),
+  definitions: definitionsJoin({ language: 'qq', source: 'made-up', facts, definitions: file('definitions') }, madeUpRules),
 }
 
 const withSentences: WordLanguage = {
   ...definitionsOnly,
   sentences: {
-    join: sentencesJoin({ language: 'qq', source: 'tatoeba', facts, otherForms: file('other-forms'), sentences: file('example-sentences', 'tatoeba'), rules: madeUpRules }),
+    join: sentencesJoin({ language: 'qq', source: 'tatoeba', facts, otherForms: file('other-forms'), sentences: file('example-sentences', 'tatoeba') }, madeUpRules),
     export: { file: 'qqq_sentences.tsv', url: 'https://exports.test/qqq_sentences.tsv' },
     code: 'qqq',
     crudeWords: 'qq/vocabulary/crude.txt',
@@ -53,9 +59,10 @@ const withSentences: WordLanguage = {
 }
 
 const entries = [
-  { word: 'lomi ka', lang_code: 'qq', pos: 'verb', senses: [{ glosses: ['lomi ion en du partojn'] }, { glosses: ['malaperi de tie'], raw_tags: ['malnova'] }], forms: [{ form: 'lomas ka' }], synonyms: [{ word: 'rompi ka' }] },
+  { word: 'lomi ka', lang_code: 'qq', pos: 'verb', senses: [{ glosses: ['lomi ion en du partojn'] }, { glosses: ['malaperi de tie'], raw_tags: ['malnova'] }], forms: [{ form: 'lomas ka' }, { form: 'lometi', tags: ['diminutive'] }, { form: 'eks-lomu' }, { form: 'lomis ka', tags: ['archaic'] }], synonyms: [{ word: 'rompi ka' }] },
   { word: 'lomi ka', lang_code: 'cs', pos: 'noun', senses: [{ glosses: ['alia lingvo'] }] },
   { word: 'rompi ka', lang_code: 'qq', pos: 'verb', forms: [{ form: 'rompas ka' }] },
+  { word: 'tre', lang_code: 'qq', pos: 'particle', senses: [{ glosses: ['en alta grado'] }] },
   // Its form too, but this entry only says so.
   { word: 'lomos', lang_code: 'qq', pos: 'verb', senses: [{ glosses: ['formo de lomi ka'] }] },
 ]
@@ -70,7 +77,7 @@ describe('a second learned language', () => {
   let root: string
   beforeEach(async () => {
     root = await mkdtemp(join(tmpdir(), 'second-language-'))
-    await put('lists/qq/vocabulary/words.txt', 'lomi ka, manko')
+    await put('lists/qq/vocabulary/words.txt', 'lomi ka, tre, manko')
     await put('lists/qq/vocabulary/changes.json', JSON.stringify(NO_CHANGES))
     await put('exports/qq-entries.jsonl', entries.map((entry) => JSON.stringify(entry)).join('\n'))
   })
@@ -99,10 +106,12 @@ describe('a second learned language', () => {
     expect(await readFile(join(root, 'review.md'), 'utf8')).not.toContain('sentences')
     expect((await readdir(join(root, 'data/qq/made-up'))).sort()).toEqual(['definitions.json', 'word-facts.json'])
     expect(await itemsOf('made-up/word-facts.json')).toEqual([
-      { prompt: 'lomi ka', sourceUrl: 'https://words.test/lomi_ka', partsOfSpeech: ['verb'], forms: ['lomas'], furtherForms: [], synonyms: ['rompi ka'], aspectPartners: [] },
+      { prompt: 'lomi ka', sourceUrl: 'https://words.test/lomi_ka', partsOfSpeech: ['verb'], forms: ['lomas'], furtherForms: ['lomis'], synonyms: ['rompi ka'], aspectPartners: [] },
+      { prompt: 'tre', sourceUrl: 'https://words.test/tre', partsOfSpeech: ['adverb'], forms: [], furtherForms: [], synonyms: [], aspectPartners: [] },
     ])
     expect(await itemsOf('made-up/definitions.json')).toEqual([
       { prompt: 'lomi ka', meanings: [{ partOfSpeech: 'verb', text: 'lomi ion en du partojn' }, { partOfSpeech: 'verb', text: 'malaperi de tie', outOfUse: ['archaic'] }] },
+      { prompt: 'tre', meanings: [{ partOfSpeech: 'adverb', text: 'en alta grado' }] },
     ])
     expect(await check(definitionsOnly)).toEqual([])
   })
@@ -112,6 +121,14 @@ describe('a second learned language', () => {
     await put('lists/qq/vocabulary/changes.json', JSON.stringify({ ...NO_CHANGES, excludedSentences: [1] }))
     expect(await check(definitionsOnly)).toContain('lists/qq/vocabulary/changes.json: has changed since data/qq/made-up/definitions.json was made. Run: npm run make:qq:word-quizzes')
     expect(await run(definitionsOnly, 'qq')).toMatchObject({ code: 1, said: expect.stringContaining('excludedSentences: the language has no words from sentences') })
+  })
+
+  it('is told of a word with facts that its one quiz does not have', async () => {
+    await run(definitionsOnly, 'qq')
+    const path = 'data/qq/made-up/definitions.json'
+    const made = JSON.parse(await readFile(join(root, path), 'utf8')) as { items: { prompt: string }[] }
+    await put(path, JSON.stringify({ ...made, items: made.items.filter(({ prompt }) => prompt !== 'tre') }))
+    expect(await check(definitionsOnly)).toEqual(['data/qq/made-up/word-facts.json: no word quiz has tre. Run: npm run make:qq:word-quizzes'])
   })
 
   it('may have words from sentences too, chosen by its own rules', async () => {

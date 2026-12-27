@@ -26,6 +26,12 @@ export interface ExportEntry {
 export interface EntryRules extends WordRules {
   /** The code that the exports give the language's entries. */
   readonly code: string
+  /**
+   * An entry as the word quizzes are to read it, where the export's own way does not fit the language: with the part of
+   * speech it counts as (`pos`, by the names the export has for those the quizzes ask) and without the listed forms that are
+   * no forms of the word at all. Without it every entry is read as it is.
+   */
+  adapt?(entry: ExportEntry): ExportEntry
   /** The address of the page of a word's entry. */
   entryUrl(word: string): string
   /**
@@ -128,7 +134,8 @@ export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules):
   const related = new Map<string, Set<string>>()
   const add = <Value>(map: Map<string, Set<Value>>, key: string, value: Value) => void (map.get(key)?.add(value) ?? map.set(key, new Set([value])))
 
-  for (const entry of entries) {
+  for (const listed of entries) {
+    const entry = rules.adapt?.(listed) ?? listed
     const same = bySpelling.get(entry.word)
     if (same) same.push(entry)
     else bySpelling.set(entry.word, [entry])

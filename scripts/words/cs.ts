@@ -5,7 +5,7 @@ import type { WordLanguage } from './language'
 import { aspectPartnersOf, czechEntries } from './wiktionary.cs'
 import { negatedBy, wordFamily } from './word-family.cs'
 
-export const czechWords: WordLanguage = {
+export const czechWordLanguage: WordLanguage = {
   command: 'npm run make:cs:word-quizzes',
   vocabulary: ['nouns', 'verbs', 'adjectives', 'adverbs'].map((part) => `cs/vocabulary/${part}.txt`),
   changes: 'cs/vocabulary/word-quiz-changes.json',

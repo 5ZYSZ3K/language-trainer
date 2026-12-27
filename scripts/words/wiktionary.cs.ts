@@ -1,6 +1,5 @@
 /** How the entries of Czech words are read: what Wikislovník's say in Czech, and the aspect partners of the English edition. */
-import { withoutParticle } from '../../src/quizzes/word/word-rules'
-import { czechWordRules } from '../../src/quizzes/word/word-rules.cs'
+import { withoutParticle, wordRulesOf } from '../../src/quizzes/word/word-rules'
 import { meaningsIn, outOfUseOf } from './definitions.cs'
 import { wordsNamed, type AspectEntry, type EntryRules } from './wiktionary'
 
@@ -13,7 +12,7 @@ const NAMED_AFTER = /.*\b(sloves[ao]?|substantiva?|adjektiva?|jména|slova|zájm
 
 /** Czech's way of reading the entries of Wikislovník. */
 export const czechEntries: EntryRules = {
-  ...czechWordRules,
+  ...wordRulesOf('cs'),
   code: 'cs',
   entryUrl: (word) => `https://cs.wiktionary.org/wiki/${encodeURIComponent(word.replace(/ /g, '_'))}`,
   meaningsIn,

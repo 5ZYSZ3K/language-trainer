@@ -13,8 +13,8 @@ import { WORD_RULES, wordRulesOf } from './word-rules'
 
 const file = (name: string) => ({ language: 'qq', source: 'made-up', file: name })
 const facts = file('word-facts')
-const definitions = definitionsJoin({ language: 'qq', source: 'made-up', facts, definitions: file('definitions'), rules: madeUpRules })
-const sentences = sentencesJoin({ language: 'qq', source: 'made-up', facts, otherForms: file('other-forms'), sentences: file('example-sentences'), rules: madeUpRules })
+const definitions = definitionsJoin({ language: 'qq', source: 'made-up', facts, definitions: file('definitions') }, madeUpRules)
+const sentences = sentencesJoin({ language: 'qq', source: 'made-up', facts, otherForms: file('other-forms'), sentences: file('example-sentences') }, madeUpRules)
 
 const lomiKa = { prompt: 'lomi ka', sourceUrl: 'https://words.test/lomi_ka', partsOfSpeech: ['verb'], forms: ['lomas'], furtherForms: [], synonyms: ['rompi ka'], aspectPartners: [] }
 const inputs = {

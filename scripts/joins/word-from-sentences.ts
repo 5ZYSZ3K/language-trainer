@@ -34,7 +34,7 @@ export const sentencesCheck = (join: SentencesJoin): JoinCheck => ({
     }
     const items = join.make(inputs) as SentenceWord[]
     problems.push(...contractProblems(wordFromSentencesContract, items, ({ prompt }) => `"${prompt}"`))
-    if (problems.length === 0) problems.push(...items.flatMap((item) => withoutForm(item, files.rules)))
+    if (problems.length === 0) problems.push(...items.flatMap((item) => withoutForm(item, join.rules)))
     return { items: problems.length > 0 ? [] : items, problems, warnings: [] }
   },
 })

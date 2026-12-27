@@ -1,7 +1,7 @@
 /** Entries as the exports write them, cut down to what the tests need, and what the word quizzes ask once their data is made of them. */
 import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
-import { czechWords } from './cs'
+import { czechWordLanguage } from './cs'
 import { dictionaryOf, type AspectEntry, type Dictionary, type ExportEntry } from './wiktionary'
 import { makeWordData, quizzesOf } from './word-data'
 
@@ -38,7 +38,7 @@ const FAMILIES: ExportEntry[] = [
   entry('tah', 'noun', { forms: ['tahu'] }),
 ]
 
-export const familyDictionary: Dictionary = dictionaryOf(FAMILIES, czechWords.entries)
+export const familyDictionary: Dictionary = dictionaryOf(FAMILIES, czechWordLanguage.entries)
 
 export const NO_CHANGES: WordChanges = { excludedWords: [], excludedFromDefinitions: [], excludedFromSentences: [], excludedSentences: [], synonyms: [] }
 
@@ -53,12 +53,12 @@ export interface MadeOf {
 export function makeQuizzes(words: readonly string[], entries: readonly ExportEntry[], { sentences = [], crudeWords = [], changes = {}, english = [] }: MadeOf = {}) {
   const data = makeWordData({
     words,
-    dictionary: dictionaryOf(entries, czechWords.entries),
-    aspectPartnersOf: czechWords.aspectPartners!.partnersOf(english),
-    forSentences: { rules: czechWords.sentences!, sentences, crudeWords },
+    dictionary: dictionaryOf(entries, czechWordLanguage.entries),
+    aspectPartnersOf: czechWordLanguage.aspectPartners!.partnersOf(english),
+    forSentences: { rules: czechWordLanguage.sentences!, sentences, crudeWords },
     changes: { ...NO_CHANGES, ...changes },
   })
-  const { made, problems } = quizzesOf(data, czechWords)
+  const { made, problems } = quizzesOf(data, czechWordLanguage)
   if (problems.length > 0) throw new Error(problems.join('\n'))
   return { data, definitions: made.definitions, sentences: made.sentences!, unmatched: data.unmatched }
 }

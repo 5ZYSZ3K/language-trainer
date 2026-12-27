@@ -4,7 +4,7 @@ import { parseList } from '../../scraper/list'
 import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
 import { crudeTest, nativeSpeaker, readSentence } from './sentences'
-import { czechWords } from './cs'
+import { czechWordLanguage } from './cs'
 import { entry, makeQuizzes } from './test-support'
 import type { AspectEntry, ExportEntry } from './wiktionary'
 
@@ -129,7 +129,7 @@ describe('the sentences of a word', () => {
 })
 
 describe('the crude and grim words of Czech', () => {
-  const rules = czechWords.sentences!
+  const rules = czechWordLanguage.sentences!
   const isCrude = crudeTest(parseList(readFileSync(new URL(`../../lists/${rules.crudeWords}`, import.meta.url), 'utf8')), rules)
 
   it('have the forms of what they name', () => {

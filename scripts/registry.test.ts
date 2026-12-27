@@ -12,9 +12,11 @@ import { QUIZ_GROUPS, QUIZ_TYPES } from '../src/quizzes'
 import { defaultPool } from '../src/selection'
 import { SOURCES, type Source } from '../src/sources'
 import { ADAPTERS, SCRAPER_SOURCES } from '../scraper/harness/registry'
+import { WORD_RULES } from '../src/quizzes/word/word-rules'
 import { CZECH_ADJECTIVE_LIST } from '../src/quizzes/sentence/joins.cs'
 import { JOIN_CHECKS } from './joins'
 import { CZECH_PRUNE } from './joins/adjective-noun-declension'
+import { WORD_LANGUAGES } from './words/languages'
 import { CHECK_DATA, SENTENCE_REPORTS } from './report-sentences'
 
 const duplicates = (values: string[]) => values.filter((value, i) => values.indexOf(value) !== i)
@@ -146,6 +148,20 @@ describe('joins', () => {
 
   it('are each checked by check-data, once', () => {
     expect(JOIN_CHECKS.map((entry) => entry.join)).toEqual(JOINS)
+  })
+})
+
+describe('the learned languages of the word quizzes', () => {
+  it('have their data made and checked by the rules that the page has, for joins that are registered', () => {
+    for (const [id, { entries, definitions, sentences }] of Object.entries(WORD_LANGUAGES)) {
+      const rules = WORD_RULES[id]!
+      expect(entries, id).toMatchObject(rules)
+      for (const join of [definitions, ...(sentences ? [sentences.join] : [])]) {
+        expect(join.pool.language, id).toBe(id)
+        expect(join.rules, id).toBe(rules)
+        expect(JOINS).toContain(join)
+      }
+    }
   })
 })
 

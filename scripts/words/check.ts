@@ -40,9 +40,10 @@ export const WORD_CHECKS: readonly WordCheck[] = Object.values(WORD_LANGUAGES).m
 /** The check of the word quizzes of one learned language. */
 export function wordCheckOf(language: WordLanguage): WordCheck {
   const { command, definitions, sentences } = language
-  const checks = [definitionsCheck(definitions), ...(sentences ? [sentencesCheck(sentences.join)] : [])]
+  const ofDefinitions = definitionsCheck(definitions)
+  const ofSentences = sentences && sentencesCheck(sentences.join)
   /** Every file that a word quiz is joined from, each once. */
-  const paths = [...new Set(checks.flatMap(({ join }) => join.files ?? []).map(joinFilePath))]
+  const paths = [...new Set([ofDefinitions, ofSentences].flatMap((quiz) => quiz?.join.files ?? []).map(joinFilePath))]
   const factsPath = joinFilePath(definitions.parts.facts)
   const definitionsPath = joinFilePath(definitions.parts.definitions)
   const sentencesPath = sentences && joinFilePath(sentences.join.parts.sentences)
@@ -66,8 +67,8 @@ export function wordCheckOf(language: WordLanguage): WordCheck {
     })
     if (stale.length > 0) return [...problems, ...stale.map((path) => `${where}: has changed since data/${path} was made. Run: ${command}`)]
 
-    const defined = itemsOf<DefinedWord>(definitionsCheck(definitions), data)
-    const asked = sentences ? itemsOf<SentenceWord>(sentencesCheck(sentences.join), data) : []
+    const defined = itemsOf<DefinedWord>(ofDefinitions, data)
+    const asked = ofSentences ? itemsOf<SentenceWord>(ofSentences, data) : []
     return [
       ...problems,
       ...[
@@ -84,7 +85,7 @@ export function wordCheckOf(language: WordLanguage): WordCheck {
     // Without the words of one of the quizzes nobody can tell.
     if (!facts || quizzes.includes(undefined)) return []
     const used = new Set(quizzes.flat())
-    return facts.filter((word) => !used.has(word)).map((word) => `data/${factsPath}: neither word quiz has ${word}. Run: ${command}`)
+    return facts.filter((word) => !used.has(word)).map((word) => `data/${factsPath}: ${quizzes.length > 1 ? 'neither' : 'no'} word quiz has ${word}. Run: ${command}`)
   }
 
   return { lists: listsOf(language), check }

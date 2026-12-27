@@ -1,6 +1,6 @@
 import { joinFileKey, type Join, type JoinFile } from '../../datasets/join'
 import { factsByWord, factsOfWord, type WordFacts } from '../word/word-facts'
-import type { WordRules } from '../word/word-rules'
+import { wordRulesOf, type WordRules } from '../word/word-rules'
 import type { SentenceWord } from './items'
 
 /** One word of a file of sentences. */
@@ -19,20 +19,22 @@ export interface SentencesJoinParts {
   readonly otherForms: JoinFile
   /** The example sentences of each word the quiz asks. */
   readonly sentences: JoinFile
-  readonly rules: WordRules
 }
 
-/** The join of the words from sentences of one learned language, with its parts, which its check reads too. */
+/** The join of the words from sentences of one learned language, with its parts and the language's rules, which its check reads too. */
 export interface SentencesJoin extends Join {
   readonly parts: SentencesJoinParts
+  readonly rules: WordRules
 }
 
 /**
  * The dataset of words from sentences: each word's facts with its sentences, and with the forms of its synonyms and
  * aspect partners, from the facts or from the other forms. One without known forms is left out.
+ * `rules` is an argument so that a language can be tested without the registry.
  */
-export const sentencesJoin = (parts: SentencesJoinParts): SentencesJoin => ({
+export const sentencesJoin = (parts: SentencesJoinParts, rules: WordRules = wordRulesOf(parts.language)): SentencesJoin => ({
   parts,
+  rules,
   pool: { language: parts.language, source: parts.source, quizType: 'word-from-sentences' },
   datasets: [],
   files: [parts.facts, parts.otherForms, parts.sentences],
