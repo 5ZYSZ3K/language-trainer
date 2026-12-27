@@ -172,6 +172,11 @@ describe('nounsProblems', () => {
     expect(nounsProblems(undefined)).toEqual([])
   })
 
+  it('refuses a form after the definite article of a noun with no singular', () => {
+    const both = { genders: [], noSingular: true, afterDefiniteArticle: { form: 'Innere', genders: ['neuter'] } }
+    expect(nounsProblems([both])).toEqual(['noun 1 has no singular, so it has no afterDefiniteArticle'])
+  })
+
   it('wants each noun to have either a gender or no singular', () => {
     const problem = (i: number) => `noun ${i} must have either a gender or no singular`
     expect(nounsProblems([{ genders: ['neuter'] }, { genders: [] }])).toEqual([problem(2)])

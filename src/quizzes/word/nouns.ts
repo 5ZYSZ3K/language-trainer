@@ -141,6 +141,7 @@ export function nounsProblems(nouns: unknown): string[] {
     if (!hasNone && !areGenders(genders)) return [`${where}: genders must be a list of ${GENDERS.join(', ')}, without repeats`]
     if (noSingular !== undefined && noSingular !== true) return [`${where}: noSingular must be true, or left out`]
     if (hasNone !== (noSingular === true)) return [`${where} must have either a gender or no singular`]
+    if (hasNone && declined !== undefined) return [`${where} has no singular, so it has no afterDefiniteArticle`]
     const isDeclined = isRecord(declined) && typeof declined.form === 'string' && declined.form.trim() !== '' && areGenders(declined.genders)
     return declined === undefined || isDeclined ? [] : [`${where}: afterDefiniteArticle must have a form and its genders`]
   })
