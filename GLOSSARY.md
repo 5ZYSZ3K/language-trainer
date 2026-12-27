@@ -167,6 +167,16 @@ with nouns, personal pronouns and possessives with nouns have no vocative), read
 noun is only drawn in a form that is ticked and that it has. In the word quizzes it is a set of parts of speech: a word
 is only drawn if one of its own is ticked.
 
+**Commonness**:
+A word's place among the vocabulary's words of its part of speech, from the most used to the least used. It is never
+compared across parts of speech.
+_Avoid_: frequency, rank, difficulty
+
+**Lean**:
+How strongly a word quiz prefers common or rare words, as the learner has chosen; in the middle every word comes up equally
+often. It is set beside the filter, but it leaves no word out and does not change how often each part of speech comes up.
+_Avoid_: frequency (that could be how often a word repeats), weight, bias, difficulty
+
 ### Grammar
 
 **Reflexive particle**:
