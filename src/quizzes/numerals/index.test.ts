@@ -30,9 +30,10 @@ describe('numerals', () => {
 describe('the texts of numerals', () => {
   const texts = numerals.texts
 
-  it('names the page, as heading and document title, in both UI languages', () => {
+  it('names the page, as heading and document title, in every UI language', () => {
     expect(texts.en.title).toBe('Czech numeral trainer')
     expect(texts.cs.title).toBe('Trénink českých číslovek')
+    expect(texts.de.title).toBe('Tschechische Zahlwörter üben')
   })
 
   it('labels and explains every remark code in each UI language', () => {

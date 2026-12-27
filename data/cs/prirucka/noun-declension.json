@@ -865,7 +865,8 @@
       "gender": "m. živ.",
       "explanation": {
         "en": "<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> and <em>bratřími</em> are older forms for brothers taken as one group, such as a family or a church. Today they are found mainly in names and set phrases (<em>čeští bratří</em>, the Unity of the Brethren; <em>pohádky bratří Grimmů</em>); elsewhere they sound bookish. The ordinary plural is <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>.",
-        "cs": "<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> a <em>bratřími</em> jsou starší tvary pro bratry jako jeden celek, třeba rodinu nebo církev. Dnes je najdete hlavně v názvech a ustálených spojeních (<em>čeští bratří</em>, tedy Jednota bratrská, <em>pohádky bratří Grimmů</em>), jinde znějí knižně. Běžné tvary množného čísla jsou <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>."
+        "cs": "<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> a <em>bratřími</em> jsou starší tvary pro bratry jako jeden celek, třeba rodinu nebo církev. Dnes je najdete hlavně v názvech a ustálených spojeních (<em>čeští bratří</em>, tedy Jednota bratrská, <em>pohádky bratří Grimmů</em>), jinde znějí knižně. Běžné tvary množného čísla jsou <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>.",
+        "de": "<em>Bratří</em>, <em>bratřím</em>, <em>bratřích</em> und <em>bratřími</em> sind ältere Formen für Brüder als eine Gemeinschaft, etwa eine Familie oder eine Kirche. Heute findet man sie vor allem in Namen und festen Wendungen (<em>čeští bratří</em>, die Böhmischen Brüder; <em>pohádky bratří Grimmů</em>), sonst klingen sie gehoben. Die üblichen Pluralformen sind <em>bratři</em>, <em>bratrů</em>, <em>bratrům</em>, <em>bratry</em>, <em>bratrech</em>."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "bratr" }] },
@@ -1933,7 +1934,8 @@
       "gender": "ž.",
       "explanation": {
         "en": "When <em>dáma</em> means a woman, the genitive plural is only <em>dam</em> (<em>některé z dam</em>). In its other meanings, a queen in chess or in cards, both <em>dam</em> and <em>dám</em> are used (<em>osm šachových dám</em>, <em>osm šachových dam</em>).",
-        "cs": "Znamená-li <em>dáma</em> ženu, má ve 2. pádě množného čísla jen tvar <em>dam</em> (<em>některé z dam</em>). V ostatních významech, o šachové figuře a o kartě, se užívají oba tvary, <em>dam</em> i <em>dám</em> (<em>osm šachových dám</em>, <em>osm šachových dam</em>)."
+        "cs": "Znamená-li <em>dáma</em> ženu, má ve 2. pádě množného čísla jen tvar <em>dam</em> (<em>některé z dam</em>). V ostatních významech, o šachové figuře a o kartě, se užívají oba tvary, <em>dam</em> i <em>dám</em> (<em>osm šachových dám</em>, <em>osm šachových dam</em>).",
+        "de": "Bezeichnet <em>dáma</em> eine Frau, lautet der Genitiv Plural nur <em>dam</em> (<em>některé z dam</em>). In den anderen Bedeutungen, der Dame im Schach oder im Kartenspiel, sind beide Formen üblich, <em>dam</em> und <em>dám</em> (<em>osm šachových dám</em>, <em>osm šachových dam</em>)."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "dáma" }] },
@@ -9971,7 +9973,8 @@
       "gender": "m. živ.",
       "explanation": {
         "en": "Only the nominative and vocative plural tell two meanings apart. <em>Manželé</em> are mostly a husband and wife together (<em>Manželé Dvořákovi jedou na dovolenou.</em>), and only sometimes several husbands. <em>Manželové</em> are always several husbands (<em>Manželové obou sester hrají šachy.</em>). In the other cases of the plural both forms mean the same.",
-        "cs": "Dva významy rozlišuje jen 1. a 5. pád množného čísla. <em>Manželé</em> jsou většinou muž a žena, kteří jsou svoji (<em>Manželé Dvořákovi jedou na dovolenou.</em>), a jen někdy několik ženatých mužů. <em>Manželové</em> jsou vždy ženatí muži (<em>Manželové obou sester hrají šachy.</em>). V ostatních pádech množného čísla mají oba tvary stejný význam."
+        "cs": "Dva významy rozlišuje jen 1. a 5. pád množného čísla. <em>Manželé</em> jsou většinou muž a žena, kteří jsou svoji (<em>Manželé Dvořákovi jedou na dovolenou.</em>), a jen někdy několik ženatých mužů. <em>Manželové</em> jsou vždy ženatí muži (<em>Manželové obou sester hrají šachy.</em>). V ostatních pádech množného čísla mají oba tvary stejný význam.",
+        "de": "Nur im Nominativ und Vokativ Plural werden zwei Bedeutungen unterschieden. <em>Manželé</em> sind meist Mann und Frau als Ehepaar (<em>Manželé Dvořákovi jedou na dovolenou.</em>) und nur manchmal mehrere Ehemänner. <em>Manželové</em> sind immer mehrere Ehemänner (<em>Manželové obou sester hrají šachy.</em>). In den übrigen Kasus des Plurals bedeuten beide Formen dasselbe."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "manžel" }] },
@@ -10444,7 +10447,8 @@
       "gender": "ž.",
       "explanation": {
         "en": "<em>Měrou</em>, <em>měrám</em> and <em>měrách</em> are older forms. They live on in set phrases (<em>velkou měrou</em>, <em>značnou měrou</em>) and in the old sense of a grain measure. Otherwise the forms are <em>mírou</em>, <em>mírám</em> and <em>mírách</em>.",
-        "cs": "Tvary <em>měrou</em>, <em>měrám</em> a <em>měrách</em> jsou starší. Žijí v ustálených spojeních (<em>velkou měrou</em>, <em>značnou měrou</em>) a ve starém významu ‚měřice‘. Jinak se užívají tvary <em>mírou</em>, <em>mírám</em> a <em>mírách</em>."
+        "cs": "Tvary <em>měrou</em>, <em>měrám</em> a <em>měrách</em> jsou starší. Žijí v ustálených spojeních (<em>velkou měrou</em>, <em>značnou měrou</em>) a ve starém významu ‚měřice‘. Jinak se užívají tvary <em>mírou</em>, <em>mírám</em> a <em>mírách</em>.",
+        "de": "<em>Měrou</em>, <em>měrám</em> und <em>měrách</em> sind ältere Formen. Sie leben in festen Wendungen (<em>velkou měrou</em>, <em>značnou měrou</em>) und in der alten Bedeutung eines Getreidemaßes weiter. Sonst heißen die Formen <em>mírou</em>, <em>mírám</em> und <em>mírách</em>."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "míra" }] },
@@ -16695,7 +16699,8 @@
       "gender": "m. neživ.",
       "explanation": {
         "en": "<em>Roka</em> is used only in <em>do roka</em> (within a year). Otherwise the genitive is <em>roku</em>, after <em>do</em> too (<em>do roku 2030</em>).",
-        "cs": "Tvar <em>roka</em> se užívá jen ve spojení <em>do roka</em> (‚během roku‘). Jinak má 2. pád tvar <em>roku</em>, i po <em>do</em> (<em>do roku 2030</em>)."
+        "cs": "Tvar <em>roka</em> se užívá jen ve spojení <em>do roka</em> (‚během roku‘). Jinak má 2. pád tvar <em>roku</em>, i po <em>do</em> (<em>do roku 2030</em>).",
+        "de": "<em>Roka</em> verwendet man nur in <em>do roka</em> (‚binnen eines Jahres‘). Sonst lautet der Genitiv <em>roku</em>, auch nach <em>do</em> (<em>do roku 2030</em>)."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "rok" }] },
@@ -21292,7 +21297,8 @@
       "gender": "m. živ.",
       "explanation": {
         "en": "<em>Vepřovi</em> is used only when the pig is personified, as in a fable. Otherwise the form is <em>vepři</em>.",
-        "cs": "Tvar <em>vepřovi</em> se užívá jen tehdy, když je vepř zosobněn (např. v bajce). Jinak se užívá tvar <em>vepři</em>."
+        "cs": "Tvar <em>vepřovi</em> se užívá jen tehdy, když je vepř zosobněn (např. v bajce). Jinak se užívá tvar <em>vepři</em>.",
+        "de": "<em>Vepřovi</em> verwendet man nur, wenn das Schwein personifiziert ist, etwa in einer Fabel. Sonst lautet die Form <em>vepři</em>."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "vepř" }] },
@@ -22104,7 +22110,8 @@
       "gender": "m. neživ.",
       "explanation": {
         "en": "<em>Výkladě</em> is for a shop window (<em>ve výkladě</em>). For an explanation the locative is only <em>výkladu</em> (<em>při výkladu</em>).",
-        "cs": "Tvar <em>výkladě</em> se užívá jen ve významu ‚výloha‘ (<em>ve výkladě</em>). Ve významu ‚vysvětlení‘ má 6. pád jen tvar <em>výkladu</em> (<em>při výkladu</em>)."
+        "cs": "Tvar <em>výkladě</em> se užívá jen ve významu ‚výloha‘ (<em>ve výkladě</em>). Ve významu ‚vysvětlení‘ má 6. pád jen tvar <em>výkladu</em> (<em>při výkladu</em>).",
+        "de": "<em>Výkladě</em> verwendet man nur für ein Schaufenster (<em>ve výkladě</em>). In der Bedeutung ‚Erklärung‘ lautet der Lokativ nur <em>výkladu</em> (<em>při výkladu</em>)."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "výklad" }] },
@@ -25403,7 +25410,8 @@
       "gender": "m. neživ.",
       "explanation": {
         "en": "<em>Sna</em> is used only after <em>ze</em> (<em>probudit se ze sna</em>), and <em>snách</em> only after <em>ve</em> (<em>ve snách</em>). Otherwise the forms are <em>snu</em> and <em>snech</em>, which are right after <em>ze</em> and <em>ve</em> too.",
-        "cs": "Tvar <em>sna</em> se užívá jen po předložce <em>ze</em> (<em>probudit se ze sna</em>) a tvar <em>snách</em> jen po předložce <em>ve</em> (<em>ve snách</em>). Jinak se užívají tvary <em>snu</em> a <em>snech</em>, které jsou správné i po <em>ze</em> a <em>ve</em>."
+        "cs": "Tvar <em>sna</em> se užívá jen po předložce <em>ze</em> (<em>probudit se ze sna</em>) a tvar <em>snách</em> jen po předložce <em>ve</em> (<em>ve snách</em>). Jinak se užívají tvary <em>snu</em> a <em>snech</em>, které jsou správné i po <em>ze</em> a <em>ve</em>.",
+        "de": "<em>Sna</em> verwendet man nur nach <em>ze</em> (<em>probudit se ze sna</em>) und <em>snách</em> nur nach <em>ve</em> (<em>ve snách</em>). Sonst heißen die Formen <em>snu</em> und <em>snech</em>, die auch nach <em>ze</em> und <em>ve</em> richtig sind."
       },
       "cells": [
         { "id": "nom-sg", "acceptedForms": [{ "value": "sen" }] },

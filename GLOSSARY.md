@@ -14,8 +14,8 @@ language* wherever it could be mistaken for the UI language.
 _Avoid_: target language, locale
 
 **UI language**:
-The language of the page's own texts (English or Czech), chosen with the EN / CZ switch. It has nothing to do with
-what is learned.
+The language of the page's own texts (English, Czech or German today), chosen in the menu's *Page language*. It has
+nothing to do with what is learned.
 _Avoid_: language (on its own), locale
 
 **Quiz type**:

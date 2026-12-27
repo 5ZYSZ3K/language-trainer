@@ -300,7 +300,7 @@ describe('the noun’s remarks', () => {
   })
 
   it('have a chip each and one ⓘ, with the noun’s own explanation when the dataset has it', () => {
-    const explanation = { en: 'A shop window.', cs: 'Výloha.' }
+    const explanation = { en: 'A shop window.', cs: 'Výloha.', de: 'Ein Schaufenster.' }
     const výklad = nounWith({ prompt: 'výklad', gender: 'm. neživ.', explanation }, { 'loc-sg': [['výkladě', 'meaning', 'bookish'], 'výkladu'] })
     const line = [chip('meaning'), chip('bookish'), { kind: 'explain', variant: { value: 'výkladě', remarks: ['meaning', 'bookish'] }, explanation }]
     const wrong = good(výklad, bydletV, 'loc-sg')
@@ -312,7 +312,7 @@ describe('the noun’s remarks', () => {
   })
 
   it('never put the noun’s own explanation behind the adjective’s ⓘ: malýma is explained by the dual alone', () => {
-    const explained = { ...noha, explanation: { en: 'Legs.', cs: 'Nohy.' } }
+    const explained = { ...noha, explanation: { en: 'Legs.', cs: 'Nohy.', de: 'Beine.' } }
     const { page } = pageOf([explained, malý, mluvitS], { cells: ['ins-pl'] })
     page.checkAll(['malýma', 'nohama'])
     expect(page.answerParts).toEqual([
@@ -331,7 +331,7 @@ describe('the noun’s remarks', () => {
 })
 
 describe('a form of a set phrase with a preposition: sna, right only after z', () => {
-  const explanation = { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.' }
+  const explanation = { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.', de: 'Nur nach <em>ze</em>.' }
   const sen = nounWith(
     { prompt: 'sen', gender: 'm. neživ.', explanation },
     { 'gen-sg': [['sna', 'set-phrase:z'], 'snu'], 'voc-sg': [['sna', 'set-phrase:z'], 'sne'] },

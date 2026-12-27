@@ -56,9 +56,10 @@ describe('demonstrativeNounDeclension', () => {
 describe('the texts of demonstrativeNounDeclension', () => {
   const texts = demonstrativeNounDeclension.texts
 
-  it('names the quiz in the menu in both UI languages', () => {
+  it('names the quiz in the menu in every UI language', () => {
     expect(texts.en.name).toBe('Demonstratives with nouns')
     expect(texts.cs.name).toBe('Ukazovací zájmena s podstatnými jmény')
+    expect(texts.de.name).toBe('Demonstrativpronomen mit Substantiven')
   })
 
   it('names every case it offers as the noun quiz does, numbered the way Czech does, and has no vocative', () => {
@@ -73,6 +74,7 @@ describe('the texts of demonstrativeNounDeclension', () => {
   it('words the case and number of a sentence, e.g. 3. dative, singular, from the two labels', () => {
     expect(formText((key) => texts.en[key]!, 'dat', 'sg')).toBe('3. dative, singular')
     expect(formText((key) => texts.cs[key]!, 'ins', 'pl')).toBe('7. pád – instrumentál, množné číslo')
+    expect(formText((key) => texts.de[key]!, 'dat', 'sg')).toBe('3. Dativ, Singular')
   })
 
   it('words each chip of a noun, the label of the ⓘ and the Close of its dialog as the noun quiz does, in each UI language', () => {

@@ -63,9 +63,10 @@ describe('the tiles in the menu', () => {
 })
 
 describe('the quiz groups', () => {
-  it('are word forms, sentences and vocabulary, in that order, named in both UI languages', () => {
+  it('are word forms, sentences and vocabulary, in that order, named in every UI language', () => {
     expect(QUIZ_GROUPS.map(({ id }) => id)).toEqual(['word-forms', 'sentences', 'vocabulary'])
     expect(QUIZ_GROUPS.map(({ texts }) => texts.en.name)).toEqual(['Word forms', 'Sentences', 'Vocabulary'])
-    for (const { id, texts } of QUIZ_GROUPS) expect(texts.cs.name.trim(), id).not.toBe('')
+    expect(QUIZ_GROUPS.map(({ texts }) => texts.cs.name)).toEqual(['Tvary slov', 'Věty', 'Slovní zásoba'])
+    expect(QUIZ_GROUPS.map(({ texts }) => texts.de.name)).toEqual(['Wortformen', 'Sätze', 'Wortschatz'])
   })
 })

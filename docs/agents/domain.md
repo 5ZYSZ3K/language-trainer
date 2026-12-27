@@ -44,9 +44,9 @@ silently.
    `localStorage`. Saved settings may come from an older build, so the quiz checks them before using them.
 6. **Data is neutral.** Cell ids are neutral (`1sg`, `nom-sg`), and each quiz type's texts map them to labels.
    Data never holds UI texts, and cases are named, never numbered. The one exception, on purpose (#2), is a noun's
-   `explanation` (`{ en, cs }`): the owner's hand-written note on that noun's special variants, which no text of the
-   quiz could say. A new UI language has to be written into every one of them; `check-data` refuses a missing one,
-   the compiler does not.
+   `explanation` (a text in every UI language): the owner's hand-written note on that noun's special variants, which no
+   text of the quiz could say. A new UI language has to be written into every one of them; `check-data` refuses a
+   missing one, the compiler does not.
 7. **The data is committed.** Datasets live on `main`, and a scraped one is the only copy; a joined dataset has no file
    (ADR 1), though a join may read join files, each kept under the source whose licence it has (ADR 2).
    **What a source says is kept once, in a file named after its contents. A quiz that needs it joins that file and never
@@ -59,8 +59,8 @@ silently.
    build on an invalid dataset, a joined one too, or when no dataset holds any item.
 9. **The source is treated politely.** One request at a time, never two scrapes at once, and no re-running of a
    scrape that keeps failing. The site's "busy" state lasts tens of minutes. An export is downloaded once and kept.
-10. **Every text exists in every UI language.** A missing key is a compile error, so a new text needs both its
-    `en` and its `cs` wording.
+10. **Every text exists in every UI language.** A missing key is a compile error, so a new text needs its
+    wording in every UI language.
 
 The README also lists what is not designed yet: other tenses, parts of speech and sources beyond those it describes
 (inflection has verbs and nouns; the word quizzes have adjectives and adverbs too), the `github` delivery, and a way to name the entry meant for a word with several entries. Work in those areas needs a design

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Cell } from '../../core/cell'
 import { Round } from '../../core/round'
+import { UI_LANGUAGES, type UiLanguage } from '../../i18n'
 import { nounDeclension } from './index'
 import { answerLine, explanationOf, hasSharedExplanation, NOUN_REMARK_CODES } from './remarks'
 
@@ -13,7 +14,7 @@ const manzelNomPl: Cell = { id: 'nom-pl', acceptedForms: [{ value: 'manželé' }
 const manzelGenPl: Cell = { id: 'gen-pl', acceptedForms: [{ value: 'manželů' }] }
 const manzel = {
   prompt: 'manžel',
-  explanation: { en: '<em>manželové</em> are married men, <em>manželé</em> couples.', cs: '<em>manželové</em> jsou ženatí muži, <em>manželé</em> páry.' },
+  explanation: { en: '<em>manželové</em> are married men, <em>manželé</em> couples.', cs: '<em>manželové</em> jsou ženatí muži, <em>manželé</em> páry.', de: '<em>manželové</em> sind Ehemänner, <em>manželé</em> Paare.' },
   cells: [{ id: 'nom-sg', acceptedForms: [{ value: 'manžel' }] }, manzelNomPl, manzelGenPl],
 }
 
@@ -86,7 +87,7 @@ describe("a cell's answer line", () => {
 
 describe('what the ⓘ opens', () => {
   const texts = nounDeclension.texts
-  const noha = { en: '<em>nohama</em> is said of legs, <em>nohami</em> of a table’s.', cs: '<em>nohama</em> o končetinách, <em>nohami</em> o stole.' }
+  const noha = { en: '<em>nohama</em> is said of legs, <em>nohami</em> of a table’s.', cs: '<em>nohama</em> o končetinách, <em>nohami</em> o stole.', de: '<em>nohama</em> sagt man von Beinen, <em>nohami</em> von Tischbeinen.' }
 
   it('the shared explanation alone, for non-final on a noun without its own explanation', () => {
     expect(explanationOf(['non-final'], undefined, 'en')).toEqual([texts.en['remark-explanation.non-final']])
@@ -100,8 +101,8 @@ describe('what the ⓘ opens', () => {
     expect(explanationOf(['set-phrase'], manzel.explanation, 'cs')).toEqual([manzel.explanation.cs])
   })
 
-  it('the shared explanation of each style and frequency remark, in both UI languages', () => {
-    const shown = (language: 'en' | 'cs') =>
+  it('the shared explanation of each style and frequency remark, in every UI language', () => {
+    const shown = (language: UiLanguage) =>
       (['bookish', 'colloquial', 'expressive', 'archaic', 'less-commonly-used'] as const).map((code) => explanationOf([code], undefined, language))
     expect(shown('en')).toEqual([
       ['A bookish form: correct, but it belongs to formal or literary writing. Everyday Czech uses the other variant.'],
@@ -116,6 +117,13 @@ describe('what the ⓘ opens', () => {
       ['Expresivní tvar: vyjadřuje citový postoj, například pohrdání nebo zálibu, a není neutrální. V neutrálních textech se užívá druhý tvar.'],
       ['Zastaralý tvar. Slovníky ho ještě uvádějí, dnes se ale téměř neužívá; běžný je druhý tvar.'],
       ['Správný tvar, ale užívá se méně často než druhý tvar.'],
+    ])
+    expect(shown('de')).toEqual([
+      ['Eine gehobene Form: Sie ist richtig, gehört aber in formelle oder literarische Texte. Im Alltag verwendet man im Tschechischen die andere Variante.'],
+      ['Eine umgangssprachliche Form: Sie ist in gesprochener Sprache und in informellen Texten üblich, und die Wörterbücher erkennen sie an. In formellen Texten verwendet man aber die andere Variante.'],
+      ['Eine expressive Form: Sie drückt ein Gefühl aus, etwa Verachtung oder Zuneigung, und ist nicht neutral. In neutralen Texten verwendet man die andere Variante.'],
+      ['Eine veraltete Form. Die Wörterbücher führen sie noch auf, aber heute wird sie kaum noch verwendet; üblich ist die andere Variante.'],
+      ['Richtig, wird aber seltener verwendet als die andere Variante.'],
     ])
   })
 
@@ -135,8 +143,9 @@ describe('what the ⓘ opens', () => {
     const agreeing = {
       en: 'In the instrumental plural, a word that agrees with a dual form takes its own dual form too (<em>malýma nohama</em>, <em>těma rukama</em>).',
       cs: 'V 7. pádě množného čísla má duálový tvar i přídavné jméno nebo zájmeno, které se s ním shoduje (<em>malýma nohama</em>, <em>těma rukama</em>).',
+      de: 'Im Instrumental Plural hat auch ein Wort, das mit einer Dualform kongruiert, eine eigene Dualform (<em>malýma nohama</em>, <em>těma rukama</em>).',
     }
-    for (const language of ['en', 'cs'] as const) {
+    for (const language of UI_LANGUAGES) {
       const [text, ...others] = explanationOf(['dual'], undefined, language)
       expect(others, language).toEqual([])
       expect(text, language).toBe(texts[language]['remark-explanation.dual'])

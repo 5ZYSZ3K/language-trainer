@@ -2,8 +2,8 @@ import type { GoverningCase } from '../sentence/sentence-items'
 import type { NounRemarkTextKey, SentenceTextKey } from '../sentence/sentence-texts'
 
 /**
- * The quiz's own texts, with every text a sentence quiz has for the cases it offers (all but the vocative). Its Czech
- * twin is typed against these keys, so a key missing there is a compile error.
+ * The quiz's own texts, with every text a sentence quiz has for the cases it offers (all but the vocative). The other
+ * UI languages' are typed against these keys, so a key missing in one is a compile error.
  */
 export const en = {
   title: 'Czech demonstratives with nouns',

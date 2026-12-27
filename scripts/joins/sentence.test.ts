@@ -85,7 +85,7 @@ describe('the check of a sentence quiz’s join', () => {
         ...nounListWith(advokátEntry),
         nouns: {
           name: 'n',
-          items: [{ ...advokát, explanation: { en: 'x', cs: 'x' }, cells: [cell('nom-sg', 'advokát'), cell(id, ...remarks.map((codes, i) => ({ value: `${i}`, remarks: codes })))] }],
+          items: [{ ...advokát, explanation: { en: 'x', cs: 'x', de: 'x' }, cells: [cell('nom-sg', 'advokát'), cell(id, ...remarks.map((codes, i) => ({ value: `${i}`, remarks: codes })))] }],
         },
       })
       expect(problemsOf(withCell('ins-sg', ['set-phrase'], ['non-final']))).toEqual([left('ins-sg')])

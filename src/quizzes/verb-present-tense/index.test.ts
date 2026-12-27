@@ -28,9 +28,10 @@ describe('verbPresentTense', () => {
 describe('the texts of verbPresentTense', () => {
   const texts = verbPresentTense.texts
 
-  it('names the page, as heading and document title, in both UI languages', () => {
+  it('names the page, as heading and document title, in every UI language', () => {
     expect(texts.en.title).toBe('Czech verb trainer')
     expect(texts.cs.title).toBe('Trénink časování českých sloves')
+    expect(texts.de.title).toBe('Tschechische Verben üben')
   })
 
   it('labels every cell id and every meter in each UI language', () => {

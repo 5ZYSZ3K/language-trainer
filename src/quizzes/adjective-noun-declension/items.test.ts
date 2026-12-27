@@ -126,7 +126,7 @@ describe('adjectiveNounContract', () => {
     expect(check({ ...noun, cells: [{ id: 'nom-sg', acceptedForms: [] }] })).toEqual(['no form found for nom-sg'])
   })
 
-  const explanation = { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.' }
+  const explanation = { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.', de: 'Nur nach <em>ze</em>.' }
 
   it('accepts a noun variant with the dual remark, in any cell', () => {
     const noha = {
@@ -150,8 +150,8 @@ describe('adjectiveNounContract', () => {
 
   it('accepts a noun’s own explanation, with a text in every UI language, only beside a meaning or a set phrase with its preposition', () => {
     const phrase = { ...noun, cells: [{ id: 'gen-sg', acceptedForms: [{ value: 'sna', remarks: ['set-phrase:z'] }, { value: 'snu' }] }] }
-    expect(check({ ...phrase, explanation: { en: 'x' } })).toEqual(['explanation has no cs text'])
-    expect(check({ ...phrase, explanation: 'x' })).toEqual(['explanation must be an object with a text per UI language (en, cs)'])
+    expect(check({ ...phrase, explanation: { en: 'x', de: 'x' } })).toEqual(['explanation has no cs text'])
+    expect(check({ ...phrase, explanation: 'x' })).toEqual(['explanation must be an object with a text per UI language (en, cs, de)'])
     const idle = 'the noun has an explanation, but no variant with the remark meaning or set-phrase:<preposition>'
     expect(check({ ...noun, explanation })).toEqual([idle])
     expect(check({ ...noun, explanation, cells: [{ id: 'ins-pl', acceptedForms: [{ value: 'nohama', remarks: ['dual'] }] }] })).toEqual([idle])

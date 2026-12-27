@@ -9,7 +9,7 @@ export const testLanguage = (id: string): Language => ({
   htmlLang: id,
   specialChars: [],
   shortcuts: {},
-  texts: { en: { name: id, shortcutHelp: [] }, cs: { name: id, shortcutHelp: [] } },
+  texts: { en: { name: id, shortcutHelp: [] }, cs: { name: id, shortcutHelp: [] }, de: { name: id, shortcutHelp: [] } },
 })
 
 const noTexts = { title: '', name: '', intro: '', empty: '' }
@@ -19,14 +19,14 @@ export const testQuizType = (id: string, group: QuizGroupId = 'word-forms'): Qui
   contract: { validateItem: () => [], keyOf: () => '' },
   meters: [{ id: 'answers', label: 'meter.answers' }],
   mainMeter: 'answers',
-  texts: { en: noTexts, cs: noTexts },
+  texts: { en: noTexts, cs: noTexts, de: noTexts },
   mount: () => ({ applyTexts: () => {} }),
 })
 
 /** The credits of a made-up dataset, which name it. */
 export const testCredits = (source: string, language: string, quizType: string): Credits => {
   const text = [`${source}/${language}/${quizType}`]
-  return { en: text, cs: text }
+  return { en: text, cs: text, de: text }
 }
 
 type Provides = [language: string, quizType: string]
@@ -35,6 +35,6 @@ export const testSource = (id: string, trust: Source['trust'], provides: Provide
   name,
   url: `https://${id}.example/`,
   trust,
-  terms: { en: [], cs: [] },
+  terms: { en: [], cs: [], de: [] },
   provides: provides.map(([language, quizType]) => ({ language, quizType, delivery: { kind: 'bundled' }, credits: testCredits(id, language, quizType) })),
 })

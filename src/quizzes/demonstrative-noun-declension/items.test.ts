@@ -76,7 +76,7 @@ describe('demonstrativeNounContract', () => {
   it('accepts the other remarks a noun keeps in a sentence quiz, and its explanation, as adjectives with nouns does', () => {
     const sen = {
       ...noun,
-      explanation: { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.' },
+      explanation: { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.', de: 'Nur nach <em>ze</em>.' },
       cells: [
         { id: 'nom-sg', acceptedForms: [{ value: 'sen', remarks: ['bookish'] }] },
         { id: 'gen-sg', acceptedForms: [{ value: 'sna', remarks: ['set-phrase:z'] }, { value: 'snu' }] },

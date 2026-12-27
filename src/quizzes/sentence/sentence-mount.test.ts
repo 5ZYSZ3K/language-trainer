@@ -143,7 +143,7 @@ describe('the nodes of an answer line', () => {
 
     it('hands the dialog the noun’s own explanation, if the noun has it', () => {
       const variant = { value: 'sna', remarks: ['set-phrase' as const] }
-      const explanation = { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.' }
+      const explanation = { en: 'After <em>ze</em> only.', cs: 'Jen po <em>ze</em>.', de: 'Nur nach <em>ze</em>.' }
       const button = formExplainButton({ kind: 'explain', variant, explanation }, t, dialog) as unknown as Element
       button.fire('click')
       expect(opened).toEqual([[variant, explanation]])

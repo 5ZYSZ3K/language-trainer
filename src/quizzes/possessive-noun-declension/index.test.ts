@@ -56,11 +56,13 @@ describe('possessiveNounDeclension', () => {
 describe('the texts of possessiveNounDeclension', () => {
   const texts = possessiveNounDeclension.texts
 
-  it('names the quiz in the menu, and its pronoun field, in both UI languages', () => {
+  it('names the quiz in the menu, and its pronoun field, in every UI language', () => {
     expect(texts.en.name).toBe('Possessives with nouns')
     expect(texts.cs.name).toBe('Přivlastňovací zájmena s podstatnými jmény')
+    expect(texts.de.name).toBe('Possessivpronomen mit Substantiven')
     expect(texts.en['field.pronoun']).toBe('The possessive pronoun')
     expect(texts.cs['field.pronoun']).toBe('Přivlastňovací zájmeno')
+    expect(texts.de['field.pronoun']).toBe('Das Possessivpronomen')
   })
 
   it('labels the chip of each remark as personal pronouns does: less common', () => {
@@ -80,6 +82,7 @@ describe('the texts of possessiveNounDeclension', () => {
   it('words the case and number of a sentence, e.g. 3. dative, singular, from the two labels', () => {
     expect(formText((key) => texts.en[key]!, 'dat', 'sg')).toBe('3. dative, singular')
     expect(formText((key) => texts.cs[key]!, 'ins', 'pl')).toBe('7. pád – instrumentál, množné číslo')
+    expect(formText((key) => texts.de[key]!, 'dat', 'sg')).toBe('3. Dativ, Singular')
   })
 
   it('words each chip of a noun, the label of the ⓘ and the Close of its dialog as the noun quiz does, in each UI language', () => {

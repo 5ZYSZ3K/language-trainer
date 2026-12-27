@@ -868,7 +868,7 @@ describe('scrapeList: source material', () => {
           { id: 'gen-sg', acceptedForms: genitive },
         ],
       })
-      const written: NounItem = { ...noun([{ value: 'sna', remarks: ['set-phrase:z'] }, { value: 'snu' }]), explanation: { en: 'After ze.', cs: 'Po ze.' } }
+      const written: NounItem = { ...noun([{ value: 'sna', remarks: ['set-phrase:z'] }, { value: 'snu' }]), explanation: { en: 'After ze.', cs: 'Po ze.', de: 'Nach ze.' } }
       const scraper: EntryScraper<NounItem> = { ...stub, parse: () => ({ item: noun([{ value: 'sna' }, { value: 'snu' }]) }) }
       const get = recordingGet().get
       const result = await scrapeList({ scraper, contract: nounDeclensionContract, entries: ['sen'], existing: [written], force: true, get, save: noSave })

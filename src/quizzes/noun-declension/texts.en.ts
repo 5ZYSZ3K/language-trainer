@@ -1,4 +1,4 @@
-/** The quiz's own texts. Its Czech twin is typed against these keys, so a key missing there is a compile error. */
+/** The quiz's own texts. The other UI languages' are typed against these keys, so a key missing in one is a compile error. */
 export const en = {
   title: 'Czech noun trainer',
   name: 'Nouns: declension',

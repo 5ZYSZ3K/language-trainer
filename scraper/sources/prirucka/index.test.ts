@@ -195,7 +195,7 @@ describe('prirucka adapters', () => {
 
     it('with --force, keeps the remarks and the explanation written by hand, and warns about a remark whose variant is gone', async () => {
       await writeFile(join(listsDir, 'cs', 'noun-declension.txt'), 'manžel')
-      const explanation = { en: '<p>Two plurals.</p>', cs: '<p>Dvě množná čísla.</p>' }
+      const explanation = { en: '<p>Two plurals.</p>', cs: '<p>Dvě množná čísla.</p>', de: '<p>Zwei Plurale.</p>' }
       const written: NounItem = {
         prompt: 'manžel',
         gender: 'm. živ.',

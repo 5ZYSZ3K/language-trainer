@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Item } from '../../core/cell'
-import { UI_LANGUAGES } from '../../i18n'
+import { UI_LANGUAGES, type UiLanguage } from '../../i18n'
 import { uiTexts } from '../../ui'
 import { nounCaseLabelKey, nounCaseIds, nounDeclensionCellIds, nounNumberLabelKey, nounNumbers, partsOf } from './cells'
 import { NOUN_REMARK_CODES, nounDeclension, nounDeclensionContract } from './index'
@@ -38,9 +38,10 @@ describe('nounDeclension', () => {
 describe('the texts of nounDeclension', () => {
   const texts = nounDeclension.texts
 
-  it('names the page, as heading and document title, and in the menu, in both UI languages', () => {
+  it('names the page, as heading and document title, and in the menu, in every UI language', () => {
     expect(texts.en.title).toBe('Czech noun trainer')
     expect(texts.cs.title).toBe('Trénink skloňování českých podstatných jmen')
+    expect(texts.de.title).toBe('Tschechische Substantive üben')
     for (const language of UI_LANGUAGES) expect(texts[language].name, language).toBeTruthy()
   })
 
@@ -61,11 +62,12 @@ describe('the texts of nounDeclension', () => {
     }
   })
 
-  it('names the source’s labels as dictionaries do, in both UI languages', () => {
-    const labels = (language: 'en' | 'cs') =>
+  it('names the source’s labels as dictionaries do, in every UI language', () => {
+    const labels = (language: UiLanguage) =>
       (['set-phrase', 'bookish', 'colloquial', 'expressive', 'archaic', 'less-commonly-used'] as const).map((code) => texts[language][`remark.${code}`])
     expect(labels('en')).toEqual(['set phrase', 'bookish', 'colloquial', 'expressive', 'archaic', 'less common'])
     expect(labels('cs')).toEqual(['ustálené spojení', 'knižní', 'hovorové', 'expresivní', 'zastaralé', 'méně časté'])
+    expect(labels('de')).toEqual(['feste Wendung', 'gehoben', 'umgangssprachlich', 'expressiv', 'veraltet', 'seltener'])
   })
 
   it('numbers the Czech cases the way Czech does, with the vocative fifth', () => {
@@ -73,6 +75,8 @@ describe('the texts of nounDeclension', () => {
     expect(texts.cs['case.voc']).toMatch(/^5\. /)
     expect(texts.cs['case.ins']).toMatch(/^7\. /)
     expect(texts.en['case.voc']).toMatch(/^5\. /)
+    expect(texts.de['case.acc']).toBe('4. Akkusativ')
+    expect(texts.de['case.loc']).toBe('6. Lokativ')
   })
 
   it('does not reuse a key of the shared type-in texts, which its area is filled in together with', () => {
@@ -185,7 +189,7 @@ describe('nounDeclensionContract', () => {
 
   describe('remarks and the explanation', () => {
     // Test data only: the real dataset is tagged by hand, by the owner.
-    const explanation = { en: '<em>manželové</em> are married men, <em>manželé</em> couples.', cs: '<em>manželové</em> jsou ženatí muži, <em>manželé</em> páry.' }
+    const explanation = { en: '<em>manželové</em> are married men, <em>manželé</em> couples.', cs: '<em>manželové</em> jsou ženatí muži, <em>manželé</em> páry.', de: '<em>manželové</em> sind Ehemänner, <em>manželé</em> Paare.' }
     const withVariants = (cellIndex: number, acceptedForms: { value: string; remarks?: string[] }[]) => {
       const item = valid()
       item.cells[cellIndex]!.acceptedForms = acceptedForms
@@ -311,17 +315,17 @@ describe('nounDeclensionContract', () => {
     it('reports an explanation that is not an object of texts', () => {
       const dual = withVariants(insPl, [{ value: 'nohami' }, { value: 'nohama', remarks: ['dual'] }])
       for (const bad of ['text', null, ['en', 'cs']]) {
-        expect(problems({ ...dual, explanation: bad }), String(bad)).toEqual(['explanation must be an object with a text per UI language (en, cs)'])
+        expect(problems({ ...dual, explanation: bad }), String(bad)).toEqual(['explanation must be an object with a text per UI language (en, cs, de)'])
       }
     })
 
-    it('reports an explanation without both en and cs, or with an empty one', () => {
+    it('reports an explanation without a text in every UI language, or with an empty one', () => {
       const dual = withVariants(insPl, [{ value: 'nohami' }, { value: 'nohama', remarks: ['dual'] }])
-      expect(problems({ ...dual, explanation: { en: explanation.en } })).toEqual(['explanation has no cs text'])
-      expect(problems({ ...dual, explanation: { cs: explanation.cs } })).toEqual(['explanation has no en text'])
-      expect(problems({ ...dual, explanation: { en: ' ', cs: explanation.cs } })).toEqual(['explanation has no en text'])
-      expect(problems({ ...dual, explanation: { en: explanation.en, cs: 7 } })).toEqual(['explanation has no cs text'])
-      expect(problems({ ...dual, explanation: {} })).toEqual(['explanation has no en text', 'explanation has no cs text'])
+      expect(problems({ ...dual, explanation: { en: explanation.en, de: explanation.de } })).toEqual(['explanation has no cs text'])
+      expect(problems({ ...dual, explanation: { cs: explanation.cs, de: explanation.de } })).toEqual(['explanation has no en text'])
+      expect(problems({ ...dual, explanation: { en: ' ', cs: explanation.cs, de: explanation.de } })).toEqual(['explanation has no en text'])
+      expect(problems({ ...dual, explanation: { en: explanation.en, cs: 7, de: explanation.de } })).toEqual(['explanation has no cs text'])
+      expect(problems({ ...dual, explanation: {} })).toEqual(['explanation has no en text', 'explanation has no cs text', 'explanation has no de text'])
     })
   })
 

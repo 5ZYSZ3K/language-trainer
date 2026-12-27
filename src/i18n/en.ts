@@ -1,6 +1,6 @@
 /**
- * The shell's own texts. What a quiz type or the type-in blocks show lives with them. Its Czech twin is typed against
- * these keys, so a key missing there is a compile error.
+ * The shell's own texts. What a quiz type or the type-in blocks show lives with them. The other UI languages'
+ * are typed against these keys, so a key missing in one is a compile error.
  */
 export const en = {
   'menu.open': 'Open the menu',

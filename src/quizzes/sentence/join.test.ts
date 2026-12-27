@@ -49,7 +49,7 @@ describe('the join of the sentence quizzes', () => {
     expect(Object.keys(item!)).toEqual(['kind', 'prompt', 'gender', 'categories', 'cells'])
   })
 
-  const explanation = { en: '<em>Sna</em> only after <em>ze</em>.', cs: '<em>Sna</em> jen po <em>ze</em>.' }
+  const explanation = { en: '<em>Sna</em> only after <em>ze</em>.', cs: '<em>Sna</em> jen po <em>ze</em>.', de: '<em>Sna</em> nur nach <em>ze</em>.' }
   const remarked = (value: string, ...remarks: string[]): Variant => ({ value, remarks })
   /** The join's item for a noun with these `cells` and an explanation. */
   const joinedNoun = (...cells: ReturnType<typeof cell>[]) =>

@@ -27,9 +27,10 @@ describe('Czech', () => {
     expect([typed("b'"), typed('a^'), typed('a@')]).toEqual(["b'", 'a^', 'a@'])
   })
 
-  it('names itself in both UI languages and lists the three shortcuts in each', () => {
+  it('names itself in every UI language and lists the three shortcuts in each', () => {
     expect(cs.texts.en.name).toBe('Czech')
     expect(cs.texts.cs.name).toBe('čeština')
+    expect(cs.texts.de.name).toBe('Tschechisch')
     expect(cs.texts.en.shortcutHelp).toEqual([
       "' after a vowel gives an acute: á é í ó ú ý",
       '^ after a letter gives a háček: č ď ě ň ř š ť ž',
@@ -39,6 +40,11 @@ describe('Czech', () => {
       "' po samohlásce dá čárku: á é í ó ú ý",
       '^ po písmenu dá háček: č ď ě ň ř š ť ž',
       'u@ dá ů',
+    ])
+    expect(cs.texts.de.shortcutHelp).toEqual([
+      "' nach einem Vokal ergibt einen Akut: á é í ó ú ý",
+      '^ nach einem Buchstaben ergibt ein Hatschek: č ď ě ň ř š ť ž',
+      'u@ ergibt ů',
     ])
   })
 })
