@@ -45,7 +45,7 @@ export interface Selection {
   readonly language: Language | undefined
   /** Every source that provides something for the language, untrusted ones included: trusted first, then by name. */
   readonly sources: readonly SourceChoice[]
-  /** The chosen source, else the first trusted one of `sources`; undefined if there is none and the user must choose. */
+  /** The chosen source, else the first of `sources`: a trusted one, unless the language has none. Undefined only without a language. */
   readonly selected: SourceChoice | undefined
   /** With `includeOtherSources`: the other sources' quizzes, grouped by source, in the order of `sources`. Otherwise empty. */
   readonly others: readonly SourceChoice[]
@@ -75,9 +75,7 @@ export function select(registries: Registries, state: SelectionState): Selection
     .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name))
     .map(choice)
 
-  const selected =
-    sources.find((candidate) => candidate.source.id === state.sourceId) ??
-    sources.find((candidate) => candidate.source.trust === 'trusted')
+  const selected = sources.find((candidate) => candidate.source.id === state.sourceId) ?? sources[0]
   const others = state.includeOtherSources ? sources.filter((candidate) => candidate !== selected) : []
   return { languages, language, sources, selected, others }
 }

@@ -69,11 +69,11 @@ describe('select: sources', () => {
     expect(select(r, { ...state, sourceId: 'nope' }).selected?.source.id).toBe('s-a')
   })
 
-  it('selects nothing when no source is trusted, and the user must choose', () => {
+  it('selects the first one when no source is trusted, unless another is chosen', () => {
     const untrusted = registries([source('x', 'unverified', [['cs', 'verbs']]), source('y', 'unverified', [['cs', 'nouns']])])
     const view = select(untrusted, state)
     expect(ids(view.sources.map((s) => s.source))).toEqual(['x', 'y'])
-    expect(view.selected).toBeUndefined()
+    expect(view.selected?.source.id).toBe('x')
     expect(select(untrusted, { ...state, sourceId: 'y' }).selected?.source.id).toBe('y')
   })
 
@@ -144,11 +144,10 @@ describe('select: other sources', () => {
     }
   })
 
-  it('lists every source as an other one when none is selected', () => {
+  it('lists the others also when no source is trusted', () => {
     const untrusted = registries([source('x', 'unverified', [['cs', 'verbs']]), source('y', 'unverified', [['cs', 'nouns']])])
     const view = select(untrusted, { language: 'cs', includeOtherSources: true })
-    expect(view.selected).toBeUndefined()
-    expect(view.others.map((group) => group.source.id)).toEqual(['x', 'y'])
+    expect(view.others.map((group) => group.source.id)).toEqual(['y'])
   })
 })
 
@@ -166,9 +165,9 @@ describe('defaultPool', () => {
     expect(defaultPool({ ...r, languages: [language('cs'), language('de')] })).toEqual({ language: 'cs', source: 'prime', quizType: 'verbs' })
   })
 
-  it('is undefined when nothing is provided, or when no source is trusted', () => {
+  it('is of an unverified source when the language has no trusted one, and undefined when nothing is provided', () => {
+    expect(defaultPool(registries([source('x', 'unverified', [['cs', 'verbs']])]))).toEqual({ language: 'cs', source: 'x', quizType: 'verbs' })
     expect(defaultPool(registries([]))).toBeUndefined()
-    expect(defaultPool(registries([source('x', 'unverified', [['cs', 'verbs']])]))).toBeUndefined()
   })
 })
 
@@ -223,12 +222,16 @@ describe('choose', () => {
     expect(quizIds(choice.source.quizzes)).toEqual(['verbs', 'nouns'])
   })
 
-  it('is undefined when nothing is provided, or when no source is trusted and none was chosen', () => {
-    expect(choose(registries([]))).toBeUndefined()
-    expect(choose(registries([source('x', 'unverified', [['cs', 'verbs']])]))).toBeUndefined()
+  it('opens a language that only unverified sources have, as the menu does when the learner changes the language', () => {
+    const second = registries([source('main', 'trusted', [['cs', 'verbs']]), source('extra', 'unverified', [['de', 'nouns']])])
+    expect(choose(second, { language: 'de', source: 'main', quizType: 'verbs' })?.quiz.pool).toEqual({ language: 'de', source: 'extra', quizType: 'nouns' })
   })
 
-  it('can choose an untrusted source that the learner picked', () => {
+  it('is undefined when nothing is provided', () => {
+    expect(choose(registries([]))).toBeUndefined()
+  })
+
+  it('keeps an unverified source that the learner picked', () => {
     const untrusted = registries([source('x', 'unverified', [['cs', 'verbs']])])
     expect(choose(untrusted, { source: 'x' })?.quiz.pool.source).toBe('x')
   })

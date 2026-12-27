@@ -1212,7 +1212,7 @@ prirucka's terms of reuse were reviewed in
   thicker frame, a ✓ and bold type, and where two sources provide the same quiz type, their tiles name the source.
   Choosing a tile opens the quiz and closes the menu (the current one only closes it, and the round goes on); choosing a
   language, of either kind, leaves it open. The choice is remembered in `localStorage` under `pool`; a remembered choice
-  that no longer exists falls back to the default (the first language, its first trusted source, that source's first quiz).
+  that no longer exists falls back to the default (the first language, its first source, a trusted one before the others, that source's first quiz).
 - **Info.** The quiz's name, what to do, and the typing shortcuts, with the notes the quiz adds to them (verbs: the
   reflexive particle; numerals: every accepted version counts).
 - **Unverified sources.** While a quiz of an unverified source is open, the header has a warning icon. It opens a notice
