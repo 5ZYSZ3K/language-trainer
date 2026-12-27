@@ -1,3 +1,5 @@
+import { joinFileKey, type JoinFile, type JoinInputs } from '../../datasets/join'
+
 /** The parts of speech a word quiz's word can have, in the order the filter lists them. The ids are neutral. */
 export const PARTS_OF_SPEECH = ['noun', 'verb', 'adjective', 'adverb'] as const
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number]
@@ -24,6 +26,17 @@ export interface WordFacts {
   synonyms: string[]
   /** The verb's partners of the other aspect, with their particle if they have one. */
   aspectPartners: string[]
+}
+
+/** The facts among a join's inputs, those of the join file `file`, by word. */
+export const factsByWord = ({ datasets }: JoinInputs, file: JoinFile): ReadonlyMap<string, WordFacts> =>
+  new Map((datasets[joinFileKey(file)] as readonly WordFacts[]).map((facts) => [facts.prompt, facts]))
+
+/** The facts of a word that a quiz has a clue for. */
+export function factsOfWord(prompt: string, facts: ReadonlyMap<string, WordFacts>): WordFacts {
+  const found = facts.get(prompt)
+  if (!found) throw new Error(`"${prompt}" has no facts`)
+  return found
 }
 
 const WORD_LISTS = ['forms', 'furtherForms', 'synonyms', 'aspectPartners'] as const

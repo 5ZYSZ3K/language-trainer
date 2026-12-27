@@ -31,7 +31,7 @@ export class DefinitionsPage extends WordRoundPage<DefinedWord> {
     const checked = this.answer !== undefined
     return (this.showsAll ? this.all : this.ticked.slice(0, VISIBLE_MEANINGS)).map(({ note, text, outOfUse }) => ({
       ...(checked && note !== undefined && { note }),
-      text: checked ? text : withBlanks(text, blanksIn(word, text)),
+      text: checked ? text : withBlanks(text, blanksIn(word, text, this.rules)),
       ...(outOfUse && { outOfUse }),
     }))
   }

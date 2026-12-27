@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { nearAnswerOf } from './near-answers'
+import { nearAnswerOf as nearAnswerBy } from './near-answers'
 import type { WordFacts } from './word-facts'
+import { czechWordRules } from './word-rules.cs'
+
+const nearAnswerOf = (word: WordFacts, typed: string) => nearAnswerBy(word, typed, czechWordRules)
 
 const word = (prompt: string, facts: Partial<WordFacts> = {}): WordFacts => ({
   prompt,

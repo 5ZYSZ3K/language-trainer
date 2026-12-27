@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { PartOfSpeech, WordFacts } from './word-facts'
 import { WordRoundPage } from './word-page'
+import { czechWordRules } from './word-rules.cs'
 
 // The round without its DOM: the shared mount draws what this model says and hands it every key press and click.
 
@@ -27,6 +28,7 @@ function pageOf(items: readonly WordFacts[], saved?: unknown, random = () => 0) 
     settings: { get: () => settings, set: (value) => (settings = value) },
     record: (meterId, correct) => void records.push([meterId, correct]),
     random,
+    rules: czechWordRules,
   })
   page.start()
   return { page, records, saved: () => settings }
@@ -93,7 +95,7 @@ describe('a round', () => {
         return [prompt, ...forms]
       }
     }
-    const page = new AnyForm({ items: [maminka], settings: { get: () => undefined, set: () => {} }, record: () => {}, random: () => 0 })
+    const page = new AnyForm({ items: [maminka], settings: { get: () => undefined, set: () => {} }, record: () => {}, random: () => 0, rules: czechWordRules })
     page.start()
     page.check('maminky')
     expect(page.state).toBe('correct')

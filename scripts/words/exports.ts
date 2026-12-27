@@ -18,13 +18,6 @@ export interface Export {
   readonly url: string
 }
 
-/** Wikislovník: the entries of the Czech edition, of every language. */
-export const CZECH_EXPORT: Export = { file: 'raw-wiktextract-data.jsonl.gz', url: 'https://kaikki.org/cswiktionary/raw-wiktextract-data.jsonl.gz' }
-/** The Czech entries of the English edition. */
-export const ENGLISH_EXPORT: Export = { file: 'kaikki.org-dictionary-Czech.jsonl', url: 'https://kaikki.org/dictionary/Czech/kaikki.org-dictionary-Czech.jsonl' }
-
-/** Tatoeba: the Czech sentences, with their ids and owners. */
-export const SENTENCES_EXPORT: Export = { file: 'ces_sentences_detailed.tsv.bz2', url: 'https://downloads.tatoeba.org/exports/per_language/ces/ces_sentences_detailed.tsv.bz2' }
 /** Tatoeba: the languages its members say they speak, and how well. */
 export const SPEAKERS_EXPORT: Export = { file: 'user_languages.tar.bz2', url: 'https://downloads.tatoeba.org/exports/user_languages.tar.bz2' }
 

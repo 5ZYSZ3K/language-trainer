@@ -1,8 +1,11 @@
 /**
  * Usage: npm run make:cs:word-quizzes [-- [--download] [--review <file>]]
  *
- * Makes the data of the word quizzes, the join files of words from definitions and words from sentences, from the
- * vocabulary, the files written by hand and four published exports. In data/cs/:
+ * (tsx scripts/make-word-quizzes.ts <language> [--download] [--review <file>])
+ *
+ * Makes the data of the word quizzes of a learned language, the join files of words from definitions and, if it has that
+ * quiz, words from sentences, from the vocabulary, the files written by hand and published exports, by what the language
+ * brings (scripts/words/language.ts). For Czech, in data/cs/:
  *
  *   wiktionary/word-facts.json       what the dictionaries say of each word that a quiz may ask, once
  *   wiktionary/definitions.json      every meaning of the words that words from definitions may ask
@@ -29,88 +32,115 @@ import { joinFilePath } from '../src/datasets/join'
 import type { ExampleSentence } from '../src/quizzes/word-from-sentences/items'
 import { readFilesBelow } from './joins/check'
 import { changesMark, parseChanges } from './words/changes'
-import { CZECH_EXPORT, ENGLISH_EXPORT, ensureExports, EXPORTS_FOLDER, readExport, readLines, SENTENCES_EXPORT, SPEAKERS_EXPORT, type Export } from './words/exports'
-import { CZECH_CHANGES, CZECH_CRUDE_WORDS, CZECH_VOCABULARY, MAKE_WORD_QUIZZES, vocabularyWords } from './words/files'
+import { ensureExports, EXPORTS_FOLDER, readExport, readLines, SPEAKERS_EXPORT, type Export } from './words/exports'
+import { listsOf, vocabularyWords, type SentenceRules, type WordLanguage } from './words/language'
+import { WORD_LANGUAGES } from './words/languages'
 import { countsByQuiz, reviewOf } from './words/review'
 import { nativeSpeaker, readSentence } from './words/sentences'
-import { aspectPartnersOf, czechEntry, dictionaryOf, type AspectEntry, type ExportEntry } from './words/wiktionary'
+import { dictionaryOf, entryOf, type AspectEntry, type ExportEntry } from './words/wiktionary'
 import { filesOf, makeWordData, quizzesOf } from './words/word-data'
 
 export interface MakeOptions {
   /** The repository root. */
   readonly root: string
-  /** The command's arguments. */
+  /** The script's arguments: the learned language's id, then the command's own. */
   readonly args: readonly string[]
+  /** The learned languages there are, by id. */
+  readonly languages: Readonly<Record<string, WordLanguage>>
   readonly fetch: typeof fetch
   readonly log: (line: string) => void
   readonly error: (line: string) => void
 }
 
 /** Runs the command over the repository at `root` and gives its exit code: 0, 1 if nothing was written, 2 for bad usage. */
-export async function runMake({ root, args, fetch, log, error }: MakeOptions): Promise<number> {
+export async function runMake({ root, args: [id, ...args], languages, fetch, log, error }: MakeOptions): Promise<number> {
+  const language = id !== undefined && Object.hasOwn(languages, id) ? languages[id] : undefined
+  if (!language) {
+    error(`Usage: tsx scripts/make-word-quizzes.ts <language> [--download] [--review <file>], one of: ${Object.keys(languages).join(', ')}`)
+    return 2
+  }
   const options = parseArgs(args)
   if (!options) {
-    error(`Usage: ${MAKE_WORD_QUIZZES} [-- [--download] [--review <file>]]`)
+    error(`Usage: ${language.command} [-- [--download] [--review <file>]]`)
     return 2
   }
 
-  const paths = [...CZECH_VOCABULARY, CZECH_CHANGES, CZECH_CRUDE_WORDS]
+  const paths = listsOf(language)
   const lists = await readFilesBelow(join(root, 'lists'), paths)
   const missing = paths.filter((path) => lists[path] === undefined).map((path) => `lists/${path}: missing`)
   if (missing.length > 0) return refuse(missing, error)
-  const read = parseChanges(lists[CZECH_CHANGES]!)
-  if ('problems' in read) return refuse(read.problems.map((problem) => `lists/${CZECH_CHANGES}: ${problem}`), error)
+  const read = parseChanges(lists[language.changes]!)
+  if ('problems' in read) return refuse(read.problems.map((problem) => `lists/${language.changes}: ${problem}`), error)
   const { changes } = read
 
   const folder = join(root, EXPORTS_FOLDER)
-  await ensureExports({ folder, exports: [CZECH_EXPORT, ENGLISH_EXPORT, SENTENCES_EXPORT, SPEAKERS_EXPORT], download: options.download, fetch, log })
-  const data = makeWordData({ words: vocabularyWords(lists), ...(await readExports(({ file }) => join(folder, file))), crudeWords: parseList(lists[CZECH_CRUDE_WORDS]!), changes })
-  if (data.unmatched.length > 0) return refuse(data.unmatched.map((change) => `lists/${CZECH_CHANGES}: ${change}`), error)
-  const { made, problems } = quizzesOf(data)
+  const { aspectPartners, sentences: rules } = language
+  const exports = [language.dictionary, ...(aspectPartners ? [aspectPartners.export] : []), ...(rules ? [rules.export, SPEAKERS_EXPORT] : [])]
+  await ensureExports({ folder, exports, download: options.download, fetch, log })
+  const pathOf = ({ file }: Export) => join(folder, file)
+  const data = makeWordData({
+    words: vocabularyWords(language, lists),
+    dictionary: dictionaryOf(await readEntries(pathOf(language.dictionary), language), language.entries),
+    ...(aspectPartners && { aspectPartnersOf: aspectPartners.partnersOf(await readVerbs(pathOf(aspectPartners.export), language)) }),
+    ...(rules && { forSentences: { rules, sentences: await readSentences(pathOf, rules), crudeWords: parseList(lists[rules.crudeWords]!) } }),
+    changes,
+  })
+  if (data.unmatched.length > 0) return refuse(data.unmatched.map((change) => `lists/${language.changes}: ${change}`), error)
+  const { made, problems } = quizzesOf(data, language)
   if (problems.length > 0) return refuse(problems, error)
 
   const mark = changesMark(changes)
-  const files = filesOf(data).map(({ file, items }) => ({ path: `data/${joinFilePath(file)}`, value: { ...file, items, changes: mark } }))
+  const files = filesOf(data, language).map(({ file, items }) => ({ path: `data/${joinFilePath(file)}`, value: { ...file, items, changes: mark } }))
   await writeJsonFiles(files.map(({ path, value }, i) => ({ file: join(root, path), tmpFile: join(root, `.word-data-${i + 1}.tmp`), value })))
 
   for (const { quiz, counts } of countsByQuiz(made)) {
     log(`${quiz}:`)
     for (const { what, words } of counts) log(`  ${what}: ${words}`)
   }
-  const lacking = new Set([...made.definitions.leftOut, ...made.sentences.leftOut].filter(({ reason }) => reason === 'noEntry').map(({ word }) => word))
+  const lacking = new Set([...made.definitions.leftOut, ...(made.sentences?.leftOut ?? [])].filter(({ reason }) => reason === 'noEntry').map(({ word }) => word))
   if (lacking.size > 0) log(`The export has no entry of: ${[...lacking].join(', ')}`)
   log(`Wrote ${files.map(({ path }) => path).join(', ')}. Run: npm run check-data`)
   if (options.review !== undefined) {
-    await writeFile(options.review, reviewOf(made))
+    await writeFile(options.review, reviewOf(made, language.entries))
     log(`Wrote ${options.review}`)
   }
   return 0
 }
 
-/** What the exports say, each read once: the entries of Wikislovník, the aspect partners of the English edition and the sentences of native speakers. */
-async function readExports(pathOf: (of: Export) => string) {
+/** The language's entries in its Wiktionary. */
+async function readEntries(path: string, { entries: { code } }: WordLanguage): Promise<ExportEntry[]> {
   const entries: ExportEntry[] = []
-  for await (const line of readExport(pathOf(CZECH_EXPORT))) {
-    const entry = czechEntry(line)
+  for await (const line of readExport(path)) {
+    const entry = entryOf(line, code)
     // Only these fields are read: keeping the rest of 70,000 entries would take a lot of memory.
     if (entry) entries.push(pick(entry, ['word', 'lang_code', 'pos', 'senses', 'forms', 'related', 'synonyms']))
   }
+  return entries
+}
+
+/** The language's verbs in the export that has their aspect partners. */
+async function readVerbs(path: string, { entries: { code } }: WordLanguage): Promise<AspectEntry[]> {
   const verbs: AspectEntry[] = []
-  for await (const line of readExport(pathOf(ENGLISH_EXPORT))) {
-    const entry = czechEntry(line)
+  for await (const line of readExport(path)) {
+    const entry = entryOf(line, code)
     if (entry?.pos === 'verb') verbs.push(pick(entry, ['word', 'pos', 'forms', 'senses']))
   }
+  return verbs
+}
+
+/** The sentences of the language's native speakers. */
+async function readSentences(pathOf: (of: Export) => string, { export: sentencesExport, code }: SentenceRules): Promise<ExampleSentence[]> {
   const natives = new Set<string>()
   for await (const line of readLines(pathOf(SPEAKERS_EXPORT))) {
-    const name = nativeSpeaker(line)
+    const name = nativeSpeaker(line, code)
     if (name) natives.add(name)
   }
   const sentences: ExampleSentence[] = []
-  for await (const line of readLines(pathOf(SENTENCES_EXPORT))) {
+  for await (const line of readLines(pathOf(sentencesExport))) {
     const sentence = readSentence(line, natives)
     if (sentence) sentences.push(sentence)
   }
-  return { dictionary: dictionaryOf(entries), aspectPartnersOf: aspectPartnersOf(verbs), sentences }
+  return sentences
 }
 
 const pick = <Entry, Key extends keyof Entry>(entry: Entry, keys: readonly Key[]): Pick<Entry, Key> =>
@@ -137,6 +167,7 @@ if (process.argv[1] !== undefined && realpathSync(process.argv[1]) === realpathS
   process.exitCode = await runMake({
     root: resolve(dirname(script), '..'),
     args: process.argv.slice(2),
+    languages: WORD_LANGUAGES,
     fetch,
     log: (line) => console.log(line),
     error: (line) => console.error(line),

@@ -11,16 +11,14 @@
 import { isRecord } from '../../src/core/is-record'
 import { joinFilePath } from '../../src/datasets/join'
 import type { DefinedWord } from '../../src/quizzes/word-from-definitions/items'
-import { DEFINITIONS } from '../../src/quizzes/word-from-definitions/join.cs'
 import type { SentenceWord } from '../../src/quizzes/word-from-sentences/items'
-import { EXAMPLE_SENTENCES } from '../../src/quizzes/word-from-sentences/join.cs'
 import type { WordFacts } from '../../src/quizzes/word/word-facts'
-import { WORD_FACTS } from '../../src/quizzes/word/word-facts.cs'
 import { readJoinInputs, type JoinCheck } from '../joins/check'
-import { czechWordsFromDefinitionsCheck } from '../joins/word-from-definitions'
-import { czechWordsFromSentencesCheck } from '../joins/word-from-sentences'
+import { definitionsCheck } from '../joins/word-from-definitions'
+import { sentencesCheck } from '../joins/word-from-sentences'
 import { changesMark, excludedFrom, outsideVocabulary, parseChanges, type WordChanges } from './changes'
-import { CZECH_CHANGES, CZECH_CRUDE_WORDS, CZECH_VOCABULARY, MAKE_WORD_QUIZZES, vocabularyWords } from './files'
+import { listsOf, vocabularyWords, type WordLanguage } from './language'
+import { WORD_LANGUAGES } from './languages'
 
 /** The files a check of the word quizzes reads: every file below data/, and its own lists by path below lists/. */
 export interface WordCheckFiles {
@@ -37,52 +35,59 @@ export interface WordCheck {
 }
 
 /** The checks of the word quizzes that check-data runs. */
-export const WORD_CHECKS: readonly WordCheck[] = [{ lists: [...CZECH_VOCABULARY, CZECH_CHANGES, CZECH_CRUDE_WORDS], check: checkCzechWords }]
+export const WORD_CHECKS: readonly WordCheck[] = Object.values(WORD_LANGUAGES).map(wordCheckOf)
 
-const [FACTS_PATH, DEFINITIONS_PATH, SENTENCES_PATH] = [WORD_FACTS, DEFINITIONS, EXAMPLE_SENTENCES].map(joinFilePath) as [string, string, string]
+/** The check of the word quizzes of one learned language. */
+export function wordCheckOf(language: WordLanguage): WordCheck {
+  const { command, definitions, sentences } = language
+  const checks = [definitionsCheck(definitions), ...(sentences ? [sentencesCheck(sentences.join)] : [])]
+  /** Every file that a word quiz is joined from, each once. */
+  const paths = [...new Set(checks.flatMap(({ join }) => join.files ?? []).map(joinFilePath))]
+  const factsPath = joinFilePath(definitions.parts.facts)
+  const definitionsPath = joinFilePath(definitions.parts.definitions)
+  const sentencesPath = sentences && joinFilePath(sentences.join.parts.sentences)
+  const where = `lists/${language.changes}`
 
-/** Every file that a word quiz is joined from, each once. */
-const DATA_PATHS = [...new Set([czechWordsFromDefinitionsCheck, czechWordsFromSentencesCheck].flatMap(({ join }) => join.files ?? []).map(joinFilePath))]
+  function check({ data, lists }: WordCheckFiles): string[] {
+    const vocabulary = new Set(vocabularyWords(language, lists))
+    const missing = listsOf(language).filter((path) => lists[path] === undefined)
+    if (missing.length > 0) return missing.map((path) => `lists/${path}: missing`)
 
-function checkCzechWords({ data, lists }: WordCheckFiles): string[] {
-  const where = `lists/${CZECH_CHANGES}`
-  const missing: string[] = []
-  const vocabulary = new Set(vocabularyWords(lists, missing))
-  for (const path of [CZECH_CHANGES, CZECH_CRUDE_WORDS]) if (lists[path] === undefined) missing.push(path)
-  if (missing.length > 0) return missing.map((path) => `lists/${path}: missing`)
+    const read = parseChanges(lists[language.changes]!)
+    if ('problems' in read) return read.problems.map((problem) => `${where}: ${problem}`)
+    const { changes } = read
 
-  const read = parseChanges(lists[CZECH_CHANGES]!)
-  if ('problems' in read) return read.problems.map((problem) => `${where}: ${problem}`)
-  const { changes } = read
+    const problems = [...outsideVocabulary(wordsNamedBy(changes), vocabulary).map((problem) => `${where}: ${problem}`), ...unusedFacts(data)]
+    const mark = changesMark(changes)
+    // A file that is missing or cannot be read is a problem of its own, which the checks of the joins report.
+    const stale = paths.filter((path) => {
+      const file = readFile(data[path])
+      return file && file.changes !== mark
+    })
+    if (stale.length > 0) return [...problems, ...stale.map((path) => `${where}: has changed since data/${path} was made. Run: ${command}`)]
 
-  const problems = [...outsideVocabulary(wordsNamedBy(changes), vocabulary).map((problem) => `${where}: ${problem}`), ...unusedFacts(data)]
-  const mark = changesMark(changes)
-  // A file that is missing or cannot be read is a problem of its own, which the checks of the joins report.
-  const stale = DATA_PATHS.filter((path) => {
-    const file = readFile(data[path])
-    return file && file.changes !== mark
-  })
-  if (stale.length > 0) return [...problems, ...stale.map((path) => `${where}: has changed since data/${path} was made. Run: ${MAKE_WORD_QUIZZES}`)]
+    const defined = itemsOf<DefinedWord>(definitionsCheck(definitions), data)
+    const asked = sentences ? itemsOf<SentenceWord>(sentencesCheck(sentences.join), data) : []
+    return [
+      ...problems,
+      ...[
+        ...ignoredByDefinitions(changes, defined).map((problem) => `data/${definitionsPath}: ${problem}`),
+        ...ignoredBySentences(changes, asked).map((problem) => `data/${sentencesPath}: ${problem}`),
+        ...lackedSynonyms(changes, [...defined, ...asked]).map((problem) => `data/${factsPath}: ${problem}`),
+      ].map((problem) => `${problem}. Run: ${command}`),
+    ]
+  }
 
-  const definitions = itemsOf<DefinedWord>(czechWordsFromDefinitionsCheck, data)
-  const sentences = itemsOf<SentenceWord>(czechWordsFromSentencesCheck, data)
-  return [
-    ...problems,
-    ...[
-      ...ignoredByDefinitions(changes, definitions).map((problem) => `data/${DEFINITIONS_PATH}: ${problem}`),
-      ...ignoredBySentences(changes, sentences).map((problem) => `data/${SENTENCES_PATH}: ${problem}`),
-      ...lackedSynonyms(changes, [...definitions, ...sentences]).map((problem) => `data/${FACTS_PATH}: ${problem}`),
-    ].map((problem) => `${problem}. Run: ${MAKE_WORD_QUIZZES}`),
-  ]
-}
+  /** The words that have facts though no quiz has definitions or sentences of them: only here are the words of all of them at hand. */
+  function unusedFacts(data: WordCheckFiles['data']): string[] {
+    const [facts, ...quizzes] = [factsPath, definitionsPath, ...(sentencesPath ? [sentencesPath] : [])].map((path) => readFile(data[path])?.prompts)
+    // Without the words of one of the quizzes nobody can tell.
+    if (!facts || quizzes.includes(undefined)) return []
+    const used = new Set(quizzes.flat())
+    return facts.filter((word) => !used.has(word)).map((word) => `data/${factsPath}: neither word quiz has ${word}. Run: ${command}`)
+  }
 
-/** The words that have facts though neither quiz has definitions or sentences of them: only here are the words of both at hand. */
-function unusedFacts(data: WordCheckFiles['data']): string[] {
-  const [facts, ...quizzes] = [FACTS_PATH, DEFINITIONS_PATH, SENTENCES_PATH].map((path) => readFile(data[path])?.prompts)
-  // Without the words of one of the quizzes nobody can tell.
-  if (!facts || quizzes.includes(undefined)) return []
-  const used = new Set(quizzes.flat())
-  return facts.filter((word) => !used.has(word)).map((word) => `data/${FACTS_PATH}: neither word quiz has ${word}. Run: ${MAKE_WORD_QUIZZES}`)
+  return { lists: listsOf(language), check }
 }
 
 /** The items of a quiz, as the page makes them; none if its join has a problem, which its check reports. */

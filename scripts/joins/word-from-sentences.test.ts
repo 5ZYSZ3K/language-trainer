@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { czechWordsFromSentences } from '../../src/quizzes/word-from-sentences/join.cs'
 import { bátSe, vůz } from '../../src/quizzes/word-from-sentences/test-support'
-import { czechWordsFromSentencesCheck } from './word-from-sentences'
+import { sentencesCheck } from './word-from-sentences'
 
 const factsOf = ({ sentences: _sentences, synonymAndPartnerForms: _forms, ...facts }: typeof vůz) => facts
 const sentencesOf = ({ prompt, sentences }: typeof vůz) => ({ prompt, sentences })
@@ -11,7 +12,7 @@ const obávatSe = { prompt: 'obávat se', forms: ['obávám'] }
 const FACTS = 'data/cs/wiktionary/word-facts.json'
 const OTHER_FORMS = 'data/cs/wiktionary/other-forms.json'
 const check = ({ sentences = [vůz, bátSe].map(sentencesOf), facts = [auto, factsOf(bátSe), factsOf(vůz)], otherForms = [obávatSe] }: { sentences?: unknown[]; facts?: unknown[]; otherForms?: unknown[] } = {}) =>
-  czechWordsFromSentencesCheck.check({ datasets: { 'cs/tatoeba/example-sentences': sentences, 'cs/wiktionary/word-facts': facts, 'cs/wiktionary/other-forms': otherForms }, lists: {} })
+  sentencesCheck(czechWordsFromSentences).check({ datasets: { 'cs/tatoeba/example-sentences': sentences, 'cs/wiktionary/word-facts': facts, 'cs/wiktionary/other-forms': otherForms }, lists: {} })
 
 describe('the check of words from sentences', () => {
   it('gives each word its facts and its sentences, with the forms of its synonyms from the facts or the other forms', () => {
@@ -40,6 +41,12 @@ describe('the check of words from sentences', () => {
     expect(check({ otherForms: [obávatSe, { prompt: 'dům', forms: ['domu'] }] }).problems).toEqual([
       `${OTHER_FORMS} has "dům", which is neither a synonym nor an aspect partner of a word with sentences`,
     ])
+  })
+
+  it('refuses a sentence that has no form of the word to blank', () => {
+    const [first, ...others] = vůz.sentences
+    const { items, problems } = check({ sentences: [{ prompt: 'vůz', sentences: [{ ...first, text: 'Nic tu není.' }, ...others] }, sentencesOf(bátSe)] })
+    expect({ items, problems }).toEqual({ items: [], problems: ['"vůz": sentence 1 has no form of the word to blank'] })
   })
 
   it('refuses facts that cannot be read, and an item that breaks the contract', () => {

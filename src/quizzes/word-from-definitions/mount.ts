@@ -2,6 +2,7 @@ import { getUiLanguage } from '../../i18n'
 import { externalLink } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { mountWordRounds, type WordView } from '../word/word-mount'
+import { wordRulesOf } from '../word/word-rules'
 import type { DefinedWord } from './items'
 import { DefinitionsPage, type ShownMeaning } from './page'
 import { t } from './texts'
@@ -67,6 +68,6 @@ function meaningItem({ note, text, outOfUse = [] }: ShownMeaning): HTMLElement {
  * `words` (per checked word).
  */
 export function mountWordFromDefinitions(container: HTMLElement, host: QuizHost<DefinedWord>): QuizInstance {
-  const page = new DefinitionsPage({ items: host.items, settings: host.settings, record: host.record, random: Math.random })
+  const page = new DefinitionsPage({ items: host.items, settings: host.settings, record: host.record, random: Math.random, rules: wordRulesOf(host.language.id) })
   return mountWordRounds(container, host, { page, t, view: definitionsView(page) })
 }

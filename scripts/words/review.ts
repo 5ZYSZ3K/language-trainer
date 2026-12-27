@@ -2,6 +2,7 @@
 import { drawSome } from '../../src/core/pick'
 import { blanksIn, type DefinedWord, type Meaning } from '../../src/quizzes/word-from-definitions/items'
 import { withBlanks } from '../../src/quizzes/word/blank'
+import type { WordRules } from '../../src/quizzes/word/word-rules'
 import { sentenceUrl, SHOWN_SENTENCES, type SentenceWord } from '../../src/quizzes/word-from-sentences/items'
 import { LEFT_OUT_REASONS } from './definitions'
 import { SENTENCES_LEFT_OUT_REASONS } from './sentences'
@@ -33,7 +34,8 @@ export interface MadeQuiz<Item> {
 /** What a run has made of each word quiz. */
 export interface MadeQuizzes {
   readonly definitions: MadeQuiz<DefinedWord>
-  readonly sentences: MadeQuiz<SentenceWord>
+  /** Left out for a language that has only words from definitions. */
+  readonly sentences?: MadeQuiz<SentenceWord>
 }
 
 /** How many words of a quiz, by its name, are kept and left out. */
@@ -42,9 +44,9 @@ interface QuizCounts {
   readonly counts: ReturnType<typeof countsOf>
 }
 
-export const countsByQuiz = ({ definitions, sentences }: MadeQuizzes): [definitions: QuizCounts, sentences: QuizCounts] => [
+export const countsByQuiz = ({ definitions, sentences }: MadeQuizzes): [definitions: QuizCounts, ...sentences: QuizCounts[]] => [
   { quiz: 'Words from definitions', counts: countsOf(definitions, LEFT_OUT_REASONS) },
-  { quiz: 'Words from sentences', counts: countsOf(sentences, SENTENCES_LEFT_OUT_REASONS) },
+  ...(sentences ? [{ quiz: 'Words from sentences', counts: countsOf(sentences, SENTENCES_LEFT_OUT_REASONS) }] : []),
 ]
 
 /** How many words are kept, and left out for each of `reasons`, which says what each id means. */
@@ -60,20 +62,20 @@ const cell = (text: string): string => text.replace(/[\\|_*`~<>[\]]/g, '\\$&')
 const numbered = (meanings: readonly Meaning[], textOf: (meaning: Meaning) => string): string =>
   meanings.map((meaning, i) => `${i + 1}. ${cell(textOf(meaning))}`).join('<br>')
 
-const row = (word: DefinedWord): string =>
-  `| [${cell(word.prompt)}](${word.sourceUrl}) | ${numbered(word.meanings, ({ text }) => withBlanks(text, blanksIn(word, text)))} | ${numbered(word.meanings, ({ note, text }) => (note ? `${note} ${text}` : text))} |`
+const row = (word: DefinedWord, rules: WordRules): string =>
+  `| [${cell(word.prompt)}](${word.sourceUrl}) | ${numbered(word.meanings, ({ text }) => withBlanks(text, blanksIn(word, text, rules)))} | ${numbered(word.meanings, ({ note, text }) => (note ? `${note} ${text}` : text))} |`
 
 /** Three of the sentences of the `i`th word drawn, drawn too. */
 const sentencesCell = ({ sentences }: SentenceWord, i: number): string =>
   drawItems(sentences, SHOWN_SENTENCES, SEED + i).map(({ id, text }) => `[${id}](${sentenceUrl(id, 'en')}) ${cell(text)}`).join('<br>')
 
 /** The report as Markdown: for each quiz the counts, then the table of the items drawn. */
-export function reviewOf(made: MadeQuizzes): string {
+export function reviewOf(made: MadeQuizzes, rules: WordRules): string {
   const [definitions, sentences] = countsByQuiz(made)
-  const sentenceRows = drawItems(made.sentences.items).map((item, i) => `| [${cell(item.prompt)}](${item.sourceUrl}) | ${sentencesCell(item, i)} |`)
+  const sentenceRows = drawItems(made.sentences?.items ?? []).map((item, i) => `| [${cell(item.prompt)}](${item.sourceUrl}) | ${sentencesCell(item, i)} |`)
   return [
-    section(definitions, ['Word', 'As shown', 'In full'], drawItems(made.definitions.items).map(row)),
-    section(sentences, ['Word', 'Three of its sentences'], sentenceRows),
+    section(definitions, ['Word', 'As shown', 'In full'], drawItems(made.definitions.items).map((word) => row(word, rules))),
+    ...(sentences ? [section(sentences, ['Word', 'Three of its sentences'], sentenceRows)] : []),
   ].join('\n')
 }
 

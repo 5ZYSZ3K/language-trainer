@@ -2,6 +2,7 @@ import { getUiLanguage } from '../../i18n'
 import { externalLink } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
 import { mountWordRounds, type WordView } from '../word/word-mount'
+import { wordRulesOf } from '../word/word-rules'
 import { sentenceUrl, type SentenceWord } from './items'
 import { SentencesPage, type SentencePiece, type ShownSentence } from './page'
 import { t } from './texts'
@@ -51,6 +52,6 @@ function marked({ text }: SentencePiece): HTMLElement {
  * blanked until it is checked, then in full in the same place. Records into the meter `words` (per checked word).
  */
 export function mountWordFromSentences(container: HTMLElement, host: QuizHost<SentenceWord>): QuizInstance {
-  const page = new SentencesPage({ items: host.items, settings: host.settings, record: host.record, random: Math.random })
+  const page = new SentencesPage({ items: host.items, settings: host.settings, record: host.record, random: Math.random, rules: wordRulesOf(host.language.id) })
   return mountWordRounds(container, host, { page, t, view: sentencesView(page) })
 }

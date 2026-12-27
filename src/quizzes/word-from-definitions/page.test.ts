@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { PartOfSpeech } from '../word/word-facts'
+import { czechWordRules } from '../word/word-rules.cs'
 import type { DefinedWord } from './items'
 import { DefinitionsPage } from './page'
 import { hlava, kout, maminka } from './test-support'
@@ -11,6 +12,7 @@ function pageOf(items: readonly DefinedWord[], ...ticked: PartOfSpeech[]) {
     settings: { get: () => (ticked.length > 0 ? { partsOfSpeech: ticked } : undefined), set: () => {} },
     record: () => {},
     random: () => 0,
+    rules: czechWordRules,
   })
   page.start()
   return page

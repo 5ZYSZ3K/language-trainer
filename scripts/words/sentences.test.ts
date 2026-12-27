@@ -4,7 +4,7 @@ import { parseList } from '../../scraper/list'
 import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordChanges } from './changes'
 import { crudeTest, nativeSpeaker, readSentence } from './sentences'
-import { CZECH_CRUDE_WORDS } from './files'
+import { czechWords } from './cs'
 import { entry, makeQuizzes } from './test-support'
 import type { AspectEntry, ExportEntry } from './wiktionary'
 
@@ -33,7 +33,7 @@ const dogs = ['Ten pes hlasitě štěká.', 'Včera jsme viděli psa.', 'Sousedo
 
 describe('a line of Tatoeba’s exports', () => {
   it('names a native speaker only at level 5 and for Czech', () => {
-    expect(['ces\t5\tjana\t', 'ces\t4\tpetr\t', 'slk\t5\tivan\t', 'ces\t\\N\teva\t'].map(nativeSpeaker)).toEqual(['jana', undefined, undefined, undefined])
+    expect(['ces\t5\tjana\t', 'ces\t4\tpetr\t', 'slk\t5\tivan\t', 'ces\t\\N\teva\t'].map((line) => nativeSpeaker(line, 'ces'))).toEqual(['jana', undefined, undefined, undefined])
   })
 
   const read = (text: string, author = 'jana') => readSentence(`7\tces\t${text}\t${author}\t2010-01-01 00:00:00\t2010-01-01 00:00:00`, new Set(['jana']))
@@ -129,7 +129,8 @@ describe('the sentences of a word', () => {
 })
 
 describe('the crude and grim words of Czech', () => {
-  const isCrude = crudeTest(parseList(readFileSync(new URL(`../../lists/${CZECH_CRUDE_WORDS}`, import.meta.url), 'utf8')))
+  const rules = czechWords.sentences!
+  const isCrude = crudeTest(parseList(readFileSync(new URL(`../../lists/${rules.crudeWords}`, import.meta.url), 'utf8')), rules)
 
   it('have the forms of what they name', () => {
     const words = ['popraven', 'popravu', 'popravili', 'uškrtil', 'uškrcena', 'neškrtil', 'vražedkyně', 'vrazích', 'nezastřelil', 'sráč', 'pornu']

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { withBlanks } from '../word/blank'
+import { czechWordRules } from '../word/word-rules.cs'
 import { blanksIn, meaningsToShow, wordFromDefinitionsContract, type DefinedWord } from './items'
 
 const kout: DefinedWord = {
@@ -50,13 +51,13 @@ describe('blanksIn', () => {
   it('finds every form of the word, those out of use and variants of the dictionary form too, and no other word of its family', () => {
     const velký = { prompt: 'velký', forms: ['velká'], furtherForms: ['veliký'] }
     const text = 'Veliký, velký nebo velká velikost'
-    expect(withBlanks(text, blanksIn(velký, text))).toBe('___, ___ nebo ___ velikost')
+    expect(withBlanks(text, blanksIn(velký, text, czechWordRules))).toBe('___, ___ nebo ___ velikost')
   })
 })
 
 describe('meaningsToShow', () => {
   const shown = (...texts: string[]) =>
-    meaningsToShow({ prompt: 'taky', forms: ['také'], furtherForms: [] }, texts.map((text) => ({ partOfSpeech: 'adverb', text }))).map(({ text }) => text)
+    meaningsToShow({ prompt: 'taky', forms: ['také'], furtherForms: [] }, texts.map((text) => ({ partOfSpeech: 'adverb', text })), czechWordRules).map(({ text }) => text)
 
   it('leaves out a meaning that is nothing but blanks', () => {
     expect(shown('také', 'rovněž', 'také, taky')).toEqual(['rovněž'])
