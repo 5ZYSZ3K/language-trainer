@@ -54,7 +54,7 @@ describe('the meanings of a German entry', () => {
   })
 
   it.each([
-    ['a footnote on a word', 'Industrie, die Filme^([1]) produziert', 'Industrie, die Filme produziert'],
+    ['a raised number on a word', 'Industrie, die Filme^([1]) produziert', 'Industrie, die Filme produziert'],
     ['one with several numbers', 'die Blüte^([1] und [2]) des Baumes, aus Stoff^([1], [2])', 'die Blüte des Baumes, aus Stoff'],
     ['one that is no meaning', 'sich entschieden wenden_([4])', 'sich entschieden wenden'],
     ['a number that the entry does not have', 'vor allem aus [7] entwickelte Form', 'vor allem aus entwickelte Form'],

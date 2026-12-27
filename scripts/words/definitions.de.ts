@@ -1,9 +1,7 @@
 /** How the German Wiktionary writes its definitions: what of one the quiz shows, and what its labels say of it. */
 import type { Reflexive } from '../../src/quizzes/word-from-definitions/items'
 import { withReferences } from '../../src/quizzes/word-from-definitions/references'
-import { outOfUseBy, partOfSpeech, type EntryRules, type ExportEntry, type Listed } from './wiktionary'
-
-type Sense = NonNullable<ExportEntry['senses']>[number]
+import { outOfUseBy, partOfSpeech, wordsOfForm, type EntryRules, type Listed, type Sense } from './wiktionary'
 
 /** The labels that the export left untranslated, each on its own: it keeps `übertragen, veraltet` as one. */
 const labelsOf = ({ raw_tags = [] }: Listed): string[] => raw_tags.flatMap((label) => label.split(/[;,]/)).map((label) => label.trim())
@@ -69,8 +67,7 @@ export const inflectionOf: EntryRules['inflectionOf'] = (definition) => {
 }
 
 /** Whether a sense only names a form of another word. */
-export const isInflection = ({ form_of = [], tags = [], glosses = [] }: Sense): boolean =>
-  form_of.length > 0 || tags.includes('form-of') || inflectionOf(glosses.join(' ').trim()) !== undefined
+export const isInflection = (sense: Sense): boolean => sense.tags?.includes('form-of') || wordsOfForm(sense, inflectionOf) !== undefined
 
 /** A line that heads the meanings after it (`mit Plural:`), which the source gives no number. */
 const isHeading = ({ sense_index, glosses = [] }: Sense): boolean => sense_index === undefined && /:\s*$/.test(glosses.join(' '))
@@ -78,17 +75,17 @@ const isHeading = ({ sense_index, glosses = [] }: Sense): boolean => sense_index
 /** One or more numbers of meanings in brackets: `[2]`, `[3a]`, `[1, 2]`, `[1–3]`. */
 const NUMBERS = /\[(\d+[a-z]?(?:\s*(?:[,;–-]|und)\s*\d+[a-z]?)*)\]/
 const RAISED = String.raw`[\^_]\((?:${NUMBERS.source}(?:, | und )?)+\)`
-/** Raised numbers right after a word are a footnote: they mean a meaning of that word, which is mostly another one. */
-const FOOTNOTE = new RegExp(String.raw`(?<=[^\s(])${RAISED}`, 'g')
-const OWN_REFERENCE = new RegExp(RAISED, 'g')
+/** Raised numbers right after a word belong to it: they mean a meaning of that word, which is mostly another one. */
+const RAISED_ON_WORD = new RegExp(String.raw`(?<=[^\s(])${RAISED}`, 'g')
+const RAISED_ANYWHERE = new RegExp(RAISED, 'g')
 
 /** A definition without the wiki's own marks: raised signs (`männliche^☆`) and links to other wikis (`^(→ en)`), and with a list in one line. */
 const withoutMarks = (gloss: string): string =>
   gloss
     .replace(/:\s*\n[\s:*#]*(\[\d+[a-z]?\])?/g, ': ')
     .replace(/\s*\n[\s:*#]*\[\d+[a-z]?\]/g, ';')
-    .replace(FOOTNOTE, '')
-    .replace(OWN_REFERENCE, (raised) => raised.slice(2, -1))
+    .replace(RAISED_ON_WORD, '')
+    .replace(RAISED_ANYWHERE, (raised) => raised.slice(2, -1))
     .replace(/\s*\^(\([→?[][^)]*\)|[☆®])/g, '')
 
 /** The numbers of the source's meanings that a reference names; `1–3` is all three. */
@@ -105,6 +102,9 @@ const definitionOf = ({ glosses = [] }: Sense): string => glosses.reduce((whole,
 /** What stands before a colon at the start of a definition may be a label (`regional: Anstreicher`). It stays in the text. */
 const LEADING_LABEL = /^([^:.]{1,40}): /
 
+/** Stands for a number that names no other meaning. Positions count from 1, so `withReferences` can remove it like any reference, with what joins it to the text. */
+const NO_POSITION = 0
+
 /**
  * The meanings of an entry. A sense that only names a form of another word, that heads others or has no definition is none. A
  * reference to another one goes by the source's number, which is unique in an entry only, and a number of several parts
@@ -120,9 +120,9 @@ export const meaningsIn: EntryRules['meaningsIn'] = (entry) => {
   return senses.map((sense, i) => {
     const text = withoutMarks(definitionOf(sense)).replace(new RegExp(NUMBERS, 'g'), (_, reference: string) => {
       const positions = [...new Set(numbersIn(reference).flatMap(positionsOf))].filter((position) => position !== i + 1)
-      return positions.length > 0 ? positions.map((position) => `[${position}]`).join(', ') : '[0]'
+      return (positions.length > 0 ? positions : [NO_POSITION]).map((position) => `[${position}]`).join(', ')
     })
-    const shown = tidy(withReferences(text, (position) => position || undefined))
+    const shown = tidy(withReferences(text, (position) => (position === NO_POSITION ? undefined : position)))
     const label = LEADING_LABEL.exec(shown)?.[1]
     const labelled = label === undefined ? sense : { ...sense, raw_tags: [...(sense.raw_tags ?? []), label] }
     const outOfUse = outOfUseOf(labelled)

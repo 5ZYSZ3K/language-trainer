@@ -4,6 +4,7 @@ import { OUT_OF_USE, type OutOfUse } from '../../src/quizzes/word/out-of-use'
 import type { PartOfSpeech } from '../../src/quizzes/word/word-facts'
 import { withoutParticle, type WordRules } from '../../src/quizzes/word/word-rules'
 import type { Meaning } from '../../src/quizzes/word-from-definitions/items'
+import { pick } from './pick'
 
 /** A word that an entry lists, or one of its forms, with the export's tags; `raw_tags` are those it could not translate. */
 export interface Listed {
@@ -22,6 +23,9 @@ export interface ExportEntry {
   readonly related?: readonly (Listed & { readonly word: string })[]
   readonly synonyms?: readonly (Listed & { readonly word: string; readonly sense_index?: string })[]
 }
+
+/** One of an entry's senses. */
+export type Sense = NonNullable<ExportEntry['senses']>[number]
 
 /** How the entries of a learned language's words are read, where it depends on the language that they are of and are written in. */
 export interface EntryRules extends WordRules {
@@ -64,6 +68,10 @@ const PART_OF_SPEECH: Readonly<Record<string, PartOfSpeech>> = { noun: 'noun', v
 /** The word quizzes' part of speech of an entry, or undefined if it has another one. */
 export const partOfSpeech = ({ pos }: ExportEntry): PartOfSpeech | undefined => PART_OF_SPEECH[pos]
 
+/** The words that a sense says this is a form of, by the export or by its definition; undefined if it means anything else. */
+export const wordsOfForm = ({ form_of = [], glosses = [] }: Sense, inflectionOf: EntryRules['inflectionOf']): string[] | undefined =>
+  form_of.length > 0 ? form_of.map(({ word }) => word) : inflectionOf(glosses.join(' ').trim())
+
 /** Entries that list phrases with the word, or say what it stands for or what it sounds like, though the export tags them as forms. */
 const NEVER_A_FORM = new Set(['phrase', 'proverb', 'abbrev', 'prefix', 'suffix', 'intj'])
 
@@ -72,7 +80,7 @@ const NEVER_A_FORM = new Set(['phrase', 'proverb', 'abbrev', 'prefix', 'suffix',
  * other meaning, or with none, is a word of its own: undefined. Phrases that have the word are none of them.
  */
 export function formOnlyOf({ pos, senses = [] }: ExportEntry, rules: EntryRules): string[] | undefined {
-  const named = senses.map(({ form_of = [], glosses = [] }) => (form_of.length > 0 ? form_of.map(({ word }) => word) : rules.inflectionOf(glosses.join(' ').trim())))
+  const named = senses.map((sense) => wordsOfForm(sense, rules.inflectionOf))
   if (named.length === 0 || named.includes(undefined)) return undefined
   if (NEVER_A_FORM.has(pos)) return []
   return [...new Set(named.flatMap((words) => words!.flatMap((word) => wordsNamed(word, rules))))].filter((word) => !withoutParticle(word, rules).includes(' '))
@@ -99,7 +107,7 @@ export const isOutOfUse = (listed: Listed, rules: EntryRules): boolean => rules.
 
 /**
  * The words that a field of an export names: `kameni / kamenu` names two, and one may stand for several (see `spellingsOf`).
- * Footnote marks are taken off, and what is no word (a sign, an abbreviation, a note, half a word such as `staro-`) is left out.
+ * The signs of a note (`*`, `^`, `†`) are taken off, and what is no word (a sign, an abbreviation, a note, half a word such as `staro-`) is left out.
  */
 export function wordsNamed(text: string, rules: EntryRules): string[] {
   return text
@@ -192,10 +200,6 @@ export function openDictionary(rules: EntryRules, particles: ReadonlySet<string>
   }
   return { add, dictionary }
 }
-
-/** Some of an object's properties, without those it does not have. */
-export const pick = <Whole extends object, Key extends keyof Whole>(whole: Whole, keys: readonly Key[]): Pick<Whole, Key> =>
-  Object.fromEntries(keys.filter((key) => whole[key] !== undefined).map((key) => [key, whole[key]])) as Pick<Whole, Key>
 
 const isOneWord = (word: string): boolean => /^\p{L}[\p{L}\p{M}]+$/u.test(word)
 

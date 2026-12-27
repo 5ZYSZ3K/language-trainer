@@ -1,7 +1,7 @@
 /** How the entries of German words are read: what the German Wiktionary's say in German. */
 import { wordRulesOf } from '../../src/quizzes/word/word-rules'
 import { inflectionOf, isInflection, meaningsIn, outOfUseOf } from './definitions.de'
-import { isVariant, partOfSpeech, type EntryRules, type ExportEntry } from './wiktionary'
+import { isVariant, partOfSpeech, wordsOfForm, type EntryRules, type ExportEntry, type Sense } from './wiktionary'
 
 type Form = NonNullable<ExportEntry['forms']>[number]
 type Synonym = NonNullable<ExportEntry['synonyms']>[number]
@@ -23,7 +23,7 @@ export const germanEntries: EntryRules = {
     const { word, lang_code, pos, senses = [], forms = [], synonyms = [] } = entry
     if (senses.length > 0 && senses.every(isInflection)) return { word, lang_code, pos: partOfSpeech(entry) ? 'form' : pos, senses: namesOf(senses) }
     if (pos === 'name') return { ...entry, forms: [] }
-    return { ...entry, forms: formsOfWord(word, forms), synonyms: pos === 'verb' ? verbsAmong(synonyms) : synonyms }
+    return { ...entry, forms: formsOfWord(word, forms), synonyms: pos === 'verb' ? withoutPhrasePieces(synonyms) : synonyms }
   },
 
   /** `sich beeilen` is also `beeilen`, by which the vocabulary and the dictionary know it, and so is `(sich) beeilen`. */
@@ -34,8 +34,8 @@ export const germanEntries: EntryRules = {
 }
 
 /** The words that senses name, each once: an adjective's form has a sense for each of a dozen cases. */
-function namesOf(senses: NonNullable<ExportEntry['senses']>): ExportEntry['senses'] {
-  const names = new Set(senses.flatMap(({ form_of = [], glosses = [] }) => (form_of.length > 0 ? form_of.map(({ word }) => word) : (inflectionOf(glosses.join(' ').trim()) ?? []))))
+function namesOf(senses: readonly Sense[]): ExportEntry['senses'] {
+  const names = new Set(senses.flatMap((sense) => wordsOfForm(sense, inflectionOf) ?? []))
   return names.size > 0 ? [{ form_of: [...names].map((word) => ({ word })) }] : [{ glosses: senses[0]!.glosses, tags: senses[0]!.tags }]
 }
 
@@ -102,7 +102,7 @@ const INFINITIVE = /^\p{Ll}*(?:e[lr]?n|sein|tun)$/u
  * A verb's synonyms without the phrases that the export broke into words: `Schmutz`, `entfernen`. A piece that is no
  * infinitive shows one, and the infinitive after it in the list, for the same meaning, ends it; but after `sich` it is a reflexive verb.
  */
-function verbsAmong(synonyms: readonly Synonym[]): Synonym[] {
+function withoutPhrasePieces(synonyms: readonly Synonym[]): Synonym[] {
   let piece: Synonym | undefined
   return synonyms.filter((synonym) => {
     const before = piece

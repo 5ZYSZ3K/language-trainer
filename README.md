@@ -591,8 +591,8 @@ language's command: `check-data` fails until you do.
       Swiss spellings (`gross`), abbreviations, the auxiliary verb, notes, forms of several words (`habe gefreut`,
       `rufe an`) and those of a surname (`Junge`).
     - **References.** A number in the sentence (`eines unter [2] beschriebenen Gebäudes`) is found by the number that the
-      source gives a meaning (`sense_index`) and kept as a reference. A raised one right after a word (`Filme^([3])`) is a
-      footnote, which often means a meaning of that other word, so it is removed, and so is a number that names no other
+      source gives a meaning (`sense_index`) and kept as a reference. A raised one right after a word (`Filme^([3])`) often
+      means a meaning of that other word, so it is removed, and so is a number that names no other
       meaning of the entry.
     - **A meaning that the source divides** (`3a`, `3b`) has the definition of the whole and then its own:
       `etwas der Struktur von [1] Nachgebildetes: kreisfreier, zusammenhängender Graph`. A line that only heads others
@@ -1067,8 +1067,9 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                with exports of a few lines
   words/       what the data of the word quizzes is made with. For every learned language: what goes into each file
                (word-data.ts), the exports, looked for before they are downloaded, and their reading (exports.ts), what
-               their entries say (wiktionary.ts), how a text is read as words (words-in.ts), the facts of a word
-               (facts.ts), the words of each quiz with their meanings (definitions.ts) or their sentences (sentences.ts),
+               their entries say (wiktionary.ts), how a text is read as words (words-in.ts), some of an object's
+               properties (pick.ts), the facts of a word (facts.ts), the words of each quiz with their meanings (definitions.ts)
+               or their sentences (sentences.ts),
                the file written by hand (changes.ts), what check-data checks of it and of the data made with it
                (check.ts) and the report for the review (review.ts). What a learned language brings to them is a
                `WordLanguage` (language.ts), and languages.ts is their registry. Czech's is cs.ts, with its exports and

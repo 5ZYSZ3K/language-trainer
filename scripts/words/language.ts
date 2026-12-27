@@ -19,7 +19,7 @@ export interface WordLanguage {
   readonly dictionary: Export
   /** How its entries are read. */
   readonly entries: EntryRules
-  /** The one of the vocabulary's files whose words are adverbs for the word quizzes also where the dictionary calls them particles. Left out if there is none. */
+  /** The one of `vocabulary` (a test checks that it is) whose words are adverbs for the word quizzes also where the dictionary calls them particles. Left out if there is none. */
   readonly particles?: string
   /** Where the aspect partners of its verbs come from. A language without them leaves it out, and every word has none. */
   readonly aspectPartners?: AspectPartnerRules

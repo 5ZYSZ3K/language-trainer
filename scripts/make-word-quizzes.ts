@@ -35,9 +35,10 @@ import { changesMark, parseChanges } from './words/changes'
 import { ensureExports, EXPORTS_FOLDER, readExport, readLines, SPEAKERS_EXPORT, type Export } from './words/exports'
 import { listsOf, vocabularyWords, type SentenceRules, type WordLanguage } from './words/language'
 import { WORD_LANGUAGES } from './words/languages'
+import { pick } from './words/pick'
 import { countsByQuiz, reviewOf } from './words/review'
 import { nativeSpeaker, readSentence } from './words/sentences'
-import { entryOf, mayHaveCode, openDictionary, pick, type AspectEntry, type Dictionary } from './words/wiktionary'
+import { entryOf, mayHaveCode, openDictionary, type AspectEntry, type Dictionary } from './words/wiktionary'
 import { filesOf, makeWordData, quizzesOf } from './words/word-data'
 
 export interface MakeOptions {
