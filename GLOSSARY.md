@@ -168,7 +168,7 @@ noun is only drawn in a form that is ticked and that it has. In the word quizzes
 is only drawn if one of its own is ticked.
 
 **Commonness**:
-A word's place among the vocabulary's words of its part of speech, from the most used to the least used. It is never
+A word's place among a word quiz's words of its part of speech, in the vocabulary's order, from the most used to the least used. It is never
 compared across parts of speech. A word of several parts of speech has one, the most common of its places.
 _Avoid_: frequency, rank, difficulty
 

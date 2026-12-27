@@ -21,16 +21,23 @@ describe('the check of words from definitions', () => {
     expect(check()).toEqual({ items: [kout, { ...maminka, commonness: 1 }], problems: [], warnings: [] })
   })
 
-  const commonnessIn = (words: Parameters<typeof vocabulary>[1]) => (check({ words }).items as (typeof kout)[]).map(({ prompt, commonness }) => [prompt, commonness])
+  /** The commonness of `kout`, `maminka` and the nouns `others`, the words that the quiz asks, by the vocabulary `words`. */
+  function commonnessIn(words: Parameters<typeof vocabulary>[1], others: string[] = []) {
+    const asked = [kout, maminka, ...others.map((prompt) => ({ ...maminka, prompt }))]
+    const items = check({ definitions: asked.map(meaningsOf), facts: asked.map(factsOf), words }).items as (typeof kout)[]
+    return Object.fromEntries(items.map(({ prompt, commonness }) => [prompt, commonness]))
+  }
 
-  it('gives each word its place in the whole file of its part of speech, from 0 to 1, with the words that the quiz does not ask', () => {
-    expect(commonnessIn({ nouns: ['čas', 'kout', 'rok', 'maminka', 'zub'] })).toEqual([['kout', 0.25], ['maminka', 0.75]])
-    expect(commonnessIn({ nouns: ['kout'], adverbs: ['maminka'] })).toEqual([['kout', 0], ['maminka', 0]])
+  it('gives each word its place among the words of its file that the quiz asks, from 0 to 1, without the others', () => {
+    expect(commonnessIn({ nouns: ['čas', 'kout', 'rok', 'maminka', 'zub'] })).toEqual({ kout: 0, maminka: 1 })
+    expect(commonnessIn({ nouns: ['čas', 'kout', 'rok', 'maminka', 'zub'] }, ['čas', 'zub'])).toEqual({ čas: 0, kout: 1 / 3, maminka: 2 / 3, zub: 1 })
+    expect(commonnessIn({ nouns: ['čas', 'kout'], adverbs: ['jak', 'maminka'] })).toEqual({ kout: 0, maminka: 0 })
   })
 
   it('gives a word that is in several files the most common of its places', () => {
-    expect(commonnessIn({ nouns: ['čas', 'maminka', 'kout'], verbs: ['být', 'jít', 'mít', 'kout', 'vykat'] })).toEqual([['kout', 0.75], ['maminka', 0.5]])
-    expect(commonnessIn({ nouns: ['čas', 'kout', 'maminka'], verbs: ['být', 'jít', 'mít', 'kout', 'vykat'] })).toEqual([['kout', 0.5], ['maminka', 1]])
+    const others = ['čas', 'být', 'vykat']
+    expect(commonnessIn({ nouns: ['čas', 'maminka', 'kout'], verbs: ['být', 'kout', 'vykat'] }, others)).toMatchObject({ kout: 0.5, maminka: 0.5 })
+    expect(commonnessIn({ nouns: ['čas', 'kout', 'maminka'], verbs: ['být', 'vykat', 'kout'] }, others)).toMatchObject({ kout: 0.5, maminka: 1 })
   })
 
   it('refuses a word that no file of the vocabulary has', () => {
@@ -62,9 +69,9 @@ describe('the check of words from definitions', () => {
     expect(check({ definitions: [{ meanings: [] }] }).problems).toEqual([`${DEFINITIONS}: item 1 has no prompt`])
   })
 
-  it('has no item, and no problem, of a word whose every meaning is weak', () => {
+  it('has no item, and no problem, of a word whose every meaning is weak, and does not count it for the commonness of the others', () => {
     const weak = { prompt: 'kout', meanings: [{ partOfSpeech: 'noun', text: 'druh koutu' }] }
-    expect(check({ definitions: [weak, meaningsOf(maminka)] })).toEqual({ items: [{ ...maminka, commonness: 1 }], problems: [], warnings: [] })
+    expect(check({ definitions: [weak, meaningsOf(maminka)] })).toEqual({ items: [{ ...maminka, commonness: 0 }], problems: [], warnings: [] })
   })
 
   it('refuses meanings and facts that cannot be read, and an item that breaks the contract', () => {

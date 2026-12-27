@@ -1,7 +1,6 @@
 /** What the checks of the word quizzes' joins share: the words of a join file, each once, and the facts of those a quiz has a clue for. */
 import { isRecord } from '../../src/core/is-record'
 import { joinFileKey, joinFilePath, type JoinFile, type JoinInputs } from '../../src/datasets/join'
-import { commonnessByWord } from '../../src/quizzes/word/commonness'
 import { wordFactsProblems } from '../../src/quizzes/word/word-facts'
 import type { WordRules } from '../../src/quizzes/word/word-rules'
 
@@ -24,9 +23,9 @@ export const withoutFacts = (file: JoinFile, words: Iterable<string>, factsFile:
   [...words].filter((word) => !facts.has(word)).map((word) => `${nameOf(factsFile)} has no facts of "${word}", which ${nameOf(file)} has`)
 
 /** One line for each of `words`, those of `file`, that none of the word lists `lists` of the vocabulary has. */
-export function outsideLists(file: JoinFile, words: Iterable<string>, inputs: JoinInputs, lists: readonly string[]): string[] {
-  const commonness = commonnessByWord(inputs, lists)
-  return [...words].filter((word) => !commonness.has(word)).map((word) => `none of ${lists.map((path) => `lists/${path}`).join(', ')} has "${word}", which ${nameOf(file)} has`)
+export function outsideLists(file: JoinFile, words: Iterable<string>, inputs: Pick<JoinInputs, 'lists'>, lists: readonly string[]): string[] {
+  const listed = new Set(lists.flatMap((path) => inputs.lists[path] as readonly string[]))
+  return [...words].filter((word) => !listed.has(word)).map((word) => `none of ${lists.map((path) => `lists/${path}`).join(', ')} has "${word}", which ${nameOf(file)} has`)
 }
 
 /**

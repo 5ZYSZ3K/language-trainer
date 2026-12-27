@@ -142,8 +142,8 @@ adjective list. Commit the list after it.
 The word quizzes take their words from the vocabulary: `nouns.txt`, `verbs.txt`, `adjectives.txt` and `adverbs.txt` in
 [`lists/cs/vocabulary/`](lists/cs/vocabulary/) for Czech and [`lists/de/vocabulary/`](lists/de/vocabulary/) for German
 (comma-separated, as the scraper's lists; the other Czech files there are raw material that nothing reads). **Each of these
-files is in order of use**, the most used word first. A word's place in its file is its commonness (see *Data*), by which the
-page draws common or rare words more often if the learner wants that. So add a word to the file of its part of speech where you
+files is in order of use**, the most used word first. A quiz takes a word's commonness from its place there (see *Data*), and
+draws common or rare words more often by it if the learner wants that. So add a word to the file of its part of speech where you
 judge that it belongs: at the end of the file it counts as the rarest word there. Then run `npm run make:cs:word-quizzes` or `npm run make:de:word-quizzes`, and commit the list and
 the data. A German reflexive verb is written without its pronoun (`freuen`), and a particle that the quizzes shall ask as an
 adverb (`sehr`) goes among the adverbs. The scraper's lists are separate: a word added to one is
@@ -540,9 +540,11 @@ language's command: `check-data` fails until you do.
     as a pronoun). German words have no `aspectPartners`: their list is empty. A German noun has one field more, `nouns`
     (see *Genders*, below), which no Czech word has. Only the blanks of words from definitions go
     by them, never a near answer or words from sentences.
-  - **A word's commonness** is its place in its file of the vocabulary, from 0 for the first word, the most used, to 1 for the
-    last. It is the place in the whole file, so the words that a quiz does not ask count too. A word in several files (`kout`
-    is a noun and a verb) has one, the smallest. No data file repeats it: the joins read the four files of the vocabulary and
+  - **A word's commonness** is its place among the words of its file of the vocabulary that the quiz asks, from 0 for the
+    first, the most used, to 1 for the last. The other words of the file do not count, so a word may have another commonness in
+    each quiz: words from sentences asks few rare words, and by the whole file the lean would not mean there what the page says
+    it does, and would change how often each part of speech comes up. A word in several files (`kout` is a noun and a verb)
+    has one, the smallest. No data file repeats it: the joins read the four files of the vocabulary and
     give each item its `commonness` (`src/quizzes/word/commonness.ts`). It is never compared across parts of speech.
   - **Each quiz has its own words**, those of `definitions` and those of `example-sentences`, so an exclusion from one does
     not touch the other. The words are in the order of the vocabulary, those of `other-forms` in the order they are needed.
@@ -1192,7 +1194,7 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   to a form it does not take; and its mount hands the page, its translator and its view (the clue, and the result shown
   after the check) to `mountWordRounds`. Its dataset is a joined dataset (below): the facts of its words come from
   the language's `word-facts` (word-facts.<id>.ts), never from a file of its own, their commonness from the vocabulary
-  (`vocabularyListsOf`), and only its words, with what no other quiz
+  (`vocabularyListsOf`, `withCommonness`), and only its words, with what no other quiz
   has of them, are in a new join file. Its join is made for any learned language (join.ts), with each language's beside it
   (join.<id>.ts). The command that makes the data has no registry of the word quizzes: each is written out in these places,
   all in `scripts/`, and the new one goes beside the others in each:
@@ -1835,11 +1837,11 @@ For Czech and for German, each a pool with scores, a filter and a lean of its ow
   kept.
 - **Common and rare words.** Under the checkboxes a slider goes from *rarer words* to *more common words* in 17 steps, the
   lean `k` from -8 to 8. It starts in the middle, 0. A word's chance to be drawn is in proportion to `e^(-k·x)`, where `x` is its
-  commonness (see *Data*): 0 for the most used word of its part of speech, 1 for the least used. So in the middle all words
+  commonness (see *Data*): 0 for the most used of the quiz's words of its part of speech, 1 for the least used. So in the middle all words
   are equally likely, and the two sides mirror each other. There is one draw, over all the words that the checkboxes let
   through: each part of speech keeps about its share of the rounds, and no word is ever left out. The line under the slider
   says what it is set to: *All words come up equally often*, or *Half the words come from the most common 17%* (*the rarest 17%* on the other
-  side), by `-ln(1 - (1 - e^(-|k|)) / 2) / |k|`, which takes the words to be spread evenly:
+  side), by `-ln(1 - (1 - e^(-|k|)) / 2) / |k|`, which takes the quiz's words to be spread evenly, as they are but for the few that are in several files:
 
   | `k` | Half the words come from the most common | Rounds from the rarest tenth |
   | --- | --- | --- |

@@ -20,9 +20,10 @@ describe('the check of words from sentences', () => {
     expect(check()).toEqual({ items: [vůz, bátSe], problems: [], warnings: [] })
   })
 
-  it('gives each word its commonness by the vocabulary, and refuses one that is not there', () => {
-    const lists = { ...LISTS, 'cs/vocabulary/nouns.txt': ['čas', 'vůz', 'zub'] }
-    expect(check({ lists }).items).toEqual([{ ...vůz, commonness: 0.5 }, bátSe])
+  it('gives each word its commonness among the words with sentences, and refuses one that is not there', () => {
+    const lists = { ...LISTS, 'cs/vocabulary/nouns.txt': ['čas', 'auto', 'bát se', 'vůz', 'zub'] }
+    // Neither `čas` nor `auto` has a sentence here, though `auto` has facts.
+    expect(check({ lists }).items).toEqual([{ ...vůz, commonness: 1 }, bátSe])
     expect(check({ lists: { ...LISTS, 'cs/vocabulary/nouns.txt': [] } }).problems).toEqual(['none of lists/cs/vocabulary/nouns.txt, lists/cs/vocabulary/verbs.txt, lists/cs/vocabulary/adjectives.txt, lists/cs/vocabulary/adverbs.txt has "vůz", which data/cs/tatoeba/example-sentences.json has'])
   })
 
