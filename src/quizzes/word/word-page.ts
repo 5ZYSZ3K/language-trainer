@@ -2,18 +2,19 @@ import { isCorrect } from '../../core/matching'
 import { pickNext } from '../../core/pick'
 import type { CellState } from '../../core/round'
 import type { QuizSettings } from '../quiz-type'
-import { hasTickedPart, readFilter, saveFilter, type PartFilter } from './filter'
+import type { QuizWord } from './commonness'
+import { hasTickedPart, readFilter, readLean, saveSettings, type PartFilter } from './filter'
+import { chanceOf } from './lean'
 import { nearAnswerOf, type NearAnswer } from './near-answers'
 import { dictionaryAnswers, nounLine, type NounLine } from './nouns'
-import type { WordFacts } from './word-facts'
 import type { WordRules } from './word-rules'
 
 /** The one meter of a word quiz: words correct of words checked. */
 export const WORD_METER = 'words'
 
-export interface WordPageDeps<Word extends WordFacts> {
+export interface WordPageDeps<Word extends QuizWord> {
   readonly items: readonly Word[]
-  /** The quiz's saved settings for the pool: the filter. */
+  /** The quiz's saved settings for the pool: the filter and the lean. */
   readonly settings: QuizSettings
   record(meterId: string, correct: boolean): void
   /** Returns [0, 1), like Math.random. */
@@ -23,12 +24,13 @@ export interface WordPageDeps<Word extends WordFacts> {
 }
 
 /**
- * The page of a word quiz without its DOM: the word drawn, the one try at it with its near answers, and the filter. The
+ * The page of a word quiz without its DOM: the word drawn, the one try at it with its near answers, the filter and the lean. The
  * clue is the quiz's own, and so are what counts as right (`rightAnswers`) and what is near it (`nearAnswer`). word-mount.ts draws what this says, and
- * hands it every Enter, click and changed filter.
+ * hands it every Enter, click and changed filter or lean.
  */
-export class WordRoundPage<Word extends WordFacts> {
+export class WordRoundPage<Word extends QuizWord> {
   private partFilter: PartFilter
+  private currentLean: number
   private drawn: Word | undefined
   /** The word drawn last, still known while the filter leaves nothing to ask, so that it does not come twice in a row. */
   private previous: Word | undefined
@@ -36,12 +38,19 @@ export class WordRoundPage<Word extends WordFacts> {
   private lastNear: { kind: NearAnswer; typed: string } | undefined
 
   constructor(private readonly deps: WordPageDeps<Word>) {
-    // Saved settings may come from an older build: readFilter checks them.
-    this.partFilter = readFilter(deps.settings.get())
+    // Saved settings may come from an older build: readFilter and readLean check them.
+    const saved = deps.settings.get()
+    this.partFilter = readFilter(saved)
+    this.currentLean = readLean(saved)
   }
 
   get filter(): PartFilter {
     return this.partFilter
+  }
+
+  /** How strongly the draw prefers common words, or rare ones below 0 (see lean.ts). */
+  get lean(): number {
+    return this.currentLean
   }
 
   /** Whether there is a word to ask for; false when the filter leaves none. */
@@ -73,10 +82,10 @@ export class WordRoundPage<Word extends WordFacts> {
     return this.answer && nounLine(this.answer, this.rules)
   }
 
-  /** A new round on a random word the filter lets through. The word on the page is left as it is, unscored if it was open. */
+  /** A new round on a random word the filter lets through, common or rare ones more often as the lean says. The word on the page is left as it is, unscored if it was open. */
   start(): void {
     const words = this.deps.items.filter((item) => hasTickedPart(item, this.partFilter))
-    this.drawn = words.length > 0 ? pickNext(words, this.previous, this.deps.random) : undefined
+    this.drawn = words.length > 0 ? pickNext(words, this.previous, this.deps.random, ({ commonness }) => chanceOf(commonness, this.currentLean)) : undefined
     this.previous = this.drawn ?? this.previous
     this.result = 'open'
     this.lastNear = undefined
@@ -97,12 +106,13 @@ export class WordRoundPage<Word extends WordFacts> {
   }
 
   /**
-   * Applies and saves a changed filter. The round goes on if the word on the page is still let through; otherwise
-   * another word is drawn. Says whether a new round was started.
+   * Applies and saves a changed filter or lean. The round goes on if the word on the page is still let through, whatever
+   * the lean, which counts from the next word; otherwise another word is drawn. Says whether a new round was started.
    */
-  applyFilter(filter: PartFilter): boolean {
+  applyFilter(filter: PartFilter, lean = this.currentLean): boolean {
     this.partFilter = filter
-    this.deps.settings.set(saveFilter(filter))
+    this.currentLean = lean
+    this.deps.settings.set(saveSettings(filter, lean))
     if (this.drawn && hasTickedPart(this.drawn, filter)) return false
     this.start()
     return true

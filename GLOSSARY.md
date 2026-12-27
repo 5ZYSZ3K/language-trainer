@@ -169,7 +169,7 @@ is only drawn if one of its own is ticked.
 
 **Commonness**:
 A word's place among the vocabulary's words of its part of speech, from the most used to the least used. It is never
-compared across parts of speech.
+compared across parts of speech. A word of several parts of speech has one, the most common of its places.
 _Avoid_: frequency, rank, difficulty
 
 **Lean**:

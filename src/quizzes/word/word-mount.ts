@@ -2,9 +2,9 @@ import { getUiLanguage } from '../../i18n'
 import { fillTexts } from '../../i18n/dom'
 import { attachRoundActions, enableShortcuts, fillSpecialChars, finder, oneFieldCell, roundLayout, textSpan, type Find, type UiTextKey } from '../../ui'
 import type { QuizHost, QuizInstance } from '../quiz-type'
+import type { QuizWord } from './commonness'
 import { createFilterDialog } from './filter-dialog'
 import type { WordTextKey } from './texts'
-import type { WordFacts } from './word-facts'
 import type { WordRoundPage } from './word-page'
 import { definiteArticlesNamed, wordRulesOf } from './word-rules'
 
@@ -30,7 +30,7 @@ export interface WordView {
 
 /** What a word quiz hands the shared DOM: its page, the translator of its area and its own parts of the area. */
 export interface WordRoundsOptions {
-  readonly page: WordRoundPage<WordFacts>
+  readonly page: WordRoundPage<QuizWord>
   /** Translates what the quiz's area shows: its own texts, those of both word quizzes and the shared type-in ones. */
   readonly t: (key: WordTextKey | 'near.other-form' | UiTextKey) => string
   readonly view: WordView
@@ -56,7 +56,7 @@ const area = ({ clue, result }: WordView) => `
  * The page of any word quiz (see WordRoundPage, which decides everything this draws): the quiz's clue, one field, the
  * line under it with the reply to a near answer or, once checked, the word (a noun with its definite article, if its language has
  * one) and the quiz's result, the letter tiles,
- * "Filters" (a dialog of the parts of speech), "Skip" and "Check", or "Next word" once the word is checked. The clue
+ * "Filters" (a dialog of the parts of speech and the lean), "Skip" and "Check", or "Next word" once the word is checked. The clue
  * stays in its place. Enter checks the field; once it is checked, it starts the next word.
  */
 export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>, { page, t, view }: WordRoundsOptions): QuizInstance {
@@ -127,11 +127,11 @@ export function mountWordRounds(container: HTMLElement, host: QuizHost<unknown>,
 
   // ---- static controls --------------------------------------------------------------------------
 
-  const filterDialog = createFilterDialog(find<HTMLDialogElement>('#filter-dialog'), (filter) => {
-    if (page.applyFilter(filter)) showNewWord()
+  const filterDialog = createFilterDialog(find<HTMLDialogElement>('#filter-dialog'), t, (filter, lean) => {
+    if (page.applyFilter(filter, lean)) showNewWord()
     else render()
   })
-  find('#filters').addEventListener('click', () => filterDialog.open(page.filter))
+  find('#filters').addEventListener('click', () => filterDialog.open(page.filter, page.lean))
 
   fillSpecialChars(find('#chars'), language, () => (inputEl.readOnly ? undefined : inputEl))
   enableShortcuts(inputEl, language.shortcuts)

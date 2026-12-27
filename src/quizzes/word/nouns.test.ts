@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
+import type { QuizWord } from './commonness'
 import { definiteArticleMark, nounLine, nounsProblems, type NounFacts } from './nouns'
 import { nearAnswerOf } from './near-answers'
 import { WordRoundPage } from './word-page'
-import type { PartOfSpeech, WordFacts } from './word-facts'
+import type { PartOfSpeech } from './word-facts'
 import { czechWordRules } from './word-rules.cs'
 import { germanWordRules } from './word-rules.de'
 
-const noun = (prompt: string, nouns: NounFacts[], facts: Partial<WordFacts> = {}): WordFacts => ({
+const noun = (prompt: string, nouns: NounFacts[], facts: Partial<QuizWord> = {}): QuizWord => ({
   prompt,
   sourceUrl: 'https://de.wiktionary.org/wiki/x',
   partsOfSpeech: ['noun'],
@@ -15,6 +16,7 @@ const noun = (prompt: string, nouns: NounFacts[], facts: Partial<WordFacts> = {}
   furtherForms: [],
   synonyms: [],
   aspectPartners: [],
+  commonness: 0,
   ...facts,
 })
 
@@ -30,7 +32,7 @@ const beamter = noun('Beamter', [declined('Beamte', 'masculine')], { forms: ['Be
 const alter = noun('Alter', [declined('Alte', 'masculine', 'feminine'), { genders: ['neuter'] }], { forms: ['Alte', 'Alten', 'Alters'] })
 
 /** What a check of `typed` gives: the near answer's kind, or right or wrong, and whether it was scored. */
-function check(word: WordFacts, typed: string, rules = germanWordRules): string {
+function check(word: QuizWord, typed: string, rules = germanWordRules): string {
   const records: boolean[] = []
   const page = new WordRoundPage({ items: [word], settings: { get: () => undefined, set: () => {} }, record: (_, correct) => void records.push(correct), random: () => 0, rules })
   page.start()
@@ -38,7 +40,7 @@ function check(word: WordFacts, typed: string, rules = germanWordRules): string 
   expect(records, typed).toHaveLength(page.near ? 0 : 1)
   return page.near?.kind ?? page.state
 }
-const checks = (word: WordFacts, ...typed: string[]) => typed.map((text) => check(word, text))
+const checks = (word: QuizWord, ...typed: string[]) => typed.map((text) => check(word, text))
 
 describe('a noun whose language has a definite article', () => {
   it('is right with its definite article, by the matching rules', () => {
@@ -121,7 +123,7 @@ describe('a word that has no definite article', () => {
 })
 
 describe('the line that shows a checked word', () => {
-  const line = (word: WordFacts, rules = germanWordRules) => nounLine(word, rules)
+  const line = (word: QuizWord, rules = germanWordRules) => nounLine(word, rules)
 
   it('has the definite article of a noun, and its secondary ones after it', () => {
     expect(line(haus)).toEqual({ text: 'das Haus', noSingular: false })

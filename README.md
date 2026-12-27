@@ -1063,9 +1063,10 @@ src/
                definite or indefinite article is read and the line that shows the word (nouns.ts), the rules of each learned language, its
                reflexive particles or its reflexive pronoun and its definite and indefinite articles (word-rules.ts, which scripts/words uses too; word-rules.cs.ts and
                word-rules.de.ts), the filter of parts of speech
-               (filter.ts), the blanks in a clue and the forms of the word to put them in place of (blank.ts, which
+               and what is saved of it and of the lean (filter.ts), the lean, with what it makes of a word's commonness in the
+               draw and the line that says what it means (lean.ts), the blanks in a clue and the forms of the word to put them in place of (blank.ts, which
                scripts/words uses too) and the page without its DOM (word-page.ts: WordRoundPage,
-               the round with its one try, the filter, and `rightAnswers` and `nearAnswer`, which a quiz overrides to
+               the round with its one try, the filter, the lean, and `rightAnswers` and `nearAnswer`, which a quiz overrides to
                take more than the dictionary form, or to recognise more near answers), all pure and tested, the texts both have (texts.ts, joined with the
                quiz's own), and the DOM that draws the page around the quiz's own view (word-mount.ts,
                filter-dialog.ts), and the ways a meaning or a form can be out of use (out-of-use.ts)
@@ -1750,9 +1751,10 @@ Every quiz type has the same one, and each section below says what it puts in it
 
 ### Words from definitions
 
-For Czech and for German, each a pool with scores and a filter of its own. What only one of them has is said where it matters.
+For Czech and for German, each a pool with scores, a filter and a lean of its own. What only one of them has is said where it matters.
 
-- A random word each round, never the same one twice in a row (unless there is only one). In place of the word the page
+- A random word each round, never the same one twice in a row (unless there is only one), each as likely as another unless the
+  slider under *Filters* (below) leans to common or rare ones. In place of the word the page
   shows its clue: its meanings, numbered, in the source's order, with the censored parts as `___`. The first five are
   shown, the rest behind "Show all". One that is out of use has a small mark after it, before the check too, that says
   what it is, in the UI language (*archaic*, *archaické*). Nothing else is said about the word: no part of speech, gender, aspect, first
@@ -1820,13 +1822,32 @@ For Czech and for German, each a pool with scores and a filter of its own. What 
   "Show all" is there without it too. Before the check neither the word nor the link is anywhere in the page.
 - "Skip" gives another word, this one unanswered and not scored. After the check, Enter gives the next word, as "Next
   word" does, wherever in the exercise the focus is, except on the link.
-- **Filters.** The Filters button opens a dialog with four checkboxes: nouns, verbs, adjectives and adverbs, all ticked
-  at first. A word is drawn if one of its parts of speech is ticked, and the clue has only the meanings of the ticked
+- **Filters.** The Filters button opens a dialog, *Filters*, with four checkboxes under *Parts of speech to practise*: nouns,
+  verbs, adjectives and adverbs, all ticked at first. A word is drawn if one of its parts of speech is ticked, and the clue has only the meanings of the ticked
   ones: with only nouns ticked, `kout` shows the corner and not the forging, which is behind "Show all" after the check.
   Closing the dialog (Done, Esc, a click outside) applies the choice, if anything changed: if the word on the page is
-  left out, another one is drawn; otherwise the round goes on, with its clue brought up to date. With nothing ticked the
+  left out, another one is drawn; otherwise the round goes on, with its clue brought up to date. A changed slider alone leaves
+  the word on the page, and counts from the next one. With nothing ticked the
   page says *The current filters leave nothing to ask for.* The choice is remembered per pool in `localStorage` under
-  `settings`.
+  `settings`, the slider with it, as `{ "partsOfSpeech": ["noun", "verb"], "lean": 4 }`. Settings without a `lean`, as older
+  builds saved them, or with one that is not a whole number from -8 to 8, stand for the middle, and their parts of speech are
+  kept.
+- **Common and rare words.** Under the checkboxes a slider goes from *rarer words* to *more common words* in 17 steps, the
+  lean `k` from -8 to 8. It starts in the middle, 0. A word's chance to be drawn is in proportion to `e^(-k·x)`, where `x` is its
+  commonness (see *Data*): 0 for the most used word of its part of speech, 1 for the least used. So in the middle all words
+  are equally likely, and the two sides mirror each other. There is one draw, over all the words that the checkboxes let
+  through: each part of speech keeps about its share of the rounds, and no word is ever left out. The line under the slider
+  says what it is set to: *All words come up equally often*, or *Half the words come from the most common 17%* (*the rarest 17%* on the other
+  side), by `-ln(1 - (1 - e^(-|k|)) / 2) / |k|`, which takes the words to be spread evenly:
+
+  | `k` | Half the words come from the most common | Rounds from the rarest tenth |
+  | --- | --- | --- |
+  | 0 | 50% | 10% |
+  | 2 | 28% | 3.5% |
+  | 4 | 17% | 0.9% |
+  | 6 | 12% | 0.2% |
+  | 8 | 9% | 0.04% |
+
 - There is no *Go to*: it would mean typing the answer.
 - Switching the UI language keeps the round, and what is typed.
 - Scores: words correct / checked, per pool.
