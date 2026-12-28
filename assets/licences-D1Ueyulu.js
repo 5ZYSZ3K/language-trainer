@@ -1,4 +1,4 @@
-import{a as e,d as t,h as n,i as r,n as i,s as a,t as o,u as s}from"./sources-DqQQPM-R.js";var c=`MIT License
+import{a as e,d as t,h as n,i as r,n as i,s as a,t as o,u as s}from"./sources-pWNjHC2Y.js";var c=`MIT License
 
 Copyright (c) 2026 Paweł Poręba
 
