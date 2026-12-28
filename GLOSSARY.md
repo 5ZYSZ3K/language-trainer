@@ -190,6 +190,11 @@ Once a round is checked, a meaning in which the verb is always reflexive has the
 either has `(sich)`.
 _Avoid_: reflexive particle (that is Czech's)
 
+**Separable prefix**:
+The first part of a German verb that some of its forms split off and put at the end of the clause: `an` in `anrufen`
+(`Ich rufe dich an`). A verb that has one is a *separable verb*. Czech has none.
+_Avoid_: particle (that is the reflexive particle, or an adverb of degree or focus)
+
 **Case**:
 One of the seven Czech cases, nominative to instrumental, vocative included, in which nouns and adjectives decline.
 Cases are known by name, never by number, because languages number them differently.
@@ -405,7 +410,8 @@ from definitions does not ask a word whose every meaning is.
 _Avoid_: thin, short
 
 **Example sentence**:
-A sentence from Tatoeba that uses the word, shown with the word blanked. It has an author, the member who owns it there,
+A sentence from Tatoeba that uses the word, shown with the word blanked. A separable verb whose separable prefix is split
+off has two blanks (`Ich ___ dich ___.`). It has an author, the member who owns it there,
 who is always credited.
 _Avoid_: sentence (on its own; that is what a sentence quiz shows)
 
@@ -421,10 +427,11 @@ _Avoid_: hidden, masked
 
 **Near answer**:
 An answer that is not the word but is close enough for the page to say how: a synonym, the verb's other aspect, a verb
-without its reflexive particle, a German noun without its definite article (`Haus`, `ein Haus`), or a form of the word
-that the round does not take. A noun with a definite or indefinite article of a gender it does not have (`der Haus`,
-`eine Haus`) is none: it is wrong. Words from sentences takes a synonym and the other aspect in any form. It is not
-scored, and the learner tries again.
+without its reflexive particle, a separable verb without its separable prefix (`rufe` for `rufe an`), or a form of the
+word that the round does not take. In words from definitions, so is a German noun without its definite article (`Haus`,
+`ein Haus`), which words from sentences takes as right. A noun with a definite or indefinite article of a gender it does
+not have (`der Haus`, `eine Haus`) is none: it is wrong. Words from sentences takes a synonym and the other aspect in any
+form. It is not scored, and the learner tries again.
 _Avoid_: almost correct, partial answer
 
 **Aspect partner**:
