@@ -60,7 +60,7 @@ export function makeWordData(sources: WordSources): WordData {
     definitions: definitions.items,
     sentences: sentences.items,
     otherForms: otherFormsOf(asked, facts, dictionary),
-    inflections: forSentences?.rules.inflectionOf ? inflectionsOf(asked, facts, (word) => forSentences.rules.inflectionOf!(word, dictionary)) : [],
+    inflections: forSentences?.rules.wordInflectionOf ? inflectionsOf(asked, facts, (word) => forSentences.rules.wordInflectionOf!(word, dictionary)) : [],
     leftOut: { definitions: definitions.leftOut, sentences: sentences.leftOut },
     unmatched: [
       ...outsideVocabulary({ excludedWords: changes.excludedWords, synonyms: [...addedSynonyms.keys()] }, vocabulary),

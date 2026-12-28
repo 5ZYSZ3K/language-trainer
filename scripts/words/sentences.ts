@@ -1,12 +1,12 @@
 /** Chooses the example sentences that words from sentences asks each word by, and says why a word is left out. */
-import type { Inflection } from '../../src/quizzes/word-from-sentences/inflection'
 import { MOST_SENTENCES, SHOWN_SENTENCES, type ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { WordSentences } from '../../src/quizzes/word-from-sentences/join'
 import { textOf, type Blank, type BlankedWord } from '../../src/quizzes/word-from-sentences/sentence-rules'
 import { withoutParticle } from '../../src/quizzes/word/word-rules'
+import { addTo } from './add-to'
 import { AppliedChanges, type WordChanges } from './changes'
 import { inflectedForms, readEntriesOf } from './facts'
-import type { SentenceRules } from './language'
+import type { SentenceChoiceRules } from './language'
 import { formOnlyOf, formsIn, type Dictionary } from './wiktionary'
 import { placedWordsIn, wordsIn } from './words-in'
 
@@ -32,8 +32,10 @@ export const SENTENCES_LEFT_OUT_REASONS = {
 export type SentencesLeftOutReason = keyof typeof SENTENCES_LEFT_OUT_REASONS
 
 /** The reasons that a language can have: one without reflexive particles, or without a rule for old spellings, lacks those. */
-export const reasonsFor = ({ join, oldSpelling }: Pick<SentenceRules, 'join' | 'oldSpelling'>): SentencesLeftOutReason[] =>
-  (Object.keys(SENTENCES_LEFT_OUT_REASONS) as SentencesLeftOutReason[]).filter((reason) => (reason === 'particle' ? join.rules.particles !== '' : reason === 'oldSpelling' ? oldSpelling !== undefined : true))
+export function reasonsFor({ join, oldSpelling }: Pick<SentenceChoiceRules, 'join' | 'oldSpelling'>): SentencesLeftOutReason[] {
+  const lacked = new Set<string>([...(join.rules.particles === '' ? ['particle'] : []), ...(oldSpelling ? [] : ['oldSpelling'])])
+  return (Object.keys(SENTENCES_LEFT_OUT_REASONS) as SentencesLeftOutReason[]).filter((reason) => !lacked.has(reason))
+}
 
 export interface MadeSentences {
   /** In the order of the words given. */
@@ -52,7 +54,7 @@ export interface SentenceSources {
   /** The crude and grim words, in lower case. One that ends in `*` stands for every word that starts so. */
   readonly crudeWords: readonly string[]
   /** The learned language's. */
-  readonly rules: SentenceRules
+  readonly rules: SentenceChoiceRules
   readonly changes: WordChanges
 }
 
@@ -88,7 +90,7 @@ export function makeExampleSentences(sources: SentenceSources): MadeSentences {
       leftOut.push({ word, reason: 'noEntry' })
       continue
     }
-    const inflection = rules.inflectionOf?.(word, dictionary)
+    const inflection = rules.wordInflectionOf?.(word, dictionary)
     const sentences = sentencesOf({ prompt: word, forms: inflectedForms(word, entries, dictionary.rules), ...(inflection && { inflection }) })
     if (typeof sentences === 'string') {
       leftOut.push({ word, reason: sentences })
@@ -122,19 +124,20 @@ function sentenceFinder(
   changes: SentenceChanges,
 ): (word: BlankedWord) => FoundSentence[] | SentencesLeftOutReason {
   const find = sentencesByWord(sentences)
-  const isOther = rules.otherUses?.(dictionary, new Set(words)) ?? sharedForms(dictionary)
-  const isOldText = rules.oldSpelling?.(dictionary)
+  const vocabulary = new Set(words)
+  const isOther = rules.otherUses?.(dictionary, vocabulary) ?? sharedForms(dictionary)
+  const isOldText = rules.oldSpelling?.(dictionary, vocabulary)
   const isOld = once(({ text }: ExampleSentence) => isOldText?.(text) ?? false)
   const isCrude = once(crudeTest(crudeWords, rules))
   const splitWordsIn = rules.splitWords?.(dictionary)
   const hasCrude = once(({ text }: ExampleSentence) => [...wordsIn(text), ...(splitWordsIn?.(text) ?? [])].some(isCrude))
 
   return (word) => {
-    const { prompt, forms, inflection } = word
+    const { prompt, forms } = word
     const particle = dictionary.rules.particleOf(prompt).trim()
     const inFamily = once(rules.wordFamily(prompt, dictionary))
 
-    let left = find([withoutParticle(prompt, dictionary.rules), ...forms], inflection?.separable).flatMap((sentence): FoundSentence[] => {
+    let left = find([...[withoutParticle(prompt, dictionary.rules), ...forms].map((form) => [form]), ...(rules.splitParts?.(word) ?? [])]).flatMap((sentence): FoundSentence[] => {
       const blanks = rules.join.sentenceRules.blanksIn(word, sentence.text, dictionary.rules)
       return blanks.length > 0 ? [{ sentence, blanks }] : []
     })
@@ -176,20 +179,14 @@ function once<Asked>(test: (asked: Asked) => boolean): (asked: Asked) => boolean
   }
 }
 
-/** Finds the sentences that have one of some forms, whatever their capitals, or a finite form of a separable verb and its separable prefix. */
-function sentencesByWord(sentences: readonly ExampleSentence[]): (forms: readonly string[], separable?: Inflection['separable']) => ExampleSentence[] {
-  const byWord = new Map<string, ExampleSentence[]>()
-  for (const sentence of sentences) {
-    for (const word of new Set(wordsIn(sentence.text))) {
-      const same = byWord.get(word)
-      if (same) same.push(sentence)
-      else byWord.set(word, [sentence])
-    }
-  }
-  const having = (words: readonly string[]) => words.flatMap((word) => byWord.get(word.toLowerCase()) ?? [])
-  return (forms, separable) => {
-    const withPrefix = new Set(separable && having([separable.prefix]))
-    return [...new Set([...having(forms), ...(separable ? having(separable.forms).filter((sentence) => withPrefix.has(sentence)) : [])])]
+/** Finds the sentences that have every word of one of some groups, whatever their capitals. */
+function sentencesByWord(sentences: readonly ExampleSentence[]): (groups: readonly (readonly string[])[]) => ExampleSentence[] {
+  const byWord = new Map<string, Set<ExampleSentence>>()
+  for (const sentence of sentences) for (const word of wordsIn(sentence.text)) addTo(byWord, word, sentence)
+  const having = (word: string): ReadonlySet<ExampleSentence> => byWord.get(word.toLowerCase()) ?? new Set()
+  return (groups) => {
+    const found = groups.flatMap(([first, ...others]) => (first === undefined ? [] : [...having(first)].filter((sentence) => others.every((other) => having(other).has(sentence)))))
+    return [...new Set(found)]
   }
 }
 
@@ -203,19 +200,18 @@ function sentencesByWord(sentences: readonly ExampleSentence[]): (forms: readonl
 function sharedForms(dictionary: Dictionary): (word: string, blank: Blank, sentence: ExampleSentence) => boolean {
   const { rules } = dictionary
   const words = new Map<string, Set<string>>()
-  const add = (form: string, word: string) => void (words.get(form)?.add(word) ?? words.set(form, new Set([word])))
   for (const word of dictionary.words) {
     for (const entry of dictionary.entriesOf(word)) {
       const named = formOnlyOf(entry, rules)
-      if (named) for (const other of named) add(withoutParticle(word, rules), other)
-      else for (const form of [withoutParticle(word, rules), ...formsIn(entry, rules)]) add(form, word)
+      if (named) for (const other of named) addTo(words, withoutParticle(word, rules), other)
+      else for (const form of [withoutParticle(word, rules), ...formsIn(entry, rules)]) addTo(words, form, word)
     }
   }
   return (word, blank, { text }) => [textOf(blank, text), textOf(blank, text).toLowerCase()].some((written) => [...(words.get(written) ?? [])].some((other) => other !== word))
 }
 
 /** The test for a crude or grim word, given in lower case; its negative (`nezabil`) is one too, where the language has one. */
-export function crudeTest(crudeWords: readonly string[], { negatedBy }: Pick<SentenceRules, 'negatedBy'>): (word: string) => boolean {
+export function crudeTest(crudeWords: readonly string[], { negatedBy }: Pick<SentenceChoiceRules, 'negatedBy'>): (word: string) => boolean {
   const whole = new Set(crudeWords.filter((word) => !word.endsWith('*')))
   const starts = crudeWords.filter((word) => word.endsWith('*')).map((word) => word.slice(0, -1))
   const isListed = (word: string) => whole.has(word) || starts.some((start) => word.startsWith(start))

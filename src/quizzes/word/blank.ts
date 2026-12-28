@@ -23,6 +23,13 @@ const WORD = /[\p{L}\p{M}]+/gu
 /** Words joined by hyphens, which may be one word (`e-mail`) or several (`hudebně-literární`). */
 export const JOINED_WORDS = /[\p{L}\p{M}]+(-[\p{L}\p{M}]+)*/gu
 
+/** A word of a text as it is written, with where it stands. */
+export interface PlacedWord {
+  readonly written: string
+  readonly start: number
+  readonly end: number
+}
+
 /** A word of a text, in lower case. */
 export interface FoundWord {
   readonly word: string

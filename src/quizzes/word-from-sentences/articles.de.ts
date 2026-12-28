@@ -1,5 +1,5 @@
 /** The German articles in every case, for words from sentences: which ones a sentence uses with its noun, and what is right to type by them. */
-import type { Gender, NounFacts } from '../word/nouns'
+import { firstWordOf, type Gender, type NounFacts } from '../word/nouns'
 import { germanArticles } from '../word/word-rules.de'
 import type { SentenceWord } from './items'
 import type { BlankedSentence } from './plain-sentence-rules'
@@ -40,6 +40,15 @@ const NO_ADJECTIVES: ReadonlySet<string> = new Set([
   'brauchen', 'brauchte', 'brauchten', 'machen', 'machte', 'machten', 'sagen', 'sagte', 'sagten', 'geben', 'gehen', 'kommen', 'lassen', 'lieben', 'essen', 'trinken',
 ])
 
+/** Adjectives with a capital, as names have them: by their endings (`Atlantischen`, `Königlichen`), and the common others. A noun may end as an adjective does (`eine Flasche Milch`). */
+const CAPITAL_ADJECTIVE = /^\p{Lu}\p{Ll}*(?:isch|lich|jährig)e[nrs]?$/u
+const CAPITAL_ADJECTIVES: ReadonlySet<string> = new Set(
+  [
+    'erst', 'zweit', 'dritt', 'viert', 'fünft', 'sechst', 'siebt', 'acht', 'neunt', 'zehnt', 'oberst', 'alt', 'neu', 'groß', 'klein', 'hoh', 'weit', 'nah', 'fern', 'heilig', 'kalt', 'still',
+    'rot', 'schwarz', 'weiß', 'blau', 'grün', 'gelb', 'golden', 'deutsch', 'vereint', 'vereinigt', 'freiwillig', 'anonym', 'bürgerlich',
+  ].flatMap((stem) => ['e', 'en', 'er', 'es'].map((ending) => stem + ending)),
+)
+
 /** The article before the noun that starts at `start`, in lower case, with the adjectives between them; undefined if there is none or something else stands there. */
 function articleBefore(text: string, start: number): { readonly article: string; readonly adjectives: readonly string[] } | undefined {
   const adjectives: string[] = []
@@ -52,7 +61,8 @@ function articleBefore(text: string, start: number): { readonly article: string;
     const word = written!.toLowerCase()
     if (ARTICLES.has(word)) return found[2]!.startsWith(',') ? undefined : { article: word, adjectives }
     if (!UNINFLECTED.has(word)) {
-      if (written !== word || NO_ADJECTIVES.has(word) || !/e[nrs]?$/.test(word)) return undefined
+      const isCapital = written !== word
+      if ((isCapital && !CAPITAL_ADJECTIVE.test(written!) && !CAPITAL_ADJECTIVES.has(word)) || NO_ADJECTIVES.has(word) || !/e[nrs]?$/.test(word)) return undefined
       adjectives.push(word)
     }
     end = found.index
@@ -90,6 +100,6 @@ function dictionaryForms(prompt: string, { afterDefiniteArticle }: NounFacts, ar
 
 /** `typed` without the article before it, whichever it is; undefined if it has none. */
 export function withoutArticle(typed: string): string | undefined {
-  const [, article = '', rest] = /^\s*(\S+)\s+(.*\S)/.exec(typed) ?? []
+  const [article, rest] = firstWordOf(typed)
   return ARTICLES.has(article.toLowerCase()) ? rest : undefined
 }

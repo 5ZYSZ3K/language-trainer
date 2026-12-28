@@ -2,7 +2,7 @@
 import { germanWordsFromDefinitions } from '../../src/quizzes/word-from-definitions/join.de'
 import { germanWordsFromSentences } from '../../src/quizzes/word-from-sentences/join.de'
 import type { WordLanguage } from './language'
-import { inflectionOf, oldSpelling, otherUses, splitWords, wordFamily } from './sentences.de'
+import { oldSpelling, otherUses, splitParts, splitWords, wordFamily, wordInflectionOf } from './sentences.de'
 import { germanEntries } from './wiktionary.de'
 
 export const germanWordLanguage: WordLanguage = {
@@ -20,8 +20,9 @@ export const germanWordLanguage: WordLanguage = {
     crudeWords: 'de/vocabulary/word-quiz-crude-words.txt',
     wordFamily,
     otherUses,
+    splitParts,
     splitWords,
     oldSpelling,
-    inflectionOf,
+    wordInflectionOf,
   },
 }

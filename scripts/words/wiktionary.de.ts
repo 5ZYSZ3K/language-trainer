@@ -1,7 +1,7 @@
 /** How the entries of German words are read: what the German Wiktionary's say in German. */
 import { GENDERS, type Gender, type NounFacts } from '../../src/quizzes/word/nouns'
 import { germanArticles, germanWordRules } from '../../src/quizzes/word/word-rules.de'
-import type { Inflection } from '../../src/quizzes/word-from-sentences/inflection'
+import type { Inflection, SeparableParts } from '../../src/quizzes/word-from-sentences/inflection'
 import { inflectionOf, isInflection, meaningsIn, outOfUseOf } from './definitions.de'
 import { isOutOfUse, isVariant, partOfSpeech, wordsOfForm, type EntryRules, type ExportEntry, type Sense } from './wiktionary'
 import { wordsIn } from './words-in'
@@ -157,14 +157,15 @@ function pluralOnlyIn({ word, forms = [] }: ExportEntry): string[] {
 }
 
 /** A verb's separable prefix and the finite forms that its tables have before it (`rufe an`, `rufen Sie an!`, `er/sie/es ruft an`); undefined for any other verb. */
-function separableIn({ word, forms = [] }: ExportEntry): Inflection['separable'] {
+function separableIn({ word, forms = [] }: ExportEntry): SeparableParts | undefined {
   let prefix: string | undefined
   const finite = new Set<string>()
   for (const listed of forms) {
     if (!listed.form.includes(' ')) continue
     const [form, last, ...others] = plainForm(listed.form).split(' ').filter((part, i) => i === 0 || !BETWEEN.test(part))
     if (form === undefined || last === undefined || others.length > 0 || last.length >= word.length || !word.startsWith(last)) continue
-    if (isOutOfUse(listed, { outOfUseOf })) continue
+    // A label may stand in the form's place: `selten: leid!`.
+    if (!/^\p{L}+$/u.test(form) || isOutOfUse(listed, { outOfUseOf })) continue
     prefix ??= last
     if (last === prefix) finite.add(form)
   }

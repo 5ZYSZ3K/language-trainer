@@ -2720,10 +2720,6 @@
         ]
       }
     },
-    {
-      "prompt": "leiden",
-      "separable": { "prefix": "leid", "forms": ["selten:"] }
-    },
     { "prompt": "erinnern", "reflexive": true },
     {
       "prompt": "anfangen",

@@ -75,6 +75,13 @@ describe('a form that could be another word’s', () => {
   })
 })
 
+describe('a phrase with an entry of its own', () => {
+  it('claims none of its words', () => {
+    const phrase = entry('Himmel, Arsch und Zwirn', 'intj', { alternative: ['Himmel, Arsch und Wolkenbruch'] })
+    expect(make(['Himmel'], [entry('Himmel', 'noun'), phrase], ['Der Himmel ist heute blau.', 'Am Himmel steht ein Stern.', 'Sie sieht in den Himmel.']).items).toHaveLength(1)
+  })
+})
+
 describe('a separable verb', () => {
   it('is asked by split and unsplit sentences, mixed', () => {
     const { items } = make(['anrufen'], [anrufen], ['Ich rufe dich morgen an.', 'Er hat mich gestern angerufen.', 'Ruf mich bitte bald an!', 'Rufen Sie mich morgen an!', 'Er ruft nach dem Hund.'])
@@ -91,6 +98,18 @@ describe('a separable verb', () => {
     const split = ['Ich rufe dich morgen an.', 'Er ruft öfter als du an.', 'Ich rufe an der Tür.']
     expect(kept(['rufen'], [rufen, anrufen], three, split)).toEqual(['Ich rufe an der Tür.'])
     expect(kept(['rufen'], [rufen], three, split)).toEqual(split)
+  })
+
+  it('keeps its separable prefix from a word that is spelled the same', () => {
+    const teilnehmen = entry('teilnehmen', 'verb', { past: ['nahm teil'], 'participle-2': ['teilgenommen'] })
+    const teilen = entry('teilen', 'verb', { present: ['teilt'], 'imperative singular': ['teil!'] })
+    const sure: [string, string, string] = ['Sie teilt das Brot.', 'Er teilt alles mit ihr.', 'Wer teilt sich das Zimmer?']
+    expect(kept(['teilen'], [teilen, teilnehmen], sure, ['Er nahm am Rennen teil.', 'Er nimmt teil an dem Rennen.', 'Bitte teil das Brot!'])).toEqual(['Bitte teil das Brot!'])
+  })
+
+  it('has only words among its split forms, not a label of the table', () => {
+    const leiden = entry('leiden', 'verb', { present: ['leide', 'leidet'], 'imperative singular': ['selten: leid!'] })
+    expect(make(['leiden'], [leiden], ['Er leidet sehr unter ihr.', 'Ich leide an Kopfschmerzen.', 'Wer leidet denn hier so?']).data.inflections).toEqual([])
   })
 
   it('is no other one that has the same split form', () => {
@@ -135,6 +154,14 @@ describe('an old spelling', () => {
   it('keeps its sentence out, the Swiss one too', () => {
     const texts = ['Ich weiß, daß der Hund bellt.', 'Der Hund ist gross.', 'Ein grosser Hund kommt.', 'Ich weiß, dass der Hund schläft.', 'Der Hund ist groß.', 'Eine Masse, ein Hund, ein Maß.', 'Der Hund hat Großes vor.']
     expect(kept(['Hund'], words, dogs, texts)).toEqual(texts.slice(3))
+  })
+})
+
+describe('a Swiss spelling that is also a form of a rare word', () => {
+  it('keeps its sentence out, if the vocabulary has the word it is a spelling of', () => {
+    const words = [entry('Hund', 'noun'), entry('Straße', 'noun'), entry('Strass', 'noun', { 'nominative plural': ['die Strasse'] }), entry('Buße', 'noun'), entry('Bus', 'noun', { 'nominative plural': ['die Busse'] })]
+    const texts = ['Der Hund läuft auf die Strasse.', 'Der Hund bellt die Busse an.']
+    expect(kept(['Hund', 'Straße', 'Bus', 'Buße'], words, ['Der Hund bellt sehr laut.', 'Wir haben einen Hund.', 'Dieser Hund ist lieb.'], texts)).toEqual([texts[1]])
   })
 })
 
