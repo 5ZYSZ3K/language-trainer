@@ -52,7 +52,9 @@ hand.
    lines, footnotes and dictionary entries) in `source-material/cs/prirucka/`, for writing remarks and
    explanations from; the page never ships it. Those files are **not committed**: they are the source's own texts,
    which may not be republished ([`docs/research/prirucka-terms-of-reuse.md`](docs/research/prirucka-terms-of-reuse.md)).
-   Git ignores them and the owner's machine has the only copy, so back them up outside the repo after a scrape.
+   Git ignores them and the owner's machine has the only copy, so back them up outside the repo after a scrape. The
+   copies committed before 2026-12-24 stay in the Git history on purpose: the old pull requests keep them reachable on
+   GitHub whatever a rewrite does, so the owner tells ÚJČ instead.
 2. **Build.** `npm run build` type-checks, runs `scripts/check-data.ts` (it fails the build on an invalid dataset,
    when no dataset holds any item, or when a join cannot use one of its inputs; what it only warns about is printed and
    fails nothing), then Vite builds the page into `dist/`. Each dataset with a file is bundled into the

@@ -38,6 +38,10 @@ This is a lay reading, **not legal advice**. Three labels are used: **settled** 
 | 7   | Keep the forms, the owner's remarks and explanations, and short attributed quotes                                                                                                                              | stays               | medium for the forms, high for the rest          |
 | 8   | If ÚJČ refuses the forms, or never answers and the leftover risk is unwelcome, regenerate them from an open source (_Replacements_)                                                                            | later               | high that it works legally                       |
 
+**Since then (2026-12-28): step 4 is not done.** GitHub doesn't let the owner remove the old pull requests, so a rewrite
+would leave the files reachable through them. The owner accepts that the files stay in the history and tells ÚJČ about
+it (step 5). See `docs/agents/domain.md`, decision 7.
+
 Steps 1 and 4 go against two recorded decisions: `docs/agents/domain.md` (7: the scraped data is committed) and the README
 (_How it works_: the side files are committed and are "the only copy"). Both texts, and the `git add … source-material`
 line in _Everyday use_, need changing with step 1.
