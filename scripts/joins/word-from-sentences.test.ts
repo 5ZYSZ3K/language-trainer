@@ -69,6 +69,8 @@ describe('the check of words from sentences', () => {
       })
     expect(checkGerman([anrufen])).toMatchObject({ items: [{ prompt: 'rufen', synonymAndPartnerForms: { anrufen: ['ruft an'] } }], problems: [] })
     expect(checkGerman([{ prompt: 'anrufen' }]).problems).toEqual(['data/de/dewiktionary/inflection.json: "anrufen": inflection says nothing'])
+    // A form that the export's table has with a label is no word.
+    expect(checkGerman([{ ...anrufen, separable: { prefix: 'an', forms: ['ruft', 'selten:'] } }]).problems).toHaveLength(1)
     expect(checkGerman([anrufen, { ...anrufen, prompt: 'ausrufen' }]).problems).toEqual(['data/de/dewiktionary/inflection.json has "ausrufen", which is neither a word with sentences nor a synonym of one'])
   })
 

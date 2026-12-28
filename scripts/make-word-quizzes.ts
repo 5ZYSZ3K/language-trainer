@@ -34,7 +34,7 @@ import type { ExampleSentence } from '../src/quizzes/word-from-sentences/items'
 import { readFilesBelow } from './joins/check'
 import { changesMark, parseChanges } from './words/changes'
 import { ensureExports, EXPORTS_FOLDER, readExport, readLines, SPEAKERS_EXPORT, type Export } from './words/exports'
-import { listsOf, vocabularyOf, wordsOf, type SentenceRules, type WordLanguage } from './words/language'
+import { listsOf, vocabularyOf, wordsOf, type SentenceChoiceRules, type WordLanguage } from './words/language'
 import { WORD_LANGUAGES } from './words/languages'
 import { pick } from './words/pick'
 import { countsByQuiz, reviewOf } from './words/review'
@@ -131,7 +131,7 @@ async function readVerbs(path: string, { entries: { code } }: WordLanguage): Pro
 }
 
 /** The sentences of the language's native speakers. */
-async function readSentences(pathOf: (of: Export) => string, { export: sentencesExport, code }: SentenceRules): Promise<ExampleSentence[]> {
+async function readSentences(pathOf: (of: Export) => string, { export: sentencesExport, code }: SentenceChoiceRules): Promise<ExampleSentence[]> {
   const natives = new Set<string>()
   for await (const line of readLines(pathOf(SPEAKERS_EXPORT))) {
     const name = nativeSpeaker(line, code)

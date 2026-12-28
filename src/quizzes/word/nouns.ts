@@ -76,6 +76,12 @@ export interface TypedNoun {
   readonly asOtherWord: string
 }
 
+/** The first word of `typed`, which may be an article, and what comes after it; an empty text if it is a single word. */
+export function firstWordOf(typed: string): [first: string, rest?: string] {
+  const [, first = '', rest] = /^\s*(\S+)\s+(.*\S)/.exec(typed) ?? []
+  return rest === undefined ? [''] : [first, rest]
+}
+
 /**
  * Reads an answer that is neither right nor without its definite article. Undefined if it is the noun with an article, definite or indefinite, that it does
  * not have, which is close to nothing. The answer to a word that is no noun is left as it is.
@@ -83,7 +89,7 @@ export interface TypedNoun {
 export function readTypedNoun(word: NounWord, typed: string, rules: WordRules): TypedNoun | undefined {
   const nouns = nounsWithDefiniteArticle(word, rules)
   const { articles } = rules
-  const [, article = '', rest = ''] = /^\s*(\S+)\s+(.*\S)/.exec(typed) ?? []
+  const [article, rest = ''] = firstWordOf(typed)
   const isAmong = (list: readonly string[]) => isCorrect(article, list)
   if (!articles || nouns.length === 0 || !isAmong([...Object.values(articles.definite), ...Object.values(articles.indefinite), articles.plural])) {
     return { asForm: typed, asOtherWord: typed }

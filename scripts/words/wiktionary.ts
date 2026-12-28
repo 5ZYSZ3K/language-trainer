@@ -6,6 +6,7 @@ import type { PartOfSpeech } from '../../src/quizzes/word/word-facts'
 import { withoutParticle, type WordRules } from '../../src/quizzes/word/word-rules'
 import type { Meaning } from '../../src/quizzes/word-from-definitions/items'
 import type { Inflection } from '../../src/quizzes/word-from-sentences/inflection'
+import { addTo } from './add-to'
 import { pick } from './pick'
 
 /** A word that an entry lists, or one of its forms, with the export's tags; `raw_tags` are those it could not translate. */
@@ -182,7 +183,6 @@ const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, oth
 export function openDictionary(rules: EntryRules, particles: ReadonlySet<string> = new Set()): { add(entry: ExportEntry): void; readonly dictionary: Dictionary } {
   const bySpelling = new Map<string, ExportEntry[]>()
   const related = new Map<string, Set<string>>()
-  const addTo = <Value>(map: Map<string, Set<Value>>, key: string, value: Value) => void (map.get(key)?.add(value) ?? map.set(key, new Set([value])))
 
   const add = (listed: ExportEntry) => {
     const counted = listed.pos === 'particle' && particles.has(listed.word) ? { ...listed, pos: 'adv' } : listed

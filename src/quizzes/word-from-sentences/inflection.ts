@@ -1,5 +1,11 @@
 import { isRecord } from '../../core/is-record'
 
+/** How a separable verb is split: its separable prefix (`an`), and its finite forms without it as a sentence has them split (`rufe`, `ruf`). */
+export interface SeparableParts {
+  prefix: string
+  forms: string[]
+}
+
 /**
  * What the source says of a word's forms that only words from sentences needs, in a language whose sentence rules go by it.
  * A property is left out where it does not hold, and a word with none of them has no inflection.
@@ -7,8 +13,8 @@ import { isRecord } from '../../core/is-record'
 export interface Inflection {
   /** Set for a verb that any of its meanings has as reflexive, always or optionally. */
   reflexive?: true
-  /** For a separable verb: its separable prefix (`an`), and its finite forms without it as a sentence has them split (`rufe`, `ruf`). */
-  separable?: { prefix: string; forms: string[] }
+  /** For a separable verb. */
+  separable?: SeparableParts
   /** The forms of a noun that are only ever plural (`Häuser`, `Häusern`, but not `Teller`). A noun with no singular has none here. */
   pluralOnly?: string[]
 }
@@ -31,5 +37,6 @@ export function inflectionProblems(value: unknown): string[] {
   return problems
 }
 
-const isWord = (value: unknown): value is string => typeof value === 'string' && /^[^\s]+$/.test(value)
+/** One word of letters, which may have hyphens. */
+const isWord = (value: unknown): value is string => typeof value === 'string' && /^[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*$/u.test(value)
 const areWords = (value: unknown): boolean => Array.isArray(value) && value.length > 0 && value.every(isWord) && new Set(value).size === value.length

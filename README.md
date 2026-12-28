@@ -1,7 +1,7 @@
 # Language trainer
 
 A small, backendless website for practising the words of a foreign language and how they inflect. Today it has nine quizzes
-for Czech, and one of them, words from definitions, for German too. Two have data from the [Internetová jazyková
+for Czech, and two of them, words from definitions and words from sentences, for German too. Two have data from the [Internetová jazyková
 příručka](https://prirucka.ujc.cas.cz/): present-tense verb conjugation and noun declension; each round shows one random
 word, you type its forms and check them cell by cell (or all at once). Five follow the site's own rules (an *unverified*
 source, and the page says so): numerals asks you to write a random number in words and accepts every version those rules
@@ -13,8 +13,8 @@ replaces it (`mu`); and possessives with nouns does what demonstratives with nou
 `tvůj` or `svůj`) in the demonstrative's place (`Mluvím o svém advokátovi.`). The last two ask for the word itself: words
 from definitions shows the meanings of a word, taken from Wikislovník (the Czech Wiktionary, *unverified* too), or for German
 from the Deutsches Wiktionary (*unverified* as well), with whatever would give the word away blanked, and words from
-sentences shows three sentences from Tatoeba (*unverified* again) with the word blanked. You type the word, a German noun
-with its definite article (`das Haus`). The scores are kept in your browser.
+sentences shows three sentences from Tatoeba (*unverified* again) with the word blanked. You type the word; a German noun
+needs its definite article (`das Haus`) in words from definitions, and may have one in words from sentences. The scores are kept in your browser.
 
 It is built to be hosted as a GitHub Pages project page from the `gh-pages` branch of
 <https://github.com/5ZYSZ3K/language-trainer> (default URL: <https://5zysz3k.github.io/language-trainer/>). The
@@ -710,17 +710,23 @@ language's command: `check-data` fails until you do.
     `lists/de/vocabulary/word-quiz-crude-words.txt`, by which a split verb counts too (`Ich bringe dich um`). Rule 4 does not
     apply: a reflexive verb's pronoun need not be there. The others are:
     - **Capitals count** (rule 3). `Arbeit` within a sentence is never a form of `arbeiten`. Only a word that begins a sentence, the
-      first one or the first after `.`, `!`, `?`, `:` or `…`, is looked up both ways. The page blanks by the same rule.
+      first one or the first after `.`, `!`, `?`, `:` or `…`, is looked up both ways. The point of an ordinal of one or two digits (`am 3. Mai`) begins
+      none. The page blanks by the same rule.
     - **Only some words can claim a form** (rule 3): those of the vocabulary, and those that are no noun, verb, adjective or
-      adverb (function words, names). So `heute` is not lost to the rare `heuen`.
+      adverb (function words, names). So `heute` is not lost to the rare `heuen`. A phrase claims nothing: `Himmel, Arsch und Zwirn` does not take
+      `Himmel` away.
     - **Separable verbs.** A sentence that splits the verb has one blank of two parts: a finite form, with the separable prefix as the last word
       of its clause, which ends at punctuation (but not at a quotation mark) or at `und`, `oder`, `aber`, `denn`, `sondern`, `als` or `wie`. A
-      prefix that begins a pair (`ab und zu`, `hin und wieder`) is none. Such a sentence is never given to the plain verb: `Das
-      Hotel brannte ab` is not one for `brennen`. That goes by every separable verb of the export, and there the prefix may
+      prefix that begins a pair (`ab und zu`, `hin und wieder`) is none. A point, comma or colon within a number (`um 6.30 Uhr`) ends no clause.
+      Both parts belong to the separable verb, so such a sentence is never given to the plain verb, nor to a word spelled as the prefix is: `Das
+      Hotel brannte ab` is not one for `brennen`, nor `Er nahm am Rennen teil` for `teilen`. That goes by every separable verb of the export, and there the prefix may
       also come after one of those words, or before `zu` (`Er sieht wie ein Arzt aus`, `Sie zieht es vor zu gehen`).
+    - **Short imperatives.** An imperative that is the infinitive without its ending (`mal`, `teil`) counts only at the start of its clause, or after a
+      word such as `bitte` or `dann`. Elsewhere it is mostly another word: `Fang noch mal an` is not one for `anmalen`. An infinitive after
+      `zu` is no finite form either.
     - **Old spelling.** A sentence is passed over if the dictionary knows one of its words only once `ß` and `ss` are swapped:
       `daß`, `muß`, and Swiss `gross`. An entry that only says that it is such a spelling does not count, nor does a form out of
-      use. This goes by sentence, never by member.
+      use. If a word is known both ways, the one of the vocabulary counts: `Strasse` is taken for `Straße`, not for a form of `Strass`. This goes by sentence, never by member.
     - **The word family** (rule 5) goes by spelling, with `ä`, `ö` and `ü` as `a`, `o` and `u`, since the export relates hardly any
       words. Another word is of the family if it has the answer's stem, of 4 letters or more (`Wörterbuch` for `Buch`), if the answer
       has its stem, of 5 or more (`Erfolg` for `Misserfolg`), or if the export relates it. A function word never is (`seine` for `sein`).
@@ -1091,9 +1097,10 @@ src/
                (join.ts), the Czech one (join.cs.ts) and the German one (join.de.ts), its page without the DOM, which makes
                the clue of the word's meanings (page.ts), all pure and tested, and its mount with its view
                of the clue and the result (mount.ts); word-from-sentences is a word quiz too: its contract (items.ts), its joins (join.ts, join.cs.ts and join.de.ts), how a learned language
-               finds the blanks of a sentence (sentence-rules.ts, with the plain rule, which is Czech's, and sentence-rules.de.ts), what
+               finds the blanks of a sentence (sentence-rules.ts; plain-sentence-rules.ts, the plain rule, which is Czech's; sentence-rules.de.ts, with a noun's
+               articles as its sentences have them, articles.de.ts), which also says what is right and what is a near answer there, what
                its rules need to know of a word's forms (inflection.ts), its page without the DOM, with the draw of
-               the sentences, the forms it takes and its wider near answers (page.ts), all pure and tested, and its mount
+               the sentences (page.ts), all pure and tested, and its mount
                (mount.ts); word is not a quiz type: it holds what the word quizzes share:
                the facts of a word and their checks (word-facts.ts), the join file that those of each learned language take them from
                (word-facts.cs.ts, word-facts.de.ts), a word's commonness and the word lists it is read from (commonness.ts), the near answers (near-answers.ts), a noun's genders, how its typed
@@ -1147,7 +1154,7 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
   words/       what the data of the word quizzes is made with. For every learned language: what goes into each file
                (word-data.ts), the exports, looked for before they are downloaded, and their reading (exports.ts), what
                their entries say (wiktionary.ts), how a text is read as words (words-in.ts), some of an object's
-               properties (pick.ts), the facts of a word (facts.ts), the words of each quiz with their meanings (definitions.ts)
+               properties (pick.ts), adding to a map of sets (add-to.ts), the facts of a word (facts.ts), the words of each quiz with their meanings (definitions.ts)
                or their sentences (sentences.ts),
                the file written by hand (changes.ts), what check-data checks of it and of the data made with it
                (check.ts) and the report for the review (review.ts). What a learned language brings to them is a
@@ -1292,7 +1299,8 @@ příručka's two datasets, named after their quizzes, are an exception and not 
     `JOINS`, and their checks, `definitionsCheck` and `sentencesCheck`, in `JOIN_CHECKS` (see *A joined dataset*);
   - for words from sentences, if blanking every form whatever its capitals does not do, its `SentenceRules` in
     `sentence-rules.<id>.ts` of that quiz, in `SENTENCE_RULES`, and if these need more of a word's forms, an `inflection` file
-    among the join's parts and `inflectionOf`. What else it may change in the choice of the sentences is in `SentenceRules` of
+    among the join's parts and `wordInflectionOf`. What else it may change in the choice of the sentences, such as the parts of a
+    split word (`splitParts`), is in `SentenceChoiceRules` of
     `scripts/words/language.ts`;
   - what the command and `check-data` need, a `WordLanguage` in `scripts/words/<id>.ts` (language.ts says what each part
     is), in `WORD_LANGUAGES` (languages.ts): its npm script, lists and exports, the list whose particles count as adverbs
@@ -1906,7 +1914,8 @@ For Czech and for German. Works as words from definitions, but for this:
 - **German blanks go by capitals**: `beim Beobachten` stays readable for `beobachten`, except where the word begins a sentence
   (also after `.`, `!`, `?`, `:` or `…`).
 - **A split German separable verb has two blanks**: `Ich ___ dich morgen ___.` It is found by a finite form with the separable
-  prefix as the last word of the same clause.
+  prefix as the last word of the same clause. A number (`um 6.30 Uhr`) ends no clause, and a short imperative (`mal`) counts only where it
+  begins its clause.
 - **The author** is named beside each sentence from the start. After the check, the name is the link to the sentence on
   Tatoeba, in its version in the UI language. Before that no link is in the page: it gives the answer away.
 - **Right** is the dictionary form, or any form that fills one of the three sentences' blanks, a Czech reflexive verb's with or
@@ -1933,6 +1942,8 @@ For Czech and for German. Works as words from definitions, but for this:
   - **Any other article**, definite or indefinite, counts only if a sentence on the page uses it with this noun, also with
     adjectives between them (`dem kleinen ___`): with the form there and with the dictionary form. The page tells by the noun's
     genders and the ending of the adjectives whether the article can be the noun's own.
+    An adjective with a capital, as names have them (`den Atlantischen ___`, `dem Zweiten ___`), counts by its ending (`-isch`, `-lich`,
+    `-jährig`) or if it is a common one; any other word with a capital is taken for a noun, and the article is not used.
   - **With a plural** it counts only with that plural: `der Häuser` on the page does not make `der Haus` right. An article and a
     form that could be either (`den Jungen`) are read as a singular.
   - **No singular:** `Eltern` and `die Eltern` are right.

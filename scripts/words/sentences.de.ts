@@ -2,14 +2,15 @@
 import type { Inflection } from '../../src/quizzes/word-from-sentences/inflection'
 import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import { textOf } from '../../src/quizzes/word-from-sentences/sentence-rules'
-import { lookedUpAs, possibleSplitsIn } from '../../src/quizzes/word-from-sentences/sentence-rules.de'
-import type { SentenceRules } from './language'
+import { hasMisplacedImperative, lookedUpAs, possibleSplitsIn } from '../../src/quizzes/word-from-sentences/sentence-rules.de'
+import type { SentenceChoiceRules } from './language'
+import { addTo } from './add-to'
 import { formOnlyOf, formsIn, isOutOfUse, partOfSpeech, type Dictionary, type ExportEntry } from './wiktionary'
 import { SPELLING_ONLY } from './wiktionary.de'
 import { placedWordsIn } from './words-in'
 
 /** The verb's or noun's inflection by all its entries: a form that is a singular in one of them is not only plural. */
-export function inflectionOf(word: string, dictionary: Dictionary): Inflection | undefined {
+export function wordInflectionOf(word: string, dictionary: Dictionary): Inflection | undefined {
   const entries = dictionary.entriesOf(word)
   const forms = dictionary.formsOf(word)
   const reflexive = entries.some((entry) => partOfSpeech(entry) === 'verb' && dictionary.rules.meaningsIn(entry, forms).some((meaning) => meaning.reflexive !== undefined))
@@ -26,7 +27,8 @@ export function inflectionOf(word: string, dictionary: Dictionary): Inflection |
   }
 }
 
-const addTo = (map: Map<string, Set<string>>, key: string, value: string): void => void (map.get(key)?.add(value) ?? map.set(key, new Set([value])))
+/** A split verb is two words of its sentence, which may stand far apart. */
+export const splitParts: NonNullable<SentenceChoiceRules['splitParts']> = ({ inflection }) => inflection?.separable?.forms.map((form) => [form, inflection.separable!.prefix]) ?? []
 
 /** The separable prefixes that each finite form has in some verb of the export, not only of the vocabulary. */
 function prefixesByForm(dictionary: Dictionary): ReadonlyMap<string, ReadonlySet<string>> {
@@ -38,7 +40,7 @@ function prefixesByForm(dictionary: Dictionary): ReadonlyMap<string, ReadonlySet
 }
 
 /** The verbs that a sentence may have split, each as it would be in one word: `umbringe` for `Ich bringe dich um`. */
-export const splitWords: NonNullable<SentenceRules['splitWords']> = (dictionary) => {
+export const splitWords: NonNullable<SentenceChoiceRules['splitWords']> = (dictionary) => {
   const prefixesOf = prefixesByForm(dictionary)
   return (text) => {
     const found: string[] = []
@@ -52,17 +54,20 @@ export const splitWords: NonNullable<SentenceRules['splitWords']> = (dictionary)
 
 /** Entries that are no word of a sentence, or that only say something of other words. */
 const NO_WORD: ReadonlySet<string> = new Set(['form', 'unknown', SPELLING_ONLY, 'phrase', 'proverb', 'abbrev', 'character', 'symbol', 'prefix', 'suffix', 'affix', 'interfix', 'circumfix', 'infix'])
-/** Whether an entry is of a word that is no noun, verb, adjective or adverb: a function word, a numeral, a name. */
-const isOtherKind = (entry: ExportEntry): boolean => partOfSpeech(entry) === undefined && !NO_WORD.has(entry.pos)
+/** Whether an entry is of a word that is no noun, verb, adjective or adverb: a function word, a numeral, a name. A phrase is none (`Himmel, Arsch und Zwirn`), whose words the export would list as its forms. */
+const isOtherKind = (entry: ExportEntry): boolean => partOfSpeech(entry) === undefined && !NO_WORD.has(entry.pos) && /^[\p{L}\p{M}-]+$/u.test(entry.word)
 
 /**
  * German's test for a use that could be another word's. Capitals count, except where the use begins a sentence, and only some
- * words can claim a form: those of the vocabulary, and those that are no noun, verb, adjective or adverb. Without that a rare word such as
- * `heuen` would take `heute` away. A finite form with a separable prefix at the end of its clause belongs to the separable
- * verb, whichever the export has, so the plain one is not asked by it. That goes past the words that end a clause: it is
- * better to pass over a sentence of `sehen` than to give it one of `aussehen` (`Er sieht wie ein Arzt aus`).
+ * words can claim a form: those of the vocabulary, and those that are no noun, verb, adjective or adverb. Without that a rare
+ * word such as `heuen` would take `heute` away.
+ *
+ * A finite form with a separable prefix at the end of its clause belongs to the separable verb, whichever the export has, and so
+ * does the prefix: neither the plain verb is asked by it (`rufen`) nor a word spelled as the prefix is (`teil`). That goes past
+ * the words that end a clause: it is better to pass over a sentence of `sehen` than to give it one of `aussehen` (`Er sieht wie
+ * ein Arzt aus`). A short imperative that does not begin its clause is taken for another word too (`Er nimmt teil an dem Rennen`).
  */
-export const otherUses: NonNullable<SentenceRules['otherUses']> = (dictionary, vocabulary) => {
+export const otherUses: NonNullable<SentenceChoiceRules['otherUses']> = (dictionary, vocabulary) => {
   const claims = new Map<string, Set<string>>()
   const splitClaims = new Map<string, Set<string>>()
   const prefixesOf = prefixesByForm(dictionary)
@@ -75,12 +80,13 @@ export const otherUses: NonNullable<SentenceRules['otherUses']> = (dictionary, v
       else if (vocabulary.has(word) || isOtherKind(entry)) for (const form of [word, ...formsIn(entry, dictionary.rules)]) addTo(claims, form, word)
     }
   }
+  const isVerb = (word: string) => dictionary.entriesOf(word).some((entry) => partOfSpeech(entry) === 'verb')
   const hasOther = (claimed: Map<string, Set<string>>, form: string, word: string) => [...(claimed.get(form) ?? [])].some((other) => other !== word)
 
-  /** Where each sentence asked about has a finite form of a split verb. */
+  /** Where each sentence asked about has a part of a split verb. */
   const known = new WeakMap<ExampleSentence, ReadonlySet<number>>()
   const splitAt = (sentence: ExampleSentence): ReadonlySet<number> => {
-    const found = known.get(sentence) ?? new Set(possibleSplitsIn(sentence.text, (form, prefix) => prefixesOf.get(form)?.has(prefix) ?? false))
+    const found = known.get(sentence) ?? new Set(possibleSplitsIn(sentence.text, (form, prefix) => prefixesOf.get(form)?.has(prefix) ?? false).flat())
     known.set(sentence, found)
     return found
   }
@@ -90,7 +96,7 @@ export const otherUses: NonNullable<SentenceRules['otherUses']> = (dictionary, v
     const [[start, end], prefix] = blank
     const forms = lookedUpAs(text.slice(start, end), start, text)
     if (prefix) return forms.some((form) => hasOther(splitClaims, `${form} ${textOf([prefix], text)}`, word))
-    return forms.some((form) => hasOther(claims, form, word)) || splitAt(sentence).has(start)
+    return forms.some((form) => hasOther(claims, form, word)) || splitAt(sentence).has(start) || (isVerb(word) && hasMisplacedImperative(word, text, start))
   }
 }
 
@@ -103,16 +109,24 @@ function swapped(word: string): string[] {
 
 /**
  * German's test for a sentence with a word that the dictionary knows only once `ß` and `ss` are swapped: `daß`, and Swiss
- * `gross`. An entry that only says that it is such a spelling does not count as knowing it, nor does a form out of use (`mußte`).
+ * `gross`. An entry that only says that it is such a spelling does not count as knowing it, nor does a form out of use (`mußte`),
+ * and a word outside the vocabulary counts for less than one in it: `Strasse` is taken for `Straße`, though it is a form of `Strass`.
  */
-export const oldSpelling: NonNullable<SentenceRules['oldSpelling']> = (dictionary) => {
-  const spelled = new Set<string>()
-  const addSpelling = (word: string) => void (/ß|ss/.test(word) && spelled.add(word))
+export const oldSpelling: NonNullable<SentenceChoiceRules['oldSpelling']> = (dictionary, vocabulary) => {
+  /** The words with `ß` or `ss` that the dictionary knows; those of them that are of the vocabulary; and those that are no noun, verb, adjective or adverb. */
+  const known = new Set<string>()
+  const ofVocabulary = new Set<string>()
+  const ofOtherKind = new Set<string>()
   for (const word of dictionary.words) {
     for (const entry of dictionary.entriesOf(word)) {
       if (entry.pos === SPELLING_ONLY) continue
-      addSpelling(word)
-      formsIn(entry, dictionary.rules, (form) => !isOutOfUse(form, dictionary.rules)).forEach(addSpelling)
+      const isAsked = [word, ...(formOnlyOf(entry, dictionary.rules) ?? [])].some((name) => vocabulary.has(name))
+      for (const form of [word, ...formsIn(entry, dictionary.rules, (listed) => !isOutOfUse(listed, dictionary.rules))]) {
+        if (!/ß|ss/.test(form)) continue
+        known.add(form)
+        if (isAsked) ofVocabulary.add(form)
+        if (isOtherKind(entry)) ofOtherKind.add(form)
+      }
     }
   }
   return (text) =>
@@ -121,7 +135,9 @@ export const oldSpelling: NonNullable<SentenceRules['oldSpelling']> = (dictionar
       if (!/ß|ss/.test(written)) return false
       // Any capital, not only that of a sentence's first word: `etwas Großes` is no old spelling, though a name `Grosses` has an entry.
       const looked = [written, written.charAt(0).toLowerCase() + written.slice(1)]
-      return !looked.some((word) => spelled.has(word)) && looked.some((word) => swapped(word).some((other) => spelled.has(other)))
+      if (looked.some((word) => ofVocabulary.has(word) || ofOtherKind.has(word))) return false
+      const better = looked.some((word) => known.has(word)) ? ofVocabulary : known
+      return looked.some((word) => swapped(word).some((other) => better.has(other)))
     })
 }
 

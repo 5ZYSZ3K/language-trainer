@@ -169,3 +169,16 @@ describe('a noun', () => {
     expect(page.answerLine).toEqual({ text: 'der Junge', noSingular: false })
   })
 })
+
+describe('an adjective with a capital between the article and the noun', () => {
+  const krieg = (...texts: string[]) => word('Weltkrieg', texts, { nouns: [masculine], forms: ['Weltkriege'], inflection: { pluralOnly: ['Weltkriege'] } })
+
+  it('is one if its ending and the noun agree with the article', () => {
+    expect(checks(krieg('Er starb nach dem Zweiten Weltkrieg.', 'Der Weltkrieg endete.', 'Ein Weltkrieg droht.'), 'dem Weltkrieg')).toEqual(all('correct', 'dem Weltkrieg'))
+    expect(checks(krieg('Sie nannte der Alten Weltkrieg.', 'Der Weltkrieg endete.', 'Ein Weltkrieg droht.'), 'dem Weltkrieg')).toEqual(all('wrong', 'dem Weltkrieg'))
+  })
+
+  it('is none if it is another noun', () => {
+    expect(checks(krieg('Er gab dem Mann Weltkrieg zu lesen.', 'Der Weltkrieg endete.', 'Ein Weltkrieg droht.'), 'dem Weltkrieg')).toEqual(all('wrong', 'dem Weltkrieg'))
+  })
+})
