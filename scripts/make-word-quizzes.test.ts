@@ -116,20 +116,36 @@ describe('the command that makes the data of the word quizzes', () => {
     })
   })
 
-  it('makes only the two files of words from definitions of German, from its one export, with the listed particles as adverbs', async () => {
+  /** The lists and exports of German besides its vocabulary and its dictionary, with these sentences. */
+  const putGerman = async (texts: readonly string[]) => {
+    await put('lists/de/vocabulary/word-quiz-crude-words.txt', 'mord')
+    await put('exports/deu_sentences_detailed.tsv', texts.map((text, i) => `${i + 1}\tdeu\t${text}\tuwe\t2010-01-01 00:00:00\t2010-01-01 00:00:00`).join('\n'))
+    await put('exports/user_languages.csv', 'deu\t5\tuwe\t\nces\t5\tjana\t\n')
+    execFileSync('bzip2', ['deu_sentences_detailed.tsv'], { cwd: join(root, 'exports') })
+    execFileSync('tar', ['-cjf', 'user_languages.tar.bz2', 'user_languages.csv'], { cwd: join(root, 'exports') })
+  }
+
+  it('makes the five files of German, from its own exports, with the listed particles as adverbs', async () => {
+    await putGerman(['Ich sehe das Haus.', 'Das Haus ist sehr alt.', 'Zwei Häuser stehen leer.'])
     for (const [part, words] of Object.entries({ nouns: 'Haus', verbs: '', adjectives: '', adverbs: 'sehr' })) await put(`lists/de/vocabulary/${part}.txt`, words)
     await put('lists/de/vocabulary/word-quiz-changes.json', JSON.stringify(NO_CHANGES))
-    const german = [{ ...entry('Haus', 'noun', { senses: ['ein Gebäude zum Wohnen'] }), tags: ['neuter'] }, entry('sehr', 'particle', { senses: ['in hohem Maße'] })]
+    const german = [{ ...entry('Haus', 'noun', { senses: ['ein Gebäude zum Wohnen'], forms: ['Haus[nominative,singular]', 'Häuser[nominative,plural]'] }), tags: ['neuter'] }, entry('sehr', 'particle', { senses: ['in hohem Maße'] })]
     await put('exports/dewiktionary-raw-wiktextract-data.jsonl.gz', gzipSync(german.map((value) => JSON.stringify({ ...value, lang_code: 'de' })).join('\n')))
 
     expect(await runFor('de')).toMatchObject({ code: 0, asked: 0 })
-    expect(await readdir(join(root, 'data'), { recursive: true })).toHaveLength(4)
+    expect((await readdir(join(root, 'data'), { recursive: true })).filter((path) => path.endsWith('.json')).sort()).toEqual([
+      'de/dewiktionary/definitions.json', 'de/dewiktionary/inflection.json', 'de/dewiktionary/other-forms.json', 'de/dewiktionary/word-facts.json', 'de/tatoeba/example-sentences.json',
+    ])
     const [facts, definitions] = await Promise.all(['word-facts', 'definitions'].map(async (file) => JSON.parse(await read(`data/de/dewiktionary/${file}.json`)) as { items: unknown[] }))
     expect(facts!.items).toMatchObject([{ prompt: 'Haus', partsOfSpeech: ['noun'], nouns: [{ genders: ['neuter'] }] }, { prompt: 'sehr', partsOfSpeech: ['adverb'] }])
     expect(definitions!.items).toMatchObject([{ prompt: 'Haus' }, { prompt: 'sehr', meanings: [{ partOfSpeech: 'adverb', text: 'in hohem Maße' }] }])
+    const [inflection, exampleSentences] = await Promise.all(['dewiktionary/inflection', 'tatoeba/example-sentences'].map(async (path) => JSON.parse(await read(`data/de/${path}.json`)) as { items: unknown[] }))
+    expect(inflection!.items).toEqual([{ prompt: 'Haus', pluralOnly: ['Häuser'] }])
+    expect(exampleSentences!.items).toMatchObject([{ prompt: 'Haus', sentences: [{ id: 1, author: 'uwe' }, { id: 3 }, { id: 2 }] }])
   })
 
   it('writes nothing and names the words while a German noun has neither a gender nor no singular, until it is given one by hand', async () => {
+    await putGerman([])
     for (const [part, words] of Object.entries({ nouns: 'Haus, Türkisch, Schwarz', verbs: '', adjectives: '', adverbs: '' })) await put(`lists/de/vocabulary/${part}.txt`, words)
     const senses = ['eine Sache für sich']
     const german = [{ ...entry('Haus', 'noun', { senses }), tags: ['neuter'] }, entry('Türkisch', 'noun', { senses }), { ...entry('Schwarz', 'noun', { senses }), tags: ['neuter'] }, entry('Schwarz', 'noun', { senses })]

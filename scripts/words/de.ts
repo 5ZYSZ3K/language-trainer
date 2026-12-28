@@ -1,6 +1,8 @@
-/** What German brings to the word quizzes: its lists, its export, and how it is read. */
+/** What German brings to the word quizzes: its lists, its exports, and how they are read. */
 import { germanWordsFromDefinitions } from '../../src/quizzes/word-from-definitions/join.de'
+import { germanWordsFromSentences } from '../../src/quizzes/word-from-sentences/join.de'
 import type { WordLanguage } from './language'
+import { inflectionOf, oldSpelling, otherUses, splitWords, wordFamily } from './sentences.de'
 import { germanEntries } from './wiktionary.de'
 
 export const germanWordLanguage: WordLanguage = {
@@ -11,4 +13,15 @@ export const germanWordLanguage: WordLanguage = {
   dictionary: { file: 'dewiktionary-raw-wiktextract-data.jsonl.gz', url: 'https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz' },
   entries: germanEntries,
   definitions: germanWordsFromDefinitions,
+  sentences: {
+    join: germanWordsFromSentences,
+    export: { file: 'deu_sentences_detailed.tsv.bz2', url: 'https://downloads.tatoeba.org/exports/per_language/deu/deu_sentences_detailed.tsv.bz2' },
+    code: 'deu',
+    crudeWords: 'de/vocabulary/word-quiz-crude-words.txt',
+    wordFamily,
+    otherUses,
+    splitWords,
+    oldSpelling,
+    inflectionOf,
+  },
 }

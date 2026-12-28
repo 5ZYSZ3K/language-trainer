@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { czechWordsFromSentences } from '../../src/quizzes/word-from-sentences/join.cs'
+import { germanWordsFromSentences } from '../../src/quizzes/word-from-sentences/join.de'
 import { bátSe, vůz } from '../../src/quizzes/word-from-sentences/test-support'
 import { sentencesCheck } from './word-from-sentences'
 
@@ -55,6 +56,20 @@ describe('the check of words from sentences', () => {
     const [first, ...others] = vůz.sentences
     const { items, problems } = check({ sentences: [{ prompt: 'vůz', sentences: [{ ...first, text: 'Nic tu není.' }, ...others] }, sentencesOf(bátSe)] })
     expect({ items, problems }).toEqual({ items: [], problems: ['"vůz": sentence 1 has no form of the word to blank'] })
+  })
+
+  it('refuses an inflection that says nothing, or that no word with sentences needs', () => {
+    const facts = { prompt: 'rufen', sourceUrl: 'https://de.wiktionary.org/wiki/rufen', partsOfSpeech: ['verb'], forms: ['ruft'], furtherForms: [], synonyms: ['anrufen'], aspectPartners: [] }
+    const sentences = [1, 2, 3].map((id) => ({ id, author: 'uwe', text: 'Wer ruft da so laut?' }))
+    const anrufen = { prompt: 'anrufen', separable: { prefix: 'an', forms: ['ruft'] } }
+    const checkGerman = (inflection: unknown[]) =>
+      sentencesCheck(germanWordsFromSentences).check({
+        datasets: { 'de/tatoeba/example-sentences': [{ prompt: 'rufen', sentences }], 'de/dewiktionary/word-facts': [facts], 'de/dewiktionary/other-forms': [], 'de/dewiktionary/inflection': inflection },
+        lists: { 'de/vocabulary/nouns.txt': [], 'de/vocabulary/verbs.txt': ['rufen'], 'de/vocabulary/adjectives.txt': [], 'de/vocabulary/adverbs.txt': [] },
+      })
+    expect(checkGerman([anrufen])).toMatchObject({ items: [{ prompt: 'rufen', synonymAndPartnerForms: { anrufen: ['ruft an'] } }], problems: [] })
+    expect(checkGerman([{ prompt: 'anrufen' }]).problems).toEqual(['data/de/dewiktionary/inflection.json: "anrufen": inflection says nothing'])
+    expect(checkGerman([anrufen, { ...anrufen, prompt: 'ausrufen' }]).problems).toEqual(['data/de/dewiktionary/inflection.json has "ausrufen", which is neither a word with sentences nor a synonym of one'])
   })
 
   it('refuses facts that cannot be read, and an item that breaks the contract', () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { germanWordRules } from '../word/word-rules.de'
 import { partsOf, textOf, type BlankedWord } from './sentence-rules'
-import { germanSentenceRules, splitsIn } from './sentence-rules.de'
+import { germanSentenceRules, possibleSplitsIn } from './sentence-rules.de'
 
 const anrufen: BlankedWord = { prompt: 'anrufen', forms: ['anrufe', 'anruft', 'angerufen'], inflection: { separable: { prefix: 'an', forms: ['rufe', 'ruf', 'ruft', 'rief'] } } }
 const beobachten: BlankedWord = { prompt: 'beobachten', forms: ['beobachtet', 'beobachtete'] }
@@ -33,10 +33,21 @@ describe('the blanks of a German sentence', () => {
     for (const text of ['Ich rufe dich an und komme.', 'Er rief öfter an als du.', 'Er rief „Oma“ an.']) expect(hidden(anrufen, text), text).toHaveLength(1)
   })
 
-  it('may be looked for across the words that end a clause', () => {
-    const aussehen = { prefix: 'aus', forms: ['sieht'] }
-    const text = 'Er sieht wie ein Arzt aus.'
-    expect(splitsIn(text, aussehen)).toEqual([])
-    expect(splitsIn(text, aussehen, { acrossWords: true })).toHaveLength(1)
+  it('take no part of a pair for a separable prefix', () => {
+    const abrufen: BlankedWord = { prompt: 'abrufen', forms: [], inflection: { separable: { prefix: 'ab', forms: ['ruft'] } } }
+    expect(hidden(abrufen, 'Er ruft ab und zu an.')).toEqual([])
+    expect(hidden(abrufen, 'Er ruft die Daten ab und geht.')).toEqual(['ruft ab'])
+  })
+})
+
+describe('the words that may be of a split verb', () => {
+  const of = (text: string) => possibleSplitsIn(text, (form, prefix) => ['sieht aus', 'zieht vor', 'brannte ab'].includes(`${form} ${prefix}`)).map((start) => /^\S+/.exec(text.slice(start))![0])
+
+  it('are found past the words that end a clause, and before `zu`', () => {
+    expect(of('Er sieht wie ein Arzt aus.')).toEqual(['sieht'])
+    expect(of('Sie zieht es vor zu gehen.')).toEqual(['zieht'])
+    expect(of('Das Haus brannte ab und stürzte ein.')).toEqual(['brannte'])
+    expect(of('Er sieht, wie es ausgeht.')).toEqual([])
+    expect(of('Das Haus brannte, ab da war alles neu.')).toEqual([])
   })
 })

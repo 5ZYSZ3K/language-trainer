@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { DefinedWord } from '../../src/quizzes/word-from-definitions/items'
 import { vůz } from '../../src/quizzes/word-from-sentences/test-support'
 import { czechWordRules } from '../../src/quizzes/word/word-rules.cs'
+import { germanSentenceRules } from '../../src/quizzes/word-from-sentences/sentence-rules.de'
+import { germanWordRules } from '../../src/quizzes/word/word-rules.de'
 import { drawItems, reviewOf as reviewBy, type MadeQuizzes } from './review'
 
 const reviewOf = (made: MadeQuizzes) => reviewBy(made, czechWordRules)
@@ -61,5 +63,15 @@ describe('reviewOf', () => {
     expect(report).toContain('| left out: fewer than three with a form that no other word has | 1 |')
     expect(report).toMatch(/\| \[vůz\]\(https:\S+\) \| (\[10\d\]\(https:\/\/tatoeba\.org\/en\/sentences\/show\/10\d\) [^|<]+(<br>)?){3} \|/)
     expect(reviewOf(asked)).toBe(report)
+  })
+
+  it('gives split sentences with the verb each was given to, for a language that has any', () => {
+    const texts = ['Ich rufe dich an.', 'Er hat mich angerufen.', 'Ruf mich an!']
+    const anrufen = { ...vůz, prompt: 'anrufen', forms: ['angerufen'], inflection: { separable: { prefix: 'an', forms: ['rufe', 'ruf'] } }, sentences: texts.map((text, i) => ({ id: i + 1, author: 'jana', text })) }
+    const report = reviewBy({ ...made, sentences: { items: [anrufen], leftOut: [] } }, germanWordRules, germanSentenceRules)
+    expect(report).toContain('## Split sentences\n\n2 in all. 2 random items')
+    expect(report).toContain('| rufe an | [1](https://tatoeba.org/en/sentences/show/1) Ich rufe dich an. |')
+    expect(report).not.toContain('| angerufen |')
+    expect(reviewOf({ ...made, sentences: { items: [vůz], leftOut: [] } })).not.toContain('Split')
   })
 })

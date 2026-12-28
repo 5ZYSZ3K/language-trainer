@@ -15,8 +15,17 @@ describe('the credits of the word quizzes', () => {
       expect(linksOf(id, uiLanguage)).toContainEqual(SYN2020)
     })
 
-    it('do not name it for German, whose order is not from it', () => {
-      expect(linksOf('de/dewiktionary/word-from-definitions', uiLanguage)).not.toContainEqual(SYN2020)
+    it.each(['de/dewiktionary/word-from-definitions', 'de/tatoeba/word-from-sentences'])('do not name it for %s, whose order is not from it', (id) => {
+      expect(linksOf(id, uiLanguage)).not.toContainEqual(SYN2020)
+    })
+
+    it('name Tatoeba and the German Wiktionary for the German sentences, each with its licence', () => {
+      expect(linksOf('de/tatoeba/word-from-sentences', uiLanguage).map(({ url }) => url)).toEqual([
+        'https://tatoeba.org/',
+        'https://creativecommons.org/licenses/by/2.0/fr/',
+        'https://de.wiktionary.org/',
+        'https://creativecommons.org/licenses/by-sa/4.0/',
+      ])
     })
   })
 })

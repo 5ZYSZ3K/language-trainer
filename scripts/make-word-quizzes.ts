@@ -104,7 +104,7 @@ export async function runMake({ root, args: [id, ...args], languages, fetch, log
   if (lacking.size > 0) log(`The export has no entry of: ${[...lacking].join(', ')}`)
   log(`Wrote ${files.map(({ path }) => path).join(', ')}. Run: npm run check-data`)
   if (options.review !== undefined) {
-    await writeFile(options.review, reviewOf(made, language.entries))
+    await writeFile(options.review, reviewOf(made, language.entries, rules?.join.sentenceRules))
     log(`Wrote ${options.review}`)
   }
   return 0

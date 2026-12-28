@@ -561,7 +561,7 @@ describe('runCheckData, on the committed data', () => {
       log: (line) => lines.push(`out ${line}`),
       error: (line) => lines.push(`err ${line}`),
     })
-    expect(lines).toEqual([expect.stringMatching(/^out Data OK: \d+ items in \d+ dataset file\(s\), \d+ items in 7 joined dataset\(s\), \d+ source-material file\(s\)\.$/)])
+    expect(lines).toEqual([expect.stringMatching(/^out Data OK: \d+ items in \d+ dataset file\(s\), \d+ items in 8 joined dataset\(s\), \d+ source-material file\(s\)\.$/)])
     expect(code).toBe(0)
   }, 30_000)
 })
