@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { germanWordRules } from '../word/word-rules.de'
-import { partsOf, textOf, type BlankedWord } from './sentence-rules'
+import { partsOf, textOf, type BlankedWord } from './plain-sentence-rules'
 import { germanSentenceRules, splitsIn } from './sentence-rules.de'
 
 const anrufen: BlankedWord = { prompt: 'anrufen', forms: ['anrufe', 'anruft', 'angerufen'], inflection: { separable: { prefix: 'an', forms: ['rufe', 'ruf', 'ruft', 'rief'] } } }

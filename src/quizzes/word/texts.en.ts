@@ -23,6 +23,7 @@ export const en = {
   'near.synonym': '“{word}” fits too, but another word is meant.',
   'near.aspect-partner': '“{word}” is the right verb, but the other aspect is meant.',
   'near.missing-particle': '“{word}” is the right verb, but its particle ({particles}) is missing.',
+  'near.missing-separable-prefix': '“{word}” is part of the right verb, but its other part is missing.',
   'near.missing-definite-article': '“{word}” is the right word, but type it with its definite article ({definite-articles}).',
 
   'filters.open': 'Filters',

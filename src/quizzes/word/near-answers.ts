@@ -4,7 +4,7 @@ import type { WordFacts } from './word-facts'
 import { withAndWithoutParticle, withoutParticle, type WordRules } from './word-rules'
 
 /** How a near answer is close to the word. Each has its reply in the quiz's texts (`near.<id>`). */
-export type NearAnswer = 'missing-particle' | 'missing-definite-article' | 'aspect-partner' | 'other-form' | 'synonym'
+export type NearAnswer = 'missing-particle' | 'missing-separable-prefix' | 'missing-definite-article' | 'aspect-partner' | 'other-form' | 'synonym'
 
 /**
  * How `typed`, which is not a right answer (the caller has checked that first), is close to `word`; undefined if it is
