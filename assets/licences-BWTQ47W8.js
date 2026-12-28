@@ -1,4 +1,4 @@
-import{a as e,i as t,l as n,m as r,n as i,o as a,t as o,u as s}from"./sources-CdkVkD0g.js";var c=`MIT License
+import{a as e,d as t,h as n,i as r,n as i,s as a,t as o,u as s}from"./sources-DqQQPM-R.js";var c=`MIT License
 
 Copyright (c) 2026 Paweł Poręba
 
@@ -129,4 +129,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p data-i18n="licences.fontText"></p>
     <pre id="font-licence" lang="en"></pre>
   </main>
-`;function d(i,o){document.documentElement.lang=n(),document.title=r(`licences.title`),i.innerHTML=u,a(i,r);let s=t(i);s(`#site-licence`).textContent=c,s(`#font-licence`).textContent=l,s(`#sources`).append(...o.flatMap(t=>{let r=document.createElement(`h3`);r.textContent=t.name;let i=document.createElement(`p`);return i.append(...e(t.terms[n()])),[r,i]}))}s(i(),navigator.language),d(document.getElementById(`app`),o);
+`;function d(t,i){document.documentElement.lang=s(),document.title=n(`licences.title`),t.innerHTML=u,a(t,n);let o=r(t);o(`#site-licence`).textContent=c,o(`#font-licence`).textContent=l,o(`#sources`).append(...i.flatMap(t=>{let n=document.createElement(`h3`);n.textContent=t.name;let r=document.createElement(`p`);return r.append(...e(t.terms[s()])),[n,r]}))}t(i(),navigator.language),d(document.getElementById(`app`),o);
