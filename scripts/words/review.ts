@@ -3,6 +3,7 @@ import { drawSome } from '../../src/core/pick'
 import { blanksIn, type DefinedWord, type Meaning } from '../../src/quizzes/word-from-definitions/items'
 import { withBlanks } from '../../src/quizzes/word/blank'
 import type { WordRules } from '../../src/quizzes/word/word-rules'
+import { plainSentenceRules, textOf, type SentenceRules } from '../../src/quizzes/word-from-sentences/sentence-rules'
 import { sentenceUrl, SHOWN_SENTENCES, type SentenceWord } from '../../src/quizzes/word-from-sentences/items'
 import { LEFT_OUT_REASONS } from './definitions'
 import { SENTENCES_LEFT_OUT_REASONS } from './sentences'
@@ -29,6 +30,8 @@ export const drawItems = <Item>(items: readonly Item[], count = REVIEWED, seed =
 export interface MadeQuiz<Item> {
   readonly items: readonly Item[]
   readonly leftOut: readonly { readonly word: string; readonly reason: string }[]
+  /** The ids of the reasons that the language can have, if not all of the quiz's. */
+  readonly reasons?: readonly string[]
 }
 
 /** What a run has made of each word quiz. */
@@ -50,9 +53,9 @@ export const countsByQuiz = ({ definitions, sentences }: MadeQuizzes): [definiti
 ]
 
 /** How many words are kept, and left out for each of `reasons`, which says what each id means. */
-const countsOf = ({ items, leftOut }: MadeQuiz<unknown>, reasons: Readonly<Record<string, string>>): { readonly what: string; readonly words: number }[] => [
+const countsOf = ({ items, leftOut, reasons: applying }: MadeQuiz<unknown>, reasons: Readonly<Record<string, string>>): { readonly what: string; readonly words: number }[] => [
   { what: 'kept', words: items.length },
-  ...Object.entries(reasons).map(([id, reason]) => ({ what: `left out: ${reason}`, words: leftOut.filter((word) => word.reason === id).length })),
+  ...Object.entries(reasons).filter(([id]) => applying?.includes(id) ?? true).map(([id, reason]) => ({ what: `left out: ${reason}`, words: leftOut.filter((word) => word.reason === id).length })),
   { what: 'all', words: items.length + leftOut.length },
 ]
 
@@ -69,13 +72,25 @@ const row = (word: DefinedWord, rules: WordRules): string =>
 const sentencesCell = ({ sentences }: SentenceWord, i: number): string =>
   drawItems(sentences, SHOWN_SENTENCES, SEED + i).map(({ id, text }) => `[${id}](${sentenceUrl(id, 'en')}) ${cell(text)}`).join('<br>')
 
-/** The report as Markdown: for each quiz the counts, then the table of the items drawn. */
-export function reviewOf(made: MadeQuizzes, rules: WordRules): string {
+/** Each sentence of `words` in which the word is split into two blanks, with the word it was given to and the form it has there. */
+const splitSentences = (words: readonly SentenceWord[], rules: WordRules, sentenceRules: SentenceRules) =>
+  words.flatMap((word) =>
+    word.sentences.flatMap((sentence) => {
+      const split = sentenceRules.blanksIn(word, sentence.text, rules).find((blank) => blank.length > 1)
+      return split ? [{ word, sentence, form: textOf(split, sentence.text) }] : []
+    }),
+  )
+
+/** The report as Markdown: for each quiz the counts, then the table of the items drawn; and split sentences, if the language has any. */
+export function reviewOf(made: MadeQuizzes, rules: WordRules, sentenceRules: SentenceRules = plainSentenceRules): string {
   const [definitions, sentences] = countsByQuiz(made)
   const sentenceRows = drawItems(made.sentences?.items ?? []).map((item, i) => `| [${cell(item.prompt)}](${item.sourceUrl}) | ${sentencesCell(item, i)} |`)
+  const splits = splitSentences(made.sentences?.items ?? [], rules, sentenceRules)
+  const splitRows = drawItems(splits).map(({ word, sentence: { id, text }, form }) => `| [${cell(word.prompt)}](${word.sourceUrl}) | ${cell(form)} | [${id}](${sentenceUrl(id, 'en')}) ${cell(text)} |`)
   return [
     section(definitions, ['Word', 'As shown', 'In full'], drawItems(made.definitions.items).map((word) => row(word, rules))),
     ...(sentences ? [section(sentences, ['Word', 'Three of its sentences'], sentenceRows)] : []),
+    ...(splits.length > 0 ? [`## Split sentences\n\n${splits.length} in all. ${table(['Word', 'Form', 'Sentence'], splitRows)}`] : []),
   ].join('\n')
 }
 
@@ -87,10 +102,8 @@ const section = ({ quiz, counts }: QuizCounts, columns: readonly string[], rows:
     '| --- | ---: |',
     ...counts.map(({ what, words }) => `| ${what} | ${words} |`),
     '',
-    `${rows.length} random items (seed ${SEED}):`,
-    '',
-    `| ${columns.join(' | ')} |`,
-    `| ${columns.map(() => '---').join(' | ')} |`,
-    ...rows,
-    '',
+    table(columns, rows),
   ].join('\n')
+
+const table = (columns: readonly string[], rows: readonly string[]): string =>
+  [`${rows.length} random items (seed ${SEED}):`, '', `| ${columns.join(' | ')} |`, `| ${columns.map(() => '---').join(' | ')} |`, ...rows, ''].join('\n')

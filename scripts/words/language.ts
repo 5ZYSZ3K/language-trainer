@@ -1,7 +1,10 @@
 /** What a learned language brings to the command that makes the data of its word quizzes, and to what check-data checks of them. */
 import { parseList } from '../../src/core/word-list'
 import type { DefinitionsJoin } from '../../src/quizzes/word-from-definitions/join'
+import type { Inflection } from '../../src/quizzes/word-from-sentences/inflection'
+import type { ExampleSentence } from '../../src/quizzes/word-from-sentences/items'
 import type { SentencesJoin } from '../../src/quizzes/word-from-sentences/join'
+import type { Blank } from '../../src/quizzes/word-from-sentences/sentence-rules'
 import type { Export } from './exports'
 import type { AspectEntry, Dictionary, EntryRules } from './wiktionary'
 
@@ -43,6 +46,17 @@ export interface SentenceRules {
   negatedBy?(word: string): string | undefined
   /** The test for a word of `answer`'s word family. A sentence that has one, other than a form of the answer, is passed over. */
   wordFamily(answer: string, dictionary: Dictionary): (word: string) => boolean
+  /**
+   * The test for a use of `word` in a sentence that could be one of another word, for a language that does not go by the
+   * plain rule: a form is doubtful if any other word in the dictionary has it (see sentences.ts).
+   */
+  otherUses?(dictionary: Dictionary, vocabulary: ReadonlySet<string>): (word: string, blank: Blank, sentence: ExampleSentence) => boolean
+  /** The words that a sentence has in two parts, put together (`umbringe` for `bringe … um`), which may be crude or grim too; left out if the language splits none. */
+  splitWords?(dictionary: Dictionary): (text: string) => string[]
+  /** The test for a sentence in an old or foreign spelling, which is passed over; left out if the language has no such rule. */
+  oldSpelling?(dictionary: Dictionary): (text: string) => boolean
+  /** What the join's file of inflections is to say of `word`; left out if it has none. */
+  inflectionOf?(word: string, dictionary: Dictionary): Inflection | undefined
 }
 
 /** The words of each word list that the joins of a language's word quizzes read, by path, from the text of the files (`lists`, by path below lists/). */

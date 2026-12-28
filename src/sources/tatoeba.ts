@@ -1,4 +1,5 @@
 import type { Credits, LinkedText, Source } from './source'
+import { dewiktionary } from './dewiktionary'
 import { SYN2020 } from './syn2020'
 import { ENGLISH_WIKTIONARY_URL, wiktionary } from './wiktionary'
 
@@ -7,7 +8,7 @@ const license = { name: 'CC BY 2.0 FR', url: 'https://creativecommons.org/licens
 const licenceLink = { text: license.name, url: license.url }
 const wiktionaryLicenceLink = { text: wiktionary.license!.name, url: wiktionary.license!.url }
 
-const sentencesCredits: Credits = {
+const czechSentencesCredits: Credits = {
   en: [
     'The sentences were taken from ',
     { text: 'Tatoeba', url },
@@ -61,6 +62,45 @@ const sentencesCredits: Credits = {
   ],
 }
 
+const dewiktionaryLink = (text: string) => ({ text, url: dewiktionary.url })
+const dewiktionaryLicenceLink = { text: dewiktionary.license!.name, url: dewiktionary.license!.url }
+
+const germanSentencesCredits: Credits = {
+  en: [
+    'The sentences were taken from ',
+    { text: 'Tatoeba', url },
+    ', ',
+    licenceLink,
+    ', each credited to the member named with it, and with a word blanked. The word forms, genders and synonyms were taken from ',
+    dewiktionaryLink('Deutsches Wiktionary'),
+    ', ',
+    dewiktionaryLicenceLink,
+    '.',
+  ],
+  cs: [
+    'Věty byly převzaty z ',
+    { text: 'Tatoeby', url },
+    ', ',
+    licenceLink,
+    '; u každé je uveden člen, kterému patří, a jedno slovo je v ní vynechané. Tvary slov, rody a synonyma byly převzaty z ',
+    dewiktionaryLink('německého Wikislovníku'),
+    ', ',
+    dewiktionaryLicenceLink,
+    '.',
+  ],
+  de: [
+    'Die Sätze stammen von ',
+    { text: 'Tatoeba', url },
+    ', ',
+    licenceLink,
+    '; bei jedem ist das Mitglied genannt, dem er gehört, und ein Wort ist durch eine Lücke ersetzt. Die Wortformen, Genera und Synonyme stammen aus dem ',
+    dewiktionaryLink('deutschsprachigen Wiktionary'),
+    ', ',
+    dewiktionaryLicenceLink,
+    '.',
+  ],
+}
+
 const terms: LinkedText = {
   en: ['The sentences were taken from ', { text: 'Tatoeba', url }, '. Each belongs to the member named with it, and is under ', licenceLink, '.'],
   cs: ['Věty byly převzaty z ', { text: 'Tatoeby', url }, '. Každá patří členovi, který je u ní uveden, a je pod licencí ', licenceLink, '.'],
@@ -68,8 +108,8 @@ const terms: LinkedText = {
 }
 
 /**
- * Tatoeba, a collection of sentences that anyone may add to: hence `unverified`. Its dataset is joined, from its sentences
- * and Wikislovník's facts; a command makes the files of both from published exports (scripts/make-word-quizzes.ts).
+ * Tatoeba, a collection of sentences that anyone may add to: hence `unverified`. Its datasets are joined, from its sentences
+ * and the facts of the language's Wiktionary; a command makes the files of both from published exports (scripts/make-word-quizzes.ts).
  */
 export const tatoeba: Source = {
   id: 'tatoeba',
@@ -78,5 +118,8 @@ export const tatoeba: Source = {
   trust: 'unverified',
   license,
   terms,
-  provides: [{ language: 'cs', quizType: 'word-from-sentences', delivery: { kind: 'joined' }, manual: true, credits: sentencesCredits }],
+  provides: [
+    { language: 'cs', quizType: 'word-from-sentences', delivery: { kind: 'joined' }, manual: true, credits: czechSentencesCredits },
+    { language: 'de', quizType: 'word-from-sentences', delivery: { kind: 'joined' }, manual: true, credits: germanSentencesCredits },
+  ],
 }
