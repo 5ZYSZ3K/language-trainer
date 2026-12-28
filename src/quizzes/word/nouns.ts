@@ -50,16 +50,22 @@ export function dictionaryAnswers(word: NounWord, rules: WordRules): string[] {
   })
 }
 
-/** Whether `typed` is a noun without its definite article: with none, or with an indefinite one that fits a gender of the noun. */
-export function lacksDefiniteArticle(word: NounWord, typed: string, rules: WordRules): boolean {
+/** A noun's dictionary form with each indefinite article that fits a gender of it, if its language has them; none for any other word, or for a noun with no singular. */
+export const indefiniteAnswers = (word: NounWord, rules: WordRules): string[] => {
   const { articles } = rules
-  if (!articles) return false
-  return nounsWithDefiniteArticle(word, rules).some(({ genders, afterDefiniteArticle }) => {
+  if (!articles) return []
+  return nounsWithDefiniteArticle(word, rules).flatMap(({ genders, afterDefiniteArticle }) => {
     const { form, genders: declined } = afterDefiniteArticle ?? { form: word.prompt, genders }
     // An adjective used as a noun has the dictionary form's ending in that form's own gender, and in the other the same as after `die`.
     const others = declined.filter((gender) => !genders.includes(gender))
-    return isCorrect(typed, [word.prompt, form, ...withArticles(articles.indefinite, genders, word.prompt), ...withArticles(articles.indefinite, others, form)])
+    return [...withArticles(articles.indefinite, genders, word.prompt), ...withArticles(articles.indefinite, others, form)]
   })
+}
+
+/** Whether `typed` is a noun without its definite article: with none, or with an indefinite one that fits a gender of the noun. */
+export function lacksDefiniteArticle(word: NounWord, typed: string, rules: WordRules): boolean {
+  const nouns = nounsWithDefiniteArticle(word, rules)
+  return nouns.length > 0 && isCorrect(typed, [word.prompt, ...nouns.flatMap(({ afterDefiniteArticle }) => afterDefiniteArticle?.form ?? []), ...indefiniteAnswers(word, rules)])
 }
 
 /** What `typed` is without its definite or indefinite article, for each thing an answer to a noun may be near to. */

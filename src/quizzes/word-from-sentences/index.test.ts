@@ -33,10 +33,17 @@ describe('the texts of wordFromSentences', () => {
 
   it('say of each near answer, in every UI language, what is close about the word typed', () => {
     for (const language of UI_LANGUAGES) {
-      const replies = (['synonym', 'aspect-partner', 'missing-particle', 'other-form'] as const).map((kind) => texts[language][`near.${kind}`])
-      expect(new Set(replies).size, language).toBe(4)
+      const replies = (['synonym', 'aspect-partner', 'missing-particle', 'missing-separable-prefix', 'other-form'] as const).map((kind) => texts[language][`near.${kind}`])
+      expect(new Set(replies).size, language).toBe(5)
       for (const reply of replies) expect(reply, language).toContain('{word}')
     }
+  })
+
+  it('say in the info of the German quiz alone that the article is optional and that a verb may have two blanks', () => {
+    const notes = wordFromSentences.introNotes?.('de') ?? []
+    expect(notes).toEqual(['intro.article-optional', 'intro.two-blanks'])
+    expect(['cs', 'qq'].map((language) => wordFromSentences.introNotes?.(language))).toEqual([[], []])
+    for (const language of UI_LANGUAGES) for (const note of notes) expect(texts[language][note], `${language} ${note}`).toBeTruthy()
   })
 
   it('do not reuse a key of the shared type-in texts, which the area is filled in together with', () => {
