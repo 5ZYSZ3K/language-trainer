@@ -5,6 +5,8 @@ import { OUT_OF_USE, type OutOfUse } from '../../src/quizzes/word/out-of-use'
 import type { PartOfSpeech } from '../../src/quizzes/word/word-facts'
 import { withoutParticle, type WordRules } from '../../src/quizzes/word/word-rules'
 import type { Meaning } from '../../src/quizzes/word-from-definitions/items'
+import type { Inflection } from '../../src/quizzes/word-from-sentences/inflection'
+import { addTo } from './add-to'
 import { pick } from './pick'
 
 /** A word that an entry lists, or one of its forms, with the export's tags; `raw_tags` are those it could not translate. */
@@ -30,6 +32,8 @@ export interface ExportEntry {
   readonly otherWords?: readonly string[]
   /** Not the export's: what `adapt` found the entry to say of a noun, in a language with a definite article. Its genders are empty if it names none. */
   readonly noun?: NounFacts
+  /** Not the export's: what `adapt` found in the tables of inflection that only words from sentences needs, and that `forms` does not tell. */
+  readonly inflection?: Inflection
 }
 
 /** One of an entry's senses. */
@@ -112,7 +116,7 @@ export const outOfUseBy =
     OUT_OF_USE.filter((kind) => tags.some((tag) => OUT_OF_USE_TAGS[kind].includes(tag)) || raw_tags.some((label) => labels[kind]?.test(label)))
 
 /** Whether a meaning or a form is marked obsolete, archaic, dated, rare, dialectal or regional. */
-export const isOutOfUse = (listed: Listed, rules: EntryRules): boolean => rules.outOfUseOf(listed).length > 0
+export const isOutOfUse = (listed: Listed, rules: Pick<EntryRules, 'outOfUseOf'>): boolean => rules.outOfUseOf(listed).length > 0
 
 /**
  * The words that a field of an export names: `kameni / kamenu` names two, and one may stand for several (see `spellingsOf`).
@@ -158,7 +162,7 @@ export function dictionaryOf(entries: Iterable<ExportEntry>, rules: EntryRules, 
 }
 
 /** An entry with the parts that the word quizzes read. The rest, its examples above all, would take a lot of memory. */
-const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, otherWords, noun }: ExportEntry): ExportEntry => ({
+const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, otherWords, noun, inflection }: ExportEntry): ExportEntry => ({
   word,
   lang_code,
   pos,
@@ -168,6 +172,7 @@ const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, oth
   ...(synonyms && { synonyms: synonyms.map((other) => pick(other, ['word', 'sense_index'])) }),
   ...(otherWords && { otherWords }),
   ...(noun && { noun }),
+  ...(inflection && { inflection }),
 })
 
 /**
@@ -178,7 +183,6 @@ const readParts = ({ word, lang_code, pos, senses, forms, related, synonyms, oth
 export function openDictionary(rules: EntryRules, particles: ReadonlySet<string> = new Set()): { add(entry: ExportEntry): void; readonly dictionary: Dictionary } {
   const bySpelling = new Map<string, ExportEntry[]>()
   const related = new Map<string, Set<string>>()
-  const addTo = <Value>(map: Map<string, Set<Value>>, key: string, value: Value) => void (map.get(key)?.add(value) ?? map.set(key, new Set([value])))
 
   const add = (listed: ExportEntry) => {
     const counted = listed.pos === 'particle' && particles.has(listed.word) ? { ...listed, pos: 'adv' } : listed

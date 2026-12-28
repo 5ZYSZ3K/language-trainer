@@ -23,6 +23,13 @@ const WORD = /[\p{L}\p{M}]+/gu
 /** Words joined by hyphens, which may be one word (`e-mail`) or several (`hudebně-literární`). */
 export const JOINED_WORDS = /[\p{L}\p{M}]+(-[\p{L}\p{M}]+)*/gu
 
+/** A word of a text as it is written, with where it stands. */
+export interface PlacedWord {
+  readonly written: string
+  readonly start: number
+  readonly end: number
+}
+
 /** A word of a text, in lower case. */
 export interface FoundWord {
   readonly word: string
@@ -30,17 +37,20 @@ export interface FoundWord {
   readonly isFound: boolean
 }
 
-/** The words of `text` in order, each with whether `find` finds it. One with a hyphen is tried whole, then part by part. */
-export function wordsFound(text: string, find: (word: string) => boolean): FoundWord[] {
-  const found = (written: string, start: number): FoundWord => ({ word: written.toLowerCase(), at: [start, start + written.length], isFound: find(written.toLowerCase()) })
+/**
+ * The words of `text` in order, each with whether `find` finds it: given in lower case, then as it is written, with where it
+ * starts. One with a hyphen is tried whole, then part by part.
+ */
+export function wordsFound(text: string, find: (word: string, written: string, start: number) => boolean): FoundWord[] {
+  const found = (written: string, start: number): FoundWord => ({ word: written.toLowerCase(), at: [start, start + written.length], isFound: find(written.toLowerCase(), written, start) })
   return [...text.matchAll(JOINED_WORDS)].flatMap(({ 0: joined, index: start }) => {
     const whole = found(joined, start)
     return whole.isFound ? [whole] : [...joined.matchAll(WORD)].map(({ 0: part, index }) => found(part, start + index))
   })
 }
 
-/** The parts of `text` that are a word `isBlanked` finds, given in lower case. */
-export const partsToBlank = (text: string, isBlanked: (word: string) => boolean): TextRange[] =>
+/** The parts of `text` that are a word `isBlanked` finds, given as `wordsFound` gives it. */
+export const partsToBlank = (text: string, isBlanked: Parameters<typeof wordsFound>[1]): TextRange[] =>
   wordsFound(text, isBlanked).filter(({ isFound }) => isFound).map(({ at }) => at)
 
 /** The test for a form of `word`, given in lower case. A reflexive verb's particle is not one of them. */

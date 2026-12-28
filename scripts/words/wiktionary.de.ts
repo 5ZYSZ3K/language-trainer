@@ -1,12 +1,16 @@
 /** How the entries of German words are read: what the German Wiktionary's say in German. */
 import { GENDERS, type Gender, type NounFacts } from '../../src/quizzes/word/nouns'
 import { germanArticles, germanWordRules } from '../../src/quizzes/word/word-rules.de'
+import type { Inflection, SeparableParts } from '../../src/quizzes/word-from-sentences/inflection'
 import { inflectionOf, isInflection, meaningsIn, outOfUseOf } from './definitions.de'
-import { isVariant, partOfSpeech, wordsOfForm, type EntryRules, type ExportEntry, type Sense } from './wiktionary'
+import { isOutOfUse, isVariant, partOfSpeech, wordsOfForm, type EntryRules, type ExportEntry, type Sense } from './wiktionary'
 import { wordsIn } from './words-in'
 
 type Form = NonNullable<ExportEntry['forms']>[number]
 type Synonym = NonNullable<ExportEntry['synonyms']>[number]
+
+/** The part of speech that an entry gets which only says that it is an old or a Swiss spelling of another word (`daß`). */
+export const SPELLING_ONLY = 'spelling'
 
 /** German's way of reading the entries of the German Wiktionary. */
 export const germanEntries: EntryRules = {
@@ -24,15 +28,18 @@ export const germanEntries: EntryRules = {
   adapt(entry) {
     const { word, lang_code, pos, senses = [], forms = [], synonyms = [] } = entry
     if (senses.length > 0 && senses.every(isInflection)) return { word, lang_code, pos: partOfSpeech(entry) ? 'form' : pos, senses: namesOf(senses) }
+    if (pos === 'unknown' && entry.tags?.includes('alt-of')) return { word, lang_code, pos: SPELLING_ONLY }
     if (pos === 'name') return { ...entry, forms: [] }
     const otherWords = forms.filter(isOtherWord).map(({ form }) => form)
     const read = { ...entry, forms: formsOfWord(word, forms), ...(otherWords.length > 0 && { otherWords }), ...(pos === 'noun' && { noun: readNoun(entry) }) }
-    if (pos !== 'verb') return read
+    const inflection = inflectionIn(entry)
+    if (pos !== 'verb') return { ...read, ...(inflection && { inflection }) }
     return {
       ...read,
       senses: isAlwaysReflexive(entry) ? senses.map((sense) => ({ ...sense, tags: [...(sense.tags ?? []), 'reflexive'] })) : senses,
       forms: [...read.forms, ...declinedParticiples(entry)],
       synonyms: withoutPhrasePieces(synonyms),
+      ...(inflection && { inflection }),
     }
   },
 
@@ -103,6 +110,8 @@ function readNoun({ word, tags = [], forms = [] }: ExportEntry): NounFacts {
 /** The words that the tables of inflection write around a form: `er/sie/es freut sich`, `freuen Sie sich!`, `der Erwachsene`, `am größten`. */
 const BEFORE = /^(?:er\/sie\/es|ich|du|er|sie|es|wir|ihr|der|die|das|des|dem|den|eine?[mnrs]?|keine?[mnrs]?|am) /
 const PRONOUN = '(?:mich|mir|dich|dir|sich|uns|euch)'
+/** What may stand between a finite form and its separable prefix in a table. */
+const BETWEEN = new RegExp(`^(?:Sie|${PRONOUN})$`)
 const plainForm = (form: string): string =>
   form
     .replace(/\s*[!…]$/, '')
@@ -127,6 +136,40 @@ function formsOfWord(word: string, forms: readonly Form[]): Form[] {
     if (!kept.has(key)) kept.set(key, { form, tags, ...(listed.raw_tags && { raw_tags: listed.raw_tags }) })
   }
   return [...kept.values()]
+}
+
+/** What the tables of an entry say that its forms, each a single word without its place in the table, do not. */
+function inflectionIn(entry: ExportEntry): Inflection | undefined {
+  if (entry.pos === 'noun') {
+    const pluralOnly = pluralOnlyIn(entry)
+    return pluralOnly.length > 0 ? { pluralOnly } : undefined
+  }
+  const separable = entry.pos === 'verb' ? separableIn(entry) : undefined
+  return separable && { separable }
+}
+
+/** The forms of a noun that its tables have in the plural and nowhere in the singular; none for a noun with no singular. */
+function pluralOnlyIn({ word, forms = [] }: ExportEntry): string[] {
+  const inTables = forms.filter((form) => isForm(form, word) && form.tags?.some((tag) => tag === 'singular' || tag === 'plural')).map(({ form, tags }) => ({ form: plainForm(form), tags: tags! }))
+  const singulars = new Set([word, ...inTables.filter(({ tags }) => tags.includes('singular')).map(({ form }) => form)])
+  if (!inTables.some(({ tags }) => tags.includes('singular'))) return []
+  return [...new Set(inTables.map(({ form }) => form))].filter((form) => !singulars.has(form) && !form.includes(' '))
+}
+
+/** A verb's separable prefix and the finite forms that its tables have before it (`rufe an`, `rufen Sie an!`, `er/sie/es ruft an`); undefined for any other verb. */
+function separableIn({ word, forms = [] }: ExportEntry): SeparableParts | undefined {
+  let prefix: string | undefined
+  const finite = new Set<string>()
+  for (const listed of forms) {
+    if (!listed.form.includes(' ')) continue
+    const [form, last, ...others] = plainForm(listed.form).split(' ').filter((part, i) => i === 0 || !BETWEEN.test(part))
+    if (form === undefined || last === undefined || others.length > 0 || last.length >= word.length || !word.startsWith(last)) continue
+    // A label may stand in the form's place: `selten: leid!`.
+    if (!/^\p{L}+$/u.test(form) || isOutOfUse(listed, { outOfUseOf })) continue
+    prefix ??= last
+    if (last === prefix) finite.add(form)
+  }
+  return prefix === undefined ? undefined : { prefix, forms: [...finite] }
 }
 
 /** A variant is one of the dictionary form (`Friede` for `Frieden`), unless a label names its place in the table or it is a verb's participle (`gemocht`). */

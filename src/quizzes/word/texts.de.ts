@@ -16,6 +16,7 @@ export const de: Record<WordTextKey, string> = {
   'near.synonym': '„{word}“ passt auch, aber gesucht ist ein anderes Wort.',
   'near.aspect-partner': '„{word}“ ist das richtige Verb, aber gesucht ist der andere Aspekt.',
   'near.missing-particle': '„{word}“ ist das richtige Verb, aber die Partikel ({particles}) fehlt.',
+  'near.missing-separable-prefix': '„{word}“ ist ein Teil des richtigen Verbs, aber der andere Teil fehlt.',
   'near.missing-definite-article': '„{word}“ ist das richtige Wort, aber geben Sie es mit dem bestimmten Artikel ein ({definite-articles}).',
 
   'filters.open': 'Filter',

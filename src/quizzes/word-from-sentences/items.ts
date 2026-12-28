@@ -1,6 +1,7 @@
 import type { Contract } from '../../core/contract'
 import { isRecord } from '../../core/is-record'
 import { quizWordProblems, type QuizWord } from '../word/commonness'
+import { inflectionProblems, type Inflection } from './inflection'
 
 /** How many example sentences a round shows, so a word needs as many. */
 export const SHOWN_SENTENCES = 3
@@ -23,6 +24,8 @@ export const sentenceUrl = (id: number, language: string): string => `https://ta
 export interface SentenceWord extends QuizWord {
   /** The other forms of the synonyms and the aspect partners, each under its dictionary form, without a particle. A word with no known forms is left out. */
   synonymAndPartnerForms: Record<string, string[]>
+  /** What the language's sentence rules need to know of its forms; left out where there is nothing to say. */
+  inflection?: Inflection
   sentences: ExampleSentence[]
 }
 
@@ -34,7 +37,7 @@ export interface SentenceWord extends QuizWord {
 export const wordFromSentencesContract: Contract<SentenceWord> = {
   validateItem(value) {
     if (!isRecord(value)) return ['item must be an object']
-    const problems = [...quizWordProblems(value), ...otherFormsProblems(value)]
+    const problems = [...quizWordProblems(value), ...otherFormsProblems(value), ...(value.inflection === undefined ? [] : inflectionProblems(value.inflection))]
     const { sentences } = value
     if (!Array.isArray(sentences) || sentences.length < SHOWN_SENTENCES || sentences.length > MOST_SENTENCES) {
       return [...problems, `needs ${SHOWN_SENTENCES} to ${MOST_SENTENCES} sentences`]

@@ -1,7 +1,7 @@
 # Language trainer
 
 A small, backendless website for practising the words of a foreign language and how they inflect. Today it has nine quizzes
-for Czech, and one of them, words from definitions, for German too. Two have data from the [Internetová jazyková
+for Czech, and two of them, words from definitions and words from sentences, for German too. Two have data from the [Internetová jazyková
 příručka](https://prirucka.ujc.cas.cz/): present-tense verb conjugation and noun declension; each round shows one random
 word, you type its forms and check them cell by cell (or all at once). Five follow the site's own rules (an *unverified*
 source, and the page says so): numerals asks you to write a random number in words and accepts every version those rules
@@ -13,8 +13,8 @@ replaces it (`mu`); and possessives with nouns does what demonstratives with nou
 `tvůj` or `svůj`) in the demonstrative's place (`Mluvím o svém advokátovi.`). The last two ask for the word itself: words
 from definitions shows the meanings of a word, taken from Wikislovník (the Czech Wiktionary, *unverified* too), or for German
 from the Deutsches Wiktionary (*unverified* as well), with whatever would give the word away blanked, and words from
-sentences shows three sentences from Tatoeba (*unverified* again) with the word blanked. You type the word, a German noun
-with its definite article (`das Haus`). The scores are kept in your browser.
+sentences shows three sentences from Tatoeba (*unverified* again) with the word blanked. You type the word; a German noun
+needs its definite article (`das Haus`) in words from definitions, and may have one in words from sentences. The scores are kept in your browser.
 
 It is built to be hosted as a GitHub Pages project page from the `gh-pages` branch of
 <https://github.com/5ZYSZ3K/language-trainer> (default URL: <https://5zysz3k.github.io/language-trainer/>). The
@@ -61,7 +61,7 @@ hand.
 3. **Publish.** `npm run publish-pages` commits `dist/` to the local `gh-pages` branch; you push that branch yourself.
 
 The data of the word quizzes is not scraped: `npm run make:cs:word-quizzes` and `npm run make:de:word-quizzes` make it from
-published exports (see *The exports*), and it is committed like the rest. It is four join files for Czech and two for German,
+published exports (see *The exports*), and it is committed like the rest. It is four join files for Czech and five for German,
 of which the page makes the dataset of each word quiz when that quiz opens.
 
 The datasets of the four sentence quizzes have no file and no step of their own: the page makes each one when its quiz
@@ -515,8 +515,8 @@ language's command: `check-data` fails until you do.
   names a noun that is not in the noun list. `check-data` refuses every such entry too, and says what is wrong with
   it.
 - **The data of the word quizzes** is kept by source, in join files that one command for each learned language makes together:
-  four for Czech (`npm run make:cs:word-quizzes`) and two for German (`npm run make:de:word-quizzes`), which has no words
-  from sentences yet (#78). Both quizzes are joined datasets:
+  four for Czech (`npm run make:cs:word-quizzes`) and five for German (`npm run make:de:word-quizzes`). Both quizzes are joined
+  datasets:
 
   | File | Holds | Read by |
   | --- | --- | --- |
@@ -524,8 +524,11 @@ language's command: `check-data` fails until you do.
   | `data/cs/wiktionary/definitions.json` | the `prompt` and the `meanings`, every one Wikislovník has, of each word that words from definitions may ask | words from definitions |
   | `data/cs/wiktionary/other-forms.json` | the `prompt` and the `forms` of the synonyms and aspect partners that words from sentences needs, only of words that are not in `word-facts` | words from sentences |
   | `data/cs/tatoeba/example-sentences.json` | the `prompt` and the `sentences` of each word that words from sentences asks | words from sentences |
-  | `data/de/dewiktionary/word-facts.json` | the facts of each German word that a word quiz may ask, once | words from definitions |
-  | `data/de/dewiktionary/definitions.json` | the `prompt` and the `meanings`, every one the Deutsches Wiktionary has, of the same words | words from definitions |
+  | `data/de/dewiktionary/word-facts.json` | the facts of each German word that a word quiz may ask, once | both |
+  | `data/de/dewiktionary/definitions.json` | the `prompt` and the `meanings`, every one the Deutsches Wiktionary has, of each word that words from definitions may ask | words from definitions |
+  | `data/de/dewiktionary/other-forms.json` | as the Czech one, of the synonyms | words from sentences |
+  | `data/de/dewiktionary/inflection.json` | what words from sentences needs to know of the forms of its words and their synonyms (see *Inflection*, below) | words from sentences |
+  | `data/de/tatoeba/example-sentences.json` | as the Czech one | words from sentences |
 
   - **What a source says is kept once, in a file named after its contents. A quiz that needs it joins that file and never
     copies it** ([ADR 3](docs/adr/0003-data-by-source.md)). The příručka's `noun-declension.json` and
@@ -672,9 +675,10 @@ language's command: `check-data` fails until you do.
     [`data/de/dewiktionary/LICENSE.md`](data/de/dewiktionary/LICENSE.md) say where the text comes from, that it was
     changed, and that it is under CC BY-SA 4.0. `check-data` wants such a notice beside the data of every source with a
     `license`. The page does not bundle it: its footer has the pool's credits, with the licence named and linked.
-- **Words from sentences** (pool `cs/tatoeba/word-from-sentences`) is a joined dataset too, made of `word-facts`,
-  `other-forms` and `example-sentences`. An item is a word's facts with `synonymAndPartnerForms` and its `sentences`.
-  - `example-sentences` has Tatoeba's text alone, which is in no file with Wikislovník's, so that each licence stays with its
+- **Words from sentences** (pools `cs/tatoeba/word-from-sentences` and `de/tatoeba/word-from-sentences`) is a joined dataset too,
+  made of `word-facts`, `other-forms` and `example-sentences`, and for German of `inflection`. An item is a word's facts
+  with `synonymAndPartnerForms` and its `sentences`.
+  - `example-sentences` has Tatoeba's text alone, which is in no file with a Wiktionary's, so that each licence stays with its
     own data ([ADR 2](docs/adr/0002-join-files.md)): `{ "prompt": "vůz", "sentences": [{ "id": 1234,
     "author": "jana", "text": "…" }, …] }`, 3 to 12 sentences a word, each with its id, the member who owns it on Tatoeba and
     its unchanged text. The page finds the forms to blank.
@@ -683,7 +687,8 @@ language's command: `check-data` fails until you do.
     without known forms is not in it, and counts in its dictionary form only.
   - **Words.** Those of the vocabulary with an entry of their own, as in words from definitions; a definition is not
     needed.
-  - **Sentences** (`scripts/words/sentences.ts`). One is used for a word if all of this holds:
+  - **Sentences** (`scripts/words/sentences.ts`). One is used for a Czech word if all of this holds; what German has instead is
+    under *What is German's own*:
     1. it has 4 to 12 words (a number or a word with a hyphen is one), and its owner declares Czech at native level (5);
     2. it has no word of `lists/cs/vocabulary/word-quiz-crude-words.txt`, a comma-separated list of crude and grim words;
        `zabi*` stands for every word that starts so, and a word counts in the negative too (`nezabil`). An answer that is
@@ -700,7 +705,39 @@ language's command: `check-data` fails until you do.
     6. it is not in `excludedSentences`.
   - **Which twelve, and in which order.** By their ids, first each sentence with a form that none before it has, then the
     others. A word with fewer than three is left out, and the command counts it under the first rule that left it so few.
-  - **Licence.** [`data/cs/tatoeba/LICENSE.md`](data/cs/tatoeba/LICENSE.md) is Tatoeba's (CC BY 2.0 FR). Its field is the
+  - **What is German's own** (`src/quizzes/word-from-sentences/sentence-rules.de.ts`, which the page goes by too, and
+    `scripts/words/sentences.de.ts`). The owner declares German at native level, and the crude and grim words are those of
+    `lists/de/vocabulary/word-quiz-crude-words.txt`, by which a split verb counts too (`Ich bringe dich um`). Rule 4 does not
+    apply: a reflexive verb's pronoun need not be there. The others are:
+    - **Capitals count** (rule 3). `Arbeit` within a sentence is never a form of `arbeiten`. Only a word that begins a sentence, the
+      first one or the first after `.`, `!`, `?`, `:` or `…`, is looked up both ways. The point of an ordinal of one or two digits (`am 3. Mai`) begins
+      none. The page blanks by the same rule.
+    - **Only some words can claim a form** (rule 3): those of the vocabulary, and those that are no noun, verb, adjective or
+      adverb (function words, names). So `heute` is not lost to the rare `heuen`. A phrase claims nothing: `Himmel, Arsch und Zwirn` does not take
+      `Himmel` away.
+    - **Separable verbs.** A sentence that splits the verb has one blank of two parts: a finite form, with the separable prefix as the last word
+      of its clause, which ends at punctuation (but not at a quotation mark) or at `und`, `oder`, `aber`, `denn`, `sondern`, `als` or `wie`. A
+      prefix that begins a pair (`ab und zu`, `hin und wieder`) is none. A point, comma or colon within a number (`um 6.30 Uhr`) ends no clause.
+      Both parts belong to the separable verb, so such a sentence is never given to the plain verb, nor to a word spelled as the prefix is: `Das
+      Hotel brannte ab` is not one for `brennen`, nor `Er nahm am Rennen teil` for `teilen`. That goes by every separable verb of the export, and there the prefix may
+      also come after one of those words, or before `zu` (`Er sieht wie ein Arzt aus`, `Sie zieht es vor zu gehen`).
+    - **Short imperatives.** An imperative that is the infinitive without its ending (`mal`, `teil`) counts only at the start of its clause, or after a
+      word such as `bitte` or `dann`. Elsewhere it is mostly another word: `Fang noch mal an` is not one for `anmalen`. An infinitive after
+      `zu` is no finite form either.
+    - **Old spelling.** A sentence is passed over if the dictionary knows one of its words only once `ß` and `ss` are swapped:
+      `daß`, `muß`, and Swiss `gross`. An entry that only says that it is such a spelling does not count, nor does a form out of
+      use. If a word is known both ways, the one of the vocabulary counts: `Strasse` is taken for `Straße`, not for a form of `Strass`. This goes by sentence, never by member.
+    - **The word family** (rule 5) goes by spelling, with `ä`, `ö` and `ü` as `a`, `o` and `u`, since the export relates hardly any
+      words. Another word is of the family if it has the answer's stem, of 4 letters or more (`Wörterbuch` for `Buch`), if the answer
+      has its stem, of 5 or more (`Erfolg` for `Misserfolg`), or if the export relates it. A function word never is (`seine` for `sein`).
+  - **Inflection** (`inflection`, only German). `{ "prompt": "anrufen", "reflexive": true, "separable": { "prefix": "an", "forms": ["rufe",
+    "ruf", …] } }` or `{ "prompt": "Haus", "pluralOnly": ["Häuser", "Häusern"] }`, each property only where it holds:
+    whether any meaning of a verb is reflexive, the finite forms of a separable verb as a sentence splits them, from the export's
+    tables, and the forms of a noun that are never a singular. Of a synonym that has no sentences here it has `separable` alone. They are not among a
+    word's facts, so that words from definitions does not load them. The join adds the split forms of the synonyms to
+    `synonymAndPartnerForms` (`ruft an`).
+  - **Licence.** [`data/cs/tatoeba/LICENSE.md`](data/cs/tatoeba/LICENSE.md) and
+    [`data/de/tatoeba/LICENSE.md`](data/de/tatoeba/LICENSE.md) are Tatoeba's (CC BY 2.0 FR). The `author` is the
     owner's name, and a member may adopt a sentence that somebody else wrote; crediting the owner is accepted.
 - **Layout:** valid JSON formatted with [Prettier](https://prettier.io/) (the repository's Prettier config, if
   there is one, otherwise Prettier's defaults). The scraper formats the file as it saves it, so saving it from
@@ -755,16 +792,17 @@ The word quizzes are not scraped. Their data is made from exports, files that a 
 
 | File in `exports/` | From | For |
 | --- | --- | --- |
-| `dewiktionary-raw-wiktextract-data.jsonl.gz` (314 MB) | <https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz> | everything German |
+| `dewiktionary-raw-wiktextract-data.jsonl.gz` (314 MB) | <https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz> | everything German but the sentences |
 | `raw-wiktextract-data.jsonl.gz` (38 MB) | <https://kaikki.org/cswiktionary/raw-wiktextract-data.jsonl.gz> | everything Czech but aspect partners and sentences |
 | `kaikki.org-dictionary-Czech.jsonl` (235 MB) | <https://kaikki.org/dictionary/Czech/kaikki.org-dictionary-Czech.jsonl> | aspect partners |
-| `ces_sentences_detailed.tsv.bz2` (2 MB) | <https://downloads.tatoeba.org/exports/per_language/ces/ces_sentences_detailed.tsv.bz2> | the sentences, with their ids and owners |
-| `user_languages.tar.bz2` (1 MB) | <https://downloads.tatoeba.org/exports/user_languages.tar.bz2> | who declares Czech as a native language |
+| `ces_sentences_detailed.tsv.bz2` (2 MB) | <https://downloads.tatoeba.org/exports/per_language/ces/ces_sentences_detailed.tsv.bz2> | the Czech sentences, with their ids and owners |
+| `deu_sentences_detailed.tsv.bz2` (18 MB) | <https://downloads.tatoeba.org/exports/per_language/deu/deu_sentences_detailed.tsv.bz2> | the German sentences |
+| `user_languages.tar.bz2` (1 MB) | <https://downloads.tatoeba.org/exports/user_languages.tar.bz2> | who declares Czech or German as a native language |
 
 Each command reads those of its language once and makes all the files of its word quizzes, or none if there is a problem. The
-last two are unpacked by the system's `bzip2` and `tar`, since Node has no bzip2. The German export has the same published name
+last three are unpacked by the system's `bzip2` and `tar`, since Node has no bzip2. The German export has the same published name
 as the Czech one, so it is kept under another. It has over a million German entries: it is read as a stream, and of each entry
-only what the quizzes need is kept. The German command takes about 25 seconds and 1.2 GB of memory.
+only what the quizzes need is kept. The German command takes one to two minutes and about 2 GB of memory.
 
 - **Look before downloading.** They may already be on the machine. The command uses an export that is in the folder and
   says so, with the file's date, and downloads only a missing one. `--download` downloads all of the language's again; use it
@@ -774,7 +812,8 @@ only what the quizzes need is kept. The German command takes about 25 seconds an
 - **The same exports, vocabulary and changes give the same files**, byte for byte.
 - **What it prints:** how many words each quiz keeps, and leaves out for each reason, and the words the export has no
   entry of. `--review <file>` also writes those counts as Markdown with 50 random items of each quiz, drawn with a fixed
-  seed: each word with its meanings as shown and in full, or with three of its sentences, for the pull request.
+  seed: each word with its meanings as shown and in full, or with three of its sentences, and for German 50 random split
+  sentences with the verb each was given to, for the pull request.
 - **Exit codes.** `0` the data is written; `1` nothing was written, because a list is missing, a change written by hand
   cannot be read or matches nothing, a German noun has neither a gender nor "no singular", an item breaks the contract or a
   download failed; `2` bad usage.
@@ -1057,8 +1096,11 @@ src/
                shows (items.ts), the references between its meanings (references.ts), the join of any learned language
                (join.ts), the Czech one (join.cs.ts) and the German one (join.de.ts), its page without the DOM, which makes
                the clue of the word's meanings (page.ts), all pure and tested, and its mount with its view
-               of the clue and the result (mount.ts); word-from-sentences is a word quiz too: its contract (items.ts), its joins (join.ts and join.cs.ts), its page without the DOM, with the draw of
-               the sentences, the forms it takes and its wider near answers (page.ts), all pure and tested, and its mount
+               of the clue and the result (mount.ts); word-from-sentences is a word quiz too: its contract (items.ts), its joins (join.ts, join.cs.ts and join.de.ts), how a learned language
+               finds the blanks of a sentence (sentence-rules.ts; plain-sentence-rules.ts, the plain rule, which is Czech's; sentence-rules.de.ts, with a noun's
+               articles as its sentences have them, articles.de.ts), which also says what is right and what is a near answer there, what
+               its rules need to know of a word's forms (inflection.ts), its page without the DOM, with the draw of
+               the sentences (page.ts), all pure and tested, and its mount
                (mount.ts); word is not a quiz type: it holds what the word quizzes share:
                the facts of a word and their checks (word-facts.ts), the join file that those of each learned language take them from
                (word-facts.cs.ts, word-facts.de.ts), a word's commonness and the word lists it is read from (commonness.ts), the near answers (near-answers.ts), a noun's genders, how its typed
@@ -1107,20 +1149,21 @@ scripts/       check-data.ts: validates data/ and source-material/ before every 
                parts and what `--prune` makes of the adjective list (pure, tested), and the command, which with
                `--prune` rewrites that list (tested against a temporary repo)
   make-word-quizzes.ts   the command that makes the files of the word quizzes of a learned language (Czech's four:
-               `npm run make:cs:word-quizzes`, German's two: `npm run make:de:word-quizzes`), tested against a temporary repo
+               `npm run make:cs:word-quizzes`, German's five: `npm run make:de:word-quizzes`), tested against a temporary repo
                with exports of a few lines
   words/       what the data of the word quizzes is made with. For every learned language: what goes into each file
                (word-data.ts), the exports, looked for before they are downloaded, and their reading (exports.ts), what
                their entries say (wiktionary.ts), how a text is read as words (words-in.ts), some of an object's
-               properties (pick.ts), the facts of a word (facts.ts), the words of each quiz with their meanings (definitions.ts)
+               properties (pick.ts), adding to a map of sets (add-to.ts), the facts of a word (facts.ts), the words of each quiz with their meanings (definitions.ts)
                or their sentences (sentences.ts),
                the file written by hand (changes.ts), what check-data checks of it and of the data made with it
                (check.ts) and the report for the review (review.ts). What a learned language brings to them is a
                `WordLanguage` (language.ts), and languages.ts is their registry. Czech's is cs.ts, with its exports and
                its lists, how it reads the entries and aspect partners (wiktionary.cs.ts) and the definitions
                (definitions.cs.ts), its word family (word-family.cs.ts) and its stems, alternating sounds and grammatical
-               words (stems.cs.ts); German's is de.ts, with its export and its lists, how it reads the entries and forms
-               (wiktionary.de.ts) and the definitions, their labels and references (definitions.de.ts); all tested, and a
+               words (stems.cs.ts); German's is de.ts, with its exports and its lists, how it reads the entries and forms
+               (wiktionary.de.ts) and the definitions, their labels and references (definitions.de.ts), and
+               its rules for the sentences: other words' uses, old spellings, the word family and the inflection (sentences.de.ts); all tested, and a
                made-up second language too (second-language.test.ts)
   joins/       what check-data checks of the joins (index.ts: `JOIN_CHECKS`, one check per join): what a check is, and
                how it reads the files of its join (check.ts), what the checks of the sentence quizzes share (sentence.ts),
@@ -1245,7 +1288,7 @@ příručka's two datasets, named after their quizzes, are an exception and not 
   for a language that differs in what these cover: particles written after the verb or a pronoun before it, a definite
   article that a noun is typed with, its exports, lists and join files, which part of speech an entry counts as and
   which listed forms are the word's, how its definitions and labels are read, and its word family. Anything else is not
-  covered and needs a design first. German is the example of a language with words from definitions alone. It brings:
+  covered and needs a design first. A language may have words from definitions alone. It brings:
   - its rules on the page, a `WordRules` in `src/quizzes/word/word-rules.<id>.ts`, in `WORD_RULES` (word-rules.ts; a
     test asks for them for every provided pool): the particles that end a reflexive verb's dictionary form, if it has
     any, or the pronoun that stands before it (`pronoun`), if the word's meanings say whether they are reflexive; and
@@ -1254,6 +1297,11 @@ příručka's two datasets, named after their quizzes, are an exception and not 
     the info from the rules. The joins take the rules from there;
   - its joins, `definitionsJoin` and, if it has the quiz, `sentencesJoin` (`join.ts` of each quiz) with its join files, in
     `JOINS`, and their checks, `definitionsCheck` and `sentencesCheck`, in `JOIN_CHECKS` (see *A joined dataset*);
+  - for words from sentences, if blanking every form whatever its capitals does not do, its `SentenceRules` in
+    `sentence-rules.<id>.ts` of that quiz, in `SENTENCE_RULES`, and if these need more of a word's forms, an `inflection` file
+    among the join's parts and `wordInflectionOf`. What else it may change in the choice of the sentences, such as the parts of a
+    split word (`splitParts`), is in `SentenceChoiceRules` of
+    `scripts/words/language.ts`;
   - what the command and `check-data` need, a `WordLanguage` in `scripts/words/<id>.ts` (language.ts says what each part
     is), in `WORD_LANGUAGES` (languages.ts): its npm script, lists and exports, the list whose particles count as adverbs
     (`particles`), how its entries, definitions and labels are read (`EntryRules`, wiktionary.ts, over the same rules:
@@ -1857,20 +1905,56 @@ For Czech and for German, each a pool with scores, a filter and a lean of its ow
 
 ### Words from sentences
 
-Czech only, so far. Works as words from definitions, but for this:
+For Czech and for German. Works as words from definitions, but for this:
 
 - **The clue** is three of the word's example sentences, drawn at random each round, with every form of the word as `___`. A
-  reflexive verb's particle stays in view. A sentence is not sorted by part of speech: with only nouns ticked, a word such as
-  `večer` may be shown used as an adverb. A near answer, switching the UI language and a filter change that keeps the word
-  all keep the same three.
+  reflexive verb's particle or pronoun stays in view, and so does a German article. A sentence is not sorted by part of speech:
+  with only nouns ticked, a word such as `večer` may be shown used as an adverb. A near answer, switching the UI language and a
+  filter change that keeps the word all keep the same three.
+- **German blanks go by capitals**: `beim Beobachten` stays readable for `beobachten`, except where the word begins a sentence
+  (also after `.`, `!`, `?`, `:` or `…`).
+- **A split German separable verb has two blanks**: `Ich ___ dich morgen ___.` It is found by a finite form with the separable
+  prefix as the last word of the same clause. A number (`um 6.30 Uhr`) ends no clause, and a short imperative (`mal`) counts only where it
+  begins its clause.
 - **The author** is named beside each sentence from the start. After the check, the name is the link to the sentence on
   Tatoeba, in its version in the UI language. Before that no link is in the page: it gives the answer away.
-- **Right** is the dictionary form, or any form that fills one of the three sentences' blanks, a reflexive verb's with or without
-  its particle (`bát`, `bát se`, `bál`, `bál se`). So the reply for a missing particle does not come up.
-- **Near answers:** any other form of the word: right word, but none of the sentences has it in this form; the aspect
-  partner and a synonym, both in any of their forms (`auta` for `vozu`), since the blanks ask for inflected forms.
-- **After the check** the sentences stay in their place, in full, with the word coloured and underlined; under the field are
-  the dictionary form and the link to the word's entry. Nothing moves, but for a line that a filled-in blank may add.
+- **Right** is the dictionary form, or any form that fills one of the three sentences' blanks, a Czech reflexive verb's with or
+  without its particle (`bát`, `bát se`, `bál`, `bál se`). So the reply for a missing particle does not come up. For a German verb
+  that any meaning has as reflexive `sich freuen` is as right as `freuen`.
+- **A German separable verb** is typed whole or as it is split, both parts together. For `Ich ___ dich morgen ___.`:
+
+  | Typed | Result |
+  | --- | --- |
+  | `anrufen`, `rufe an` | right |
+  | `rufe`, or another finite form without its separable prefix | near answer: part of the verb is missing |
+  | `rufst an`, which no sentence on the page has | near answer: another form |
+  | `an` | wrong |
+
+- **A German noun does not need its article**, and the info says so. For `Junge`:
+
+  | Typed | Result |
+  | --- | --- |
+  | `Junge`, `der Junge`, `ein Junge` | right |
+  | `dem Jungen`, `dem Junge`, if a sentence on the page has `dem ___` for `dem Jungen` | right |
+  | `dem Junge`, if no sentence on the page has `dem` with this noun | wrong |
+  | `das Junge` | wrong |
+
+  - **Any other article**, definite or indefinite, counts only if a sentence on the page uses it with this noun, also with
+    adjectives between them (`dem kleinen ___`): with the form there and with the dictionary form. The page tells by the noun's
+    genders and the ending of the adjectives whether the article can be the noun's own.
+    An adjective with a capital, as names have them (`den Atlantischen ___`, `dem Zweiten ___`), counts by its ending (`-isch`, `-lich`,
+    `-jährig`) or if it is a common one; any other word with a capital is taken for a noun, and the article is not used.
+  - **With a plural** it counts only with that plural: `der Häuser` on the page does not make `der Haus` right. An article and a
+    form that could be either (`den Jungen`) are read as a singular.
+  - **No singular:** `Eltern` and `die Eltern` are right.
+  - **An adjective used as a noun:** `Erwachsener`, `ein Erwachsener`, `der Erwachsene` and `die Erwachsene` are right,
+    `der Erwachsener` is wrong.
+- **Near answers:** any other form of the word: right word, but none of the sentences has it in this form (a German noun's with no
+  article, `die`, or the definite article of its own gender); the aspect partner and a synonym, both in any of their forms (`auta` for
+  `vozu`), since the blanks ask for inflected forms. A German synonym may be split too, and have any article.
+- **After the check** the sentences stay in their place, in full, with the word coloured and underlined, both parts of a split
+  verb; under the field are the dictionary form, a German noun's with its definite article as in words from definitions, and the
+  link to the word's entry. Nothing moves, but for a line that a filled-in blank may add.
 
 ### All quizzes
 
@@ -1886,7 +1970,7 @@ are under the [MIT licence](LICENSE), **except** what is other people's:
 | --- | --- | --- |
 | [`data/cs/wiktionary/`](data/cs/wiktionary/LICENSE.md) | the authors of Wikislovník and the English Wiktionary | CC BY-SA 4.0, also for the data as changed here |
 | [`data/de/dewiktionary/`](data/de/dewiktionary/LICENSE.md) | the authors of the Deutsches Wiktionary | CC BY-SA 4.0, likewise |
-| [`data/cs/tatoeba/`](data/cs/tatoeba/LICENSE.md) | the members of Tatoeba, each named with the sentence | CC BY 2.0 FR |
+| [`data/cs/tatoeba/`](data/cs/tatoeba/LICENSE.md) and [`data/de/tatoeba/`](data/de/tatoeba/LICENSE.md) | the members of Tatoeba, each named with the sentence | CC BY 2.0 FR |
 | the forms and genders in [`data/cs/prirucka/`](data/cs/prirucka/NOTICE.md) | taken from the Internetová jazyková příručka of ÚJČ AV ČR | **none**: ÚJČ has granted no licence, and this repo grants none for them |
 | [`scraper/sources/prirucka/fixtures/`](scraper/sources/prirucka/fixtures/NOTICE.md) | the same | **none**, likewise |
 | the font Comic Relief in `src/fonts/` | the Comic Relief Project Authors | [SIL Open Font License 1.1](src/fonts/Comic-Relief-OFL.txt) |

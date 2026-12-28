@@ -6,6 +6,7 @@ import { joinFileKey, type JoinFile, type JoinInputs } from '../../src/datasets/
 import type { DefinedWord } from '../../src/quizzes/word-from-definitions/items'
 import type { WordDefinitions } from '../../src/quizzes/word-from-definitions/join'
 import type { SentenceWord } from '../../src/quizzes/word-from-sentences/items'
+import type { Inflection, WordInflection } from '../../src/quizzes/word-from-sentences/inflection'
 import type { OtherForms, WordSentences } from '../../src/quizzes/word-from-sentences/join'
 import type { WordFacts } from '../../src/quizzes/word/word-facts'
 import { definitionsCheck } from '../joins/word-from-definitions'
@@ -15,7 +16,7 @@ import { makeDefinitions, type DefinitionSources, type MadeDefinitions } from '.
 import { factsOf, inflectedForms, lacksGender, nounWithAddedGender, readEntriesOf } from './facts'
 import type { WordLanguage } from './language'
 import type { MadeQuizzes } from './review'
-import { makeExampleSentences, type MadeSentences, type SentenceSources } from './sentences'
+import { makeExampleSentences, reasonsFor, type MadeSentences, type SentenceSources } from './sentences'
 import type { Dictionary } from './wiktionary'
 
 export interface WordSources extends DefinitionSources {
@@ -34,6 +35,8 @@ export interface WordData {
   readonly sentences: readonly WordSentences[]
   /** The synonyms and aspect partners of the words of words from sentences that have known forms and are not in the facts. */
   readonly otherForms: readonly OtherForms[]
+  /** The inflection of the words of words from sentences, and of their synonyms if they are separable verbs; none for a language whose sentence rules do not go by it. */
+  readonly inflections: readonly WordInflection[]
   /** The words that are not among the definitions or the sentences, each with the id of its reason. */
   readonly leftOut: { readonly definitions: MadeDefinitions['leftOut']; readonly sentences: MadeSentences['leftOut'] }
   /** One line for each change written by hand that matches nothing. */
@@ -50,12 +53,14 @@ export function makeWordData(sources: WordSources): WordData {
   const addedSynonyms = new Map(changes.synonyms.map(({ word, add }) => [word, add]))
   const addedGenders = addedGendersOf(changes)
   const facts = [...vocabulary].filter((word) => used.has(word)).map((word) => factsOf(word, { dictionary, aspectPartnersOf, addedSynonyms: addedSynonyms.get(word) ?? [], addedGender: addedGenders.get(word) }))
+  const asked = new Set(sentences.items.map(({ prompt }) => prompt))
 
   return {
     facts,
     definitions: definitions.items,
     sentences: sentences.items,
-    otherForms: otherFormsOf(new Set(sentences.items.map(({ prompt }) => prompt)), facts, dictionary),
+    otherForms: otherFormsOf(asked, facts, dictionary),
+    inflections: forSentences?.rules.wordInflectionOf ? inflectionsOf(asked, facts, (word) => forSentences.rules.wordInflectionOf!(word, dictionary)) : [],
     leftOut: { definitions: definitions.leftOut, sentences: sentences.leftOut },
     unmatched: [
       ...outsideVocabulary({ excludedWords: changes.excludedWords, synonyms: [...addedSynonyms.keys()] }, vocabulary),
@@ -99,9 +104,24 @@ function otherFormsOf(words: ReadonlySet<string>, facts: readonly WordFacts[], d
     .filter(({ forms }) => forms.length > 0)
 }
 
+/** The inflection of each of `words`, and of a synonym of theirs what near answers need: how it is split. */
+function inflectionsOf(words: ReadonlySet<string>, facts: readonly WordFacts[], inflectionOf: (word: string) => Inflection | undefined): WordInflection[] {
+  const synonyms = new Set(facts.filter(({ prompt }) => words.has(prompt)).flatMap((word) => word.synonyms))
+  return [
+    ...[...words].flatMap((prompt) => {
+      const inflection = inflectionOf(prompt)
+      return inflection ? [{ prompt, ...inflection }] : []
+    }),
+    ...[...synonyms].filter((synonym) => !words.has(synonym)).flatMap((prompt) => {
+      const separable = inflectionOf(prompt)?.separable
+      return separable ? [{ prompt, separable }] : []
+    }),
+  ]
+}
+
 /** Each file of the data with its items, in the order they are written. */
 export const filesOf = (
-  { facts, definitions, otherForms, sentences }: WordData,
+  { facts, definitions, otherForms, inflections, sentences }: WordData,
   language: Pick<WordLanguage, 'definitions' | 'sentences'>,
 ): readonly { readonly file: JoinFile; readonly items: readonly unknown[] }[] => {
   const { parts } = language.definitions
@@ -112,6 +132,7 @@ export const filesOf = (
     ...(ofSentences
       ? [
           { file: ofSentences.otherForms, items: otherForms },
+          ...(ofSentences.inflection ? [{ file: ofSentences.inflection, items: inflections }] : []),
           { file: ofSentences.sentences, items: sentences },
         ]
       : []),
@@ -129,7 +150,7 @@ export function quizzesOf(data: WordData, language: Pick<WordLanguage, 'definiti
   return {
     made: {
       definitions: { items, leftOut: [...data.leftOut.definitions, ...weak] },
-      ...(sentences && { sentences: { items: sentences.items as readonly SentenceWord[], leftOut: data.leftOut.sentences } }),
+      ...(sentences && { sentences: { items: sentences.items as readonly SentenceWord[], leftOut: data.leftOut.sentences, reasons: reasonsFor(language.sentences!) } }),
     },
     problems: [...new Set([...definitions.problems, ...(sentences?.problems ?? [])])],
   }

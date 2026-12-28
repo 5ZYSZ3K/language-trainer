@@ -16,6 +16,7 @@ export const cs: Record<WordTextKey, string> = {
   'near.synonym': '„{word}“ se také hodí, ale hledá se jiné slovo.',
   'near.aspect-partner': '„{word}“ je správné sloveso, ale hledá se druhý vid.',
   'near.missing-particle': '„{word}“ je správné sloveso, ale chybí u něj částice ({particles}).',
+  'near.missing-separable-prefix': '„{word}“ je část správného slovesa, ale druhá část chybí.',
   'near.missing-definite-article': '„{word}“ je správné slovo, ale napište ho s určitým členem ({definite-articles}).',
 
   'filters.open': 'Filtry',

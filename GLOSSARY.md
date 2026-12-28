@@ -1,8 +1,8 @@
 # Language trainer
 
 A backendless website for practising the words of a foreign language and how they inflect: a quiz shows a word, a number, a
-sentence or a clue, the learner types what it asks for and checks it. Today the languages are Czech and, for words from
-definitions alone, German; the data is made ahead of time and shipped with the page.
+sentence or a clue, the learner types what it asks for and checks it. Today the languages are Czech and, for the word
+quizzes alone, German; the data is made ahead of time and shipped with the page.
 
 ## Language
 
@@ -194,6 +194,16 @@ _Avoid_: reflexive particle (that is Czech's)
 The first part of a German verb that some of its forms split off and put at the end of the clause: `an` in `anrufen`
 (`Ich rufe dich an`). A verb that has one is a *separable verb*. Czech has none.
 _Avoid_: particle (that is the reflexive particle, or an adverb of degree or focus)
+
+**Split form**:
+A finite form of a separable verb with its separable prefix apart, as a main clause has it: `rufe an`, in a sentence with the
+rest of the clause between the two.
+_Avoid_: separated form, two-part form
+
+**Inflection**:
+What is said of how a German word inflects beyond its list of forms: whether a verb may be reflexive, how a separable verb is
+split, and which forms of a noun are only ever plural. Czech words have none.
+_Avoid_: declension or conjugation (those are the quizzes' tables of forms)
 
 **Case**:
 One of the seven Czech cases, nominative to instrumental, vocative included, in which nouns and adjectives decline.
