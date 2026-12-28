@@ -1,8 +1,8 @@
 # Language trainer
 
 A backendless website for practising the words of a foreign language and how they inflect: a quiz shows a word, a number, a
-sentence or a clue, the learner types what it asks for and checks it. Today the languages are Czech and, for words from
-definitions alone, German; the data is made ahead of time and shipped with the page.
+sentence or a clue, the learner types what it asks for and checks it. Today the languages are Czech and, for the word
+quizzes alone, German; the data is made ahead of time and shipped with the page.
 
 ## Language
 

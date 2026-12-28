@@ -1897,20 +1897,53 @@ For Czech and for German, each a pool with scores, a filter and a lean of its ow
 
 ### Words from sentences
 
-Czech only, so far. Works as words from definitions, but for this:
+For Czech and for German. Works as words from definitions, but for this:
 
 - **The clue** is three of the word's example sentences, drawn at random each round, with every form of the word as `___`. A
-  reflexive verb's particle stays in view. A sentence is not sorted by part of speech: with only nouns ticked, a word such as
-  `večer` may be shown used as an adverb. A near answer, switching the UI language and a filter change that keeps the word
-  all keep the same three.
+  reflexive verb's particle or pronoun stays in view, and so does a German article. A sentence is not sorted by part of speech:
+  with only nouns ticked, a word such as `večer` may be shown used as an adverb. A near answer, switching the UI language and a
+  filter change that keeps the word all keep the same three.
+- **German blanks go by capitals**: `beim Beobachten` stays readable for `beobachten`, except where the word begins a sentence
+  (also after `.`, `!`, `?`, `:` or `…`).
+- **A split German separable verb has two blanks**: `Ich ___ dich morgen ___.` It is found by a finite form with the separable
+  prefix as the last word of the same clause.
 - **The author** is named beside each sentence from the start. After the check, the name is the link to the sentence on
   Tatoeba, in its version in the UI language. Before that no link is in the page: it gives the answer away.
-- **Right** is the dictionary form, or any form that fills one of the three sentences' blanks, a reflexive verb's with or without
-  its particle (`bát`, `bát se`, `bál`, `bál se`). So the reply for a missing particle does not come up.
-- **Near answers:** any other form of the word: right word, but none of the sentences has it in this form; the aspect
-  partner and a synonym, both in any of their forms (`auta` for `vozu`), since the blanks ask for inflected forms.
-- **After the check** the sentences stay in their place, in full, with the word coloured and underlined; under the field are
-  the dictionary form and the link to the word's entry. Nothing moves, but for a line that a filled-in blank may add.
+- **Right** is the dictionary form, or any form that fills one of the three sentences' blanks, a Czech reflexive verb's with or
+  without its particle (`bát`, `bát se`, `bál`, `bál se`). So the reply for a missing particle does not come up. For a German verb
+  that any meaning has as reflexive `sich freuen` is as right as `freuen`.
+- **A German separable verb** is typed whole or as it is split, both parts together. For `Ich ___ dich morgen ___.`:
+
+  | Typed | Result |
+  | --- | --- |
+  | `anrufen`, `rufe an` | right |
+  | `rufe`, or another finite form without its separable prefix | near answer: part of the verb is missing |
+  | `rufst an`, which no sentence on the page has | near answer: another form |
+  | `an` | wrong |
+
+- **A German noun does not need its article**, and the info says so. For `Junge`:
+
+  | Typed | Result |
+  | --- | --- |
+  | `Junge`, `der Junge`, `ein Junge` | right |
+  | `dem Jungen`, `dem Junge`, if a sentence on the page has `dem ___` for `dem Jungen` | right |
+  | `dem Junge`, if no sentence on the page has `dem` with this noun | wrong |
+  | `das Junge` | wrong |
+
+  - **Any other article**, definite or indefinite, counts only if a sentence on the page uses it with this noun, also with
+    adjectives between them (`dem kleinen ___`): with the form there and with the dictionary form. The page tells by the noun's
+    genders and the ending of the adjectives whether the article can be the noun's own.
+  - **With a plural** it counts only with that plural: `der Häuser` on the page does not make `der Haus` right. An article and a
+    form that could be either (`den Jungen`) are read as a singular.
+  - **No singular:** `Eltern` and `die Eltern` are right.
+  - **An adjective used as a noun:** `Erwachsener`, `ein Erwachsener`, `der Erwachsene` and `die Erwachsene` are right,
+    `der Erwachsener` is wrong.
+- **Near answers:** any other form of the word: right word, but none of the sentences has it in this form (a German noun's with no
+  article, `die`, or the definite article of its own gender); the aspect partner and a synonym, both in any of their forms (`auta` for
+  `vozu`), since the blanks ask for inflected forms. A German synonym may be split too, and have any article.
+- **After the check** the sentences stay in their place, in full, with the word coloured and underlined, both parts of a split
+  verb; under the field are the dictionary form, a German noun's with its definite article as in words from definitions, and the
+  link to the word's entry. Nothing moves, but for a line that a filled-in blank may add.
 
 ### All quizzes
 

@@ -1,8 +1,11 @@
 /** The German rules of words from sentences. Capitals tell words apart (`Arbeit`, `arbeite`), and a separable verb may be split. */
+import { isCorrect } from '../../core/matching'
 import { JOINED_WORDS, partsToBlank, type TextRange } from '../word/blank'
-import { withoutParticle } from '../word/word-rules'
-import type { Inflection } from './inflection'
-import type { Blank, SentenceRules } from './sentence-rules'
+import { dictionaryAnswers, indefiniteAnswers } from '../word/nouns'
+import { withoutParticle, withPronoun } from '../word/word-rules'
+import { answersByArticle, withoutArticle } from './articles.de'
+import { splitFormsOf, type Inflection } from './inflection'
+import { hiddenIn, plainSentenceRules, type Blank, type SentenceRules } from './plain-sentence-rules'
 
 /** What may stand between the end of a sentence and the first word of the next one: spaces, quotation marks, brackets, dashes. */
 const BEFORE_FIRST_WORD = /[\s"'„“”‚‘’»«›‹()[\]–—-]*$/
@@ -92,4 +95,31 @@ export const germanSentenceRules: SentenceRules = {
     const whole = partsToBlank(text, (_, written, start) => !inSplit.has(start) && lookedUpAs(written, start, text).some((form) => own.has(form)))
     return [...splits, ...whole.map((at): Blank => [at])].sort(([[a]], [[b]]) => a - b)
   },
+
+  /** The dictionary form and what the blanks hide; a noun also with its articles, and a reflexive verb with its pronoun. */
+  rightAnswers(word, sentences, rules) {
+    return [
+      word.prompt,
+      ...hiddenIn(sentences),
+      ...dictionaryAnswers(word, rules),
+      ...indefiniteAnswers(word, rules),
+      ...answersByArticle(word, sentences),
+      ...(word.inflection?.reflexive ? [withPronoun(word.prompt, rules)] : []),
+    ]
+  },
+
+  /** The plain near answers, a separable verb without its prefix or split as no sentence has it, and a noun's synonyms with any article. */
+  nearAnswer(word, typed, rules) {
+    const { inflection } = word
+    if (inflection?.separable && isCorrect(typed, inflection.separable.forms)) return 'missing-separable-prefix'
+    if (isCorrect(typed, splitFormsOf(inflection))) return 'other-form'
+    const near = plainSentenceRules.nearAnswer(word, typed, rules)
+    // No article is missing here. What is left of such answers is the form after the definite article (`Erwachsene`).
+    if (near) return near === 'missing-definite-article' ? 'other-form' : near
+    const rest = word.nouns && withoutArticle(typed)
+    if (rest === undefined || isCorrect(rest, [word.prompt, ...word.forms])) return undefined
+    return isCorrect(rest, word.synonyms.flatMap((synonym) => [synonym, ...(word.synonymAndPartnerForms[synonym] ?? [])])) ? 'synonym' : undefined
+  },
+
+  introNotes: ['intro.article-optional', 'intro.two-blanks'],
 }

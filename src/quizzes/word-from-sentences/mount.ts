@@ -5,6 +5,7 @@ import { mountWordRounds, type WordView } from '../word/word-mount'
 import { wordRulesOf } from '../word/word-rules'
 import { sentenceUrl, type SentenceWord } from './items'
 import { SentencesPage, type SentencePiece, type ShownSentence } from './page'
+import { sentenceRulesOf } from './sentence-rules'
 import { t } from './texts'
 
 /**
@@ -40,7 +41,7 @@ function sentenceItem({ pieces, author, id }: ShownSentence, htmlLang: string): 
   return item
 }
 
-/** The word in a checked sentence, underlined as well as coloured by the style sheet. */
+/** The word in a checked sentence, or one part of a split one, underlined as well as coloured by the style sheet. */
 function marked({ text }: SentencePiece): HTMLElement {
   const mark = document.createElement('mark')
   mark.textContent = text
@@ -52,6 +53,7 @@ function marked({ text }: SentencePiece): HTMLElement {
  * blanked until it is checked, then in full in the same place. Records into the meter `words` (per checked word).
  */
 export function mountWordFromSentences(container: HTMLElement, host: QuizHost<SentenceWord>): QuizInstance {
-  const page = new SentencesPage({ items: host.items, settings: host.settings, record: host.record, random: Math.random, rules: wordRulesOf(host.language.id) })
+  const { items, settings, record, language } = host
+  const page = new SentencesPage({ items, settings, record, random: Math.random, rules: wordRulesOf(language.id), sentenceRules: sentenceRulesOf(language.id) })
   return mountWordRounds(container, host, { page, t, view: sentencesView(page) })
 }
